@@ -20,4 +20,4 @@
 - 梅花655、968月日与658、965方应。春gain[use]本旺巽生体实援，夏冬conditional-gain[use]休巽普通助或相巽虽实援但死离承接薄，寅卯木月及问期内木日核真实东南材料工巧资源、跨月重核。春夏gain[body_mutual,use_mutual,changed_use]三金受原离克可制，问期内申酉金日核真实西北机构器材及西方金类饮食任务报酬，同金合槽同笔一次，跨金旺月重核原离制财力，不保证进款。全年prepare[body]巳午火旺整理南方原业；季土秋另寅卯木旺火相准备资源，春夏冬与本巽资源候同木不重复prepare。28槽。
 - 作者实际逐篇正文、简断、专业、古据及动态读回。
 
-正式归整源 SHA-256：`a93908d426d13042b63804d4f75d5ecf5ada71c9af9bde0941a02839d1271bac`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-050.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-050.json)。此爻5组审计。
+正式归整源 SHA-256：`7faf7342eb7ec786e681ebc71ea85ec1dcf65b2f5c1fb7097e1bab048ef7dbde`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-050.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-050.json)。此爻5组审计。
