@@ -24,7 +24,7 @@ npm run cap:android   # 用 Android Studio 打开，连接设备或模拟器运�
 npm run cap:ios       # 仅 macOS：先 `cd ios/App && pod install`，再用 Xcode 运行
 ```
 
-- `appId` 目前是占位 `app.wengua.meihua`，**第一次上架前必须确定**，上架后不可再改。
+- `appId` 于 2026-11-28 定为 `com.wengualabs.wengua`（与公司域名 wengualabs.com 对应），第一次上传后不可再改。
 - 未签名、未上架。iOS 需要 Apple 开发者账号与 Mac/Xcode；Android 发布需要签名密钥。
 - Android 当前 target SDK 35。Google Play 对新 target SDK 的要求每年提高；升级到 Capacitor 8（需 Node 22）即可跟进，命令 `npx cap migrate`。
 - 应期提醒用 `@capacitor/local-notifications`：装好后需 `npm run cap:sync` 把插件同步进原生工程。Android 13+ 与 iOS 第一次打开提醒时由系统询问通知权限；提醒在应期最后一天晚上 8 点、不需精确闹钟权限，文字不写所问之事（锁屏可见）。真机尚未验证。

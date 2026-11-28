@@ -1,4 +1,4 @@
-package app.wengua.meihua;
+package com.wengualabs.wengua;
 
 import com.getcapacitor.BridgeActivity;
 

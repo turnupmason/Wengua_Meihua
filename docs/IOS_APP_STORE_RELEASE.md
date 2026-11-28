@@ -10,18 +10,22 @@
 
 ## 一、Apple 开发者账号【你】
 
-公司已注册，D-U-N-S 已于 2026-11-17 申请。商店里的卖家名会是公司名。
+公司已注册。商店里的卖家名会是公司名。
 
-1. **等 D-U-N-S 编码**：邓白氏（Dun & Bradstreet）会先发确认邮件，有问题会打电话或发邮件核实公司信息，请留意并及时回复。编码一般 5 个工作日左右下来，最长约 2 周；拿到后还要等 1–2 个工作日，Apple 那边才查得到。
+**进度（2026-11-28）**：D-U-N-S 编码已拿到；Apple ID 已用公司邮箱 developer@wengualabs.com 注册。下一步是第 3 步「注册开发者账号」。Bundle ID 同日定为 `com.wengualabs.wengua`，代码已改好。
+
+1. ~~**等 D-U-N-S 编码**~~（已完成）。编码刚下来的 1–2 个工作日内，Apple 可能还查不到。可以先在 [Apple 的 D-U-N-S 查询页](https://developer.apple.com/enroll/duns-lookup/)查一下：查得到，就记下那里显示的公司名和地址，注册时照抄；查不到，过一两天再试。
 2. **同时准备好**：
    - **EIN（美国税号）**：在 [IRS 网站](https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online)在线申请，当场拿到；填 W-9 税表要用。
    - **公司官网**：Apple 要求填一个属于公司的网站（域名最好和公司名对得上，比如 `wengualabs.com`）。隐私政策和技术支持页可以放在同一个站上（见第七步）。
    - **公司域名邮箱**：比如 `support@wengualabs.com`。Apple 审核公司账号时常用它确认你代表公司，客服邮箱也用它。
    - **公司电话**：Apple 可能会打来核实身份。
-3. **注册开发者账号**：拿到 D-U-N-S 后，打开 <https://developer.apple.com/programs/enroll/>，用 Apple ID 登录（需开启双重认证），选 **Organization（公司）**。
-   - 填 D-U-N-S 编码和公司法定名称，**与州里注册的完全一致**（包括 "LLC"）；
-   - 你的身份写法定代表人（Owner / Member）；
-   - 付 $99/年。Apple 核实一般 2–7 天，可能打电话确认。
+3. **注册开发者账号**：打开 <https://developer.apple.com/programs/enroll/>，用 developer@wengualabs.com 这个 Apple ID 登录，选 **Organization（公司）**。
+   - Apple ID 要先开**双重认证**，并绑定你本人能接的手机号；账户里的姓名填你本人的真实姓名（不是公司名）。
+   - 填 D-U-N-S 编码和公司法定名称，**与邓白氏记录完全一致**（包括 "LLC"、标点和地址写法）。名称或地址对不上是被卡住最常见的原因；不一致就先去邓白氏改，不要在 Apple 这边硬填。
+   - 你的身份写法定代表人（Owner / Member），说明你有权代表公司签协议；工作邮箱填 developer@wengualabs.com，网站填 `https://wengualabs.com`（域名一致，Apple 核实更顺）。
+   - 付 $99/年。Apple 核实一般 2–7 天，可能打电话确认，请留意陌生来电和这个邮箱。
+   - 这个 Apple ID 会成为账号的「账户持有人（Account Holder）」，以后签协议、续费都要它。只做开发不用把它借给别人：账号开通后在 App Store Connect → 用户与访问里给其他人另开账号就行。
 4. 开通后进 [App Store Connect](https://appstoreconnect.apple.com) → **业务（Business）**：签署 **付费 App 协议（Paid Apps Agreement）**，填公司银行账户和 W-9（用 EIN）。
    - **不签这份协议，内购在沙盒里也拿不到商品**，所以开通后要最先做。
 
@@ -30,7 +34,7 @@
 ## 二、App ID 与商店里的 App【你】
 
 1. [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list) → Identifiers → **+** → App IDs → App。
-   - Bundle ID 填 `app.wengua.meihua`（代码里已用这个；**第一次上传后不能再改**，要换现在就说）。
+   - Bundle ID 填 `com.wengualabs.wengua`（2026-11-28 定，代码里已用这个；**第一次上传后不能再改**）。
    - Capabilities 勾上 **Sign In with Apple**（In-App Purchase 默认就有）。
 2. App Store Connect → 我的 App → **+ 新建 App**。
    - 平台 iOS；名称 **问卦 · 梅花易数**（商店内名称须唯一，若被占可用「问卦 Wengua」）。
@@ -57,7 +61,7 @@
 ## 四、RevenueCat（核对购买）【你】
 
 1. 注册 <https://app.revenuecat.com>，新建 Project「问卦」，添加 **App Store** 应用。
-   - Bundle ID 填 `app.wengua.meihua`；上传上一步的 .p8 和 Key ID、Issuer ID。
+   - Bundle ID 填 `com.wengualabs.wengua`；上传上一步的 .p8 和 Key ID、Issuer ID。
 2. **Products**：导入上面 4 个商品。
 3. **Entitlements**：新建一个，标识符必须是 **`member`**，把 `wengua.member.monthly` 和 `wengua.member.yearly` 挂进去。消耗型不挂。
 4. **API keys**：
@@ -70,7 +74,7 @@
    - Project Settings → API：记下 **Project URL** 和 **anon public key**。
 2. **建表**：SQL Editor 里粘贴并运行 [`apps/mobile/supabase/migrations/20261117000000_credits.sql`](../apps/mobile/supabase/migrations/20261117000000_credits.sql)。
 3. **Authentication → Providers**：
-   - **Apple**：打开；Client IDs 填 `app.wengua.meihua`。App 里是原生登录，不用填 Secret Key。
+   - **Apple**：打开；Client IDs 填 `com.wengualabs.wengua`。App 里是原生登录，不用填 Secret Key。
    - **Google**：打开；Client ID 填 Google 的 **Web** 客户端 ID 和 **iOS** 客户端 ID（用逗号隔开），Client Secret 填 Web 客户端的密钥（第六步）；打开 **Skip nonce check**。
    - **Email**：打开。
    - Authentication → Sign In / Providers 里打开 **Allow anonymous sign-ins**（游客购买要用）。
@@ -102,7 +106,7 @@
 
 1. [Google Cloud Console](https://console.cloud.google.com) 新建项目 → **OAuth 同意屏幕**：外部（External），填应用名「问卦」、支持邮箱、隐私政策网址（第七步），发布为正式（In production）。
 2. 凭据 → 创建 **OAuth 客户端 ID**，建两个：
-   - **iOS**：Bundle ID 填 `app.wengua.meihua` → 得到 iOS Client ID（以及一个「iOS URL scheme」，形如 `com.googleusercontent.apps.xxxx`）。
+   - **iOS**：Bundle ID 填 `com.wengualabs.wengua` → 得到 iOS Client ID（以及一个「iOS URL scheme」，形如 `com.googleusercontent.apps.xxxx`）。
    - **Web 应用**：已获授权的重定向 URI 填 `https://你的项目.supabase.co/auth/v1/callback` → 得到 Web Client ID 和 Client Secret。
 3. Web Client ID / Secret 和 iOS Client ID 填进 Supabase（第五步）。
 4. iOS Client ID 填到 `VITE_GOOGLE_IOS_CLIENT_ID`，Web Client ID 填到 `VITE_GOOGLE_WEB_CLIENT_ID`。
@@ -227,7 +231,7 @@
    ```
 
 5. Xcode 里选左侧 **App** → **Signing & Capabilities**：
-   - Team 选你的开发者账号，Bundle Identifier 确认是 `app.wengua.meihua`；
+   - Team 选你的开发者账号，Bundle Identifier 确认是 `com.wengualabs.wengua`；
    - 点 **+ Capability**，加 **Sign in with Apple** 和 **In-App Purchase**。
 6. **Info → URL Types → +**：URL Schemes 填 Google 给的 iOS URL scheme（`com.googleusercontent.apps.xxxx`），Google 登录回到 App 要用。
 7. 版本：General 里 Version `1.0`、Build `1`。以后每次上传，Build 要加 1。
@@ -285,7 +289,7 @@ App Store Connect → 你的 App → iOS App 1.0：
 | Supabase 密钥 `REVENUECAT_SECRET_KEY` | RevenueCat → API keys → Secret key（`sk_`），**只放服务器** |
 | RevenueCat → App Store 设置 | App Store Connect 的 In-App Purchase Key（.p8、Key ID、Issuer ID） |
 | Supabase → Google 提供商 | Google Web 客户端 ID + 密钥，iOS 客户端 ID |
-| Supabase → Apple 提供商 | `app.wengua.meihua` |
+| Supabase → Apple 提供商 | `com.wengualabs.wengua` |
 | Xcode → URL Types | Google 的 iOS URL scheme |
 
 ## 代码里对应的地方
