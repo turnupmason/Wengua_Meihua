@@ -12,7 +12,7 @@
 
 公司已注册。商店里的卖家名会是公司名。
 
-**进度（2026-11-28）**：D-U-N-S 编码和 EIN 都已拿到；Apple ID 已用公司邮箱 developer@wengualabs.com 注册（只是 Apple ID，还没加入开发者计划）。下一步是第 3 步「注册开发者账号」。Bundle ID 同日定为 `com.wengualabs.wengua`，代码已改好。
+**进度（2026-11-28）**：D-U-N-S 编码和 EIN 都已拿到；Apple ID 已用公司邮箱 developer@wengualabs.com 注册。同日已提交开发者计划注册申请（公司 Wengua Labs LLC），Apple 已收到，正在核实签约权限；核实后会发邮件说明如何付款完成注册。Bundle ID 同日定为 `com.wengualabs.wengua`，代码已改好。
 
 1. ~~**等 D-U-N-S 编码**~~（已完成）。编码刚下来的 1–2 个工作日内，Apple 可能还查不到。可以先在 [Apple 的 D-U-N-S 查询页](https://developer.apple.com/enroll/duns-lookup/)查一下：查得到，就记下那里显示的公司名和地址，注册时照抄；查不到，过一两天再试。
 2. **同时准备好**：
