@@ -1,8 +1,8 @@
-# 财富财运逐月原创断语：3888 篇预览
+# 财富财运逐月原创断语：4608 篇预览
 
-累计 3888/4,608 篇，剩余 720 篇；已按第二版完整求财口径更新且双读锁定 3888 篇，第二版剩余 720 篇；顾问白话文风实质润色并完整双读 3888 篇。已发布稿均由作者及不同独立AI逐篇全文读回，古籍及具体象类证据见每篇详情。[写作与规则证据](../RULE_AUDIT.md)及逐卦审计可对照。
+累计 4608/4,608 篇，剩余 0 篇；已按第二版完整求财口径更新且双读锁定 4608 篇，第二版剩余 0 篇；顾问白话文风实质润色并完整双读 4608 篇。已发布稿均由作者及不同独立AI逐篇全文读回，古籍及具体象类证据见每篇详情。[写作与规则证据](../RULE_AUDIT.md)及逐卦审计可对照。
 
-动态应期已绑定作者及独立读回 3888 篇、10761 项，预览参考日 2026-11-28。实际使用按新查询的当前月令及参考日重新选择稿并计算具体公历几号，本月余日优先，无候取次月。旧历史保留原日并标已过。
+动态应期已绑定作者及独立读回 4608 篇、12949 项，预览参考日 2026-11-28。实际使用按新查询的当前月令及参考日重新选择稿并计算具体公历几号，本月余日优先，无候取次月。旧历史保留原日并标已过。
 
 | 卦 | 已发布篇数 | 第二版篇数 | 顾问白话篇数 | 正文 | 核读回执 |
 |---|---:|---:|---:|---|---|
@@ -60,9 +60,19 @@
 | 艮为山 | 72/72 | 72/72 | 72/72 | [读全文](hex-052.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-052.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-052.json) |
 | 风山渐 | 72/72 | 72/72 | 72/72 | [读全文](hex-053.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-053.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-053.json) |
 | 雷泽归妹 | 72/72 | 72/72 | 72/72 | [读全文](hex-054.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-054.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-054.json) |
+| 雷火丰 | 72/72 | 72/72 | 72/72 | [读全文](hex-055.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-055.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-055.json) |
+| 火山旅 | 72/72 | 72/72 | 72/72 | [读全文](hex-056.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-056.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-056.json) |
+| 巽为风 | 72/72 | 72/72 | 72/72 | [读全文](hex-057.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-057.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-057.json) |
+| 兑为泽 | 72/72 | 72/72 | 72/72 | [读全文](hex-058.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-058.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-058.json) |
+| 风水涣 | 72/72 | 72/72 | 72/72 | [读全文](hex-059.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-059.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-059.json) |
+| 水泽节 | 72/72 | 72/72 | 72/72 | [读全文](hex-060.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-060.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-060.json) |
+| 风泽中孚 | 72/72 | 72/72 | 72/72 | [读全文](hex-061.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-061.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-061.json) |
+| 雷山小过 | 72/72 | 72/72 | 72/72 | [读全文](hex-062.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-062.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-062.json) |
+| 水火既济 | 72/72 | 72/72 | 72/72 | [读全文](hex-063.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-063.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-063.json) |
+| 火水未济 | 72/72 | 72/72 | 72/72 | [读全文](hex-064.md) | [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-064.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-064.json) |
 
 
 
-正文 500–641 汉字，简断 62–120 汉字。盘面比较 104976 项，差异 0。本库依据求财专条区分进益、无财、耗失与比和，不将进账直接当作净利润，不保证现实收益或给投资指令。
+正文 500–641 汉字，简断 62–120 汉字。盘面比较 124416 项，差异 0。本库依据求财专条区分进益、无财、耗失与比和，不将进账直接当作净利润，不保证现实收益或给投资指令。
 
 [机器核验](../../review/WEALTH_FORTUNE_MONTHLY_CHECKS.json) · [全量风格核验](../../review/WEALTH_FORTUNE_MONTHLY_STYLE.json) · [逐卦规则审计](../../review/wealth-fortune/README.md) · [交付清单](manifest.json)
