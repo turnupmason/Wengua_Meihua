@@ -9,4 +9,4 @@
 |亥子|休兑受本囚坤及中囚艮薄生，克中相巽难制财，生尾旺坎重耗；D/W|西方本有收入维护，西南东北薄援，东南巽财难取，北方流通交付费用重，余额守|亥子月日主要核已有尾坎水货运输交付费、跨月重核；辰未戌丑、申酉原金旺相准备，无独立财候|
 同土援同元素同类合槽，仅按现实资源一次核；实援不等同现金。普通实际耗与重耗明确区分，尾弱水不立强耗候。36动态槽及12篇作者逐篇正文简断古据实读，独立双锁后发布。
 
-正式归整源 SHA-256：`6837710734a7670e961fb66eb8576e969230a4e6326e78d0fb49410c082bc59b`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-045.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-045.json)。此爻5组审计。
+正式归整源 SHA-256：`267233a3b7d270d09558afdbe645da8456301e9ba83bf1fe3c957f2a82d3ad05`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-045.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-045.json)。此爻5组审计。

@@ -12,4 +12,4 @@
 
 原坎345–347、350、358–361、367、370北方水货、运输流通；本巽315–319、327–328、337东南工艺技术、木竹茶货材料受原坎生为耗。体互离375–377、387、388–390、398南方文书技术及加工受原坎克财；用互兑437–438、441、445、449–451、459、503西方沟通交收、饮食货品；尾乾221–223、227、234–236、242、496西北正式管理、公门及贵重器材，两金分别生原坎，同元素合槽，同一资源不重复计，非现金。无直接克体，实际成本仍核，655、968动态环境，跨月重新判断。
 
-正式归整源 SHA-256：`17d6b4734971e793eb286a07cb3b806703b3990af458cc4683645459af4a8d81`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-048.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-048.json)。此爻5组审计。
+正式归整源 SHA-256：`deaa00932af42d3a9afafcfbdd3e7964a64f928b8fb58eb7db59bdda8435197d`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-048.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-048.json)。此爻5组审计。

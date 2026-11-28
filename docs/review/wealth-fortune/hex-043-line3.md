@@ -14,4 +14,4 @@
 
 作者逐篇实读正文、简断、判断、古据及24槽（春4、土8、夏4、秋4、冬4）；真实收入、代收代付款、实际开销及净余分别。
 
-正式归整源 SHA-256：`70088260f79dd50426b3bc9bfa9f5c3b8cbe1f8cedd5c19498ef9e01817bb607`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-043.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-043.json)。此爻5组审计。
+正式归整源 SHA-256：`bd67892c7f1d10009099ce4b9ef6178241cd491a6e648983356a4f7e1725773a`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-043.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-043.json)。此爻5组审计。

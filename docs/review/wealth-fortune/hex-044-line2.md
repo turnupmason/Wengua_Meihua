@@ -20,4 +20,4 @@
 - 梅花655、968月日与658、965方应。土秋gain[use]本巽为可制自主财，问期内寅卯木日核真实东南工巧木茶工作款，跨木旺月重核制财能力。土夏gain[changed_use]末旺艮真实东北材料场地资源及夏相艮真援（死体承接薄，非现金），秋conditional-gain[changed_use]末休艮普通助，辰未戌丑土月及问期内土日核具体帮助、跨月重核，不保证到账。全年prepare[body]申酉金旺准备原业和合作，春冬另土旺金相prepare，余月与已立东北资源候同土不重准备。30槽。
 - 作者实际逐篇正文、简断、专业、古据及动态读回。
 
-正式归整源 SHA-256：`2b7a4239cee7d4c9997b89d2117ba4e6cfc3737fb76a2b7d252041ccc2556710`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-044.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-044.json)。此爻5组审计。
+正式归整源 SHA-256：`09868817c0fd1122a047218190cce9d1b36021e1f5c87769c326aaf86ff59f79`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-044.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-044.json)。此爻5组审计。

@@ -21,4 +21,4 @@
 
 十二文逐篇原创并实际全文读回，44槽实际关系、节点五态及事件月日逐项核明。六三独立草稿待主代理安排正式合入。
 
-正式归整源 SHA-256：`2a81debf2f29a5f426ac875fae3ec09ce3adfaebe1c5435e848afe56d9212b96`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-047.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-047.json)。此爻5组审计。
+正式归整源 SHA-256：`5480b32d511506cfa1b5d429eb797542a071da796d933a5a32b4979e8280f0f3`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-047.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-047.json)。此爻5组审计。

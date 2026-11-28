@@ -9,4 +9,4 @@
 |亥子|休兑受本囚坤中囚艮末囚艮分别薄生，克中相巽难制财；C/W|西方原业相对可守，额外财难，西南前及东北中后资源薄援，东南客户量力，扣开销余守|辰未戌丑及申酉原金旺相环境准备，无独立财候|
 同类同土三个生助节点合槽，前中末若现实同项资源仅按一次，不重复土准备；夏前中尾三相土真援及同类合槽为gain，死兑承接薄，资源非现金；秋普通助采用conditional-gain。30槽及12篇正文简断古据真实作者逐篇全文读回，独立双锁后发布。
 
-正式归整源 SHA-256：`6837710734a7670e961fb66eb8576e969230a4e6326e78d0fb49410c082bc59b`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-045.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-045.json)。此爻5组审计。
+正式归整源 SHA-256：`267233a3b7d270d09558afdbe645da8456301e9ba83bf1fe3c957f2a82d3ad05`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-045.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-045.json)。此爻5组审计。

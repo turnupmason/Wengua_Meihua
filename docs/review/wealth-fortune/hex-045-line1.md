@@ -9,4 +9,4 @@
 |亥子|休兑受本囚坤及中囚艮薄生，克中相巽尾相震难制；C/W|西方旧业仍可维持，西南东北援薄、东南中及东方尾财难取，按真实现金收支核，余守|辰未戌丑及申酉原金旺相准备，无独立财候|
 12篇作者真实逐篇全文及简断古据读回、30槽动态绑定，独立双锁后发布。
 
-正式归整源 SHA-256：`6837710734a7670e961fb66eb8576e969230a4e6326e78d0fb49410c082bc59b`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-045.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-045.json)。此爻5组审计。
+正式归整源 SHA-256：`267233a3b7d270d09558afdbe645da8456301e9ba83bf1fe3c957f2a82d3ad05`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-045.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-045.json)。此爻5组审计。
