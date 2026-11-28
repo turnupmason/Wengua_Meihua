@@ -12,11 +12,11 @@
 
 公司已注册。商店里的卖家名会是公司名。
 
-**进度（2026-11-28）**：D-U-N-S 编码已拿到；Apple ID 已用公司邮箱 developer@wengualabs.com 注册。下一步是第 3 步「注册开发者账号」。Bundle ID 同日定为 `com.wengualabs.wengua`，代码已改好。
+**进度（2026-11-28）**：D-U-N-S 编码和 EIN 都已拿到；Apple ID 已用公司邮箱 developer@wengualabs.com 注册（只是 Apple ID，还没加入开发者计划）。下一步是第 3 步「注册开发者账号」。Bundle ID 同日定为 `com.wengualabs.wengua`，代码已改好。
 
 1. ~~**等 D-U-N-S 编码**~~（已完成）。编码刚下来的 1–2 个工作日内，Apple 可能还查不到。可以先在 [Apple 的 D-U-N-S 查询页](https://developer.apple.com/enroll/duns-lookup/)查一下：查得到，就记下那里显示的公司名和地址，注册时照抄；查不到，过一两天再试。
 2. **同时准备好**：
-   - **EIN（美国税号）**：在 [IRS 网站](https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online)在线申请，当场拿到；填 W-9 税表要用。
+   - ~~**EIN（美国税号）**~~（已有）：在 [IRS 网站](https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online)在线申请，当场拿到；填 W-9 税表要用。
    - **公司官网**：Apple 要求填一个属于公司的网站（域名最好和公司名对得上，比如 `wengualabs.com`）。隐私政策和技术支持页可以放在同一个站上（见第七步）。
    - **公司域名邮箱**：比如 `support@wengualabs.com`。Apple 审核公司账号时常用它确认你代表公司，客服邮箱也用它。
    - **公司电话**：Apple 可能会打来核实身份。
