@@ -20,4 +20,4 @@
 - 梅花655、968月日及658、965方应。土夏秋drain[use]辰未戌丑土月及问期内土日核实际东北材料场地费用（秋普通非重耗）。春gain[use_mutual]旺巽真帮助；夏冬conditional-gain[use_mutual]普通援或真援承接薄；寅卯木月及问期内木日核东南真实资源，跨月复核。不重复同木prepare。春夏gain[body_mutual]问期内申酉金日核本人现实西方金类饮食业务报酬，跨金旺月重核原离制财力。全年prepare[body]巳午火旺整理南方旧业，土秋另寅卯木旺火相准备真实工作条件。尾同比不另财日，36槽。
 - 作者逐篇正文、简断、专业、时段及古据实际读回。
 
-正式归整源 SHA-256：`d11e8bfda9e6ad0b057db30c9c2f444fc254bb0c2b547f4b23b425c020e9521a`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-056.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-056.json)。此爻5组审计。
+正式归整源 SHA-256：`3faa3cd592fb439cd4778e29ae17dfc75d48f4fe7fd95db76243299043009658`。该爻12篇作者及独立AI末版逐篇全读回执见 [作者](../../../sources/editorial/wealth-fortune/reviews-monthly/hex-056.json) · [独立](../../../sources/editorial/wealth-fortune/second-reviews-monthly/hex-056.json)。此爻5组审计。
