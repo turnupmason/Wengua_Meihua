@@ -91,7 +91,7 @@ for(const file of files){
   for(const line of requiredSources)if(!cited(line))err(key,'required-classic-source',{line});
   for(const e of a.evidence){
    if(e.path){const lineCount=await sourceLineCount(e.path);if(e.lines[0]<1||e.lines[0]>e.lines[1]||e.lines[1]>lineCount)err(key,'source-locator',e);else sourceReferences++;}
-   else if(e.url?.startsWith('https://www.nhs.uk/')||e.url?.startsWith('https://www.who.int/')||e.url?.startsWith('https://www.niddk.nih.gov/health-information/'))sourceReferences++;
+   else if(e.url?.startsWith('https://www.nhs.uk/')||e.url?.startsWith('https://www.who.int/')||e.url?.startsWith('https://www.niddk.nih.gov/health-information/')||e.url?.startsWith('https://medlineplus.gov/ency/article/'))sourceReferences++;
    else err(key,'reference',e);
   }
   const bodyElement=m.nodes.find(x=>x.role==='body').element;
