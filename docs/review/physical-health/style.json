@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "scope": "machine-style-scan; not independent full read or prediction validation",
-  "baseCommit": "5da9bf6e4be830fc162e8becc89bd3636c7f2c27",
+  "baseCommit": "8209e0f31a11799991798e826b76b90d29c642be",
   "articleCount": 648,
   "sourceCount": 9,
   "sources": [
@@ -27,7 +27,7 @@
     },
     {
       "path": "sources/editorial/physical-health/monthly/hex-005.json",
-      "sha256": "310ae38435d2f8daa1c338dfa9a685f99e718016935cb3b12878fee9e06cc471",
+      "sha256": "b27ebecd31789152c21b1a5ae87da08ca4d5a97540631d1e82ad270cfa37d92f",
       "count": 72
     },
     {
@@ -66,7 +66,7 @@
         494,
         631
       ],
-      "median": 548.0,
+      "median": 550.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
@@ -130,25 +130,25 @@
           "pairs": 0
         },
         "longSentence24Han": {
-          "groups": 0,
-          "articles": 0,
-          "maxGroup": 0,
-          "pairs": 0
+          "groups": 1,
+          "articles": 2,
+          "maxGroup": 2,
+          "pairs": 1
         },
         "longClause16Han": {
-          "groups": 9,
-          "articles": 22,
-          "maxGroup": 4,
-          "pairs": 18
+          "groups": 12,
+          "articles": 30,
+          "maxGroup": 5,
+          "pairs": 27
         }
       },
       "styleMarkerCounts": {
-        "如果": 345,
-        "不能不宜": 393,
+        "如果": 315,
+        "不能不宜": 373,
         "现实实证": 642,
-        "证据边界": 393,
-        "安危警示": 460,
-        "先说判断": 47
+        "证据边界": 380,
+        "安危警示": 471,
+        "先说判断": 58
       },
       "byHex": [
         {
@@ -249,13 +249,13 @@
         60,
         93
       ],
-      "median": 72.0,
+      "median": 74.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
       "semanticMonthStartPct": 0.0,
       "explicitMonthStartCount": 0,
-      "seasonStartCount": 0,
+      "seasonStartCount": 1,
       "quoteStartCount": 0,
       "groupMetrics": {
         "exactText": {
@@ -326,11 +326,11 @@
         }
       },
       "styleMarkerCounts": {
-        "证据边界": 56,
-        "现实实证": 205,
-        "安危警示": 40,
-        "先说判断": 21,
-        "不能不宜": 27,
+        "证据边界": 51,
+        "现实实证": 166,
+        "安危警示": 29,
+        "先说判断": 24,
+        "不能不宜": 22,
         "如果": 1
       },
       "byHex": [
@@ -376,7 +376,7 @@
           "monthStart": 0,
           "semanticMonthStart": 0,
           "explicitMonthStart": 0,
-          "seasonStart": 0,
+          "seasonStart": 1,
           "quotedStart": 0
         },
         {
@@ -439,12 +439,22 @@
       "monthNormalizedFirst12Han": [],
       "crossPunctuationFirst12Han": [],
       "crossPunctuationMonthNormalizedFirst12Han": [],
-      "longSentence24Han": [],
+      "longSentence24Han": [
+        {
+          "text": "咽痛时出现呼吸困难无法吞咽流口水或严重症状迅速恶化应立即急诊",
+          "count": 2,
+          "keys": [
+            "5/1/丑",
+            "6/1/丑"
+          ]
+        }
+      ],
       "longClause16Han": [
         {
           "text": "呼吸明显比平常费力须紧急医疗评估",
-          "count": 4,
+          "count": 5,
           "keys": [
+            "5/2/丑",
             "6/3/酉",
             "9/2/卯",
             "9/3/卯",
@@ -461,12 +471,29 @@
           ]
         },
         {
+          "text": "严重呼吸困难或胸部沉重紧压立即急救",
+          "count": 3,
+          "keys": [
+            "5/2/申",
+            "5/3/卯",
+            "5/3/酉"
+          ]
+        },
+        {
           "text": "明显吞咽疼痛或吞咽困难须紧急评估",
           "count": 3,
           "keys": [
             "7/1/卯",
             "7/3/巳",
             "9/3/酉"
+          ]
+        },
+        {
+          "text": "严重呼吸困难或因气短不能正常讲话应立即急救",
+          "count": 2,
+          "keys": [
+            "5/6/辰",
+            "9/4/子"
           ]
         },
         {
@@ -499,6 +526,14 @@
           "keys": [
             "7/2/巳",
             "8/2/巳"
+          ]
+        },
+        {
+          "text": "突然失去视力或突发剧烈眼痛立即急诊",
+          "count": 2,
+          "keys": [
+            "5/3/巳",
+            "6/3/巳"
           ]
         },
         {
@@ -554,14 +589,14 @@
       "threshold": 0.64,
       "gramSize": 3,
       "documents": 648,
-      "candidatePairs": 8304,
+      "candidatePairs": 9801,
       "pairs": []
     },
     "short": {
       "threshold": 0.72,
       "gramSize": 3,
       "documents": 648,
-      "candidatePairs": 339,
+      "candidatePairs": 481,
       "pairs": []
     }
   },
