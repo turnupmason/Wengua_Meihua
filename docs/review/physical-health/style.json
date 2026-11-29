@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "scope": "machine-style-scan; not independent full read or prediction validation",
-  "baseCommit": "8209e0f31a11799991798e826b76b90d29c642be",
+  "baseCommit": "0f1c5de92d936e063160340d5a66fa51e823063a",
   "articleCount": 648,
   "sourceCount": 9,
   "sources": [
@@ -22,7 +22,7 @@
     },
     {
       "path": "sources/editorial/physical-health/monthly/hex-004.json",
-      "sha256": "fe510717484d636497315ea0939d29543e445dce89f9b6ac00a7602c8c4d9859",
+      "sha256": "10397691bde57d137a8a2f08a50440c14e16ab8c4793edd05db6f225f363e6d7",
       "count": 72
     },
     {
@@ -66,7 +66,7 @@
         494,
         631
       ],
-      "median": 550.0,
+      "median": 553.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
@@ -130,25 +130,25 @@
           "pairs": 0
         },
         "longSentence24Han": {
-          "groups": 1,
-          "articles": 2,
+          "groups": 2,
+          "articles": 4,
           "maxGroup": 2,
-          "pairs": 1
+          "pairs": 2
         },
         "longClause16Han": {
-          "groups": 12,
-          "articles": 30,
+          "groups": 19,
+          "articles": 46,
           "maxGroup": 5,
-          "pairs": 27
+          "pairs": 39
         }
       },
       "styleMarkerCounts": {
-        "如果": 315,
-        "不能不宜": 373,
-        "现实实证": 642,
-        "证据边界": 380,
-        "安危警示": 471,
-        "先说判断": 58
+        "如果": 298,
+        "不能不宜": 350,
+        "现实实证": 640,
+        "证据边界": 365,
+        "安危警示": 490,
+        "先说判断": 73
       },
       "byHex": [
         {
@@ -249,7 +249,7 @@
         60,
         93
       ],
-      "median": 74.0,
+      "median": 75.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
@@ -326,11 +326,11 @@
         }
       },
       "styleMarkerCounts": {
-        "证据边界": 51,
-        "现实实证": 166,
-        "安危警示": 29,
-        "先说判断": 24,
-        "不能不宜": 22,
+        "证据边界": 46,
+        "现实实证": 133,
+        "安危警示": 21,
+        "先说判断": 26,
+        "不能不宜": 16,
         "如果": 1
       },
       "byHex": [
@@ -441,6 +441,14 @@
       "crossPunctuationMonthNormalizedFirst12Han": [],
       "longSentence24Han": [
         {
+          "text": "听力渐降宜就医突然下降几天或几周内明显变差或伴耳痛耳部流液须紧急医疗评估",
+          "count": 2,
+          "keys": [
+            "4/2/申",
+            "5/2/寅"
+          ]
+        },
+        {
           "text": "咽痛时出现呼吸困难无法吞咽流口水或严重症状迅速恶化应立即急诊",
           "count": 2,
           "keys": [
@@ -462,6 +470,16 @@
           ]
         },
         {
+          "text": "明显吞咽疼痛或吞咽困难须紧急评估",
+          "count": 4,
+          "keys": [
+            "4/2/亥",
+            "7/1/卯",
+            "7/3/巳",
+            "9/3/酉"
+          ]
+        },
+        {
           "text": "严重呼吸困难或因气短无法正常讲话应立即急救",
           "count": 3,
           "keys": [
@@ -480,12 +498,12 @@
           ]
         },
         {
-          "text": "明显吞咽疼痛或吞咽困难须紧急评估",
+          "text": "突然且剧烈的腹痛或呕血须立即急救",
           "count": 3,
           "keys": [
-            "7/1/卯",
-            "7/3/巳",
-            "9/3/酉"
+            "4/5/午",
+            "4/5/戌",
+            "4/5/辰"
           ]
         },
         {
@@ -505,11 +523,51 @@
           ]
         },
         {
+          "text": "发现或怀疑血尿即使少量也须紧急评估",
+          "count": 2,
+          "keys": [
+            "4/5/亥",
+            "6/5/子"
+          ]
+        },
+        {
+          "text": "咽喉疼痛很重或吞咽困难需紧急评估",
+          "count": 2,
+          "keys": [
+            "4/6/寅",
+            "7/4/卯"
+          ]
+        },
+        {
+          "text": "或腹痛同时完全无法排便或完全无法排气",
+          "count": 2,
+          "keys": [
+            "4/1/戌",
+            "7/1/戌"
+          ]
+        },
+        {
+          "text": "捏住鼻孔上方柔软部位十至十五分钟",
+          "count": 2,
+          "keys": [
+            "4/3/巳",
+            "8/3/未"
+          ]
+        },
+        {
           "text": "疑似血尿即使少量也须紧急医疗评估",
           "count": 2,
           "keys": [
             "6/3/亥",
             "8/2/寅"
+          ]
+        },
+        {
+          "text": "疑似血尿即使少量或首次也须紧急评估",
+          "count": 2,
+          "keys": [
+            "4/2/酉",
+            "6/2/酉"
           ]
         },
         {
@@ -534,6 +592,14 @@
           "keys": [
             "5/3/巳",
             "6/3/巳"
+          ]
+        },
+        {
+          "text": "突然开始且剧烈或伴呕血应立即急诊",
+          "count": 2,
+          "keys": [
+            "4/3/辰",
+            "7/3/子"
           ]
         },
         {
@@ -589,14 +655,14 @@
       "threshold": 0.64,
       "gramSize": 3,
       "documents": 648,
-      "candidatePairs": 9801,
+      "candidatePairs": 12289,
       "pairs": []
     },
     "short": {
       "threshold": 0.72,
       "gramSize": 3,
       "documents": 648,
-      "candidatePairs": 481,
+      "candidatePairs": 773,
       "pairs": []
     }
   },
