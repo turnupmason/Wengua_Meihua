@@ -48,7 +48,7 @@ for(const file of files){
   const body=a.paragraphs.join('\n'),b=han(body),s=han(a.short);bodyLengths.push(b);shortLengths.push(s);
   if(b<500||b>650||s<60||s>120)err(key,'length',{body:b,short:s});
   if(a.paragraphs.length<4||a.editorialVersion!=='physical-health-cultural-v1')err(key,'scope','Incomplete cultural preview.');
-  if(/不能[^。！？；\n]{0,150}更不能/u.test(body+'\n'+a.short))err(key,'style','chain negation');
+  if(/不能[^。！？；\n]{0,150}更不能/u.test(body+'\n'+a.short)||(a.voiceVersion==='traditional-chart-plain-v3'&&/不能[^。！？；\n]{0,150}也不能/u.test(body+'\n'+a.short)))err(key,'style','chain negation');
   for(const [field,t,map] of [['body',body,first],['short',a.short,shortFirst]]){
    const x=firstClause(t);if(map.has(x))err(key,'first-clause-'+field,map.get(x));else map.set(x,key);
    if(x.startsWith(a.monthBranch+'月'))err(key,'month-opener-'+field,x);
@@ -56,7 +56,7 @@ for(const file of files){
   if(!/就医|医生|医疗|急诊|急救/u.test(body)||!/症状|表现|活动/u.test(body)||!/记录|笔记|记下|记清|写下|写清|整理|描述|说明白|说清/u.test(body))err(key,'health-observation-scope','Missing observable/medical/record language.');
   // Catch the specific topic-drift patterns identified by the user, not every possible scene.
   // These are review candidates; semantic chart-led quality still requires a different reader.
-  if(a.voiceVersion==='traditional-chart-focus-v2'){
+  if(a.voiceVersion==='traditional-chart-plain-v3'){
    const sceneWords=/(?:乐器|弹奏|外卖|网购|购物|采购清单|打卡|拼图|演奏|电梯临时|厚窗帘|打气筒|摆摊|骑自行车|合唱|填字游戏)/gu;
    const lead=[a.title,a.paragraphs[0],a.short].join('\n');
    const hits=[...new Set(lead.match(sceneWords)||[])];
@@ -84,8 +84,8 @@ for(const file of files){
    const row=receipt.articleReviews.find(x=>x.key===key);
    if(!row||row.articleSha256!==sha(a)||han(row.finding)<8)err(key,kind+'-binding','Missing or stale reader receipt');else if(kind==='author')authorCount++;else secondCount++;
   }
-  if(a.voiceVersion==='traditional-chart-focus-v2'&&authorByKey?.articleSha256===sha(a)&&secondByKey?.articleSha256===sha(a)&&authorByKey?.author!==secondByKey?.reviewer){focusReviewed++;focusCount++;}
-  if(flag('--require-complete')&&a.voiceVersion!=='traditional-chart-focus-v2')err(key,'focus-rework','New chart-led editorial review required.');
+  if(a.voiceVersion==='traditional-chart-plain-v3'&&authorByKey?.articleSha256===sha(a)&&secondByKey?.articleSha256===sha(a)&&authorByKey?.author!==secondByKey?.reviewer){focusReviewed++;focusCount++;}
+  if(flag('--require-complete')&&a.voiceVersion!=='traditional-chart-plain-v3')err(key,'focus-rework','New chart-led editorial review required.');
   const cited=line=>a.evidence.some(e=>e.path==='sources/revised/meihua-volumes-1-3.txt'&&e.lines[0]<=line&&line<=e.lines[1]);
   const requiredSources=new Set([493,495,578,655,968,...m.nodes.filter(n=>n.role!=='body_inherited').map(n=>bodySourceLines[n.trigram])]);
   for(const line of requiredSources)if(!cited(line))err(key,'required-classic-source',{line});
@@ -116,7 +116,7 @@ for(const file of files){
    a.evidence.map(e=>e.path?`- ${e.source}：${e.path} ${e.lines.join('–')} 行；${e.meaning}`:`- [${e.source}](${e.url})：${e.meaning}`).join('\n'),
    `[作者读回](../../../${dir}/reviews-monthly/${file}) · [独立读回](../../../${dir}/second-reviews-monthly/${file})`,'</details>');
  }
- out[1]+=` 按卦象主线复审 ${focusReviewed}/${src.articles.length} 篇。${focusReviewed<src.articles.length?'旧稿尚待重点重审，不作本轮定稿。':''}`;
+ out[1]+=` 按用户确认的白话重点版复审 ${focusReviewed}/${src.articles.length} 篇。${focusReviewed<src.articles.length?'旧稿尚待重点重审，不作本轮定稿。':''}`;
  coverage.push({primaryId:id,articles:src.articles.length,focusReviewed,sourcePath:dir+'/monthly/'+file,sourceSha256:createHash('sha256').update(await readFile(dir+'/monthly/'+file)).digest('hex'),previewPath:doc+'/'+file.replace('.json','.md')});
  outPages.push([file.replace('.json','.md'),out.join('\n\n')+'\n']);
 }
@@ -130,7 +130,7 @@ console.log(JSON.stringify(report,null,2));
 if(errors.length){process.exitCode=1;}else if(flag('--build')){
  await mkdir(doc,{recursive:true});await mkdir(review,{recursive:true});
  for(const [f,t] of outPages)await writeFile(doc+'/'+f,t);
- await writeFile(doc+'/README.md',['# 身体健康逐月文化预览',`已有原版双读稿 ${keys.size}/4,608 篇；卦象主线新版双读 ${focusCount}/4,608 篇。仅新版双读稿计入本轮完成数；其余为已审过但待重写的旧稿。`,'[写作与规则审计](../RULE_AUDIT.md) · [日期说明](../TIMING.md) · [逐批审计](../../review/physical-health/README.md)',...coverage.map(c=>`- 第 ${c.primaryId} 卦：${c.focusReviewed}/72 篇完成新版复审（旧版及新版共 ${c.articles} 篇），[阅读](hex-${String(c.primaryId).padStart(3,'0')}.md)`),'正文按传统象意和真实健康观察分别撰写，非医疗诊断、预后或治疗依据。'].join('\n\n')+'\n');
+ await writeFile(doc+'/README.md',['# 身体健康逐月文化预览',`已有原版双读稿 ${keys.size}/4,608 篇；白话重点新版双读 ${focusCount}/4,608 篇。仅新版双读稿计入本轮完成数；其余为已审过但待重写的旧稿。`,'[写作与规则审计](../RULE_AUDIT.md) · [日期说明](../TIMING.md) · [逐批审计](../../review/physical-health/README.md)',...coverage.map(c=>`- 第 ${c.primaryId} 卦：${c.focusReviewed}/72 篇完成新版复审（旧版及新版共 ${c.articles} 篇），[阅读](hex-${String(c.primaryId).padStart(3,'0')}.md)`),'正文按传统象意和真实健康观察分别撰写，非医疗诊断、预后或治疗依据。'].join('\n\n')+'\n');
  await writeFile(doc+'/manifest.json',JSON.stringify(report,null,2)+'\n');
  await writeFile(review+'/checks.json',JSON.stringify(report,null,2)+'\n');
 }
