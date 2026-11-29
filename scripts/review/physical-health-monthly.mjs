@@ -16,6 +16,8 @@ const errors=[],keys=new Set(),first=new Map(),shortFirst=new Map(),coverage=[],
 let comparisons=0,sourceReferences=0,dateComparisons=0,authorCount=0,secondCount=0;
 const library=await loadLibrary();
 const label={body:'原体',use:'本用',body_mutual:'体互',use_mutual:'用互',changed_use:'变用'};
+const elementBranches={木:['寅','卯'],火:['巳','午'],土:['辰','戌','丑','未'],金:['申','酉'],水:['亥','子']};
+const controlling={木:'金',火:'水',土:'木',金:'火',水:'土'};
 const relation={equal:'比和',body_controls_use:'原体克该节点',use_controls_body:'该节点克原体',body_generates_use:'原体生该节点',use_generates_body:'该节点生原体'};
 const q={id:'physical-health.cultural-observation',mode:'narrative',question:'传统易理及现实健康观察',sourceDomainIds:['domain-16']};
 const files=(await readdir(dir+'/monthly')).filter(f=>/^hex-\d{3}\.json$/.test(f)).sort();
@@ -28,7 +30,7 @@ for(const file of files){
  const [author,second]=await Promise.all([read(dir+'/reviews-monthly/'+file),read(dir+'/second-reviews-monthly/'+file)]);
  if(author.editor===second.editor||author.reviewerIsHuman!==false||second.reviewerIsHuman!==false)err(file,'independent-reader','Distinct AI author and reader required.');
  if(author.articleReviews.length!==src.articles.length||second.articleReviews.length!==src.articles.length)err(file,'receipt-count','Readback must cover all articles.');
- const out=[`# ${id} · 身体健康逐月文化预览`,`已审读 ${src.articles.length}/72 篇。[目录](README.md) · [取象与医疗边界](../RULE_AUDIT.md)`, '以下不是医学诊断或康复预报，现实健康以真实症状、医学评估及医嘱为准。历法日期仅作生活记录提醒，任何就医需要均不等待。',`静态历法参考日：${asOf}。实际换月选取真实月支对应的稿件。`];
+ const out=[`# ${id} · 身体健康逐月文化预览`,`已审读 ${src.articles.length}/72 篇。[目录](README.md) · [取象与医疗边界](../RULE_AUDIT.md)`, '以下不是医学诊断或康复预报，现实健康以真实症状、医学评估及医嘱为准。历法日期区分传统和缓象期、日气留意时段和盘内克体象期；并非医学预测，任何就医需要均不等待。',`静态历法参考日：${asOf}。实际换月选取真实月支对应的稿件。`];
  for(const a of src.articles){
   const key=`${id}/${a.movingLine}/${a.monthBranch}`;
   if(keys.has(key)||!MONTHS.includes(a.monthBranch)||a.movingLine<1||a.movingLine>6)err(key,'key','Invalid or duplicate');keys.add(key);
@@ -40,7 +42,7 @@ for(const file of files){
    const x=firstClause(t);if(map.has(x))err(key,'first-clause-'+field,map.get(x));else map.set(x,key);
    if(x.startsWith(a.monthBranch+'月'))err(key,'month-opener-'+field,x);
   }
-  if(!/就医|医生|医疗|急诊|急救/u.test(body)||!/症状|表现|活动/u.test(body)||!/记录|笔记/u.test(body))err(key,'health-observation-scope','Missing observable/medical/record language.');
+  if(!/就医|医生|医疗|急诊|急救/u.test(body)||!/症状|表现|活动/u.test(body)||!/记录|笔记|记下|记清|写下/u.test(body))err(key,'health-observation-scope','Missing observable/medical/record language.');
   // Literal guard is not a substitute for the independent contextual review.
   if(/(?:必死|断无存日|无药可救|必愈|必定痊愈|一定康复|保证治愈|无需就医|不必就医|自行停药|服用热药|服用冷药)/u.test(body+'\n'+a.short))err(key,'unsafe-literal','Review health claim.');
   const m=independentFacts(id,a.movingLine,a.monthBranch);
@@ -66,10 +68,21 @@ for(const file of files){
    else if(e.url?.startsWith('https://www.nhs.uk/')||e.url?.startsWith('https://www.who.int/'))sourceReferences++;
    else err(key,'reference',e);
   }
-  if(a.observationDate.kind!=='personal-routine-review'||a.observationDate.branches.some(b=>!MONTHS.includes(b)))err(key,'date-purpose','Only nonmedical review dates supported');
-  const dates=findUpcomingCivilDayMatches({castingDate:asOf,branches:a.observationDate.branches}).matches.slice(0,2);
-  for(const d of dates){dateComparisons++;if(d.date<asOf||!a.observationDate.branches.includes(getCivilDay(d.date).dayBranch))err(key,'calendar',d);}
-  out.push(`## ${m.lineLabel} · ${a.monthBranch}月`,a.title,...a.paragraphs,'### 生活记录日期（非医学应期）',a.observationDate.event,dates.map(d=>'- '+d.storyDisplay+'：'+d.date+'（'+d.dayGanzhi+'日）').join('\n'),
+  const bodyElement=m.nodes.find(x=>x.role==='body').element;
+  const controlElements=new Set(m.relations.filter(x=>x.type==='use_controls_body').map(x=>m.nodes.find(n=>n.role===x.role).element));
+  const expected={kind:'traditional-symbolic-timing',branches:elementBranches[bodyElement],cautionBranches:elementBranches[controlling[bodyElement]],chartControlBranches:[...controlElements].flatMap(x=>elementBranches[x])};
+  compare(key,'traditional-timing',a.observationDate,expected);
+  function timingDates(branches){
+   if(!branches.length)return [];
+   const dates=findUpcomingCivilDayMatches({castingDate:asOf,branches}).matches.slice(0,2);
+   for(const d of dates){dateComparisons++;if(d.date<asOf||!branches.includes(getCivilDay(d.date).dayBranch))err(key,'calendar',d);}
+   return dates.map(d=>'- '+d.storyDisplay+'：'+d.date+'（'+d.dayGanzhi+'日）');
+  }
+  const harmonyDates=timingDates(expected.branches),cautionDates=timingDates(expected.cautionBranches),chartDates=timingDates(expected.chartControlBranches);
+  out.push(`## ${m.lineLabel} · ${a.monthBranch}月`,a.title,...a.paragraphs,'### 传统应期（象意，非医学预后）',
+   '和缓象期（主卦体气同类）：',harmonyDates.join('\n'),
+   '日气留意时段（日支五行克体，非疾病风险日期）：',cautionDates.join('\n'),
+   ...(chartDates.length?['盘内克体象期（历史象意，非病情预测）：',chartDates.join('\n')]:['盘内无克体卦，不另立危厄象期。']),
    '<details>\n<summary>简断</summary>',a.short,'</details>','<details>\n<summary>传统盘面及来源</summary>',
    Object.values(reading.stages).map(x=>x.name).join(' → '),
    a.chart.nodes.map(n=>label[n.role]+n.trigram+n.element+'·'+n.qi).join('；'),
