@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "scope": "machine-style-scan; not independent full read or prediction validation",
-  "baseCommit": "78850142ad0f0b7e4701c203a0ed05b15485f47c",
+  "baseCommit": "5da9bf6e4be830fc162e8becc89bd3636c7f2c27",
   "articleCount": 648,
   "sourceCount": 9,
   "sources": [
@@ -32,7 +32,7 @@
     },
     {
       "path": "sources/editorial/physical-health/monthly/hex-006.json",
-      "sha256": "47aaa19663fe868e767cd3c5b031bbac3f2167a2c545b8326c90a8b90951ea99",
+      "sha256": "9ace0b567139f7bb02fb7d27e76cdd58186cd63216a73feb804ee34757d4ab7e",
       "count": 72
     },
     {
@@ -63,10 +63,10 @@
   "metrics": {
     "body": {
       "lengthRange": [
-        496,
+        494,
         631
       ],
-      "median": 542.0,
+      "median": 548.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
@@ -136,19 +136,19 @@
           "pairs": 0
         },
         "longClause16Han": {
-          "groups": 5,
-          "articles": 12,
-          "maxGroup": 3,
-          "pairs": 9
+          "groups": 9,
+          "articles": 22,
+          "maxGroup": 4,
+          "pairs": 18
         }
       },
       "styleMarkerCounts": {
-        "如果": 368,
-        "不能不宜": 412,
+        "如果": 345,
+        "不能不宜": 393,
         "现实实证": 642,
-        "证据边界": 404,
-        "安危警示": 457,
-        "先说判断": 38
+        "证据边界": 393,
+        "安危警示": 460,
+        "先说判断": 47
       },
       "byHex": [
         {
@@ -249,7 +249,7 @@
         60,
         93
       ],
-      "median": 71.0,
+      "median": 72.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
@@ -326,11 +326,11 @@
         }
       },
       "styleMarkerCounts": {
-        "证据边界": 61,
-        "现实实证": 239,
-        "安危警示": 64,
-        "先说判断": 17,
-        "不能不宜": 34,
+        "证据边界": 56,
+        "现实实证": 205,
+        "安危警示": 40,
+        "先说判断": 21,
+        "不能不宜": 27,
         "如果": 1
       },
       "byHex": [
@@ -443,11 +443,21 @@
       "longClause16Han": [
         {
           "text": "呼吸明显比平常费力须紧急医疗评估",
-          "count": 3,
+          "count": 4,
           "keys": [
+            "6/3/酉",
             "9/2/卯",
             "9/3/卯",
             "9/3/戌"
+          ]
+        },
+        {
+          "text": "严重呼吸困难或因气短无法正常讲话应立即急救",
+          "count": 3,
+          "keys": [
+            "6/4/申",
+            "6/6/未",
+            "9/4/寅"
           ]
         },
         {
@@ -468,11 +478,35 @@
           ]
         },
         {
+          "text": "疑似血尿即使少量也须紧急医疗评估",
+          "count": 2,
+          "keys": [
+            "6/3/亥",
+            "8/2/寅"
+          ]
+        },
+        {
+          "text": "真实病情及恢复时间以医学评估为准",
+          "count": 2,
+          "keys": [
+            "6/1/寅",
+            "7/1/丑"
+          ]
+        },
+        {
           "text": "突然且剧烈的腹痛或腹痛伴完全不能排便排气则立即急救",
           "count": 2,
           "keys": [
             "7/2/巳",
             "8/2/巳"
+          ]
+        },
+        {
+          "text": "肩痛持续未改善或已经影响手臂活动宜就医",
+          "count": 2,
+          "keys": [
+            "6/4/卯",
+            "8/6/未"
           ]
         },
         {
@@ -520,14 +554,14 @@
       "threshold": 0.64,
       "gramSize": 3,
       "documents": 648,
-      "candidatePairs": 7551,
+      "candidatePairs": 8304,
       "pairs": []
     },
     "short": {
       "threshold": 0.72,
       "gramSize": 3,
       "documents": 648,
-      "candidatePairs": 281,
+      "candidatePairs": 339,
       "pairs": []
     }
   },
