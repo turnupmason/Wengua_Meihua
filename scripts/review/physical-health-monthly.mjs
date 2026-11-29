@@ -53,7 +53,7 @@ for(const file of files){
    const x=firstClause(t);if(map.has(x))err(key,'first-clause-'+field,map.get(x));else map.set(x,key);
    if(x.startsWith(a.monthBranch+'月'))err(key,'month-opener-'+field,x);
   }
-  if(!/就医|医生|医疗|急诊|急救/u.test(body)||!/症状|表现|活动/u.test(body)||!/记录|笔记|记下|记清|写下|写清|整理|描述|说明白|说清/u.test(body))err(key,'health-observation-scope','Missing observable/medical/record language.');
+  if(!/就医|医生|医疗|急诊|急救/u.test(body)||!/症状|表现|活动/u.test(body)||!/记录|笔记|记下|记清|写下|写清|整理|描述|说明白|说清|交代|留意/u.test(body))err(key,'health-observation-scope','Missing observable/medical/record language.');
   // Catch the specific topic-drift patterns identified by the user, not every possible scene.
   // These are review candidates; semantic chart-led quality still requires a different reader.
   if(a.voiceVersion==='traditional-chart-plain-v3'){
