@@ -23,6 +23,12 @@ const relation={equal:'比和',body_controls_use:'原体克该节点',use_contro
 const q={id:'physical-health.cultural-observation',mode:'narrative',question:'传统易理及现实健康观察',sourceDomainIds:['domain-16']};
 const files=(await readdir(dir+'/monthly')).filter(f=>/^hex-\d{3}\.json$/.test(f)).sort();
 const outPages=[];
+// Reuse line counts from the same immutable source snapshot during one audit run.
+const sourceLineCounts=new Map();
+async function sourceLineCount(path){
+ if(!sourceLineCounts.has(path))sourceLineCounts.set(path,(await readFile(path,'utf8')).split('\n').length);
+ return sourceLineCounts.get(path);
+}
 const err=(key,check,detail)=>errors.push({key,check,detail});
 const compare=(key,check,a,b)=>{comparisons++;if(JSON.stringify(a)!==JSON.stringify(b))err(key,check,{actual:a,expected:b});};
 const firstClause=s=>s.split(/[，。；！？：]/u)[0].replace(/[^\p{Script=Han}]/gu,'');
@@ -73,7 +79,7 @@ for(const file of files){
   const requiredSources=new Set([493,495,578,655,968,...m.nodes.filter(n=>n.role!=='body_inherited').map(n=>bodySourceLines[n.trigram])]);
   for(const line of requiredSources)if(!cited(line))err(key,'required-classic-source',{line});
   for(const e of a.evidence){
-   if(e.path){const lines=(await readFile(e.path,'utf8')).split('\n');if(e.lines[0]<1||e.lines[0]>e.lines[1]||e.lines[1]>lines.length)err(key,'source-locator',e);else sourceReferences++;}
+   if(e.path){const lineCount=await sourceLineCount(e.path);if(e.lines[0]<1||e.lines[0]>e.lines[1]||e.lines[1]>lineCount)err(key,'source-locator',e);else sourceReferences++;}
    else if(e.url?.startsWith('https://www.nhs.uk/')||e.url?.startsWith('https://www.who.int/'))sourceReferences++;
    else err(key,'reference',e);
   }
