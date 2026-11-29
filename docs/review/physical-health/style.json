@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "scope": "machine-style-scan; not independent full read or prediction validation",
-  "baseCommit": "a126ba46f393035349581dd96d4681455e987ee2",
-  "articleCount": 216,
-  "sourceCount": 3,
+  "baseCommit": "4e3138084465eddd4aadbfb4c690613a1577b535",
+  "articleCount": 288,
+  "sourceCount": 4,
   "sources": [
     {
       "path": "sources/editorial/physical-health/monthly/hex-001.json",
@@ -19,6 +19,11 @@
       "path": "sources/editorial/physical-health/monthly/hex-003.json",
       "sha256": "320950f591a3f53cc74f83673b71651ddff8d1d571816dc9f571bf7556eb0979",
       "count": 72
+    },
+    {
+      "path": "sources/editorial/physical-health/monthly/hex-004.json",
+      "sha256": "fe510717484d636497315ea0939d29543e445dce89f9b6ac00a7602c8c4d9859",
+      "count": 72
     }
   ],
   "method": {
@@ -33,10 +38,10 @@
   "metrics": {
     "body": {
       "lengthRange": [
-        499,
+        498,
         631
       ],
-      "median": 548.0,
+      "median": 542.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
@@ -113,11 +118,11 @@
         }
       },
       "styleMarkerCounts": {
-        "如果": 154,
-        "不能不宜": 164,
-        "现实实证": 211,
-        "证据边界": 161,
-        "安危警示": 91,
+        "如果": 192,
+        "不能不宜": 215,
+        "现实实证": 283,
+        "证据边界": 211,
+        "安危警示": 139,
         "先说判断": 1
       },
       "byHex": [
@@ -147,6 +152,15 @@
           "explicitMonthStart": 0,
           "seasonStart": 0,
           "quotedStart": 0
+        },
+        {
+          "hex": 4,
+          "count": 72,
+          "monthStart": 0,
+          "semanticMonthStart": 0,
+          "explicitMonthStart": 0,
+          "seasonStart": 0,
+          "quotedStart": 0
         }
       ],
       "completeMonthStartLineCount": 0,
@@ -165,7 +179,7 @@
         60,
         87
       ],
-      "median": 71.0,
+      "median": 70.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
@@ -242,11 +256,11 @@
         }
       },
       "styleMarkerCounts": {
-        "证据边界": 41,
-        "现实实证": 120,
-        "安危警示": 21,
-        "先说判断": 5,
-        "不能不宜": 16,
+        "证据边界": 47,
+        "现实实证": 160,
+        "安危警示": 29,
+        "先说判断": 6,
+        "不能不宜": 22,
         "如果": 1
       },
       "byHex": [
@@ -270,6 +284,15 @@
         },
         {
           "hex": 3,
+          "count": 72,
+          "monthStart": 0,
+          "semanticMonthStart": 0,
+          "explicitMonthStart": 0,
+          "seasonStart": 0,
+          "quotedStart": 0
+        },
+        {
+          "hex": 4,
           "count": 72,
           "monthStart": 0,
           "semanticMonthStart": 0,
@@ -338,15 +361,15 @@
     "body": {
       "threshold": 0.64,
       "gramSize": 3,
-      "documents": 216,
-      "candidatePairs": 2,
+      "documents": 288,
+      "candidatePairs": 164,
       "pairs": []
     },
     "short": {
       "threshold": 0.72,
       "gramSize": 3,
-      "documents": 216,
-      "candidatePairs": 3,
+      "documents": 288,
+      "candidatePairs": 5,
       "pairs": []
     }
   },
