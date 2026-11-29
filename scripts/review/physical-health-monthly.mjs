@@ -54,6 +54,14 @@ for(const file of files){
    if(x.startsWith(a.monthBranch+'月'))err(key,'month-opener-'+field,x);
   }
   if(!/就医|医生|医疗|急诊|急救/u.test(body)||!/症状|表现|活动/u.test(body)||!/记录|笔记|记下|记清|写下|写清|整理|描述|说明白|说清/u.test(body))err(key,'health-observation-scope','Missing observable/medical/record language.');
+  // Catch the specific topic-drift patterns identified by the user, not every possible scene.
+  // These are review candidates; semantic chart-led quality still requires a different reader.
+  if(a.voiceVersion==='traditional-chart-focus-v2'){
+   const sceneWords=/(?:乐器|弹奏|外卖|网购|购物|采购清单|打卡|拼图|演奏|电梯临时|厚窗帘|打气筒|摆摊|骑自行车|合唱|填字游戏)/gu;
+   const lead=[a.title,a.paragraphs[0],a.short].join('\n');
+   const hits=[...new Set(lead.match(sceneWords)||[])];
+   if(hits.length)err(key,'focus-scene-candidate',{hits,detail:'Check whether a scenario has replaced actual chart synthesis.'});
+  }
   // Literal guard is not a substitute for the independent contextual review.
   if(/(?:必死|断无存日|无药可救|必愈|必定痊愈|一定康复|保证治愈|无需就医|不必就医|自行停药|服用热药|服用冷药)/u.test(body+'\n'+a.short))err(key,'unsafe-literal','Review health claim.');
   const m=independentFacts(id,a.movingLine,a.monthBranch);
@@ -83,7 +91,7 @@ for(const file of files){
   for(const line of requiredSources)if(!cited(line))err(key,'required-classic-source',{line});
   for(const e of a.evidence){
    if(e.path){const lineCount=await sourceLineCount(e.path);if(e.lines[0]<1||e.lines[0]>e.lines[1]||e.lines[1]>lineCount)err(key,'source-locator',e);else sourceReferences++;}
-   else if(e.url?.startsWith('https://www.nhs.uk/')||e.url?.startsWith('https://www.who.int/'))sourceReferences++;
+   else if(e.url?.startsWith('https://www.nhs.uk/')||e.url?.startsWith('https://www.who.int/')||e.url?.startsWith('https://www.niddk.nih.gov/health-information/'))sourceReferences++;
    else err(key,'reference',e);
   }
   const bodyElement=m.nodes.find(x=>x.role==='body').element;

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "scope": "machine-style-scan; not independent full read or prediction validation",
-  "baseCommit": "f1db16895243a3bef9829c67bfef50d9a3d03534",
+  "baseCommit": "83456eba1a089c86e399fcc9ca7e585a9fd6c7e0",
   "articleCount": 648,
   "sourceCount": 9,
   "sources": [
@@ -42,7 +42,7 @@
     },
     {
       "path": "sources/editorial/physical-health/monthly/hex-008.json",
-      "sha256": "aced3c032fbd46436e0b7c8bcabd888417f5fba4d2624bac776fb237aa9a5eb6",
+      "sha256": "253b8e48998edd8a20e8c18d21aeaf0b88142317c3c1918d0b0651a54488f87f",
       "count": 72
     },
     {
@@ -66,7 +66,7 @@
         498,
         631
       ],
-      "median": 532.0,
+      "median": 534.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
@@ -130,25 +130,25 @@
           "pairs": 0
         },
         "longSentence24Han": {
-          "groups": 0,
-          "articles": 0,
-          "maxGroup": 0,
-          "pairs": 0
+          "groups": 1,
+          "articles": 2,
+          "maxGroup": 2,
+          "pairs": 1
         },
         "longClause16Han": {
-          "groups": 2,
-          "articles": 5,
+          "groups": 5,
+          "articles": 12,
           "maxGroup": 3,
-          "pairs": 4
+          "pairs": 9
         }
       },
       "styleMarkerCounts": {
-        "如果": 414,
-        "不能不宜": 464,
+        "如果": 371,
+        "不能不宜": 475,
         "现实实证": 643,
-        "证据边界": 432,
-        "安危警示": 411,
-        "先说判断": 8
+        "证据边界": 448,
+        "安危警示": 419,
+        "先说判断": 19
       },
       "byHex": [
         {
@@ -247,9 +247,9 @@
     "short": {
       "lengthRange": [
         60,
-        88
+        90
       ],
-      "median": 67.0,
+      "median": 69.0,
       "monthStartCount": 2,
       "monthStartPct": 0.31,
       "semanticMonthStartCount": 2,
@@ -326,11 +326,11 @@
         }
       },
       "styleMarkerCounts": {
-        "证据边界": 64,
-        "现实实证": 335,
-        "安危警示": 104,
-        "先说判断": 8,
-        "不能不宜": 46,
+        "证据边界": 74,
+        "现实实证": 305,
+        "安危警示": 90,
+        "先说判断": 9,
+        "不能不宜": 42,
         "如果": 1
       },
       "byHex": [
@@ -439,7 +439,16 @@
       "monthNormalizedFirst12Han": [],
       "crossPunctuationFirst12Han": [],
       "crossPunctuationMonthNormalizedFirst12Han": [],
-      "longSentence24Han": [],
+      "longSentence24Han": [
+        {
+          "text": "突然且剧烈的腹痛突然完全不能排尿或腹痛伴完全不能排便排气等应立即急救",
+          "count": 2,
+          "keys": [
+            "8/2/子",
+            "8/2/辰"
+          ]
+        }
+      ],
       "longClause16Han": [
         {
           "text": "呼吸明显比平常费力须紧急医疗评估",
@@ -448,6 +457,31 @@
             "9/2/卯",
             "9/2/未",
             "9/2/辰"
+          ]
+        },
+        {
+          "text": "已有腹痛突然显著加重须紧急医疗评估",
+          "count": 3,
+          "keys": [
+            "8/3/丑",
+            "8/3/巳",
+            "8/3/辰"
+          ]
+        },
+        {
+          "text": "头部受伤后出血或呼吸困难等立即急诊",
+          "count": 2,
+          "keys": [
+            "8/2/亥",
+            "8/2/巳"
+          ]
+        },
+        {
+          "text": "突然严重或迅速加重须紧急医疗评估",
+          "count": 2,
+          "keys": [
+            "8/2/丑",
+            "8/2/未"
           ]
         },
         {
@@ -495,14 +529,14 @@
       "threshold": 0.64,
       "gramSize": 3,
       "documents": 648,
-      "candidatePairs": 7757,
+      "candidatePairs": 6927,
       "pairs": []
     },
     "short": {
       "threshold": 0.72,
       "gramSize": 3,
       "documents": 648,
-      "candidatePairs": 380,
+      "candidatePairs": 210,
       "pairs": []
     }
   },
