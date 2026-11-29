@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "scope": "machine-style-scan; not independent full read or prediction validation",
-  "baseCommit": "953dfc212f4e08066469932dd4758a761dcfaaf3",
+  "baseCommit": "f1db16895243a3bef9829c67bfef50d9a3d03534",
   "articleCount": 648,
   "sourceCount": 9,
   "sources": [
@@ -47,7 +47,7 @@
     },
     {
       "path": "sources/editorial/physical-health/monthly/hex-009.json",
-      "sha256": "7caa983036102c8e2f6b2a88f44eda563745e7dea8c53065e9235e4df82ca7f4",
+      "sha256": "a92772a13d22258ff9bb526c125f3012e611ace34a2d01bd907ee156079b4a40",
       "count": 72
     }
   ],
@@ -66,7 +66,7 @@
         498,
         631
       ],
-      "median": 530.0,
+      "median": 532.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
@@ -136,19 +136,19 @@
           "pairs": 0
         },
         "longClause16Han": {
-          "groups": 0,
-          "articles": 0,
-          "maxGroup": 0,
-          "pairs": 0
+          "groups": 2,
+          "articles": 5,
+          "maxGroup": 3,
+          "pairs": 4
         }
       },
       "styleMarkerCounts": {
-        "如果": 458,
-        "不能不宜": 459,
+        "如果": 414,
+        "不能不宜": 464,
         "现实实证": 643,
-        "证据边界": 422,
-        "安危警示": 416,
-        "先说判断": 3
+        "证据边界": 432,
+        "安危警示": 411,
+        "先说判断": 8
       },
       "byHex": [
         {
@@ -247,15 +247,15 @@
     "short": {
       "lengthRange": [
         60,
-        87
+        88
       ],
-      "median": 66.0,
-      "monthStartCount": 0,
-      "monthStartPct": 0.0,
-      "semanticMonthStartCount": 0,
-      "semanticMonthStartPct": 0.0,
+      "median": 67.0,
+      "monthStartCount": 2,
+      "monthStartPct": 0.31,
+      "semanticMonthStartCount": 2,
+      "semanticMonthStartPct": 0.31,
       "explicitMonthStartCount": 0,
-      "seasonStartCount": 0,
+      "seasonStartCount": 3,
       "quoteStartCount": 0,
       "groupMetrics": {
         "exactText": {
@@ -326,11 +326,11 @@
         }
       },
       "styleMarkerCounts": {
-        "证据边界": 60,
-        "现实实证": 357,
-        "安危警示": 120,
-        "先说判断": 6,
-        "不能不宜": 49,
+        "证据边界": 64,
+        "现实实证": 335,
+        "安危警示": 104,
+        "先说判断": 8,
+        "不能不宜": 46,
         "如果": 1
       },
       "byHex": [
@@ -409,10 +409,10 @@
         {
           "hex": 9,
           "count": 72,
-          "monthStart": 0,
-          "semanticMonthStart": 0,
+          "monthStart": 2,
+          "semanticMonthStart": 2,
           "explicitMonthStart": 0,
-          "seasonStart": 0,
+          "seasonStart": 3,
           "quotedStart": 0
         }
       ],
@@ -440,7 +440,25 @@
       "crossPunctuationFirst12Han": [],
       "crossPunctuationMonthNormalizedFirst12Han": [],
       "longSentence24Han": [],
-      "longClause16Han": []
+      "longClause16Han": [
+        {
+          "text": "呼吸明显比平常费力须紧急医疗评估",
+          "count": 3,
+          "keys": [
+            "9/2/卯",
+            "9/2/未",
+            "9/2/辰"
+          ]
+        },
+        {
+          "text": "突然极剧烈头痛或严重呼吸困难立即急救",
+          "count": 2,
+          "keys": [
+            "9/1/丑",
+            "9/6/寅"
+          ]
+        }
+      ]
     },
     "short": {
       "exactText": [],
@@ -477,14 +495,14 @@
       "threshold": 0.64,
       "gramSize": 3,
       "documents": 648,
-      "candidatePairs": 9050,
+      "candidatePairs": 7757,
       "pairs": []
     },
     "short": {
       "threshold": 0.72,
       "gramSize": 3,
       "documents": 648,
-      "candidatePairs": 531,
+      "candidatePairs": 380,
       "pairs": []
     }
   },

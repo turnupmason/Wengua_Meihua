@@ -7,6 +7,7 @@ import {independentFacts,MONTHS} from './monthly-lib.mjs';
 
 const args=process.argv.slice(2);
 const arg=name=>{const i=args.indexOf(name);return i<0?undefined:args[i+1];};
+const focusRework=args.includes('--focus-rework');
 const mode=args[0],primary=Number(arg('--primary')),lines=arg('--lines')?.split(',').map(Number);
 const dir=resolve(arg('--dir')||'.'),prefix=arg('--author-prefix');
 if(!['drafts','reviews'].includes(mode)||!Number.isInteger(primary)||primary<1||primary>64||!lines?.length||lines.some(n=>!Number.isInteger(n)||n<1||n>6)||new Set(lines).size!==lines.length) {
@@ -41,7 +42,7 @@ if(mode==='drafts'){
    const b=han(paragraphs.join('\n')),s=han(short);
    if(!title||paragraphs.length<4||b<500||b>650||s<60||s>120||han(finding)<8||!Array.isArray(evidence)||evidence.length<6)throw Error(JSON.stringify({line,monthBranch,b,s,reason:'invalid manuscript or author readback'}));
    const f=independentFacts(primary,line,monthBranch),element=f.nodes.find(n=>n.role==='body').element,control=new Set(f.relations.filter(r=>r.type==='use_controls_body').map(r=>f.nodes.find(n=>n.role===r.role).element));
-   const a={movingLine:line,monthBranch,title,short,paragraphs,chart:{stageIds:f.stageIds,nodes:f.nodes.filter(n=>n.role!=='body_inherited'),relations:f.relations},observationDate:{kind:'traditional-symbolic-timing',branches:branches[element],cautionBranches:branches[controlling[element]],chartControlBranches:[...control].flatMap(e=>branches[e])},evidence,editorialVersion:'physical-health-cultural-v1',voiceVersion:'consultative-plain-v1'};
+   const a={movingLine:line,monthBranch,title,short,paragraphs,chart:{stageIds:f.stageIds,nodes:f.nodes.filter(n=>n.role!=='body_inherited'),relations:f.relations},observationDate:{kind:'traditional-symbolic-timing',branches:branches[element],cautionBranches:branches[controlling[element]],chartControlBranches:[...control].flatMap(e=>branches[e])},evidence,editorialVersion:'physical-health-cultural-v1',voiceVersion:focusRework?'traditional-chart-focus-v2':'consultative-plain-v1'};
    articles.push(a);receipts.push({key:key(a),articleSha256:sha(a),finding,author:prefix+line});
   }
   source.articles=source.articles.filter(a=>a.movingLine!==line).concat(articles).sort(order);

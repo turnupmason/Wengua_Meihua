@@ -13,7 +13,7 @@ getCivilDay(asOf);
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex'),han=s=>(s.match(/\p{Script=Han}/gu)||[]).length;
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
 const errors=[],keys=new Set(),first=new Map(),shortFirst=new Map(),coverage=[],bodyLengths=[],shortLengths=[];
-let comparisons=0,sourceReferences=0,dateComparisons=0,authorCount=0,secondCount=0;
+let comparisons=0,sourceReferences=0,dateComparisons=0,authorCount=0,secondCount=0,focusCount=0;
 const library=await loadLibrary();
 const label={body:'原体',use:'本用',body_mutual:'体互',use_mutual:'用互',changed_use:'变用'};
 const elementBranches={木:['寅','卯'],火:['巳','午'],土:['辰','戌','丑','未'],金:['申','酉'],水:['亥','子']};
@@ -40,6 +40,7 @@ for(const file of files){
  const byLine=new Map();
  for(const a of src.articles){if(!byLine.has(a.movingLine))byLine.set(a.movingLine,new Set());byLine.get(a.movingLine).add(a.monthBranch);}
  for(const [line,months] of byLine)if(months.size!==12||MONTHS.some(m=>!months.has(m)))err(file,'complete-moving-line',{line,months:[...months]});
+ let focusReviewed=0;
  const out=[`# ${id} · 身体健康逐月文化预览`,`已审读 ${src.articles.length}/72 篇。[目录](README.md) · [取象与医疗边界](../RULE_AUDIT.md)`, '以下不是医学诊断或康复预报，现实健康以真实症状、医学评估及医嘱为准。历法日期区分传统和缓象期、日气留意时段和盘内克体象期；并非医学预测，任何就医需要均不等待。',`静态历法参考日：${asOf}。实际换月选取真实月支对应的稿件。`];
  for(const a of src.articles){
   const key=`${id}/${a.movingLine}/${a.monthBranch}`;
@@ -75,6 +76,8 @@ for(const file of files){
    const row=receipt.articleReviews.find(x=>x.key===key);
    if(!row||row.articleSha256!==sha(a)||han(row.finding)<8)err(key,kind+'-binding','Missing or stale reader receipt');else if(kind==='author')authorCount++;else secondCount++;
   }
+  if(a.voiceVersion==='traditional-chart-focus-v2'&&authorByKey?.articleSha256===sha(a)&&secondByKey?.articleSha256===sha(a)&&authorByKey?.author!==secondByKey?.reviewer){focusReviewed++;focusCount++;}
+  if(flag('--require-complete')&&a.voiceVersion!=='traditional-chart-focus-v2')err(key,'focus-rework','New chart-led editorial review required.');
   const cited=line=>a.evidence.some(e=>e.path==='sources/revised/meihua-volumes-1-3.txt'&&e.lines[0]<=line&&line<=e.lines[1]);
   const requiredSources=new Set([493,495,578,655,968,...m.nodes.filter(n=>n.role!=='body_inherited').map(n=>bodySourceLines[n.trigram])]);
   for(const line of requiredSources)if(!cited(line))err(key,'required-classic-source',{line});
@@ -105,7 +108,8 @@ for(const file of files){
    a.evidence.map(e=>e.path?`- ${e.source}：${e.path} ${e.lines.join('–')} 行；${e.meaning}`:`- [${e.source}](${e.url})：${e.meaning}`).join('\n'),
    `[作者读回](../../../${dir}/reviews-monthly/${file}) · [独立读回](../../../${dir}/second-reviews-monthly/${file})`,'</details>');
  }
- coverage.push({primaryId:id,articles:src.articles.length,sourcePath:dir+'/monthly/'+file,sourceSha256:createHash('sha256').update(await readFile(dir+'/monthly/'+file)).digest('hex'),previewPath:doc+'/'+file.replace('.json','.md')});
+ out[1]+=` 按卦象主线复审 ${focusReviewed}/${src.articles.length} 篇。${focusReviewed<src.articles.length?'旧稿尚待重点重审，不作本轮定稿。':''}`;
+ coverage.push({primaryId:id,articles:src.articles.length,focusReviewed,sourcePath:dir+'/monthly/'+file,sourceSha256:createHash('sha256').update(await readFile(dir+'/monthly/'+file)).digest('hex'),previewPath:doc+'/'+file.replace('.json','.md')});
  outPages.push([file.replace('.json','.md'),out.join('\n\n')+'\n']);
 }
 if(flag('--require-complete')){
@@ -113,12 +117,12 @@ if(flag('--require-complete')){
  for(let id=1;id<=64;id++)if(!ids.has(id)||coverage.find(x=>x.primaryId===id)?.articles!==72)err(String(id),'complete-corpus','Every hexagram needs all 72 independently reviewed entries');
  if(keys.size!==4608||ids.size!==64)err('corpus','complete-count',{articles:keys.size,hexagrams:ids.size});
 }
-const report={schemaVersion:'1.0.0',status:errors.length?'failed':'passed',scope:'Cultural chart and observation manuscript audit; not medical accuracy, diagnosis or prediction validation.',articleCount:keys.size,targetArticles:4608,authorReadback:authorCount,secondReadback:secondCount,chartComparisons:comparisons,sourceReferences,calendarComparisons:dateComparisons,referenceDate:asOf,bodyHanRange:[Math.min(...bodyLengths),Math.max(...bodyLengths)],shortHanRange:[Math.min(...shortLengths),Math.max(...shortLengths)],coverage,errors};
+const report={schemaVersion:'1.0.0',status:errors.length?'failed':'passed',scope:'Cultural chart and observation manuscript audit; not medical accuracy, diagnosis or prediction validation.',articleCount:keys.size,targetArticles:4608,authorReadback:authorCount,secondReadback:secondCount,chartFocusReviewed:focusCount,chartComparisons:comparisons,sourceReferences,calendarComparisons:dateComparisons,referenceDate:asOf,bodyHanRange:[Math.min(...bodyLengths),Math.max(...bodyLengths)],shortHanRange:[Math.min(...shortLengths),Math.max(...shortLengths)],coverage,errors};
 console.log(JSON.stringify(report,null,2));
 if(errors.length){process.exitCode=1;}else if(flag('--build')){
  await mkdir(doc,{recursive:true});await mkdir(review,{recursive:true});
  for(const [f,t] of outPages)await writeFile(doc+'/'+f,t);
- await writeFile(doc+'/README.md',['# 身体健康逐月文化预览',`完成 ${keys.size}/4,608 篇；尚余 ${4608-keys.size} 篇。仅已双读审定的稿件进入目录。`,'[写作与规则审计](../RULE_AUDIT.md) · [日期说明](../TIMING.md) · [逐批审计](../../review/physical-health/README.md)',...coverage.map(c=>`- 第 ${c.primaryId} 卦：${c.articles}/72 篇，[阅读](hex-${String(c.primaryId).padStart(3,'0')}.md)`),'正文按传统象意和真实健康观察分别撰写，非医疗诊断、预后或治疗依据。'].join('\n\n')+'\n');
+ await writeFile(doc+'/README.md',['# 身体健康逐月文化预览',`已有原版双读稿 ${keys.size}/4,608 篇；卦象主线新版双读 ${focusCount}/4,608 篇。仅新版双读稿计入本轮完成数；其余为已审过但待重写的旧稿。`,'[写作与规则审计](../RULE_AUDIT.md) · [日期说明](../TIMING.md) · [逐批审计](../../review/physical-health/README.md)',...coverage.map(c=>`- 第 ${c.primaryId} 卦：${c.focusReviewed}/72 篇完成新版复审（旧版及新版共 ${c.articles} 篇），[阅读](hex-${String(c.primaryId).padStart(3,'0')}.md)`),'正文按传统象意和真实健康观察分别撰写，非医疗诊断、预后或治疗依据。'].join('\n\n')+'\n');
  await writeFile(doc+'/manifest.json',JSON.stringify(report,null,2)+'\n');
  await writeFile(review+'/checks.json',JSON.stringify(report,null,2)+'\n');
 }
