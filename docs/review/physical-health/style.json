@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.0.0",
   "scope": "machine-style-scan; not independent full read or prediction validation",
-  "baseCommit": "d59c8bee6c138de6900f7891736b895e7a723c74",
-  "articleCount": 12,
+  "baseCommit": "af3ed7aa5f4c956b2b5adcf6acfaa2ec11b1e61e",
+  "articleCount": 72,
   "sourceCount": 1,
   "sources": [
     {
       "path": "sources/editorial/physical-health/monthly/hex-001.json",
-      "sha256": "be0dd91613280cedf93fbcd1b48abfb5eb4e57a55fc38f9633c5562e86a02ef1",
-      "count": 12
+      "sha256": "d3abcfaae76854c0673ed5aa38ac09141745015de938a1290c9e5a274af7faa1",
+      "count": 72
     }
   ],
   "method": {
@@ -23,10 +23,10 @@
   "metrics": {
     "body": {
       "lengthRange": [
-        592,
-        630
+        525,
+        631
       ],
-      "median": 609.5,
+      "median": 568.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
@@ -103,16 +103,17 @@
         }
       },
       "styleMarkerCounts": {
-        "如果": 12,
-        "不能不宜": 12,
-        "现实实证": 11,
-        "证据边界": 9,
-        "安危警示": 3
+        "如果": 60,
+        "不能不宜": 56,
+        "现实实证": 70,
+        "证据边界": 59,
+        "安危警示": 21,
+        "先说判断": 1
       },
       "byHex": [
         {
           "hex": 1,
-          "count": 12,
+          "count": 72,
           "monthStart": 0,
           "semanticMonthStart": 0,
           "explicitMonthStart": 0,
@@ -134,9 +135,9 @@
     "short": {
       "lengthRange": [
         61,
-        71
+        87
       ],
-      "median": 65.5,
+      "median": 74.0,
       "monthStartCount": 0,
       "monthStartPct": 0.0,
       "semanticMonthStartCount": 0,
@@ -213,14 +214,16 @@
         }
       },
       "styleMarkerCounts": {
-        "证据边界": 3,
-        "现实实证": 5,
-        "安危警示": 1
+        "证据边界": 20,
+        "现实实证": 31,
+        "安危警示": 3,
+        "先说判断": 1,
+        "不能不宜": 7
       },
       "byHex": [
         {
           "hex": 1,
-          "count": 12,
+          "count": 72,
           "monthStart": 0,
           "semanticMonthStart": 0,
           "explicitMonthStart": 0,
@@ -288,14 +291,14 @@
     "body": {
       "threshold": 0.64,
       "gramSize": 3,
-      "documents": 12,
+      "documents": 72,
       "candidatePairs": 0,
       "pairs": []
     },
     "short": {
       "threshold": 0.72,
       "gramSize": 3,
-      "documents": 12,
+      "documents": 72,
       "candidatePairs": 0,
       "pairs": []
     }
