@@ -70,6 +70,8 @@
 
 ## 五、Supabase（账号与解锁次数）【你】
 
+**进度（2026-11-30 核对）**：第 1、2、4、5 项已完成，五张表都在。第 3 项登录方式已设好：Email、Google（Web 与 iOS 两个 Client ID 用逗号分隔，Skip nonce checks 已开）、Apple（Client IDs `com.wengualabs.wengua`）均已打开，游客登录已开。还剩：第 6 项部署三个后台函数（等 RevenueCat 的 Secret key），以及上线前调高发信上限。暂不开 captcha：App 的游客登录没接人机验证，开了会登录失败。
+
 1. 注册 <https://supabase.com>，新建 Project，区域选 **East US**。
    - Project Settings → API：记下 **Project URL** 和 **anon public key**。
 2. **建表**：SQL Editor 里粘贴并运行 [`apps/mobile/supabase/migrations/20261117000000_credits.sql`](../apps/mobile/supabase/migrations/20261117000000_credits.sql)。
