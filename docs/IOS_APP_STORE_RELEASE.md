@@ -35,6 +35,8 @@
 
 ## 二、App ID 与商店里的 App【你】
 
+**进度（2026-12-01）**：团队 Wengua Labs LLC，Team ID `MQCLK7GGD2`（Xcode 签名选这个团队）。App ID 已登记：Description `Wengua`，Bundle ID `com.wengualabs.wengua`（Explicit），已开 Sign In with Apple。Sign in with Apple 提示里的 Service ID、Key、Email Sources 是网页版 Apple 登录和隐藏邮箱转发才要，App 原生登录暂不需要。
+
 1. [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list) → Identifiers → **+** → App IDs → App。
    - Bundle ID 填 `com.wengualabs.wengua`（2026-11-28 定，代码里已用这个；**第一次上传后不能再改**）。
    - Capabilities 勾上 **Sign In with Apple**（In-App Purchase 默认就有）。
