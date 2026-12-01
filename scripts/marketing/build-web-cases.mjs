@@ -1,7 +1,7 @@
 // 网页「关于我们」的网上卦例对照（2026-12-01）。读 docs/marketing/cases/*.json 收集的公开卦例（原帖自述结果），
 // 按同一盘（本卦、动爻、月令）取本馆最新断语的结论、标题与首段，写到 apps/mobile/src/data/webCases.json。
-// 最新断语在 docs/<问项>/monthly-preview/hex-NNN.md（逐月长稿）。有 monthly-preview 的问项才算写好（用户 2026-12-01）；
-// 该问项没有逐月稿、或该盘尚未写到的例子不收，不拿旧稿顶替。
+// 最新断语在 docs/<问项>/monthly-preview/hex-NNN.md（逐月长稿）。该问项没有逐月稿、或该盘尚未写到的，
+// 暂用构建数据里的现行断语（用户 2026-12-01：大差不差，逐月稿写好后重跑本脚本即可更新）。
 // 大方向（用户 2026-12-01）：网上反馈难免不全，结论与结果部分一致也算大方向判对。
 // 只收梅花起卦的例子（六爻摇卦不收），本馆没有对应问项的不收。网上原断只留短摘，附出处链接。
 //   node scripts/marketing/build-web-cases.mjs
@@ -20,9 +20,15 @@ const DOMAIN = {exam:'考试', 'interview-pass':'求职', 'promotion-pay':'晋�
 const TIER = {favourable:'F', conditional:'C', difficult:'D', stable:'F', watch:'C', strained:'D', switch:'F', prepare:'C', stay:'D'};
 const LABEL = {
  exam:{F:'能过', D:'过不了'}, 'interview-pass':{F:'能过', D:'过不了'}, 'promotion-pay':{F:'能升', D:'升不了'}, 'workplace-probation':{F:'能转正', D:'转不了'},
- 'workplace-stability':{F:'稳', C:'有隐患', D:'风险大'}, 'job-change':{F:'可以换', C:'可取，先准备', D:'宜留现职'},
+ 'workplace-stability':{F:'稳', C:'有隐患', D:'风险大'}, 'job-change':{F:'可以换', C:'可取，先准备再办', D:'宜留现职'},
+ 'confession-decision':{F:'可适度表达好感', C:'可接近，表达看分寸', D:'宜暂缓表白'},
+ 'new-relationship-opportunity':{F:'近期有机会', C:'有机会，要看条件', D:'近期难有'},
+ 'relationship-reconciliation':{F:'能复合', C:'有条件复合', D:'难复合'},
+ 'relationship-establishment':{F:'能确定', C:'有条件', D:'定不下来'},
 };
 const label = (item, t) => LABEL[item]?.[t] ?? {F:'能成', C:'有条件', D:'难成'}[t];
+// 逐例裁定（读全文后核定），覆盖按档位自动算的对错。
+const verdictOf = (id, auto) => REASONS[id]?.match ?? auto;
 const WANT = {positive:'F', partial:'C', negative:'D'};
 const match = (ours, want) => ours === want || ours === 'C' || want === 'C' ? 'same' : 'opposite';
 const clip = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return [...s].length > n ? [...s].slice(0, n).join('') + '……' : s; };
@@ -60,7 +66,8 @@ async function preview(item, id, label, month) {
 
 const cases = [], skipped = [];
 let fromPreview = 0;
-for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('.json')).sort())
+const REASONS = JSON.parse(await readFile('docs/marketing/cases/wrong-reasons.json', 'utf8'));
+for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('.json') && n !== 'wrong-reasons.json').sort())
  for (const c of JSON.parse(await readFile(`docs/marketing/cases/${f}`, 'utf8'))) {
   if (!c.source || !c.question) { skipped.push([c.id, 'no-source']); continue; }
   if (c.castingMethod === 'liuyao') { skipped.push([c.id, 'liuyao']); continue; }
@@ -69,19 +76,21 @@ for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('
   const s = await shard(item, id), row = s.rows[s.monthSlots[`${line}:${c.monthBranch}`]];
   if (!row) { skipped.push([c.id, 'no-reading']); continue; }
   const pv = await preview(item, id, row.facts.movingLine.label, c.monthBranch);
-  if (!pv) { skipped.push([c.id, `no-monthly-reading:${item}`]); continue; }
-  fromPreview++;
+  if (pv) fromPreview++;
   const ours = pv?.tier ?? TIER[row.decision.outcomeCode], want = WANT[c.outcomeType];
   cases.push({
    id: c.id, domain: DOMAIN[item], question: clip(c.question, 60), date: clip(c.date, 40),
    chart: `${row.facts.stages.map(x => x.name).join(' → ')}`, line: row.facts.movingLine.label, month: c.monthBranch,
    source: c.source, author: clip(c.author, 40), theirs: clip(c.originalVerdict, 40), outcome: clip(c.outcome, 70), outcomeType: c.outcomeType,
    ourQuestion: QUESTION[item], ourVerdict: label(item, ours), ourTier: ours, ourTitle: pv?.title ?? row.copy.title, ourShort: pv ? clip(pv.short, 200) : row.copy.short.text, latest: !!pv, verdictText: pv?.verdict,
-   match: match(ours, want), exactQuestion: !['admission', 'job-search', 'probation-intern'].includes(c.questionType),
+   match: verdictOf(c.id, match(ours, want)), ...(verdictOf(c.id, match(ours, want)) === 'opposite' ? {wrongKind: REASONS[c.id]?.kind, wrongReason: REASONS[c.id]?.reason} : REASONS[c.id]?.reason ? {rightReason: REASONS[c.id].reason} : {}), exactQuestion: !['admission', 'job-search', 'probation-intern'].includes(c.questionType),
   });
  }
+const missing = cases.filter(c => c.match === 'opposite' && !c.wrongReason).map(c => c.id);
+if (missing.length) throw new Error(`断错例缺原因，请在 docs/marketing/cases/wrong-reasons.json 补上：${missing.join(', ')}`);
 const count = k => cases.filter(c => c.match === k).length;
-const out = {builtAt: new Date().toISOString().slice(0, 10), total: cases.length, same: count('same'), opposite: count('opposite'), cases};
+const kinds = k => cases.filter(c => c.wrongKind === k).length;
+const out = {builtAt: new Date().toISOString().slice(0, 10), total: cases.length, same: count('same'), opposite: count('opposite'), miss: kinds('miss'), mismatch: kinds('mismatch'), external: kinds('external'), cases};
 await mkdir('apps/mobile/src/data', {recursive: true});
 await writeFile('apps/mobile/src/data/webCases.json', JSON.stringify(out, null, 1) + '\n');
-console.log(JSON.stringify({total: out.total, same: out.same, opposite: out.opposite, fromPreview, skipped}));
+console.log(JSON.stringify({total: out.total, same: out.same, opposite: out.opposite, miss: out.miss, mismatch: out.mismatch, external: out.external, fromPreview, skipped}));

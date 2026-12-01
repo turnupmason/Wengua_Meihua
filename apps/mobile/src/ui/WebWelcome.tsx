@@ -53,10 +53,25 @@ interface WebCase {
   source: string; author: string; theirs: string; outcome: string; outcomeType: 'positive' | 'partial' | 'negative';
   ourQuestion: string; ourVerdict: string; ourTier: 'F' | 'C' | 'D'; ourTitle: string; ourShort: string;
   match: 'same' | 'opposite'; exactQuestion: boolean; latest?: boolean;
+  wrongKind?: 'miss' | 'mismatch' | 'external'; wrongReason?: string; rightReason?: string;
 }
-interface WebCases { builtAt: string; total: number; same: number; opposite: number; cases: WebCase[] }
-const MATCH = { same: '大方向一致', opposite: '与结果相反' } as const;
+interface WebCases { builtAt: string; total: number; same: number; opposite: number; miss: number; mismatch: number; external: number; cases: WebCase[] }
+const MATCH = { same: '断对了', opposite: '断错了' } as const;
+const WRONG = { miss: '本馆断错', mismatch: '问事或结果对不上', external: '盘外因素' } as const;
 const OUTCOME = { positive: '成了', partial: '部分应验', negative: '没成' } as const;
+
+/** 「79 例网上卦例，断对 62 例、断错 17 例。」 for the welcome page. */
+function CaseTally() {
+  const [t, setT] = useState<{ total: number; same: number; opposite: number } | null>(null);
+  useEffect(() => {
+    let live = true;
+    void import('../data/webCases.json').then((m) => live && setT(m.default as WebCases));
+    return () => {
+      live = false;
+    };
+  }, []);
+  return t ? <>我们收集的 {t.total} 例网上卦例：本馆断对 {t.same} 例，断错 {t.opposite} 例，</> : <>我们收集的几十例网上卦例与本馆断语的对照，</>;
+}
 
 /** 网上卦例对照 (scripts/marketing/build-web-cases.mjs → data/webCases.json, loaded on demand). */
 function OnlineCases() {
@@ -71,15 +86,15 @@ function OnlineCases() {
     };
   }, []);
   if (!data) return <p className="sec-lead">载入中……</p>;
-  const domains = ['全部', ...Array.from(new Set(data.cases.map((c) => c.domain)))];
-  const list = data.cases.filter((c) => domain === '全部' || c.domain === domain);
+  const domains = ['全部', '只看断错的', ...Array.from(new Set(data.cases.map((c) => c.domain)))];
+  const list = data.cases.filter((c) => domain === '全部' || (domain === '只看断错的' ? c.match === 'opposite' : c.domain === domain));
   const shown = all ? list : list.slice(0, 6);
   return (
     <>
       <div className="tally">
         <div><b>{data.total}</b><span>例公开卦例，都有当事人自述的结果</span></div>
-        <div className="same"><b>{data.same}</b><span>例本馆结论与结果大方向一致</span></div>
-        <div className="opp"><b>{data.opposite}</b><span>例与结果相反，照样列出</span></div>
+        <div className="same"><b>{data.same}</b><span>例断对了（大方向与结果一致）</span></div>
+        <div className="opp"><b>{data.opposite}</b><span>例断错了，照样列出：本馆断错 {data.miss} 例，问事或结果对不上 {data.mismatch} 例，盘外因素 {data.external} 例</span></div>
       </div>
       <div className="filters" role="tablist" aria-label="按领域筛选">
         {domains.map((d) => (
@@ -93,7 +108,7 @@ function OnlineCases() {
           <article key={c.id} className={`ocase ${c.match}`}>
             <header>
               <span className="dom">{c.domain}</span>
-              <span className={`badge ${c.match}`}>{MATCH[c.match]}</span>
+              <span className={`badge ${c.match}`}>{c.wrongKind ? `断错了 · ${WRONG[c.wrongKind]}` : MATCH[c.match]}</span>
             </header>
             <h3>{c.question}</h3>
             <p className="chart">{c.chart} · {c.line}动 · {c.month}月</p>
@@ -108,12 +123,25 @@ function OnlineCases() {
                 <p className="ttl">{c.ourTitle}</p>
                 <p>{c.ourShort}</p>
                 {!c.exactQuestion && <p className="note">按本馆最接近的一问：{c.ourQuestion}</p>}
+                {c.latest === false && <p className="note">这一问的逐月新稿还在写，暂用现行断语。</p>}
               </div>
               <div>
                 <h4>后来 · {OUTCOME[c.outcomeType]}</h4>
                 <p>{c.outcome}</p>
               </div>
             </div>
+            {c.rightReason && (
+              <p className="why-right">
+                <b>为什么算对：</b>
+                {c.rightReason}
+              </p>
+            )}
+            {c.wrongReason && (
+              <p className="why-wrong">
+                <b>为什么错：</b>
+                {c.wrongReason}
+              </p>
+            )}
           </article>
         ))}
       </div>
@@ -309,7 +337,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 <div className="match"><b>● 推演与原断一致</b>　体受克而终得生：有伤，不重。</div>
               </div>
               <div className="more">
-                <span>还有牡丹占、少年有喜、今日动静，以及我们收集的几十例网上卦例与本馆断语的对照，对的错的都在「关于我们」里。</span>
+                <span>还有牡丹占、少年有喜、今日动静，以及 <CaseTally /> 对的错的都在「关于我们」里。</span>
                 <a className="btn ink" href="/about#ledger" onClick={go('about', 'ledger')}>看全部对照 →</a>
               </div>
             </div>
@@ -393,7 +421,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
               <h2 className="sec">同一盘：别人怎么断，本馆怎么断，后来怎样</h2>
               <p className="sec-lead">我们从公开的论坛和博客收了一批梅花易数卦例，每一例都有起卦时间可以验算出本卦、动爻和月令，也有求测者自己说的结果。把同一盘交给本馆，取最新断语的结论和开头一段放在一起。对的、错的都放。</p>
               <OnlineCases />
-              <div className="rules"><b>怎么看这张表：</b>结果是原帖作者或求测者自述，常常只说了一半，所以我们看大方向：本馆断成、结果也成，断不成、结果也没成，或者结果只应验了一部分，都算大方向一致。这些反馈我们没法逐一核实，样本也偏小，不是准确率。网上原断只摘一句，全文请点出处。有的例子问的是录取、找工作，本馆没有一模一样的问项，就按最接近的一问取断语，卡片上会注明。</div>
+              <div className="rules"><b>怎么算对错：</b>结果是原帖作者或求测者自述，常常只说了一半，所以我们看大方向：本馆断成、结果也成，断不成、结果也没成，或者结果只应验了一部分，都算断对；方向相反的算断错。每一例我们都读过本馆断语全文再定对错；断错的每一例都写了原因：是本馆断错，还是所问的事、原帖结果和本馆这一问对不上，或是结果由盘外的事决定。这些反馈我们没法逐一核实，样本也偏小，不是准确率。网上原断只摘一句，全文请点出处。有的例子问的是录取、找工作，本馆没有一模一样的问项，就按最接近的一问取断语，卡片上会注明。</div>
             </div>
           </section>
 
