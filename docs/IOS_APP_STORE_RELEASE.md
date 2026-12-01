@@ -60,6 +60,8 @@
 
 ## 四、RevenueCat（核对购买）【你】
 
+**进度（2026-12-01）**：账号刚注册。连 App Store 的部分（上传 .p8、导入商品）要等 Apple 开发者账号开通；Secret key 选 v1（`claim-purchases` 调的是 v1 接口）。
+
 1. 注册 <https://app.revenuecat.com>，新建 Project「问卦」，添加 **App Store** 应用。
    - Bundle ID 填 `com.wengualabs.wengua`；上传上一步的 .p8 和 Key ID、Issuer ID。
 2. **Products**：导入上面 4 个商品。
@@ -105,6 +107,8 @@
    - `delete-account`：App 内「删除账号」（苹果规定必须有）。
 
 ## 六、Google 登录【你】
+
+**进度（2026-12-01）**：已完成。Google Cloud 项目「Wengua」里有 Wengua iOS 与 Wengua Web 两个客户端（11-17 建）；iOS 客户端的 Bundle ID 已改为 `com.wengualabs.wengua`，Client ID 不变。
 
 1. [Google Cloud Console](https://console.cloud.google.com) 新建项目 → **OAuth 同意屏幕**：外部（External），填应用名「问卦」、支持邮箱、隐私政策网址（第七步），发布为正式（In production）。
 2. 凭据 → 创建 **OAuth 客户端 ID**，建两个：
