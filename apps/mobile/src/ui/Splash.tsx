@@ -1,11 +1,12 @@
 /**
  * Opening screen. On paper (2026-11-15) it is the one dark page of the app: 玄墨绿 with 香槟金 —
- * WENGUA and 梅花易数 at the top, 乾 in a double ring, 「问卦」, the motto and one line under it,
+ * WENGUA and 梅花易数 at the top, the brand mark (门 around 兑, ui/BrandMark), 「问卦」, the motto and one line under it,
  * then 「轻触 · 开卷」. Every page after it is 宣纸.
  * In the hall build: the painted moonlit courtyard (docs/art-reference/sanqing-entrance) and the name in gold;
  * the tap dissolves this screen and the camera walks from the forecourt into the hall.
  */
 import { useEffect, useState } from 'react';
+import { BrandMark } from './BrandMark';
 import { isSceneReady, onSceneReady } from '../scene/readiness';
 import type { Strings } from '../domain/i18n';
 import { WALK_IN_FILES, walkInUrl } from './walkInArt';
@@ -125,9 +126,7 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
             <span>{t.brandMethodLatin}</span>
           </div>
           <div className="splash-emblem" aria-hidden="true">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <i key={i} />
-            ))}
+            <BrandMark />
           </div>
         </>
       ) : (

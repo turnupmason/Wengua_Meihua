@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  // Placeholder bundle id; change before the first store submission (it cannot change afterwards).
-  appId: 'app.wengua.meihua',
+  // Bundle id fixed 2026-11-28 (matches wengualabs.com); it cannot change after the first store upload.
+  appId: 'com.wengualabs.wengua',
   appName: '问卦',
   webDir: 'dist',
   backgroundColor: '#14100c',

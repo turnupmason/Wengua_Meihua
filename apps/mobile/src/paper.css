@@ -24,7 +24,7 @@ body.paper .me-page {
 }
 
 /* ---------- The opening screen: the one dark page, 玄墨绿 and 香槟金 ----------
-   WENGUA · 梅花易数 at the top, 乾 in a double ring, 「问卦」, the motto, one line, 轻触 · 开卷.
+   WENGUA · 梅花易数 at the top, the brand mark (门 around 兑), 「问卦」, the motto, one line, 轻触 · 开卷.
    (Its rules are kept out of paper.generated.css, so only these apply on paper.) */
 body.paper .splash {
   --lu: #202724; --jin: #c6b18b; --ya: #f3eee4;
@@ -38,13 +38,11 @@ body.paper .splash-top {
 }
 body.paper .splash-latin { font-size: 13px; letter-spacing: 0.55em; }
 body.paper .splash-emblem {
-  position: relative; flex-shrink: 0; margin-top: calc(var(--safe-t) + 15vh); width: 172px; height: 172px; border-radius: 50%;
-  border: 1px solid rgba(198, 177, 139, 0.55);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  position: relative; flex-shrink: 0; margin-top: calc(var(--safe-t) + 15vh); width: 172px; height: 172px;
+  display: flex; align-items: center; justify-content: center; color: var(--jin);
   animation: splashIn 2.2s ease both;
 }
-body.paper .splash-emblem::before { content: ''; position: absolute; inset: 13px; border-radius: 50%; border: 1px solid rgba(198, 177, 139, 0.22); }
-body.paper .splash-emblem i { display: block; width: 92px; height: 7px; border-radius: 1px; background: var(--jin); }
+body.paper .splash-emblem svg { display: block; width: 104px; height: auto; }
 body.paper .splash-title { margin-top: 34px; }
 body.paper .splash-title h1 {
   font-family: var(--serif); font-weight: 600; font-size: 58px; letter-spacing: 0.32em; margin-right: -0.32em;
@@ -363,9 +361,8 @@ body.paper .splash::after {
 }
 body.paper .splash-top { top: calc(var(--safe-t) + 30px); left: 30px; right: 30px; }
 body.paper .splash-enter { border-radius: 3px; box-shadow: inset 0 0 0 3px #202724, inset 0 0 0 4px rgba(198, 177, 139, 0.35); }
-body.paper .splash.is-login .splash-emblem { display: flex; width: 112px; height: 112px; gap: 6px; margin-top: calc(var(--safe-t) + 9vh); }
-body.paper .splash.is-login .splash-emblem::before { inset: 9px; }
-body.paper .splash.is-login .splash-emblem i { width: 58px; height: 5px; }
+body.paper .splash.is-login .splash-emblem { display: flex; width: 112px; height: 112px; margin-top: calc(var(--safe-t) + 9vh); }
+body.paper .splash.is-login .splash-emblem svg { width: 66px; }
 body.paper .splash.is-login .splash-title { margin-top: 22px; }
 body.paper .splash.is-login .splash-title h1 { font-size: 42px; }
 body.paper .splash.is-login .login-guest.v2.is-primary { border-radius: 3px; box-shadow: inset 0 0 0 3px #c6b18b, inset 0 0 0 4px rgba(32, 39, 36, 0.35); }
