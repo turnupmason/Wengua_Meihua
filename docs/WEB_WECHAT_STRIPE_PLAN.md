@@ -13,6 +13,8 @@
 
 ## 用户要做的（按顺序）
 
+**进度（2026-12-01）**：微信开放平台已注册，海外主体开发者资质认证已提交（Wengua Labs LLC，弗吉尼亚 Entity ID 12106463；管理员 Ziao Liu，证件为驾照；附申请函、运营授权书、三个月 T-Mobile 话费账单），等审核（1–5 个工作日）。网页版 `wengua-app` 已在 Cloudflare 建好并开始首次构建。
+
 ### 1. 发布网页版（现在就能做）
 
 照[上架说明 七之二](IOS_APP_STORE_RELEASE.md)「一次性设置」：Cloudflare 升级 Workers Paid（$5/月），导入仓库，项目名 `wengua-app`，根目录 `apps/mobile`，构建命令 `npm run build:web`，填四个构建变量，然后在 Supabase 的 URL Configuration 里加上 `https://app.wengualabs.com`。
