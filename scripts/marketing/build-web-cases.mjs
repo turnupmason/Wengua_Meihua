@@ -1,6 +1,7 @@
 // 网页「关于我们」的网上卦例对照（2026-12-01）。读 docs/marketing/cases/*.json 收集的公开卦例（原帖自述结果），
 // 按同一盘（本卦、动爻、月令）取本馆最新断语的结论、标题与首段，写到 apps/mobile/src/data/webCases.json。
-// 最新断语在 docs/<问项>/monthly-preview/hex-NNN.md（逐月长稿）；该问项没有逐月稿或该盘尚未写到的，退回构建数据。
+// 最新断语在 docs/<问项>/monthly-preview/hex-NNN.md（逐月长稿）。有 monthly-preview 的问项才算写好（用户 2026-12-01）；
+// 该问项没有逐月稿、或该盘尚未写到的例子不收，不拿旧稿顶替。
 // 大方向（用户 2026-12-01）：网上反馈难免不全，结论与结果部分一致也算大方向判对。
 // 只收梅花起卦的例子（六爻摇卦不收），本馆没有对应问项的不收。网上原断只留短摘，附出处链接。
 //   node scripts/marketing/build-web-cases.mjs
@@ -34,8 +35,9 @@ const shards = new Map();
 const shard = async (item, id) => { const k = `${item}/${id}`; if (!shards.has(k)) shards.set(k, JSON.parse(await readFile(`data/authored-readings/${item}/hex-${String(id).padStart(3, '0')}.json`, 'utf8'))); return shards.get(k); };
 
 // 逐月长稿：判断句 → 三档。
-const VERDICT = [[/能通过|能升|稳得住|可以换到新工作|已有实际双向|能确定下来/u, 'F'], [/有隐患|新工作可取|有可接近的条件/u, 'C'],
- [/过不了|不能通过|升不了|风险大|宜留在现职|宜暂缓|定不下来/u, 'D']];
+// 先认否定句：「不能通过」里也有「能通过」。
+const VERDICT = [[/过不了|不能通过|升不了|风险大|宜留在现职|宜暂缓|定不下来/u, 'D'], [/有隐患|新工作可取|有可接近的条件/u, 'C'],
+ [/能通过|能升|稳得住|可以换到新工作|已有实际双向|能确定下来/u, 'F']];
 const previews = new Map();
 async function preview(item, id, label, month) {
  const k = `${item}/${id}`;
@@ -67,13 +69,14 @@ for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('
   const s = await shard(item, id), row = s.rows[s.monthSlots[`${line}:${c.monthBranch}`]];
   if (!row) { skipped.push([c.id, 'no-reading']); continue; }
   const pv = await preview(item, id, row.facts.movingLine.label, c.monthBranch);
-  if (pv) fromPreview++;
+  if (!pv) { skipped.push([c.id, `no-monthly-reading:${item}`]); continue; }
+  fromPreview++;
   const ours = pv?.tier ?? TIER[row.decision.outcomeCode], want = WANT[c.outcomeType];
   cases.push({
    id: c.id, domain: DOMAIN[item], question: clip(c.question, 60), date: clip(c.date, 40),
    chart: `${row.facts.stages.map(x => x.name).join(' → ')}`, line: row.facts.movingLine.label, month: c.monthBranch,
    source: c.source, author: clip(c.author, 40), theirs: clip(c.originalVerdict, 40), outcome: clip(c.outcome, 70), outcomeType: c.outcomeType,
-   ourQuestion: QUESTION[item], ourVerdict: label(item, ours), ourTier: ours, ourTitle: pv?.title ?? row.copy.title, ourShort: pv ? clip(pv.short, 200) : row.copy.short.text, latest: !!pv,
+   ourQuestion: QUESTION[item], ourVerdict: label(item, ours), ourTier: ours, ourTitle: pv?.title ?? row.copy.title, ourShort: pv ? clip(pv.short, 200) : row.copy.short.text, latest: !!pv, verdictText: pv?.verdict,
    match: match(ours, want), exactQuestion: !['admission', 'job-search', 'probation-intern'].includes(c.questionType),
   });
  }
