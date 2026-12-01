@@ -222,7 +222,7 @@
 
 /* ---------- 网上卦例对照 ---------- */
 .ww .modern { padding: 110px 0; }
-.ww .tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+.ww .tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
 .ww .tally div { padding: 20px 22px; border: 1px solid var(--rule); border-radius: 14px; background: #f8f4ea; }
 .ww .tally b { display: block; font: 400 36px/1.2 var(--song); color: var(--mo); }
 .ww .tally .same b { color: #48605f; }
@@ -251,7 +251,7 @@
 .ww .ocase .src:hover { text-decoration: underline; }
 .ww .more-cases { margin-top: 22px; }
 @media (max-width: 900px) {
-  .ww .tally { grid-template-columns: repeat(2, 1fr); }
+  .ww .tally { grid-template-columns: 1fr; }
   .ww .ocase .three { grid-template-columns: 1fr; gap: 14px; }
 }
 @media (max-width: 600px) { .ww .modern { padding: 64px 0; } .ww .ocase { padding: 18px; } }

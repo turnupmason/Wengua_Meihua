@@ -52,10 +52,10 @@ interface WebCase {
   id: string; domain: string; question: string; date: string; chart: string; line: string; month: string;
   source: string; author: string; theirs: string; outcome: string; outcomeType: 'positive' | 'partial' | 'negative';
   ourQuestion: string; ourVerdict: string; ourTier: 'F' | 'C' | 'D'; ourTitle: string; ourShort: string;
-  match: 'same' | 'partial' | 'opposite'; exactQuestion: boolean;
+  match: 'same' | 'opposite'; exactQuestion: boolean; latest?: boolean;
 }
-interface WebCases { builtAt: string; total: number; same: number; partial: number; opposite: number; cases: WebCase[] }
-const MATCH = { same: '与结果一致', partial: '部分一致', opposite: '与结果相反' } as const;
+interface WebCases { builtAt: string; total: number; same: number; opposite: number; cases: WebCase[] }
+const MATCH = { same: '大方向一致', opposite: '与结果相反' } as const;
 const OUTCOME = { positive: '成了', partial: '部分应验', negative: '没成' } as const;
 
 /** 网上卦例对照 (scripts/marketing/build-web-cases.mjs → data/webCases.json, loaded on demand). */
@@ -78,8 +78,7 @@ function OnlineCases() {
     <>
       <div className="tally">
         <div><b>{data.total}</b><span>例公开卦例，都有当事人自述的结果</span></div>
-        <div className="same"><b>{data.same}</b><span>例本馆结论与结果一致</span></div>
-        <div className="part"><b>{data.partial}</b><span>例部分一致</span></div>
+        <div className="same"><b>{data.same}</b><span>例本馆结论与结果大方向一致</span></div>
         <div className="opp"><b>{data.opposite}</b><span>例与结果相反，照样列出</span></div>
       </div>
       <div className="filters" role="tablist" aria-label="按领域筛选">
@@ -392,9 +391,9 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
             <div className="wrap">
               <p className="kicker">网上卦例对照</p>
               <h2 className="sec">同一盘：别人怎么断，本馆怎么断，后来怎样</h2>
-              <p className="sec-lead">我们从公开的论坛和博客收了一批梅花易数卦例，每一例都有起卦时间可以验算出本卦、动爻和月令，也有求测者自己说的结果。把同一盘交给本馆，取现行断语的结论和简断放在一起。对的、错的都放。</p>
+              <p className="sec-lead">我们从公开的论坛和博客收了一批梅花易数卦例，每一例都有起卦时间可以验算出本卦、动爻和月令，也有求测者自己说的结果。把同一盘交给本馆，取最新断语的结论和开头一段放在一起。对的、错的都放。</p>
               <OnlineCases />
-              <div className="rules"><b>怎么看这张表：</b>结果是原帖作者或求测者自述，我们没法逐一核实；网上愿意回帖说结果的人不多，样本也偏小，所以这不是准确率。网上原断只摘一句，全文请点出处。有的例子问的是录取、找工作，本馆没有一模一样的问项，就按最接近的一问取断语，卡片上会注明。</div>
+              <div className="rules"><b>怎么看这张表：</b>结果是原帖作者或求测者自述，常常只说了一半，所以我们看大方向：本馆断成、结果也成，断不成、结果也没成，或者结果只应验了一部分，都算大方向一致。这些反馈我们没法逐一核实，样本也偏小，不是准确率。网上原断只摘一句，全文请点出处。有的例子问的是录取、找工作，本馆没有一模一样的问项，就按最接近的一问取断语，卡片上会注明。</div>
             </div>
           </section>
 

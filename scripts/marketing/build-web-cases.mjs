@@ -1,5 +1,7 @@
 // 网页「关于我们」的网上卦例对照（2026-12-01）。读 docs/marketing/cases/*.json 收集的公开卦例（原帖自述结果），
-// 按同一盘（本卦、动爻、月令）取本馆现行断语的结论与简断，写到 apps/mobile/src/data/webCases.json。
+// 按同一盘（本卦、动爻、月令）取本馆最新断语的结论、标题与首段，写到 apps/mobile/src/data/webCases.json。
+// 最新断语在 docs/<问项>/monthly-preview/hex-NNN.md（逐月长稿）；该问项没有逐月稿或该盘尚未写到的，退回构建数据。
+// 大方向（用户 2026-12-01）：网上反馈难免不全，结论与结果部分一致也算大方向判对。
 // 只收梅花起卦的例子（六爻摇卦不收），本馆没有对应问项的不收。网上原断只留短摘，附出处链接。
 //   node scripts/marketing/build-web-cases.mjs
 import {readFile, readdir, writeFile, mkdir} from 'node:fs/promises';
@@ -17,11 +19,11 @@ const DOMAIN = {exam:'考试', 'interview-pass':'求职', 'promotion-pay':'晋�
 const TIER = {favourable:'F', conditional:'C', difficult:'D', stable:'F', watch:'C', strained:'D', switch:'F', prepare:'C', stay:'D'};
 const LABEL = {
  exam:{F:'能过', D:'过不了'}, 'interview-pass':{F:'能过', D:'过不了'}, 'promotion-pay':{F:'能升', D:'升不了'}, 'workplace-probation':{F:'能转正', D:'转不了'},
- 'workplace-stability':{F:'稳', C:'有隐患', D:'风险大'}, 'job-change':{F:'可以走', C:'先准备', D:'先留下'},
+ 'workplace-stability':{F:'稳', C:'有隐患', D:'风险大'}, 'job-change':{F:'可以换', C:'可取，先准备', D:'宜留现职'},
 };
 const label = (item, t) => LABEL[item]?.[t] ?? {F:'能成', C:'有条件', D:'难成'}[t];
 const WANT = {positive:'F', partial:'C', negative:'D'};
-const match = (ours, want) => ours === want ? 'same' : (ours === 'C' || want === 'C') ? 'partial' : 'opposite';
+const match = (ours, want) => ours === want || ours === 'C' || want === 'C' ? 'same' : 'opposite';
 const clip = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return [...s].length > n ? [...s].slice(0, n).join('') + '……' : s; };
 
 const library = await loadLibrary();
@@ -31,7 +33,31 @@ const toId = n => { const s = String(n).replace(/卦$/u, '').trim(); return name
 const shards = new Map();
 const shard = async (item, id) => { const k = `${item}/${id}`; if (!shards.has(k)) shards.set(k, JSON.parse(await readFile(`data/authored-readings/${item}/hex-${String(id).padStart(3, '0')}.json`, 'utf8'))); return shards.get(k); };
 
+// 逐月长稿：判断句 → 三档。
+const VERDICT = [[/能通过|能升|稳得住|可以换到新工作|已有实际双向|能确定下来/u, 'F'], [/有隐患|新工作可取|有可接近的条件/u, 'C'],
+ [/过不了|不能通过|升不了|风险大|宜留在现职|宜暂缓|定不下来/u, 'D']];
+const previews = new Map();
+async function preview(item, id, label, month) {
+ const k = `${item}/${id}`;
+ if (!previews.has(k)) previews.set(k, await readFile(`docs/${item}/monthly-preview/hex-${String(id).padStart(3, '0')}.md`, 'utf8').catch(() => null));
+ const text = previews.get(k);
+ if (!text) return null;
+ const start = text.indexOf(`## ${label}动 · ${month}月\n`);
+ if (start < 0) return null;
+ const end = text.indexOf('\n## ', start + 4);
+ const sec = text.slice(start, end < 0 ? undefined : end).split('\n').slice(1);
+ const lines = sec.map(l => l.trim());
+ const blocks = []; let cur = [];
+ for (const l of lines) { if (l.startsWith('### ') || l.startsWith('<details')) break; if (!l) { if (cur.length) blocks.push(cur.join('')), cur = []; } else cur.push(l); }
+ if (cur.length) blocks.push(cur.join(''));
+ const [title, , first] = blocks;
+ const v = (sec.join('\n').match(/^判断：([^。]*)/m) || [])[1] || '';
+ const tier = VERDICT.find(([re]) => re.test(v))?.[1];
+ return tier && title && first ? {title, short: first, tier, verdict: v.split(/[；，]/)[0]} : null;
+}
+
 const cases = [], skipped = [];
+let fromPreview = 0;
 for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('.json')).sort())
  for (const c of JSON.parse(await readFile(`docs/marketing/cases/${f}`, 'utf8'))) {
   if (!c.source || !c.question) { skipped.push([c.id, 'no-source']); continue; }
@@ -40,17 +66,19 @@ for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('
   if (!item || !id || !(line >= 1 && line <= 6) || !c.monthBranch) { skipped.push([c.id, 'no-item-or-chart']); continue; }
   const s = await shard(item, id), row = s.rows[s.monthSlots[`${line}:${c.monthBranch}`]];
   if (!row) { skipped.push([c.id, 'no-reading']); continue; }
-  const ours = TIER[row.decision.outcomeCode], want = WANT[c.outcomeType];
+  const pv = await preview(item, id, row.facts.movingLine.label, c.monthBranch);
+  if (pv) fromPreview++;
+  const ours = pv?.tier ?? TIER[row.decision.outcomeCode], want = WANT[c.outcomeType];
   cases.push({
    id: c.id, domain: DOMAIN[item], question: clip(c.question, 60), date: clip(c.date, 40),
    chart: `${row.facts.stages.map(x => x.name).join(' → ')}`, line: row.facts.movingLine.label, month: c.monthBranch,
    source: c.source, author: clip(c.author, 40), theirs: clip(c.originalVerdict, 40), outcome: clip(c.outcome, 70), outcomeType: c.outcomeType,
-   ourQuestion: QUESTION[item], ourVerdict: label(item, ours), ourTier: ours, ourTitle: row.copy.title, ourShort: row.copy.short.text,
+   ourQuestion: QUESTION[item], ourVerdict: label(item, ours), ourTier: ours, ourTitle: pv?.title ?? row.copy.title, ourShort: pv ? clip(pv.short, 200) : row.copy.short.text, latest: !!pv,
    match: match(ours, want), exactQuestion: !['admission', 'job-search', 'probation-intern'].includes(c.questionType),
   });
  }
 const count = k => cases.filter(c => c.match === k).length;
-const out = {builtAt: new Date().toISOString().slice(0, 10), total: cases.length, same: count('same'), partial: count('partial'), opposite: count('opposite'), cases};
+const out = {builtAt: new Date().toISOString().slice(0, 10), total: cases.length, same: count('same'), opposite: count('opposite'), cases};
 await mkdir('apps/mobile/src/data', {recursive: true});
 await writeFile('apps/mobile/src/data/webCases.json', JSON.stringify(out, null, 1) + '\n');
-console.log(JSON.stringify({total: out.total, same: out.same, partial: out.partial, opposite: out.opposite, skipped}));
+console.log(JSON.stringify({total: out.total, same: out.same, opposite: out.opposite, fromPreview, skipped}));
