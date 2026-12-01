@@ -108,7 +108,10 @@ export async function signInWith(method: 'apple' | 'google'): Promise<CloudUser 
 /** Sends a six-digit sign-in code to this address (the Supabase email template carries {{ .Token }}). */
 export async function sendEmailCode(email: string) {
   const sb = await supabase();
-  const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true } });
+  // If the email carries a link as well as the code, the link comes back to this site, not to the
+  // project's default Site URL (on the web; the app signs in with the code only).
+  const back = !nativeSignIn() && typeof window !== 'undefined' && /^https?:/.test(window.location.origin) ? { emailRedirectTo: window.location.origin } : {};
+  const { error } = await sb.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true, ...back } });
   if (error) throw error;
 }
 

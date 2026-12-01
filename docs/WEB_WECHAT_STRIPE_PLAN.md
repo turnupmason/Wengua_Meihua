@@ -2,6 +2,11 @@
 
 2026-12-01 用户选定方案一：网页版 app.wengualabs.com 面向海外华人，中国大陆用户也能打开；不设中国公司、不办 ICP、不在大陆正式推广。方案二（大陆正式运营）以后再评估。
 
+## 已做（2026-12-01）
+
+- 网页版欢迎页与「关于我们」：`apps/mobile/src/ui/WebWelcome.tsx` + `src/web-welcome.css`，按 `docs/design/web-welcome-v1.html`。只在浏览器出现；未登录访客打开 `/` 先到欢迎页，`/about` 是关于我们；「开始问卦」「登录」进入现有登录页。创始人卡与现代案例按设计稿留空，未上线；关于页写明自研易学模型、AI 校验、人工逐篇审核。
+- 邮箱登录：`sendEmailCode` 带 `emailRedirectTo`（当前网站），邮件里若有链接会回到本站而不是 Supabase 的默认 Site URL。
+
 ## 目标
 
 | 功能 | 做法 |

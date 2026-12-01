@@ -48,6 +48,7 @@ import { LibraryScreen } from './ui/LibraryScreen';
 import { HistoryScreen } from './ui/HistoryScreen';
 import { DebugScreen, type ManualCast } from './ui/DebugScreen';
 import { ReferenceSheet } from './ui/ReferenceSheet';
+import { WebWelcome, initialWelcome, type WelcomePage } from './ui/WebWelcome';
 
 type Screen = 'temple' | 'library' | 'history' | 'debug';
 
@@ -76,6 +77,22 @@ export function App() {
   const signInPending = useRef(false);
   const [signInError, setSignInError] = useState<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(() => loadProfile());
+  // 网页版 (2026-12-01): a visitor who has not signed in lands on the welcome page; /about is the
+  // about page. Never in the iOS app (ui/WebWelcome).
+  const [welcomePage, setWelcomePage] = useState<WelcomePage | null>(() => initialWelcome(loadProfile()));
+  useEffect(() => {
+    if (!welcomePage) return;
+    window.history.replaceState({ ww: welcomePage }, '', welcomePage === 'about' ? '/about' : '/');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    const onPop = (e: PopStateEvent) => {
+      const ww = (e.state as { ww?: WelcomePage | null } | null)?.ww;
+      setWelcomePage(window.location.pathname === '/about' ? 'about' : ww === 'welcome' ? 'welcome' : null);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
   // Sign-in: on this device (道号, guest) and, with the keys, Apple / Google / email (services/appAuth).
   const auth = useMemo(() => createAppAuth(), []);
   const history = useMemo(() => createHistory(), []);
@@ -611,6 +628,39 @@ export function App() {
       <Splash t={t} progress={null} leaving={splash === 'leaving'} onEnter={onSplashEnter} onSwitch={onSwitchAccount} mode={splashMode} profile={profile} auth={auth} onSignIn={onSignIn} signInError={signInError} live={!PAPER && settings.quality !== '2d' && hasWebGL() && ritual.phase === 'idle'} welcoming={welcoming} />
     ) : null;
 
+  if (welcomePage) {
+    const leaveWelcome = () => {
+      window.history.pushState({ ww: null }, '', '/');
+      setWelcomePage(null);
+      document.title = '问卦';
+    };
+    return (
+      <WebWelcome
+        page={welcomePage}
+        onNavigate={(page, anchor) => {
+          window.history.pushState({ ww: page }, '', page === 'about' ? '/about' : '/');
+          setWelcomePage(page);
+          window.setTimeout(() => {
+            const box = document.querySelector('.ww');
+            const target = anchor ? box?.querySelector(`#${anchor}`) : null;
+            if (target) target.scrollIntoView({ block: 'start' });
+            else if (box) box.scrollTop = 0;
+          }, 0);
+        }}
+        onStart={() => {
+          leaveWelcome();
+          if (profile) return;
+          setSplashMode('login');
+          setSplash('shown');
+        }}
+        onLogin={() => {
+          leaveWelcome();
+          setSplashMode('login');
+          setSplash('shown');
+        }}
+      />
+    );
+  }
   if (!knowledge) {
     return <Splash t={t} progress={loadState.done / Math.max(1, loadState.total)} error={loadState.error} leaving={false} onEnter={() => {}} onRetry={() => setLoadAttempt((n) => n + 1)} />;
   }
