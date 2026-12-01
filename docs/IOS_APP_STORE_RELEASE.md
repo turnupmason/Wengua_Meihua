@@ -14,7 +14,7 @@
 
 **进度（2026-11-28）**：D-U-N-S 编码和 EIN 都已拿到；Apple ID 已用公司邮箱 developer@wengualabs.com 注册。同日已提交开发者计划注册申请（公司 Wengua Labs LLC），Apple 已收到，正在核实签约权限；核实后会发邮件说明如何付款完成注册。Bundle ID 同日定为 `com.wengualabs.wengua`，代码已改好。
 
-**进度（2026-12-01）**：Apple 开发者账号（公司 Wengua Labs LLC）已正式开通，App Store Connect 可以登录；免费 App 协议已生效，欧盟 DSA 合规已完成。付费 App 协议状态为 New：要先开公司银行账户（户名 Wengua Labs LLC），再填银行与税表。开户期间可以先做第二、三节（App ID、建 App、内购商品、.p8 钥匙）。
+**进度（2026-12-01）**：Apple 开发者账号（公司 Wengua Labs LLC）已正式开通，App Store Connect 可以登录；免费 App 协议已生效，欧盟 DSA 合规已完成。付费 App 协议状态为 New：要先开公司银行账户（户名 Wengua Labs LLC），再填银行与税表。12-01 已在 Capital One 申请 Basic Checking（单一成员 LLC），银行人工核实中，3 个工作日内邮件答复。开户期间可以先做第二、三节（App ID、建 App、内购商品、.p8 钥匙）。
 
 1. ~~**等 D-U-N-S 编码**~~（已完成）。编码刚下来的 1–2 个工作日内，Apple 可能还查不到。可以先在 [Apple 的 D-U-N-S 查询页](https://developer.apple.com/enroll/duns-lookup/)查一下：查得到，就记下那里显示的公司名和地址，注册时照抄；查不到，过一两天再试。
 2. **同时准备好**：
