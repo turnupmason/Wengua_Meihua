@@ -30,8 +30,9 @@ for (const f of readdirSync(SVG).filter((f) => f.endsWith('.svg') && !f.includes
   const target = f.includes('mark') ? 1024 / vh : 2400 / Math.max(vw, vh);
   await render(f, join(BRAND, 'png', f.replace('.svg', '.png')), Math.round(vw * target), Math.round(vh * target), true);
 }
-// iOS (Xcode uses the single 1024; the rest for the web, docs and stores), Android Play 512, favicons.
-for (const px of [1024, 512, 180, 167, 152, 120, 87, 80, 76, 60, 58, 40, 32, 29, 20, 16]) {
+// iOS (Xcode uses the single 1024; the rest for the web, docs and stores), Android Play 512, favicons,
+// 108 and 28 for the WeChat Open Platform website app.
+for (const px of [1024, 512, 180, 167, 152, 120, 108, 87, 80, 76, 60, 58, 40, 32, 29, 28, 20, 16]) {
   await render('wengua-app-icon-1024.svg', join(BRAND, 'app-icon', `wengua-app-icon-${px}.png`), px, px, false);
 }
 await browser.close();
