@@ -7,7 +7,7 @@
  * as slots). Readings are described as written in advance and reviewed by hand (the user, 2026-12-01);
  * the about page also names the model and the AI check, as on wengualabs.com.
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { BrandMark } from './BrandMark';
 import type { Profile } from '../domain/profile';
@@ -44,6 +44,86 @@ function Gua({ l, mv = 0 }: { l: string; mv?: number }) {
         <i key={i} className={`${b === '1' ? 'y' : 'n'}${i + 1 === mv ? ' mv' : ''}`} />
       ))}
     </span>
+  );
+}
+
+
+interface WebCase {
+  id: string; domain: string; question: string; date: string; chart: string; line: string; month: string;
+  source: string; author: string; theirs: string; outcome: string; outcomeType: 'positive' | 'partial' | 'negative';
+  ourQuestion: string; ourVerdict: string; ourTier: 'F' | 'C' | 'D'; ourTitle: string; ourShort: string;
+  match: 'same' | 'partial' | 'opposite'; exactQuestion: boolean;
+}
+interface WebCases { builtAt: string; total: number; same: number; partial: number; opposite: number; cases: WebCase[] }
+const MATCH = { same: '与结果一致', partial: '部分一致', opposite: '与结果相反' } as const;
+const OUTCOME = { positive: '成了', partial: '部分应验', negative: '没成' } as const;
+
+/** 网上卦例对照 (scripts/marketing/build-web-cases.mjs → data/webCases.json, loaded on demand). */
+function OnlineCases() {
+  const [data, setData] = useState<WebCases | null>(null);
+  const [domain, setDomain] = useState('全部');
+  const [all, setAll] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void import('../data/webCases.json').then((m) => live && setData(m.default as WebCases));
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!data) return <p className="sec-lead">载入中……</p>;
+  const domains = ['全部', ...Array.from(new Set(data.cases.map((c) => c.domain)))];
+  const list = data.cases.filter((c) => domain === '全部' || c.domain === domain);
+  const shown = all ? list : list.slice(0, 6);
+  return (
+    <>
+      <div className="tally">
+        <div><b>{data.total}</b><span>例公开卦例，都有当事人自述的结果</span></div>
+        <div className="same"><b>{data.same}</b><span>例本馆结论与结果一致</span></div>
+        <div className="part"><b>{data.partial}</b><span>例部分一致</span></div>
+        <div className="opp"><b>{data.opposite}</b><span>例与结果相反，照样列出</span></div>
+      </div>
+      <div className="filters" role="tablist" aria-label="按领域筛选">
+        {domains.map((d) => (
+          <button key={d} type="button" role="tab" aria-selected={d === domain} className={d === domain ? 'on' : ''} onClick={() => { setDomain(d); setAll(false); }}>
+            {d}
+          </button>
+        ))}
+      </div>
+      <div className="ocases">
+        {shown.map((c) => (
+          <article key={c.id} className={`ocase ${c.match}`}>
+            <header>
+              <span className="dom">{c.domain}</span>
+              <span className={`badge ${c.match}`}>{MATCH[c.match]}</span>
+            </header>
+            <h3>{c.question}</h3>
+            <p className="chart">{c.chart} · {c.line}动 · {c.month}月</p>
+            <div className="three">
+              <div>
+                <h4>网上原断</h4>
+                <p>{c.theirs || '—'}</p>
+                <a className="src" href={c.source} target="_blank" rel="noopener noreferrer">{c.author || '出处'} ↗</a>
+              </div>
+              <div className="ours">
+                <h4>本馆断语 · <em>{c.ourVerdict}</em></h4>
+                <p className="ttl">{c.ourTitle}</p>
+                <p>{c.ourShort}</p>
+                {!c.exactQuestion && <p className="note">按本馆最接近的一问：{c.ourQuestion}</p>}
+              </div>
+              <div>
+                <h4>后来 · {OUTCOME[c.outcomeType]}</h4>
+                <p>{c.outcome}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      {list.length > 6 && (
+        <button type="button" className="btn ink more-cases" onClick={() => setAll(!all)}>
+          {all ? '收起' : `展开全部 ${list.length} 例`}
+        </button>
+      )}
+    </>
   );
 }
 
@@ -230,7 +310,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 <div className="match"><b>● 推演与原断一致</b>　体受克而终得生：有伤，不重。</div>
               </div>
               <div className="more">
-                <span>还有牡丹占、少年有喜、今日动静，其中一例单靠体用推不出来，我们照实列出，都在「关于我们」里。</span>
+                <span>还有牡丹占、少年有喜、今日动静，以及我们收集的几十例网上卦例与本馆断语的对照，对的错的都在「关于我们」里。</span>
                 <a className="btn ink" href="/about#ledger" onClick={go('about', 'ledger')}>看全部对照 →</a>
               </div>
             </div>
@@ -305,6 +385,16 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 </table>
               </div>
               <div className="rules"><b>这一例为什么也放上来：</b>书里自己说，这一卦用克体，本该没有饮食，结果却有人相请，因为占的人当时身边有应，卦名「升」又有升阶入席之义。公式有算不到的地方，所以每一篇断语还要人工读过。我们写断语时只依体用下结论，把「卦理另有一层」的情形交给审读的人把关。</div>
+            </div>
+          </section>
+
+          <section className="modern" id="online">
+            <div className="wrap">
+              <p className="kicker">网上卦例对照</p>
+              <h2 className="sec">同一盘：别人怎么断，本馆怎么断，后来怎样</h2>
+              <p className="sec-lead">我们从公开的论坛和博客收了一批梅花易数卦例，每一例都有起卦时间可以验算出本卦、动爻和月令，也有求测者自己说的结果。把同一盘交给本馆，取现行断语的结论和简断放在一起。对的、错的都放。</p>
+              <OnlineCases />
+              <div className="rules"><b>怎么看这张表：</b>结果是原帖作者或求测者自述，我们没法逐一核实；网上愿意回帖说结果的人不多，样本也偏小，所以这不是准确率。网上原断只摘一句，全文请点出处。有的例子问的是录取、找工作，本馆没有一模一样的问项，就按最接近的一问取断语，卡片上会注明。</div>
             </div>
           </section>
 

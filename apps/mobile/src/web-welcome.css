@@ -219,3 +219,39 @@
   .ww .pipe { grid-template-columns: 1fr; }
   .ww .gfoot { padding: 28px 16px; }
 }
+
+/* ---------- 网上卦例对照 ---------- */
+.ww .modern { padding: 110px 0; }
+.ww .tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+.ww .tally div { padding: 20px 22px; border: 1px solid var(--rule); border-radius: 14px; background: #f8f4ea; }
+.ww .tally b { display: block; font: 400 36px/1.2 var(--song); color: var(--mo); }
+.ww .tally .same b { color: #48605f; }
+.ww .tally .part b { color: var(--tong); }
+.ww .tally .opp b { color: var(--zhu); }
+.ww .tally span { font-size: 13.5px; color: var(--mo-3); }
+.ww .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.ww .filters button { height: 34px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rule); background: none; color: var(--mo-2); font-size: 14px; }
+.ww .filters button.on { background: var(--mo); border-color: var(--mo); color: var(--xuan); }
+.ww .ocases { display: grid; gap: 18px; margin-top: 22px; }
+.ww .ocase { border: 1px solid var(--rule); border-radius: 16px; background: #f8f4ea; padding: 22px 26px 24px; }
+.ww .ocase header { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--mo-3); letter-spacing: .12em; }
+.ww .ocase .badge { padding: 2px 10px; border-radius: 999px; letter-spacing: .04em; }
+.ww .ocase .badge.same { background: rgba(96, 118, 122, .14); color: #48605f; }
+.ww .ocase .badge.partial { background: rgba(173, 147, 107, .16); color: #8a7146; }
+.ww .ocase .badge.opposite { background: rgba(172, 81, 69, .12); color: var(--zhu); }
+.ww .ocase h3 { margin: 10px 0 4px; font: 400 20px/1.5 var(--song); letter-spacing: .03em; }
+.ww .ocase .chart { margin: 0; font-size: 13px; color: var(--mo-3); }
+.ww .ocase .three { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 24px; margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 16px; }
+.ww .ocase h4 { margin: 0 0 6px; font: 400 15px var(--song); letter-spacing: .06em; color: var(--mo-2); }
+.ww .ocase h4 em { font-style: normal; color: var(--zhu); }
+.ww .ocase p { margin: 0; font-size: 14px; line-height: 1.85; color: var(--mo-2); }
+.ww .ocase .ttl { font: 400 16px/1.6 var(--song); color: var(--mo); margin-bottom: 4px; }
+.ww .ocase .note { margin-top: 8px; font-size: 12.5px; color: var(--mo-3); }
+.ww .ocase .src { display: inline-block; margin-top: 8px; font-size: 12.5px; color: var(--tong); word-break: break-all; }
+.ww .ocase .src:hover { text-decoration: underline; }
+.ww .more-cases { margin-top: 22px; }
+@media (max-width: 900px) {
+  .ww .tally { grid-template-columns: repeat(2, 1fr); }
+  .ww .ocase .three { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 600px) { .ww .modern { padding: 64px 0; } .ww .ocase { padding: 18px; } }

@@ -1,0 +1,56 @@
+// 网页「关于我们」的网上卦例对照（2026-12-01）。读 docs/marketing/cases/*.json 收集的公开卦例（原帖自述结果），
+// 按同一盘（本卦、动爻、月令）取本馆现行断语的结论与简断，写到 apps/mobile/src/data/webCases.json。
+// 只收梅花起卦的例子（六爻摇卦不收），本馆没有对应问项的不收。网上原断只留短摘，附出处链接。
+//   node scripts/marketing/build-web-cases.mjs
+import {readFile, readdir, writeFile, mkdir} from 'node:fs/promises';
+import {loadLibrary} from '../../src/index.js';
+
+const ITEM = {exam:'exam', admission:'exam', interview:'interview-pass', 'job-search':'interview-pass', promotion:'promotion-pay',
+ probation:'workplace-probation', 'probation-intern':'workplace-probation', stability:'workplace-stability', 'job-change':'job-change',
+ reconciliation:'relationship-reconciliation', establishment:'relationship-establishment', 'new-partner':'new-relationship-opportunity', confession:'confession-decision'};
+const QUESTION = {exam:'这次考试能通过吗', 'interview-pass':'这次面试能通过吗', 'promotion-pay':'这次能晋升并随岗加薪吗', 'workplace-probation':'这次能顺利转正吗',
+ 'workplace-stability':'眼下这份工作稳不稳', 'job-change':'该不该换这份新工作', 'relationship-reconciliation':'这段感情能复合吗',
+ 'relationship-establishment':'我们能确定恋爱关系吗', 'new-relationship-opportunity':'近期有开始新感情的机会吗', 'confession-decision':'这次表白能成吗'};
+const DOMAIN = {exam:'考试', 'interview-pass':'求职', 'promotion-pay':'晋升', 'workplace-probation':'转正', 'workplace-stability':'职场', 'job-change':'跳槽',
+ 'relationship-reconciliation':'复合', 'relationship-establishment':'感情', 'new-relationship-opportunity':'感情', 'confession-decision':'表白'};
+// 结论三档：F 有利、C 有条件 / 先准备 / 有隐患、D 不利。
+const TIER = {favourable:'F', conditional:'C', difficult:'D', stable:'F', watch:'C', strained:'D', switch:'F', prepare:'C', stay:'D'};
+const LABEL = {
+ exam:{F:'能过', D:'过不了'}, 'interview-pass':{F:'能过', D:'过不了'}, 'promotion-pay':{F:'能升', D:'升不了'}, 'workplace-probation':{F:'能转正', D:'转不了'},
+ 'workplace-stability':{F:'稳', C:'有隐患', D:'风险大'}, 'job-change':{F:'可以走', C:'先准备', D:'先留下'},
+};
+const label = (item, t) => LABEL[item]?.[t] ?? {F:'能成', C:'有条件', D:'难成'}[t];
+const WANT = {positive:'F', partial:'C', negative:'D'};
+const match = (ours, want) => ours === want ? 'same' : (ours === 'C' || want === 'C') ? 'partial' : 'opposite';
+const clip = (s, n) => { s = String(s ?? '').replace(/\s+/g, ' ').trim(); return [...s].length > n ? [...s].slice(0, n).join('') + '……' : s; };
+
+const library = await loadLibrary();
+const names = new Map();
+for (let id = 1; id <= 64; id++) { const h = library.getHexagram(id); for (const n of [h.name, h.shortName].filter(Boolean)) if (!names.has(n)) names.set(n, id); }
+const toId = n => { const s = String(n).replace(/卦$/u, '').trim(); return names.get(s) ?? names.get(s.slice(-2)) ?? names.get(s.slice(-1)); };
+const shards = new Map();
+const shard = async (item, id) => { const k = `${item}/${id}`; if (!shards.has(k)) shards.set(k, JSON.parse(await readFile(`data/authored-readings/${item}/hex-${String(id).padStart(3, '0')}.json`, 'utf8'))); return shards.get(k); };
+
+const cases = [], skipped = [];
+for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('.json')).sort())
+ for (const c of JSON.parse(await readFile(`docs/marketing/cases/${f}`, 'utf8'))) {
+  if (!c.source || !c.question) { skipped.push([c.id, 'no-source']); continue; }
+  if (c.castingMethod === 'liuyao') { skipped.push([c.id, 'liuyao']); continue; }
+  const item = ITEM[c.questionType], id = toId(c.hexagram), line = Number(c.movingLine);
+  if (!item || !id || !(line >= 1 && line <= 6) || !c.monthBranch) { skipped.push([c.id, 'no-item-or-chart']); continue; }
+  const s = await shard(item, id), row = s.rows[s.monthSlots[`${line}:${c.monthBranch}`]];
+  if (!row) { skipped.push([c.id, 'no-reading']); continue; }
+  const ours = TIER[row.decision.outcomeCode], want = WANT[c.outcomeType];
+  cases.push({
+   id: c.id, domain: DOMAIN[item], question: clip(c.question, 60), date: clip(c.date, 40),
+   chart: `${row.facts.stages.map(x => x.name).join(' → ')}`, line: row.facts.movingLine.label, month: c.monthBranch,
+   source: c.source, author: clip(c.author, 40), theirs: clip(c.originalVerdict, 40), outcome: clip(c.outcome, 70), outcomeType: c.outcomeType,
+   ourQuestion: QUESTION[item], ourVerdict: label(item, ours), ourTier: ours, ourTitle: row.copy.title, ourShort: row.copy.short.text,
+   match: match(ours, want), exactQuestion: !['admission', 'job-search', 'probation-intern'].includes(c.questionType),
+  });
+ }
+const count = k => cases.filter(c => c.match === k).length;
+const out = {builtAt: new Date().toISOString().slice(0, 10), total: cases.length, same: count('same'), partial: count('partial'), opposite: count('opposite'), cases};
+await mkdir('apps/mobile/src/data', {recursive: true});
+await writeFile('apps/mobile/src/data/webCases.json', JSON.stringify(out, null, 1) + '\n');
+console.log(JSON.stringify({total: out.total, same: out.same, partial: out.partial, opposite: out.opposite, skipped}));
