@@ -36,8 +36,28 @@ export async function auditMonthly({ids,draft=false,docs=false}={}) {
    const old=oldFor(bundle,a);if(!old){err(key,'baseline','No source row');continue;}
    counts[a.outcome]=(counts[a.outcome]||0)+1;
    if(!['favourable','difficult'].includes(a.outcome))err(key,'outcome','Unexpected code');
-   if(a.outcome!==old[2])err(key,'baseline-decision','Outcome changed without a separately implemented decision correction review');
-   if(a.judgment!==old[9]) {
+   const dc=a.decisionCorrection;
+   if(dc) {
+    // 即应订正（2026-12-01，用户定，docs/review/INTERVIEW_IMMEDIATE_RESPONSE_20261201.md）：本用与变用一生一克时，
+    // 面试能否通过依本用（「用为占之即应」）。只许这一种改结论，并绑定原结论、原判断、原取期。
+    const rel=Object.fromEntries(independentFacts(id,a.movingLine,a.monthBranch).relations.map(e=>[e.role,e.type]));
+    const ug=rel.use==='use_generates_body',uc=rel.use==='use_controls_body',cg=rel.changed_use==='use_generates_body',cc=rel.changed_use==='use_controls_body';
+    if(dc.rule!=='immediate-response')err(key,'decision-correction','Unknown rule');
+    if(!((ug&&cc)||(uc&&cg)))err(key,'decision-correction','Chart is not a use/changed-use generate-control conflict');
+    else if(a.outcome!==(ug?'favourable':'difficult'))err(key,'decision-correction','Outcome must follow the starting use (即应)');
+    if(a.outcome===old[2])err(key,'decision-correction','Outcome unchanged; remove the record');
+    if(dc.old?.outcome!==old[2]||dc.old?.judgment!==old[9]||JSON.stringify(dc.old?.timing)!==JSON.stringify(old[10]))err(key,'decision-correction','Must bind the exact baseline outcome, judgment and timing');
+    if(dc.new?.outcome!==a.outcome||dc.new?.judgment!==a.judgment||JSON.stringify(dc.new?.timing)!==JSON.stringify(a.timing))err(key,'decision-correction','Must bind the exact new outcome, judgment and timing');
+    if(typeof dc.reason!=='string'||han(dc.reason)<20)err(key,'decision-correction','Reason too short');
+    if(typeof dc.decidedBy!=='string'||!dc.decidedBy.trim())err(key,'decision-correction','decidedBy required');
+    if(!Array.isArray(dc.quotes)||!dc.quotes.length||dc.quotes.some(q=>typeof q?.title!=='string'||typeof q?.quote!=='string'||!q.quote.trim()))err(key,'decision-correction','Classical quotations required');
+    const local=(dc.sourceEvidence||[]).filter(e=>typeof e?.path==='string'&&typeof e?.scope==='string'&&e.scope.trim());
+    if(!local.length)err(key,'decision-correction','At least one concrete local source path and scope are required');
+    for(const e of local){if(!/^(sources|data|docs)\//u.test(e.path)||e.path.split('/').includes('..'))err(key,'decision-correction','Source must be a repository-relative evidence path');else try {await access(e.path);}catch {err(key,'decision-correction','Evidence path not found: '+e.path);}}
+    if(a.judgmentCorrection)err(key,'decision-correction','Do not combine with judgmentCorrection');
+    report.decisionCorrections=(report.decisionCorrections||0)+1;
+   } else if(a.outcome!==old[2])err(key,'baseline-decision','Outcome changed without a separately implemented decision correction review');
+   if(dc) {} else if(a.judgment!==old[9]) {
     const c=a.judgmentCorrection;
     if(!c||c.old!==old[9]||c.new!==a.judgment||typeof c.reason!=='string'||han(c.reason)<12||c.impact?.outcomeChanged!==false||c.impact?.timingSignatureChanged!==false)err(key,'judgment-correction','Correction must bind exact old/new wording, a substantive reason and unchanged outcome/timing structure');
     else {
@@ -50,7 +70,7 @@ export async function auditMonthly({ids,draft=false,docs=false}={}) {
      report.judgmentCorrections.push({key,old:c.old,new:c.new,reason:c.reason,sourceEvidence:c.sourceEvidence,interpretationApproval:'not-implied-by-structural-check'});
     }
    } else if(a.judgmentCorrection)err(key,'judgment-correction','Correction record present but judgment is unchanged');
-   if(timingSignature(a.timing)!==timingSignature(old[10]))err(key,'baseline-timing','Changed timing kind, role, method, count or presence');
+   if(!dc&&timingSignature(a.timing)!==timingSignature(old[10]))err(key,'baseline-timing','Changed timing kind, role, method, count or presence');
    if(typeof a.title!=='string'||!a.title.trim()||typeof a.short!=='string'||!Array.isArray(a.paragraphs)||a.paragraphs.some(p=>typeof p!=='string'||!p.trim())){err(key,'copy-shape','Missing title, short or nonempty paragraphs');continue;}
    const body=a.paragraphs.join('\n\n'),bLen=han(body),sLen=han(a.short);
    detail.bodyHanRange=[Math.min(detail.bodyHanRange[0],bLen),Math.max(detail.bodyHanRange[1],bLen)];
@@ -105,6 +125,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href) {
  const ids=value('--hex')?.split(',').map(Number);
  const report=await auditMonthly({ids,draft:args.includes('--draft'),docs:args.includes('--docs')});
  if(value('--json'))await writeFile(value('--json'),JSON.stringify(report,null,2)+'\n');
- console.log(JSON.stringify({status:report.status,articles:report.articleCount,hexagrams:report.hexagrams.length,bodyHanRange:report.bodyHanRange,shortHanRange:report.shortHanRange,chartComparisons:report.chartComparisons,chartMismatches:report.chartMismatches.length,dateCases:report.dateCases,errors:report.errors.slice(0,30),duplicateLongSentences:report.duplicateLongSentences.slice(0,12),flexibleLengthWarnings:report.warnings.length},null,2));
+ console.log(JSON.stringify({status:report.status,articles:report.articleCount,decisionCorrections:report.decisionCorrections||0,hexagrams:report.hexagrams.length,bodyHanRange:report.bodyHanRange,shortHanRange:report.shortHanRange,chartComparisons:report.chartComparisons,chartMismatches:report.chartMismatches.length,dateCases:report.dateCases,errors:report.errors.slice(0,30),duplicateLongSentences:report.duplicateLongSentences.slice(0,12),flexibleLengthWarnings:report.warnings.length},null,2));
  process.exitCode=report.errors.length?1:0;
 }
