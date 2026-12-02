@@ -1,0 +1,328 @@
+{
+ "primaryId": 15,
+ "baselineCommit": "6efad95858dbd878815bfeba4bdef45a6aec1a07",
+ "editor": "claude-opus-5-5",
+ "reviewedAt": "2026-11-22T03:42:54.576Z",
+ "wholeArticlesRead": 72,
+ "sourceSha256": "71746bafb0db74ebd9b97e0bb8aacbc20b3fe45f417e7d6f75394512a4155812",
+ "reviewerIsHuman": false,
+ "userIndividuallyAccepted": false,
+ "status": "partially-reviewed",
+ "authorshipScope": {
+  "newlyWritten": "地山谦六爻×十二月共72篇，按 LOVE_MONTHLY_BRIEF 逐篇手写标题、简断与五段正文；未用句库、随机拼句、自动扩写或脚本批量断句、替换。结论照五气源第2栏，专业说明照抄第9栏一字未改，取期照第10栏的种类、位置与方法，事件、提示、依据与无期说明按新桃花重写。",
+  "currentReadback": "首爻12篇写完即整篇输出读回并交协调者通读放行；其余五爻每写完一爻跑 check-monthly --draft、style-monthly、consolation-scan、intra-repeat、cross-sim（两类）、tishuai-audit、meihua-attr-audit、commentary-audit，再把标题、简断、全部自然段与取期整篇输出读回。三爻、五爻、六爻因与同月他爻篇间相似超限、厚度不足而整爻重写，重写后整爻再读。全卦收尾时为补厚、改换「往下发展的」高频说法、拆长句所改的篇（2/酉、3/亥、3/丑、4/卯辰申酉戌亥、5/午子丑亥、1/卯亥等），改后逐篇整篇再读。",
+  "notClaimed": "作者自读不冒充独立全文审稿或换人通读，不冒充人工或用户逐篇验收；脚本通过不等于已读；古籍解释与现行判定规则之间的张力只登记，不据正文自行翻判。"
+ },
+ "sourceEvidence": [
+  {
+   "path": "sources/editorial/new-relationship-opportunity/hex-015.json",
+   "scope": "30行五气源：第2栏结论逐字照用；第9栏专业说明照抄；第10栏取期种类、位置照抄，事件与提示重写。"
+  },
+  {
+   "path": "sources/editorial/new-relationship-opportunity/polish-v5/hex-015.json",
+   "scope": "30条 itemRule 与 calculationNotes：初六五气 R2 有生有克按结局拆为成；二至上爻 R3 无生有克定为不成。"
+  },
+  {
+   "path": "data/authored-readings/exam/hex-015.json",
+   "scope": "经 scripts/review/packet.mjs new-relationship-opportunity 15 与 indirect-audit --table --hex 15 输出30盘本互变、六节点五态、四处直接关系与一层间接作用（坎生震、坎生巽为克体之卦得生；初爻坎克离、震生离相抵），逐篇对照。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/02謙.txt",
+   "scope": "谦卦辞、彖、大象、六爻爻辞小象、王弼注、孔颖达疏全文；正文所引王注孔疏逐字核过。"
+  },
+  {
+   "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+   "scope": "程传谦卦全文（大象、六爻），所引「自处至谦，众所共与也」「谦德充积于中」「凡贞吉……所自有也」「富者众之所归」「邑国，己之私有」等逐字核过。"
+  },
+  {
+   "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+   "scope": "本义谦卦卦辞与六爻注。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/04明夷.txt",
+   "scope": "初爻变卦：卦辞「利艰贞」、大象「用晦而明」、王注「藏明于内，乃得明也」。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/04解.txt",
+   "scope": "互卦：卦辞「无所往，其来复，吉」、王注、彖「解，险以动，动而免乎险」、大象「雷雨作，解」。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/05升.txt",
+   "scope": "二爻变卦：大象「地中生木，升。君子以顺德，积小以高大」。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/01坤.txt",
+   "scope": "三爻变卦：彖「坤厚载物，德合无疆」。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/06小過.txt",
+   "scope": "四爻变卦：卦辞「可小事，不可大事」「飞鸟遗之音，不宜上，宜下，大吉」、王注、彖「小过，小者过而亨也」、大象「行过乎恭……用过乎俭」。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/04蹇.txt",
+   "scope": "五爻变卦：卦辞「利西南，不利东北」、彖「蹇，难也，险在前也。见险而能止，知矣哉」、大象「君子以反身修德」、王注与孔疏。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/05艮.txt",
+   "scope": "上爻变卦：卦辞「艮其背，不获其身；行其庭，不见其人，无咎」、王注「相背故也」「所止在后，故不得其身也」、彖「时止则止」、大象「思不出其位」。"
+  },
+  {
+   "path": "sources/original/meihua-volumes-1-3.txt",
+   "scope": "实读487卦断遗论、493–494体用总诀、531–532婚姻占、571谒见占、655复明时令之应、682体用、688衰旺论、792占卦诀、798体用互变之诀、804体用衰旺之诀；篇名经 meihua-attr-audit 核对。"
+  },
+  {
+   "path": "docs/review/LOVE_MONTHLY_BRIEF.md",
+   "scope": "专项说明全文及其所列先读材料；ESTABLISHMENT_REJUDGE_20261119.md 第一、四、五节（谦九三、六四、六五裁定 E015-A01、A02）。"
+  }
+ ],
+ "lineReviews": [
+  {
+   "movingLine": 1,
+   "text": "谦谦君子，用涉大川，吉。",
+   "image": "“谦谦君子”，卑以自牧也。",
+   "reading": "以谦处下、以谦涉难而吉，与结局变用离火生体同向，五气皆能成。《谒见占》比和「欢然相见」写开局，体互震木得坎水所生为中段阻节，变用离火生体为收尾有人来就。取期按第10栏讲大致何时：春夏生体在变卦，引「生体是变卦，则稍迟耳」写成机缘在后半程；冬气只取撞期之阻；四季取本用，机缘在开头；秋气不取日子。十二篇分取小象、孔疏、王注、程传、本义及明夷、解、谦卦彖象各一处，不重复。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 2,
+   "text": "鸣谦，贞吉。",
+   "image": "“鸣谦贞吉”，中心得也。",
+   "reading": "鸣谦为谦德有闻，贞吉为守正自有之吉（程传「所自有也」），不落在遇人上。体互震木、变用巽木两处克体皆得坎水所生，全盘无生，五气皆不成；春令体死而两木旺，引「若体衰而逢克」。正文把好名声写成实在的长处，但不写成新缘将至；变卦升「地中生木」写收尾之木克。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 3,
+   "text": "劳谦，君子有终，吉。",
+   "image": "“劳谦君子”，万民服也。",
+   "reading": "九三为全卦唯一阳爻，众阴所宗，劳而能谦、有终而吉，是立身之吉。本用、变用（坤为地）皆与体比和，首尾相见和气；体互震木得坎水所生，中段一克落在自身事务上；无生体之卦，五气皆不成（同确定关系 E015-A01）。正文写成事务繁多、心力被分，建议分担与守常，不写对方。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "N015-A01"
+   ]
+  },
+  {
+   "movingLine": 4,
+   "text": "无不利，撝谦。",
+   "image": "“无不利，撝谦”，不违则也。",
+   "reading": "体在下卦艮，用互震木（外头）与变用震木（收尾）两处克体，皆得体互坎水所生；《谒见占》「用克体，不见」写外头与收尾的见面落空。「无不利」为吉辞，因盘中无生体之卦不翻（同 E015-A02），正文写明吉落在谦而守则的做法上。变卦小过「可小事，不可大事」「不宜上，宜下」写成只做小处往来、守在近处。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "N015-A01"
+   ]
+  },
+  {
+   "movingLine": 5,
+   "text": "不富以其邻，利用侵伐，无不利。",
+   "image": "“利用侵伐”，征不服也。",
+   "reading": "「不富以其邻」写成谦顺得人缘，人缘与新缘分开讲；「利用侵伐」按王注「以谦顺而侵伐」、程传「谦柔当防于过」写成对不合适的安排坚决说不，不搬征伐之象。用互震木克体，体互与变用两处坎水为体所克又同生震木；收尾变用坎水按《谒见占》「体克用，可见」写成主动去约可见着人，但无生体之卦，五气皆不成。「无不利」同四爻不翻。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "N015-A01",
+    "N015-C01"
+   ]
+  },
+  {
+   "movingLine": 6,
+   "text": "鸣谦，利用行师，征邑国。",
+   "image": "“鸣谦”，志未得也；“可用行师”，征邑国也。",
+   "reading": "王注「有名而已，志功未得也」、孔疏「但有虚名声闻之谦」，读为名声在外而所求未遂，于新缘即有影无实；「征邑国」按程传「谓自治其私」、本义「治其私邑」写成把力气用在自家事上，不写征伐。变卦艮为山卦辞「行其庭，不见其人」与盘面同向；本用、变用比和而用互震木克体，无生，五气皆不成。四季体旺，引682行「稍解其穷」说明盘中无制震之卦。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  }
+ ],
+ "findings": [
+  {
+   "id": "N015-A01",
+   "status": "maintained-by-policy",
+   "keys": [
+    "15/3/巳午辰未戌丑",
+    "15/5/巳午辰未戌丑",
+    "15/4/*",
+    "15/5/*"
+   ],
+   "finding": "九三、六五、上六的巳午与四季月体旺相、克体之震木休囚（packet 诊断「本变皆吉，中段弱克」），《体用衰旺之诀》「乘旺之气，虽有他卦克之，亦无大害」的有利一面明显；六四、六五「无不利」在升档表内，因盘中无生体之卦不翻。现行口径按无生有克定为不成，与确定关系 E015-A01、A02 及 E002-A03 裁定一致。正文如实写体有力、阻轻，「无大害」只讲不受损、不当事成；结论不改。"
+  },
+  {
+   "id": "N015-B01",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "15/1/*"
+   ],
+   "finding": "新桃花判「有」时按取期讲大致何时：春、夏两气生体之卦在变卦，引《占卦诀》「生体是变卦，则稍迟耳」写成机缘在中段周折之后；四季取期在本用比和，写成机缘在开头；冬气第10栏只取体互之阻，正文写成先有撞期、机缘在收尾而紧；秋气无期。只讲方向与先后，不写具体相识日子。"
+  },
+  {
+   "id": "N015-B02",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "15/*/*"
+   ],
+   "finding": "问事人尚无对象：正文不写「这段关系」「对方心意」，有人出现只说「遇到的人」；场合只写熟人介绍、聚会、同好活动、工作往来，举例用「多是……这一类」。体互之克写成自身事务挤开约见，用互、变用之克写成外头安排与收尾变动，均为卦位类推，不编具体经过。"
+  },
+  {
+   "id": "N015-C01",
+   "status": "fixed",
+   "keys": [
+    "15/5/*"
+   ],
+   "finding": "五气源第9栏与库本 lineText 原引六五作「不富，以其邻利用侵伐，无不利」，《周易正义》断作「不富以其邻，利用侵伐，无不利」（孔疏「以，用也」）。协调者已按正义订正第9栏，经 monthly-judgment-sync --hex 15 同步（note：第 9 栏订正（协调者））；正文六五中引作「不富，以其邻利用侵伐，无不利」的辰午申戌亥五篇与引作「不富，以其邻」的寅卯巳丑四篇，均按正义断句改为「不富以其邻，利用侵伐，无不利」「不富以其邻」，改后逐篇整篇再读。",
+   "impact": {
+    "outcomeChanged": false,
+    "timingSignatureChanged": false
+   }
+  },
+  {
+   "id": "N015-D01",
+   "status": "corrected-unsupported-scenes",
+   "keys": [
+    "15/*/*"
+   ],
+   "finding": "第10栏取期事件原写「已经改过见法的会面」「已定的初见」「已经说到的后续见面」等预设已有对象或会面的情节，按新桃花改为看得见的聚会、活动、约见安排；提示去掉「暂时办不成就留到以后」一类许诺；秋令五条无期说明原只有十余字，补写为30–60字，不用「日级、节点、生体、克体、依据不足」。种类、位置与方法不变，同气月份相同。"
+  },
+  {
+   "id": "S015-J01",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "15/2/亥",
+    "15/2/子",
+    "15/3/亥",
+    "15/3/子",
+    "15/4/亥",
+    "15/4/子",
+    "15/5/亥",
+    "15/5/子",
+    "15/6/亥",
+    "15/6/子"
+   ],
+   "finding": "2026-11-20 协调者：第 9 栏订正（审稿人逐条核）：跨月「最」不成立者去「最」；「但不要克体之卦气旺」「乘旺之气……亦无大害」「可刻期而至」只在字面之气真旺时引；复六四六五用党多措辞等，本卦 10 篇的专业说明照新第 9 栏同步，失效的 judgmentCorrection 一并去掉；标题、简断、正文、取期一字未动，结论不变。"
+  },
+  {
+   "id": "W015-B01",
+   "status": "fixed",
+   "keys": [
+    "15/2/亥",
+    "15/3/亥",
+    "15/4/亥",
+    "15/5/亥",
+    "15/6/亥"
+   ],
+   "finding": "2026-11-21 修订人：《体用衰旺之诀》「但不要克体之卦气旺」「乘旺之气，虽有他卦克之，亦无大害」「若卦体旺而复有生体之卦……可刻期而至矣」三句，只在字面所说之气当月真旺时引，与第 9 栏订正同一口径。本卦 5 篇正文误引，逐句手改：15/2/亥：正文第2段「但不要克体之卦气旺」（克者只相）改为不合「克体之卦宜衰」。15/3/亥：正文第2段「但不要克体之卦气旺」（克者只相）改为不合「克体之卦宜衰」。15/4/亥：正文第2段「但不要克体之卦气旺」（克者只相）改为不合「克体之卦宜衰」。15/5/亥：正文第3段「但不要克体之卦气旺」（克者只相）改为不合「克体之卦宜衰」。15/6/亥：正文第3段「但不要克体之卦气旺」（克者只相）改为不合「克体之卦宜衰」。改后整篇读回，正文均不低于 470 字，全卦中位不低于 500；结论、取期、专业说明不动。"
+  },
+  {
+   "id": "Y015-B01",
+   "status": "fixed",
+   "keys": [
+    "15/2/寅",
+    "15/2/卯",
+    "15/2/午",
+    "15/2/申",
+    "15/2/酉",
+    "15/3/寅",
+    "15/3/卯",
+    "15/3/辰",
+    "15/3/巳",
+    "15/3/午",
+    "15/3/未",
+    "15/3/申",
+    "15/3/酉",
+    "15/3/戌",
+    "15/3/子",
+    "15/3/丑",
+    "15/4/寅",
+    "15/4/卯",
+    "15/4/巳",
+    "15/4/午",
+    "15/4/申",
+    "15/4/酉",
+    "15/5/寅",
+    "15/5/卯",
+    "15/5/巳",
+    "15/5/午",
+    "15/5/申",
+    "15/5/酉",
+    "15/6/寅",
+    "15/6/卯",
+    "15/6/辰",
+    "15/6/巳",
+    "15/6/午",
+    "15/6/申",
+    "15/6/酉"
+   ],
+   "finding": "2026-11-22 修订人：style-monthly 查出本卦 35 篇有段落以「某月宜」起头（多为末段收尾，用户面试稿 0/72），属收尾成模子。逐篇手改该段起句，从前一段的盘面或结论承接，落到本篇本月的做法上，各篇起法不同，不换成新的固定套话；「宜」字留在句中，意思、判断、标题、简断、取期、专业说明不动。改后全卦段首「某月宜」0 篇，逐篇读回该段与上段通顺，monthly-gate 通过。"
+  }
+ ],
+ "batchReadback": [
+  {
+   "movingLine": 1,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "首爻写完整篇输出读回，交协调者通读放行；放行后为收尾句式去模子改卯、亥末句，改后两篇整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 2,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "写完补厚、拆长句后12篇整篇输出读回；收尾时酉月改判词说法，改后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 3,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "初稿与同月二爻篇间相似超限，整爻重写后12篇整篇输出读回；收尾时亥、丑两篇改动后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 4,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "补厚、拆长句后12篇整篇输出读回；收尾时卯辰申酉戌亥六篇改动后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 5,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "初稿与同月四爻篇间相似超限，整爻从「坎水两见」重写后12篇整篇输出读回；收尾时午、子、丑、亥四篇改动后整篇再读；协调者订正第9栏断句后，寅卯辰巳午申戌亥丑九篇改引六五爻辞断句，改后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 6,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "初稿与同月五爻篇间相似超限、判词篇内重出，整爻重写后12篇整篇输出读回。",
+   "status": "author-readback-complete"
+  }
+ ],
+ "checks": {
+  "monthlyStructure": "72 complete; check-monthly --hex 15 见 gate",
+  "style": "style-monthly passed：句均32.8、十字内短句0、宜每千句129、简断均82、月份开头0",
+  "consolation": 0,
+  "intraRepeat8": 0,
+  "crossSim": "别卦与同卦异爻最高6.9%（门槛8%），同爻异月最高12.6%（门槛15%）",
+  "tishuai": 0,
+  "meihuaAttr": 0,
+  "citations": "commentary-audit --monthly 本卦未核实0",
+  "outcomes": {
+   "favourable": 12,
+   "difficult": 60
+  },
+  "bodyHanRange": [
+   477,
+   630
+  ],
+  "bodyHanMedian": 503,
+  "shortHanRange": [
+   75,
+   93
+  ]
+ },
+ "independentReview": {
+  "status": "pending",
+  "reviewerIsHuman": false,
+  "scope": "待没写过本卦的 Opus 按 JOBCHANGE_INDEPENDENT_READ.md 换人整卦通读"
+ },
+ "realWorldPredictionAccuracy": "not-validated"
+}

@@ -1,0 +1,266 @@
+{
+ "primaryId": 47,
+ "baselineCommit": "532dc825b2e17fc3dd1914d538d2213707ceb276",
+ "editor": "claude-opus-5-5",
+ "reviewerIsHuman": false,
+ "userIndividuallyAccepted": false,
+ "status": "partially-reviewed",
+ "independentReview": {
+  "status": "pending",
+  "reviewerIsHuman": false,
+  "scope": "尚未由另一作者逐篇独立全文审阅；排盘、日期与查重只经检查脚本核对。"
+ },
+ "realWorldPredictionAccuracy": "not-validated",
+ "reviewedAt": "2026-11-22T08:10:42.132Z",
+ "wholeArticlesRead": 72,
+ "sourceSha256": "7d8eea4ccf691029e62f09df0123b74a8d809a1bf7c8020624e15e46bf19b617",
+ "authorshipScope": {
+  "newlyWritten": "泽水困六爻×十二月共72篇，逐篇手写标题、简断与五至七段正文；未用句库、随机拼句、自动扩写或脚本批量生成正文。结论照五气源第2栏，专业说明照抄同气第9栏（组装时读取现行文本，含协调者2026-11-22订正，并跑 monthly-judgment-sync 核过），取期照第10栏的种类与位置，事件、提示、依据与无期说明按复合场面手写重写。组装脚本只抄第2、9栏与取期结构；拆句、补厚、去重、改说法均按逐条手写的旧句→新句精确替换，替换后整篇读回。每爻手写稿另存于 D:/Wengua-Meihua/_lw/r47_48/lines/。",
+  "currentReadback": "每写完一爻即跑全部检查并把12篇标题、简断、全部正文与取期完整输出读回。全卦写完后按 indirect-audit --monthly 查出：生体之卦受离火所克而无生（第八节规则3）、克体之卦受离火所克而无生（规则2）的篇，正文仍有把旺相之金写成「生得足、减而仍实」「减过仍重」的说法，逐句改为按一层作用作弱论，改后改动的篇整篇再读；补厚与去相似所改之篇亦整篇再读。",
+  "notClaimed": "作者自读不冒充独立全文审稿，不冒充人工或用户逐篇验收；检查脚本通过不等于已读；古籍解释与现行判定之间的张力只登记，不据正文自行翻判。"
+ },
+ "sourceEvidence": [
+  {
+   "path": "sources/editorial/relationship-reconciliation/hex-047.json",
+   "scope": "30行五气源：第2栏结论逐字照用、第9栏专业说明照抄（含协调者订正）、第10栏取期种类与位置照抄。"
+  },
+  {
+   "path": "scripts/review/packet.mjs relationship-reconciliation 47",
+   "scope": "30盘本互变六节点五态与四处直接关系逐气核对。"
+  },
+  {
+   "path": "scripts/review/indirect-audit.mjs relationship-reconciliation --table --hex 47",
+   "scope": "一层间接作用逐气核对，正文照此表写；生克并见处按相抵。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/05困.txt",
+   "scope": "困卦辞、彖、大象、六爻爻辞小象与王注孔疏全文；正文所引王注孔疏逐字核过。"
+  },
+  {
+   "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷4.txt",
+   "scope": "困卦程传全文（六三「唯死而已」等语不入正文）。"
+  },
+  {
+   "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+   "scope": "困卦本义（初六「伤而不能安」不入正文）。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/06兌.txt、05萃.txt、03大過.txt、03坎.txt、04解.txt、02訟.txt",
+   "scope": "六爻变卦兑、萃、大过、坎、解、讼之卦辞、彖、大象及王注孔疏，按月分取。"
+  },
+  {
+   "path": "sources/original/meihua-volumes-1-3.txt",
+   "scope": "实读144观梅占、487卦断遗论、493–495体用总诀、531–532婚姻占、567行人占、682体用、688衰旺论、792占卦诀、796–798体用互变之诀、804体用衰旺之诀；篇名经 meihua-attr-audit 核对。"
+  },
+  {
+   "path": "docs/review/LOVE_MONTHLY_BRIEF.md",
+   "scope": "复合写法、口吻厚度、篇间相似与关口。"
+  },
+  {
+   "path": "docs/review/LOVE_WRITER_PROMPT.md",
+   "scope": "「前批写手查出、协调者已裁定的事项」一节全文照办。"
+  },
+  {
+   "path": "docs/READING_POLICY_V2.md",
+   "scope": "第八节一层间接生克规则1–4（受克而无生作气弱论），第十节休为无气。"
+  }
+ ],
+ "lineReviews": [
+  {
+   "movingLine": 1,
+   "text": "臀困于株木，入于幽谷，三岁不觌。",
+   "image": "“入于幽谷”，幽不明也。",
+   "reading": "五气皆不成（体生本用坎水、用互离火克、无生体之卦；离火得巽生受坎克相抵）。读为想近而被隔、退而自藏，三岁不觌是久不相见之象，不当确切年数；株木只取「坐不安、无所庇」之理，不取伤损。王注「二隔其路」「以自藏」「困解乃出」、孔疏、程传、本义、卦辞「有言不信」、大象「泽无水」、变卦兑「丽泽」「以说说物」按月分取。巳午体死才引「若体衰而逢克」；申月体旺才引乘旺两句并写明只免大害。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 2,
+   "text": "困于酒食，朱绂方来，利用享祀；征凶，无咎。",
+   "image": "“困于酒食”，中有庆也。",
+   "reading": "寅卯、申酉、亥子、四季能成（变用坤土生体，有生有克结局看变），巳午不成（体死而离火当令，征凶落到结果）。读为照应已来而再往前强求则凶：能成之月写成回应来了不加码、不急定大事；不成之月写成把回应当回应本身。王注「盈而又进」「谦以待物」「能招异方」、孔疏、程传「利用至诚」「安其所遇」、本义「厌饫苦恼」、萃卦彖「萃，聚也」与孔疏「由情同也」、大象「泽上于地」按月分取。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 3,
+   "text": "困于石，据于蒺藜；入于其宫，不见其妻，凶。",
+   "image": "“据于蒺藜”，乘刚也；“入于其宫，不见其妻”，不祥也。",
+   "reading": "五气皆不成（无生体之卦，变用巽木为体所克）。读为进退都无着落、回到旧处不见其人；蒺藜只取「不可践、坐不住」之理，王注「四自纳初」不入正文以免暗指第三者，程传「唯死而已」不入正文。孔疏「蒺藜之草，有剌而不可践也」底本作「剌」，改白话不引原句。大过大象「独立不惧，遁世无闷」、彖「本末弱」取作退而自立。申酉收尾体克用引「可成但成之迟」只管收尾一处，不写不迟。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F047-C01"
+   ]
+  },
+  {
+   "movingLine": 4,
+   "text": "来徐徐，困于金车，吝，有终。",
+   "image": "“来徐徐”，志在下也；虽不当位，有与也。",
+   "reading": "五气皆能成（无克体之卦，本用兑金生体）。兑金受离火所克而无生，按第八节规则3作气弱论，申酉兑金当令也写作薄托，成在一路无克；来徐徐写成回头来得慢，金车只作横在中间的一件实事，「多是距离、时间安排或一件没理完的旧事这一类」。程传「疑其少已而之他」不入正文。坎卦大象「水洊至」、王注「相仍而至」、程传「洊习而不骤」、彖「行险而不失其信」按月分取。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F047-J01"
+   ]
+  },
+  {
+   "movingLine": 5,
+   "text": "劓刖，困于赤绂；乃徐有说，利用祭祀。",
+   "image": "“劓刖”，志未得也；“乃徐有说”，以中直也；“利用祭祀”，受福也。",
+   "reading": "五气皆不成（本用生体而结局变用震木泄体，先吉后凶）。劓刖为刑罚之象，正文只在寅月引全句并说明只取其理，其余各月只引「乃徐有说」「利用祭祀」，不讲刑罚；赤绂只取「以刚失之」之理。乃徐有说写成相处上能和缓，不写成回头。兑金受离火所克作弱论。解卦序卦「解者，缓也」、彖「动而免乎险」取作收尾松开。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F047-J01"
+   ]
+  },
+  {
+   "movingLine": 6,
+   "text": "困于葛藟，于臲卼；曰动悔有悔，征吉。",
+   "image": "“困于葛藟”，未当也；“动悔有悔”，吉行也。",
+   "reading": "五气皆能成（本用兑金、变用乾金皆生体，无克体之卦）。两金受离火所克作弱论，申酉当令亦写薄托。征吉读为知悔而改、改而后行，悔写成认下自己从前的不当，不写道歉求和、不编分开缘由。讼卦辞「终凶」不作结论，只取大象「作事谋始」与王注「物有其分」作开头说定分寸。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F047-J01"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "F047-J01",
+   "status": "open-priority",
+   "keys": [
+    "47/4/申",
+    "47/4/酉",
+    "47/5/申",
+    "47/5/酉",
+    "47/6/申",
+    "47/6/酉"
+   ],
+   "finding": "九四、九五、上六申酉第9栏写「兑金旺而受囚离所克，帮扶减而仍在」「开头照应仍在」「首尾照应减而仍实」。同栏前文已按《体用》「彼灭其吉」定为帮扶作气弱论，indirect-audit 表亦为「生体受制而薄」，按定稿第八节规则3（生体之卦另有一处克它而无一处生它，按气弱论）与协调者已裁定「当令之卦受无气之卦克仍按气弱」，「仍实」与之相抵。正文一律写作弱论、薄托，第9栏未改，报协调者核定。"
+  },
+  {
+   "id": "F047-J02",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "47/4/巳",
+    "47/4/午",
+    "47/6/巳",
+    "47/6/午"
+   ],
+   "finding": "九四、上六巳午第9栏原有「成得最慢」，四季体死而生体之卦得相，最慢与否不定；写作中报出后协调者2026-11-22改为「成得慢」，已跑 monthly-judgment-sync 同步4篇专业说明。正文写「极慢、极缓」，不写「最慢」。"
+  },
+  {
+   "id": "F047-C01",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "47/3/卯"
+   ],
+   "finding": "困六三孔疏「蒺藜之草，有剌而不可践也」，参考本作「剌」（当为刺），引文核对不过，正文改白话「一片踩不下脚的草地」，不引原句。"
+  },
+  {
+   "id": "F047-T01",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "47/1/亥",
+    "47/1/子",
+    "47/2/申",
+    "47/2/酉",
+    "47/2/亥",
+    "47/2/子",
+    "47/4/寅",
+    "47/4/卯",
+    "47/4/巳",
+    "47/4/午",
+    "47/5/寅",
+    "47/5/卯",
+    "47/5/巳",
+    "47/5/午",
+    "47/5/亥",
+    "47/5/子",
+    "47/6/寅",
+    "47/6/卯",
+    "47/6/巳",
+    "47/6/午",
+    "47/6/亥",
+    "47/6/子"
+   ],
+   "finding": "第10栏无期说明原多为20字上下的提要，有「较难单定日窗」「无独立近日时窗」之类，月稿按无期说明30–60字、不用日级节点等词的要求逐条重写；发布回写第10栏时一并更新。"
+  },
+  {
+   "id": "S047-J01",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "47/6/申",
+    "47/6/酉"
+   ],
+   "finding": "2026-11-20 协调者：第 9 栏订正：困上六申酉生体之卦受克按气弱论，「减而仍实」改「减而转薄」（F047-J01），本卦 2 篇的专业说明照新第 9 栏同步，失效的 judgmentCorrection 一并去掉；标题、简断、正文、取期一字未动，结论不变。"
+  }
+ ],
+ "batchReadback": [
+  {
+   "movingLine": 1,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、phrase-scan 与 commentary-audit。首爻交协调者通读后放行。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 2,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、phrase-scan 与 commentary-audit。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 3,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、phrase-scan 与 commentary-audit。初稿偏薄，逐篇补写后整爻再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 4,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、phrase-scan 与 commentary-audit。初稿偏薄，逐篇补写；去除两层连推（理离火则兑金生得更足）后整篇再读；末段作弱论订正后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 5,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、phrase-scan 与 commentary-audit。补写新段后发现与前段重复，合并重写后整篇再读；末段作弱论订正后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 6,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、phrase-scan 与 commentary-audit。四季四篇相似超限，整爻重写；末段作弱论订正后整篇再读。",
+   "status": "author-readback-complete"
+  }
+ ],
+ "checks": {
+  "monthlyStructure": "72 complete；bash scripts/review/monthly-gate.sh relationship-reconciliation 47",
+  "bodyHanRange": [
+   482,
+   617
+  ],
+  "bodyHanMedian": 522,
+  "shortHanRange": [
+   75,
+   98
+  ],
+  "outcomes": {
+   "difficult": 38,
+   "favourable": 34
+  },
+  "sameQiMonths": "寅卯、巳午、申酉、亥子及辰未戌丑各组结论、专业说明与取期完全相同，正文逐月分写。",
+  "timing": "取期种类、位置照第10栏，事件、提示、依据重写，提示不以若、如起句；无期说明36–49字。",
+  "consolationScan": "0（无豁免）",
+  "intraRepeat8": 0,
+  "tishuai": 0,
+  "meihuaAttr": 0,
+  "indirectAuditMonthly": 0,
+  "citationAudit": "本卦未核实引文0"
+ }
+}

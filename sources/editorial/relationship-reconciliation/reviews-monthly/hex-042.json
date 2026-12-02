@@ -1,0 +1,301 @@
+{
+ "primaryId": 42,
+ "baselineCommit": "532dc825b2e17fc3dd1914d538d2213707ceb276",
+ "editor": "claude-opus-5-5",
+ "reviewedAt": "2026-11-22T06:59:35.952Z",
+ "wholeArticlesRead": 72,
+ "sourceSha256": "12e77a086bbca2dc75f93d06f3c5a8ddd61ce0f5eb8f33324a3fc3dddf906170",
+ "reviewerIsHuman": false,
+ "userIndividuallyAccepted": false,
+ "status": "partially-reviewed",
+ "authorshipScope": {
+  "newlyWritten": "风雷益六爻×十二月共72篇，逐篇手写标题、简断与五至七段正文；未用句库、随机拼句、自动扩写或脚本批量生成正文。结论照五气源第2栏，专业说明照抄同气第9栏，取期照第10栏的种类、位置与依据，事件、提示与无期说明按复合场面手写重写。组装脚本只抄第2、9栏与取期结构；补厚、拆句、去重、改起句均按逐条手写的旧句→新句精确替换，替换后整篇或整段读回。",
+  "currentReadback": "每写完一爻即跑全部检查，并把12篇完整输出读回。三爻、上爻初稿与九二、六四同月篇共用过多或偏薄，整爻重写第二稿后再整篇读回；其余各爻补段、拆句后整爻再读。全卦写完后自查出三类成批同式：简断首句「这一回复合不了」等同一开头超过2篇、末段「眼下宜做的」「开头气力足的时候」等同一起句超过3篇、「回到一起的事某月不提」一类收尾句26篇，逐条手改（简断起句24篇、末段起句16篇、不提句23篇），改后72篇简断、首段与末段再全部读一遍。",
+  "notClaimed": "作者自读不冒充独立全文审稿，不冒充人工或用户逐篇验收；检查脚本通过不等于已读；古籍解释与现行判定之间的张力只登记，不据正文自行翻判。"
+ },
+ "sourceEvidence": [
+  {
+   "path": "sources/editorial/relationship-reconciliation/hex-042.json",
+   "scope": "30行五气源：第2栏结论逐字照用（能成4气、不成26气）、第9栏专业说明照抄、第10栏取期种类与位置照抄。"
+  },
+  {
+   "path": "scripts/review/packet.mjs relationship-reconciliation 42",
+   "scope": "30盘本互变六节点五态与四处直接关系逐气核对：一、二、三爻体巽木、用震木；四、五、上爻体震木、用巽木；体用比和；互卦山地剥；变卦依次为风地观、风泽中孚、风火家人、天雷无妄、山雷颐、水雷屯。"
+  },
+  {
+   "path": "scripts/review/indirect-audit.mjs relationship-reconciliation --table --hex 42",
+   "scope": "一层间接作用：二爻兑金、四爻乾金克体而得两土所生作有力；上爻坎水生体而受两土所制作气弱；一、三、五爻无。正文照此表写。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/04益.txt",
+   "scope": "益卦辞、彖、大象与六爻爻辞、小象、王注、孔疏全文；正文所引逐字对过。"
+  },
+  {
+   "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+   "scope": "益卦本义全文。"
+  },
+  {
+   "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+   "scope": "益卦程传全文（初九「在至下而当大任」、六二「满则不受，虚则来」「质本阴柔」、六三「虽有诚意而所为不合中行亦不可也」、六四「为依，依附于上也」、九五「以阳实在中，有孚之象也」、上九「专欲益己，其害大矣」「所当速改也」等）。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/03觀.txt、06中孚.txt、04家人.txt、03無妄.txt、03頤.txt、01屯.txt、03剝.txt",
+   "scope": "各变卦与互卦剥的卦辞、彖、大象及王注孔疏。"
+  },
+  {
+   "path": "sources/original/meihua-volumes-1-3.txt",
+   "scope": "实读144观梅占、494–495体用总诀、531–532婚姻占、567行人占、682体用、688衰旺论、792占卦诀、798体用互变之诀、804体用衰旺之诀。"
+  },
+  {
+   "path": "docs/review/LOVE_MONTHLY_BRIEF.md、LOVE_RECON_NEWPARTNER_POLICY_DRAFT_20261121.md、ESTABLISHMENT_REJUDGE_20261119.md、LOVE_WRITER_PROMPT.md",
+   "scope": "问项写法、口径、婚恋专属爻辞表（42·6 降档「莫益之，或击之……凶」；42·1、42·2、42·5 升档）与已裁定事项（E042-A04 互卦剥不主断）。"
+  }
+ ],
+ "lineReviews": [
+  {
+   "movingLine": 1,
+   "text": "利用为大作，元吉，无咎。",
+   "image": "“元吉无咎”，下不厚事也。",
+   "reading": "体巽木、用震木比和，两互与变用风地观三处土受体所克，无生无克。寅卯、亥子两木有力，能成，「体克用，可成但成之迟」写成收尾要亲手落定、迟得有限；巳午、申酉、四季两木无气，不成，体休、体囚月份不引「皆是衰卦」，只在申酉体死时引。「大作」读为复合这件大事须做到尽善，「下不厚事」读为力不足时不硬揽。王注「处益之初，居动之始」「大作非小功所济」「居下非厚事之地」、孔疏「有其才而无其位」、程传「小善不足以称」「必能济大事而致元吉」、本义「不可徒然无所报效」，益彖「损上益下」「益动而巽」「凡益之道，与时偕行」、大象「见善则迁，有过则改」，观卦辞与大象，剥彖与大象（只作中段之象），按月分取。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 2,
+   "text": "或益之十朋之龟，弗克违，永贞吉。王用享于帝，吉。",
+   "image": "“或益之”，自外来也。",
+   "reading": "五气皆不成：本用比和，两土受体所克又去生变用兑金，兑金克体按有力论（观梅占「克体之卦气盛」），无生体之卦，克在结局。「益自外来，不召自至」读为开头往来的顺当，不当作回头的凭据；「永贞吉」是长守其正才吉；「王用享于帝」只取诚敬，不搬祭天之事。王注、孔疏、程传「满则不受，虚则来」「质本阴柔」「以柔居柔，疑益之未固」「人处中正之道，虚其中以求益」、本义「爻位皆阴，故以永贞为戒」，中孚彖王注「争竞之道不兴」，按月分取。寅卯体旺才引「乘旺之气……亦无大害」，申酉体死且兑金当令才引「若体衰而逢克」「但不要克体之卦气旺」。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 3,
+   "text": "益之用凶事，无咎。有孚中行，告公用圭。",
+   "image": "益“用凶事”，固有之也。",
+   "reading": "五气皆不成：本用比和，变用风火家人离火受体所生，结局泄体，无生体之卦（《体用总诀》「用吉变凶者，先吉后凶」）。「用凶事」读为对方遇到难处时出力，不写灾祸；「益不为私」读为帮忙不夹带求合、不作挽回筹码；「有孚中行」读为诚信而有度。王注「若能益不为私，志在救难，壮不至亢，不失中行」、孔疏「以阴居阳，不能谦退，是求益者也」「明其为救凶，则不可求益」、程传「唯于患难非常之事则可量宜应卒」「虽有诚意而所为不合中行亦不可也」「有诚孚而得中道，则能使上信之」、本义「警戒震动乃所以益之」「欲其困心衡虑」，家人大象「言有物，行有恒」与王注、卦辞王注「各自修一家之道」，按月分取；家人「利女贞」「女正位乎内」等性别分工之辞不进正文。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 4,
+   "text": "中行，告公从，利用为依迁国。",
+   "image": "“告公从”，以益志也。",
+   "reading": "五气皆不成：体震木、用巽木比和，两土受体所克又去生变用天雷无妄的乾金，乾金克体按有力论，克在结局，无生体之卦。「告公从」读为所说之事被听进，是志意之益，不是结局之益；「依迁国」读为大的变动须有依凭、合中道，不编搬迁细节。王注「卑不穷下，高不处亢」「以斯告公，何有不从」、孔疏「迁国，国之大事，明以中行」、程传「若行得中道……告于上而获信从」「为依，依附于上也」、本义「三四皆不得中，故皆以中行为戒」「必有所依，然后能立」，无妄卦辞、彖、大象只作收尾之象，盘有生克不以卦象定结论。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 5,
+   "text": "有孚惠心，勿问元吉。有孚，惠我德。",
+   "image": "“有孚惠心”，勿问之矣。“惠我德”，大得志也。",
+   "reading": "体震木、用巽木比和，两互与变用山雷颐三处土受体所克，无生无克。寅卯、亥子两木有力，能成，「元吉」（升档表42·5）与盘面同向，「勿问」读为以诚相待、不反复追问；「体克用，可成但成之迟」写成收尾要亲手落定。巳午、申酉、四季不成，吉辞无旺相之力托着，元吉之意只停在相处之道上，不翻。王注「为益之大，莫大于信」「惠而不费」「以诚惠物，物亦应之」、孔疏「有惠有信，尽物之愿」、程传「以阳实在中，有孚之象也」「中心至诚」、本义「上有信以惠于下」，益彖「利有攸往，中正有庆」与王注、颐彖与疏，按月分取。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 6,
+   "text": "莫益之，或击之，立心勿恒，凶。",
+   "image": "“莫益之”，偏辞也。“或击之”，自外来也。",
+   "reading": "五气皆不成：体用比和、变用坎水生体（受两土所制作气弱），盘中无克体之卦；上九在降档表（42·6），凶辞无阻碍可落，直落结局。「或击之」按王注「怨者非一」读为怨责、不满，不作伤害之喻；「偏辞」读为一头求而另一头不应，落在复合须两人都愿意，不替对方断心意；「立心勿恒」按本义读作戒辞，落在自己守恒。王注「求益无已，心无恒者也」「独唱莫和」「人道恶盈」、孔疏「此有求而彼不应」「无恒之人，必凶咎之所集」、程传「专欲益己，其害大矣」「所当速改也」「苟公其心……人亦欲与之」、本义「立心勿恒，戒之也」「又有击之者矣」，屯卦辞、彖、大象只作收尾之象，按月分取。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F042-C01"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "F042-C01",
+   "status": "open-priority",
+   "keys": [
+    "42/6/寅",
+    "42/6/卯"
+   ],
+   "finding": "上九寅卯第9栏写「坎水休而受克，结局照应最薄」。上九五气中，坎水寅卯休、巳午囚、申酉相、亥子旺、四季死，且各气皆受两土所制；四季坎水死又受旺土所克、巳午坎水囚又受相土所克，照应都比寅卯更薄，「最薄」不成立（同气两月之外的跨气比较）。正文两篇只写「那一点照应本就薄」「很薄」，未跟写「最」；第9栏未改，报协调者订正。"
+  },
+  {
+   "id": "F042-I01",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "42/*/*"
+   ],
+   "finding": "六爻互卦皆为山地剥，卦辞「不利有攸往」与能成之气方向不同。照裁定 E042-A04，互卦不主断：初九、九五能成之篇说明「互卦之辞不定结论」，只借剥卦讲中段宜把事做实；不成之篇只借剥彖「顺而止之」「消息盈虚」、大象「厚下安宅」讲分寸。"
+  },
+  {
+   "id": "F042-I02",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "42/1/*",
+    "42/2/*",
+    "42/5/*"
+   ],
+   "finding": "婚恋升档之辞：初九「元吉」、六二「永贞吉；王用享于帝，吉」、九五「勿问元吉」。初九、九五寅卯亥子本已能成，吉辞同向；其余各气盘中无旺相生体之卦，不合升档条件，正文完整写出吉意并说明托不起的缘故，不把吉辞写小。六二「王用享于帝」只取诚敬之意。"
+  },
+  {
+   "id": "F042-I03",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "42/6/*"
+   ],
+   "finding": "上九「莫益之，或击之，立心勿恒，凶」在婚恋降档表（42·6）。五气盘中皆无克体之卦，凶辞直落结局，五气皆不成；单论体用（比和、变用生体）本可取成，正文各篇如实写出这一层，再说明凶辞落在两人能否重回一处上。「或击之」按王注、孔疏读作怨责，不写成伤害；「偏辞」只讲一头求、一头不应的往来方式，不断对方心意。"
+  },
+  {
+   "id": "F042-I04",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "42/3/*"
+   ],
+   "finding": "六三「益之用凶事」之「凶事」按王注「志在救难」、孔疏「救凶」读为在难处出力，正文写成对方遇到一时周转、手头事务一类难处时力所能及地帮，并按「益不为私」写明不把帮忙当作挽回筹码；不写灾祸、伤病。"
+  },
+  {
+   "id": "F042-I05",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "42/3/*",
+    "42/4/*",
+    "42/6/*"
+   ],
+   "finding": "变卦家人卦辞「利女贞」与彖「女正位乎内，男正位乎外」属性别分工之辞，不进正文，只取大象「言有物，行有恒」与卦辞王注「各自修一家之道」。变卦无妄「其匪正有眚，不利有攸往」、屯「勿用有攸往」是否定往前的卦辞，因各盘有生有克，不以卦象定结论，正文只作收尾之象。"
+  },
+  {
+   "id": "F042-I06",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "42/1/辰",
+    "42/1/未",
+    "42/1/戌",
+    "42/1/丑",
+    "42/2/申",
+    "42/2/酉",
+    "42/3/巳",
+    "42/3/午",
+    "42/4/申",
+    "42/4/酉",
+    "42/5/辰",
+    "42/5/未",
+    "42/5/戌",
+    "42/5/丑"
+   ],
+   "finding": "第9栏含「最」的句子逐条在本爻五气内核过：初九、九五四季「体囚制旺土最吃力」、六二申酉与六四申酉「末后之克最重」、六三巳午「末后泄体最重」均成立；上九寅卯「结局照应最薄」不成立，见 F042-C01。"
+  },
+  {
+   "id": "F042-D01",
+   "status": "corrected-unsupported-scenes",
+   "keys": [
+    "42/*/*"
+   ],
+   "finding": "第10栏旧事件、提示与无期说明里的「若……」起句、「日级」「依据不足」「确切日期」等字样与无据情节，按复合场面重写为看得见的事（同意先处理同一件事、对一条分寸说法一致、一项让不了的要求摆到面前、得到一个能实行的安排等），提示不以若、如、近期、要是起句；无期说明31–37字，不用日级、节点、生体、克体、依据不足。种类、位置与依据结构不变。"
+  },
+  {
+   "id": "F042-V01",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "42/*/*"
+   ],
+   "finding": "全卦写完后自查三类成批同式并逐条手改：简断首句「这一回复合不了」11篇、「这一回复合不成」6篇等同一开头超过2篇，改到每种不超过2篇；末段起句「眼下宜做的」「开头气力足的时候」「此时较稳妥的」「当下能做的」各4篇，改到每种不超过3篇；「回到一起的事某月不提」「复合的事某月不提」一类收尾句26篇，改为各自不同的说法，同式只留3篇。另把「回到一起的」「答应的照办」「盘里没有一」三个高频片段降到18篇以下。改后72篇简断、首段、末段全部再读。"
+  },
+  {
+   "id": "S042-J01",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "42/1/辰",
+    "42/1/未",
+    "42/1/戌",
+    "42/1/丑",
+    "42/5/辰",
+    "42/5/未",
+    "42/5/戌",
+    "42/5/丑",
+    "42/6/寅",
+    "42/6/卯"
+   ],
+   "finding": "2026-11-20 协调者：第 9 栏订正：损六五申酉去「最」、十朋取众助之义（F041-C01）；损上九申酉、四季用党多不作有力（F041-C02）；益初九九五四季、上九寅卯去「最」（F042-C01），本卦 10 篇的专业说明照新第 9 栏同步，失效的 judgmentCorrection 一并去掉；标题、简断、正文、取期一字未动，结论不变。"
+  },
+  {
+   "id": "S042-J02",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "42/5/寅",
+    "42/5/卯"
+   ],
+   "finding": "2026-11-20 协调者：第 9 栏订正：同行引「成之迟」处「成得顺」改「成得顺而稍迟」，本卦 2 篇的专业说明照新第 9 栏同步，失效的 judgmentCorrection 一并去掉；标题、简断、正文、取期一字未动，结论不变。"
+  }
+ ],
+ "batchReadback": [
+  {
+   "movingLine": 1,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、indirect-audit --monthly、phrase-scan 与 commentary-audit。初稿偏薄，逐篇补第六段后整爻再读；末段起句与不提句改后整段再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 2,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、indirect-audit --monthly、phrase-scan 与 commentary-audit。初稿偏薄、戌未同爻相似超15%，补厚、改写后整爻再读；末段起句与不提句改后整段再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 3,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、indirect-audit --monthly、phrase-scan 与 commentary-audit。初稿与九二同月篇共用超8%且偏薄，整爻重写第二稿后整篇读回；拆句、改起句后整段再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 4,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、indirect-audit --monthly、phrase-scan 与 commentary-audit。初稿与九二同月篇、戌丑同爻篇相似超限，改写与补厚后整爻再读；末段起句改后整段再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 5,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、indirect-audit --monthly、phrase-scan 与 commentary-audit。初稿偏薄、亥子与初九同月篇共用超8%，补段与改写后整爻再读；末段起句与不提句改后整段再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 6,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、全部自然段与取期完整输出读回；写完即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、indirect-audit --monthly、phrase-scan 与 commentary-audit。初稿偏薄、四季篇同爻相似超15%、高频片段超限，整爻重写第二稿后整篇读回；补段、改起句后整段再读。",
+   "status": "author-readback-complete"
+  }
+ ],
+ "checks": {
+  "monthlyStructure": "72 complete；bash scripts/review/monthly-gate.sh relationship-reconciliation 42 见关口",
+  "bodyHanRange": [
+   473,
+   615
+  ],
+  "bodyHanMedian": 506,
+  "shortHanRange": [
+   75,
+   102
+  ],
+  "outcomes": {
+   "favourable": 8,
+   "difficult": 64
+  },
+  "sameQiMonths": "寅卯、巳午、申酉、亥子及辰未戌丑各组结论、专业说明与取期完全相同，正文逐月分写。",
+  "timing": "取期种类、位置照第10栏，事件、提示、依据重写；无期说明31–37字。",
+  "voiceStyle": "style-monthly --hex 42 passed：月份开头0，句均32.6，十字以内短句0，宜139‰，就好类与这个月0，写给作者的话0，疑似断心意0，同一开头最多2篇，段首「某月宜」0篇，简断均84字。",
+  "consolationScan": "0（无豁免）",
+  "intraRepeat8": 0,
+  "crossSim": "别卦与同卦异爻最高7.3%，同爻异月最高13.2%",
+  "tishuai": 0,
+  "meihuaAttr": 0,
+  "indirectAuditMonthly": 0,
+  "citationAudit": "本卦未核实引文0",
+  "referenceCounts": "「复合这件事」「用在复合上」8篇；收尾段起句各式全卦≤3篇；高频片段无"
+ },
+ "independentReview": {
+  "status": "pending",
+  "reviewerIsHuman": false,
+  "scope": "尚未由另一作者逐篇独立全文审阅；排盘、日期与查重只经检查脚本核对。"
+ },
+ "realWorldPredictionAccuracy": "not-validated"
+}

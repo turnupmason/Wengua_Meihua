@@ -1,0 +1,249 @@
+{
+ "primaryId": 51,
+ "baselineCommit": "532dc825b2e17fc3dd1914d538d2213707ceb276",
+ "editor": "claude-opus-5-5",
+ "reviewedAt": "2026-11-22T09:00:31.453Z",
+ "wholeArticlesRead": 72,
+ "sourceSha256": "0deef8bf2d4448f28f513095d5d6a1979db527a357c08473db3255265a74e515",
+ "reviewerIsHuman": false,
+ "userIndividuallyAccepted": false,
+ "status": "partially-reviewed",
+ "authorshipScope": {
+  "newlyWritten": "震为雷六爻×十二月共72篇，逐篇手写标题、简断与五至六段正文；未用句库、随机拼句或自动扩写。结论照五气源第2栏，专业说明照抄同气第9栏一字未改，取期照第10栏种类与位置，事件、提示、依据与无期说明按新桃花场面重写。组装脚本只抄第2、9栏与取期结构；正文的增删均按逐条手写的原句、新句精确替换。",
+  "currentReadback": "每爻写完即跑 check-monthly --draft、style-monthly、consolation-scan、cross-sim（两种范围）、tishuai-audit、meihua-attr-audit、commentary-audit、phrase-scan，并把12篇标题、简断、全部正文与取期整篇输出读回；为补厚、拆句、错开与别爻共用片段、去「最」字与含糊词而改动的篇，改后整篇再读一遍。初爻12篇经协调者通读放行后才写其余五爻。",
+  "notClaimed": "作者自读不冒充独立全文审稿，不冒充人工或用户逐篇验收；检查脚本通过不等于已读；古籍解释与现行判定规则之间的张力只登记，不据正文自行翻判。"
+ },
+ "sourceEvidence": [
+  {
+   "path": "sources/editorial/new-relationship-opportunity/hex-051.json",
+   "scope": "30行五气源：第2栏结论（逐字照用）、第9栏专业说明（照抄）、第10栏取期种类与位置（照抄结构）。"
+  },
+  {
+   "path": "scripts/review/packet.mjs new-relationship-opportunity 51",
+   "scope": "30盘本互变、六节点五行五态与直接生克逐气核对：初、四爻有生无克（变用坤土受克）；二、五爻有生有克（变用兑金克体，得艮土相生）；三、上爻无克而结局泄体（变用离火）。"
+  },
+  {
+   "path": "scripts/review/indirect-audit.mjs new-relationship-opportunity --table --hex 51",
+   "scope": "一层间接作用只取表列：初、三、四、上爻坎水「生体受制而薄」；二、五爻兑金「克体得生而盛」；二、五爻坎水生克并见，按原态论。正文未写表外作用，未连推两层。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/05震.txt",
+   "scope": "震卦辞、彖、大象、六爻爻辞与小象、王弼注、孔颖达疏全文；正文所引王注孔疏逐字据此。句读照《周易正义》。"
+  },
+  {
+   "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷4.txt",
+   "scope": "程传震卦全文（146–178行），正文所引程传逐字核过。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/02豫.txt、05歸妹.txt、06豐.txt、03復.txt、03隨.txt、03噬嗑.txt、04蹇.txt",
+   "scope": "六个变卦与互卦蹇的卦辞、彖、大象及王注孔疏；噬嗑卦辞「利用狱」、大象「明罚敕法」、丰大象「折狱致刑」等刑狱之辞未引。"
+  },
+  {
+   "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+   "scope": "本义震卦（132–138行）。"
+  },
+  {
+   "path": "sources/original/meihua-volumes-1-3.txt",
+   "scope": "487卦断遗论、493–494体用总诀、531–532婚姻占、567行人占、571谒见占、682体用、688衰旺论、792占卦诀、796–798体用互变之诀、804体用衰旺之诀；篇名经 meihua-attr-audit 核对。"
+  },
+  {
+   "path": "docs/review/LOVE_MONTHLY_BRIEF.md、LOVE_WRITER_PROMPT.md、LOVE_RECON_NEWPARTNER_POLICY_DRAFT_20261121.md",
+   "scope": "问项边界、判词、已裁定事项。"
+  }
+ ],
+ "lineReviews": [
+  {
+   "movingLine": 1,
+   "text": "震来虩虩，后笑言哑哑，吉。",
+   "image": "“震来虩虩”，恐致福也；“笑言哑哑”，后有则也。",
+   "reading": "五气皆能成：体用比和，坎水生体而受两土所克作薄，艮、坤两土受体所克，无克体之卦。「虩虩」只取戒慎自修之理（王注「能以恐惧修其德也」、孔疏「因前恐惧自修」、程传「周旋顾虑」），落在起步前先想清自己要找怎样的相处、守约有法度；不写惊吓、伤害。寅卯按本用比和取开局相见，申酉亥子按体互坎水取中段引介，巳午、四季无期而写在往来中慢慢积成；「迟」按《婚姻占》「体克用，可成但成之迟」，寅卯写迟得有限，不写不迟。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "N051-J01"
+   ]
+  },
+  {
+   "movingLine": 2,
+   "text": "震来厉，亿丧贝，跻于九陵，勿逐，七日得。",
+   "image": "“震来厉”，乘刚也。",
+   "reading": "五气皆不成：变用兑金克体，得艮土相生作有力，落在终局。「勿逐」读作已停下的往来不追、守中正（程传「当守其中正，无自失也」「以己即物，失其守矣」）；「七日得」照程传、本义读作时过复常，九陵七日之象不折成现代约期，也不写作某日遇到人。王注「犯逆受戮」、孔疏「为天所诛」不引。变卦归妹「征凶，无攸利」与终局受克同向，「征」照孔疏读作进有所往。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "N051-J02"
+   ]
+  },
+  {
+   "movingLine": 3,
+   "text": "震苏苏，震行无眚。",
+   "image": "“震苏苏”，位不当也。",
+   "reading": "五气皆不成：无克体之卦，但变用离火受体所生，终应在泄，按《婚姻占》「体生用，婚难成」。「苏苏」取所处不当而不安（王注、孔疏、程传、本义），「震行无眚」写成离开总由自己单方面出力的位置、换一种两边都出力的往来，明说无眚是少过失，不是因此能成。变卦丰「日中则昃」取盛满宜留余之戒，大象「折狱致刑」不引。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 4,
+   "text": "震遂泥。",
+   "image": "“震遂泥”，未光也。",
+   "reading": "五气皆能成：盘面同初九（体互艮、用互坎换位）。九四无吉凶断辞，照第9栏读作过程中的停滞（本义「遂者无反之意。泥，滞溺也」、王注「宜勇其身」），落在相识之后不再联系、一停就断，正文写成相识之后由自己主动接续。变卦复卦辞「反复其道，七日来复，利有攸往」写进正文作往前之利，「来复」不作回到旧人解。申酉亥子按用互坎水取中段引见。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "N051-J03"
+   ]
+  },
+  {
+   "movingLine": 5,
+   "text": "震往来厉，亿无丧，有事。",
+   "image": "“震往来厉”，危行也；其事在中，大无丧也。",
+   "reading": "五气皆不成：盘面同六二（体互艮生变用兑金），变用兑金克体有力。「无丧有事」照本义、程传读作守中而不失已有，不落在遇到新感情上；正文写成不在进退之间揣度、守住自己的生活与节奏。变卦随卦辞「元亨，利贞，无咎」是吉的卦辞，照用户定「吉的卦辞不主断」写明不改结论。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "N051-J02"
+   ]
+  },
+  {
+   "movingLine": 6,
+   "text": "震索索，视矍矍，征凶。震不于其躬，于其邻，无咎。婚媾有言。",
+   "image": "“震索索”，中未得也；虽凶无咎，畏邻戒也。",
+   "reading": "五气皆不成：盘面同六三（体用换位），变用离火受体所生，终应在泄。「征凶」落在往前强求；「视矍矍」取心不专（孔疏「视不专之容」、程传「视瞻徊徨」），写成同一时候用心待一两个人；「婚媾有言」照王注、程传、本义读作言语上的猜疑怨咎，正文写成说话留分寸、不多猜疑，不断定任何人的心意；「无咎」系于畏邻自戒。噬嗑只取彖「颐中有物」、王注「凡物之不亲，由有间也」，卦辞「利用狱」与大象不引。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  }
+ ],
+ "findings": [
+  {
+   "id": "N051-J01",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "51/1/亥子",
+    "51/4/亥子"
+   ],
+   "finding": "第9栏亥子一行先说坎水「按一层作用作气弱」，后说「月令原旺，生意仍在而打了折扣」，措辞有张力。写首爻时报协调者，协调者裁定两句不冲突、维持原样；正文照「打了折扣」写，未写成厚助。"
+  },
+  {
+   "id": "N051-J02",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "51/2/亥子",
+    "51/5/亥子"
+   ],
+   "finding": "第9栏六二、六五亥子行原有「亥子月体相、坎旺，前中两段最顺」：本爻寅卯体用两震旺、坎水休，亥子体用相、坎水旺，「最顺」不能在五气里坐实。报协调者后，协调者已改为「前中两段顺」，monthly-judgment-sync --write 同步4篇专业说明；正文自始未写「最」。"
+  },
+  {
+   "id": "N051-J03",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "51/4/申酉"
+   ],
+   "finding": "第9栏九四申酉「申酉月体死，此滞最显」：本爻五气中体死只在申酉，按「九四之滞系于自身振作」之读，体最弱处滞最显可以成立；正文仍未用「最」字，写作「想守守不住，想动动不起来」。只登记，不改。"
+  },
+  {
+   "id": "N051-W01",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "51/2/*",
+    "51/3/*",
+    "51/4/*",
+    "51/5/*",
+    "51/6/*"
+   ],
+   "finding": "写作中自查：六五初稿盘面段沿用六二同月句子（同卦异爻共用片段最高31.4%）、上六初稿沿用六三（最高21.7%），九四初稿与初九同月相近，均按本爻爻辞注疏与互卦位置（体互艮、用互坎）重写盘面与收尾，现别卦与同卦异爻最高7.7%、同爻异月最高12%。另去掉「最终」「最容易」「最剧」「最宜」等七处「最」字、「多半」「或许」两处含糊词、一处「往后的路」（许诺）与一处误触「等……再去」句式；「谈得来的人」「你与新缘同」「新认识的人」三个高频短语压到18篇以下。"
+  },
+  {
+   "id": "K051-B01",
+   "status": "fixed",
+   "keys": [
+    "51/6/巳"
+   ],
+   "finding": "2026-11-22 修订人（Opus）第三轮：扩大词表扫描后列出的候选，逐篇先跑 indirect-audit --table 核盘面，再整篇读。口径一：生体、克体之卦受他卦所制，按一层作用论气弱；正文原写剩下的力「仍压在身上」「仍是一层实压」「仍是实在的扶持／帮衬」「分量足」「仍是实有」之类，或把一层作用说过了头（「削去大半」「拦去大半」「几乎克不动」「几近于无」「落空」「按无气看」），或按制它一方的旺衰定减多少（「震木囚而解得有限」「离火囚而只削一层」「制得轻，只减去一点」「挡得勉强」），逐句改为减了一截而仍在、作气弱论，或把重点落在体自身弱、承得吃力上。同篇未列入清单的同类句一并改。逐处手写原句、新句做精确替换，共 1 篇 2 处；改后整篇读回，上下文通顺，无安慰许诺；结论、专业说明、取期不动。",
+   "changes": [
+    {
+     "key": "51/6/巳",
+     "field": "简断",
+     "before": "中段坎水囚，几乎帮不上。",
+     "after": "中段坎水囚而受制，帮得很薄。"
+    },
+    {
+     "key": "51/6/巳",
+     "field": "第4段",
+     "before": "无金相援，生力几乎耗尽。",
+     "after": "无金相援，减了一截，本又在囚地，生力很薄。"
+    }
+   ]
+  }
+ ],
+ "batchReadback": [
+  {
+   "movingLine": 1,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "首稿整篇读回后报协调者，协调者通读放行；补厚、拆句的篇改后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 2,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "本爻12篇写完整篇读回；补厚、错开别爻共用片段、去「最」等改动的篇，改后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 3,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "本爻12篇写完整篇读回；补厚、错开别爻共用片段、去「最」等改动的篇，改后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 4,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "本爻12篇写完整篇读回；补厚、错开别爻共用片段、去「最」等改动的篇，改后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 5,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "本爻12篇写完整篇读回；补厚、错开别爻共用片段、去「最」等改动的篇，改后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 6,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "本爻12篇写完整篇读回；补厚、错开别爻共用片段、去「最」等改动的篇，改后整篇再读。",
+   "status": "author-readback-complete"
+  }
+ ],
+ "checks": {
+  "monthlyStructure": "72 complete；check-monthly new-relationship-opportunity --hex 51 见关口",
+  "bodyHanRange": [
+   476,
+   595
+  ],
+  "bodyMedian": 507,
+  "shortHanRange": [
+   75,
+   94
+  ],
+  "outcomes": {
+   "favourable": 24,
+   "difficult": 48
+  },
+  "voiceStyle": "style-monthly --hex 51 passed：正文、简断月份开头0，同一开头最多1篇，平均句长31.3，「宜」每千句129，段首「某月宜」0",
+  "consolation": "consolation-scan --hex 51：0",
+  "crossSim": "cross-sim 别卦与同卦异爻最高7.7%（门槛8%），同爻异月最高12%（门槛15%）",
+  "tishuai": "tishuai-audit 0",
+  "meihuaAttr": "meihua-attr-audit 0",
+  "intraRepeat": "8字篇内重复0",
+  "citation": "commentary-audit --monthly 本卦未核实0",
+  "phrase": "phrase-scan 高频短语无",
+  "gate": "monthly-gate.sh new-relationship-opportunity 51 见最后一行"
+ },
+ "independentReview": {
+  "status": "pending",
+  "reviewerIsHuman": false,
+  "scope": "尚未由没写过本卦的另一作者逐篇整卦通读；排盘、日期、查重与引文只经检查脚本核对。"
+ },
+ "realWorldPredictionAccuracy": "not-validated"
+}

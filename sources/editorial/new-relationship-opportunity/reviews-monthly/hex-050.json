@@ -1,0 +1,248 @@
+{
+ "primaryId": 50,
+ "baselineCommit": "532dc825b2e17fc3dd1914d538d2213707ceb276",
+ "editor": "claude-opus-5-5",
+ "reviewedAt": "2026-11-22T08:50:11.295Z",
+ "wholeArticlesRead": 72,
+ "sourceSha256": "190f711bdef0f668806978d2b0b989293c17bfe4d219623b3f4d7330a44ccae3",
+ "reviewerIsHuman": false,
+ "userIndividuallyAccepted": false,
+ "status": "partially-reviewed",
+ "authorshipScope": {
+  "newlyWritten": "火风鼎六爻×十二月共72篇，逐篇手写标题、简断与自然段正文；未用句库、随机拼句或自动扩写。结论照抄五气源第2栏，专业说明照抄同气第9栏，取期照第10栏种类与位置，事件、提示、依据与无期说明按新桃花问项逐条重写。组装脚本只原样抄第2、9栏与取期结构；补厚、去重、拆句、错开末段起句均按逐条手写的原句与新句做精确替换或追加。初稿多处偏薄、同卦异爻与同爻异月相似超限，三至六爻多数篇整篇重写。",
+  "currentReadback": "每写完一爻即跑 check-monthly --draft、style-monthly --list、consolation-scan --list、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、commentary-audit --monthly、phrase-scan，并整篇输出读回；为补厚而追加句子、为错开收尾而调整末段的篇，改后整篇再读，读回中发现的末段重复句另行合并删改。",
+  "notClaimed": "作者自读不冒充独立全文审稿，不冒充人工或用户逐篇验收；检查脚本通过不等于已读；第9栏的疑问只登记，不在正文或专业说明里自行改动。"
+ },
+ "sourceEvidence": [
+  {
+   "path": "sources/editorial/new-relationship-opportunity/hex-050.json",
+   "scope": "30行五气源：第2栏结论逐字照用、第9栏照抄、第10栏取期种类与位置照抄；旧正文情节只作素材，不进月稿。"
+  },
+  {
+   "path": "scripts/review/packet.mjs new-relationship-opportunity 50",
+   "scope": "30盘本互变五态与四处直接关系逐爻核对：初至三爻体离火、用巽木，变卦大有、旅、未济；四至上爻体巽木、用离火，变卦蛊、姤、恒。"
+  },
+  {
+   "path": "scripts/review/indirect-audit.mjs new-relationship-opportunity --table --hex 50",
+   "scope": "一层间接作用只写表中所列：初、二爻本用巽木生体受制而薄；三爻变用坎水克体得生而盛；四爻无；五爻三处金克体受制而衰；上爻两互金克体受制而衰。表外作用不写。"
+  },
+  {
+   "path": "sources/original/meihua-volumes-1-3.txt",
+   "scope": "实读487卦断遗论、494体用总诀、531–532婚姻占两段、571谒见占、682体用、688衰旺论、792占卦诀、796–798体用互变之诀、804体用衰旺之诀、944观物用易例鼎之恒（只作旁证，未入正文）。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/05鼎.txt",
+   "scope": "鼎卦辞、彖、大象及六爻爻辞、小象、王注、孔疏全文阅读，正文所引逐字核过；九四「餗」正义本作「𫗧」，库本经 data/editorial-patches.json 订正作「餗」。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/02大有.txt、06旅.txt、06未濟.txt、03蠱.txt、05姤.txt、04恒.txt",
+   "scope": "各变卦卦辞、彖、大象与王注孔疏中正文所引部分。"
+  },
+  {
+   "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷4.txt",
+   "scope": "鼎卦程传108–140行，六爻所引程传逐字核过。"
+  },
+  {
+   "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+   "scope": "鼎卦本义126–131行。"
+  },
+  {
+   "path": "docs/review/LOVE_MONTHLY_BRIEF.md、docs/review/LOVE_WRITER_PROMPT.md",
+   "scope": "问项写法与前批裁定事项。"
+  }
+ ],
+ "lineReviews": [
+  {
+   "movingLine": 1,
+   "text": "鼎颠趾，利出否；得妾以其子无咎。",
+   "image": "“鼎颠趾”，未悖也；“利出否”，以从贵也。",
+   "reading": "体离火、用巽木，本用生体而受两互与变卦三处金克，生力打折扣（《体用》彼灭其吉）；全盘无克体之卦，五气皆能成。生在本用，取「卦用最紧」，按取期写较可能在开头一段遇到（寅卯、亥子），其余月写来得淡、成得慢、不取期。「出否」读作先清理旧习惯与不合适的安排，再迎新，不写旧人；「得妾以其子」只照录，不落到今人身上。王注、孔疏、程传、本义分月取用。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "N050-J01",
+    "N050-J02"
+   ]
+  },
+  {
+   "movingLine": 2,
+   "text": "鼎有实；我仇有疾，不我能即，吉。",
+   "image": "“鼎有实”，慎所之也；“我仇有疾”，终无尤也。",
+   "reading": "本用生体而受两互金克，结局变用艮土受体所生，终应泄体，《婚姻占》「体生用，婚难成」，五气皆不成。吉辞取守实自全、终无过失，不翻结论。仇取王注孔疏「仇是匹也」之读，程传、本义以初六为仇，正文注明不取；「疾」只照录，不作伤病比喻，写作被牵住、近不了身。四季月引《婚姻占》第二段「此去求婚方谐」，写明即便主动去求这一回也难成。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 3,
+   "text": "鼎耳革，其行塞，雉膏不食；方雨亏悔，终吉。",
+   "image": "“鼎耳革”，失其义也。",
+   "reading": "本用生体（受金克、得坎水生，生克相抵按原态），变用坎水得两金生而克体，结局受阻，五气皆不成。「其行塞」与结局受阻同向；「终吉」以和通、自守为前提，写明是前提不是许诺，此盘收尾受克，吉意不及于这一回。未济卦辞取濡尾之戒，孔疏「火在水上，不成烹饪」与鼎卦相照。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 4,
+   "text": "鼎折足，覆公餗，其形渥，凶。",
+   "image": "“覆公餗”，信如何也！",
+   "reading": "体巽木、用离火，体生用泄于开头，两互金克体（各受离火克、得艮土生而相抵），变用艮土受体所克，全盘无生体之卦，五气皆不成。凶落在力不胜任，只取担子超出力量之理，不写折足、刑剭的形象；程传「用非其人」不落到任何人身上。蛊卦辞是吉的卦辞，不主断；蛊卦孔疏「蛊者事也」、大象王注「有事而待能之时」取作量力办事的分寸。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 5,
+   "text": "鼎黄耳金铉，利贞。",
+   "image": "“鼎黄耳”，中以为实也。",
+   "reading": "体巽木，两互与变卦三处金克体，皆受离火所克而作气弱（《体用》稍解其穷），全盘无生，收尾乾金克体，五气皆不成。利贞是守正之辞，吉在守中，不翻结论。变卦姤卦辞「女壮，勿用取女」：本盘有克体之卦，不以卦象主断，只取相遇不宜即取、不急着下判断之意，不论人品。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 6,
+   "text": "鼎玉铉，大吉，无不利。",
+   "image": "玉铉在上，刚柔节也。",
+   "reading": "体巽木，两互金克体受离火所制而气弱，变用震木比和（寅卯、亥子有气，见人和气，《谒见占》体用比和欢然相见），全盘无生，五气皆不成。大吉、无不利在升档之列，盘中无一处生体之卦旺相，不翻；正文写足刚柔有节之吉意，落在待人有节。恒卦辞吉而不主断。第9栏所引观物用易例鼎之恒只作旁证，正文未引。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  }
+ ],
+ "findings": [
+  {
+   "id": "N050-J01",
+   "status": "open-priority",
+   "keys": [
+    "50/1/申酉"
+   ],
+   "finding": "第9栏初六申酉引「《体用衰旺之诀》「凡体卦宜乘旺」（804 行），体囚而生扶又薄，只主慢」，与已裁定「体相、休、囚、死时不引前半句」不合（同第49卦九五申酉 N049-J03）；正文只写体囚制旺金、成而迟，未引此句。"
+  },
+  {
+   "id": "N050-J02",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "50/1/巳午"
+   ],
+   "finding": "第9栏初六巳午「体乘旺而无克，最顺」：体旺、三金死、无克，在本爻五气中可以成立，但寅卯生体之木旺而体相，轻重有两说；正文未写「最」。"
+  },
+  {
+   "id": "N050-A01",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "50/2/*"
+   ],
+   "finding": "九二「我仇有疾」取王注孔疏「仇是匹也」之读，程传、本义以初六为仇，正文注明不取；「疾」字只照录，不作伤病比喻。"
+  },
+  {
+   "id": "N050-A02",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "50/4/*"
+   ],
+   "finding": "九四「鼎折足，覆公餗，其形渥，凶」只取力不胜任之理，不写折足形象，不引本义刑剭异文；正义本「𫗧」字，正文从库本订正作「餗」。"
+  },
+  {
+   "id": "N050-A03",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "50/5/*"
+   ],
+   "finding": "六五各气变卦为天风姤，卦辞「女壮，勿用取女」：本盘有克体之卦，不以卦象主断，只取相遇不宜即取、不急着下判断之意，不论人品；姤卦辞句在全爻12篇中只作陪衬。"
+  },
+  {
+   "id": "N050-A04",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "50/6/*"
+   ],
+   "finding": "上九「大吉，无不利」在升档之列，五气全盘无生体之卦，不合翻档条件，结论不翻；正文写足吉意并说明不翻缘由。寅卯、亥子变用震木有气比和，取「体用比和，欢然相见」写见人和气，写明和气不等于生扶。"
+  },
+  {
+   "id": "N050-A05",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "50/1/*"
+   ],
+   "finding": "初六「利出否」「得妾以其子」：出否读作先清理旧习惯与不合适的安排，不写旧人，不涉复合；得妾之辞只照录。"
+  },
+  {
+   "id": "N050-T01",
+   "status": "corrected-unsupported-scenes",
+   "keys": [
+    "50/*/*"
+   ],
+   "finding": "取期种类、位置与有无照第10栏；事件、提示、依据按新桃花重写，只写看得见的约见与相聚，不写相识或成情的日子；提示不以「若、如、近期、要是」起句；不成之盘事件注明不作遇人之期；无期说明30–60字，不用「日级、节点、生体、克体、依据不足」。同气月份完全相同。"
+  }
+ ],
+ "batchReadback": [
+  {
+   "movingLine": 1,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "初稿偏薄且与第49卦九五同月相似，全爻重写后整篇读回；补厚、调整末段、追加句后整篇再读，并删并末段重复句。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 2,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "初稿偏薄、短语过频，全爻重写后整篇读回；末段调整与追加句后整篇再读，并删并重复句。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 3,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "初稿与九二同月及四季互相雷同，全爻重写后整篇读回；末段调整与追加句后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 4,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "初稿同爻异月相似超限，全爻重写后整篇读回；末段卦辞句后移、追加句后整篇再读，并合并重复句。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 5,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "初稿与九四同月照搬，全爻重写后整篇读回；姤卦辞句移位、追加句后整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 6,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "初稿偏薄，全爻重写后整篇读回；恒卦辞句移入前文、末段重写合并后整篇再读。",
+   "status": "author-readback-complete"
+  }
+ ],
+ "checks": {
+  "monthlyStructure": "72 complete；check-monthly new-relationship-opportunity --hex 50 见关口",
+  "bodyHanRange": [
+   472,
+   552
+  ],
+  "bodyMedian": 502,
+  "shortHanRange": [
+   76,
+   94
+  ],
+  "outcomes": {
+   "favourable": 12,
+   "difficult": 60
+  },
+  "voiceStyle": "style-monthly --hex 50 passed：正文、简断月份开头0，同一开头最多1篇，平均句长32.5，十字以内短句0，「宜」每千句122，段首「某月宜」0，就好、这个月、写给作者的话、疑似断心意皆0",
+  "consolation": "consolation-scan --hex 50：0",
+  "crossSim": "cross-sim 别卦与同卦异爻最高7.8%（门槛8%），同爻异月最高12.9%（门槛15%）",
+  "tishuai": "tishuai-audit 0",
+  "meihuaAttr": "meihua-attr-audit 0",
+  "intraRepeat": "8字篇内重复0",
+  "citation": "commentary-audit --monthly 本卦未核实0",
+  "phrase": "phrase-scan 高频短语无",
+  "gate": "monthly-gate.sh new-relationship-opportunity 50 见最后一行"
+ },
+ "independentReview": {
+  "status": "pending",
+  "reviewerIsHuman": false,
+  "scope": "尚未由没写过本卦的另一作者逐篇整卦通读；排盘、日期、查重与引文只经检查脚本核对。"
+ },
+ "realWorldPredictionAccuracy": "not-validated"
+}

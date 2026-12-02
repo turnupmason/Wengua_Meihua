@@ -70,7 +70,9 @@ for (const f of readdirSync(dir).filter(f => /^hex-\d{3}\.json$/.test(f))) {
   for (const m of all.matchAll(MIND)) { mind++; hits.push(key + ' 疑似替对方断心意（人工判）：' + m[0]); }
  }
  const tic = TICS.map(([re, max, label]) => { const keys = arts.filter(a => re.test([a.title, a.short, ...a.paragraphs].join('\n'))).map(a => `${h}/${a.movingLine}/${a.monthBranch}`); if (list && keys.length > max) for (const k of keys) hits.push(k + ' 套话' + label); return [label, keys.length, max]; });
- const lens = arts.map(a => han(a.paragraphs.join(''))).sort((x, y) => x - y), bodyMedian = lens[lens.length >> 1], bodyMin = lens[0];
+ // 2026-11-21：复合、新桃花按标准中位（72 篇取第 36、37 篇平均），此前取上中位会把 499.5 算作 500；已定稿问项不回头改口径。
+ const TRUE_MEDIAN = ["relationship-reconciliation", "new-relationship-opportunity"];
+ const lens = arts.map(a => han(a.paragraphs.join(''))).sort((x, y) => x - y), bodyMedian = (TRUE_MEDIAN.includes(item) && lens.length % 2 === 0) ? (lens[lens.length / 2 - 1] + lens[lens.length / 2]) / 2 : lens[lens.length >> 1], bodyMin = lens[0];
  const n = arts.length, avg = sents.reduce((x, y) => x + y, 0) / sents.length, short10 = sents.filter(x => x <= 10).length / sents.length;
  const maxHead = Math.max(...Object.values(heads));
  const r = {hex:h, articles:n, monthOpen:+(monthOpen / n).toFixed(2), monthShort:+(monthShort / n).toFixed(2), maxSameHead:maxHead,
@@ -95,6 +97,8 @@ for (const f of readdirSync(dir).filter(f => /^hex-\d{3}\.json$/.test(f))) {
  if (r.shortAvg < 75) fail.push('简断均<75');
  // 厚度（2026-11-20 用户「保持厚度跟完美程度，不要偷懒」）：用户夸过的确定关系蛊卦、需卦每卦正文中位 517、501，全库中位 506；后续问项每卦中位不低于 500、最短不低于 470（确定关系已验收推送，不回头卡，有 15 卦中位 480–494）。补厚只补有据的内容（盘面轻重、注疏取舍、对应做法），不许凑字。
  if (!['interview-pass', 'relationship-establishment'].includes(item) && bodyMedian < 500) fail.push('正文中位<500（偏薄）');
+ // 2026-11-21：复合、新桃花查出各篇末段多以「某月宜……」起句（用户面试稿 0/72），属收尾成模子；任一段以「X月宜」「X月里宜」「此月宜」一类起头的篇，全卦不超过 3 篇。
+ if (TRUE_MEDIAN.includes(item)) { const yiOpen = arts.filter(a => a.paragraphs.some(x => typeof x === 'string' && /^(?:[寅卯辰巳午未申酉戌亥子丑]月?|此月|本月|这月|当月)[^，。；]{0,4}宜/u.test(x))); if (list) for (const a of yiOpen) hits.push(`${h}/${a.movingLine}/${a.monthBranch} 段首「某月宜」`); if (yiOpen.length > 3) fail.push(`段首「某月宜」${yiOpen.length}篇>3`); }
  if (!['interview-pass', 'relationship-establishment'].includes(item) && bodyMin < 470) fail.push('正文最短<470');
  if (r.dupTitle) fail.push('标题全库重复');
  if (item !== 'interview-pass' && r.shortOut) fail.push('简断不在 75–120 字');

@@ -1,0 +1,252 @@
+{
+ "primaryId": 30,
+ "baselineCommit": "532dc825b2e17fc3dd1914d538d2213707ceb276",
+ "editor": "claude-opus-5-5",
+ "reviewedAt": "2026-11-22T06:02:41.709Z",
+ "wholeArticlesRead": 72,
+ "sourceSha256": "fbc948272c189d76221c31ac6b8bc7fdf384f699160286b6702deebecb4b7622",
+ "reviewerIsHuman": false,
+ "userIndividuallyAccepted": false,
+ "status": "partially-reviewed",
+ "authorshipScope": {
+  "newlyWritten": "离为火六爻×十二月共72篇，问项复合（relationship-reconciliation），逐篇手写标题、简断与六段正文；未用句库、随机拼句或脚本生成、替换、拼接正文。结论照五气源第2栏，专业说明照第9栏一字不改（第9栏经协调者三轮订正后用 monthly-judgment-sync 同步），取期种类、位置、依据照第10栏，事件、提示与无期说明按复合场面重写，提示不以「若、如、近期、要是」起句。",
+  "currentReadback": "每写完一爻12篇即跑全部逐爻检查并整篇输出读回。为错开篇间相似（六二对初九、九三对六二、九四对初九、六五对六二与九三、上九对九三），六五整爻重写一遍；协调者新加「段首某月宜」一项后，第五段起句逐篇手改为承接前文引出做法，不换成另一种固定起法；关口高频短语查出「放在复合上」见于47篇，逐篇手改为几种不同的引出，留12篇，改后整篇再读。手写稿另存 _lw/r29_30/h30-L*.handwritten.json。",
+  "notClaimed": "作者自读不冒充独立全文审稿，不冒充人工或用户逐篇验收；检查脚本通过不等于已读；古籍与现行判定规则之间的张力只登记，不据正文自行翻判。"
+ },
+ "sourceEvidence": [
+  {
+   "path": "sources/editorial/relationship-reconciliation/hex-030.json",
+   "scope": "30行五气源：第2栏结论逐字照用，第9栏专业说明照抄（含协调者订正：跨月「最」去掉，申酉「最迟最费力」改「迟而费力」，「凡体卦宜乘旺」只在巳午体旺时引，「几不见迟」改「迟得有限」，已 sync），第10栏取期种类、位置、依据照抄。"
+  },
+  {
+   "path": "sources/editorial/relationship-reconciliation/polish-v5/hex-030.json",
+   "scope": "30条 itemRule 与 calculationNotes，对照结论来由（初九、九四有生无克而变用艮土泄体，按结局拆为不成；六二、六五变用乾金体克之，九三、上九变用震木生体，皆无克体之卦为成）。"
+  },
+  {
+   "path": "sources/editorial/relationship-reconciliation/review-v2/hex-030.json",
+   "scope": "lineReading 按爻读过：初九敬慎免咎不落在回到一处上、六二中道元吉、九三安常则无嗟、九四突来无所容、六五先忧后吉、上九只折魁首不究其类。"
+  },
+  {
+   "path": "data/authored-readings/relationship-reconciliation/hex-030.json",
+   "scope": "经 scripts/review/packet.mjs 输出30盘本互变、五态与四处直接关系；scripts/review/indirect-audit.mjs --table 核一层间接作用：各爻生体之巽（九三、上九并震）皆受兑金所克而无水生，作生体受制而薄，正文按气弱论、引《体用》「彼灭其吉」。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/03離.txt",
+   "scope": "离卦辞、彖、大象与六爻爻辞、小象、王注、孔疏全文；正文所引逐字核过（commentary-audit 本卦未核实0）。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/06旅.txt",
+   "scope": "初九变卦旅：卦辞「旅，小亨，旅贞吉」、彖「止而丽乎明」等；不成之盘卦象只作分寸，不主断。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/02大有.txt",
+   "scope": "六二变卦大有：卦辞「大有：元亨」与王注、孔疏。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/03噬嗑.txt",
+   "scope": "九三变卦噬嗑：卦辞「噬嗑：亨」、彖「颐中有物，曰噬嗑」。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/03賁.txt",
+   "scope": "九四变卦贲：卦辞「贲：亨。小利有攸往」；不成之盘卦象只作分寸。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/02同人.txt",
+   "scope": "六五变卦同人：卦辞「同人于野，亨」、孔疏「和同于人，必须宽广」、彖「柔得位得中而应乎乾」、大象「天与火，同人」与王注。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/06豐.txt",
+   "scope": "上九变卦丰：卦辞「丰：亨，王假之」与王注、孔疏「丰者，多大之名，盈足之义」、王注「阐弘微细，通夫隐滞」、彖「明以动，故丰」、大象「雷电皆至，丰。君子以折狱致刑」与孔疏。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/03大過.txt",
+   "scope": "两互合成之大过：卦辞「栋桡，利有攸往，亨」。"
+  },
+  {
+   "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+   "scope": "离卦程传六爻；引文只取不含录入异体字（如「㴎」「徳」）的句子。"
+  },
+  {
+   "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+   "scope": "离卦本义六爻。"
+  },
+  {
+   "path": "sources/original/meihua-volumes-1-3.txt",
+   "scope": "实读494、531、567、655、682、688、792、796、798、804行；篇名经 meihua-attr-audit 核为0。"
+  },
+  {
+   "path": "docs/review/LOVE_MONTHLY_BRIEF.md",
+   "scope": "本项专项说明及其先读材料全文。"
+  }
+ ],
+ "lineReviews": [
+  {
+   "movingLine": 1,
+   "text": "履错然，敬之，无咎。",
+   "image": "“履错”之敬，以辟咎也。",
+   "reading": "敬慎免咎落在重新接触时的做法上，不落在回到一处上；本用比和、用互巽木生体，开头与中段顺，结局变用艮土受体所生，泄在收尾，按结局为不成。变卦旅「小亨」「止而丽乎明」只作分寸。巽木受兑克作气弱论。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 2,
+   "text": "黄离，元吉。",
+   "image": "“黄离元吉”，得中道也。",
+   "reading": "中道元吉读作守中接住，不偏不过；无克体之卦，体互兑、变用乾两处体克用，迟在体休囚死之月。变卦大有之宽写成结局的气象，不作结论依据。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F030-A01"
+   ]
+  },
+  {
+   "movingLine": 3,
+   "text": "日昃之离，不鼓缶而歌，则大耋之嗟，凶。",
+   "image": "“日昃之离”，何可久也？",
+   "reading": "凶以「不鼓缶而歌」为条件，读作不安于平常则嗟，安常则无嗟；用互巽、变用震两处生体，体互兑金一克在中段，咬开那一处隔阂才合。为与六二错开，按 cross-sim 改写。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F030-A01"
+   ]
+  },
+  {
+   "movingLine": 4,
+   "text": "突如其来如，焚如，死如，弃如。",
+   "image": "“突如其来如”，无所容也。",
+   "reading": "突来而无所容，读作骤然逼近、一口气推到最后一步而接不住，不铺陈焚死弃的刑象；体互巽木生体，结局变用艮土泄体，按结局为不成。变卦贲只取修饰之下的实情作分寸。为与初九错开，按 cross-sim 改写。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 5,
+   "text": "出涕沱若，戚嗟若，吉。",
+   "image": "六五之“吉”，离王公也。",
+   "reading": "先忧后吉，难过与顾虑是吉之前本有的一段，不当作坏兆头，也不劝人压下；所附得当、众之所助写成身边人的实在帮忙，不写成替人去说服对方。用互兑、变用乾两处体克用，无克体之卦为成。为与六二、九三错开，整爻重写一遍。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F030-A01"
+   ]
+  },
+  {
+   "movingLine": 6,
+   "text": "王用出征，有嘉折首，获匪其丑，无咎。",
+   "image": "“王用出征”，以正邦也。",
+   "reading": "出征折首读作只处理当初分开的要害，获匪其丑读作不翻旧账、不究由它牵出的争吵；征伐、刑狱之辞只在引文里出现，正文不写成对抗。用互兑金即那件要你处置的要害，体互巽、变用震两处生体。为与九三同结构而错开，用词与骨架另起。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F030-A01"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "F030-A01",
+   "status": "corrected-by-coordinator",
+   "keys": [
+    "30/2/申",
+    "30/2/酉",
+    "30/3/申",
+    "30/3/酉",
+    "30/5/申",
+    "30/5/酉",
+    "30/6/申",
+    "30/6/酉"
+   ],
+   "finding": "第9栏二、三、五、上爻申酉一行原作「体克用……落在中段而最迟最费力」，属跨月比较（同一盘只看本月，不与别的月份比「最」）；协调者已改为「迟而费力」「而迟」并 sync，正文照现行第9栏只写「迟而费力」，未写「最迟」。"
+  },
+  {
+   "id": "F030-B01",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "30/6/*"
+   ],
+   "finding": "第9栏引王注作「必有嘉折首，获匪其丑，乃得无咎也」，《周易正义》原文为「故必“有嘉折首，获匪其丑”，乃得“无咎”也」，去掉「故」与内引号后相合，文意无出入。正文酉月改引孔疏「以出征罪人，事必克获，故有嘉美之功，折断罪人之首」，未用此句。"
+  },
+  {
+   "id": "F030-C01",
+   "status": "corrected-unsupported-scenes",
+   "keys": [
+    "30/*/*"
+   ],
+   "finding": "第10栏旧事件、提示多以「若」起句，无期说明含「日窗」「未排日」一类计算语言；按说明重写为看得见的事与不以「若」起句的提示（吉应、凶应照旧标注），无期说明改为30–60字白话，种类、位置、依据不变，同气月份相同。"
+  },
+  {
+   "id": "F030-D01",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "30/*/*"
+   ],
+   "finding": "一层间接作用照 indirect-audit --table：生体之巽（九三、上九并震）都受兑金所克而盘中无水，按气弱论、引《体用》「彼灭其吉」，春月巽震当令而兑囚时也照此削一层；正文未写兑金受制。体休、体囚月份只写不在旺相、受月令所制，「体衰」类引文只用于亥子体死之月（tishuai-audit 0）；「凡体卦宜乘旺」只在巳午体旺时引。"
+  },
+  {
+   "id": "S030-J01",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "30/2/寅",
+    "30/2/卯",
+    "30/5/寅",
+    "30/5/卯"
+   ],
+   "finding": "2026-11-20 协调者：第 9 栏订正：同行引「成之迟」处「成得顺」改「成得顺而稍迟」，本卦 4 篇的专业说明照新第 9 栏同步，失效的 judgmentCorrection 一并去掉；标题、简断、正文、取期一字未动，结论不变。"
+  }
+ ],
+ "batchReadback": [
+  {
+   "movingLine": 1,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、六段正文与取期在作者源中整篇输出后逐篇实读；逐爻检查（check-monthly --draft、style-monthly、consolation-scan、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、commentary-audit）跑过后，凡改动的篇再整篇输出读回。第五段起句按「段首某月宜」逐篇手改，子月改句以避篇内重复，均整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 2,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、六段正文与取期在作者源中整篇输出后逐篇实读；逐爻检查（check-monthly --draft、style-monthly、consolation-scan、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、commentary-audit）跑过后，凡改动的篇再整篇输出读回。为与初九错开改写，第五段起句逐篇手改，均整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 3,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、六段正文与取期在作者源中整篇输出后逐篇实读；逐爻检查（check-monthly --draft、style-monthly、consolation-scan、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、commentary-audit）跑过后，凡改动的篇再整篇输出读回。为与六二错开改写，第五段起句逐篇手改，均整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 4,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、六段正文与取期在作者源中整篇输出后逐篇实读；逐爻检查（check-monthly --draft、style-monthly、consolation-scan、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、commentary-audit）跑过后，凡改动的篇再整篇输出读回。为与初九错开改写，第五段起句逐篇手改，均整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 5,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、六段正文与取期在作者源中整篇输出后逐篇实读；逐爻检查（check-monthly --draft、style-monthly、consolation-scan、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、commentary-audit）跑过后，凡改动的篇再整篇输出读回。为与六二、九三错开整爻重写；简断补足字数、申子两月改简断判语，第五段起句改写，均整篇再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 6,
+   "wholeArticlesRead": 12,
+   "months": "寅卯辰巳午未申酉戌亥子丑",
+   "scope": "标题、简断、六段正文与取期在作者源中整篇输出后逐篇实读；逐爻检查（check-monthly --draft、style-monthly、consolation-scan、cross-sim 两种范围、tishuai-audit、meihua-attr-audit、intra-repeat、commentary-audit）跑过后，凡改动的篇再整篇输出读回。为与九三错开另起骨架；补厚、改去「未必」「多半」与一处慰藉句，申、酉、亥、丑四月按盘面改正帮衬分量的说法，均整篇再读。",
+   "status": "author-readback-complete"
+  }
+ ],
+ "checks": {
+  "gate": "bash scripts/review/monthly-gate.sh relationship-reconciliation 30",
+  "voice": "style-monthly passed：月份开头0、同一开头最多1篇、段首「某月宜」0篇、句均约32、短句约3%、宜约65‰、简断75–85字、正文最短483、中位517",
+  "consolation": "consolation-scan 0",
+  "crossSim": "别卦与同卦异爻无超8%，同爻异月无超15%",
+  "tishuai": "tishuai-audit 0",
+  "meihuaAttr": "meihua-attr-audit 0（含 --col9）",
+  "intraRepeat": "8字篇内重复0",
+  "citations": "commentary-audit 本卦未核实0"
+ },
+ "independentReview": {
+  "status": "pending",
+  "reviewerIsHuman": false,
+  "scope": "待没写过本卦的 Opus 按 docs/review/JOBCHANGE_INDEPENDENT_READ.md 换人整卦通读。"
+ },
+ "realWorldPredictionAccuracy": "not-validated"
+}
