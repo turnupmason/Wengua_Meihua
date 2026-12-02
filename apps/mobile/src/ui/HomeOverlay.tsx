@@ -625,6 +625,11 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
                 <small>{t.homeBrandSub}</small>
               </span>
               )}
+              {onWeb() && (
+                <a className="dark-home" href="/" onClick={goHomepage}>
+                  {settings.lang === 'en' ? 'Home' : '网站首页'}
+                </a>
+              )}
               <button type="button" className="dark-menu" aria-label={t.meTitle} onClick={() => (me ? setShowMe(true) : setShowSettings(true))}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 8h14M9 14h10" />
