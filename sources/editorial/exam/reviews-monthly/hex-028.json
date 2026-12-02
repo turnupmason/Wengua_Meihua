@@ -5,19 +5,19 @@
   "editor": "Codex",
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
-  "status": "partially-reviewed",
-  "wholeArticlesRead": 60,
+  "status": "author-readback-complete",
+  "wholeArticlesRead": 72,
   "authorshipScope": {
-    "currentReadback": "初六、九二、九三、九四、九五合计60篇。九五十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初六、九二、九三、九四、九五、上六合计72篇。上六十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 60,
+    "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "8a24d77e68a1dfde005675d4d0c26203b1e153b754422eae55f142e06f26c112",
+    "sourceSha256": "3cf3537288246ae79c9b890970d163eea16605728a60dada72008b14566a6261",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-028.json",
-    "scope": "九五新增十二篇独立核读。原48篇与对应逐篇指纹核对一致。"
+    "scope": "上六新增十二篇独立核读。原60篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -131,6 +131,26 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "553、792、804 行，用克体、无生有克及克体旺衰"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03大過.txt",
+      "scope": "56–58 行，王注志在救时与孔疏功未成"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "422–424 行，处过极，因泽取涉，无所怨咎"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "214 行，处过极、才不足以济而在义无咎"
+    },
+    {
+      "path": "sources/editorial/exam/hex-028.json",
+      "scope": "上六原五气结论与末上乾申酉日"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "688、792、798、804 行，体衰受克、无生有克、末变来克及衰旺"
     }
   ],
   "findings": [
@@ -228,6 +248,25 @@
         "28/5/丑"
       ],
       "finding": "九五动上卦，原体下巽木；初上兑金来克，体互下乾、用互上乾均为金来克。上兑变震，雷风恒，末震与原巽木比和，全盘无水生体。春木旺金囚，夏木休金死，冬木相金休，三处克较轻；秋木死金旺，来克重；季土木囚金相，来克较实。末同气随各季强弱，不作新生扶。原五气全为过不了。时间均申酉金日，春冬取初上兑，夏取体互下乾，秋与季土取用互上乾，不当作考试日期与成绩日期。季土根据九五小象「何可久也」明拯益有限；冬候删去「大题」。判向、取期性质不变。"
+    },
+    {
+      "id": "hex-028-line-6-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "28/6/寅",
+        "28/6/卯",
+        "28/6/辰",
+        "28/6/巳",
+        "28/6/午",
+        "28/6/未",
+        "28/6/申",
+        "28/6/酉",
+        "28/6/戌",
+        "28/6/亥",
+        "28/6/子",
+        "28/6/丑"
+      ],
+      "finding": "上六动上卦，上兑变上乾，成天风姤。体仍为下巽，初上兑金、上下互乾金、末上乾金都来克巽，通盘无生体。春旺木囚金、夏休木死金、冬相木休金，克轻而未解；秋死木旺金则重，季土囚木相金则有实制。五气均过不了。只从末上乾取申酉日参收束所受，不将其中任何一日指为考试日期、成绩日期。夏候和冬候专业判断撤考场时间不足的设定，原判与时间结构不改。春候专业断明确无咎一语在王注、孔疏中指志在救时，与朱熹说义的角度分明。"
     }
   ],
   "lineReviews": [
@@ -268,6 +307,14 @@
       "text": "枯杨生华，老妇得其士夫，无咎无誉。",
       "image": "枯杨生华，何可久也。老妇士夫，亦可丑也。",
       "reading": "王弼从九五阳居阳、既处尊位而未桡解释能使枯杨生华、不能生稊，孔疏辨九五施救、枯杨受益，所救少故无誉。程颐辨下无应、上比上六，花发而无益于枯；爻辞称老妇得，是上六所得，九五能济有限。朱以九五阳过之极且比过极之阴解释象占与九二相反，难久据小象明文。用在考试只量已有成效与实际所需能否相足。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 6,
+      "text": "过涉灭顶，凶，无咎。",
+      "image": "过涉之凶，不可咎也。",
+      "reading": "大过上六处极。王弼以涉难过甚说凶，因志在救时说无咎，孔疏进一步区分济难本意与功未成。程颐借泽说涉，因过涉出于己而说无所怨咎。朱熹说才弱不足以济而论之于义仍无咎。问考试只分所学能力能否完成全场与下功夫本身，未以爻辞的水、人事或危险去设具体题情。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -372,10 +419,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 6,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-02T18:38:44.666Z",
-  "sourceSha256": "8a24d77e68a1dfde005675d4d0c26203b1e153b754422eae55f142e06f26c112",
+  "reviewedAt": "2026-12-02T18:55:12.141Z",
+  "sourceSha256": "3cf3537288246ae79c9b890970d163eea16605728a60dada72008b14566a6261",
   "articleReviews": [
     {
       "key": "28/1/寅",
@@ -676,18 +743,78 @@
       "key": "28/5/丑",
       "articleSha256": "8708b6aa6aad590b0f27aa40ee9ad68a01c250d1b4ef7d8ecf444e8a18f8cc5e",
       "finding": "丑令相金中段仍克囚巽；末震囚只接原气，无水生。孔疏九五施助、枯杨受益分明。上乾金日。"
+    },
+    {
+      "key": "28/6/寅",
+      "articleSha256": "76407590476782b3c763083e9f0e0f13a0e342f5af088fd00156fa22f24b3662",
+      "finding": "寅木旺而四金囚，受轻克并不抹掉所学，末乾仍克又无生。王孔以救时之志与功不成释凶无咎。"
+    },
+    {
+      "key": "28/6/卯",
+      "articleSha256": "a08128acb8691d0cfce4e964ea1952af84b063408a821b2d24a35d201be93ae8",
+      "finding": "由朱熹才力不足、在义无咎分清尽心与能做。卯巽旺，金囚，整体仍无生。末乾申酉。"
+    },
+    {
+      "key": "28/6/辰",
+      "articleSha256": "1f744c13289e5448140e6a7aea4f6da68dd06835e7fabafd25827217b36dad28",
+      "finding": "先从末乾有相气来量，再补起中克和辰土月令与盘体原位分离。程颐无所怨咎分署。"
+    },
+    {
+      "key": "28/6/巳",
+      "articleSha256": "1c96bb455f2a3bf21a38c9f567f6d0444af56bb45cb9cab2ea3d1148bc834d11",
+      "finding": "巳令金死而巽休，末无生木，轻克仍保原判。王注过甚、志救时，小象所说凶与无咎分别。"
+    },
+    {
+      "key": "28/6/午",
+      "articleSha256": "6ace62eb5a3169539ff541865cd6202d399fcc943061c4fd698f5bd4fa0bf2f3",
+      "finding": "午月按初上兑、两乾互分别看取末乾，休木对四死金，孔疏济难功不成。"
+    },
+    {
+      "key": "28/6/未",
+      "articleSha256": "384596a90314253b2f9f3123d6cca09b0fefe4d6fa9524ac61abdce40e054726",
+      "finding": "未土当令给金相气，弱体受制，朱注才弱在义无咎。取金日从末上乾。"
+    },
+    {
+      "key": "28/6/申",
+      "articleSha256": "97ac1e60b5bae9bec9456f6a5c2e66044e4b3aa294f4da9b8e5885678b755086",
+      "finding": "申旺金克死木，分初上兑、两乾互、上乾末用。孔疏原意善而功不成，收束参申酉。"
+    },
+    {
+      "key": "28/6/酉",
+      "articleSha256": "c37d4afa720b75e31575022f484868507f0f7fdd5a191c0a1042cb980b91ca1c",
+      "finding": "先从末变仍为酉旺金克死巽落笔，程颐无所怨咎不混王注，酉月与金日两回事。"
+    },
+    {
+      "key": "28/6/戌",
+      "articleSha256": "287164dd19a9324dceef6eb5a51c438ce790ff77b0b3ba83dc3b0b6c57905bbc",
+      "finding": "戌土令以相金克囚巽，没有水卦来生；朱熹才弱与义分立，末乾金日只参后段。"
+    },
+    {
+      "key": "28/6/亥",
+      "articleSha256": "8027f45b8ef8df55c5fae462234ce420a496314d77fd5dea54828f7cf8af55f7",
+      "finding": "水旺只是时令，亥木有相气，不等同直接水生巽。孔疏救难意善但功不成，末轻制。"
+    },
+    {
+      "key": "28/6/子",
+      "articleSha256": "08b334fc07e45e269d1a3d6706e7f0af31759d0814f07cf8caae33565c9f20cf",
+      "finding": "同一个下巽作体，子月金休而木相，始末仍见轻克。朱注足不足以济对应考核能否应全。"
+    },
+    {
+      "key": "28/6/丑",
+      "articleSha256": "194c0523c90e2fe9408f6c4a4bc2ad74da40214c4f6c9e5316f110ff94bb1d83",
+      "finding": "丑相金实，末乾虽与中两互同乾仍就末段取用。程颐自涉过甚、无所怨咎。"
     }
   ],
   "checks": {
-    "scope": "泽风大过已发布60篇",
-    "chartComparisons": 1620,
+    "scope": "泽风大过已发布72篇",
+    "chartComparisons": 1944,
     "chartMismatches": 0,
-    "dateCases": 120,
+    "dateCases": 144,
     "bodyHanRange": [
       451,
       501
     ],
-    "scenarioScanArticles": 60,
+    "scenarioScanArticles": 72,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
