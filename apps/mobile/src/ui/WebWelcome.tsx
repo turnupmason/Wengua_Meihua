@@ -12,6 +12,7 @@ import { Capacitor } from '@capacitor/core';
 import { BrandMark } from './BrandMark';
 import type { Profile } from '../domain/profile';
 import '../web-welcome.css';
+import sample from '../data/webSample.json';
 
 export type WelcomePage = 'welcome' | 'about';
 
@@ -222,22 +223,24 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 </div>
                 <p className="free">不用注册也能问。每天一卦免费，先看简断。</p>
               </div>
-              <div className="card-jian" aria-label="卦笺示意">
+              <div className="card-jian" aria-label="卦笺实例">
                 <div className="xiang">
-                  <small>求职录用 · 时间起卦 · 亥月</small>
+                  <small>求职录用 · {sample.castingLabel}起卦 · {sample.monthBranch}月</small>
                   <h3>这次面试能通过吗？</h3>
                   <div className="trio">
-                    <div><Gua l="011010" mv={5} />水风井<small>本卦 · 目前</small></div>
-                    <div><Gua l="110101" />火泽睽<small>互卦 · 经过</small></div>
-                    <div><Gua l="011000" />地风升<small>变卦 · 结果</small></div>
+                    <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small></div>
+                    <div><Gua l="110101" />{sample.names[1]}<small>互卦 · 经过</small></div>
+                    <div><Gua l="011000" />{sample.names[2]}<small>变卦 · 结果</small></div>
                   </div>
                 </div>
                 <div className="jie">
-                  <p className="tiny">简断（示意）</p>
-                  <p className="brief">准备得足，面试官会看重；中间有一轮比较，结果偏向有利。</p>
+                  <p className="tiny">简断（实例，取自本馆断语）</p>
+                  <p className="brief">{sample.brief}</p>
                   <div className="rows">
-                    <div><b>过程</b>（示意）第二轮会有人跟你比，别在细节上丢分。</div>
-                    <div><b>应期</b><span>（示意）11 月 21 日至 23 日前后有消息　<span className="tag ji">吉</span></span></div>
+                    <div><b>过程</b>{sample.process}</div>
+                    {sample.timing.map((t) => (
+                      <div key={t.event}><b>应期</b><span>{t.dates}前后，{t.event}　<span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span></span></div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -245,7 +248,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
             <div className="strip">
               <div><b>6</b><span>大领域，三十类具体的事</span></div>
               <div><b>4,608</b><span>种卦象情形，单是面试一问</span></div>
-              <div><b>1,920</b><span>篇面试断语，逐篇写定</span></div>
+              <div><b>12</b><span>个月令各写一篇，不套用</span></div>
               <div><b>20+</b><span>部易学古籍，人工校勘</span></div>
             </div>
           </section>

@@ -94,3 +94,28 @@ const out = {builtAt: new Date().toISOString().slice(0, 10), total: cases.length
 await mkdir('apps/mobile/src/data', {recursive: true});
 await writeFile('apps/mobile/src/data/webCases.json', JSON.stringify(out, null, 1) + '\n');
 console.log(JSON.stringify({total: out.total, same: out.same, opposite: out.opposite, miss: out.miss, mismatch: out.mismatch, external: out.external, fromPreview, skipped}));
+
+// 首页卦笺（2026-12-02，用户定：首页示例也读最新断语）：面试一问，水风井九五动、亥月，按 2026-11-11 起卦。
+// 摘要、过程、应期都取逐月稿原文（docs/interview-pass/monthly-preview/hex-048.md），日期用断语自己的取日规则换算。
+{
+  const {findUpcomingCivilDayMatches} = await import('../../src/day-calendar.js');
+  const {createContextualReading, promotionTimingSlots, INTERVIEW_V3_PROFILE} = await import('../../src/interview-manuscripts.js');
+  const SAMPLE = {primaryId: 48, movingLine: 5, monthBranch: '亥', castingDate: '2026-11-11'};
+  const monthly = JSON.parse(await readFile('sources/editorial/interview-pass/monthly/hex-048.json', 'utf8'));
+  const a = monthly.articles.find(x => x.movingLine === SAMPLE.movingLine && x.monthBranch === SAMPLE.monthBranch);
+  const catalog = JSON.parse(await readFile('data/product-categories.json', 'utf8'));
+  const question = catalog.categories.flatMap(c => c.subcategories.flatMap(s => s.questions ?? [])).find(q => q.id === INTERVIEW_V3_PROFILE.questionId);
+  const reading = createContextualReading({library, question, ...SAMPLE, applyVoid: false});
+  const sentences = text => String(text).match(/[^。]+。/gu) ?? [String(text)];
+  const slots = Array.isArray(a.timing) ? promotionTimingSlots(reading, a.timing, a.outcome, INTERVIEW_V3_PROFILE) : [];
+  const timing = slots.map(s => {
+    const days = findUpcomingCivilDayMatches({castingDate: SAMPLE.castingDate, branches: s.branches}).matches.slice(0, s.displayLimit || 2);
+    const [y, m] = days[0]?.date.split('-').map(Number) ?? [];
+    return {dates: days.length ? `${m}月${days.map(d => Number(d.date.slice(8))).join('日、')}日` : '', branches: s.branches, event: s.event, valence: s.valence};
+  });
+  const sample = {...SAMPLE, castingLabel: '2026年11月11日', title: a.title, outcome: a.outcome,
+    brief: sentences(a.short)[0], process: sentences(a.paragraphs[0])[1] ?? '', timing,
+    names: Object.values(reading.stages).map(s => s.name), source: 'docs/interview-pass/monthly-preview/hex-048.md'};
+  await writeFile('apps/mobile/src/data/webSample.json', JSON.stringify(sample, null, 1) + '\n');
+  console.log('首页卦笺', sample.brief, sample.timing.map(t => t.dates + t.event).join('；'));
+}
