@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 12,
+  "wholeArticlesRead": 24,
   "authorshipScope": {
-    "currentReadback": "初六十二个月的题名、简断、正文、专业说明与应期逐篇核读。"
+    "currentReadback": "初六、九二合计24篇。九二十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 12,
+    "wholeArticlesRead": 24,
     "editor": "/root/guan_second",
-    "sourceSha256": "55a297e90ceccc32074570c977fd1954bdff173200fbb779971c4816bc29278d",
+    "sourceSha256": "e367b345ce124bf9404066cc9bca0adac5336ee0c3161c8a0db0022f426d63a6",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-032.json",
-    "scope": "雷风恒初六十二个月独立读回。"
+    "scope": "九二新增十二篇独立核读。原12篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -39,6 +39,26 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "688、792、798、804 行，体衰逢克、吉事有克无生、末应与气量"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+      "scope": "55–58 行，失位、恒位于中与消悔"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "66–68 行，九二应六五，以中应中，久中不失正"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "24 行，本当有悔，久中得亡"
+    },
+    {
+      "path": "sources/editorial/exam/hex-032.json",
+      "scope": "九二五候过不了、四候中乾金日、夏无独立应日"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "144、688、792、798、804 行，克体之金得生、体衰旺克与无生"
     }
   ],
   "findings": [
@@ -60,6 +80,25 @@
         "32/1/丑"
       ],
       "finding": "雷风恒初六动下巽，原体上震。本用下巽比和，体互上兑、用互下乾均克体；变雷天大壮，末变用下乾再克上震。无水卦生原震。春两木旺、三金囚，木能承轻克一部分；夏两木休、三金死，克轻而本体无生扶；秋两木死、三金旺，中段与收尾克实重；冬两木相、三金休，木能承一部分，末克仍在；四库月两木囚、三金相，中末均实克。依原判有克无生与变用克体，十二篇均过不了。申、酉日来自末变用下乾，仅参收束所受之克，实际考期与成绩日期按考方。"
+    },
+    {
+      "id": "hex-032-line-2-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "32/2/寅",
+        "32/2/卯",
+        "32/2/辰",
+        "32/2/巳",
+        "32/2/午",
+        "32/2/未",
+        "32/2/申",
+        "32/2/酉",
+        "32/2/戌",
+        "32/2/亥",
+        "32/2/子",
+        "32/2/丑"
+      ],
+      "finding": "雷风恒九二动下巽，原体上震，初下巽同木比和；中体互上兑、用互下乾皆克原震。变雷山小过，下艮由原震去克，又生两互金；盘中无离火制金、无坎水生震。春两木旺、两金囚得死艮土生而中克不轻，末旺木制死艮不难。夏两木休、两金死得相艮土生，中克由轻转重，末休木制相土费力。秋两木死、两金旺又得休艮土生，中克最重。冬木相、互金休得囚艮土生，中段偏硬，末处相震能制囚艮。四土月两木囚、两金相得旺艮土生，中克重，末原震制旺土费力。五候都依有克无生定过不了。巳午不另取应日，其他十月按中下乾取申、酉日参中段受制，考试与成绩日期仍按考方。"
     }
   ],
   "lineReviews": [
@@ -68,6 +107,14 @@
       "text": "浚恒，贞凶，无攸利。",
       "image": "浚恒之凶，始求深也。",
       "reading": "王弼认为初六在恒卦最底，开始便求深穷底，即便渐到此地也难以承当。孔颖达以浚为深，分开施于仁义可以不厌深与开始即过求物情。程颐以初四相应为常，但九四志上，又隔二三，初六只有常理、不度当前之势而深求。朱熹兼取巽下的性务入，解常理有而时位未宜，固守此法仍凶。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 2,
+      "text": "悔亡。",
+      "image": "九二悔亡，能久中也。",
+      "reading": "王弼说九二虽失其位，恒位于中可以消悔。孔颖达释处恒故能久、位居中所以消悔。程颐说九阳居二阴，九二刚中而应六五之中，处与动皆中，久中便不失正。朱熹说以阳居阴本应有悔，以久中得亡。借义可以说知道能长期做的分寸，问能否合格另据卦里生克。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -92,10 +139,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写与全文核读，处理退修后对照终稿。"
+    },
+    {
+      "movingLine": 2,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-02T23:44:52.973Z",
-  "sourceSha256": "55a297e90ceccc32074570c977fd1954bdff173200fbb779971c4816bc29278d",
+  "reviewedAt": "2026-12-02T23:58:42.372Z",
+  "sourceSha256": "e367b345ce124bf9404066cc9bca0adac5336ee0c3161c8a0db0022f426d63a6",
   "articleReviews": [
     {
       "key": "32/1/寅",
@@ -156,18 +223,78 @@
       "key": "32/1/丑",
       "articleSha256": "aabb9bc04cbf217e7db80b5575924bd2efb336bca2b91ee565e756de4fb666fb",
       "finding": "两木旺衰照丑土囚，三相金克体。以程氏初四正应而所处有隔解释执常求深，起首说末应，末金日结尾。"
+    },
+    {
+      "key": "32/2/寅",
+      "articleSha256": "794b0fc22656257fd845988831bd20d0a1eab33576d4f194490388afe35b068f",
+      "finding": "寅令木旺，原震能末克死艮；关键是两个囚金同时得艮生，且无火制金，无水生原震。申酉日参中互乾。"
+    },
+    {
+      "key": "32/2/卯",
+      "articleSha256": "00862993ccdfeaacdc64c9042951786b9d4436661865f54cbec5aa7803d905a8",
+      "finding": "程颐的中应中与悔亡，归九二、六五，合格据完整生克。旺木制末死土尚可，中途金得生仍克体。"
+    },
+    {
+      "key": "32/2/辰",
+      "articleSha256": "707b9daf423f2207cbab57fad1f95f783ccfeb44badee7d60230ba5624088302",
+      "finding": "囚木中途承相金得旺艮之生，此克有实。末又由原震去克旺艮，行事费力。朱熹阳居阴而久中。"
+    },
+    {
+      "key": "32/2/巳",
+      "articleSha256": "3d7cb469ab21d24c04aa34a8748da1c8957bc7e06094f2f0bd2160586f48c5a3",
+      "finding": "夏金死却从相艮得生，克休木中段由轻转重；末艮由原震克仍费力。原文无单独应日。"
+    },
+    {
+      "key": "32/2/午",
+      "articleSha256": "bdae0ba85e7dc887ae164bf245b46c76b4828bc752244ac633fca9ed222ea46a",
+      "finding": "悔亡释起位有悔因久居中而亡。休木比和在初，死金受相土生有力。未取应日，撤旧卷尾情节。"
+    },
+    {
+      "key": "32/2/未",
+      "articleSha256": "fb550175cec670e598713b43b214127f39a8e0613d5e531b2f7b4f98d46e8b9a",
+      "finding": "未土使艮旺，两互金相又受其生；末弱木克旺土并不省。程传以中应中，日候守原中克。"
+    },
+    {
+      "key": "32/2/申",
+      "articleSha256": "6cc84928441d3e97d24d67c5cb0b9d53b9a26d5a6088546090c5c83115e4524d",
+      "finding": "申月震、巽死，旺中兑与乾受休艮生、无火制，制原震最重，维持中克金日。"
+    },
+    {
+      "key": "32/2/酉",
+      "articleSha256": "c427995b2002e910478726b1e663dd7d4e5b4985bd830467f4f402d9765d2fa6",
+      "finding": "酉令主重中克，末制艮方向仍由震，但没有水生已弱原木。朱熹以阳居阴因久中得亡。"
+    },
+    {
+      "key": "32/2/戌",
+      "articleSha256": "20d8b4174b61bf716b7f964e536112129d3d2cd26e3e2880c0b6d370b054fb59",
+      "finding": "戌土旺，末艮生中相金，制木重；原木自己还要去克旺土。乐取久中消悔，问合格依有克无生。"
+    },
+    {
+      "key": "32/2/亥",
+      "articleSha256": "8fafa9d393f0cd0729ef41a240e018c70fc27d03c754ab52a82133ff8ff264d4",
+      "finding": "亥木相，受休金之克因金得囚艮土生而加力。末相木制囚土可为，申酉日参中克，非末日。"
+    },
+    {
+      "key": "32/2/子",
+      "articleSha256": "46db11b61d03b4eafe47407bf095954598260e45fba9efd9c4dd10e88d407d50",
+      "finding": "子令水旺提高木气，盘中却无生体水卦。囚末艮生休金，阻于中途；程传久中不失正。"
+    },
+    {
+      "key": "32/2/丑",
+      "articleSha256": "9c1a256ddca98a5d66f3e11a856f728fdb37f4f99cf5efb678f3d97b9af524c8",
+      "finding": "丑土旺、两木囚。相金中兑乾受旺艮土生，末囚震克旺艮仍要费力，取中乾金日。"
     }
   ],
   "checks": {
-    "scope": "雷风恒初六十二个月",
-    "chartComparisons": 324,
+    "scope": "雷风恒已发布24篇",
+    "chartComparisons": 648,
     "chartMismatches": 0,
-    "dateCases": 24,
+    "dateCases": 48,
     "bodyHanRange": [
-      456,
-      485
+      453,
+      500
     ],
-    "scenarioScanArticles": 12,
+    "scenarioScanArticles": 24,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
