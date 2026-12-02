@@ -87,6 +87,17 @@ export const appStore: PurchaseProvider = {
       return {};
     }
   },
+  async introEligible() {
+    try {
+      await ready();
+      const ids: ProductId[] = ['wengua.member.monthly'];
+      const res = await Purchases.checkTrialOrIntroductoryPriceEligibility({ productIdentifiers: ids });
+      // 2 = INTRO_ELIGIBILITY_STATUS_ELIGIBLE. Unknown or ineligible: no offer is shown (RevenueCat's advice).
+      return ids.filter((id) => res[id]?.status === 2);
+    } catch {
+      return [];
+    }
+  },
   async sync() {
     try {
       return await state();

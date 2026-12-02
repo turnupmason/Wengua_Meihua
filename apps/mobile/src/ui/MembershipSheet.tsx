@@ -31,11 +31,15 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
   const processing = useRef(false);
   const [note, setNote] = useState<string | null>(null);
   const [storePrices, setStorePrices] = useState<Partial<Record<ProductId, string>>>({});
+  // Offers Apple will give this account (none until it says so).
+  const [intro, setIntro] = useState<ProductId[]>([]);
+  const monthlyIntro = intro.includes('wengua.member.monthly');
   // Re-read after test-store actions change membership or today's count.
   const [, setRev] = useState(0);
   useEffect(() => {
     let live = true;
     void store.prices?.().then((p) => live && setStorePrices(p));
+    void store.introEligible?.().then((ids) => live && setIntro(ids));
     return () => {
       live = false;
     };
@@ -189,10 +193,10 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
                 <button type="button" className="plan" disabled={busy || !store.available} onClick={() => buy('wengua.member.monthly')}>
                   <span className="plan-name">{t.memberMonthly}</span>
                   <span className="plan-price">{price('wengua.member.monthly')}</span>
-                  <span className="plan-tag">{t.memberMonthlyIntro}</span>
+                  {monthlyIntro && <span className="plan-tag">{t.memberMonthlyIntro}</span>}
                 </button>
               </div>
-              <p className="member-trial">{t.memberTrial}</p>
+              {monthlyIntro && <p className="member-trial">{t.memberTrial}</p>}
             </>
           )}
           {!member && (
