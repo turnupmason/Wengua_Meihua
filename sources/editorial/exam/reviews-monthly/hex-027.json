@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 24,
+  "wholeArticlesRead": 36,
   "authorshipScope": {
-    "currentReadback": "初九、六二合计24篇。六二十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初九、六二、六三合计36篇。六三十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 24,
+    "wholeArticlesRead": 36,
     "editor": "/root/guan_second",
-    "sourceSha256": "bb444d56875cfa88d5e19b1bc990d1b62826c1465436cd1b5edbab779cdb22d9",
+    "sourceSha256": "c40f33b6e651a9552a99fa93adfa5010d80efe551dfae4aa22fd4d8c0bd62e5f",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-027.json",
-    "scope": "六二新增十二篇独立核读。原12篇与对应逐篇指纹核对一致。"
+    "scope": "六三新增十二篇独立核读。原24篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -51,6 +51,26 @@
     {
       "path": "sources/editorial/exam/hex-027.json",
       "scope": "六二五气旧判、复核初克与末耗的取期"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03頤.txt",
+      "scope": "37–40 行王注孔疏六三见弃与道大悖"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "380–382 行，程颐释十年以十取数终"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "206 行，动之极而违正养"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "第十三节同爻象意指向一致，实质凶位按死体有力克或末用克等条件判翻"
+    },
+    {
+      "path": "sources/editorial/exam/hex-027.json",
+      "scope": "原五气六三各月判断与取期"
     }
   ],
   "findings": [
@@ -91,6 +111,25 @@
         "27/2/丑"
       ],
       "finding": "原上艮为体，开头下震木克艮，中上下两坤均比和，六二动下震为下兑，成山泽损，尾下兑受原艮所生，始终没有直接生艮。下兑制震只算盘内牵制一层，没有盘水续生木，原五态不变；春、冬有初木阻，夏死兑耗轻、季土相兑耗实、秋旺兑耗重。春冬木日参本用，夏土秋金日参变用，取期不指考试结果。十二月照原五气弃他题情，均作过不了。"
+    },
+    {
+      "id": "hex-027-line-3-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "27/3/寅",
+        "27/3/卯",
+        "27/3/辰",
+        "27/3/巳",
+        "27/3/午",
+        "27/3/未",
+        "27/3/申",
+        "27/3/酉",
+        "27/3/戌",
+        "27/3/亥",
+        "27/3/子",
+        "27/3/丑"
+      ],
+      "finding": "上艮是体，初下震克艮；两互坤土都比和；动下震成离，变山火贲，末用下离生上艮。春囚弱最甚（本库艮坤具体为死）且初旺震克有力，爻辞勿用对应所问，仍过不了，火生虽有也可如实写。夏旺离生相艮、初休震微克；季土旺艮可承囚震、末休离真生；秋休艮初遇死震、末得囚离薄生；冬囚艮受相震克、末死离薄生，过程费工。夏、土、秋、冬未够爻凶翻判条件，按原五气能过。春用初震木日看约束，余四类用末离火日看收尾助，日期不预设真实题型、考期或过去经历。"
     }
   ],
   "lineReviews": [
@@ -107,6 +146,14 @@
       "text": "颠颐，拂经，于丘颐，征凶。",
       "image": "“征凶”，行失类也。",
       "reading": "王弼、孔颖达把颠颐释为六二反而养下方初九，丘解所履之常处，断句不同。程颐、朱熹把向下求初九之养视为颠倒；丘从在外而高解释上九，六二由此妄求非所应，出往为凶。现代考试借义限于求助也要适合所问、实际本领未能到需要的程度。两家取义分明，不混成同一个动作或现实地点。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 3,
+      "text": "拂颐，贞凶。十年勿用，无攸利。",
+      "image": "“十年勿用”，道大悖也。",
+      "reading": "王弼、孔颖达从处所不正、谄媚求养解释道大悖及见弃。程传以十为数终，十年勿用说长期不能见用，不当未来应试期限。朱《本义》说六三阴柔、不中正、处动极，违颐之理。考试里不被用同爻各月均可落于结果，依已定爻辞降档条件和体用原五态看是否阻翻；其余只把走错所学之路的戒意留在文章。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -151,10 +198,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 3,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-02T16:27:05.443Z",
-  "sourceSha256": "bb444d56875cfa88d5e19b1bc990d1b62826c1465436cd1b5edbab779cdb22d9",
+  "reviewedAt": "2026-12-02T16:45:23.060Z",
+  "sourceSha256": "c40f33b6e651a9552a99fa93adfa5010d80efe551dfae4aa22fd4d8c0bd62e5f",
   "articleReviews": [
     {
       "key": "27/1/寅",
@@ -275,18 +342,78 @@
       "key": "27/2/丑",
       "articleSha256": "8b2ea49399dd8df250725e46b062824eac9bea20149e2e40575025052d2b7d9e",
       "finding": "朱子说初上皆非其类，程以往上非应解释征凶。丑旺艮能担初克末耗，末兑实耗无生，金日参末。"
+    },
+    {
+      "key": "27/3/寅",
+      "articleSha256": "b5808d6e80a98f1f6923bebca20e6b954f5e291d345cb5b7ffcae945750c676c",
+      "finding": "旺震起头克死艮最重，两互同弱不能加力，尾相离确有生但来迟。程传十取数终，勿用用于合格。"
+    },
+    {
+      "key": "27/3/卯",
+      "articleSha256": "a278bf9997498201fa5360ea1799e908339c06ccebd5b7c83ca254652eb683ff",
+      "finding": "先实说后段相离真生，回看同一艮在初段受旺木重克。孔疏所说久不见用照原义，木日参初阻。"
+    },
+    {
+      "key": "27/3/辰",
+      "articleSha256": "c5c692be977ece8258386be1dc6a1861cf9b68397823bf8d7dfde2f3eb051d6c",
+      "finding": "朱本义既拂虽正亦凶，不缩成心诚。辰旺艮能担轻克，休离末生真有，六三重辞未使原判翻。"
+    },
+    {
+      "key": "27/3/巳",
+      "articleSha256": "4b5e51477748765aec3aed6d95cc1df1c97649e6b485fda95cc334ee4b8e70be",
+      "finding": "相艮承休震微克，两坤有同气，末离当令来生。孔疏无攸利的古义与温习所需分开。"
+    },
+    {
+      "key": "27/3/午",
+      "articleSha256": "35c5336a81512737bd1b1c52b6c21b8dfa0e60834ebc9df18c72e238c2ee2082",
+      "finding": "离下文明、艮上为止是贲彖原义，用于准备的部分另明借义。午火旺生相艮，初克轻，火日看尾生。"
+    },
+    {
+      "key": "27/3/未",
+      "articleSha256": "80f720cd93f5f42ca868a6efca438c8834693f0a8ab236d6b883eae1e131bcc4",
+      "finding": "程传以十为数之终，说为道已悖则终不可用。未令旺土有根，末休离补益，传统参考在末段。"
+    },
+    {
+      "key": "27/3/申",
+      "articleSha256": "b885d886831145e35ab906696edb63880cdc34f0ad101421aa5abc769007b873",
+      "finding": "王孔指六三不正地养上，孔疏释作谄上九。申初死震轻克，末囚离实生，把持此一分量。"
+    },
+    {
+      "key": "27/3/酉",
+      "articleSha256": "a142831727d5c1091a26563d9a6a8c670b5de5a4e3a7ffd1a5a242fec0df2401",
+      "finding": "同土相帮和离火薄生分开，酉月休艮开局轻受死木之制，最后得助。辞戒只照实际要求借义。"
+    },
+    {
+      "key": "27/3/戌",
+      "articleSha256": "082993dc67e34e33345a049202140851fd052338d83888e294ed154d1ed3e420",
+      "finding": "戌落旺艮承初克、两坤同气。六三处动极且不中正取朱注，末休火生力不虚，所问仍能过。"
+    },
+    {
+      "key": "27/3/亥",
+      "articleSha256": "a1dcec20a855d992b0d192795e8130a728ac1e2948fe52fc5911d5fa5ca206a9",
+      "finding": "亥原体囚与春死有别，来克的震为相并非旺。死离虽薄仍生原体，程传十年不可用不当实际期限。"
+    },
+    {
+      "key": "27/3/子",
+      "articleSha256": "76c7fc73b33825c7e1d0800889d260f0e3c53c7e1c492357e076e16a0928c186",
+      "finding": "子月先看初克及所耗，实际末生可用。重辞警醒与是否达翻判条件分清，未假定考生有某一错误。"
+    },
+    {
+      "key": "27/3/丑",
+      "articleSha256": "3d0c095de9457cceba1882448be0cb7ca4280fdf606e9ddb455ec22a87c0235a",
+      "finding": "丑令旺艮有担事能力，中间坤比，末下离休火来生。小象所说大悖与这场实际考核分开。"
     }
   ],
   "checks": {
-    "scope": "山雷颐已发布24篇",
-    "chartComparisons": 648,
+    "scope": "山雷颐已发布36篇",
+    "chartComparisons": 972,
     "chartMismatches": 0,
-    "dateCases": 48,
+    "dateCases": 72,
     "bodyHanRange": [
       455,
-      512
+      527
     ],
-    "scenarioScanArticles": 24,
+    "scenarioScanArticles": 36,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
