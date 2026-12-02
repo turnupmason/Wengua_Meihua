@@ -75,9 +75,9 @@
 
 用户常见问法：近期有进账吗？；这笔收入能拿到吗？
 
-- 所选近期范围内，财务得失的传统趋势如何？
+- 近期财运怎么样？
   - ID：wealth.near-term.outlook；类型：near_term_financial_outlook
-  - 回答范围：同时看进益与耗失，先明确近期范围，不转换为投资指令。
+  - 回答范围：同时看进益与耗失，不转换为投资指令。
 - 近期有进账的机会吗？
   - ID：wealth.near-term.inflow；类型：near_term_money_inflow
   - 回答范围：回答进账机会，不把进账直接当作扣除成本后的利润。

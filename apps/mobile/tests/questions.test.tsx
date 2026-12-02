@@ -76,6 +76,11 @@ const keyboardFields = () => [...document.querySelectorAll('textarea, input, [co
 /** A cast of 水风井 九五 in 亥月 on 2026-11-11 (己丑日): its 断语 is written. */
 const WELL: JudgmentInput = { questionId: INTERVIEW, primaryId: 48, movingLine: 5, method: 'classical-time', monthBranch: '亥', dayGanzhi: '己丑', localWallClock: '2026-11-11T09:00' };
 
+/** Entries with several written questions offer each of them (近期财运, 2026-12-02). */
+const SEVERAL: Record<string, [string, string][]> = {
+  'wealth.income': [['wealth.near-term.outlook', '近期财运怎么样？'], ['wealth.near-term.inflow', '近期有进账的机会吗？']],
+};
+
 describe('QuestionCatalog = the formal product catalog', () => {
   it('has its six categories and 30 entries in order, each the one question it asks, with the fixed questions behind them', () => {
     const file = productFile as File;
@@ -90,11 +95,13 @@ describe('QuestionCatalog = the formal product catalog', () => {
     for (const [i, d] of DOMAINS.entries()) {
       expect(d.subtypes.map((s) => [s.subtype_id, s.label.zh])).toEqual(file.categories[i].subcategories.map((s) => [s.id, s.label]));
       for (const s of d.subtypes) {
-        expect(s.questions.map((q) => [q.question_id, q.question_text.zh])).toEqual([[s.subtype_id, s.label.zh]]);
+        expect(s.questions.map((q) => [q.question_id, q.question_text.zh])).toEqual(SEVERAL[s.subtype_id] ?? [[s.subtype_id, s.label.zh]]);
       }
     }
     expect(allSubtypes()).toHaveLength(30);
-    expect(allQuestions()).toHaveLength(30);
+    expect(allQuestions()).toHaveLength(31);
+    // An entry that now offers two questions still resolves for records cast under it.
+    expect(questionById('wealth.income')).toMatchObject({ content_id: 'wealth.near-term.outlook', authored: true });
     // The catalog's own questions stay resolvable (records cast before entries), under their entry.
     expect(catalogQuestions().map((q) => q.question_id)).toEqual(file.categories.flatMap((c) => c.subcategories.flatMap((s) => s.questions.map((q) => q.id))));
     expect(questionById(INTERVIEW)).toMatchObject({ subtype_id: JOB, question_text: { zh: '这次面试能通过吗？' } });
@@ -110,7 +117,7 @@ describe('QuestionCatalog = the formal product catalog', () => {
       expect(q.question_text.en).not.toBe(q.question_text.zh);
       if (q.mode !== 'narrative') expect(q.paragraphs.length).toBeGreaterThan(0);
     }
-    for (const s of allSubtypes()) expect(enabledQuestions(s)).toHaveLength(1);
+    for (const s of allSubtypes()) expect(enabledQuestions(s)).toHaveLength(SEVERAL[s.subtype_id]?.length ?? 1);
     // Entries ask nothing finer: no fixed options, 跳槽去留 included.
     expect(allQuestions().filter((q) => q.conditions?.length).map(q => q.question_id)).toEqual([]);
     // Health is traditional reference only; 现实寻人线索 is the separate guidance entry.
@@ -123,7 +130,7 @@ describe('QuestionCatalog = the formal product catalog', () => {
       [JOB, INTERVIEW], ['career.promotion-pay', 'career.promotion-pay.promotion'],
       ['career.job-change', 'career.job-change.decision'], ['career.workplace', 'career.job-stability.layoff'],
       ['career.exams', 'career.exams.exam'], ['career.probation', 'career.job-stability.probation'],
-      ['wealth.income', 'wealth.near-term.outlook'],
+      ['wealth.near-term.outlook', undefined], ['wealth.near-term.inflow', undefined],
       ['relationships.affection', 'relationships.new-partner.opportunity'],
       ['relationships.confession', 'relationships.confession.decision'],
       ['relationships.dating', 'relationships.developing.relationship'],

@@ -245,12 +245,6 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 </div>
               </div>
             </div>
-            <div className="strip">
-              <div><b>6</b><span>大领域，三十类具体的事</span></div>
-              <div><b>4,608</b><span>种卦象情形，单是面试一问</span></div>
-              <div><b>12</b><span>个月令各写一篇，不套用</span></div>
-              <div><b>20+</b><span>部易学古籍，人工校勘</span></div>
-            </div>
           </section>
 
           <section className="steps-sec" id="how">
@@ -298,7 +292,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 <p className="sec-lead">很多算卦软件是你一问，机器当场拼一段话。问卦不这样做。每一种情形的断语都先写好、再审过，才会出现在你面前。</p>
               </div>
               <div className="why-list">
-                <div className="why-item"><b>4,608<small>种情形逐一对上</small></b><div><h3>同一卦，月份不同，断语就不同</h3><p>面试这一问，六十四卦、六个动爻、十二个月令，每一种情形都对到一篇正文。春天的木和秋天的木不一样旺，我们按实际月令分开写。</p></div></div>
+                <div className="why-item"><b>逐月<small>十二个月令分开写</small></b><div><h3>同一卦，月份不同，断语就不同</h3><p>面试这一问，六十四卦、六个动爻、十二个月令，每一种情形都对到一篇正文。春天的木和秋天的木不一样旺，我们按实际月令分开写。</p></div></div>
                 <div className="why-item"><b>人工<small>每篇上线前读过</small></b><div><h3>一篇一篇审过才上线</h3><p>取象、体用、旺衰、应期，逐篇核对，有一处说不通就退回重写。审过的才放进问卦。</p></div></div>
                 <div className="why-item"><b>到日子<small>应期换算成日期</small></b><div><h3>告诉你哪几天留意</h3><p>按你起卦那天往后推，写清楚是哪件事、是吉是凶。日期跟着起卦日走，过几天再看也不会变。</p></div></div>
                 <div className="why-item"><b>原文<small>古籍一字不改</small></b><div><h3>依据摆在旁边</h3><p>卦辞、爻辞、《梅花易数》的原句和白话释义分开标注。你可以看结论，也可以翻到依据自己对一遍。</p></div></div>
@@ -379,6 +373,12 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 <p>易学 · 术数。第一款是梅花易数「问卦」，大六壬、奇门、紫微等门类陆续推出。</p>
                 <p><a href={MAIL}>support@wengualabs.com</a></p>
               </div>
+            </div>
+            <div className="strip">
+              <div><b>6</b><span>大领域，三十类具体的事</span></div>
+              <div><b>4,608</b><span>种卦象情形，单是面试一问</span></div>
+              <div><b>1,920</b><span>篇面试断语，逐篇写定</span></div>
+              <div><b>20+</b><span>部易学古籍，人工校勘</span></div>
             </div>
           </section>
 

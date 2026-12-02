@@ -684,8 +684,8 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
                       {deskDomain.subtypes.map((st) => {
                         const on = chosen?.subtype_id === st.subtype_id;
                         const state = subtypeReadiness(st);
-                        const asks = enabledQuestions(st)[0];
-                        const full = asks?.content_id ? questionById(asks.content_id)?.question_text[lang] : null;
+                        const asks = enabledQuestions(st);
+                        const full = asks.length > 1 ? asks.map((q) => q.question_text[lang]).join(lang === 'en' ? ' / ' : '　') : asks[0]?.content_id ? questionById(asks[0].content_id)?.question_text[lang] : null;
                         return (
                           <button type="button" key={st.subtype_id} data-tour={st.subtype_id} className={`desk-entry is-${state} ${on ? 'is-on' : ''}`} aria-current={on ? 'true' : undefined} onClick={() => pickSubtype(deskDomain, st)}>
                             <b>{st.label[lang]}</b>

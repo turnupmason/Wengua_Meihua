@@ -44,7 +44,7 @@ export const PRODUCT_TAXONOMY=[
  ]},
  {id:'wealth',number:'02',label:'财富财运',subcategories:[
   s('income','财运收入','近期有进账吗？|这笔收入能拿到吗？',[
-   q('near-term.outlook','所选近期范围内，财务得失的传统趋势如何？','near_term_financial_outlook',['domain-10'],o('同时看进益与耗失，先明确近期范围，不转换为投资指令。',{monthlySourcePath:'sources/editorial/wealth-fortune/monthly/'})),
+   q('near-term.outlook','近期财运怎么样？','near_term_financial_outlook',['domain-10'],o('同时看进益与耗失，不转换为投资指令。',{monthlySourcePath:'sources/editorial/wealth-fortune/monthly/'})),
    q('near-term.inflow','近期有进账的机会吗？','near_term_money_inflow',['domain-10'],o('回答进账机会，不把进账直接当作扣除成本后的利润。',{monthlySourcePath:'sources/editorial/wealth-fortune/monthly/'})),
    q('earned-income.income','约定的这笔收入能拿到吗？','earned_income_receipt',['domain-10'],o('回答明确收入是否兑现，不泛断全部财运。')),
    q('earned-income.bonus','这次奖金能发下来吗？','bonus_receipt',['domain-10'],o('回答本次奖金发放，不代答加薪、晋升或奖金金额。'))]),
