@@ -269,7 +269,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 <div className="step">
                   <p className="no">二 · 起卦</p>
                   <h3>起卦</h3>
-                  <p>可摇签，也可用年月日时、报数等古法起卦。排出本卦、互卦、变卦，分定体用。</p>
+                  <p>默认以起卦时刻的年月日时起卦，也可用报数、声音、字数、方位等《梅花易数》古法。排出本卦、互卦、变卦，分定体用。</p>
                   <div className="demo demo-gua"><Gua l="011010" mv={5} /><Gua l="110101" /><Gua l="011000" /></div>
                 </div>
                 <div className="step">
