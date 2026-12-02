@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "item": "exam",
   "scope": "monthly-source-and-render-validation",
-  "articleCount": 1872,
+  "articleCount": 1884,
   "hexagrams": [
     {
       "primaryId": 1,
@@ -392,6 +392,21 @@
       "outcomes": {
         "favourable": 36,
         "difficult": 36
+      }
+    },
+    {
+      "primaryId": 27,
+      "name": "山雷颐",
+      "articles": 12,
+      "sourceSha256": "ea391ff70af90f4de81fde9b4ba503a58b6718682c5569da8cf406fcd55f339d",
+      "authorWholeArticlesRead": 12,
+      "bodyHanRange": [
+        456,
+        508
+      ],
+      "outcomes": {
+        "favourable": 0,
+        "difficult": 12
       }
     }
   ],
@@ -28556,9 +28571,9 @@
   "duplicateArticles": [],
   "duplicateParagraphs": [],
   "duplicateLongSentences": [],
-  "chartComparisons": 50544,
+  "chartComparisons": 50868,
   "chartMismatches": [],
-  "dateCases": 3744,
+  "dateCases": 3768,
   "bodyHanRange": [
     450,
     578
@@ -28571,9 +28586,21 @@
   "realWorldPredictionAccuracy": "not-validated",
   "status": "passed",
   "examIndependentReadback": {
-    "coverage": 72,
-    "sourceSha256": "6cb5d28154c440027f254a7df1cd3594197ab52fb3d33887fe3c3af181073a60",
-    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-026.json",
-    "status": "verified-article-hashes"
+    "coverage": 84,
+    "status": "verified-article-hashes",
+    "hexagrams": [
+      {
+        "primaryId": 26,
+        "coverage": 72,
+        "sourceSha256": "6cb5d28154c440027f254a7df1cd3594197ab52fb3d33887fe3c3af181073a60",
+        "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-026.json"
+      },
+      {
+        "primaryId": 27,
+        "coverage": 12,
+        "sourceSha256": "ea391ff70af90f4de81fde9b4ba503a58b6718682c5569da8cf406fcd55f339d",
+        "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-027.json"
+      }
+    ]
   }
 }
