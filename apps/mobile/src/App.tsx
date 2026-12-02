@@ -95,6 +95,15 @@ export function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+  // The name in the app's top bar (web only) leads back to the homepage.
+  useEffect(() => {
+    const home = () => {
+      window.history.pushState({ ww: 'welcome' }, '', '/');
+      setWelcomePage('welcome');
+    };
+    window.addEventListener('wengua:home', home);
+    return () => window.removeEventListener('wengua:home', home);
+  }, []);
   // Sign-in: on this device (道号, guest) and, with the keys, Apple / Google / email (services/appAuth).
   const auth = useMemo(() => createAppAuth(), []);
   const history = useMemo(() => createHistory(), []);

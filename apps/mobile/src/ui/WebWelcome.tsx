@@ -17,6 +17,20 @@ import sample from '../data/webSample.json';
 
 export type WelcomePage = 'welcome' | 'about';
 
+/** In a browser (not the iOS app): the name in the app's top bar leads back to the homepage. */
+export const onWeb = () => {
+  try {
+    return typeof window !== 'undefined' && !Capacitor.isNativePlatform();
+  } catch {
+    return false;
+  }
+};
+/** Asks App to show the homepage (the brand in the app's top bar, on the web). */
+export const goHomepage = (e?: { preventDefault(): void }) => {
+  e?.preventDefault();
+  window.dispatchEvent(new Event('wengua:home'));
+};
+
 /**
  * Which page the browser opens on: /about always shows the about page; / shows the welcome page to a
  * visitor who has not signed in. Never in the native app, and never on the way back from a sign-in
