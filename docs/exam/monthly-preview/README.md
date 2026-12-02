@@ -1,6 +1,6 @@
 # 考试逐月长稿：2232 篇预览
 
-更新日期为 2026-12-02（America/New_York）。泽山咸上六新增 12 篇，累计 2,232 篇，目标 4,608 篇，尚余 2,376 篇。下一篇为雷风恒初六寅月。
+更新日期为 2026-12-02（America/New_York）。本批回修水天需初九 12 篇。累计 2,232 篇，目标 4,608 篇，尚余 2,376 篇。新稿下一篇为雷风恒初六寅月。
 
 | 卦 | 已上传篇数 | 正文 | 核读与规则审计 |
 |---|---:|---|---|
@@ -8,7 +8,7 @@
 | 坤为地 | 72 | [打开全文](hex-002.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-002.json) · [六爻逐篇独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-002.json) |
 | 水雷屯 | 72 | [打开全文](hex-003.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-003.json) · [六爻逐篇独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-003.json) |
 | 山水蒙 | 72 | [打开全文](hex-004.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-004.json) · [六爻逐篇独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-004.json) |
-| 水天需 | 72 | [打开全文](hex-005.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-005.json) |
+| 水天需 | 72 | [打开全文](hex-005.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-005.json) · [初九独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-005.json) |
 | 天水讼 | 72 | [打开全文](hex-006.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-006.json) |
 | 地水师 | 72 | [打开全文](hex-007.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-007.json) |
 | 水地比 | 72 | [打开全文](hex-008.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-008.json) |
@@ -53,7 +53,7 @@
 
 ## 检查与阅读状态
 
-2,232 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇有逐篇独立 AI 二读。已发布文稿共 60,264 项独立排盘比较、4,464 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
+2,232 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、水天需 12 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇有逐篇独立 AI 二读。已发布文稿共 60,264 项独立排盘比较、4,464 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
 
 [逐月核查方法](../../review/MONTHLY_AUDIT_METHOD.md) · [机器核查记录](../../review/EXAM_MONTHLY_CHECKS.json) · [交付清单](manifest.json)
 
