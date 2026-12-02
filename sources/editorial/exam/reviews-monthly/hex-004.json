@@ -163,6 +163,26 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "553、655、682、792、798、804 行，求名、月令、受制之克与末应"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/01蒙.txt",
+      "scope": "61–64 行，蒙终刚发蒙，捍御则应，侵取反叛"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "166–168 行，治人之蒙与刚暴，上下顺"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "74 行，攻治太深反为害、捍外诱以全真纯"
+    },
+    {
+      "path": "sources/editorial/exam/hex-004.json",
+      "scope": "上九五候原判、统一依末上坤参克"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、655、682、792、798、804 行，求名、被制则缓及变用克体"
     }
   ],
   "findings": [
@@ -373,6 +393,25 @@
         "4/5/丑"
       ],
       "finding": "下坎是原体，上艮本用克坎，用互上坤再克原坎。体互下震由坎来生，变风水涣，末上巽也由原坎去生。寅卯坎休，两土死且受旺震旺巽制，克极轻，中末生旺木而两耗重。巳午坎囚，两土相却受两处休木所制，来克有减，两木所耗轻。申酉坎相，两休土克轻，两死木耗轻，盘无金生水。亥子坎旺，两囚土克轻，两相木在中末受坎生，所耗有实。辰戌丑未坎死，两旺土亦受囚木牵制来克减轻，坎水生两处囚木所耗偏小。五候全无卦生坎，按求名过不了。春、冬按末上巽取寅卯日参尾耗，夏、秋按中用互上坤取辰戌丑未日参中克，四季土按本用上艮取辰戌丑未日参初克。"
+    },
+    {
+      "id": "hex-004-line-6-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "4/6/寅",
+        "4/6/卯",
+        "4/6/辰",
+        "4/6/巳",
+        "4/6/午",
+        "4/6/未",
+        "4/6/申",
+        "4/6/酉",
+        "4/6/戌",
+        "4/6/亥",
+        "4/6/子",
+        "4/6/丑"
+      ],
+      "finding": "山水蒙上九动，下坎为原体，初上艮土、中用互上坤土、末变用上坤土皆来克下坎。体互下震木由坎生；变地水师。春坎休、三土死又受旺下震制，来克轻而中生旺震耗重。夏坎囚、三土相受休震制且无离火生土而缓，坎生休震耗小。秋坎相、三土休来克轻、死下震受生耗小，盘中无金卦生坎。冬坎旺、三土囚来克轻，中下震相，原坎生木耗实，末仍轻克。四季土坎死、三土旺，囚震稍牵制土，三克仍实，水生囚木耗轻。全盘无卦生下坎，尾上终遇变用克。原判五候均不过。十二个月都取变用上坤辰戌丑未日参收束受克；中耗重的时令照中段另算。"
     }
   ],
   "lineReviews": [
@@ -433,7 +472,7 @@
       "movingLine": 6,
       "text": "击蒙，不利为寇，利御寇。",
       "image": "利用御寇，上下顺也。",
-      "reading": "上九十二月逐篇读回，核对原体下坎、本用上艮、用互坤与地水师末坤分别来克，体互震由坎水所生。春冬中途耗用较实，夏和土月的震木制土能缓土克程度不同，皆保留末坤取四土日。古注所分解除蒙昧、捍御与侵取，落实为有证据才改错、守住已成立处，并补齐实际所问。",
+      "reading": "王弼释上九居蒙之终，刚在上而能发众人之昧，为之捍御则应顺，以力侵取则人离。孔颖达进而解外来侵害、替人捍御与为害失其所愿。程颐分别治人之蒙与肆为刚暴，小象所说上下顺，指上不逾度、下得去蒙。朱熹说刚极治蒙易过深而反为害，若捍外诱以存真纯，虽严密而有益。用于考试取学到实处，用力有度。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "meng-last-earth-controls-water"
@@ -563,16 +602,16 @@
     }
   ],
   "independentReview": {
-    "status": "ai-independent-second-read-complete-for-selected-articles",
-    "wholeArticlesRead": 60,
+    "status": "ai-independent-second-read-complete",
+    "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "1ba8e32f393ad80245d7dbb1691a52852d5c0422762a3682c37bfa30829fbd0e",
+    "sourceSha256": "bae0f466600578c88f946266bbcf7fabbf8b3ff7596f86d2397e0e48be4933f3",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-004.json",
-    "scope": "山水蒙初六、九二、六三、六四、六五共60篇回修后独立核读。其余爻的新版回修及独立核读待续。"
+    "scope": "山水蒙初六、九二、六三、六四、六五、上九共72篇回修后独立核读。"
   },
   "realWorldPredictionAccuracy": "not-validated",
-  "reviewedAt": "2026-12-02T23:05:58.865Z",
-  "sourceSha256": "1ba8e32f393ad80245d7dbb1691a52852d5c0422762a3682c37bfa30829fbd0e",
+  "reviewedAt": "2026-12-02T23:20:27.323Z",
+  "sourceSha256": "bae0f466600578c88f946266bbcf7fabbf8b3ff7596f86d2397e0e48be4933f3",
   "checks": {
     "scope": "山水蒙已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
@@ -855,73 +894,142 @@
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-004.json"
+    },
+    {
+      "scope": "山水蒙六五十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "1ba8e32f393ad80245d7dbb1691a52852d5c0422762a3682c37bfa30829fbd0e",
+      "previousSourceSha256": "f42eb706a82079e4f082b7c29c1c88716f14800a9612b18bf51b3900dfbf1484",
+      "articleReviews": [
+        {
+          "key": "4/5/寅",
+          "articleSha256": "b867800aa12c2532a727b62c6406f7c43a3263d8dcd8b7f145270c8eba3def10",
+          "finding": "寅休坎受两死土轻克，又有下震末巽木制土；中与末两处旺木由原坎先后生，耗重。王六五委任九二，取末上巽木日。"
+        },
+        {
+          "key": "4/5/卯",
+          "articleSha256": "75f1b7f3692807ca1a7179a03a0b707c2eacaccc0b413c3ec281054e86b4f8bc",
+          "finding": "卯区分孔疏心顺与貌顺，解未发可受教。初、中死土受木制，中震末巽俱旺，恐耗并不小。木日由末上巽参末耗。"
+        },
+        {
+          "key": "4/5/辰",
+          "articleSha256": "c2ff21281062493bd357199329b3ce811c8abcdde0ff72a8cc65135282629dbe",
+          "finding": "辰旺上艮和上坤受囚木牵制，实际克低于纯旺之克；死坎仍弱，两囚木中末由水生。程释降志下求，四土日参初上艮克。"
+        },
+        {
+          "key": "4/5/巳",
+          "articleSha256": "a9ba8b2226d1b8b9368585bfc7c3705f2d5b70d470cd44776af41f16376facf6",
+          "finding": "巳上相艮和坤受两处休木制而减克，原坎囚，先后生两木所耗轻而没有生扶。朱熹柔中纯一听于人，中上坤土日。"
+        },
+        {
+          "key": "4/5/午",
+          "articleSha256": "ba6e34fb500eb1d07d3424bb30bb47b3dd1f88c2661fea5de2c0876b3028fa97",
+          "finding": "午按孔疏不先心顺与不自为貌顺，区分现实求明与考试结果。两相土受木制，两休木所泄轻。用互上坤取土日看中克。"
+        },
+        {
+          "key": "4/5/未",
+          "articleSha256": "c165c74106848b75cfb649ab0ec3aae9077a92929a23f0399c42ce9706798280",
+          "finding": "未旺上艮、中上坤克死坎，受两囚木牵制减克，坎生两木亦有轻耗。王解释尊位委任九二，初上艮土日。"
+        },
+        {
+          "key": "4/5/申",
+          "articleSha256": "03082a389114d53cdfc666abd08dc0235c4380a2d848fad8c66f7291e893c70c",
+          "finding": "申原坎相，两休土克轻，两死木泄轻，金旺时令并非有卦来生原体。王注不自任察，中上坤四土日。"
+        },
+        {
+          "key": "4/5/酉",
+          "articleSha256": "75b269cef0b44f301e9b74f06c034f090c862dfb5a6041c254dd75cfa7406dc0",
+          "finding": "酉原坎相，受休地艮坤克轻，生死地震巽耗轻；无金卦，不能据月令另添生。孔释顺巽、实言求教，四土日参中坤。"
+        },
+        {
+          "key": "4/5/戌",
+          "articleSha256": "8742a30ac4ca99b51308cf399210fdb87e7fc449841038d0690d83f866495d7f",
+          "finding": "戌死坎，旺土初艮中坤先后来克而受木牵制、所克减。中下震末上巽都是囚木。程任有刚明之才，四土日参初。"
+        },
+        {
+          "key": "4/5/亥",
+          "articleSha256": "b84318cb40efa48ef068d6527811cfdde7d60d5dc3840dd06c42c6aca368665a",
+          "finding": "亥旺水可承前中两处轻克，自己生两处相木所耗实。朱说纯一未发以听人，末上巽木日参耗。"
+        },
+        {
+          "key": "4/5/子",
+          "articleSha256": "6a7daa99466ab9becf2a145bfc6931bfecb2d14c78df35a60512556c30ec6adf",
+          "finding": "子旺原坎先受囚土，克轻；中相震与末相巽仍受体生，两耗实。程从下求刚明解童蒙，木日末上巽。"
+        },
+        {
+          "key": "4/5/丑",
+          "articleSha256": "ba0f996dd5075484a109c594139ee0bc946328a0c235497d57416a8951977324",
+          "finding": "丑旺艮、坤虽受木制而仍有克，体坎死，中、末两木囚而耗轻。孔释心顺形巽，土日依初上艮。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-004.json"
     }
   ],
   "revisionReadback": {
-    "scope": "山水蒙六五十二个月，较早稿复查及全文改写。",
+    "scope": "山水蒙上九十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "1ba8e32f393ad80245d7dbb1691a52852d5c0422762a3682c37bfa30829fbd0e",
-    "previousSourceSha256": "f42eb706a82079e4f082b7c29c1c88716f14800a9612b18bf51b3900dfbf1484",
+    "sourceSha256": "bae0f466600578c88f946266bbcf7fabbf8b3ff7596f86d2397e0e48be4933f3",
+    "previousSourceSha256": "1ba8e32f393ad80245d7dbb1691a52852d5c0422762a3682c37bfa30829fbd0e",
     "articleReviews": [
       {
-        "key": "4/5/寅",
-        "articleSha256": "b867800aa12c2532a727b62c6406f7c43a3263d8dcd8b7f145270c8eba3def10",
-        "finding": "寅休坎受两死土轻克，又有下震末巽木制土；中与末两处旺木由原坎先后生，耗重。王六五委任九二，取末上巽木日。"
+        "key": "4/6/寅",
+        "articleSha256": "48c78755af1fa2d6ebf8d670a8aa92f90d057a011da46d642da7de88d80c4127",
+        "finding": "寅休坎生旺下震耗重，下震又制三处死土，三克时间不同但都轻。王以助人开蒙与御外害分清，末上坤四土日。"
       },
       {
-        "key": "4/5/卯",
-        "articleSha256": "75f1b7f3692807ca1a7179a03a0b707c2eacaccc0b413c3ec281054e86b4f8bc",
-        "finding": "卯区分孔疏心顺与貌顺，解未发可受教。初、中死土受木制，中震末巽俱旺，恐耗并不小。木日由末上巽参末耗。"
+        "key": "4/6/卯",
+        "articleSha256": "ba0464070ad6ece2010749acb4533ec24b2907cc2e2726ef0f3e9741b34c532f",
+        "finding": "卯开篇辨孔疏捍御与侵取；体互旺下震既受坎生重耗，又制死土减三克，末克照实取四土日。"
       },
       {
-        "key": "4/5/辰",
-        "articleSha256": "c2ff21281062493bd357199329b3ce811c8abcdde0ff72a8cc65135282629dbe",
-        "finding": "辰旺上艮和上坤受囚木牵制，实际克低于纯旺之克；死坎仍弱，两囚木中末由水生。程释降志下求，四土日参初上艮克。"
+        "key": "4/6/辰",
+        "articleSha256": "6934ee9ba62482ed4cec20d05a088607b401e71bd4056fe6629a64bace99bd0b",
+        "finding": "辰死坎受三旺土先后克，囚震制土稍缓不改有克无生。程治人之蒙与刚暴，四土日随末坤。"
       },
       {
-        "key": "4/5/巳",
-        "articleSha256": "a9ba8b2226d1b8b9368585bfc7c3705f2d5b70d470cd44776af41f16376facf6",
-        "finding": "巳上相艮和坤受两处休木制而减克，原坎囚，先后生两木所耗轻而没有生扶。朱熹柔中纯一听于人，中上坤土日。"
+        "key": "4/6/巳",
+        "articleSha256": "01d68770e18dfe0cbe6e72a4d083eb52e39d6470ab5e8aebda47639e318ad5c7",
+        "finding": "巳囚坎，艮坤各相受休震制无火来生，实际所克有减。朱防外诱保真纯，日取末上坤。"
       },
       {
-        "key": "4/5/午",
-        "articleSha256": "ba6e34fb500eb1d07d3424bb30bb47b3dd1f88c2661fea5de2c0876b3028fa97",
-        "finding": "午按孔疏不先心顺与不自为貌顺，区分现实求明与考试结果。两相土受木制，两休木所泄轻。用互上坤取土日看中克。"
+        "key": "4/6/午",
+        "articleSha256": "ab61aefda0857f2e552e6c17487eac15b996d4cbfe971d75db26a9df95c2770a",
+        "finding": "午原坎生休震轻耗，受相艮和两个相上坤克而有缓，仍应末克。王上刚能开蒙，守御与侵取分，四土日末上坤。"
       },
       {
-        "key": "4/5/未",
-        "articleSha256": "c165c74106848b75cfb649ab0ec3aae9077a92929a23f0399c42ce9706798280",
-        "finding": "未旺上艮、中上坤克死坎，受两囚木牵制减克，坎生两木亦有轻耗。王解释尊位委任九二，初上艮土日。"
+        "key": "4/6/未",
+        "articleSha256": "f8cd85498a10c0252a928bd95489b5e28f9c976eb4232f9278c37c92f6d4fa81",
+        "finding": "未水死三土旺，囚震制土缓少，水生震所耗小。孔疏帮人开蒙及捍御，土日参末段受克。"
       },
       {
-        "key": "4/5/申",
-        "articleSha256": "03082a389114d53cdfc666abd08dc0235c4380a2d848fad8c66f7291e893c70c",
-        "finding": "申原坎相，两休土克轻，两死木泄轻，金旺时令并非有卦来生原体。王注不自任察，中上坤四土日。"
+        "key": "4/6/申",
+        "articleSha256": "7864aa96592624ab47ab5f387a87c6fecdf472d3f07e78a77adc4ec42dc3bbf9",
+        "finding": "申坎相，三处休土克轻，死震耗轻。月令金旺不等卦有金，王释为之捍御、物愿相附，末上坤土日。"
       },
       {
-        "key": "4/5/酉",
-        "articleSha256": "75b269cef0b44f301e9b74f06c034f090c862dfb5a6041c254dd75cfa7406dc0",
-        "finding": "酉原坎相，受休地艮坤克轻，生死地震巽耗轻；无金卦，不能据月令另添生。孔释顺巽、实言求教，四土日参中坤。"
+        "key": "4/6/酉",
+        "articleSha256": "9d63062d4659f62459c461dc25479c04d20d28399239c99fcfb441130058adf3",
+        "finding": "酉相坎仍受三休土轻克，中耗轻，收尾受上坤克，无金卦相生。孔疏主上下之愿与防外害，土日取尾。"
       },
       {
-        "key": "4/5/戌",
-        "articleSha256": "8742a30ac4ca99b51308cf399210fdb87e7fc449841038d0690d83f866495d7f",
-        "finding": "戌死坎，旺土初艮中坤先后来克而受木牵制、所克减。中下震末上巽都是囚木。程任有刚明之才，四土日参初。"
+        "key": "4/6/戌",
+        "articleSha256": "31600a5fad1a93538606ff179ab02dfaa0ce26ff079a2942eaae9832dcd3ebfa",
+        "finding": "戌死坎遇三旺土实克，囚震受生且制土缓少。朱所戒攻治过深、防外诱之用，四土日参末克。"
       },
       {
-        "key": "4/5/亥",
-        "articleSha256": "b84318cb40efa48ef068d6527811cfdde7d60d5dc3840dd06c42c6aca368665a",
-        "finding": "亥旺水可承前中两处轻克，自己生两处相木所耗实。朱说纯一未发以听人，末上巽木日参耗。"
+        "key": "4/6/亥",
+        "articleSha256": "f020c2e10ee70ad00edfdfa719165c220c2243f2a89d6a6be0a286836f3a7085",
+        "finding": "亥旺坎承三囚土轻克，中生相震耗实。王捍御与程上下顺义各有归属，日照末上坤的轻克。"
       },
       {
-        "key": "4/5/子",
-        "articleSha256": "6a7daa99466ab9becf2a145bfc6931bfecb2d14c78df35a60512556c30ec6adf",
-        "finding": "子旺原坎先受囚土，克轻；中相震与末相巽仍受体生，两耗实。程从下求刚明解童蒙，木日末上巽。"
+        "key": "4/6/子",
+        "articleSha256": "1566ecfd2f8b89fc82af1622a860a62b14941b19b65f06b39d9ef2dbfa245776",
+        "finding": "子旺水需生相震，耗多于三囚土之克，依原断仍取末变上坤参尾克。程治蒙方御害、过刚便为害。"
       },
       {
-        "key": "4/5/丑",
-        "articleSha256": "ba0f996dd5075484a109c594139ee0bc946328a0c235497d57416a8951977324",
-        "finding": "丑旺艮、坤虽受木制而仍有克，体坎死，中、末两木囚而耗轻。孔释心顺形巽，土日依初上艮。"
+        "key": "4/6/丑",
+        "articleSha256": "c3917e256f12cb9c44c345b7a10d49d17ca436c8b6300fb537ca0c9c1877af05",
+        "finding": "丑弱坎受上艮和两个上坤先后制，囚震制旺土稍解。朱御外诱以存真纯，末上坤四土日。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-004.json"
@@ -1908,6 +2016,203 @@
             "problem": "“可找一道第一问较易着手、第二问忽然不知如何接的练习”与题名“按提示只能做到一段”设定题数、演练进展。专业栏也说“顺着第一问写出的几步”。",
             "revision": "同为土日时应区分本用上艮与用互上坤。本月取前者参初克。可另从程传“舍己从人”“降志下求”的不同着眼处说明小象，勿将古辞的吉改为保证有一段好答。",
             "timingToPreserve": "原判过不了。control / use；辰戌丑未日取本用上艮，参开头受克。"
+          }
+        ]
+      }
+    },
+    {
+      "primaryId": 4,
+      "movingLine": 6,
+      "previousSourceSha256": "1ba8e32f393ad80245d7dbb1691a52852d5c0422762a3682c37bfa30829fbd0e",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "4/6/寅",
+          "articleSha256": "c2bc5e6e897ee515fcc669be86de4cf648fed4bde7851eee96dc2f1a2fd75dfd",
+          "finding": "过不了，取末上坤四土日。去假拟旧答最先断处、前后引证明、首尾另证对象，日期描述也去。区分中下震旺重泄和末坤弱实际克。"
+        },
+        {
+          "key": "4/6/卯",
+          "articleSha256": "f46c4cb52c16dcc7bb0373a44c9734614a2a30b92fb5dc6db92623bc9ddc0f38",
+          "finding": "过不了，末上坤土日。去条件变化、返工找前中后依据、末段缺事实，不把御寇等于保护答案。底盘旺震耗重又制三土，末仍受弱克。"
+        },
+        {
+          "key": "4/6/辰",
+          "articleSha256": "d386ec6fa57cd02e80a1147e68811c0091360b5ec8761a39d918e5291f1d530b",
+          "finding": "过不了，四土日依末上坤。取消前后几问并用原来结果、提前圈数项要求与据条件证出。囚下震仅稍制三处旺土，原坎死。"
+        },
+        {
+          "key": "4/6/巳",
+          "articleSha256": "191beb1a4271e15b0a941b76084ca4f0a5dcfcd5776821ff734f2f1151326c03",
+          "finding": "过不了，末上坤土日。撤同一原则解释两种情形、各问列表、结尾漏答的场景。三相土受休木制、无火卦生土，实际克减。"
+        },
+        {
+          "key": "4/6/午",
+          "articleSha256": "0c23dd52fe8ae49af0d07b3f4c0d55a2f3888a9eb62762eb6eecf1bc755c9312",
+          "finding": "过不了，末上坤土日。撤题目换对象、中间的判断供结尾、末处照题意检查漏项。王孔释开蒙与帮人捍御，可保留。"
+        },
+        {
+          "key": "4/6/未",
+          "articleSha256": "c0ae313aa3e31a34e56b21df6f1374fc422a85d42e91f9559d833336b2bc1e0a",
+          "finding": "过不了，四土日依末上坤。去后问分别写证据、保全已答步骤、假定结尾有数项要求。下震囚制三旺土只能稍解，坎在死地。"
+        },
+        {
+          "key": "4/6/申",
+          "articleSha256": "a5cece9845068c2186185d4d1a4ba2edf568c60a935138f35d46c82f1375891f",
+          "finding": "过不了，四土日末上坤。去临交改结果、推理后文引用、原有事实真假等笔试情境，原判断‘戒攻己之守’改准经义。"
+        },
+        {
+          "key": "4/6/酉",
+          "articleSha256": "874360eac3fdba8c375ab4ed3aef330f56e8d424848a4d280449587e5afbf737",
+          "finding": "过不了，末上坤取四土日。去首个限定对象、旧答后文要靠哪项证据、改结论再查总逻辑。原坎相可担轻克但盘无金卦生坎。"
+        },
+        {
+          "key": "4/6/戌",
+          "articleSha256": "0b9f5140a940587f52242492abafe079b7c514f1578a12f57f320efb77721951",
+          "finding": "过不了，末上坤土日。去先列几项要求、后段独立理由、核对前问所证与用时，守御不等于安排答卷。末上坤旺、受囚震制轻。"
+        },
+        {
+          "key": "4/6/亥",
+          "articleSha256": "c2ceb033032d8024d2860b15efdff0ba803c00311e9c827607a18f285d070ccb",
+          "finding": "过不了，末上坤四土日。去回查酿成漏答、已写的后文沿用结论，连共用专业‘回查耗时’一起撤。中耗与末轻克分别。"
+        },
+        {
+          "key": "4/6/子",
+          "articleSha256": "77ca17bc95a5afb4b528d40bdb1d179c6f17e337b9b79e1b2cfa68283e778b12",
+          "finding": "过不了，末上坤土日。去明列漏答之项、不同段条件、反复修饰答复或回查题意。旺坎生相震耗实，取日仍是末土。"
+        },
+        {
+          "key": "4/6/丑",
+          "articleSha256": "4758c5472d7d7f529f3401dbeb7de4bb6c01a3982b4c6c39cef315c22b3de5e2",
+          "finding": "过不了，末上坤四土日。去必要条件、开头与结尾前后问用证的假定，专业‘守住会做的题’需改。囚震稍制三处旺土。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 6,
+        "stage": "旧稿独立初读，待回修",
+        "reviewedCommit": "27d221dc443c005a290d761d6ec1bc75316b581a",
+        "articleReviews": [
+          {
+            "key": "4/6/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "c2bc5e6e897ee515fcc669be86de4cf648fed4bde7851eee96dc2f1a2fd75dfd",
+            "retain": "休坎受死艮、两死坤先后轻克，旺震又制土；中途下坎生旺下震，耗较重。",
+            "problem": "“可找一份末段返工过的练习，先把老答案里第一个断处圈出来”预设已返工、书面证明和确定的错步。简断也先说“遇到收尾有误”。",
+            "revision": "「若欲取之，则物咸叛」是王注说为寇，不是凡改动即害；孔疏另明击去众阴之蒙。“守其所需”不是原注的确切用语。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段死坤轻克休坎。"
+          },
+          {
+            "key": "4/6/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "f46c4cb52c16dcc7bb0373a44c9734614a2a30b92fb5dc6db92623bc9ddc0f38",
+            "retain": "休坎受死艮、两死坤先后轻克，旺震又制土；中途下坎生旺下震，耗较重。",
+            "problem": "“若缺的是一个新条件，可以单独把它补出来”不但设定多层证明，还可能误读为可以添加题设；三、四段重复前后文字重写的建议。",
+            "revision": "可以从小象「上下顺」为何这样说查王注上下之愿，不能从原坎生旺震推考生确有重复劳动。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段死坤轻克休坎。"
+          },
+          {
+            "key": "4/6/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "d386ec6fa57cd02e80a1147e68811c0091360b5ec8761a39d918e5291f1d530b",
+            "retain": "下坎居死地，旺本艮、中用互旺坤及末旺坤先后来克。囚下震受坎生而耗轻，制土只能稍解。",
+            "problem": "“找一道曾经在起头便用去过多功夫的题”“读明结尾究竟有几项需要答”，预定考生有过时间分配失当。判断栏“守住会做的题”也越界。",
+            "revision": "孔疏「为之捍御」说上九对众阴，不能直解为保护自己的答案。旺艮与中、末旺坤可分阶段，不给戌辰等土日指定具体考试安排。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段旺坤受囚震稍制仍实克弱坎。"
+          },
+          {
+            "key": "4/6/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "191beb1a4271e15b0a941b76084ca4f0a5dcfcd5776821ff734f2f1151326c03",
+            "retain": "原坎囚，三处相土受休震制而无火卦生助，克力减但各阶段均在；原坎生休震轻耗。",
+            "problem": "“题目若要求再判定第二种情形”“查每一项是否确有答复”把木制土克力有缓写成多问与漏答。日期栏还安排“末段还欠哪一句实证”。",
+            "revision": "「击蒙」含积极去除蒙蔽，单写“照看他人所需”失去所御的对象。可据孔疏物自外来、为之捍御，分清为寇与御寇。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段相坤受木制仍克囚坎。"
+          },
+          {
+            "key": "4/6/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "0c23dd52fe8ae49af0d07b3f4c0d55a2f3888a9eb62762eb6eecf1bc755c9312",
+            "retain": "原坎囚，三处相土受休震制而无火卦生助，克力减但各阶段均在；原坎生休震轻耗。",
+            "problem": "“若确实换了，末段就还欠一个不能由前文替代的说明”“从一份末段有遗漏的旧答重新核题”同写对象变化、漏答与补论证。",
+            "revision": "《本义》“捍其外诱以全其真纯”可与泛称不利攻区分。明示午月火旺属时令，卦内无火卦来生三土。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段相坤受木制仍克囚坎。"
+          },
+          {
+            "key": "4/6/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "c0ae313aa3e31a34e56b21df6f1374fc422a85d42e91f9559d833336b2bc1e0a",
+            "retain": "下坎居死地，旺本艮、中用互旺坤及末旺坤先后来克。囚下震受坎生而耗轻，制土只能稍解。",
+            "problem": "“给每个后问写明凭据来源”“若只做出了部分结果”设定多问、引用前文；简断还要给最终要求留工夫。",
+            "revision": "四土月“稍解”须认清囚下震对旺土牵制有限。若用程传刚极不中的戒语，分清治蒙与肆为刚暴，不将防御直接比成改题。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段旺坤受囚震稍制仍实克弱坎。"
+          },
+          {
+            "key": "4/6/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "a5cece9845068c2186185d4d1a4ba2edf568c60a935138f35d46c82f1375891f",
+            "retain": "下坎得相，本艮和两坤皆休，三克均轻，中途生死木亦耗轻；盘内无金卦来生坎。",
+            "problem": "“只是笔误或词语不明时”“找出此前说明这个结果的是哪两条事实”擅定笔试和事实数目，简断与取期也写更改答案。",
+            "revision": "判断栏「戒攻己之守」不是王孔所释；王注取之、捍御分别引起叛、附，施受不同。相水自有承力，仍无金卦直接生坎。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段休坤轻克相坎。"
+          },
+          {
+            "key": "4/6/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "874360eac3fdba8c375ab4ed3aef330f56e8d424848a4d280449587e5afbf737",
+            "retain": "下坎得相，本艮和两坤皆休，三克均轻，中途生死木亦耗轻；盘内无金卦来生坎。",
+            "problem": "“可用一份重看时随手改过结论的旧答”及“改末句前查原来根据”，预设题型、旧答和改动过程。",
+            "revision": "孔疏「若物从外来，为之捍御」，可对照小象；若提第一步与末步，应专指初艮、末变坤，不推实际题答前后相连。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段休坤轻克相坎。"
+          },
+          {
+            "key": "4/6/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "0b9f5140a940587f52242492abafe079b7c514f1578a12f57f320efb77721951",
+            "retain": "下坎居死地，旺本艮、中用互旺坤及末旺坤先后来克。囚下震受坎生而耗轻，制土只能稍解。",
+            "problem": "“宜取一题开头与结尾各有几项要求的练习”“为后段留出一段工夫”与辰、未同一模板。“在除其蒙之后保住实际的好处”虚添实际好处。",
+            "revision": "程传治蒙与过暴的分际可单独讲，不必硬排为御寇一定发生在击蒙之后。戌月三土旺受木稍制，末坤所候仍实。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段旺坤受囚震稍制仍实克弱坎。"
+          },
+          {
+            "key": "4/6/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "c2ceb033032d8024d2860b15efdff0ba803c00311e9c827607a18f285d070ccb",
+            "retain": "原坎旺，三处囚土来克轻，中途坎生相震而实耗；本身能承不等于另有一卦来生。",
+            "problem": "“宜取一份收尾时反复读过的练习”“把题中各项所问和答案逐一配对”，预设漏答及检查手段。专业断“中段之泄实，回查耗时”也虚设原因。",
+            "revision": "旺坎所生的是相地下震，中途实耗没有指定行为。若援王注，要说明为人捍御而相附与企图取之而相叛之别。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段囚坤轻克旺坎。"
+          },
+          {
+            "key": "4/6/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "77ca17bc95a5afb4b528d40bdb1d179c6f17e337b9b79e1b2cfa68283e778b12",
+            "retain": "原坎旺，三处囚土来克轻，中途坎生相震而实耗；本身能承不等于另有一卦来生。",
+            "problem": "“一题已经基本写完、最后却遗漏一个要求的答案”后连分未读到/无根据，末句又回到确定漏答；日期栏一样核答案齐全。",
+            "revision": "孔疏能发去众蒙以合上下之愿，又能为之御寇，不宜缩成守自己的分数。中耗与末克作用不同。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段囚坤轻克旺坎。"
+          },
+          {
+            "key": "4/6/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "4758c5472d7d7f529f3401dbeb7de4bb6c01a3982b4c6c39cef315c22b3de5e2",
+            "retain": "下坎居死地，旺本艮、中用互旺坤及末旺坤先后来克。囚下震受坎生而耗轻，制土只能稍解。",
+            "problem": "“开头取得的只是一个必要条件”“结尾仍可独立作答”已将考试设成推理论证；标题还直接要求“把所求答全”。",
+            "revision": "若引朱子，留意「凡事皆然，不止为诲人」及取必太过、攻治太深会反害；借用于考试时不将爻辞当纠错步骤。",
+            "timingToPreserve": "原判过不了。control / changed_use；辰、戌、丑、未日取变用上坤，参末段旺坤受囚震稍制仍实克弱坎。"
           }
         ]
       }
