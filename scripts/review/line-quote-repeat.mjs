@@ -7,7 +7,8 @@ const require = createRequire(import.meta.url);
 const [item, ...rest] = process.argv.slice(2);
 const hi = rest.indexOf('--hex'), only = hi >= 0 ? Number(rest[hi + 1]) : null, list = rest.includes('--list');
 // 注疏标记后、同一句里的每一段引文都算（2026-12-02 修：原先只取第一段、且少于 6 字不算，漏了「以谦为本」一类）。
-const MARK = /(?:王注|王弼注?|王弼说|孔疏|孔颖达疏?|正义|程传|程颐|伊川|本义|朱熹|朱子)[^。]*/gu;
+// 句末以引号外的句号为准（引文内带句号的不截断）。
+const MARK = /(?:王注|王弼注?|王弼说|孔疏|孔颖达疏?|正义|程传|程颐|伊川|本义|朱熹|朱子)(?:[^。「]|「[^」]*」)*/gu;
 const Q = /「([^」]{4,})」/gu;
 // 寻宠翻档爻的依据句（PET_UP／PET_DOWN 释义）每篇都要讲，不算重复。
 const {PET_UP, PET_DOWN} = item === 'lost-pet-recovery' ? require('./lost-pet-verdicts.cjs') : {PET_UP:{}, PET_DOWN:{}};
