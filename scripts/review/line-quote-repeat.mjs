@@ -6,7 +6,9 @@ import {createRequire} from 'node:module';
 const require = createRequire(import.meta.url);
 const [item, ...rest] = process.argv.slice(2);
 const hi = rest.indexOf('--hex'), only = hi >= 0 ? Number(rest[hi + 1]) : null, list = rest.includes('--list');
-const MARK = /(?:王注|王弼注?|王弼说|孔疏|孔颖达疏?|正义|程传|程颐|伊川|本义|朱熹|朱子)[^「。]{0,12}「([^」]{6,})」/gu;
+// 注疏标记后、同一句里的每一段引文都算（2026-12-02 修：原先只取第一段、且少于 6 字不算，漏了「以谦为本」一类）。
+const MARK = /(?:王注|王弼注?|王弼说|孔疏|孔颖达疏?|正义|程传|程颐|伊川|本义|朱熹|朱子)[^。]*/gu;
+const Q = /「([^」]{4,})」/gu;
 // 寻宠翻档爻的依据句（PET_UP／PET_DOWN 释义）每篇都要讲，不算重复。
 const {PET_UP, PET_DOWN} = item === 'lost-pet-recovery' ? require('./lost-pet-verdicts.cjs') : {PET_UP:{}, PET_DOWN:{}};
 const norm = s => s.replace(/[，。、；：！？“”‘’\s]/gu, '');
@@ -18,10 +20,12 @@ for (let h = 1; h <= 64; h++) {
  if (!existsSync(p)) continue;
  const j = JSON.parse(readFileSync(p, 'utf8')), arts = Array.isArray(j) ? j : j.articles;
  for (let line = 1; line <= 6; line++) {
+  // 本爻爻辞、小象原句可在各篇引用，不算重引注疏。
+  const ex = (() => { try { const r = JSON.parse(readFileSync(`data/authored-readings/exam/hex-${String(h).padStart(3, '0')}.json`, 'utf8')).rows.find(x => x.movingLine === line); return norm(String(r.movingLineText || '') + String(r.facts?.movingLine?.image || '')); } catch { return ''; } })();
   const seen = new Map();
   for (const a of arts.filter(x => x.movingLine === line)) {
    const txt = [a.title, a.short, ...(a.paragraphs || [])].join('\n');
-   for (const m of txt.matchAll(MARK)) { const k = norm(m[1]); if (k.length < 6) continue; if (EXEMPT.some(e => e.includes(k) || k.includes(e))) continue; const arr = seen.get(k) || new Set(); arr.add(a.monthBranch); seen.set(k, arr); }
+   for (const seg of txt.matchAll(MARK)) for (const m of seg[0].matchAll(Q)) { const k = norm(m[1]); if (k.length < 4) continue; if (EXEMPT.some(e => e.includes(k) || k.includes(e))) continue; if (ex.includes(k)) continue; const arr = seen.get(k) || new Set(); arr.add(a.monthBranch); seen.set(k, arr); }
   }
   for (const [k, set] of seen) if (set.size > 1) out.push(`${h}/${line}\t${[...set].join('、')}\t「${k}」`);
  }
