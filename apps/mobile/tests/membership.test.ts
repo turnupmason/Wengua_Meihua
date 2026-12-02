@@ -112,7 +112,7 @@ describe('reading credits (2026-11-17)', () => {
   it('prices are the launch prices until the App Store says its own', async () => {
     const { PRODUCTS } = await import('../src/domain/membership');
     expect(Object.fromEntries(Object.values(PRODUCTS).map((p) => [p.id, p.price.en]))).toEqual({
-      'wengua.member.monthly': '$9.99 / month',
+      'wengua.member.monthly': '$14.99 / month',
       'wengua.member.yearly': '$69.99 / year',
       'wengua.reading.single': '$0.99',
       'wengua.reading.pack10': '$4.99',
