@@ -43,7 +43,7 @@
 | 45、46 | m23 | a50d21867cea762da | 完，通读 r22 改 35 篇，GATE PASSED，已推送 |
 | 47、48 | m24 | ad9448a5797098106 | 完，通读 r24 改 67 篇，GATE PASSED，已推送 |
 | 49、50 | m25 | a31cb22618dc0ef91 | 完，GATE PASSED；通读 r26 a438fcaf0edf6e319 |
-| 51、52 | m26 | a8421f3e79f9c0fe5 | 完，GATE PASSED；通读 r25 a9156f70bdbcb42ec |
+| 51、52 | m26 | a8421f3e79f9c0fe5 | 完，通读 r25 改 82 篇，GATE PASSED，已推送 |
 | 53、54 | m27 | a8558b8842fd06754 | 完，GATE PASSED；通读 r27 a9a3b73516ef4e700 |
 | 55、56 | m28 | a3a37347079356801 | 首爻放行 |
 | 57、58 | m29 | a41624eb7613a01d4 | 完，GATE PASSED；通读 r28 a0f786140c29a70de |
