@@ -2,9 +2,9 @@
   "primaryId": 2,
   "baselineCommit": "e1154e14e077c6fe920800b486fddf3b66c69c87",
   "editor": "Codex",
-  "reviewedAt": "2026-12-02T18:26:11.923Z",
+  "reviewedAt": "2026-12-02T18:49:26.933Z",
   "wholeArticlesRead": 72,
-  "sourceSha256": "8fd9a983c2df17ec4adf0b509b933ba1afc0abb9993ae6ef3ca5b70d8780b2c4",
+  "sourceSha256": "046cb451976160e795d6c1c01f5797ffb941862557845c491ec276aa6b6e6c73",
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
@@ -51,6 +51,18 @@
     {
       "path": "sources/revised/meihua-volumes-1-3.txt",
       "scope": "487 行《卦断遗论》西林寺额，诸卦俱比和而剥象见其不利。"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/01坤.txt",
+      "scope": "40–45 行，六二王注、孔疏三德与小象质行相副；71–72 行《文言》正与义"
+    },
+    {
+      "path": "sources/editorial/exam/hex-002.json",
+      "scope": "六二原五气专业判断和未申取期"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、792、804 行，体克用、无克体与时令强弱"
     }
   ],
   "lineReviews": [
@@ -68,7 +80,7 @@
       "movingLine": 2,
       "text": "直方大，不习无不利。",
       "image": "六二之动，直以方也。不习无不利，地道光也。",
-      "reading": "动下坤中爻得坎，变地水师，仍以上坤为体，土制水。春土死、秋土休、冬土囚，通盘无生，体难制事；夏土相、四土月土旺，变用坎弱，体克用可成。直方取循正合宜，不习取合道而自然，不能解释成考前不用准备。",
+      "reading": "王弼说六二居中得正而极于地质，任自然不假修营。孔疏释直为生物不邪，方为地体安静，大为无物不载，六二所具之质与其动相副。《文言》说持正与得宜，不据不习直接推免于实际学习。六二动下坤化坎，地水师仍以上坤为体，初下坤与两坤互都比和，末段土制水。通盘无卦生体或克体。春坤死制休坎、秋坤休制相坎、冬坤囚制旺坎皆不过，不取日期；夏相坤制囚坎、季土旺坤制死坎皆过，从原坤取未申作合格结果确认之候。春候以『收束所需的自行处理之力不足』订原『收尾写不完』，结论与取期不变。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "kun-second-good-line"
@@ -300,6 +312,25 @@
         "2/1/丑"
       ],
       "finding": "坤初六逐篇回查旧题名、首段及应期资料，清理未指定的笔试等情节。实写前中同坤与末震来克，依王注、孔疏厘清起微而后积著，按五气原断与取期。"
+    },
+    {
+      "id": "hex-002-line-2-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "2/2/寅",
+        "2/2/卯",
+        "2/2/辰",
+        "2/2/巳",
+        "2/2/午",
+        "2/2/未",
+        "2/2/申",
+        "2/2/酉",
+        "2/2/戌",
+        "2/2/亥",
+        "2/2/子",
+        "2/2/丑"
+      ],
+      "finding": "逐篇检查六二旧稿中的卷末字样、具体作答、读材、例解和演练说法，改成真实所考与所学力度。前中同坤与变用下坎分论，夏土能承担，春秋冬无力给所需；仅夏与四季土按原未申取结果确认。校正小象准确文字并保留卷式以外考试可用。对照原取期性质和原结论均不变。"
     }
   ],
   "batchReadback": [
@@ -433,78 +464,78 @@
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-selected-articles",
     "reviewerIsHuman": false,
-    "scope": "坤初六12篇独立核读。其余五爻的新版回修及独立核读待续。",
-    "wholeArticlesRead": 12,
+    "scope": "坤初六、六二共24篇回修后独立核读。其余四爻新版回修及独立核读待续。",
+    "wholeArticlesRead": 24,
     "editor": "/root/guan_second",
-    "sourceSha256": "8fd9a983c2df17ec4adf0b509b933ba1afc0abb9993ae6ef3ca5b70d8780b2c4",
+    "sourceSha256": "046cb451976160e795d6c1c01f5797ffb941862557845c491ec276aa6b6e6c73",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-002.json"
   },
   "realWorldPredictionAccuracy": "not-validated",
   "revisionReadback": {
-    "scope": "坤为地初六十二个月，较早稿复查及全文改写。",
+    "scope": "坤为地六二十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "8fd9a983c2df17ec4adf0b509b933ba1afc0abb9993ae6ef3ca5b70d8780b2c4",
-    "previousSourceSha256": "aa1665286a557780fe5428861217fed4eb284bc2313050e4bc35db959895f81f",
+    "sourceSha256": "046cb451976160e795d6c1c01f5797ffb941862557845c491ec276aa6b6e6c73",
+    "previousSourceSha256": "8fd9a983c2df17ec4adf0b509b933ba1afc0abb9993ae6ef3ca5b70d8780b2c4",
     "articleReviews": [
       {
-        "key": "2/1/寅",
-        "articleSha256": "ad372b57292df2b11d6397f667fee1877d352e14795589597fffbfa6ac64fd78",
-        "finding": "上坤与本用、两互都死，末下震旺来克重，原不过。王注履霜明始积渐，不指定笔试；寅卯日参末制。"
+        "key": "2/2/寅",
+        "articleSha256": "6343de784eb587600d4ae4621c81b2f6bd9282b463a25323a9f6a3ae8815bf30",
+        "finding": "同气全在春死，前中可照真会的用，末休坎仍要原坤去制且无生。校掉写不完，王注成物从地道说。"
       },
       {
-        "key": "2/1/卯",
-        "articleSha256": "c16b88d90823b0884bbe0011ae457aa5c390b5dbb4b6fa407143cd04f1b1025c",
-        "finding": "死坤前中相应有限，卯旺震直接来克，上坤不变。孔疏慎终从开始，小象阴初凝，取日参末克。"
+        "key": "2/2/卯",
+        "articleSha256": "abe05a455438c8355e4195d273792c568127057a9f3ce19d6db45fc1fb032520",
+        "finding": "孔疏三德及质行相副说清，从死土制休水而无生克解释不过，不属另遇实事，无期。"
       },
       {
-        "key": "2/1/辰",
-        "articleSha256": "81b5b616c907cb5814d1784726abb7032a19b56423489a4124f15ae76a49b788",
-        "finding": "辰各坤皆旺可用，变末震囚虽轻仍是来克，整体不过。上方体互参四土日中途相应，有气无生分清。"
+        "key": "2/2/辰",
+        "articleSha256": "6bdbb753e7e778f00736c1c26172a9c24c85fcc70bf340a252185e1796c68d90",
+        "finding": "旺原坤前中同土可用，末弱水由体亲制；小象地道光据不假营求，确认取原坤未申。"
       },
       {
-        "key": "2/1/巳",
-        "articleSha256": "c98b25fdc09d41ac6cc3254aab1748203f3b2ec6d0602a1480387d165dac85b3",
-        "finding": "巳火月土相，盘内无火生土。休震末克轻，仍不足合格。孔疏驯为狎顺，由微而著，寅卯日取末。"
+        "key": "2/2/巳",
+        "articleSha256": "e6bc80f5af7bc6fadba15f9a7218f10859a7d19ce7ae4c52f20955be7e6dd9c9",
+        "finding": "先看末坎囚可制，再回到相坤同气。分别引六二之动，不拼省中段；未申取原坤。"
       },
       {
-        "key": "2/1/午",
-        "articleSha256": "7fda9283161398afedb988efb62b01dfa274716cf9ce168591bbae9a1461ddf9",
-        "finding": "午前中相坤有力照应，末休震轻克，不把前中比和当消耗。文言所由来渐宜早辨，原不过取末木日。"
+        "key": "2/2/午",
+        "articleSha256": "6396321c9bc36f6d39afbe87fb650461f5d14b7c19c6a1147e9cd503d0227701",
+        "finding": "午火是月令，原坤相而能制囚坎。体克用要出力，不保证实际公布日，未申为参。"
       },
       {
-        "key": "2/1/未",
-        "articleSha256": "4ace99a87f8fe6788a87e65f508912e8ef769a80aae29c86d960d1c04d39a50e",
-        "finding": "未旺坤有气在前，囚震轻克在末。王弼含乾初以出处见潜、坤初取霜明始才讲积著，不能写渐难改。取上体互参中途。"
+        "key": "2/2/未",
+        "articleSha256": "19d12408785435936bc5fa7a7f17d222a63deeb662dc91b4c3305a1652ef8aeb",
+        "finding": "未月前中四处同土旺，现有本领真实可用，末坎死；原坤未申参所判合格确认。"
       },
       {
-        "key": "2/1/申",
-        "articleSha256": "2c7a60f54709fcea282b253df5cba9cc001d420f4bd7a1acf3ae6f3db3eba3c5",
-        "finding": "申土休末木死，弱克还存在，初六物象不比定实际天气及重克。孟秋与卦末分开，寅卯日照原。"
+        "key": "2/2/申",
+        "articleSha256": "5db2df8b92a5c2ad2ef4807b4a633fffe27212c7e5a5449b34cf6ba7807d6d30",
+        "finding": "体与同类都休，坎水末段得相，收束实力不足。无卦来生坤或克坤，无日候。"
       },
       {
-        "key": "2/1/酉",
-        "articleSha256": "356e6066eaaa9f41e15efcc469db413d4ea4e918781d03a4cedceecda75f0598",
-        "finding": "酉土休相应能用部分，末震死克轻无生。孔疏霜阴始凝，实质从渐出，保留原木日参末。"
+        "key": "2/2/酉",
+        "articleSha256": "ec35bf380ba272b7d5cc8ed1e3211be3aebbae2f8476b9abf5a79be72308a357",
+        "finding": "以末段坤制坎分清方向，虽相坎也不反克原坤；孔疏内外相副明确出处，原日不取。"
       },
       {
-        "key": "2/1/戌",
-        "articleSha256": "1aa736d5494786ee63505579cc65194b6a0c91f3531bd8af9502702d3fa7509d",
-        "finding": "戌旺坤有力，体互也在上方且旺，四土日参中间。囚震最后克仍算，全文未固定书面考法。"
+        "key": "2/2/戌",
+        "articleSha256": "b5a1de1e427c21b5c3d5a071357e635b70fcfb47e0a4389e4753d7343979e1ba",
+        "finding": "戌土当令可制死水，体克用用力可成不强论迟；文言之宜非具体题型，未申按原体。"
       },
       {
-        "key": "2/1/亥",
-        "articleSha256": "a3510862dbf78939bf2515db44005a466e71ec9d2afd436cb3689a127e0d74ed",
-        "finding": "亥坤俱囚，木得相来克坤，区别水旺月令与下震实际关系。文言渐进借早辨，寅卯日非结果期。"
+        "key": "2/2/亥",
+        "articleSha256": "456106b60c7dc6c03430241e6c5990af6ae72f59819c4c66d92811509e6bc749",
+        "finding": "从末囚坤制旺坎落笔，月旺与变时所遇分明；王注自然成物的古义只借手里所学，无日。"
       },
       {
-        "key": "2/1/子",
-        "articleSha256": "60b841d71c0b5885c87db171e85c7350c9e04c0dca38f162ba7125dd165dbcdb",
-        "finding": "子水当令不等于水卦，原体与两互同土皆囚，末相震有力克土。《本义》谨微，木日只参最后。"
+        "key": "2/2/子",
+        "articleSha256": "0dbb650f62007ed79e5bf58b404ffddbfe4e5a3f53123afe55a68f04845d6d9a",
+        "finding": "《文言》的正、义与孔疏三德分说。水在子为旺，直到六二变才见坎，弱坤不足，无日。"
       },
       {
-        "key": "2/1/丑",
-        "articleSha256": "1516ce8bb3bb6dc7ef62b706c1eeca7a74bf639b31512ce9dac8f29c7ef29af0",
-        "finding": "丑旺坤与体互相应，取辰戌丑未日参中途。末囚震仍克且无生，孔疏自然积渐与人事可防分开。"
+        "key": "2/2/丑",
+        "articleSha256": "3061776a1281323195123b1db7a55f2fe2e3f6ac9477e68b53557b1a0470ad0b",
+        "finding": "原坤旺、变用下坎死，实际掌握能前中接用并担得起收尾；未申既由原坤取，仍从考方。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-002.json"
@@ -578,6 +609,273 @@
           "finding": "简断正文重复开头，借象指定一句说法带来书面影响。复核旺坤前中比和、末震囚克；体互四土参中途。"
         }
       ]
+    },
+    {
+      "primaryId": 2,
+      "movingLine": 2,
+      "previousSourceSha256": "8fd9a983c2df17ec4adf0b509b933ba1afc0abb9993ae6ef3ca5b70d8780b2c4",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "2/2/寅",
+          "articleSha256": "83877e725209529b5c1b57d07591f0fbeed61184c22d487cd650fc4e71bce61f",
+          "finding": "前段熟悉问法先定题目，末段不看例解、换一道近似题预设书面练习；早稿专业判断又称收尾写不完。"
+        },
+        {
+          "key": "2/2/卯",
+          "articleSha256": "acf564fc3eb2f671b140229a4175c24170516479879b7487b03eb26199169945",
+          "finding": "几处围绕作答案、推算、重读题意，终段用比较两种作答重复同一练法。"
+        },
+        {
+          "key": "2/2/辰",
+          "articleSha256": "0394c9b5daa9b77417e0707b4a8ac81e21c2699b12d25c15411ce05bab6bc50c",
+          "finding": "从实际要交代来说具体论据与证明，虚设可复现材料；第三和第四段又重复结论如何书写。"
+        },
+        {
+          "key": "2/2/巳",
+          "articleSha256": "c668b4a36adbafebe56ebc5bff9c2e678e8203adf111c1a0629ae49f65e5c84f",
+          "finding": "中后相邻两个收尾工夫重复，末段举两种需要披露条件的书面考试情形。"
+        },
+        {
+          "key": "2/2/午",
+          "articleSha256": "4da859b1fe34055973e563764f51c664c86000b4811f4971ae2cb078438f4ee4",
+          "finding": "旧稿规定将完整答案拆成问题、依据、结果三段，收尾与用功段重复亲做；起笔近同套句。"
+        },
+        {
+          "key": "2/2/未",
+          "articleSha256": "461ab310e498a5d262b37dac7d34cb3de80b652e929947687e59ae77e59ab4c0",
+          "finding": "曾预置题给材料、推导及只凭已知作答，多段围绕一种考试形制。"
+        },
+        {
+          "key": "2/2/申",
+          "articleSha256": "5020c071283e703f5af01a170121fa3e22028562a6e25f6a70080f5c6b302b74",
+          "finding": "先设熟悉材料和题中要求，末段再限不查例解的独立演练，技术与应用未分开。"
+        },
+        {
+          "key": "2/2/酉",
+          "articleSha256": "3a2fb6d230bbf1a0008120a39e50b04d5d3b2a5bd870cac426d139ca86166335",
+          "finding": "秋候原取阅到卷末小字一刻，预设有前提藏在题中。应期不能从具体读题起。"
+        },
+        {
+          "key": "2/2/戌",
+          "articleSha256": "38559859f7be9889de2c4530fb8937102261a5b4038d5b9f47d69ce36101c2bf",
+          "finding": "旧文集中说明怎么答和如何检验条件，压过旺坤可制末坎的主线。"
+        },
+        {
+          "key": "2/2/亥",
+          "articleSha256": "2182a6a7659120aaac0c6aedafd8f82c0ebe2643db0c6170cf01b34b4bb1ff95",
+          "finding": "生旺等关键义能留，原稿又套独立完成同类材料，与其他月份套同一训练手段。"
+        },
+        {
+          "key": "2/2/子",
+          "articleSha256": "d42a3b4a076f2a5b16af15794acb5096eaae7eb672c949eb3d2bc70f419b61ae",
+          "finding": "古义通盘用同一句不习与熟练，建议围绕书面核项，无考方资料可立。"
+        },
+        {
+          "key": "2/2/丑",
+          "articleSha256": "60de8fa884369e6bf85fc0476b27a8d2706f92862ddc9b43703169b699b82eb9",
+          "finding": "原稿先指定自己写明最后一环和实际证据，应改由四土同旺与末坎无气来断能过。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 2,
+        "stage": "旧稿独立初读，待回修",
+        "articleReviews": [
+          {
+            "key": "2/2/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "83877e725209529b5c1b57d07591f0fbeed61184c22d487cd650fc4e71bce61f",
+            "retain": "王注居中得正与任其自然可留，上坤为体，起中皆坤比和。",
+            "problem": "「面对熟悉的问法可以找到入手处」把相应写成已经熟悉题目。简断的「依赖例解」到末段又成「不翻看讲解」「换一道近似题」，和申亥的操作同题。专业断「收尾写不完」还指定书面考试。",
+            "revision": "从王注「不假修营而功自成」引出六二本义和应试的分际。结论回到死土承担末休水的力度，删掉演练步骤及写不完。",
+            "timingToPreserve": "死土制末休水，同类亦死。过不了，不列日。"
+          },
+          {
+            "key": "2/2/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "acf564fc3eb2f671b140229a4175c24170516479879b7487b03eb26199169945",
+            "retain": "孔疏解直、方、大三德，原文说「生物不邪」「地体安静」「无物不载」，是可独立使用的切口。",
+            "problem": "「末段若仍需把推算或判断做实」与「只重读初处的题意」一起预置题型；末段整段比较两种作答，复写寅月独立走完方法。专业断也有「收尾写不完」。",
+            "revision": "将三德解释清楚，尤其「方」所指安静；从无卦直接来克而仍不过解释弱体，勿把推算、书写或漏答当事实。",
+            "timingToPreserve": "死土制末休水，盘中无生体、克体。过不了，不列日。"
+          },
+          {
+            "key": "2/2/辰",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "0394c9b5daa9b77417e0707b4a8ac81e21c2699b12d25c15411ce05bab6bc50c",
+            "retain": "旺坤可制末段死坎，所取的是成事能力；《求名占》的古说和本月判断可以分明说。",
+            "problem": "「把最后的判断交代得明白」「检查论据有没有按需要写明」「凭所给的材料复现」「不相干的证明」限定成论证作业。第三、四段都在讲根据如何推出结论。",
+            "revision": "正面处理《求名占》为何谈成迟、此处为何仍断可成。区分末坎为所制与取候用原体，避免许诺实际公布时间。",
+            "timingToPreserve": "旺土制末死水。能过，name-body / body 取原体坤未、申，只参合格结果可确认，实际听考方。"
+          },
+          {
+            "key": "2/2/巳",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "c668b4a36adbafebe56ebc5bff9c2e678e8203adf111c1a0629ae49f65e5c84f",
+            "retain": "巳火使土相，月令和盘内直接生土须分开。相土制囚水，收束可以费力而不改能过。",
+            "problem": "简断「再花必要的功夫收尾。所需的工夫在收尾」相邻重复。第四段举「说明理由」后又举「检验一种说法」，两次都要求交代条件。",
+            "revision": "压缩两个有条件的书面案例；可由夏令土从何得相，与局内没有另卦来生说明古断所据。",
+            "timingToPreserve": "相土制末囚水。能过，name-body / body 取坤未、申参合格结果确认，非以末水取日。"
+          },
+          {
+            "key": "2/2/午",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "4da859b1fe34055973e563764f51c664c86000b4811f4971ae2cb078438f4ee4",
+            "retain": "王弼「极于地质，任其自然而物自生」与《文言》论正、义可以各归其主。",
+            "problem": "「一份较完整的答案拆成问题、依据、结果三部分」先规定答卷形制，又说「不是要给原有方法增添一套程序」。三段、末段反复讲须亲身做完。标题「本互得比」单独读也不顺。",
+            "revision": "从任其自然与实际要亲自动用所学的分别起笔。体克变用仍然是下坎受制，取应不从午火或坎水起。",
+            "timingToPreserve": "相土制末囚水。能过，name-body / body，原体坤未、申参确认，勿把末段所费定作公布时限。"
+          },
+          {
+            "key": "2/2/未",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "461ab310e498a5d262b37dac7d34cb3de80b652e929947687e59ae77e59ab4c0",
+            "retain": "小象「地道光也」确为下半句，见《正义》01坤44–45；王弼从地之自然成物解「不习」。",
+            "problem": "「能分清哪些是题给的条件，哪些要由自己推出」「从读题到收束都只凭实际给出的条件」前后讲同一种作答。简断「完整作答的基础」也与辰、戌接近。",
+            "revision": "集中解释小象为什么说地道光，另用一句谈有本领完成考核；无须替本次考试规定材料与推导。",
+            "timingToPreserve": "旺土制末死水。能过，name-body / body，原体坤未、申参结果确认。"
+          },
+          {
+            "key": "2/2/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "5020c071283e703f5af01a170121fa3e22028562a6e25f6a70080f5c6b302b74",
+            "retain": "末坎在申得相，虽仍由土制，原体与几个同类却都休；无克体和能够制事是两个问题。",
+            "problem": "「从试卷或其他作答中看」及「先说明哪种做法适用，再亲手完成它」有考试形式的预设。「略有改变的材料」「回来寻找示范」与酉、亥末段几乎同一练习。无日栏也写「在不同题给条件下运用」。",
+            "revision": "从休土制相水所费谈实际承担，改无日说明为盘上没有可确指的独立日期即可。",
+            "timingToPreserve": "休土制相水，无生无克体。过不了，不列日期。"
+          },
+          {
+            "key": "2/2/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "3a2fb6d230bbf1a0008120a39e50b04d5d3b2a5bd870cac426d139ca86166335",
+            "retain": "《文言》「则不疑其所行也」承前敬义立之意。卦内几个休坤依然比和，但没有另一卦来生。",
+            "problem": "二段「能够准确说明一种理由的部分仍有价值」和「能够守住所据的事实和恰当的做法」重复。《文言》之后紧接「先据真实条件」易读作古义。末段「一道已会的题和一道略有变化的题」与申撞题。",
+            "revision": "交代不疑所行的原语境，再借到已有本领。保留整场难承、无日级事件，并清应期栏所设的题给条件。",
+            "timingToPreserve": "休土制相水，同类休薄。过不了，不列日期。"
+          },
+          {
+            "key": "2/2/戌",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "38559859f7be9889de2c4530fb8937102261a5b4038d5b9f47d69ce36101c2bf",
+            "retain": "孔疏「直方大」可按三德解，重在地体安静为方；旺体先比和，末有力制衰水。",
+            "problem": "「孔颖达取直而不邪、体有其方、载物广大解之」的「体有其方」只用方释方，失去孔疏实义。「解释原因、给出结论还是完成操作」虽举三种，后面又一律写成答案交验。",
+            "revision": "核《正义》01坤41，再择一个义项细说。和辰篇拉开，不把读题、交验当初末段事实。",
+            "timingToPreserve": "旺土制死水。能过，name-body / body，原坤未、申参合格结果确认。"
+          },
+          {
+            "key": "2/2/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "2182a6a7659120aaac0c6aedafd8f82c0ebe2643db0c6170cf01b34b4bb1ff95",
+            "retain": "王注六二居中得正，任其自然而成物；亥月末坎水旺，原坤囚且无来生，制事最费力。",
+            "problem": "「突然有人给你设阻」凭空设人；「先遮住原来的示范」「拿不出下一个步骤」与寅、申重复。末两句照抄同段关于会的留下、欠的再练的意见。",
+            "revision": "以弱土去制旺水的方向解释所难，局内无人来克。不把考生是否靠示范当作既知。",
+            "timingToPreserve": "囚土制旺水。过不了，不列日期。"
+          },
+          {
+            "key": "2/2/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "d42a3b4a076f2a5b16af15794acb5096eaae7eb672c949eb3d2bc70f419b61ae",
+            "retain": "子令和末变下坎正好同属水，但前中所见仍是坤，考生一侧原体没有换成水。",
+            "problem": "「所谓直，宜从真实根据出发，所谓方，宜照题意把作答的界限弄清」把备考用语写成训字。末段指定「分别写出」「从已有材料寻找真正可以成立的一步」，同其他月的推导练习。",
+            "revision": "《文言》明说「直其正也，方其义也」，与作者借义分开；可从月令之水与末变之水的分别写起。",
+            "timingToPreserve": "囚土制末旺水。过不了，不取水日。"
+          },
+          {
+            "key": "2/2/丑",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "60de8fa884369e6bf85fc0476b27a8d2706f92862ddc9b43703169b699b82eb9",
+            "retain": "《文言》的敬以直内、义以方外区分内、外；本月旺坤制死坎有力。",
+            "problem": "「让它实际见于作答」「才算转成眼前的答案」「题目要求的每项依据交代到位」三段同意。标题「所凭足以任事」与「有力照题意办」近似，亦偏公文。",
+            "revision": "可专读「敬以直内，义以方外」各指什么，备考建议留一句；土日取象务必认作原体坤未、申二支，不是四季土支。",
+            "timingToPreserve": "旺土制死水。能过，name-body / body 以原坤未、申参结果确认，非末水或辰戌丑未四土日。"
+          }
+        ]
+      }
+    }
+  ],
+  "revisionReadbackHistory": [
+    {
+      "scope": "坤为地初六十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "8fd9a983c2df17ec4adf0b509b933ba1afc0abb9993ae6ef3ca5b70d8780b2c4",
+      "previousSourceSha256": "aa1665286a557780fe5428861217fed4eb284bc2313050e4bc35db959895f81f",
+      "articleReviews": [
+        {
+          "key": "2/1/寅",
+          "articleSha256": "ad372b57292df2b11d6397f667fee1877d352e14795589597fffbfa6ac64fd78",
+          "finding": "上坤与本用、两互都死，末下震旺来克重，原不过。王注履霜明始积渐，不指定笔试；寅卯日参末制。"
+        },
+        {
+          "key": "2/1/卯",
+          "articleSha256": "c16b88d90823b0884bbe0011ae457aa5c390b5dbb4b6fa407143cd04f1b1025c",
+          "finding": "死坤前中相应有限，卯旺震直接来克，上坤不变。孔疏慎终从开始，小象阴初凝，取日参末克。"
+        },
+        {
+          "key": "2/1/辰",
+          "articleSha256": "81b5b616c907cb5814d1784726abb7032a19b56423489a4124f15ae76a49b788",
+          "finding": "辰各坤皆旺可用，变末震囚虽轻仍是来克，整体不过。上方体互参四土日中途相应，有气无生分清。"
+        },
+        {
+          "key": "2/1/巳",
+          "articleSha256": "c98b25fdc09d41ac6cc3254aab1748203f3b2ec6d0602a1480387d165dac85b3",
+          "finding": "巳火月土相，盘内无火生土。休震末克轻，仍不足合格。孔疏驯为狎顺，由微而著，寅卯日取末。"
+        },
+        {
+          "key": "2/1/午",
+          "articleSha256": "7fda9283161398afedb988efb62b01dfa274716cf9ce168591bbae9a1461ddf9",
+          "finding": "午前中相坤有力照应，末休震轻克，不把前中比和当消耗。文言所由来渐宜早辨，原不过取末木日。"
+        },
+        {
+          "key": "2/1/未",
+          "articleSha256": "4ace99a87f8fe6788a87e65f508912e8ef769a80aae29c86d960d1c04d39a50e",
+          "finding": "未旺坤有气在前，囚震轻克在末。王弼含乾初以出处见潜、坤初取霜明始才讲积著，不能写渐难改。取上体互参中途。"
+        },
+        {
+          "key": "2/1/申",
+          "articleSha256": "2c7a60f54709fcea282b253df5cba9cc001d420f4bd7a1acf3ae6f3db3eba3c5",
+          "finding": "申土休末木死，弱克还存在，初六物象不比定实际天气及重克。孟秋与卦末分开，寅卯日照原。"
+        },
+        {
+          "key": "2/1/酉",
+          "articleSha256": "356e6066eaaa9f41e15efcc469db413d4ea4e918781d03a4cedceecda75f0598",
+          "finding": "酉土休相应能用部分，末震死克轻无生。孔疏霜阴始凝，实质从渐出，保留原木日参末。"
+        },
+        {
+          "key": "2/1/戌",
+          "articleSha256": "1aa736d5494786ee63505579cc65194b6a0c91f3531bd8af9502702d3fa7509d",
+          "finding": "戌旺坤有力，体互也在上方且旺，四土日参中间。囚震最后克仍算，全文未固定书面考法。"
+        },
+        {
+          "key": "2/1/亥",
+          "articleSha256": "a3510862dbf78939bf2515db44005a466e71ec9d2afd436cb3689a127e0d74ed",
+          "finding": "亥坤俱囚，木得相来克坤，区别水旺月令与下震实际关系。文言渐进借早辨，寅卯日非结果期。"
+        },
+        {
+          "key": "2/1/子",
+          "articleSha256": "60b841d71c0b5885c87db171e85c7350c9e04c0dca38f162ba7125dd165dbcdb",
+          "finding": "子水当令不等于水卦，原体与两互同土皆囚，末相震有力克土。《本义》谨微，木日只参最后。"
+        },
+        {
+          "key": "2/1/丑",
+          "articleSha256": "1516ce8bb3bb6dc7ef62b706c1eeca7a74bf639b31512ce9dac8f29c7ef29af0",
+          "finding": "丑旺坤与体互相应，取辰戌丑未日参中途。末囚震仍克且无生，孔疏自然积渐与人事可防分开。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-002.json"
     }
   ]
 }
