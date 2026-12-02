@@ -8,17 +8,24 @@ function memStore() {
 const at = (s: string) => new Date(s);
 
 describe('membership', () => {
-  it('no daily limit: free visitors and members cast as often as they like (2026-12-02)', () => {
+  it('new casts a day: free 1, monthly 3, yearly 5 (2026-12-02)', () => {
     const ms = createMembership(memStore(), { openBeta: false });
     const now = at('2026-11-10T09:00:00');
-    for (let i = 0; i < 20; i++) ms.recordCast(`q${i}`, now);
-    expect(ms.castsToday(now)).toBe(20);
     expect(ms.canCast(now)).toBe(true);
-    expect(ms.canReadFull('x', now)).toBe(false);
+    ms.recordCast('一', now);
+    expect(ms.canCast(now)).toBe(false);
+    expect(ms.canCast(at('2026-11-11T09:00:00'))).toBe(true);
     ms.grant('wengua.member.monthly', null, now);
-    expect(ms.isMember(now)).toBe(true);
+    expect(ms.dailyLimit(now)).toBe(3);
+    ms.recordCast('二', now);
+    ms.recordCast('三', now);
+    expect(ms.canCast(now)).toBe(false);
+    ms.grant('wengua.member.yearly', null, now);
+    expect(ms.dailyLimit(now)).toBe(5);
     expect(ms.canCast(now)).toBe(true);
-    expect(ms.canReadFull('x', now)).toBe(true);
+    ms.recordCast('四', now);
+    ms.recordCast('五', now);
+    expect(ms.canCast(now)).toBe(false);
   });
 
   it('a month runs out; a year extends from the current end', () => {
@@ -112,8 +119,8 @@ describe('reading credits (2026-11-17)', () => {
     expect(Object.fromEntries(Object.values(PRODUCTS).map((p) => [p.id, p.price.en]))).toEqual({
       'wengua.member.monthly': '$14.99 / month',
       'wengua.member.yearly': '$69.99 / year',
-      'wengua.reading.single': '$0.99',
-      'wengua.reading.pack10': '$4.99',
+      'wengua.reading.single': '$1.99',
+      'wengua.reading.pack10': '$12.99',
     });
   });
 });

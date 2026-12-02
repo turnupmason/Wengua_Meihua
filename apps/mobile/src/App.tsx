@@ -531,10 +531,9 @@ export function App() {
   };
 
   void memberRev;
-  const memberUntilDate = membership.entitlement().expiresAt;
   const memberLine = membership.isMember()
-    ? t.memberUntil.replace('{date}', memberUntilDate ? new Date(memberUntilDate).toLocaleDateString(settings.lang === 'zh' ? 'zh-CN' : 'en-US') : '')
-    : t.memberFree;
+    ? t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))
+    : `${t.memberFree} · ${t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))}`;
   // 应期回访 in the hall: the most recent 应期 that has come and is not yet answered.
   const followAsk = useMemo(() => {
     if (!knowledge) return null;

@@ -51,10 +51,10 @@
 
 | 类型 | 商品 ID | 价格 | 说明 |
 | --- | --- | --- | --- |
-| 消耗型 Consumable | `wengua.reading.single` | $0.99 | 单次解锁本卦断语 |
-| 消耗型 Consumable | `wengua.reading.pack10` | $4.99 | 十次解锁包（随用随开，不过期） |
-| 自动续期订阅 | `wengua.member.monthly` | $14.99 / 1 个月 | 月度会员（新用户首月 $4.99） |
-| 自动续期订阅 | `wengua.member.yearly` | $69.99 / 1 年 | 年度会员（不设试用） |
+| 消耗型 Consumable | `wengua.reading.single` | $1.99 | 单次解锁本卦断语 |
+| 消耗型 Consumable | `wengua.reading.pack10` | $12.99 | 十次解锁包（随用随开，不过期） |
+| 自动续期订阅 | `wengua.member.monthly` | $14.99 / 1 个月 | 月度会员，每天三卦（新用户首月 $4.99） |
+| 自动续期订阅 | `wengua.member.yearly` | $69.99 / 1 年 | 年度会员，每天五卦（不设试用） |
 
 - 两个订阅放进同一个**订阅群组**（比如「会员 Membership」），年度排在上面（级别 1）。
 - 推介促销（Introductory Offer，2026-12-02 用户定价）：

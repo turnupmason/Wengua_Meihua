@@ -31,14 +31,18 @@ export interface Product {
 export const PRODUCTS: Record<ProductId, Product> = {
   'wengua.member.monthly': { id: 'wengua.member.monthly', kind: 'subscription', price: { zh: '$14.99 / 月', en: '$14.99 / month' }, months: 1 },
   'wengua.member.yearly': { id: 'wengua.member.yearly', kind: 'subscription', price: { zh: '$69.99 / 年', en: '$69.99 / year' }, months: 12 },
-  'wengua.reading.single': { id: 'wengua.reading.single', kind: 'consumable', price: { zh: '$0.99', en: '$0.99' }, credits: 1 },
-  'wengua.reading.pack10': { id: 'wengua.reading.pack10', kind: 'consumable', price: { zh: '$4.99', en: '$4.99' }, credits: 10 },
+  'wengua.reading.single': { id: 'wengua.reading.single', kind: 'consumable', price: { zh: '$1.99', en: '$1.99' }, credits: 1 },
+  'wengua.reading.pack10': { id: 'wengua.reading.pack10', kind: 'consumable', price: { zh: '$12.99', en: '$12.99' }, credits: 10 },
 };
 /** The RevenueCat entitlement both plans give. */
 export const MEMBER_ENTITLEMENT = 'member';
 
-/** No daily limit (2026-12-02, the user's direction): anyone casts as often as they like; membership opens the whole 断语. */
-export const DAILY_LIMIT: Record<'free' | 'member', number> = { free: Infinity, member: Infinity };
+/**
+ * New casts a day (2026-12-02, the user's direction, 「一事不二占，无事不乱占」): free 1 (the 简断),
+ * monthly 3, yearly 5 (in full). A new account's 3 days count as monthly (the server's). Opening a
+ * cast already made never counts.
+ */
+export const DAILY_LIMIT: Record<'free' | 'monthly' | 'yearly', number> = { free: 1, monthly: 3, yearly: 5 };
 
 /**
  * 内测 (2026-11-14, the user: "目前我们还在测试，不要加会员，准备上架了再弄"): every reading is
@@ -101,7 +105,7 @@ export function createMembership(store: KeyValueStore = safeStore('local'), { op
       return e.plan !== 'free' && !!e.expiresAt && new Date(e.expiresAt).getTime() > now.getTime();
     },
     dailyLimit(now = new Date()) {
-      return api.isMember(now) ? DAILY_LIMIT.member : DAILY_LIMIT.free;
+      return api.isMember(now) ? (read().plan === 'yearly' ? DAILY_LIMIT.yearly : DAILY_LIMIT.monthly) : DAILY_LIMIT.free;
     },
     /** Casts made today (local calendar day). */
     castsToday(now = new Date()) {
