@@ -18,12 +18,12 @@
 
 | 卦 | 写手 | agent | 状态 |
 |---|---|---|---|
-| 1、2 | m1 | a257c7c7404d65b0b | 完，GATE PASSED；通读 r6 a317813d16e520af6 |
+| 1、2 | m1 | a257c7c7404d65b0b | 完，通读 r6 改 68 篇；同爻注疏重引修订 a9609a746dc91454a（连同 9、10） |
 | 3、4 | m2 | a7c531e8c638aee16 | 完，GATE PASSED；通读 r8 a97129d740e97eda0 |
 | 5、6 | m3 | a49d0f9239bd6ac12 | 完，通读 r4 改 46 篇，GATE PASSED，已推送 |
-| 7、8 | m4 | afe2cbeac610dc110 | 完，GATE PASSED；通读 r5 aad681b2b0becba92 |
+| 7、8 | m4 | afe2cbeac610dc110 | 完，通读 r5 改 72 篇，GATE PASSED，已推送 |
 | 9、10 | m5 | a0ecf21adb404bad0 | 完，通读 r3 改 23 篇，GATE PASSED，已推送 |
-| 11、12 | m6 | a3e06ba6d8b3d69e3 | 完，GATE PASSED（第 9 栏落空句改后已同步）；通读 r1 a019f39892ee683cb |
+| 11、12 | m6 | a3e06ba6d8b3d69e3 | 完，通读 r1 改 58 篇，GATE PASSED，已推送 |
 | 13、14 | m7 | a9452e6fe2bec0d89 | 完，GATE PASSED；通读 r7 aba5bd59271fd86cb |
 | 15、16 | m8 | a36234d11ed3e8ff3 | 完，通读 r2 改 48 篇，GATE PASSED，已推送 |
 | 17、18 | m9 | af85767b51e87478b | 首爻放行 |
@@ -31,7 +31,7 @@
 | 21、22 | m11 | ae5a90773963f944a | 首爻放行 |
 | 23、24 | m12 | a9ea775e12b6fab08 | 首爻放行 |
 | 25、26 | m13 | a892dfb5fd8458b6d | 首爻放行（第 9 栏 25#3、初九句读已改同步） |
-| 27、28 | m14 | a56561cd9cc32adcd | 写首爻 |
+| 27、28 | m14 | a56561cd9cc32adcd | 首爻放行 |
 | 29、30 | m15 | acc331b61d5e5dc27 | 写首爻 |
 | 31、32 | m16 | ab7ed7f3605a9e5ba | 写首爻 |
 
