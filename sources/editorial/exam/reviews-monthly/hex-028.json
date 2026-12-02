@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 12,
+  "wholeArticlesRead": 24,
   "authorshipScope": {
-    "currentReadback": "初六十二个月的题名、简断、正文、专业说明与应期逐篇核读。"
+    "currentReadback": "初六、九二合计24篇。九二十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 12,
+    "wholeArticlesRead": 24,
     "editor": "/root/guan_second",
-    "sourceSha256": "2ce9cad947c1ebee59c0bf0cd194d24260386f847ed84076c01583e30de8b4e1",
+    "sourceSha256": "90f141906bbdc64bdda98b0b5c739deb07ea307e0e3df425da9ac47a93f4059e",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-028.json",
-    "scope": "泽风大过初六十二个月独立读回。"
+    "scope": "九二新增十二篇独立核读。原12篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -43,6 +43,30 @@
     {
       "path": "sources/editorial/exam/hex-028.json",
       "scope": "初六原五气、取期和结果"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03大過.txt",
+      "scope": "41–44 行，杨之秀、杨柳之穗、以阳居阴救弱与过以相与"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "408–412 行，稊根、得中用柔、未遽至吉"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "212 行，梯为根、根下荣上有生"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、798 行，体克用稍迟、间接克生体减其吉、末生"
+    },
+    {
+      "path": "data/authored-readings/exam/hex-028.json",
+      "scope": "九二五气决策中 changed_use 的 support-weakened，及取期证据"
+    },
+    {
+      "path": "sources/editorial/exam/hex-028.json",
+      "scope": "五气原断与末艮的两类时间信号"
     }
   ],
   "findings": [
@@ -64,6 +88,25 @@
         "28/1/丑"
       ],
       "finding": "上兑为原体，初用下巽木受兑金所克。两乾互与动后末用下乾均比和，卦变泽天夬；全盘无生体无克体。春金囚木旺、夏金死木休、冬金休木相，仍不过；秋金旺木死、季土月金相木囚，仍能过。春只参体互乾金申酉日，冬只参用互乾金申酉日，过程小应不作结果；秋和季土月从相应的末乾参申酉金日，现实日期照安排；夏无应日。原专业断尾的卷面或题型解释移除，原结果与时间作用不变。"
+    },
+    {
+      "id": "hex-028-line-2-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "28/2/寅",
+        "28/2/卯",
+        "28/2/辰",
+        "28/2/巳",
+        "28/2/午",
+        "28/2/未",
+        "28/2/申",
+        "28/2/酉",
+        "28/2/戌",
+        "28/2/亥",
+        "28/2/子",
+        "28/2/丑"
+      ],
+      "finding": "以不动上兑为体，下巽为本用且受兑所克，上下两个乾互同金比和。九二动为泽山咸，下艮土生兑；四用间取一层巽木克艮，生体实际之助减而未去，核五气数据均为 support-weakened，原月态仍分别死、相、休、囚、旺。前中随月气写轻重，末段之生照有实助处理，全盘无卦克体，原断均能过。辰、戌、丑、未土日均由末艮，春夏冬只参后段所得；秋与四季土参合格结果可确认，现实安排依考方。"
     }
   ],
   "lineReviews": [
@@ -72,6 +115,14 @@
       "text": "藉用白茅，无咎。",
       "image": "「藉用白茅」，柔在下也。",
       "reading": "王弼以柔处下、慎得过常而无咎。孔疏说洁白茅草承荐物、以絜素奉上，故得免害。程颐从阴柔在下、过于敬慎取象，朱熹也取巽下柔爻过于畏慎，并表白茅为洁物。《系辞》说置地原可，再垫薄茅示慎之至。应试只可取先谨慎、不轻忽的借义，不能造实际题面或把无咎当合格。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 2,
+      "text": "枯杨生稊，老夫得其女妻，无不利。",
+      "image": "「老夫女妻」，过以相与也。",
+      "reading": "王弼训「稊者，杨之秀」，孔疏详为杨柳之穗，并以九二阳居阴位、越本分救其弱释。程颐与朱熹以稊为根，朱《本义》刊本文字为梯，根下荣而能生于上；程颐又辨「无所不利，未遽至吉」，两注可供分别取义，不合并成同一异文。应用于考试，只取薄处获助且能实用。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -96,10 +147,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写与全文核读，处理退修后对照终稿。"
+    },
+    {
+      "movingLine": 2,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-02T17:29:30.824Z",
-  "sourceSha256": "2ce9cad947c1ebee59c0bf0cd194d24260386f847ed84076c01583e30de8b4e1",
+  "reviewedAt": "2026-12-02T17:46:13.194Z",
+  "sourceSha256": "90f141906bbdc64bdda98b0b5c739deb07ea307e0e3df425da9ac47a93f4059e",
   "articleReviews": [
     {
       "key": "28/1/寅",
@@ -160,18 +231,78 @@
       "key": "28/1/丑",
       "articleSha256": "3e400ed293ebf9c33a72325e8bea6c708173d789c72429358bac9604b3c76ea2",
       "finding": "丑相兑能制囚巽，两互与末乾同类相金，应试能过。程颐持续敬慎用在准备，申酉仅参末，正式考试日期依考方。"
+    },
+    {
+      "key": "28/2/寅",
+      "articleSha256": "d164870497f642105551d1b0aa6c65e3a0c6b7eae8e63004376b450e88f58e3b",
+      "finding": "寅囚兑制旺巽费力，囚乾同气续用，末死艮仍生兑而受巽减力。王孔之秀及柳穗分清，艮土日只参末助。"
+    },
+    {
+      "key": "28/2/卯",
+      "articleSha256": "f39360732dd35db8fc6e74ce74363571fe23bf38018b67ead43e79b0ddcdd1b0",
+      "finding": "卯春木旺、金囚、土死，艮所生薄不消失。程传稊根、无所不利未径吉，原能过，末艮四日只参后段小助。"
+    },
+    {
+      "key": "28/2/辰",
+      "articleSha256": "db178b9dc27d28c8b70c575ac1fa40c0a304e261d540244f60e24bdb41358ef2",
+      "finding": "辰相兑能制囚巽，相乾互接已有工夫，旺艮生原体而受木制，实助有限。朱注根下荣掌握古义，参结果可确认。"
+    },
+    {
+      "key": "28/2/巳",
+      "articleSha256": "6f7720779c3fd701e257164568322593d404e793f4bc3754e7425dd6df3b98b3",
+      "finding": "巳火当令并非卦上火来克兑，几个金都死，艮相土被巽木牵制。王注刚居柔救弱，末生仍在，土日参后助。"
+    },
+    {
+      "key": "28/2/午",
+      "articleSha256": "4137031e7dea87f428ed6f557a6d3b6ff7fad17a7f175b275d5c8637dd0e21b3",
+      "finding": "午原兑及两互金死，休巽需原体制，艮相受到巽木制但仍有生体。程传刚能用柔相济，取艮日参末助。"
+    },
+    {
+      "key": "28/2/未",
+      "articleSha256": "f0594fe309993446a62f3ac161949d1d73d0838605bd5e714594ce534a75b5d3",
+      "finding": "未原兑、乾互得相，因季土而有气与末旺艮直接生兑各说一层。朱根下荣，结果信号原从艮四土日。"
+    },
+    {
+      "key": "28/2/申",
+      "articleSha256": "6a97d0460d5157ed90acaa05f7e7bab69dc169aadc974abedae8ed171c40600e",
+      "finding": "申旺兑先制死巽，旺乾中段可用，艮休土所来补益偏薄。孔疏阳居阴救弱不作考试熟题，土日参结果确认。"
+    },
+    {
+      "key": "28/2/酉",
+      "articleSha256": "0ce43fae8b45e58a75aacc0bda7aeaaed641e3e98ef758c76ca4d0f330781da6",
+      "finding": "酉开头强金制弱巽，前中同气有力；末休艮生兑仍不多。朱注稊根与本义荣下先分辨，取艮土日看结果可确认。"
+    },
+    {
+      "key": "28/2/戌",
+      "articleSha256": "1efcad8b41f4057f21a04f044e677df3642446b35a8d54bdee4003d765317faa",
+      "finding": "戌相兑用已学，应开头弱巽及同气乾。旺艮向兑来生受到巽木制，月令不改。程颐居中用柔与初六相济，土日参结果。"
+    },
+    {
+      "key": "28/2/亥",
+      "articleSha256": "74e5f9625d492d2cef6802e849167a4c389e8582cee2da13d481cd0f2b7069a4",
+      "finding": "亥月休兑处置相巽，少力而费工，与求名占体克用成迟相应；囚艮末来薄助，土地四日不作结果之应。"
+    },
+    {
+      "key": "28/2/子",
+      "articleSha256": "6c240c64dcb2569a6d96ca80dc988760fa93476a790f0b3573a92497d32aad6f",
+      "finding": "子两休乾与兑续用原来本领，后来囚艮才是来生。程注柔位受助与小象以老夫女妻说相与，原取土日参末助。"
+    },
+    {
+      "key": "28/2/丑",
+      "articleSha256": "e493e93e9981da96863cc19b912e70977ccc7c45773db9d63251d61426cfc2ef",
+      "finding": "丑金相前中可以照应，末艮旺而被巽制，所生之分仅照实看。孔疏救弱只用于补不足，参合格结果可确认。"
     }
   ],
   "checks": {
-    "scope": "泽风大过初六十二个月",
-    "chartComparisons": 324,
+    "scope": "泽风大过已发布24篇",
+    "chartComparisons": 648,
     "chartMismatches": 0,
-    "dateCases": 24,
+    "dateCases": 48,
     "bodyHanRange": [
       455,
       501
     ],
-    "scenarioScanArticles": 12,
+    "scenarioScanArticles": 24,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
