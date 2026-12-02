@@ -1,4 +1,6 @@
-// 网页版 app.wengualabs.com: the Cloudflare Worker `wengua-app` (worker/index.ts).
+// 网页版: the Cloudflare Worker `wengua-app` (worker/index.ts). Visitors reach it at wengualabs.com
+// through the site's Worker (site/worker.js, a service binding); app.wengualabs.com keeps /api/reading
+// for the iOS app and sends its pages on to wengualabs.com.
 // Cloudflare builds it from GitHub on every push to main (root directory `apps/mobile`, build
 // command `npm run build:web`, deploy command `npx wrangler@4.156.2 deploy`); see
 // docs/IOS_APP_STORE_RELEASE.md, 第七步之二.

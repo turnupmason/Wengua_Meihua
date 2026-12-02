@@ -1,6 +1,6 @@
-# 晋升加薪逐月长稿：2232 篇预览
+# 晋升加薪逐月断语 · 4,608 篇
 
-更新日期：2026-11-21（America/New_York）。本批新增泽山咸，共 72 篇；累计 2232 篇。完整目标为 4,608 篇，尚余 2376 篇未计入交付。写作手法照用户批准的面试逐月长稿。
+六十四卦、每卦六个动爻、每爻十二个月，逐月正文共 **4,608 篇**。 每篇单列随岗薪资与应期。
 
 | 卦 | 已上传篇数 | 正文 | 核读与规则审计 |
 |---|---:|---|---|
@@ -35,6 +35,39 @@
 | 坎为水 | 72 | [打开全文](hex-029.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-029.json) |
 | 离为火 | 72 | [打开全文](hex-030.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-030.json) |
 | 泽山咸 | 72 | [打开全文](hex-031.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-031.json) |
+| 雷风恒 | 72 | [打开全文](hex-032.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-032.json) |
+| 天山遁 | 72 | [打开全文](hex-033.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-033.json) |
+| 雷天大壮 | 72 | [打开全文](hex-034.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-034.json) |
+| 火地晋 | 72 | [打开全文](hex-035.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-035.json) |
+| 地火明夷 | 72 | [打开全文](hex-036.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-036.json) |
+| 风火家人 | 72 | [打开全文](hex-037.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-037.json) |
+| 火泽睽 | 72 | [打开全文](hex-038.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-038.json) |
+| 水山蹇 | 72 | [打开全文](hex-039.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-039.json) |
+| 雷水解 | 72 | [打开全文](hex-040.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-040.json) |
+| 山泽损 | 72 | [打开全文](hex-041.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-041.json) |
+| 风雷益 | 72 | [打开全文](hex-042.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-042.json) |
+| 泽天夬 | 72 | [打开全文](hex-043.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-043.json) |
+| 天风姤 | 72 | [打开全文](hex-044.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-044.json) |
+| 泽地萃 | 72 | [打开全文](hex-045.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-045.json) |
+| 地风升 | 72 | [打开全文](hex-046.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-046.json) |
+| 泽水困 | 72 | [打开全文](hex-047.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-047.json) |
+| 水风井 | 72 | [打开全文](hex-048.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-048.json) |
+| 泽火革 | 72 | [打开全文](hex-049.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-049.json) |
+| 火风鼎 | 72 | [打开全文](hex-050.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-050.json) |
+| 震为雷 | 72 | [打开全文](hex-051.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-051.json) |
+| 艮为山 | 72 | [打开全文](hex-052.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-052.json) |
+| 风山渐 | 72 | [打开全文](hex-053.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-053.json) |
+| 雷泽归妹 | 72 | [打开全文](hex-054.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-054.json) |
+| 雷火丰 | 72 | [打开全文](hex-055.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-055.json) |
+| 火山旅 | 72 | [打开全文](hex-056.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-056.json) |
+| 巽为风 | 72 | [打开全文](hex-057.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-057.json) |
+| 兑为泽 | 72 | [打开全文](hex-058.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-058.json) |
+| 风水涣 | 72 | [打开全文](hex-059.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-059.json) |
+| 水泽节 | 72 | [打开全文](hex-060.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-060.json) |
+| 风泽中孚 | 72 | [打开全文](hex-061.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-061.json) |
+| 雷山小过 | 72 | [打开全文](hex-062.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-062.json) |
+| 水火既济 | 72 | [打开全文](hex-063.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-063.json) |
+| 火水未济 | 72 | [打开全文](hex-064.md) | [查看记录](../../../sources/editorial/promotion-pay/reviews-monthly/hex-064.json) |
 
 
 
@@ -42,17 +75,21 @@
 
 每篇另列随岗薪资，说明本次晋升与其所附调整的范围。金额、薪档、计薪及到账日期不由卦象代定；未晋升也不扩大为所有独立调薪或奖金均无。薪资说明不计入正文字数。
 
-[本批写作与晋升规则审计](../../review/PROMOTION_MONTHLY_REWRITE_20261120.md)。已发布各篇均有独立 AI 全文审读记录；修订稿另读全部改动，原全文记录与后续差异审读分别绑定各版源文件。具体阅读范围及解释分歧见逐卦回执，未冒称真人专业审核或用户逐篇验收。
+[本批写作与晋升规则审计](../../review/PROMOTION_MONTHLY_REWRITE_20261120.md)。独立交叉全文审读状态见逐卦回执。
 
-## 本批阅读入口
+## 最近一次全库修订
 
-- [泽山咸：六爻十二月全文](hex-031.md)
+全库 1,068 篇已修订，原次复查列出的 18 篇均已改写。64 卦逐卦检查全部通过。[修订结果与逐卦明细](../../review/PROMOTION_PAY_4392_RECHECK_20261125.md)
 
+## 中孚、小过、既济阅读与审计
 
+- [中孚 · 72 篇](hex-061.md) · [逐爻审计](../../review/PROMOTION_61_MONTHLY_RULE_AUDIT.md)
+- [小过 · 72 篇](hex-062.md) · [逐爻审计](../../review/PROMOTION_62_MONTHLY_RULE_AUDIT.md)
+- [既济 · 72 篇](hex-063.md) · [逐爻审计](../../review/PROMOTION_63_MONTHLY_RULE_AUDIT.md)
 
 ## 检查与阅读状态
 
-2232 篇均有作者逐篇全文读回记录。已发布全量的盘面比较 60,264 项，差异 0；日期用例 4,464 组。全文、整段及剔除引文后的 24 汉字以上长句重复均为零。正文实际 472–636 汉字。
+全库 4,608 篇已按篇核对阅读页、原断及取期。历批作者审读与独立复审覆盖见各卦回执。已发布全量的盘面比较 124,416 项，差异 0；日期用例 9,216 组。全文、整段及剔除引文后的 24 汉字以上长句重复均为零。正文实际 471–636 汉字。
 
 [逐月核查方法](../../review/MONTHLY_AUDIT_METHOD.md) · [机器核查记录](../../review/PROMOTION_PAY_MONTHLY_CHECKS.json) · [交付清单](manifest.json)
 

@@ -1474,7 +1474,7 @@
     "userApproval": "用户未逐篇确认本批。"
   },
   "realWorldPredictionAccuracy": "not-validated-by-editorial-or-machine-checks",
-  "sourceSha256": "1d25f0426f0c1f12c91cd4f9b91f2cb9963f36e939274c0d1d9634e1b8e2d801",
+  "sourceSha256": "c041c998748fc32804812169088c6b29d1a4081151e2055dd0ade5bf5bbadff4",
   "reviewedAt": "2026-11-20T03:32:21.638400+00:00",
   "validation": {
     "draftChecksActuallyRunAtArticles": [
@@ -1522,5 +1522,31 @@
     ],
     "sourceAndRenderedFieldsCompared": true
   },
-  "completionScope": "七十二篇作者全文核读与改后字段复读完成；机器检查仅证结构、盘面、签名、长度与重复等项目，独立抽读与全量复核按各自实际范围登记。"
+  "completionScope": "七十二篇作者全文核读与改后字段复读完成；机器检查仅证结构、盘面、签名、长度与重复等项目，独立抽读与全量复核按各自实际范围登记。",
+  "immediateResponseRevision": {
+    "date": "2026-12-02T00:14:23+00:00",
+    "editor": "Claude（Claude Code，子任务）",
+    "rule": "docs/review/INTERVIEW_IMMEDIATE_RESPONSE_20261201.md",
+    "articlesRewritten": [
+      "64/3/寅",
+      "64/3/卯",
+      "64/3/辰",
+      "64/3/巳",
+      "64/3/午",
+      "64/3/未",
+      "64/3/申",
+      "64/3/酉",
+      "64/3/戌",
+      "64/3/亥",
+      "64/3/子",
+      "64/3/丑"
+    ],
+    "rewrittenArticlesReadInFull": 12,
+    "unchangedArticles": 60,
+    "line": 3,
+    "immediateOutcome": "difficult",
+    "note": "新写篇目由订正者全文写成并读回；其余篇目正文未动，沿用原作者全文读回。wholeArticlesRead 的 72 篇由这两部分合成。",
+    "reviewerIsHuman": false,
+    "independentFullReviewStatus": "pending"
+  }
 }

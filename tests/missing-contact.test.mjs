@@ -221,7 +221,19 @@ test('remaining contact tensions have a traceable author recheck and matching re
   const row=entries.get(edit.primaryId+':'+edit.movingLine).find(r=>r.monthOrder===edit.monthOrder);
   assert.equal(digest(JSON.stringify(edit.after)),edit.contentSha256);
   assert.equal(row.decision.outcomeCode,edit.after[2]);
-  assert.equal(row.copy.long.ending,edit.after[7]);
+  const filename='hex-'+String(edit.primaryId).padStart(3,'0')+'.json';
+  const drafts=await json(directory+filename);
+  const currentDraft=drafts.find(d=>d[0]===edit.movingLine&&d[1]===edit.monthOrder);
+  const receipt=await json(directory+'reviews/'+filename);
+  if(receipt.extraLiteraryPolish===true){
+   const baseline=await json(directory+'literary-baseline-20261121/'+filename);
+   assert.deepEqual(baseline.find(d=>d[0]===edit.movingLine&&d[1]===edit.monthOrder),edit.after);
+   const checked=await inspectContactLiteraryBatch({root,primaryId:edit.primaryId,drafts,authorReview:receipt});
+   assert.equal(checked?.bindings.length,30);
+  }else{
+   assert.equal(currentDraft[7],edit.after[7]);
+  }
+  assert.equal(row.copy.long.ending,currentDraft[7]);
   if(Array.isArray(edit.before[10]))assert.deepEqual(edit.before[10],edit.after[10]);
   else assert.ok(row.timingOmission?.reason&&row.timingSlots.length===0);
  }
@@ -351,9 +363,20 @@ test('twenty historical contact disputes record their sources, manuscript change
    if(!edit)continue;
    if(newestEdit)assert.deepEqual(newestEdit.before,edit.after);
    const currentEdit=newestEdit??edit;
-   assert.deepEqual(currentEdit.after,drafts.find(d=>d[0]===record.movingLine&&d[1]===month.order));
+   const currentDraft=drafts.find(d=>d[0]===record.movingLine&&d[1]===month.order);
+   const receipt=await json(base+'reviews/'+name);
+   if(receipt.extraLiteraryPolish===true){
+    // Keep historical dispute edits immutable while checking the signed literary
+    // successor against that baseline, including its complete original timing.
+    const baseline=await json(base+'literary-baseline-20261121/'+name);
+    assert.deepEqual(currentEdit.after,baseline.find(d=>d[0]===record.movingLine&&d[1]===month.order));
+    const checked=await inspectContactLiteraryBatch({root,primaryId:record.primaryId,drafts,authorReview:receipt});
+    assert.equal(checked?.bindings.length,30);
+   }else{
+    assert.deepEqual(currentEdit.after,currentDraft);
+   }
    assert.equal(digest(JSON.stringify(edit.after)),edit.contentSha256);
-   assert.equal(row.copy.long.ending,currentEdit.after[7]);
+   assert.equal(row.copy.long.ending,currentDraft[7]);
    const slots=timing=>Array.isArray(timing)?timing.map(slot=>slot.slice(0,2)):timing;
    assert.deepEqual(slots(edit.before[10]),slots(edit.after[10]));
    for(const monthBranch of month.branches){
@@ -413,10 +436,19 @@ test('the ten remaining contact disputes have traceable dispositions and preserv
    keys+=month.branches.length;
    const edit=edits.find(e=>key(e)===key(record)&&e.monthOrder===month.order);
    if(!edit){assert.equal(month.outcome,month.priorOutcome);continue;}
-   assert.deepEqual(edit.after,drafts.find(d=>d[0]===record.movingLine&&d[1]===month.order));
+   const currentDraft=drafts.find(d=>d[0]===record.movingLine&&d[1]===month.order);
+   const receipt=await json(base+'reviews/'+filename);
+   if(receipt.extraLiteraryPolish===true){
+    const baseline=await json(base+'literary-baseline-20261121/'+filename);
+    assert.deepEqual(edit.after,baseline.find(d=>d[0]===record.movingLine&&d[1]===month.order));
+    const checked=await inspectContactLiteraryBatch({root,primaryId:record.primaryId,drafts,authorReview:receipt});
+    assert.equal(checked?.bindings.length,30);
+   }else{
+    assert.deepEqual(edit.after,currentDraft);
+   }
    assert.equal(digest(JSON.stringify(edit.after)),edit.contentSha256);
    assert.deepEqual(edit.after[10],edit.before[10]);
-   assert.equal(row.copy.long.ending,edit.after[7]);
+   assert.equal(row.copy.long.ending,currentDraft[7]);
    if(record.primaryId===43){
     assert.equal(row.timingSlots.length,0);
     assert.ok(row.timingOmission?.reason);

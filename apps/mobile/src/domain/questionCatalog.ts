@@ -89,6 +89,7 @@ interface ProductQuestion {
   referenceParagraphs?: string[];
   guidanceParagraphs?: string[];
   manuscriptIndexPath?: string;
+  monthlySourcePath?: string;
   archived?: boolean;
 }
 interface ProductFile {
@@ -139,7 +140,7 @@ function toQuestion(q: ProductQuestion): CatalogQuestion {
     source_section_ids: q.sourceSections.map((s) => s.sectionId),
     practical_advice: [...q.practicalAdvice],
     paragraphs: [...(q.referenceParagraphs ?? q.guidanceParagraphs ?? [])],
-    authored: q.mode === 'narrative' && !!q.manuscriptIndexPath,
+    authored: q.mode === 'narrative' && !!(q.manuscriptIndexPath || q.monthlySourcePath),
     enabled: !q.archived,
     ...(conditions ? { conditions } : {}),
   };
@@ -176,6 +177,8 @@ export function entryQuestion(s: { id: string; label: string }, all: CatalogQues
 
 /** The catalog's fixed questions, by id (older records were cast for these). */
 const MEMBERS = new Map<string, { q: CatalogQuestion; domain: DomainId; entry: string }>();
+/** An entry that now offers several questions, as it was asked before (older records keep its id). */
+const ENTRIES = new Map<string, { q: CatalogQuestion; domain: DomainId; entry: string }>();
 
 export const DOMAINS: readonly CatalogDomain[] = file.categories.map((c) => ({
   domain_id: c.id as DomainId,
@@ -184,11 +187,14 @@ export const DOMAINS: readonly CatalogDomain[] = file.categories.map((c) => ({
   subtypes: c.subcategories.map((s) => {
     const members = s.questions.map(toQuestion);
     for (const q of members) MEMBERS.set(q.question_id, { q, domain: c.id as DomainId, entry: s.id });
+    const written = members.filter((q) => q.enabled && q.authored);
+    if (written.length > 1) ENTRIES.set(s.id, { q: entryQuestion(s, members), domain: c.id as DomainId, entry: s.id });
     return {
       subtype_id: s.id,
       label: { zh: s.label, en: names.subcategories[s.id] ?? s.label },
       ...(names.safety[s.id] ? { safety: names.safety[s.id] } : {}),
-      questions: [entryQuestion(s, members)],
+      // An entry with several written questions (近期财运: 财运怎么样、有没有进账) offers each of them.
+      questions: written.length > 1 ? written : [entryQuestion(s, members)],
     };
   }),
 }));
@@ -218,7 +224,8 @@ export const catalogQuestions = () => [...byMember.values()];
  * An entry, or one of the catalog's fixed questions (records cast before entries). Ids from
  * before the formal catalog are not looked up here.
  */
-export const questionById = (id: string | null | undefined) => (id ? byQuestion.get(id) ?? byMember.get(id === 'search.direction' ? 'search.direction.symbolism' : id) ?? null : null);
+const byEntry = new Map([...ENTRIES].map(([id, m]) => [id, { ...m.q, domain_id: m.domain, subtype_id: m.entry } as ResolvedQuestion]));
+export const questionById = (id: string | null | undefined) => (id ? byQuestion.get(id) ?? byMember.get(id === 'search.direction' ? 'search.direction.symbolism' : id) ?? byEntry.get(id) ?? null : null);
 export const subtypeById = (id: string | null | undefined) => (id ? bySubtype.get(id) ?? null : null);
 
 /** Older records used other ids for three of the six domains. */

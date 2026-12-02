@@ -1,5 +1,7 @@
 # 问卦 Wengua — 手机应用
 
+> 2026-11-14 起 `src/ui/paper.ts` 的 `PAPER = true`：全应用是宣纸风格，没有三维殿堂、彩绘场景和三清像；保留摇签筒、落签、卦爻在纸上逐笔写出。下文关于殿堂、三清、石案的描述是 `PAPER = false` 时的旧版。
+
 第一视角道观起卦应用：入观 → 恭诣三清、坐到石案前 → 祖师赐卦，石桌显出本卦、互卦、变卦。排盘、体用、互变、月令、旬空与经文全部来自仓库根目录的知识模块（`src/index.js`、`data/`），应用不复制任何排盘算法。
 
 ## 运行
@@ -24,11 +26,11 @@ npm run cap:android   # 用 Android Studio 打开，连接设备或模拟器运�
 npm run cap:ios       # 仅 macOS：先 `cd ios/App && pod install`，再用 Xcode 运行
 ```
 
-- `appId` 目前是占位 `app.wengua.meihua`，**第一次上架前必须确定**，上架后不可再改。
+- `appId` 于 2026-11-28 定为 `com.wengualabs.wengua`（与公司域名 wengualabs.com 对应），第一次上传后不可再改。
 - 未签名、未上架。iOS 需要 Apple 开发者账号与 Mac/Xcode；Android 发布需要签名密钥。
 - Android 当前 target SDK 35。Google Play 对新 target SDK 的要求每年提高；升级到 Capacitor 8（需 Node 22）即可跟进，命令 `npx cap migrate`。
 - 应期提醒用 `@capacitor/local-notifications`：装好后需 `npm run cap:sync` 把插件同步进原生工程。Android 13+ 与 iOS 第一次打开提醒时由系统询问通知权限；提醒在应期最后一天晚上 8 点、不需精确闹钟权限，文字不写所问之事（锁屏可见）。真机尚未验证。
-- 图标/启动屏：`resources/icon.svg`、`resources/splash.svg` 为占位图。导出 1024px PNG 后可用 `npx @capacitor/assets generate` 生成各尺寸。
+- 图标/启动屏（2026-12-01）：用 Wengua Labs 标志（门中兑卦，见仓库根目录 `brand/README.md`）。`python scripts/build-app-icon.py` 一次写出 iOS 图标与启动图、Android 启动器图标、网页 `public/icon.png`/`icon.svg` 和官网 `site/public/icon.png`；启动页上的同一标志是 `src/ui/BrandMark.tsx`。
 
 ## 画面构成与流程（全部代码生成）
 

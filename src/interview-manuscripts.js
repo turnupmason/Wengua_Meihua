@@ -280,11 +280,13 @@ export function createInterviewManuscriptRepository({library,readJSON,includeHis
    : (hasTiming ? (profile===JOB_CHANGE_PROFILE||profile===JOB_CHANGE_V3_PROFILE ? '传统推算的参考窗口，适用于换职已进入近期办理阶段。' : REFERENCE_WINDOW_NOTE) : NO_WINDOW_NOTE);
   const c=row.copy.long;
   const payRange=row.decision.pay?.range;
-  const stages=['开局：'+c.opening,'过程：'+c.process,'结局：'+c.ending+(payRange?' '+payRange:'')];
-  const summary='总断：'+c.summary;
+  // 逐月长稿（monthly-preview，scripts/apply-monthly-readings.mjs）按自然段写，不分开局、过程、结局、总断。
+  const monthly=Array.isArray(c.paragraphs);
+  const stages=monthly?[...c.paragraphs]:['开局：'+c.opening,'过程：'+c.process,'结局：'+c.ending+(payRange?' '+payRange:'')];
+  const summary=monthly?null:'总断：'+c.summary;
   const phaseNotes=isPromotion&&!hasTiming?actualSlots.map(slot=>slot.text):[];
   const timingBody=hasTiming?row.timingSlots.map(s=>s.token):phaseNotes;
-  const paragraphs=[...stages,'应期：'+[timingNote,...timingBody].join('\n'),summary];
+  const paragraphs=[...stages,'应期：'+[timingNote,...timingBody].join('\n'),...(summary?[summary]:[])];
   const allSlots=hasTiming?[...row.timingSlots,...row.voidTimingSlots]:[];
   const dates=hasTiming?resolveManuscriptDates({paragraphs,dateSlots:allSlots,reading,castingDate:options.castingDate,viewDate:options.viewDate,timingScale:options.timingScale,timingContext:options.timingContext}):
    {status:'resolved',paragraphs,dateMatches:[],castingDate:reading.castingDate,dayGanzhi:reading.dayGanzhi};
@@ -296,7 +298,7 @@ export function createInterviewManuscriptRepository({library,readJSON,includeHis
   })};
   const timingSection={title:'应期参考',referenceNote:timingNote,castingDate:reading.castingDate,
    windows:dateResolution.dateMatches,...(phaseNotes.length?{phaseNotes}:{})};
-  const narrativeParagraphs=[...stages,summary];
+  const narrativeParagraphs=[...stages,...(summary?[summary]:[])];
   const labels={body:'原体',use:'本用',body_mutual:'体互',use_mutual:'用互',changed_use:'变用',body_inherited:'变卦沿用原体'};
   const detailLines=row.decision.sourceEvidence?[
    `本互变：${Object.values(reading.stages).map(stage=>stage.name).join(' → ')}，本卦${reading.selectedMovingLine.label}动。`,
