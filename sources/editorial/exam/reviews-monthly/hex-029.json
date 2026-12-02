@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 12,
+  "wholeArticlesRead": 24,
   "authorshipScope": {
-    "currentReadback": "初六十二个月的题名、简断、正文、专业说明与应期逐篇核读。"
+    "currentReadback": "初六、九二合计24篇。九二十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 12,
+    "wholeArticlesRead": 24,
     "editor": "/root/guan_second",
-    "sourceSha256": "9792d8a92e025d11a4a30c8ec9ce69454d823349b2c7629c10c0789edd2b245e",
+    "sourceSha256": "f4fd8845539443a1a91fb0f5235dbe9cbe3fb4cd6dbb8e3ed84b6fe21a4004b6",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-029.json",
-    "scope": "坎为水初六十二个月独立读回。"
+    "scope": "九二新增十二篇独立核读。原12篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -39,6 +39,26 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "682、688、792、798 行，旁卦制克体稍解、衰旺、并见生克与变生体"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03坎.txt",
+      "scope": "51–53 行，王弼处中有险、初三相得及孔疏小得"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "438–440 行，九二刚中小自济、未出中"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "216 行，重险未能自出而刚得中可求小得"
+    },
+    {
+      "path": "sources/editorial/exam/hex-029.json",
+      "scope": "九二原五候与原取期位置"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "682、688、792、798、804 行，受制稍解、衰旺、末变克体"
     }
   ],
   "findings": [
@@ -60,6 +80,25 @@
         "29/1/丑"
       ],
       "finding": "初六动在下，原体上坎水。初下坎与之比和，体互上艮土克原坎，用互下震木受坎所生，震又牵制上艮。下坎变下兑，成水泽节，兑金来生原坎。春水休、艮死、震旺、兑囚，制轻而耗实；夏水囚、艮相、震休、兑死，克有分量与生薄，中间艮又被木牵制；秋水相、艮休、震死、兑旺，前中制耗轻，末得到旺金之生；冬水旺，艮囚、震相、兑休，能担但中段真要出力；季土水死、艮旺、震囚、兑相，旺艮有牵制所以稍缓，仍照旺气，末相金生体。五候全保原能过。春冬取下震寅卯日参耗，夏和季土取上艮辰戌丑未参克，秋取末下兑申酉参生扶。撤原断中预设的卷面、题目和返工，季土另注明《体用》的克体遇克稍解，没把旺艮改弱。原判与取期性质不变。"
+    },
+    {
+      "id": "hex-029-line-2-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "29/2/寅",
+        "29/2/卯",
+        "29/2/辰",
+        "29/2/巳",
+        "29/2/午",
+        "29/2/未",
+        "29/2/申",
+        "29/2/酉",
+        "29/2/戌",
+        "29/2/亥",
+        "29/2/子",
+        "29/2/丑"
+      ],
+      "finding": "九二动在下卦，原上坎为体。初下坎同水比和，中间体互上艮土克、水生用互下震而耗，震亦有牵制艮、坤土关系，只稍缓受制。原下坎变下坤，成水地比，末下坤土亦克原体，通盘无生。春坎休、艮坤死、震旺，制轻而耗实；夏坎囚、土相、震休，克较实；秋坎相、土休、震死，克耗较轻；冬坎旺、土囚、震相，克轻而中段用力实；季土坎死、艮坤旺、震囚，两土来克有实制。五候均保原判过不了。春冬取下震寅卯日参中间耗力，夏秋季土取变用下坤辰戌丑未日参末段所受。不把日期作考试或成绩日期。专业说明删去分数边缘、实际用时等设定，两土虽受震略制仍照原月令。原断与应期不改。"
     }
   ],
   "lineReviews": [
@@ -68,6 +107,14 @@
       "text": "习坎，入于坎窞，凶。",
       "image": "习坎入坎，失道凶也。",
       "reading": "王弼说最处坎底，在重险之中复入坎窞，行险不得自济、上无应援；孔颖达申失道之义。程颐以阴柔居坎险下且无援，训窞为坎中的陷处；朱熹取阴柔居重险之下而陷愈深。以爻之初处与全盘相参，借为怎样辨明所求、动用真实所学，在全盘有艮来克并有兑来生的情况下，不能由一字凶替代五气原判。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 2,
+      "text": "坎有险，求小得。",
+      "image": "求小得，未出中也。",
+      "reading": "王弼说九二履失其位，上无应援，仍在坎中；以阳居中，又与初、三相得，可求小得。孔疏强调初三柔弱，不是大援。程颐讲阳刚而中，可以小自济，还在险中，刚可自卫而中使行动不失宜。朱熹以处重险未能自出与刚而得中分说有险、求小得。借来断考试，有所学能用照实认可，能否合格仍按通盘体用。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -92,10 +139,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写与全文核读，处理退修后对照终稿。"
+    },
+    {
+      "movingLine": 2,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-02T19:04:14.861Z",
-  "sourceSha256": "9792d8a92e025d11a4a30c8ec9ce69454d823349b2c7629c10c0789edd2b245e",
+  "reviewedAt": "2026-12-02T19:18:28.876Z",
+  "sourceSha256": "f4fd8845539443a1a91fb0f5235dbe9cbe3fb4cd6dbb8e3ed84b6fe21a4004b6",
   "articleReviews": [
     {
       "key": "29/1/寅",
@@ -156,18 +223,78 @@
       "key": "29/1/丑",
       "articleSha256": "f644d2ca5a2bc3c8588f8c816bf015b59e1c2d77cad81da11e44c33a696ef7e8",
       "finding": "水死土旺，艮受囚震制而略缓，末兑相生。朱熹重险最下，不另加进退情事。艮土日。"
+    },
+    {
+      "key": "29/2/寅",
+      "articleSha256": "3fb7ff2b28b5acecf59081ec4d29b885936783cc0e6a143609a6249bc31539c3",
+      "finding": "寅水休而本用同气，死艮、死坤来克轻，旺震还要原坎出力。王孔从初三来附辨小得限度。"
+    },
+    {
+      "key": "29/2/卯",
+      "articleSha256": "e680d99c3fd983da11b1986ffc796dc5e7cac3077eb61cd99912ae1845cf1a5d",
+      "finding": "小象未出中直接说小得不等脱险，卯的旺震所耗另从两死土轻克区分。木日只取中段。"
+    },
+    {
+      "key": "29/2/辰",
+      "articleSha256": "e66a5ce10b6bfcc4be712caf4075c8a4a2b0f9e01d38b81bfa2f44e71f31e656",
+      "finding": "辰令原坎死，对中艮及末下坤皆旺。程传刚中小自济，艮与坤虽有震牵制仍旺，按末坤土日。"
+    },
+    {
+      "key": "29/2/巳",
+      "articleSha256": "a722386027e31346cba28c11551a916733b373ecf830f7f354dbaeaea9dd7855",
+      "finding": "由末水地比下坤相土克囚坎落笔。两互中震休而艮相，旁制只稍缓，朱氏刚得中借实际会用。"
+    },
+    {
+      "key": "29/2/午",
+      "articleSha256": "e8d8cc7c905bae55a1de612cbf58e20bacf167fa74aac814916a35de4dbf049e",
+      "finding": "午火是月令，变为下坤仍是相土。初同水弱，原坎生震以及所受土制各算，按末坤参应。"
+    },
+    {
+      "key": "29/2/未",
+      "articleSha256": "d1784377f0b7480ee1c08c118c4748e62530eb75994e431e7fb640cd1a3e6a09",
+      "finding": "起段同水都死，未令上艮与末坤旺。下震囚木仅稍制土，孔疏所得有限。末坤土日。"
+    },
+    {
+      "key": "29/2/申",
+      "articleSha256": "dc6390bc1c27c4eee03805ba14d4e65e1062e32c4592b1bd15560d2b2cb109ca",
+      "finding": "相坎尚可用，休艮、休坤来克偏轻，死震耗力薄，终段无生。王注阳居失位与得中并存。"
+    },
+    {
+      "key": "29/2/酉",
+      "articleSha256": "e5b6d89121c97be04a3fc56a6140ad66c870382439a816c88bb93d109a02420e",
+      "finding": "小象未出中与朱注刚而得中、可小得分见。秋气较轻，变用仍克体，四土日仅参末下坤。"
+    },
+    {
+      "key": "29/2/戌",
+      "articleSha256": "a67bbf68c24c9a2a9429fb2fed1a5af8f9a0142b5d3d09987c8e0bdd90fe7d04",
+      "finding": "戌月两旺土受牵制不改旺，原坎死，节于本事已有本领不能撑整场。程颐小自济。"
+    },
+    {
+      "key": "29/2/亥",
+      "articleSha256": "7b2ea5a1c5a30ac512efb9dff335f1705d5d31c5c16a47aef69c24055b9bf3bc",
+      "finding": "冬本坎与初下坎皆旺，艮与末坤囚而克轻，原坎生相震所耗实。同气与出力不抵销。"
+    },
+    {
+      "key": "29/2/子",
+      "articleSha256": "6b5959114e51a389f5eea852bbe5157b36da38da3f514ebc61af63e1e0173110",
+      "finding": "子令两坎旺，原体可承轻克，中段需给相震力，收束仍克且无生。下震木日，古义小得。"
+    },
+    {
+      "key": "29/2/丑",
+      "articleSha256": "7a1a425618587b62572b35231282a119615451c197c3775fcedfcbacfe2796bf",
+      "finding": "先从末所遇坤土当旺看，初下坎同气与外来生不同。王注上无应却初三相得，小得。"
     }
   ],
   "checks": {
-    "scope": "坎为水初六十二个月",
-    "chartComparisons": 324,
+    "scope": "坎为水已发布24篇",
+    "chartComparisons": 648,
     "chartMismatches": 0,
-    "dateCases": 24,
+    "dateCases": 48,
     "bodyHanRange": [
-      455,
+      454,
       494
     ],
-    "scenarioScanArticles": 12,
+    "scenarioScanArticles": 24,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
