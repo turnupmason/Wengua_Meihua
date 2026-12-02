@@ -4,7 +4,7 @@
  "editor": "claude-opus-5-5",
  "reviewedAt": "2026-11-22T04:29:16.240Z",
  "wholeArticlesRead": 72,
- "sourceSha256": "c49c66643ae192e11f39cd5745460abb046f02b43bf5e63f168caab079ca5f9a",
+ "sourceSha256": "596365188a185ed85a90938fa9b2bdcc62d863c6d35bd3b0cadc09a96db5260c",
  "reviewerIsHuman": false,
  "userIndividuallyAccepted": false,
  "status": "partially-reviewed",
@@ -369,6 +369,57 @@
      "field": "第2段",
      "before": "克虽减，落在死地上仍是重的。",
      "after": "克虽减了，你在死地，承得仍吃力。"
+    }
+   ]
+  },
+  {
+   "id": "S020-RA01",
+   "status": "fixed",
+   "keys": [
+    "20/1/卯",
+    "20/2/卯",
+    "20/3/卯"
+   ],
+   "finding": "2026-12-01 修订人（Opus）：rule-audit「成之迟写成不迟」3 处。卯月体巽木旺而克诸处死土，引《婚姻占》「体克用，可成但成之迟」后原写「迟得不明显」，与所引之句相背：20/1/卯 第3段「卯月土死，三处都无气，迟得不明显」改「每一处都制之不难，只是仍迟」；20/2/卯 第4段「卯月三处土都死，迟得不明显」改「迟得有限」；20/3/卯 第3段「单看一处，迟得不明显」改「单看一处，制之不难，只是仍迟」。先跑 indirect-audit --table 核盘面，整篇读后逐句手改并读回；结论（judgment）、取期不动；rule-audit 0、monthly-gate 通过。",
+   "changes": [
+    {
+     "key": "20/1/卯",
+     "field": "第3段",
+     "before": "卯月土死，三处都无气，迟得不明显。",
+     "after": "卯月土死，三处都无气，每一处都制之不难，只是仍迟。"
+    },
+    {
+     "key": "20/2/卯",
+     "field": "第4段",
+     "before": "卯月三处土都死，迟得不明显。",
+     "after": "卯月三处土都死，迟得有限。"
+    },
+    {
+     "key": "20/3/卯",
+     "field": "第3段",
+     "before": "卯月四处土都死，单看一处，迟得不明显；",
+     "after": "卯月四处土都死，单看一处，制之不难，只是仍迟；"
+    }
+   ]
+  },
+  {
+   "id": "S020-J02",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "20/2/亥",
+    "20/2/子"
+   ],
+   "finding": "2026-11-20 协调者：规则审计第9栏：受制生体不称仍有分量，本卦 2 篇的专业说明照新第 9 栏同步，失效的 judgmentCorrection 一并去掉；标题、简断、正文、取期一字未动，结论不变。"
+  },
+  {
+   "id": "S020-RA02",
+   "status": "fixed",
+   "category": "rule-audit",
+   "note": "用党多之盘不说体势未被压下（协调者改）",
+   "changes": [
+    {
+     "before": "与你同气，你这一边的力量没有被压下去",
+     "after": "与你同气，可作依靠，体势仍按衰论"
     }
    ]
   }

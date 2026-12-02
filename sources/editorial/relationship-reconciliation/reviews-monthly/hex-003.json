@@ -4,7 +4,7 @@
  "editor": "claude-opus-5-5",
  "reviewedAt": "2026-11-22T13:04:37.050Z",
  "wholeArticlesRead": 72,
- "sourceSha256": "1adf86ee9f9ea80fb5bc651d73d5b691f7e5eec615c2f1e2967ea00df7b9ba34",
+ "sourceSha256": "1aa1f9b43d2cdd8a51f20ac1b33d2abb770dd0f7b75276ec91109332dd4b5b6e",
  "reviewerIsHuman": false,
  "userIndividuallyAccepted": false,
  "status": "partially-reviewed",
@@ -472,6 +472,22 @@
      "field": "第1段",
      "before": "酉月里你自身无气，却有一份实在的扶持，路上没有一处克你；可「乘马班如，泣血涟如」落在这件事的结局上。",
      "after": "酉月里你自身无气，却有一份扶持，打了折扣还在，路上没有一处克你；可「乘马班如，泣血涟如」落在这件事的结局上。"
+    }
+   ]
+  },
+  {
+   "id": "S003-RA01",
+   "status": "fixed",
+   "keys": [
+    "3/6/午"
+   ],
+   "finding": "2026-12-01 修订人（Opus）：rule-audit「受制之卦说过头」1 处。午月坎水本身处囚、受两处相土所制，一层作用只减一截，原写「被截去大半」说过头，改为「减了一截，本就不厚，你接得也吃力」。先跑 indirect-audit --table 核盘面，整篇读后逐句手改并读回；结论（judgment）、取期不动；rule-audit 0、monthly-gate 通过。",
+   "changes": [
+    {
+     "key": "3/6/午",
+     "field": "第2段",
+     "before": "可午月水处囚，又被两处相土压着，扶你的那一份被截去大半。",
+     "after": "可午月水处囚，又被两处相土压着，扶你的那一份减了一截，本就不厚，你接得也吃力。"
     }
    ]
   }
