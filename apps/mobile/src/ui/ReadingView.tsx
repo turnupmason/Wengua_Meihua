@@ -392,7 +392,7 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
                 const [label, text] = labelled(para);
                 // The plain judgment first, the terms it rests on after (ui/plainFirst: order only).
                 // 结局 reads its outcome first, like the parts before it.
-                const { plain, basis } = plainFirst(text, { verdictFirst: /结局/.test(label ?? '') });
+                const { plain, basis } = label ? plainFirst(text, { verdictFirst: /结局/.test(label) }) : { plain: text, basis: null };
                 return (
                   <div key={para} className="script-part">
                     {label && <h3 lang="zh">{label}</h3>}

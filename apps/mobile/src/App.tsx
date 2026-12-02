@@ -50,7 +50,7 @@ import { LibraryScreen } from './ui/LibraryScreen';
 import { HistoryScreen } from './ui/HistoryScreen';
 import { DebugScreen, type ManualCast } from './ui/DebugScreen';
 import { ReferenceSheet } from './ui/ReferenceSheet';
-import { WebWelcome, initialWelcome, type WelcomePage } from './ui/WebWelcome';
+import { WebWelcome, initialWelcome, onWeb, type WelcomePage } from './ui/WebWelcome';
 
 type Screen = 'temple' | 'library' | 'history' | 'debug';
 
@@ -94,6 +94,11 @@ export function App() {
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  // 网页版 (2026-12-02, the user's direction): no beginner tips in the browser. The homepage already
+  // explains the steps, and the tips sat over the controls on a phone.
+  useEffect(() => {
+    if (onWeb()) coach.skipAll();
   }, []);
   // The name in the app's top bar (web only) leads back to the homepage.
   useEffect(() => {

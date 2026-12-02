@@ -547,3 +547,8 @@ body.paper a.dark-brand { text-decoration: none; color: inherit; }
 body.paper .dark-emblem i.yin { background: linear-gradient(90deg, var(--jin) 0 43%, transparent 43% 57%, var(--jin) 57%); }
 body.paper .dark-emblem i.mv { background: #b5523f; }
 body.paper .dark-emblem i.yin.mv { background: linear-gradient(90deg, #b5523f 0 43%, transparent 43% 57%, #b5523f 57%); }
+/* 逐月断语 (2026-12-02): paragraphs without a 开局 / 过程 label run the full width. */
+body.paper .jian-part.is-plain { display: block; padding: 8px 0; }
+body.paper .jian-part.is-plain p { font: 16.5px/1.95 var(--sans); }
+body.paper .dark-home { margin: 6px 14px 0 auto; font: 14px var(--sans); color: var(--ya-2); text-decoration: none; white-space: nowrap; }
+body.paper .dark-home:hover { color: var(--jin); }

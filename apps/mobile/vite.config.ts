@@ -15,6 +15,15 @@ const repoRoot = resolve(here, '../..');
 function readingApi(mode: string): Plugin {
   const env = loadEnv(mode, here, 'VITE_');
   const readJSON = async (path: string) => {
+    // Layout checks only: WENGUA_DEV_OVERLAY=<dir> reads the monthly overlay (scripts/apply-monthly-readings.mjs --out <dir>) first.
+    const overlay = process.env.WENGUA_DEV_OVERLAY;
+    if (overlay && path.startsWith('data/authored-readings/')) {
+      const alt = resolve(overlay, path.slice('data/authored-readings/'.length));
+      if (alt.startsWith(resolve(overlay) + sep)) {
+        const text = await readFile(alt, 'utf8').catch(() => null);
+        if (text) return JSON.parse(text);
+      }
+    }
     const full = resolve(repoRoot, path);
     if (!/^(data|sources)\/[A-Za-z0-9/_.-]+\.json$/.test(path) || !full.startsWith(repoRoot + sep)) throw new Error('bad path');
     return JSON.parse(await readFile(full, 'utf8'));
@@ -25,7 +34,16 @@ function readingApi(mode: string): Plugin {
       server.middlewares.use('/api/reading', async (req, res) => {
         const chunks: Buffer[] = [];
         for await (const c of req) chunks.push(c as Buffer);
-        const { handleReadingRequest } = (await server.ssrLoadModule('/server/reading.ts')) as typeof import('./server/reading');
+        const { handleReadingRequest, answerReading } = (await server.ssrLoadModule('/server/reading.ts')) as typeof import('./server/reading');
+        // Layout checks only (never in a build): WENGUA_DEV_READINGS=full answers every lookup in full
+        // from this checkout, with no account or membership check.
+        if (process.env.WENGUA_DEV_READINGS === 'full') {
+          const fake = await answerReading(JSON.parse(Buffer.concat(chunks).toString('utf8')), { readJSON, access: async () => ({ access: 'full', reason: 'member' }) as never });
+          res.statusCode = fake.status;
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.end(JSON.stringify(fake.body));
+          return;
+        }
         const answer = await handleReadingRequest(
           { method: req.method ?? 'GET', authorization: (req.headers.authorization as string | undefined) ?? null, json: async () => JSON.parse(Buffer.concat(chunks).toString('utf8')) },
           { supabaseUrl: env.VITE_SUPABASE_URL ?? '', supabaseAnonKey: env.VITE_SUPABASE_ANON_KEY ?? '', readJSON },
