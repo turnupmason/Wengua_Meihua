@@ -2,16 +2,18 @@
   "schemaVersion": "1.0.0",
   "item": "exam",
   "questionId": "career.exams.exam",
-  "batch": "exam-monthly-qian-old-copy-rewrite-20261202",
+  "batch": "exam-monthly-preview-1956-20261202",
   "publicationDate": "2026-12-02",
   "publicationTimeZone": "America/New_York",
   "scope": "copy-preview-only",
-  "uploadedArticles": 1944,
-  "newArticlesSincePrevious": 0,
-  "newHexagrams": [],
+  "uploadedArticles": 1956,
+  "newArticlesSincePrevious": 12,
+  "newHexagrams": [
+    28
+  ],
   "fullTarget": 4608,
-  "remainingArticles": 2664,
-  "authorWholeArticleReadback": 1944,
+  "remainingArticles": 2652,
+  "authorWholeArticleReadback": 1956,
   "hexagrams": [
     {
       "primaryId": 1,
@@ -400,6 +402,22 @@
         "favourable": 14,
         "difficult": 58
       }
+    },
+    {
+      "primaryId": 28,
+      "name": "泽风大过",
+      "articles": 12,
+      "fullArticleReadback": 12,
+      "sourcePath": "sources/editorial/exam/monthly/hex-028.json",
+      "sourceSha256": "2ce9cad947c1ebee59c0bf0cd194d24260386f847ed84076c01583e30de8b4e1",
+      "receiptPath": "sources/editorial/exam/reviews-monthly/hex-028.json",
+      "secondReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-028.json",
+      "independentFullArticleReadback": 12,
+      "readingPath": "docs/exam/monthly-preview/hex-028.md",
+      "outcomes": {
+        "favourable": 6,
+        "difficult": 6
+      }
     }
   ],
   "checks": {
@@ -414,22 +432,22 @@
       62,
       112
     ],
-    "independentChartComparisons": 52488,
+    "independentChartComparisons": 52812,
     "independentChartMismatches": 0,
-    "dateCases": 3888,
-    "judgmentCorrectionArticles": 1306,
+    "dateCases": 3912,
+    "judgmentCorrectionArticles": 1318,
     "machineReport": "docs/review/EXAM_MONTHLY_CHECKS.json"
   },
   "ruleFindingStatuses": {
     "open-priority": 75,
     "corrected-unsupported-scenes": 4,
-    "interpreted-with-limits": 118,
+    "interpreted-with-limits": 119,
     "open-interpretation": 29,
     "open": 1,
     "corrected-editorial-language": 9
   },
   "styleReference": "origin/editorial/interview-preview-216-20261118 docs/interview-pass/monthly-preview（用户批准的写作手法，2026-11-19）",
-  "independentFullCopyReview": "ai-independent-complete-for-hex-026-and-hex-027; selected historical articles in hex-001, hex-010 and hex-015 also read",
+  "independentFullCopyReview": "verified independence scopes are tracked by hexagram in the monthly report; older articles outside those scopes are awaiting independent readback",
   "classicalInterpretationReview": "partially-reviewed; see per-hexagram findings",
   "userPerArticleAcceptance": false,
   "runtimeChanged": false,
@@ -1150,24 +1168,31 @@
   },
   "nextExpectedKey": {
     "primaryId": 28,
-    "movingLine": 1,
+    "movingLine": 2,
     "monthBranch": "寅"
   },
-  "partiallyPublishedHexagrams": [],
-  "independentWholeArticleReadback": 183,
-  "revisedArticlesSincePrevious": 12,
-  "recentRevisedKeys": [
-    "1/3/寅",
-    "1/3/卯",
-    "1/3/辰",
-    "1/3/巳",
-    "1/3/午",
-    "1/3/未",
-    "1/3/申",
-    "1/3/酉",
-    "1/3/戌",
-    "1/3/亥",
-    "1/3/子",
-    "1/3/丑"
-  ]
+  "partiallyPublishedHexagrams": [
+    {
+      "primaryId": 28,
+      "name": "泽风大过",
+      "articles": 12,
+      "fullArticleReadback": 12,
+      "sourcePath": "sources/editorial/exam/monthly/hex-028.json",
+      "sourceSha256": "2ce9cad947c1ebee59c0bf0cd194d24260386f847ed84076c01583e30de8b4e1",
+      "receiptPath": "sources/editorial/exam/reviews-monthly/hex-028.json",
+      "secondReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-028.json",
+      "independentFullArticleReadback": 12,
+      "readingPath": "docs/exam/monthly-preview/hex-028.md",
+      "outcomes": {
+        "favourable": 6,
+        "difficult": 6
+      },
+      "completedMovingLines": [
+        1
+      ]
+    }
+  ],
+  "independentWholeArticleReadback": 195,
+  "revisedArticlesSincePrevious": 0,
+  "recentRevisedKeys": []
 }
