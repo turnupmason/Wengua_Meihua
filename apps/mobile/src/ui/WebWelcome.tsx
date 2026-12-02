@@ -417,7 +417,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
               <h2 className="sec">免费起卦，按需解锁</h2>
               <div className="ww-plans">
                 <div className="ww-plan"><h3>免费</h3><p className="p">$0</p><ul><li>每天一卦</li><li>看简断</li><li>问事录、卦册、藏经阁</li></ul></div>
-                <div className="ww-plan hl"><h3>会员</h3><p className="p">$9.99<small> / 月</small></p><ul><li>每天三卦</li><li>断语全文与应期日期</li><li>年付 $69.99</li></ul></div>
+                <div className="ww-plan hl"><h3>会员</h3><p className="p">$69.99<small> / 年</small></p><ul><li>每天三卦，断语全文与应期日期</li><li>年付含 3 天免费试用</li><li>或按月 $14.99，首月 $4.99</li></ul></div>
                 <div className="ww-plan"><h3>单次</h3><p className="p">$0.99<small> / 篇</small></p><ul><li>解锁一篇断语全文</li><li>十篇 $4.99</li><li>不用订阅</li></ul></div>
               </div>
               <p className="price-note">目前在 iPhone 的问卦 App 里购买；同一账号登录网页，也能读全文。网页付款即将开通。</p>

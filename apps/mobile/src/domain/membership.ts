@@ -20,7 +20,7 @@ export interface Product {
   kind: 'subscription' | 'consumable';
   /**
    * Shown until the App Store's own localized price is read (the user's launch prices,
-   * 2026-11-14; the US store first, so dollars in both languages).
+   * 2026-11-14; monthly raised to $14.99 with a $4.99 first month, yearly with a 3-day free trial, 2026-12-02; the US store first, so dollars in both languages).
    */
   price: { zh: string; en: string };
   months?: number;
@@ -29,7 +29,7 @@ export interface Product {
 }
 
 export const PRODUCTS: Record<ProductId, Product> = {
-  'wengua.member.monthly': { id: 'wengua.member.monthly', kind: 'subscription', price: { zh: '$9.99 / 月', en: '$9.99 / month' }, months: 1 },
+  'wengua.member.monthly': { id: 'wengua.member.monthly', kind: 'subscription', price: { zh: '$14.99 / 月', en: '$14.99 / month' }, months: 1 },
   'wengua.member.yearly': { id: 'wengua.member.yearly', kind: 'subscription', price: { zh: '$69.99 / 年', en: '$69.99 / year' }, months: 12 },
   'wengua.reading.single': { id: 'wengua.reading.single', kind: 'consumable', price: { zh: '$0.99', en: '$0.99' }, credits: 1 },
   'wengua.reading.pack10': { id: 'wengua.reading.pack10', kind: 'consumable', price: { zh: '$4.99', en: '$4.99' }, credits: 10 },

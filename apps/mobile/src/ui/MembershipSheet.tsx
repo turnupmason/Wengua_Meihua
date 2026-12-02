@@ -189,6 +189,7 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
                 <button type="button" className="plan" disabled={busy || !store.available} onClick={() => buy('wengua.member.monthly')}>
                   <span className="plan-name">{t.memberMonthly}</span>
                   <span className="plan-price">{price('wengua.member.monthly')}</span>
+                  <span className="plan-tag">{t.memberMonthlyIntro}</span>
                 </button>
               </div>
               <p className="member-trial">{t.memberTrial}</p>
