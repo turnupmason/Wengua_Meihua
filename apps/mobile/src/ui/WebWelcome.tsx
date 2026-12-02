@@ -392,7 +392,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
               <div className="faq">
                 <details><summary>断语是起卦时由 AI 临时生成的吗？</summary><p>不是。每一种卦象情形的断语都在上线前写成，经 AI 校验与人工审定后收录；起卦时按本卦、动爻与月令调取对应的那一篇。</p></details>
                 <details><summary>准不准？</summary><p>我们把收集到的网上公开卦例逐一与本馆断语对照，对与错都列在上方和「关于我们」里，断错的写明原因。这些是当事人自述，样本有限，不作为准确率；断语是依循传统易学的参考，不是对未来的保证。</p></details>
-                <details><summary>不注册能用吗？</summary><p>可以。点选问题即可起卦，每日一卦免费。起卦记录随账号保存；登录后购买的会员与次数也跟着账号走。</p></details>
+                <details><summary>不注册能用吗？</summary><p>可以。点选问题即可起卦，每日一卦免费。起卦记录随账号保存，换手机或在网页上用同一账号登录，问事录会自动取回。</p></details>
                 <details><summary>应期是什么？</summary><p>卦中所示事情应验的时间。断语自起卦之日推算到具体日期，并注明所应何事、或吉或凶。</p></details>
               </div>
             </div>
