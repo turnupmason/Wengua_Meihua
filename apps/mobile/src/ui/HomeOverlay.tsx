@@ -348,6 +348,20 @@ function DigitPad({ t, value, max, onChange, onDone }: { t: Strings; value: stri
   );
 }
 
+/**
+ * A question chosen on the web homepage (WebWelcome, 2026-12-02): the app opens on 确认 for it, so
+ * one click on the homepage leads straight to casting. Read once, by the first home shown after it.
+ */
+let arrivalAsk = false;
+export const askOnArrival = () => {
+  arrivalAsk = true;
+};
+const takeArrivalAsk = () => {
+  const on = arrivalAsk;
+  arrivalAsk = false;
+  return on;
+};
+
 export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error, onForm, onSettings, onEnter, onLibrary, onHistory, onTitle, onDebug, onSignOut, profileName, onMembership, memberLine, busy = false, followup = null, daily = null, me }: Props) {
   const [showSettings, setShowSettings] = useState(false);
   const [remindDenied, setRemindDenied] = useState(false);
@@ -405,7 +419,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
   // The six fields, shown until a matter is chosen (and again when the visitor wants to change it).
   const [pickOpen, setPickOpen] = useState(false);
   // On paper (2026-11-15): 首页 → 立问 (the six fields, folding) → 确认 (所问之事, 起卦方式, 时辰, 诚心起卦).
-  const [step, setStep] = useState<'home' | 'ask' | 'confirm'>('home');
+  const [step, setStep] = useState<'home' | 'ask' | 'confirm'>(() => (takeArrivalAsk() ? 'confirm' : 'home'));
   const [openDomain, setOpenDomain] = useState<string | null>(null);
   const [drawerStart, setDrawerStart] = useState<CatalogSubtype | null>(null);
   // While asking, the tab bar and the rest of the app stay out of the way (TempleView hides the bar).
