@@ -5,20 +5,20 @@
   "editor": "Codex",
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
-  "status": "partially-reviewed",
-  "wholeArticlesRead": 60,
+  "status": "author-readback-complete",
+  "wholeArticlesRead": 72,
   "authorshipScope": {
-    "currentReadback": "初九、九二、九三、六四、六五合计60篇。六五十二篇逐月读回题名、简断、正文、引文、专业说明和实际取期。",
+    "currentReadback": "初九、九二、九三、六四、六五、上九合计72篇。上九十二篇逐月读回题名、简断、正文、引文、专业说明和实际取期。",
     "previous": "初九原有首读、爻义与力道的考证仍见本回执第一个问题。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 60,
+    "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "f177d575687487a7f28ba78622da5c2bace6811d6c89017805a72d8b987a09a0",
+    "sourceSha256": "6cb5d28154c440027f254a7df1cd3594197ab52fb3d33887fe3c3af181073a60",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-026.json",
-    "scope": "六五新增十二篇独立全文核读。前48篇的意见和逐篇指纹保留，与此版同篇内容一致。"
+    "scope": "上九新增十二篇独立全文核读。前60篇的意见和逐篇指纹保留，与此版同篇内容一致。"
   },
   "sourceEvidence": [
     {
@@ -132,6 +132,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "第八节一层牵制、原五态不改；考试仅问本次能否合格"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03大畜.txt",
+      "scope": "51–53 行王注孔疏何为语辞、畜极而通"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "358–362 行程颐引胡瑗去何、天衢无碍"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "204 行何其通达、畜极而通"
+    },
+    {
+      "path": "sources/editorial/exam/hex-026.json",
+      "scope": "十二月原五气来源、上九结论和变用生体取期"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "第八节间接生克一层及五态照留"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02泰.txt",
+      "scope": "26–28 行《泰·彖传》天地交而万物通，酉篇用于借义。"
     }
   ],
   "findings": [
@@ -316,6 +340,25 @@
         "26/5/丑"
       ],
       "finding": "原体下乾，初上艮生之，内互下兑与之比和，乾金去克用互上震及末用上巽。六五变山天大畜为风天小畜，变上巽仍由原乾克，不作克乾。春原乾囚，震巽旺，制木费力，死艮仍来薄生；冬休乾、相震巽，囚艮生薄，过程亦费。夏相艮、土月旺艮、秋休艮受上震一层牵制，卦内无火续生，原月态保留，实际土生减轻。三季原判断仍能通过，秋旺乾旺兑，制死震巽较易；土月相乾、相兑制囚震巽可担。春夏冬土日是开端生扶，季土和秋取名成参考亦由初土生体，现实结果由考方。"
+    },
+    {
+      "id": "hex-026-line-6-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "26/6/寅",
+        "26/6/卯",
+        "26/6/辰",
+        "26/6/巳",
+        "26/6/午",
+        "26/6/未",
+        "26/6/申",
+        "26/6/酉",
+        "26/6/戌",
+        "26/6/亥",
+        "26/6/子",
+        "26/6/丑"
+      ],
+      "finding": "上九动上艮成上坤，为地天泰。原体仍是下乾，起上艮生乾，中体互下兑比和，乾克用互上震，末上坤再生原乾，无克原乾。土令、夏令、秋令乾受生的两段各据本、变所见土性，一层计震木牵制而不改土的时令五态，原卦与变卦不是同时并存的两份生扶。春艮坤死、乾兑囚，助薄且制旺震费力；冬艮坤囚、乾兑休、中相震，亦有耗时；夏艮坤相，乾兑死，生虽减仍有；季土艮坤旺、乾兑相，扶助实，秋休土助旺乾、旺兑可比，木弱可制。十二月均守能过。春夏冬上坤取末助土日，秋季土依原尺度取变用生体的名成参考，成绩由主办方公布。"
     }
   ],
   "lineReviews": [
@@ -358,6 +401,14 @@
       "text": "豮豕之牙，吉。",
       "image": "“六五之吉”，有庆也。",
       "reading": "王弼以豕牙比九二刚进，六五能柔制其健；孔颖达在防止牙势下释豮，兼存褚氏除牙说。程传认为牙仍在，关键是去其躁猛之势，知本得要。朱《本义》以柔得中居尊、得时可制说吉，明确本爻不称元。借义只用于备考抓住根本，不把象比作真实题情。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 6,
+      "text": "何天之衢，亨。",
+      "image": "“何天之衢”，道大行也。",
+      "reading": "王弼以何为语辞，孔颖达释畜尽而无所不通；朱《本义》保留何字，以通达豁然解释。程颐引胡瑗以何为衍字，从天路无碍讲畜极转通。旧读仍保留何，不将语辞分歧写成成败不同。上九一爻能通，以所积可用还须到实际合格作考试借义。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -462,20 +513,40 @@
       ],
       "scope": "逐篇撰写并逐字段读回，退修后复读",
       "status": "author-readback-complete"
+    },
+    {
+      "movingLine": 6,
+      "wholeArticlesRead": 12,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "scope": "逐篇撰写并逐字段读回，退修后复读",
+      "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-12-02T16:01:12.183Z",
-  "sourceSha256": "f177d575687487a7f28ba78622da5c2bace6811d6c89017805a72d8b987a09a0",
+  "reviewedAt": "2026-12-02T16:05:46.626Z",
+  "sourceSha256": "6cb5d28154c440027f254a7df1cd3594197ab52fb3d33887fe3c3af181073a60",
   "checks": {
-    "scope": "山天大畜已发布60篇",
-    "chartComparisons": 1620,
+    "scope": "山天大畜已发布72篇",
+    "chartComparisons": 1944,
     "chartMismatches": 0,
-    "dateCases": 120,
+    "dateCases": 144,
     "bodyHanRange": [
       450,
       501
     ],
-    "scenarioScanArticles": 60,
+    "scenarioScanArticles": 72,
     "scenarioScanFlags": 0
   },
   "articleReviews": [
@@ -778,6 +849,66 @@
       "key": "26/5/丑",
       "articleSha256": "289fd4fb5a3c9d41f25ddea1df21d2e237bf045123e1c815a0bb4ff11a960e73",
       "finding": "六五朱说吉不称元已对照原注。丑相乾收旺艮略减后的真生，有相兑比，弱震弱巽皆归乾制。"
+    },
+    {
+      "key": "26/6/寅",
+      "articleSha256": "1798c9659c522f9333b7934646769801e379c44865abf48f298393b78c9c5a42",
+      "finding": "王注以何为语辞、畜极得通。寅为原乾囚、艮坤死、兑囚，中乾制旺震要用工，末坤实生，土候看收尾。"
+    },
+    {
+      "key": "26/6/卯",
+      "articleSha256": "cd7d0dfb7f6e3e012f489b58836a7a4fc1dfb24e4bb34d42db992aed7027f5c4",
+      "finding": "孔疏畜极无所不通。卯之乾克旺震与盘上无克乾清楚分列，初艮薄生、同兑、末坤再生各依时段。"
+    },
+    {
+      "key": "26/6/辰",
+      "articleSha256": "2101c33f3a0e2e883910d9aaf896b92057fcde9e6f8fdf1f369b010f6f491eb3",
+      "finding": "程颐引胡瑗的去何说与王本语辞并核，未改爻辞。旺艮、旺坤受囚震一层牵制仍生相乾，名成参末坤。"
+    },
+    {
+      "key": "26/6/巳",
+      "articleSha256": "0bf9f29bf1d1890a6ff5012f0e4d664a60387713a94b680e6750a6859c12db1c",
+      "finding": "朱《本义》何其通达豁然。巳相艮、相坤各因休震一层制而生力薄，仍生死乾，土候参尾助。"
+    },
+    {
+      "key": "26/6/午",
+      "articleSha256": "aefcad0fe89bae46ed6e3fec844d98596021b468ed23d764648a6c0cff686651",
+      "finding": "以末段需要能用的生扶开篇。午死乾有同类及两段薄生，无克原体，原乾制休震之用工照说。"
+    },
+    {
+      "key": "26/6/未",
+      "articleSha256": "28772f7caef6ed8d26097edcbeb8d247e90259af00e82086723e8e8be04ddec2",
+      "finding": "未土月起旺艮、末旺坤，两处可生原乾，互兑同相而比都核；囚震制土只按一层，末坤取土日。"
+    },
+    {
+      "key": "26/6/申",
+      "articleSha256": "211abd5d5a70af2718a80c1dba8f53c17f570e32c5087c38ff5eb1b4e2206ad2",
+      "finding": "从《求名占》取最后一处生体解释土候，秋旺乾旺兑、休艮休坤、死震弱克土，不能把两段生扶混作同一段。"
+    },
+    {
+      "key": "26/6/酉",
+      "articleSha256": "686d8c6378af198c83b770624f4ba29923fc3b9a91a5e5b0b49dbccaada9d1f3",
+      "finding": "增核《周易正义·泰》26–28 行天地气交与万物通。借到考试的好处仍从坤土生下乾，不预设现实情节。"
+    },
+    {
+      "key": "26/6/戌",
+      "articleSha256": "739b23c49b56cc21c4f750be85436d9e5ee99739752c949db99521c238e73d7b",
+      "finding": "从程传释天路之通写实际运用，戌旺土实生相乾，中震所牵与乾可制一并留，取末坤作名成参考。"
+    },
+    {
+      "key": "26/6/亥",
+      "articleSha256": "9e9959552128856a98f2449044139b5e8bd08d6517f2bc1d2830388154643749",
+      "finding": "冬下乾休、上艮和末坤囚，薄助确有。中相震由乾克，其所需费力照实写，土日参变用阶段。"
+    },
+    {
+      "key": "26/6/子",
+      "articleSha256": "927f31dee815549d1bb1cc5591e47bd06a2f449f9ee2234a1f17edeec9a77ae9",
+      "finding": "先由已学到当下能用入卦。「何天之衢」用《本义》通达义，子月中阻可担和末坤生原体的理由各明。"
+    },
+    {
+      "key": "26/6/丑",
+      "articleSha256": "43ceacfedfe95bac231ce967b82c0df28de647890dff6b6408627211386fc68b",
+      "finding": "审王注畜极而通和小象道大行。丑月先看旺坤末生，再回旺艮初助，原乾得相，末土取名成。"
     }
   ],
   "realWorldPredictionAccuracy": "not-validated"
