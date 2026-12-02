@@ -102,6 +102,24 @@ function AskPicker({ onAsk }: { onAsk: (questionId: string) => void }) {
   );
 }
 
+/** 「79 例……断对 67 例，约 85%」 from the same data as the cases (kept current with every build). */
+function TallyText() {
+  const [d, setD] = useState<{ total: number; same: number; opposite: number } | null>(null);
+  useEffect(() => {
+    let live = true;
+    void import('../data/webCases.json').then((m) => live && setD(m.default as WebCases));
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!d) return <>我们收集了一批网上公开、有当事人自述结果的梅花易数卦例，逐一与本馆断语对照。</>;
+  return (
+    <>
+      我们收集了 {d.total} 例网上公开、有当事人自述结果的梅花易数卦例，把同一盘交给本馆断语对照：断对 {d.same} 例，约 {Math.round((d.same / d.total) * 100)}%。断错的 {d.opposite} 例也全部公开，逐一写明原因。
+    </>
+  );
+}
+
 const clip = (s: string, n: number) => ([...s].length > n ? [...s].slice(0, n).join('') + '……' : s);
 
 /** 真实反馈 on the homepage: the tally and three cases (two right, one wrong), the rest on 关于我们. */
@@ -124,7 +142,7 @@ function ProofCases({ onMore }: { onMore: (e: React.MouseEvent) => void }) {
     <>
       <div className="proof-nums">
         <div><b>{data.total}</b><span>例公开卦例</span></div>
-        <div className="same"><b>{data.same}</b><span>例断对</span></div>
+        <div className="same"><b>{data.same}</b><span>例断对，约{Math.round((data.same / data.total) * 100)}%</span></div>
         <div className="opp"><b>{data.opposite}</b><span>例断错，原因逐一写明</span></div>
       </div>
       <div className="pcases">
@@ -390,8 +408,9 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
               </div>
               <p className="price-note">目前在 iPhone 的问卦 App 里购买；同一账号登录网页，也能读全文。网页付款即将开通。</p>
               <div className="faq">
-                <details><summary>断语是起卦时由 AI 临时生成的吗？</summary><p>不是。每一种卦象情形的断语都在上线前写成，经 AI 校验与人工审定后收录；起卦时按本卦、动爻与月令调取对应的那一篇。</p></details>
-                <details><summary>准不准？</summary><p>我们把收集到的网上公开卦例逐一与本馆断语对照，对与错都列在上方和「关于我们」里，断错的写明原因。这些是当事人自述，样本有限，不作为准确率；断语是依循传统易学的参考，不是对未来的保证。</p></details>
+                <details><summary>断语是起卦时由 AI 临时生成的吗？</summary><p>不是。问卦的断语出自我们自己训练的易学大模型：二十余部易学古籍由我们逐部人工校理成训练数据，专为梅花易数的体用断法训练、微调，不是通用聊天 AI。每一种卦象情形的断语都在上线前写定，先经 AI 逐项校验，再由人工逐篇审定，有一处不合古法即退回重写；你起卦时，调取的就是为这一盘写定的那一篇，不临场生成。</p></details>
+                <details><summary>准不准？</summary><p><TallyText />断法严格依《梅花易数》古籍：体用生克、互变、月令旺衰，引文逐字对照原典，并用书中邵康节的古例回测。卦理之外仍有世事变数，断语供你参考。</p></details>
+                <details><summary>断语专业吗？</summary><p>每一问都按六十四卦、六爻、十二月令分为 4,608 种情形，各写一篇，同一卦在不同月份轻重各别。取象、体用、旺衰、应期逐篇核过，经传引文与古注逐字对照古籍原文；断语的依据与条文出处在详断里一并列出，可以自行核对。</p></details>
                 <details><summary>不注册能用吗？</summary><p>可以。点选问题即可起卦，每日一卦免费。起卦记录随账号保存，换手机或在网页上用同一账号登录，问事录会自动取回。</p></details>
                 <details><summary>应期是什么？</summary><p>卦中所示事情应验的时间。断语自起卦之日推算到具体日期，并注明所应何事、或吉或凶。</p></details>
               </div>
