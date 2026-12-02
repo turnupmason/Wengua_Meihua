@@ -6,19 +6,19 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 24,
+  "wholeArticlesRead": 36,
   "authorshipScope": {
-    "currentReadback": "初九十二篇重新撰修，九二十二篇新增。作者按月核标题、简断、正文、专业说明、应期和修后复读。",
+    "currentReadback": "初九、九二、九三合计36篇。九三十二篇逐月读回题名、简断、正文、引文、专业说明和实际取期。",
     "previous": "初九原有首读、爻义与力道的考证仍见本回执第一个问题。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 24,
+    "wholeArticlesRead": 36,
     "editor": "/root/guan_second",
-    "sourceSha256": "9157f93ed1157674cea2eec17f8e94ff4ec1d8d9565e35aa37dc02349049f18a",
+    "sourceSha256": "4b62aaa89d6eacb446d46f46e62dd09c12232e6006ab9d5a161ba594bcd51040",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-026.json",
-    "scope": "本页初九和九二二十四篇均在退修后逐篇重读，意见和每篇指纹见独立回执。"
+    "scope": "九三新增十二篇独立全文核读。前24篇的意见和逐篇指纹保留，与此版同篇内容一致。"
   },
   "sourceEvidence": [
     {
@@ -64,6 +64,26 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "体用牵制、体用互变、占卦诀与求名占的分段和取期"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03大畜.txt",
+      "scope": "42–44 行王注孔疏畜极、闲阂卫护、上合志"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "346–348 行艰贞与日常闲习车舆防备"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "202 行九三艰贞闲习及校曰为日"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04損.txt",
+      "scope": "23–29 行损而有孚，卦辞及彖辞的吉有相应古义条件"
+    },
+    {
+      "path": "sources/editorial/exam/hex-026.json",
+      "scope": "九三五气原断、专业说明及原取期"
     }
   ],
   "findings": [
@@ -134,6 +154,25 @@
         "26/2/丑"
       ],
       "finding": "旧取期所设图表、改错方式、答卷内容和合格通知时间均改成阶段或真实结果窗口。春取末离助，夏、季土取末离参合格结果，秋取中下兑耗，冬取中上震克。保留原日期种类、位置及取法。"
+    },
+    {
+      "id": "hex-026-line-3-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "26/3/寅",
+        "26/3/卯",
+        "26/3/辰",
+        "26/3/巳",
+        "26/3/午",
+        "26/3/未",
+        "26/3/申",
+        "26/3/酉",
+        "26/3/戌",
+        "26/3/亥",
+        "26/3/子",
+        "26/3/丑"
+      ],
+      "finding": "原体上艮，九三动下乾成下兑而变山泽损。原先下乾、本互下兑和变下兑三处受原体生，中上震木克艮而受金制；月令原态照留。春艮死、中旺震制势减一层，仍须耗于三处囚金。夏相艮所耗为三处死金，克受制且轻。季土旺艮可承囚震之克，三处相金实耗。秋休艮泄三旺金，冬囚艮泄三休金且中相震来制。五气全局无直接生原体之处，承原断为过不了。春冬取中上震参核验阻力，夏秋及季土取末下兑参收尾的耗。旧应期举例的特设题型、答题时间及具体作答做法均改成阶段说明。"
     }
   ],
   "lineReviews": [
@@ -152,6 +191,14 @@
       "text": "舆说輹。",
       "image": "“舆说輹”，中无尤也。",
       "reading": "王孔就六五畜盛说不可冒进，九二得中能自止。程传取度势进止，《本义》注明说作脱，区别大畜輹与小畜辐。艮的初中两耗和中震减克仍在，唯末下离直接生原体，沿五气原断均能过。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 3,
+      "text": "良马逐，利艰贞。日闲舆卫，利有攸往。",
+      "image": "“利有攸往”，上合志也。",
+      "reading": "王孔从三、上合志和畜极得通解释良马之逐，王注以闲为阂、卫为护；程朱从平日闲习舆卫解释又须有所预备，《本义》校曰为日。原爻可进，考试盘初下乾、中下兑、末下兑均受原上艮生，终无实际生扶。五气原断过不了。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -196,20 +243,40 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "新增正文、专业说明与应期逐月读回"
+    },
+    {
+      "movingLine": 3,
+      "wholeArticlesRead": 12,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "scope": "逐篇撰写并逐字段读回，退修后复读",
+      "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-12-02T14:39:42.281Z",
-  "sourceSha256": "9157f93ed1157674cea2eec17f8e94ff4ec1d8d9565e35aa37dc02349049f18a",
+  "reviewedAt": "2026-12-02T14:46:37.477Z",
+  "sourceSha256": "4b62aaa89d6eacb446d46f46e62dd09c12232e6006ab9d5a161ba594bcd51040",
   "checks": {
-    "scope": "山天大畜初九与九二共24篇",
-    "chartComparisons": 648,
+    "scope": "山天大畜已发布36篇",
+    "chartComparisons": 972,
     "chartMismatches": 0,
-    "dateCases": 48,
+    "dateCases": 72,
     "bodyHanRange": [
       451,
       577
     ],
-    "scenarioScanArticles": 24,
+    "scenarioScanArticles": 36,
     "scenarioScanFlags": 0
   },
   "articleReviews": [
@@ -332,6 +399,66 @@
       "key": "26/2/丑",
       "articleSha256": "5846ad8e6ae4c85b4b3bd6244293502384f581bc6f78bccec4e12caba7686790",
       "finding": "王注以不为冯河说明遇难能止，原爻利处与末休离直接来生各自计。"
+    },
+    {
+      "key": "26/3/寅",
+      "articleSha256": "5ce945c544f030b7f4e685e0308206cacce7042b1120c415bd56e976f8dd5a2b",
+      "finding": "核《正义》大畜九三畜极而通及艰难守正；寅死艮三泄薄而次第累加，中震实际减克，末变兑无来生。"
+    },
+    {
+      "key": "26/3/卯",
+      "articleSha256": "b8a6fcbec1b588f2c5a840c2753cc54b6be805f3e44dcdf61aa5648f334c4b1e",
+      "finding": "《本义》以三健极、上畜极就良马可进解，持艰贞为界。保留卯初步的可行，结果不及合格从末段仍耗断。"
+    },
+    {
+      "key": "26/3/辰",
+      "articleSha256": "ed32b69585662790971771a88df4783ab3a2349db632c12b698e64db5f6c61fd",
+      "finding": "程颐用「日常闲习」解释舆卫，并戒恃才而忘备。辰旺土、相金三处实耗和囚震轻克分别读。"
+    },
+    {
+      "key": "26/3/巳",
+      "articleSha256": "4b1e193deef7f82a825e4a65d75a7d01899eb2fcbd5bf22e645f412293c2cb15",
+      "finding": "孔疏说此时可往仍利艰贞，不能只取良马的迅速。巳相艮可承担三处死金薄耗，尾兑不生艮。"
+    },
+    {
+      "key": "26/3/午",
+      "articleSha256": "99b01be6cee42ddb887ac20162643ec50401881cd5d0f302fef32254822a0705",
+      "finding": "山泽损有孚元吉按孔疏取损之正，成败仍以原体与末兑受生。午取期只参尾上的轻耗。"
+    },
+    {
+      "key": "26/3/未",
+      "articleSha256": "0f734908ba16bbc5b6a1e1adee47ebe138077f1bd3cfdbca392163371d3c1b8d",
+      "finding": "朱本义日字校读与闲习防卫就古义解释。未令三相金由旺艮生，仍需末段有力却并无直接生体。"
+    },
+    {
+      "key": "26/3/申",
+      "articleSha256": "c75ceeea31085ed953e53046db6e71efb4551d6f401a746c22af9aeeddd21438",
+      "finding": "申三处旺金连续承休艮之生，死木虽克而力轻，所做不全盘归在受克，日候取末下兑耗。"
+    },
+    {
+      "key": "26/3/酉",
+      "articleSha256": "ae3dfb6f613d1ed99380f21dfc97a4da042248ed6d95f7ba9134f4ebef000a4b",
+      "finding": "酉中兑、末兑同旺又各在本互变所在，不互相代替。取尾金只参末耗，正式日期依实际考方。"
+    },
+    {
+      "key": "26/3/戌",
+      "articleSha256": "10256eb784f7b72448a78b6bda8dc49082643d32f5cba3eb7e78195c12cb29d2",
+      "finding": "上合志在古爻是九三与上九之关系。戌土旺虽能任轻克，前三次仍出力，原盘无火直接生艮。"
+    },
+    {
+      "key": "26/3/亥",
+      "articleSha256": "4819eecedc51b53028b58a411af63f2bf18da521e75989b40f8fb983aec2bc4c",
+      "finding": "王弼闲为阂、卫为护，和程朱以熟习防备分别读。亥休金三耗，相震实克经牵制减轻，选中木候阻。"
+    },
+    {
+      "key": "26/3/子",
+      "articleSha256": "902c8c12b1ab3a059f1aa724fa164ac2a1c4c00654e5e5ce1276ac967082eeae",
+      "finding": "「利有攸往」给出可做的一层，问是否合格以最后足不足一并看。子末下兑仍受土生，中木候按原定。"
+    },
+    {
+      "key": "26/3/丑",
+      "articleSha256": "80ae9d591e4b2de2c9c91e794c80d4925a208b9c7c1e7916ced55114fd707b55",
+      "finding": "丑旺体能承囚木之克，仍需给三处相金。实际准备与合格结果照证据分别考量，末兑候耗。"
     }
   ],
   "realWorldPredictionAccuracy": "not-validated"
