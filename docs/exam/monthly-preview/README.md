@@ -1,6 +1,6 @@
-# 考试逐月长稿：1836 篇预览
+# 考试逐月长稿：1848 篇预览
 
-更新日期为 2026-12-02（America/New_York）。山天大畜初九、九二、九三的 36 篇均已逐篇重写并复核。累计 1,836 篇，目标 4,608 篇，尚余 2,772 篇。下一篇为山天大畜六四寅月。
+更新日期为 2026-12-02（America/New_York）。山天大畜六四新增 12 篇，累计 1,848 篇，目标 4,608 篇，尚余 2,760 篇。下一篇为山天大畜六五寅月。山天大畜初九、九二、九三的 36 篇已逐篇重写及复核。
 
 | 卦 | 已上传篇数 | 正文 | 核读与规则审计 |
 |---|---:|---|---|
@@ -29,7 +29,7 @@
 | 山地剥 | 72 | [打开全文](hex-023.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-023.json) |
 | 地雷复 | 72 | [打开全文](hex-024.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-024.json) |
 | 天雷无妄 | 72 | [打开全文](hex-025.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-025.json) |
-| 山天大畜 · 初九、九二、九三 | 36 | [打开全文](hex-026.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-026.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-026.json) |
+| 山天大畜 · 初九、九二、九三、六四 | 48 | [打开全文](hex-026.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-026.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-026.json) |
 
 
 
@@ -37,13 +37,13 @@
 
 ## 本批阅读入口
 
-- [山天大畜初九、九二、九三全文](hex-026.md)
+- [山天大畜初九、九二、九三、六四全文](hex-026.md)
 
 
 
 ## 检查与阅读状态
 
-1,836 篇有作者全文核读记录。山天大畜已发布的 36 篇有逐篇独立 AI 二读。全库已发布篇目共 49,572 项独立排盘比较、3,672 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
+1,848 篇有作者全文核读记录。山天大畜已发布的 48 篇均有逐篇独立 AI 二读。全库已发布篇目共 49,896 项独立排盘比较、3,696 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
 
 [逐月核查方法](../../review/MONTHLY_AUDIT_METHOD.md) · [机器核查记录](../../review/EXAM_MONTHLY_CHECKS.json) · [交付清单](manifest.json)
 

@@ -6,19 +6,19 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 36,
+  "wholeArticlesRead": 48,
   "authorshipScope": {
-    "currentReadback": "九三的12篇重写题名、简断、正文并重新全文核读。其余发表篇次保留对应原回执。",
+    "currentReadback": "初九、九二、九三、六四合计48篇。六四十二篇逐月读回题名、简断、正文、引文、专业说明和实际取期。",
     "previous": "初九原有首读、爻义与力道的考证仍见本回执第一个问题。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 36,
+    "wholeArticlesRead": 48,
     "editor": "/root/guan_second",
-    "sourceSha256": "ea44259880d53f29d88c8eee0a75d465f24c6adbc407bc8060255d3fcc64d729",
+    "sourceSha256": "46f8204dda41dc53a5fcbb40b552e55368cc111ab93928e4d86a667f40603189",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-026.json",
-    "scope": "九三本次重写的12篇独立全文再读，核对24篇原回执与其现稿逐篇指纹相同。"
+    "scope": "六四新增十二篇独立全文核读。前36篇的意见和逐篇指纹保留，与此版同篇内容一致。"
   },
   "sourceEvidence": [
     {
@@ -88,6 +88,30 @@
     {
       "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
       "scope": "328–332 行：《损》二簋以俭约存诚，午篇为应试借义。"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03大畜.txt",
+      "scope": "45–47 行王注孔疏，止健之初及元吉有喜"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "350–354 行童犊始角及止恶于未发之前"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "202 行童者未角、以禁于未发为豫"
+    },
+    {
+      "path": "sources/editorial/exam/hex-026.json",
+      "scope": "六四五气判断与日候；各月按原五气断法"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "第八节间接作用只按一层，第十三节以实际有力末克限制爻吉升档"
+    },
+    {
+      "path": "https://zh.wikisource.org/wiki/禮記/學記",
+      "scope": "《学记》大学之法，“禁于未发之谓豫”，对照《本义》六四所引。"
     }
   ],
   "findings": [
@@ -234,6 +258,25 @@
         "26/3/丑"
       ],
       "finding": "逐月重写首句与说理，收去篇与篇相提、重复解释和泛泛备考话。全文核对爻辞与古注、月令轻重、本互变先后、考试结论及原取期层位。"
+    },
+    {
+      "id": "hex-026-line-4-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "26/4/寅",
+        "26/4/卯",
+        "26/4/辰",
+        "26/4/巳",
+        "26/4/午",
+        "26/4/未",
+        "26/4/申",
+        "26/4/酉",
+        "26/4/戌",
+        "26/4/亥",
+        "26/4/子",
+        "26/4/丑"
+      ],
+      "finding": "六四已经动上卦，原体为下乾金。本用上艮生乾，体互下兑比和，用互上震受乾克；四变火天大有，上离直接克原乾。中震生末离按一层论，盘中无水直接制火，不改离火和震木的月态。春囚金承死土薄生，末相火有力；夏死金虽得相土来生，末旺火直克；季土旺艮确实生相乾，相兑能比，末休离仍有震一层生，尾克保留；秋旺乾有旺兑、休艮，仍见囚离受震生；冬休乾受囚艮薄生与休兑比，震相生末死离，依旧稿按实际增强而不改原月态。春夏取末上离火日参收尾之阻，秋、冬和季土取初上艮土日参已有助力。去掉基础稿自设题类、卷面细节和作答情节，保留原断及原取期角色。"
     }
   ],
   "lineReviews": [
@@ -260,6 +303,14 @@
       "text": "良马逐，利艰贞。日闲舆卫，利有攸往。",
       "image": "“利有攸往”，上合志也。",
       "reading": "王孔从三、上合志和畜极得通解释良马之逐，王注以闲为阂、卫为护；程朱从平日闲习舆卫解释又须有所预备，《本义》校曰为日。原爻可进，考试盘初下乾、中下兑、末下兑均受原上艮生，终无实际生扶。五气原断过不了。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 4,
+      "text": "童牛之牿，元吉。",
+      "image": "“元吉”，有喜也。",
+      "reading": "王弼、孔颖达以艮之初能止乾健之初，释柔以止刚；程颐说童犊始角即加牿，朱熹说「童者未角」，引《礼记·学记》禁于未发之豫。二说皆指防在早处，角是否初生有异。元吉作为可指向成败的吉辞入原定档，但原五气各有力之克都在末变上离，未翻考试原断。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -324,20 +375,40 @@
       ],
       "scope": "因行文反馈重写正文和简断，逐篇读回，复核古义、卦理及附栏",
       "status": "author-readback-complete"
+    },
+    {
+      "movingLine": 4,
+      "wholeArticlesRead": 12,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "scope": "逐篇撰写并逐字段读回，退修后复读",
+      "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-12-02T15:38:36.668Z",
-  "sourceSha256": "ea44259880d53f29d88c8eee0a75d465f24c6adbc407bc8060255d3fcc64d729",
+  "reviewedAt": "2026-12-02T15:45:58.010Z",
+  "sourceSha256": "46f8204dda41dc53a5fcbb40b552e55368cc111ab93928e4d86a667f40603189",
   "checks": {
-    "scope": "山天大畜已发布36篇",
-    "chartComparisons": 972,
+    "scope": "山天大畜已发布48篇",
+    "chartComparisons": 1296,
     "chartMismatches": 0,
-    "dateCases": 72,
+    "dateCases": 96,
     "bodyHanRange": [
       450,
-      488
+      501
     ],
-    "scenarioScanArticles": 36,
+    "scenarioScanArticles": 48,
     "scenarioScanFlags": 0
   },
   "articleReviews": [
@@ -520,6 +591,66 @@
       "key": "26/3/丑",
       "articleSha256": "30f54ec5abdee29ae54e750102ee203b62cb38e18b547b63bbbe4b8995cac12c",
       "finding": "用会说和真能照要求做到的分别开篇，审过相金三耗、囚木微克、原艮能承与尾上仍无援，取末兑金日。"
+    },
+    {
+      "key": "26/4/寅",
+      "articleSha256": "c2c5b9031b82e04b6ad1e20087b810d2bfebcaa62518ee2a91e791c0e4fc6775",
+      "finding": "王孔柔止健初释元吉，以下乾为体，依次核死艮薄生、囚兑比和、旺震受乾克及生末相离，火日专参末阻。"
+    },
+    {
+      "key": "26/4/卯",
+      "articleSha256": "41416f373ccdbd8c9b8a69ef3db7035e65e9866c5a65b68ccaa1bd8e06689316",
+      "finding": "程传童犊始角的比喻据原文解早防。春乾承薄生比，中旺震助末相离，末克有力，火候未挪到成绩。"
+    },
+    {
+      "key": "26/4/辰",
+      "articleSha256": "36eb07dde9b9c66110b14a2279f689e24145b4deb0c76068dd227fd7d82bf9db",
+      "finding": "朱熹以未生角说明先防。辰旺艮生相乾、相兑比和照实写，中囚震生末休离只一层，土日参起助。"
+    },
+    {
+      "key": "26/4/巳",
+      "articleSha256": "9b7f21a47ec09c316a1015715f286226f9194e0b9283dc171d24b0fb767c6c2c",
+      "finding": "朱《本义》横木防触原注已核。巳令相土生死金有益，末旺火仍直克，按中震生一层及无水制记。"
+    },
+    {
+      "key": "26/4/午",
+      "articleSha256": "2d679d1423e929c66615baaf59b4bf1f1fae9b4ae158983c3589a29b0be01f2b",
+      "finding": "从真正有用的准备切入，倒叙解释午旺离末克与死乾之弱，再回初助中兑，火日参最后受限。"
+    },
+    {
+      "key": "26/4/未",
+      "articleSha256": "2bcfa1664d1742777c16e49b29f731a864402c96023a9974eb0303dd1c9b23b9",
+      "finding": "《本义》引《学记》禁于未发解释先防。辨未令艮生、兑比、乾克薄震、震生末离和离克乾，日期只取初助。"
+    },
+    {
+      "key": "26/4/申",
+      "articleSha256": "9f7fa964382caa2b3f035013184aa2bbb9ced4fbf89eb4f04137a492d041318d",
+      "finding": "秋旺乾和旺兑、休艮都见有利来处，以王注止健初讲早核。末离在囚仍得一层生，旺乾能担当一部，考试未够合格。"
+    },
+    {
+      "key": "26/4/酉",
+      "articleSha256": "31b2d8310e5b3303822f8e9f75462729f8e300e525af03d5395bde961f4dc1b7",
+      "finding": "从起头土日取助说所参阶段，重算初休土与中旺兑确能相济，乾可制死震，末离仍有实际克。"
+    },
+    {
+      "key": "26/4/戌",
+      "articleSha256": "6806dfafe5fe5c4fea5638dcaabf06833e38dbcd758c3da19396dde242c35336",
+      "finding": "大畜六四防患之义是备考借用，戌旺艮确生相乾、中兑有同气。先看末离休火有一层来生，再读前中能做。"
+    },
+    {
+      "key": "26/4/亥",
+      "articleSha256": "22df1c65ed36074b380996ea07150b1966f9b9a2f288656a863048c37505f305",
+      "finding": "冬令离火死与盘里相震生离分开叙。开头囚艮薄生休乾，中兑休金比和，木方相，乾制木费力。"
+    },
+    {
+      "key": "26/4/子",
+      "articleSha256": "65a370f4fbe7b8a136db45d20cf5b830d24a0c52c96cee87ec2ef71768eb889d",
+      "finding": "由能及早纠正的一点说元吉和小象有喜。子月薄艮和休兑都有用处，不能抵销中相木能生末离后仍有的克。"
+    },
+    {
+      "key": "26/4/丑",
+      "articleSha256": "ee8875980c2a2ec03b6e2cd391a28ba1f952eb8d68e050b8163cd55dc0efb90b",
+      "finding": "程朱对牛角始生、未生二说照原文不混。丑令旺艮来生相乾、兑比、囚木可制、末休火克原乾均核，土日仍参初助。"
     }
   ],
   "realWorldPredictionAccuracy": "not-validated"
