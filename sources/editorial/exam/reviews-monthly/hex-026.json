@@ -6,14 +6,19 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 12,
+  "wholeArticlesRead": 24,
   "authorshipScope": {
-    "currentReadback": "山天大畜已写12篇，按篇从作者源读回标题、简断、正文、取期，修订处再读。"
+    "currentReadback": "初九十二篇重新撰修，九二十二篇新增。作者按月核标题、简断、正文、专业说明、应期和修后复读。",
+    "previous": "初九原有首读、爻义与力道的考证仍见本回执第一个问题。"
   },
   "independentReview": {
-    "status": "pending",
+    "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "scope": "逐篇作者读回与机器排盘已另记。独立全文复核待定。"
+    "wholeArticlesRead": 24,
+    "editor": "/root/guan_second",
+    "sourceSha256": "9157f93ed1157674cea2eec17f8e94ff4ec1d8d9565e35aa37dc02349049f18a",
+    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-026.json",
+    "scope": "本页初九和九二二十四篇均在退修后逐篇重读，意见和每篇指纹见独立回执。"
   },
   "sourceEvidence": [
     {
@@ -35,6 +40,30 @@
     {
       "path": "sources/editorial/exam/hex-026.json",
       "scope": "初九五气原断与原取期，按各月原态分辨耗与压"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03大畜.txt",
+      "scope": "36–41 行对读初四相止、初九利已与九二说輹自止"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "104 行小畜为舆说辐，200–202 行大畜初九利已、九二说輹与释音"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "342–346 行初四在大畜相止，九二得中、自知进止"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03蠱.txt",
+      "scope": "24–30 行蛊之治事、元亨与时间说法依古义"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03賁.txt",
+      "scope": "贲彖文明以止，区别表达与末离生艮"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "体用牵制、体用互变、占卦诀与求名占的分段和取期"
     }
   ],
   "findings": [
@@ -48,6 +77,63 @@
         "26/1/子"
       ],
       "finding": "乾兑由艮土而生，另有制震巽之力，前中消耗与中末减克各按一个关系算，不转作生体。寅卯原木旺及亥子原木相，虽受制仍作用，减到多轻列解释边界。秋金当旺，主耗在前中；土月艮旺可以承当，末段轻克与全局无生仍在。巳午土有气与金原死、木原休须分别，火旺仅月令，卦中无火。原应期按春夏冬末巽、秋土月中兑，不添考题和日期断语。"
+    },
+    {
+      "id": "hex-026-line-1-current-copy",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "26/1/寅",
+        "26/1/卯",
+        "26/1/辰",
+        "26/1/巳",
+        "26/1/午",
+        "26/1/未",
+        "26/1/申",
+        "26/1/酉",
+        "26/1/戌",
+        "26/1/亥",
+        "26/1/子",
+        "26/1/丑"
+      ],
+      "finding": "改写重复首段及同质说理，移除应期内的编辑话。取期仅参春夏冬尾克与秋、季土中耗，五气原判仍为过不了。"
+    },
+    {
+      "id": "hex-026-line-2-classical",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "26/2/寅",
+        "26/2/卯",
+        "26/2/辰",
+        "26/2/巳",
+        "26/2/午",
+        "26/2/未",
+        "26/2/申",
+        "26/2/酉",
+        "26/2/戌",
+        "26/2/亥",
+        "26/2/子",
+        "26/2/丑"
+      ],
+      "finding": "九二车輹与小畜九三车辐分别查书。初下乾与中下兑耗、中上震克而受金牵制、末下离生。初二古辞的止各有理由，九二合格不单由无尤立断。四个气组的专业说明明确原月态照留，减克按实际一层。"
+    },
+    {
+      "id": "hex-026-line-2-timing",
+      "status": "corrected-unsupported-scenes",
+      "keys": [
+        "26/2/寅",
+        "26/2/卯",
+        "26/2/辰",
+        "26/2/巳",
+        "26/2/午",
+        "26/2/未",
+        "26/2/申",
+        "26/2/酉",
+        "26/2/戌",
+        "26/2/亥",
+        "26/2/子",
+        "26/2/丑"
+      ],
+      "finding": "旧取期所设图表、改错方式、答卷内容和合格通知时间均改成阶段或真实结果窗口。春取末离助，夏、季土取末离参合格结果，秋取中下兑耗，冬取中上震克。保留原日期种类、位置及取法。"
     }
   ],
   "lineReviews": [
@@ -60,12 +146,19 @@
       "openFindingIds": [
         "hex-026-line-1"
       ]
+    },
+    {
+      "movingLine": 2,
+      "text": "舆说輹。",
+      "image": "“舆说輹”，中无尤也。",
+      "reading": "王孔就六五畜盛说不可冒进，九二得中能自止。程传取度势进止，《本义》注明说作脱，区别大畜輹与小畜辐。艮的初中两耗和中震减克仍在，唯末下离直接生原体，沿五气原断均能过。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
     }
   ],
   "batchReadback": [
     {
       "movingLine": 1,
-      "wholeArticlesRead": 12,
       "months": [
         "寅",
         "卯",
@@ -80,21 +173,166 @@
         "子",
         "丑"
       ],
-      "scope": "寅至丑十二篇由作者逐篇读回，坚持保留季节轻重及两阶段分别，复读标题、简断、正文、取期。以两套认可稿及底稿核校，改写起笔、爻义与末段后再核。",
-      "status": "author-readback-complete"
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "原刊正文和附栏改写后逐月读回"
+    },
+    {
+      "movingLine": 2,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "新增正文、专业说明与应期逐月读回"
     }
   ],
-  "reviewedAt": "2026-11-22T03:49:13.514Z",
-  "sourceSha256": "6b0b274a2185437bc6e87548475995c33db6a6503d29e54bb68240f367742fc3",
+  "reviewedAt": "2026-12-02T14:39:42.281Z",
+  "sourceSha256": "9157f93ed1157674cea2eec17f8e94ff4ec1d8d9565e35aa37dc02349049f18a",
   "checks": {
-    "scope": "山天大畜已写12篇",
-    "chartComparisons": 324,
+    "scope": "山天大畜初九与九二共24篇",
+    "chartComparisons": 648,
     "chartMismatches": 0,
-    "dateCases": 24,
+    "dateCases": 48,
     "bodyHanRange": [
-      494,
-      540
+      451,
+      577
     ],
-    "publicProseExplicitDayBranchMentions": 0
-  }
+    "scenarioScanArticles": 24,
+    "scenarioScanFlags": 0
+  },
+  "articleReviews": [
+    {
+      "key": "26/1/寅",
+      "articleSha256": "2830ddcf944745c03f69bd6f0742796bddd606cff1191f7c522f32c280c86076",
+      "finding": "程传所说初四相应而为相止，保留古爻与考试引申的分界。末旺巽受制减克仍非来生。"
+    },
+    {
+      "key": "26/1/卯",
+      "articleSha256": "3ad5b5c66a52e10b3d74d773542acbd3c928df209918e1e098bf4ba25c8204a4",
+      "finding": "拆开乾兑制木与原艮生乾兑的两个方向，确有减克，前中耗仍由死艮负责。"
+    },
+    {
+      "key": "26/1/辰",
+      "articleSha256": "992c4cdc86e8319af3805aa12e0a0c476124584ae89ae36830ecd39f6b7aa23f",
+      "finding": "用辰令旺艮能担两处实泄解释为何局部能应付，不能以旺改考试结论。"
+    },
+    {
+      "key": "26/1/巳",
+      "articleSha256": "9b9d37db5048c58a8c914aa315c9a207ccaa755917b7ef80931589e3af543210",
+      "finding": "夏令火旺只是月令，盘中不见离火生艮，初末休木与原体相土皆照实说。"
+    },
+    {
+      "key": "26/1/午",
+      "articleSha256": "510177d1a87e3b51bf7226cb50183f91ea1835dbaf5f789a7a38748970391970",
+      "finding": "对读山风蛊的治事与大畜初九的止，蛊的元亨与先后三日未借作合格或公布日期。"
+    },
+    {
+      "key": "26/1/未",
+      "articleSha256": "77dff46a1fb708ae63685173cd3c867ee3d4b21a4025a05f9f06b36976806ecf",
+      "finding": "依《本义》释已为止，不照异形读成月日，用实际会用哪些本领检验所需准备。"
+    },
+    {
+      "key": "26/1/申",
+      "articleSha256": "cd6a1fb50a0b2ee9899839bb58f0782a6c169d35822f6015a31db7ea3c2d1513",
+      "finding": "申旺金受生重，死木克势轻，合并三阶段仍无生体，日候只用中下兑。"
+    },
+    {
+      "key": "26/1/酉",
+      "articleSha256": "6b3e5dc9c3054c79c2617138752ed19ce7fee40005be24ba657b1ec162fd29ac",
+      "finding": "酉从日候取中耗与成败看全盘分说。未用日候推考期或公布，保留末下巽来克。"
+    },
+    {
+      "key": "26/1/戌",
+      "articleSha256": "ff9aa74c60152fae2c98749b4d5938af89a369410fc8c86ba3af1822d3bbb493",
+      "finding": "中囚震实际可担，体旺也不把前中生相金的实耗抹掉，末段无扶的条件留足。"
+    },
+    {
+      "key": "26/1/亥",
+      "articleSha256": "9a328736b92f7fef5f991a487e8b51295f50afb3e0f68e69952e8c8a4781521e",
+      "finding": "冬相震与相巽分别中与末来克，同受乾兑牵制且局面无水再生；两处克仍分开记。"
+    },
+    {
+      "key": "26/1/子",
+      "articleSha256": "6813a3289dd01df184fb57bf0737b0eeda740d865e7a20a239f4f24fac87800f",
+      "finding": "无尤的止仅省额外费力，不是生扶或达到标准；子前中休金、原艮囚态照实留。"
+    },
+    {
+      "key": "26/1/丑",
+      "articleSha256": "846574bcb172c14a9395fac82e74a1eb00e7050f38b3d4e67ff54889471b912f",
+      "finding": "从有限工夫与真实合格要求分开出发，丑令旺艮承两相金而仍缺末援。"
+    },
+    {
+      "key": "26/2/寅",
+      "articleSha256": "1e12a1dad719e4985c8f7f9271db57143b7bc587bf79dee18b5916184754c241",
+      "finding": "初九末巽克与九二末离生分别核准。核考试时少冒进是止耗，能过最终仍有相离直接来生。"
+    },
+    {
+      "key": "26/2/卯",
+      "articleSha256": "753cc7ff5f949b5ed72a6a6164e206a044ca99ea3a7812fb7353ec1c79e1b260",
+      "finding": "朱子于六五畜二之外又说得中能自止，保留考试可有不同考核形式的分寸。"
+    },
+    {
+      "key": "26/2/辰",
+      "articleSha256": "c44397c56ee2fe6cd905cb349df8e4e10058bea2fbbb52ced9311a84d500b187",
+      "finding": "相乾相兑耗都在初和中，末休火是来生而薄，旺艮与合格要求分别照实说。"
+    },
+    {
+      "key": "26/2/巳",
+      "articleSha256": "192230fd8dba48f2fa53209656083941a406e5b5e457046e264dfbb24c1d4812",
+      "finding": "《本义》为说、輹注音，词义未当真实考场经过。夏旺离末生是有力去向。"
+    },
+    {
+      "key": "26/2/午",
+      "articleSha256": "46df0bc09368da95cde783921457deaf2616cf3fca3f561518884f7d5754888a",
+      "finding": "《贲》古义取文明以止，与本问内容和表达各有位置；午令相艮可承薄耗，末火旺。"
+    },
+    {
+      "key": "26/2/未",
+      "articleSha256": "37505a70ce6225b34600f53afe3643136de1700293d84bc5d3b432735814d909",
+      "finding": "大畜写輹与小畜写辐，按《本义》区别用字和九二自止的爻义，季土尾生有而轻。"
+    },
+    {
+      "key": "26/2/申",
+      "articleSha256": "3464fd4756eba7cc18f47e6bf5fffbe1af909e82190acf2977b482c1c2d2221e",
+      "finding": "申答合格仍看薄末生，选日依中旺兑之耗，时段与结果解释分开。"
+    },
+    {
+      "key": "26/2/酉",
+      "articleSha256": "be64d6f8f3bddbac77afef97afaa4baa2e7e067568368af0d79e6fc34d059fac",
+      "finding": "《占卦诀》变卦才生体故稍迟，只说帮助偏后，不据此预设公告时间。"
+    },
+    {
+      "key": "26/2/戌",
+      "articleSha256": "90e5c998842b7530cbb75daf3c07ae433e846d61bc72fa4289907b8c7bb7e2ef",
+      "finding": "程传并读初九不中受戒和九二得中知止，戌旺土有可担之力但两相金所耗实。"
+    },
+    {
+      "key": "26/2/亥",
+      "articleSha256": "6495e4eda5dc30759578f859ed498b1e02c9fd739e5c23e886b8a7a0e5aae98e",
+      "finding": "亥月水旺不等于实际卦有水生震；冬中克实际减一层，原体一直是囚土。"
+    },
+    {
+      "key": "26/2/子",
+      "articleSha256": "848562f2d755662c74ea80e916d755854af178af525fb1443a76b53c7d1608df",
+      "finding": "九二刚中重在度量进止，冬木候中段实际约束，标题无许诺一定能绕开阻力。"
+    },
+    {
+      "key": "26/2/丑",
+      "articleSha256": "5846ad8e6ae4c85b4b3bd6244293502384f581bc6f78bccec4e12caba7686790",
+      "finding": "王注以不为冯河说明遇难能止，原爻利处与末休离直接来生各自计。"
+    }
+  ],
+  "realWorldPredictionAccuracy": "not-validated"
 }
