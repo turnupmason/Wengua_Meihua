@@ -159,9 +159,11 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
                   <p className="jian-kicker">{t.jianDetailKicker}</p>
                   {j.paragraphs.map((para) => {
                     const [label, text] = labelled(para);
-                    const { plain, basis } = plainFirst(text, { verdictFirst: /结局/.test(label ?? '') });
+                    // The monthly readings (2026-12-02) are plain paragraphs with no 开局 / 过程 label: shown
+                    // whole, across the full width, as written.
+                    const { plain, basis } = label ? plainFirst(text, { verdictFirst: /结局/.test(label) }) : { plain: text, basis: null };
                     return (
-                      <div key={para} className={`jian-part ${/总断/.test(label ?? '') ? 'is-final' : ''}`}>
+                      <div key={para} className={`jian-part ${/总断/.test(label ?? '') ? 'is-final' : ''} ${label ? '' : 'is-plain'}`}>
                         {label && <h3>{label}</h3>}
                         <div>
                           <p lang="zh">{plain}</p>

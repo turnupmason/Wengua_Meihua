@@ -19,7 +19,8 @@ const profileOf = (u: CloudUser, method: SignInMethod): Profile => ({
 export function createAppAuth(): AuthProvider {
   const online = accountsReady();
   return {
-    methods: online ? ['apple', 'google', 'email', 'local', 'guest'] : localAuth.methods,
+    // With accounts (2026-12-02, the user's direction): signing in is required to cast; no guest, no device-only name.
+    methods: online ? ['apple', 'google', 'email'] : localAuth.methods,
     async signIn(method, input) {
       if (method === 'local' || method === 'guest') {
         const p = await localAuth.signIn(method, input);

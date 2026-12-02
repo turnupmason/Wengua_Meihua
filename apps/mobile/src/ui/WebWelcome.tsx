@@ -327,7 +327,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
                 </h1>
                 <p className="lead">选一件具体的事起卦，读为这一盘写定的断语：成与不成、过程如何、应在哪几天。</p>
                 <AskPicker onAsk={onAsk} />
-                <p className="free">无需注册，点选问题即可起卦；每日一卦免费。</p>
+                <p className="free">用 Apple、Google 或邮箱登录后即可起卦，每日一卦免费。</p>
               </div>
               <div className="card-jian" aria-label="卦笺实例">
                 <div className="xiang">
@@ -425,7 +425,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
                 <details><summary>断语是起卦时由 AI 临时生成的吗？</summary><p>不是。问卦的断语出自我们自己训练的易学大模型：二十余部易学古籍由我们逐部人工校理成训练数据，专为梅花易数的体用断法训练、微调，不是通用聊天 AI。每一种卦象情形的断语都在上线前写定，先经 AI 逐项校验，再由人工逐篇审定，有一处不合古法即退回重写；你起卦时，调取的就是为这一盘写定的那一篇，不临场生成。</p></details>
                 <details><summary>准不准？</summary><p><TallyText />断法严格依《梅花易数》古籍：体用生克、互变、月令旺衰，引文逐字对照原典，并用书中邵康节的古例回测。卦理之外仍有世事变数，断语供你参考。</p></details>
                 <details><summary>断语专业吗？</summary><p>每一问都按六十四卦、六爻、十二月令分为 4,608 种情形，各写一篇，同一卦在不同月份轻重各别。取象、体用、旺衰、应期逐篇核过，经传引文与古注逐字对照古籍原文；断语的依据与条文出处在详断里一并列出，可以自行核对。</p></details>
-                <details><summary>不注册能用吗？</summary><p>可以。点选问题即可起卦，每日一卦免费。起卦记录随账号保存，换手机或在网页上用同一账号登录，问事录会自动取回。</p></details>
+                <details><summary>要注册吗？</summary><p>需要登录才能起卦，用 Apple、Google 或邮箱验证码都可以，不用另设密码。登录后每日一卦免费；起过的卦随账号保存，换手机或在网页上用同一账号登录，问事录会自动取回。</p></details>
                 <details><summary>应期是什么？</summary><p>卦中所示事情应验的时间。断语自起卦之日推算到具体日期，并注明所应何事、或吉或凶。</p></details>
               </div>
             </div>

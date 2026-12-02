@@ -7,6 +7,7 @@
  */
 import { useEffect, useState } from 'react';
 import { BrandMark } from './BrandMark';
+import { goHomepage, onWeb } from './WebWelcome';
 import { isSceneReady, onSceneReady } from '../scene/readiness';
 import type { Strings } from '../domain/i18n';
 import { WALK_IN_FILES, walkInUrl } from './walkInArt';
@@ -143,6 +144,14 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
         <p>{t.splashSub}</p>
         {PAPER ? !login && <p className="splash-line">{t.splashLine}</p> : !login && <p className="model-badge">{t.modelBadge}</p>}
       </div>
+      {login && (
+        // 电脑上（2026-12-02）：左边是问卦的名字与三句要点，右边一张登录卡。手机上不显示。
+        <ul className="login-side" aria-hidden="true">
+          <li><b>自研易学模型</b><span>二十余部古籍人工校理为训练数据，专为梅花易数体用断法训练</span></li>
+          <li><b>一盘一篇</b><span>每一问按卦、动爻、月令分 4,608 种情形，各写一篇，逐篇审定</span></li>
+          <li><b>应期到日</b><span>自起卦之日推算，写明哪几天、应何事、或吉或凶</span></li>
+        </ul>
+      )}
 
       <div className="splash-foot">
         {error ? (
@@ -163,6 +172,10 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
               if (name.trim()) onSignIn?.('local', name);
             }}
           >
+            <div className="login-head">
+              <h2>登录问卦</h2>
+              <p>用 Apple、Google 或邮箱验证码登录，不用另设密码。</p>
+            </div>
             {!anyProvider && guest}
             {!anyProvider && nameLine}
             {!anyProvider && <p className="login-or">{t.loginOr}</p>}
@@ -196,13 +209,18 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
               </p>
             )}
             {signInError && <p className="login-notice" role="alert">{signInError}</p>}
-            {anyProvider && <p className="login-or">{t.loginOr}</p>}
+            {anyProvider && (nameLine || guest) && <p className="login-or">{t.loginOr}</p>}
             {anyProvider && nameLine}
             {anyProvider && guest}
             <p className="login-note">{anyProvider ? t.loginNoteOnline : t.loginNote}</p>
             <button type="button" className="about-link" onClick={() => setShowAbout(true)}>
               {t.aboutJudgments} ›
             </button>
+            {onWeb() && (
+              <a className="about-link login-home" href="/" onClick={(e) => { e.stopPropagation(); goHomepage(e); }}>
+                ← 返回网站首页
+              </a>
+            )}
           </form>
         ) : titleReady ? (
           <>
