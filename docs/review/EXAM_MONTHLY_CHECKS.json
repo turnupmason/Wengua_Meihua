@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "item": "exam",
   "scope": "monthly-source-and-render-validation",
-  "articleCount": 2232,
+  "articleCount": 2244,
   "hexagrams": [
     {
       "primaryId": 1,
@@ -467,6 +467,21 @@
       "outcomes": {
         "favourable": 24,
         "difficult": 48
+      }
+    },
+    {
+      "primaryId": 32,
+      "name": "雷风恒",
+      "articles": 12,
+      "sourceSha256": "55a297e90ceccc32074570c977fd1954bdff173200fbb779971c4816bc29278d",
+      "authorWholeArticlesRead": 12,
+      "bodyHanRange": [
+        456,
+        485
+      ],
+      "outcomes": {
+        "favourable": 0,
+        "difficult": 12
       }
     }
   ],
@@ -41444,14 +41459,362 @@
         }
       ],
       "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/寅",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。寅卯月体震旺，三处金俱囚，《体用衰旺之诀》「凡体卦宜乘旺……虽有他卦克之，亦无大害」（804 行），阻力轻；然无一处生体，末后之克仍在。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均旺，三处金囚，原震可承一部分受克之力，仍无生体之卦。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/卯",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。寅卯月体震旺，三处金俱囚，《体用衰旺之诀》「凡体卦宜乘旺……虽有他卦克之，亦无大害」（804 行），阻力轻；然无一处生体，末后之克仍在。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均旺，三处金囚，原震可承一部分受克之力，仍无生体之卦。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/辰",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。辰戌丑未月体囚，三处金俱相，克体之卦有气而体无气，中段与收尾都紧。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均囚，三处金相，原震气弱，中、末所受的克都有实重。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/巳",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。巳午月体休，三处金俱死，克体之卦无气，阻力轻；体亦无气，又无生体之卦可借，末后之克仍在。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均休，三处金死，来克轻。原震不旺，且无水来生，末克仍存。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/午",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。巳午月体休，三处金俱死，克体之卦无气，阻力轻；体亦无气，又无生体之卦可借，末后之克仍在。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均休，三处金死，来克轻。原震不旺，且无水来生，末克仍存。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/未",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。辰戌丑未月体囚，三处金俱相，克体之卦有气而体无气，中段与收尾都紧。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均囚，三处金相，原震气弱，中、末所受的克都有实重。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/申",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。申酉月体死，三处金俱旺，《体用衰旺之诀》「但不要克体之卦气旺。而体卦气衰是不吉之占」（804 行），《衰旺论》「若体衰而逢克，则其凶甚矣」（688 行），全盘最重。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均死，三处金旺，中、末克体实重，按体衰逢旺克论。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/酉",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。申酉月体死，三处金俱旺，《体用衰旺之诀》「但不要克体之卦气旺。而体卦气衰是不吉之占」（804 行），《衰旺论》「若体衰而逢克，则其凶甚矣」（688 行），全盘最重。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均死，三处金旺，中、末克体实重，按体衰逢旺克论。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/戌",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。辰戌丑未月体囚，三处金俱相，克体之卦有气而体无气，中段与收尾都紧。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均囚，三处金相，原震气弱，中、末所受的克都有实重。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/亥",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。亥子月体相，三处金俱休，休为无气，阻力有而不重；体能承，然无生体之卦，末后之克仍在。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均相，三处金休，中、末克力轻，原体能承一部分。月令木相，全卦仍无生体之卦。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/子",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。亥子月体相，三处金俱休，休为无气，阻力有而不重；体能承，然无生体之卦，末后之克仍在。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均相，三处金休，中、末克力轻，原体能承一部分。月令木相，全卦仍无生体之卦。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "32/1/丑",
+      "old": "体震木与本用巽木比和，体互兑金、用互乾金、变用乾金三处克体，全盘无生体之卦。《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」（792 行）；《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。辰戌丑未月体囚，三处金俱相，克体之卦有气而体无气，中段与收尾都紧。初六「浚恒，贞凶，无攸利」，小象「始求深也」，凶辞与盘面同向。",
+      "new": "上震为原体，本用下巽与之比和。体互上兑、用互下乾分别克原震；初六动变雷天大壮，末下乾也克原震。本体、本用木均囚，三处金相，原震气弱，中、末所受的克都有实重。依《占卦诀》（792 行）吉事有克无生与《体用互变之诀》（798 行）末用克体，定为过不了。初六执常而始求深，爻辞亦示凶。",
+      "reason": "交代体互上兑、中用互下乾、末变用下乾的各自位置及五候轻重，保留有克无生与末后受克的原判、取期，删去虚构考试题面和得失分。",
+      "sourceEvidence": [
+        {
+          "path": "sources/editorial/exam/hex-032.json",
+          "scope": "初六五候原判与末变用下乾申、酉日"
+        },
+        {
+          "path": "sources/reference/zhouyi-zhengyi-hans/04恒.txt",
+          "scope": "52–54 行，初始求深穷底、仁义不厌其深、求物过深"
+        },
+        {
+          "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+          "scope": "64–66 行，初四正应、九四志上、二三隔、知常而不能度势"
+        },
+        {
+          "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+          "scope": "24 行，巽性务入，初不度势而深以常理求"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "688、792、798、804 行，体衰逢旺克、有克无生、末变与旺衰"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
     }
   ],
   "duplicateArticles": [],
   "duplicateParagraphs": [],
   "duplicateLongSentences": [],
-  "chartComparisons": 60264,
+  "chartComparisons": 60588,
   "chartMismatches": [],
-  "dateCases": 4464,
+  "dateCases": 4488,
   "bodyHanRange": [
     450,
     578
@@ -41464,7 +41827,7 @@
   "realWorldPredictionAccuracy": "not-validated",
   "status": "passed",
   "examIndependentReadback": {
-    "coverage": 735,
+    "coverage": 747,
     "status": "verified-article-hashes",
     "hexagrams": [
       {
@@ -41544,6 +41907,12 @@
         "coverage": 72,
         "sourceSha256": "c4c943212b9bdf439f045906c55ca051d925b3a2d8b9ddc6a807670d539f62c5",
         "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-031.json"
+      },
+      {
+        "primaryId": 32,
+        "coverage": 12,
+        "sourceSha256": "55a297e90ceccc32074570c977fd1954bdff173200fbb779971c4816bc29278d",
+        "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-032.json"
       }
     ]
   }
