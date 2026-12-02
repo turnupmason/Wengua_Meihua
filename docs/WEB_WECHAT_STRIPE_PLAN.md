@@ -39,6 +39,11 @@
 
 ### 3. Stripe（等 Capital One 公司账户开好）
 
+**进度（2026-12-02）**：Stripe 已注册并提交激活（Wengua Labs LLC，Single-member LLC，Software）。税务与争议选 **Managed Payments**（Stripe 作为 merchant of record，代收代缴各地销售税与增值税，每笔另加 3.5%）；防欺诈 Radar Standard；账单显示名 `WENGUALABS.COM`，简称 `WENGUA`；收据不显示客服电话。付款方式：银行卡、Apple Pay、Google Pay、Link、Amazon Pay、Cash App Pay 已开；**微信支付、支付宝待 Stripe 审批**。Stripe 商品不在 Stripe 里建，以后经 RevenueCat Web Billing 统一建。
+
+- Publishable key（公开，可放进网页代码）：`pk_live_51UiLxkCSRpJPE1R1HlyV25A2aD9jm90nlkuJiZtaM0ijkoKFYFrZqxmv0z4vXuHAl8AZaGT4ADLSuhHOredQdDIg00moRQEd63`
+- Secret key（`sk_live_`）只放进服务器密钥，不进仓库、不进聊天。
+
 1. 用 Wengua Labs LLC 注册 <https://stripe.com>：EIN、公司地址、公司银行账户（Capital One 的 routing / account number）。网站填 `https://wengualabs.com`，业务描述如实写「传统易学（梅花易数）文化研习应用，按卦提供预先写定并经人工审定的解读，供参考」；对账单名称 `WENGUA`，客服邮箱 support@wengualabs.com。
    - 拿到后交给 Claude：可公开的 Publishable key（`pk_live_…`）可以发；Secret key（`sk_live_…`）和 Webhook signing secret（`whsec_…`）**不要贴到聊天里**，部署时由你直接填进 Supabase / Cloudflare 的密钥。
 2. Settings → **Payment methods**：打开 Cards、Apple Pay、Google Pay、**WeChat Pay**、**Alipay**。
