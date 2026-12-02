@@ -1,0 +1,325 @@
+{
+ "primaryId": 10,
+ "baselineCommit": "9f798240eecd4d70c234d1089083b95216e108db",
+ "editor": "claude-opus-5-5",
+ "reviewedAt": "2026-12-02T16:21:05.486Z",
+ "wholeArticlesRead": 72,
+ "sourceSha256": "4d6ad6badcd234ba3be62b2351916b8f6f2a61784ee8bdca94b246c7d31c22fc",
+ "reviewerIsHuman": false,
+ "userIndividuallyAccepted": false,
+ "status": "partially-reviewed",
+ "authorshipScope": {
+  "newlyWritten": "天泽履六爻×十二月共72篇，逐篇手写标题、简断与五段正文；未用句库、随机拼句、自动扩写或脚本批量替换，补厚、拆句、改开头都是逐篇逐句手改（六三、九四、九五、上九各写过两稿，第二稿为避开同卦异爻的雷同而整爻重写）。结论照抄五气源第2栏，专业说明照抄第9栏一字未改；取期照第10栏的种类与位置，事件、提示与依据按宠物找回重写（提示不以若、如、近期、要是起句，依据不写内部名目）。",
+  "currentReadback": "每写完一爻即跑 check-monthly --draft、style-monthly --list、consolation-scan、cross-sim（两种范围）、short-check、rule-audit、tishuai-audit、meihua-attr-audit、intra-repeat、climate-scan、commentary-audit、phrase-scan，并把该爻12篇标题、简断、全部自然段完整输出读回；读回后改动的篇改后再整篇输出读过。为抬全卦中位而在初九、九四、九五、上九若干篇末段各补一两句做法，补句逐句读过。",
+  "notClaimed": "作者自读不冒充独立全文审稿，不冒充人工或用户逐篇验收；检查脚本通过不等于已读；古籍解释与现行判定规则之间的张力只登记，不据正文自行翻判。"
+ },
+ "sourceEvidence": [
+  {
+   "path": "sources/editorial/lost-pet-recovery/hex-010.json",
+   "scope": "30行五气源：第2栏结论逐字照用（30行皆找不回），第9栏专业说明逐字照抄，第10栏取期种类与位置照抄。"
+  },
+  {
+   "path": "sources/editorial/lost-pet-recovery/polish-v5/hex-010.json",
+   "scope": "30条 itemRule 与 calculationNotes：五气皆无生有克；初九申酉、四季结局变用坎水泄体、亥子体与比和之卦皆无气，比和专条不用。"
+  },
+  {
+   "path": "data/authored-readings/exam/hex-010.json",
+   "scope": "经 packet.mjs lost-pet-recovery 10 输出30盘五态与直接关系；indirect-audit --table：初九离火受坎制、得巽生相抵；九二离火得巽、震两木生，六三得巽木生，九四得两巽木生，九五两处离火得巽木生，上九离火得巽木生，皆作有力。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/02履.txt",
+   "scope": "履卦辞、彖、大象与六爻爻辞、小象、王注孔疏全文读过；正文所引逐字按此本核对。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/02訟.txt",
+   "scope": "讼大象「君子以作事谋始」与王注「无讼在于谋始，谋始在于作制」（初九变卦，只取找法）。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/03無妄.txt",
+   "scope": "无妄卦辞孔疏「物皆无敢诈伪虚妄，俱行实理」与大象王注「天下雷行，物皆不可以妄也」（九二变卦，只取找法）。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/04睽.txt",
+   "scope": "睽大象「君子以同而异」与王注「同于通理，异于职事」（九五变卦，只取找法）。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/06兌.txt",
+   "scope": "兑大象「君子以朋友讲习」（上九变卦，只取找法）。"
+  },
+  {
+   "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+   "scope": "程传履卦六爻与小象；所引「若安其卑下之素而往，则无咎矣」「九二阳志上进，故有幽人之戒」「志刚则妄动，所履不由其道」「愬愬，长惧之貌」「任其刚决而行者也」「未尝不尽天下之议」「旋谓周旋完备，无不至也」「人之行贵乎有终」等逐字核过。"
+  },
+  {
+   "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+   "scope": "本义履卦六爻；所引「未为物迁，率其素履者也」「幽独守贞之象」「不中不正，柔而志刚」「然以刚居柔，故能戒惧而得终吉」「凡事必行，无所疑碍」「伤于所恃」「视履之终，以考其祥，周旋无亏，则得元吉」等逐字核过。"
+  },
+  {
+   "path": "sources/original/meihua-volumes-1-3.txt",
+   "scope": "实读494体用总诀、574失物占、655复明时令之应、682体用、688衰旺论、792占卦诀、796–798体用互变之诀（含「体互最紧」「变为事占之终应」）、804体用衰旺之诀。"
+  },
+  {
+   "path": "docs/review/PET_MONTHLY_BRIEF.md",
+   "scope": "问项写法、现实边界、用语、口吻厚度与关口；LOST_PET_POLICY_20261201、PET_COL9_BRIEF、LOVE_WRITER_PROMPT 裁定事项一并照办。"
+  }
+ ],
+ "lineReviews": [
+  {
+   "movingLine": 1,
+   "text": "素履往，无咎。",
+   "image": "素履之往，独行愿也。",
+   "reading": "无咎在守素而行、不招过失，不是得回之辞。五气皆找不回：寅卯、巳午离火在旺相之列，比和专条不用；申酉、四季本用比和、克体之卦无气，因结局变用坎水泄体（「体生用，物难见」「变为事占之终应」）不用；亥子体与比和之卦皆无气。正文分月取王注「履道恶华，故素乃无咎」「处履以素，何往不从」「必独行其愿，物无犯也」、孔疏两段、程传三段、本义，落在启事朴实、不渲染、不图捷径；讼卦大象「作事谋始」只取找法，讼「终凶」不作结论依据。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 2,
+   "text": "履道坦坦，幽人贞吉。",
+   "image": "幽人贞吉，中不自乱也。",
+   "reading": "贞吉在守正居中、幽居自持，吉辞不翻；幽人不读成暗处，不据此推宠物所在。五气离火得巽、震两木相生而有力，变用震木为体所克，全盘无生体之卦。分月取王注「履道尚谦」「居内履中，隐显同也」「在幽而贞，宜其吉」、孔疏、程传「履道在于安静」「中心安静，不以利欲自乱」、本义；落在不躁、不走险路。无妄只取「俱行实理」。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F010-A01"
+   ]
+  },
+  {
+   "movingLine": 3,
+   "text": "眇能视，跛能履。履虎尾，咥人凶。武人为于大君。",
+   "image": "眇能视，不足以有明也。跛能履，不足以与行也。咥人之凶，位不当也。武人为于大君，志刚也。",
+   "reading": "眇、跛、咥人都是借象说六三才弱而自恃、志刚冒进，凶落在爻主不量力上，与五气皆找不回同向，作提醒；不推成任何现实的伤病、咬伤或意外，也不当作宠物的处境。正文落在不凭一眼相似就认、不涉险地、不硬争、凡事多核一层。申酉、四季同气两处（本用兑、变用乾）引「体党多而体势盛」，体旺只在申酉引乘旺句。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 4,
+   "text": "履虎尾，愬愬，终吉。",
+   "image": "愬愬终吉，志行也。",
+   "reading": "终吉在九四谦惧自守而志得行，吉辞不翻；虎尾只是危近之象。体为下卦兑金，体互离火得用互、变用两处巽木相生，克在贴身处，引「体互最紧」（原书引文）。正文落在随身带牵引绳零食、不追、留一项不公开特征核实来电、给帮手写说明。变卦中孚不引卦辞与大象。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F010-A01"
+   ]
+  },
+  {
+   "movingLine": 5,
+   "text": "夬履，贞厉。",
+   "image": "夬履贞厉，位正当也。",
+   "reading": "厉在刚决而处尊之危，与五气皆找不回同向，作提醒。体互、变用两处离火克体（「克体多者则愈凶」「变卦克体，事于末后，必有不吉」）。正文取王注、孔疏「夬者，决也」、程传「未尝不尽天下之议」「若自任刚明，决行不顾」、本义「伤于所恃」，落在不急于认领、多听旁人见闻、渠道并行、分工；睽大象「同而异」只取分工之意。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 6,
+   "text": "视履考祥，其旋元吉。",
+   "image": "元吉在上，大有庆也。",
+   "reading": "其旋依王注「居极应说，高而不危，是其旋也」读作回旋不危、周旋完备，不读作走失者折返；元吉在上九履道已成，吉辞不翻。视履考祥落在回看已做的查找、按清单补漏、订正旧启事、跟进未回的消息。申酉、四季同气两处（本用乾、变用兑）引「体党多而体势盛」。兑卦大象「朋友讲习」只取找法。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "F010-A01"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "F010-A01",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "10/2/*",
+    "10/4/*",
+    "10/6/*"
+   ],
+   "finding": "九二「幽人贞吉」、九四「终吉」、上九「其旋元吉」都是吉辞，而三爻五气皆无生有克，判找不回。按问项口径，表外吉辞只作提醒、不翻结论；正文逐篇写明吉在爻主自守、谦惧或行事圆满，不落在找回上；上九「其旋」照裁定读作回旋不危。登记备查，不据正文改判。"
+  },
+  {
+   "id": "F010-T01",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "10/1/亥",
+    "10/1/子",
+    "10/2/亥",
+    "10/2/子",
+    "10/3/亥",
+    "10/3/子",
+    "10/4/亥",
+    "10/4/子",
+    "10/5/亥",
+    "10/5/子",
+    "10/6/亥",
+    "10/6/子"
+   ],
+   "finding": "五气源第10栏亥子各行（第3、8、13、18、23、28行）依据里写有「mh-117中应、mh-122克体气日、mh-143巳午火」一类内部卦例编号，提示以「查问可能需要」「这是中途小阻参考」等审稿口吻起句；另有多行依据写「吉应」「不作……日」一类。月稿取期按原种类与位置重写事件、提示与依据，不留编号；第10栏本身未改，发布回写时须一并订正。"
+  },
+  {
+   "id": "F010-S01",
+   "status": "corrected-unsupported-scenes",
+   "keys": [
+    "10/*/*"
+   ],
+   "finding": "现实边界：履卦「虎尾」「咥人」「眇」「跛」等象一律只作爻主借象，不写宠物的伤病、咬伤或处境；判找不回的72篇都照常给查找办法，不许诺以后；危险地方写请专业救助人员处理；机构写本地收容所、动物管理部门（animal control）、宠物医院、芯片登记、本地 humane society 等，不写国内机构。"
+  },
+  {
+   "id": "F010-C01",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "10/*/*"
+   ],
+   "finding": "72篇同为找不回，且下互（或体互）离火得巽木相生作有力的结构六爻反复出现，写作中同卦异爻的篇间相似多次超过8%，六三、九四、九五、上九各整爻重写一稿；全卦以「这一回难把它找回来」起笔者压到10篇（门槛上限），其余判词说法轮换。"
+  },
+  {
+   "id": "I010-R01",
+   "status": "fixed",
+   "keys": [
+    "10/1/午",
+    "10/2/辰",
+    "10/3/酉",
+    "10/3/子",
+    "10/5/卯",
+    "10/6/卯",
+    "10/6/丑"
+   ],
+   "finding": "ai-independent-read：换人整卦通读，72 篇标题、简断、全部自然段、专业说明与取期逐篇整篇读完（初九至上九各 12 篇），对照 packet、indirect-audit --table、pet-packet 依据栏，所引王注孔疏、程传、本义逐字回查 sources/reference。结论、judgment、timing 未动。改 7 篇 8 处：(1) 首句以月令起头：10/3/子「子月这一盘难把它找回来：水当令，」改「难把它找回来：子月这一盘水当令，」；10/6/卯「卯木之下，难把它找回来，问题在木生火、火克金……」改「难把它找回来，问题在卯月木生火、火克金……」。(2) 伤病比喻：10/3/酉「挨这一下伤不到筋骨」改「挨这一下伤你不深」。(3) 两层生克连成因果：10/5/卯「你越是够不着它，它越是在背后给两团火添柴」改「而它同时还在背后给两团火添柴」。(4) 生克自相抵：10/6/卯 体克巽木而写「它不受制，反倒一直在喂那团火」，改「它被你克着，却一直在喂那团火」。(5) 用词易混：10/1/午「中段那团火是此盘的坎」（本盘收尾正是坎水）改「是此盘的难处」；10/2/辰、10/6/丑同段先说没有坎水、又以「这道坎」「那道坎」喻阻，改「这道阻挡」「那道阻挡」。改后 7 篇整篇读回，正文 482–524 字；全卦最短 474、中位 502.5。第 9 栏、第 10 栏逐行对盘面未见事实错。现实边界、安慰许诺、断动物心意、跨月「最」、查找办法整串照列逐篇查过，未见其余问题。"
+  }
+ ],
+ "batchReadback": [
+  {
+   "movingLine": 1,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期完整输出读回；读回后改动的篇改后整篇或改句再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 2,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期完整输出读回；读回后改动的篇改后整篇或改句再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 3,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期完整输出读回；读回后改动的篇改后整篇或改句再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 4,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期完整输出读回；读回后改动的篇改后整篇或改句再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 5,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期完整输出读回；读回后改动的篇改后整篇或改句再读。",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 6,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期完整输出读回；读回后改动的篇改后整篇或改句再读。",
+   "status": "author-readback-complete"
+  }
+ ],
+ "checks": {
+  "checkMonthlyDraft": "passed（每爻）",
+  "styleMonthly": "passed：月份开头正文1篇、简断0，平均句长33.6，宜每千句144，简断均82，正文中位502.5、最短474、最长542，同一开头10篇",
+  "consolationScan": 0,
+  "ruleAudit": 0,
+  "ruleAuditCol9": 0,
+  "shortCheck": 0,
+  "tishuaiAudit": 0,
+  "meihuaAttrAudit": 0,
+  "intraRepeat8": 0,
+  "climateScan": 0,
+  "crossSim": "别卦与同卦异爻超8%为0，同爻异月超15%为0",
+  "commentaryAudit": "本卦未核实0"
+ },
+ "independentReview": {
+  "status": "ai-independent-read",
+  "reviewerIsHuman": false,
+  "scope": "换人整卦 72 篇通读（标题、简断、全部自然段、专业说明、取期逐篇整篇读完），见 docs/review/JOBCHANGE_INDEPENDENT_READ.md 与 docs/review/PET_MONTHLY_BRIEF.md；读者未参与本卦写作。"
+ },
+ "realWorldPredictionAccuracy": "not-validated"
+}

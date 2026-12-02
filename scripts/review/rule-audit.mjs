@@ -46,6 +46,8 @@ for (let h = 1; h <= 64; h++) {
   const hit = (rule, re, cond = true, skip = null) => { if (!cond) return; for (const s of sents) { const t = s.replace(/体卦虽衰，亦无大害也|小有言语之伤而无大害|虽未至于大害/gu, ''); if (re.test(t) && !(skip && skip.test(t))) out.push(`${key}\t${rule}\t${s.trim()}`); } };
   // 受制之卦本身处死、处囚时「几乎克不动」可留；泄耗、日常之「实」不属受制之卦。
   hit('受制之卦说成仍厚或减得有限', R_RESTRAINED, restrained, /泄|日子|日常|为你所克|(?:死|囚)[^。]{0,16}几乎克不动/u);
+  // 2026-12-02 宠物找回起：受制之卦不写「仍压着」（复合、新桃花已写完的稿另列清单，不在此拦）。
+  hit('受制之卦说成仍压', /仍压在|都压着|仍压着/u, restrained && item === 'lost-pet-recovery', /为你所克|受你所克/u);
   hit('用党多说体有力', R_USEPARTY, useParty, CONTRAST);
   // 只拦提到该卦卦名、又无转折（「可它」「偏偏」「按有力」）的句子。
   for (const e of effs.filter(e => e.effect === 'control-strengthened')) { const tg = node(e.role)?.trigram; if (tg) hit('得生而盛之克说成轻', new RegExp(tg + '[^。；]{0,16}(?:' + R_STRONG_LIGHT.source + ')', 'u'), true, /为你所克|受你所克|你克|可它|偏偏|按有力|却|本来|照理|按理/u); }
