@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "item": "exam",
   "scope": "monthly-source-and-render-validation",
-  "articleCount": 1836,
+  "articleCount": 1884,
   "hexagrams": [
     {
       "primaryId": 1,
@@ -382,16 +382,31 @@
     {
       "primaryId": 26,
       "name": "山天大畜",
-      "articles": 36,
-      "sourceSha256": "4b62aaa89d6eacb446d46f46e62dd09c12232e6006ab9d5a161ba594bcd51040",
-      "authorWholeArticlesRead": 36,
+      "articles": 72,
+      "sourceSha256": "6cb5d28154c440027f254a7df1cd3594197ab52fb3d33887fe3c3af181073a60",
+      "authorWholeArticlesRead": 72,
       "bodyHanRange": [
-        451,
-        577
+        450,
+        501
       ],
       "outcomes": {
-        "favourable": 12,
-        "difficult": 24
+        "favourable": 36,
+        "difficult": 36
+      }
+    },
+    {
+      "primaryId": 27,
+      "name": "山雷颐",
+      "articles": 12,
+      "sourceSha256": "ea391ff70af90f4de81fde9b4ba503a58b6718682c5569da8cf406fcd55f339d",
+      "authorWholeArticlesRead": 12,
+      "bodyHanRange": [
+        456,
+        508
+      ],
+      "outcomes": {
+        "favourable": 0,
+        "difficult": 12
       }
     }
   ],
@@ -27963,29 +27978,629 @@
         }
       ],
       "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/寅",
+      "old": "有生体之卦，又有克体之卦：死艮本用薄生囚乾，体互兑金比和；相离变用克体，又得用互震木生、无水克，按有力论。变用克体有力而体弱，《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。六四「童牛之牿，元吉」是大吉断辞，直指所问；体囚而克体之卦有力，吉辞不足以翻。",
+      "new": "有生体之卦，又有克体之卦：死艮本用薄生囚乾，体互兑金比和；相离变用克体，又得用互震木生、无水直接制离，生火只按一层论，所克有力，月令原态照留。变用克体有力而体弱，《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。六四「童牛之牿，元吉」是大吉断辞，直指所问；体囚而克体之卦有力，吉辞不足以翻。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/卯",
+      "old": "有生体之卦，又有克体之卦：死艮本用薄生囚乾，体互兑金比和；相离变用克体，又得用互震木生、无水克，按有力论。变用克体有力而体弱，《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。六四「童牛之牿，元吉」是大吉断辞，直指所问；体囚而克体之卦有力，吉辞不足以翻。",
+      "new": "有生体之卦，又有克体之卦：死艮本用薄生囚乾，体互兑金比和；相离变用克体，又得用互震木生、无水直接制离，生火只按一层论，所克有力，月令原态照留。变用克体有力而体弱，《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。六四「童牛之牿，元吉」是大吉断辞，直指所问；体囚而克体之卦有力，吉辞不足以翻。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/辰",
+      "old": "有生体之卦，又有克体之卦：旺艮本用生相乾，相兑比和，体克囚震；变用离火克体，月令休而得用互震木生、无水克，按有力论（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问；生体之艮旺、体相，而末段克体之卦有力，吉辞不足以翻。",
+      "new": "有生体之卦，又有克体之卦：旺艮本用生相乾，相兑比和，体克囚震；变用离火克体，月令休而得用互震木生、无水直接制离，生火只按一层论，所克有力，月令原态照留（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问；生体之艮旺、体相，而末段克体之卦有力，吉辞不足以翻。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/巳",
+      "old": "有生体之卦，又有克体之卦：相艮本用生死乾；旺离变用克体，又得用互震木生。体死而克体之卦旺，《体用衰旺之诀》「但不要克体之卦气旺。而体卦气衰是不吉之占」（804 行）；《衰旺论》「若体衰而逢克，则其凶甚矣」（688 行），定为过不了。六四元吉直指所问，体死逢旺克，吉辞不足以翻。",
+      "new": "有生体之卦，又有克体之卦：相艮本用生死乾；旺离变用克体，又得用互震木生一层；原月态照留。体死而克体之卦旺，《体用衰旺之诀》「但不要克体之卦气旺。而体卦气衰是不吉之占」（804 行）；《衰旺论》「若体衰而逢克，则其凶甚矣」（688 行），定为过不了。六四元吉直指所问，体死逢旺克，吉辞不足以翻。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/午",
+      "old": "有生体之卦，又有克体之卦：相艮本用生死乾；旺离变用克体，又得用互震木生。体死而克体之卦旺，《体用衰旺之诀》「但不要克体之卦气旺。而体卦气衰是不吉之占」（804 行）；《衰旺论》「若体衰而逢克，则其凶甚矣」（688 行），定为过不了。六四元吉直指所问，体死逢旺克，吉辞不足以翻。",
+      "new": "有生体之卦，又有克体之卦：相艮本用生死乾；旺离变用克体，又得用互震木生一层；原月态照留。体死而克体之卦旺，《体用衰旺之诀》「但不要克体之卦气旺。而体卦气衰是不吉之占」（804 行）；《衰旺论》「若体衰而逢克，则其凶甚矣」（688 行），定为过不了。六四元吉直指所问，体死逢旺克，吉辞不足以翻。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/未",
+      "old": "有生体之卦，又有克体之卦：旺艮本用生相乾，相兑比和，体克囚震；变用离火克体，月令休而得用互震木生、无水克，按有力论（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问；生体之艮旺、体相，而末段克体之卦有力，吉辞不足以翻。",
+      "new": "有生体之卦，又有克体之卦：旺艮本用生相乾，相兑比和，体克囚震；变用离火克体，月令休而得用互震木生、无水直接制离，生火只按一层论，所克有力，月令原态照留（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问；生体之艮旺、体相，而末段克体之卦有力，吉辞不足以翻。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/申",
+      "old": "有生体之卦，又有克体之卦：休艮本用生旺乾，旺兑比和，体克死震；变用离火克体，月令囚而得用互震木生、无水克，按有力论（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问，克体之卦有力、生体之艮休无气，吉辞不足以翻。体旺免于大害。",
+      "new": "有生体之卦，又有克体之卦：休艮本用生旺乾，旺兑比和，体克死震；变用离火克体，月令囚而得用互震木生、无水直接制离，生火只按一层论，所克有力，月令原态照留（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问，克体之卦有力、生体之艮休无气，吉辞不足以翻。体旺免于大害。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/酉",
+      "old": "有生体之卦，又有克体之卦：休艮本用生旺乾，旺兑比和，体克死震；变用离火克体，月令囚而得用互震木生、无水克，按有力论（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问，克体之卦有力、生体之艮休无气，吉辞不足以翻。体旺免于大害。",
+      "new": "有生体之卦，又有克体之卦：休艮本用生旺乾，旺兑比和，体克死震；变用离火克体，月令囚而得用互震木生、无水直接制离，生火只按一层论，所克有力，月令原态照留（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问，克体之卦有力、生体之艮休无气，吉辞不足以翻。体旺免于大害。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/戌",
+      "old": "有生体之卦，又有克体之卦：旺艮本用生相乾，相兑比和，体克囚震；变用离火克体，月令休而得用互震木生、无水克，按有力论（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问；生体之艮旺、体相，而末段克体之卦有力，吉辞不足以翻。",
+      "new": "有生体之卦，又有克体之卦：旺艮本用生相乾，相兑比和，体克囚震；变用离火克体，月令休而得用互震木生、无水直接制离，生火只按一层论，所克有力，月令原态照留（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问；生体之艮旺、体相，而末段克体之卦有力，吉辞不足以翻。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/亥",
+      "old": "有生体之卦，又有克体之卦：囚艮本用生休乾，休兑比和，体休难制相震；变用离火克体，月令死而得用互震木生、无水克，按有力论（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问，体休、生体之艮囚、克体之卦有力，吉辞不足以翻。",
+      "new": "有生体之卦，又有克体之卦：囚艮本用生休乾，休兑比和，体休难制相震；变用离火克体，月令死而得用互震木生、无水直接制离，生火只按一层论，所克有力，月令原态照留（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问，体休、生体之艮囚、克体之卦有力，吉辞不足以翻。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/子",
+      "old": "有生体之卦，又有克体之卦：囚艮本用生休乾，休兑比和，体休难制相震；变用离火克体，月令死而得用互震木生、无水克，按有力论（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问，体休、生体之艮囚、克体之卦有力，吉辞不足以翻。",
+      "new": "有生体之卦，又有克体之卦：囚艮本用生休乾，休兑比和，体休难制相震；变用离火克体，月令死而得用互震木生、无水直接制离，生火只按一层论，所克有力，月令原态照留（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问，体休、生体之艮囚、克体之卦有力，吉辞不足以翻。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/4/丑",
+      "old": "有生体之卦，又有克体之卦：旺艮本用生相乾，相兑比和，体克囚震；变用离火克体，月令休而得用互震木生、无水克，按有力论（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问；生体之艮旺、体相，而末段克体之卦有力，吉辞不足以翻。",
+      "new": "有生体之卦，又有克体之卦：旺艮本用生相乾，相兑比和，体克囚震；变用离火克体，月令休而得用互震木生、无水直接制离，生火只按一层论，所克有力，月令原态照留（682、143 行）。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），按结局定为过不了。六四元吉直指所问；生体之艮旺、体相，而末段克体之卦有力，吉辞不足以翻。",
+      "reason": "明确用互震木助末离按一层相生，实际能克与原月态分列。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接生克作用及第十三节爻辞升档条件"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "体用互变之诀以变卦为事占终应"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气中六四判断与取期的关系"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/5/辰",
+      "old": "有生体之卦，无克体之卦：艮本用生相乾，月令旺而受用互震木克、无火生，按气弱论，生轻；相兑比和，体克囚震、囚巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行）；体有气，定为能过，且卷尾有余。六五吉辞同向。",
+      "new": "有生体之卦，无克体之卦：艮本用生相乾，月令旺而受用互震木克、无火生，实际生力减一层，原月态照留，生轻；相兑比和，体克囚震、囚巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行）；体有气，定为能过，末段仍有余力。六五吉辞同向。",
+      "reason": "将本用艮土受震牵制的实际生力同月令原态分开，去除对考试形式的预设。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，盘内作用不改五态"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《占卦诀》无克体之卦可成，《求名占》体克用成迟"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断及取期角色"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/5/巳",
+      "old": "有生体之卦，无克体之卦：艮本用生死乾，月令相而受用互震木克、无火生，按气弱论，生薄；死兑比和，体克休震、休巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），定为能过；体死有生，《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行）。六五吉辞同向。",
+      "new": "有生体之卦，无克体之卦：艮本用生死乾，月令相而受用互震木克、无火生，实际生力减一层，原月态照留，生薄；死兑比和，体克休震、休巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），定为能过；体死有生，《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行）。六五吉辞同向。",
+      "reason": "将本用艮土受震牵制的实际生力同月令原态分开，去除对考试形式的预设。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，盘内作用不改五态"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《占卦诀》无克体之卦可成，《求名占》体克用成迟"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断及取期角色"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/5/午",
+      "old": "有生体之卦，无克体之卦：艮本用生死乾，月令相而受用互震木克、无火生，按气弱论，生薄；死兑比和，体克休震、休巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），定为能过；体死有生，《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行）。六五吉辞同向。",
+      "new": "有生体之卦，无克体之卦：艮本用生死乾，月令相而受用互震木克、无火生，实际生力减一层，原月态照留，生薄；死兑比和，体克休震、休巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），定为能过；体死有生，《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行）。六五吉辞同向。",
+      "reason": "将本用艮土受震牵制的实际生力同月令原态分开，去除对考试形式的预设。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，盘内作用不改五态"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《占卦诀》无克体之卦可成，《求名占》体克用成迟"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断及取期角色"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/5/未",
+      "old": "有生体之卦，无克体之卦：艮本用生相乾，月令旺而受用互震木克、无火生，按气弱论，生轻；相兑比和，体克囚震、囚巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行）；体有气，定为能过，且卷尾有余。六五吉辞同向。",
+      "new": "有生体之卦，无克体之卦：艮本用生相乾，月令旺而受用互震木克、无火生，实际生力减一层，原月态照留，生轻；相兑比和，体克囚震、囚巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行）；体有气，定为能过，末段仍有余力。六五吉辞同向。",
+      "reason": "将本用艮土受震牵制的实际生力同月令原态分开，去除对考试形式的预设。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，盘内作用不改五态"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《占卦诀》无克体之卦可成，《求名占》体克用成迟"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断及取期角色"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/5/申",
+      "old": "有生体之卦，无克体之卦：休艮本用生旺乾，受用互震木克、无火生，按气弱论；旺兑比和，体制死震、死巽于中末。体旺，《体用衰旺之诀》「若卦体旺而复有生体之卦，吉事之来，可刻期而至矣」（804 行），定为能过，且过得轻。六五吉辞同向。",
+      "new": "有生体之卦，无克体之卦：休艮本用生旺乾，受用互震木克、无火生，实际生力减一层，原月态照留；旺兑比和，体制死震、死巽于中末。体旺，《体用衰旺之诀》「若卦体旺而复有生体之卦，吉事之来，可刻期而至矣」（804 行），定为能过，且过得轻。六五吉辞同向。",
+      "reason": "将本用艮土受震牵制的实际生力同月令原态分开，去除对考试形式的预设。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，盘内作用不改五态"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《占卦诀》无克体之卦可成，《求名占》体克用成迟"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断及取期角色"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/5/酉",
+      "old": "有生体之卦，无克体之卦：休艮本用生旺乾，受用互震木克、无火生，按气弱论；旺兑比和，体制死震、死巽于中末。体旺，《体用衰旺之诀》「若卦体旺而复有生体之卦，吉事之来，可刻期而至矣」（804 行），定为能过，且过得轻。六五吉辞同向。",
+      "new": "有生体之卦，无克体之卦：休艮本用生旺乾，受用互震木克、无火生，实际生力减一层，原月态照留；旺兑比和，体制死震、死巽于中末。体旺，《体用衰旺之诀》「若卦体旺而复有生体之卦，吉事之来，可刻期而至矣」（804 行），定为能过，且过得轻。六五吉辞同向。",
+      "reason": "将本用艮土受震牵制的实际生力同月令原态分开，去除对考试形式的预设。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，盘内作用不改五态"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《占卦诀》无克体之卦可成，《求名占》体克用成迟"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断及取期角色"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/5/戌",
+      "old": "有生体之卦，无克体之卦：艮本用生相乾，月令旺而受用互震木克、无火生，按气弱论，生轻；相兑比和，体克囚震、囚巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行）；体有气，定为能过，且卷尾有余。六五吉辞同向。",
+      "new": "有生体之卦，无克体之卦：艮本用生相乾，月令旺而受用互震木克、无火生，实际生力减一层，原月态照留，生轻；相兑比和，体克囚震、囚巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行）；体有气，定为能过，末段仍有余力。六五吉辞同向。",
+      "reason": "将本用艮土受震牵制的实际生力同月令原态分开，去除对考试形式的预设。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，盘内作用不改五态"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《占卦诀》无克体之卦可成，《求名占》体克用成迟"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断及取期角色"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/5/丑",
+      "old": "有生体之卦，无克体之卦：艮本用生相乾，月令旺而受用互震木克、无火生，按气弱论，生轻；相兑比和，体克囚震、囚巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行）；体有气，定为能过，且卷尾有余。六五吉辞同向。",
+      "new": "有生体之卦，无克体之卦：艮本用生相乾，月令旺而受用互震木克、无火生，实际生力减一层，原月态照留，生轻；相兑比和，体克囚震、囚巽。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行）；体有气，定为能过，末段仍有余力。六五吉辞同向。",
+      "reason": "将本用艮土受震牵制的实际生力同月令原态分开，去除对考试形式的预设。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，盘内作用不改五态"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《占卦诀》无克体之卦可成，《求名占》体克用成迟"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断及取期角色"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/6/辰",
+      "old": "有生体之卦，无克体之卦：艮本用、坤变用分段生相乾，月令皆旺而受用互震木克、无火生，按气弱论，生稍减而仍实；相兑比和，体制囚震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），体有气，定为能过；《求名占》「用生体，名易成，或因名有得」（553 行）。上九道大行，同向。",
+      "new": "有生体之卦，无克体之卦：艮本用、坤变用分段生相乾，月令皆旺而受用互震木克、无火生，艮、坤实际生力各按一层稍减，月令原态照留，生稍减而仍实；相兑比和，体制囚震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），体有气，定为能过；《求名占》「用生体，名易成，或因名有得」（553 行）。上九道大行，同向。",
+      "reason": "区分艮坤原月态与中震一层牵制后的实际生力，保留初生、末生所在的阶段及原断。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，原月态不改"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《体用互变之诀》变卦为终应，变用生体主末段有吉"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断与末坤取期"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/6/巳",
+      "old": "有生体之卦，无克体之卦：艮本用、坤变用分段生死乾，月令皆相而受用互震木克、无火生，按气弱论，生薄；死兑比和，体克休震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），定为能过；《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行），过而费工。上九亨，同向。",
+      "new": "有生体之卦，无克体之卦：艮本用、坤变用分段生死乾，月令皆相而受用互震木克、无火生，艮、坤实际生力各按一层稍减，月令原态照留，生薄；死兑比和，体克休震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），定为能过；《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行），过而费工。上九亨，同向。",
+      "reason": "区分艮坤原月态与中震一层牵制后的实际生力，保留初生、末生所在的阶段及原断。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，原月态不改"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《体用互变之诀》变卦为终应，变用生体主末段有吉"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断与末坤取期"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/6/午",
+      "old": "有生体之卦，无克体之卦：艮本用、坤变用分段生死乾，月令皆相而受用互震木克、无火生，按气弱论，生薄；死兑比和，体克休震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），定为能过；《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行），过而费工。上九亨，同向。",
+      "new": "有生体之卦，无克体之卦：艮本用、坤变用分段生死乾，月令皆相而受用互震木克、无火生，艮、坤实际生力各按一层稍减，月令原态照留，生薄；死兑比和，体克休震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），定为能过；《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行），过而费工。上九亨，同向。",
+      "reason": "区分艮坤原月态与中震一层牵制后的实际生力，保留初生、末生所在的阶段及原断。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，原月态不改"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《体用互变之诀》变卦为终应，变用生体主末段有吉"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断与末坤取期"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/6/未",
+      "old": "有生体之卦，无克体之卦：艮本用、坤变用分段生相乾，月令皆旺而受用互震木克、无火生，按气弱论，生稍减而仍实；相兑比和，体制囚震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），体有气，定为能过；《求名占》「用生体，名易成，或因名有得」（553 行）。上九道大行，同向。",
+      "new": "有生体之卦，无克体之卦：艮本用、坤变用分段生相乾，月令皆旺而受用互震木克、无火生，艮、坤实际生力各按一层稍减，月令原态照留，生稍减而仍实；相兑比和，体制囚震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），体有气，定为能过；《求名占》「用生体，名易成，或因名有得」（553 行）。上九道大行，同向。",
+      "reason": "区分艮坤原月态与中震一层牵制后的实际生力，保留初生、末生所在的阶段及原断。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，原月态不改"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《体用互变之诀》变卦为终应，变用生体主末段有吉"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断与末坤取期"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/6/申",
+      "old": "有生体之卦，无克体之卦：休艮、休坤先后生旺乾，受用互震木克、无火生，按气弱论；旺兑比和，体制死震。体旺复有生体，《体用衰旺之诀》「若卦体旺而复有生体之卦，吉事之来，可刻期而至矣」（804 行），定为能过。上九畜极而通，同向。",
+      "new": "有生体之卦，无克体之卦：休艮、休坤先后生旺乾，受用互震木克、无火生，艮、坤实际生力各按一层稍减，月令原态照留；旺兑比和，体制死震。体旺复有生体，《体用衰旺之诀》「若卦体旺而复有生体之卦，吉事之来，可刻期而至矣」（804 行），定为能过。上九畜极而通，同向。",
+      "reason": "区分艮坤原月态与中震一层牵制后的实际生力，保留初生、末生所在的阶段及原断。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，原月态不改"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《体用互变之诀》变卦为终应，变用生体主末段有吉"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断与末坤取期"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/6/酉",
+      "old": "有生体之卦，无克体之卦：休艮、休坤先后生旺乾，受用互震木克、无火生，按气弱论；旺兑比和，体制死震。体旺复有生体，《体用衰旺之诀》「若卦体旺而复有生体之卦，吉事之来，可刻期而至矣」（804 行），定为能过。上九畜极而通，同向。",
+      "new": "有生体之卦，无克体之卦：休艮、休坤先后生旺乾，受用互震木克、无火生，艮、坤实际生力各按一层稍减，月令原态照留；旺兑比和，体制死震。体旺复有生体，《体用衰旺之诀》「若卦体旺而复有生体之卦，吉事之来，可刻期而至矣」（804 行），定为能过。上九畜极而通，同向。",
+      "reason": "区分艮坤原月态与中震一层牵制后的实际生力，保留初生、末生所在的阶段及原断。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，原月态不改"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《体用互变之诀》变卦为终应，变用生体主末段有吉"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断与末坤取期"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/6/戌",
+      "old": "有生体之卦，无克体之卦：艮本用、坤变用分段生相乾，月令皆旺而受用互震木克、无火生，按气弱论，生稍减而仍实；相兑比和，体制囚震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），体有气，定为能过；《求名占》「用生体，名易成，或因名有得」（553 行）。上九道大行，同向。",
+      "new": "有生体之卦，无克体之卦：艮本用、坤变用分段生相乾，月令皆旺而受用互震木克、无火生，艮、坤实际生力各按一层稍减，月令原态照留，生稍减而仍实；相兑比和，体制囚震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），体有气，定为能过；《求名占》「用生体，名易成，或因名有得」（553 行）。上九道大行，同向。",
+      "reason": "区分艮坤原月态与中震一层牵制后的实际生力，保留初生、末生所在的阶段及原断。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，原月态不改"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《体用互变之诀》变卦为终应，变用生体主末段有吉"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断与末坤取期"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
+    },
+    {
+      "key": "26/6/丑",
+      "old": "有生体之卦，无克体之卦：艮本用、坤变用分段生相乾，月令皆旺而受用互震木克、无火生，按气弱论，生稍减而仍实；相兑比和，体制囚震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），体有气，定为能过；《求名占》「用生体，名易成，或因名有得」（553 行）。上九道大行，同向。",
+      "new": "有生体之卦，无克体之卦：艮本用、坤变用分段生相乾，月令皆旺而受用互震木克、无火生，艮、坤实际生力各按一层稍减，月令原态照留，生稍减而仍实；相兑比和，体制囚震。《占卦诀》「无克体之卦，则吉事必可成就矣」（792 行），体有气，定为能过；《求名占》「用生体，名易成，或因名有得」（553 行）。上九道大行，同向。",
+      "reason": "区分艮坤原月态与中震一层牵制后的实际生力，保留初生、末生所在的阶段及原断。",
+      "sourceEvidence": [
+        {
+          "path": "docs/READING_POLICY_V2.md",
+          "scope": "第八节间接作用只按一层，原月态不改"
+        },
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《体用互变之诀》变卦为终应，变用生体主末段有吉"
+        },
+        {
+          "path": "sources/editorial/exam/hex-026.json",
+          "scope": "原五气判断与末坤取期"
+        }
+      ],
+      "interpretationApproval": "not-implied-by-structural-check"
     }
   ],
   "duplicateArticles": [],
   "duplicateParagraphs": [],
   "duplicateLongSentences": [],
-  "chartComparisons": 49572,
+  "chartComparisons": 50868,
   "chartMismatches": [],
-  "dateCases": 3672,
+  "dateCases": 3768,
   "bodyHanRange": [
-    451,
+    450,
     578
   ],
   "shortHanRange": [
-    64,
+    62,
     112
   ],
   "independentFullCopyReview": "not-performed-by-this-script",
   "realWorldPredictionAccuracy": "not-validated",
   "status": "passed",
   "examIndependentReadback": {
-    "coverage": 36,
-    "sourceSha256": "4b62aaa89d6eacb446d46f46e62dd09c12232e6006ab9d5a161ba594bcd51040",
-    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-026.json",
-    "status": "verified-article-hashes"
+    "coverage": 84,
+    "status": "verified-article-hashes",
+    "hexagrams": [
+      {
+        "primaryId": 26,
+        "coverage": 72,
+        "sourceSha256": "6cb5d28154c440027f254a7df1cd3594197ab52fb3d33887fe3c3af181073a60",
+        "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-026.json"
+      },
+      {
+        "primaryId": 27,
+        "coverage": 12,
+        "sourceSha256": "ea391ff70af90f4de81fde9b4ba503a58b6718682c5569da8cf406fcd55f339d",
+        "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-027.json"
+      }
+    ]
   }
 }
