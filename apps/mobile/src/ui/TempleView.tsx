@@ -1,4 +1,5 @@
 import { Component, Suspense, cloneElement, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
+import { goHomepage, onWeb } from './WebWelcome';
 import { BrandMark } from './BrandMark';
 import { questionById, shownQuestion } from '../domain/questionCatalog';
 import { topicById } from '../domain/topics';
@@ -471,11 +472,19 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
       {phase === 'idle' && intro === 'done' && PAPER && desk && (
         // 网页版 (2026-11-17): one bar across the top — the name, the three places, and the account.
         <header className="desk-nav">
-          <span className="desk-brand">
+          {onWeb() ? (
+            <a className="desk-brand" href="/" onClick={goHomepage} aria-label="问卦首页">
+            <BrandMark className="desk-mark" />
+            <b>{t.appLatin}</b>
+            <small>{t.homeBrandSub}</small>
+          </a>
+          ) : (
+            <span className="desk-brand">
             <BrandMark className="desk-mark" />
             <b>{t.appLatin}</b>
             <small>{t.homeBrandSub}</small>
           </span>
+          )}
           <nav aria-label={t.placesLabel}>
             {(['altar', 'library', 'records'] as const).map((p) => (
               <button key={p} type="button" aria-current={place === p ? 'page' : undefined} className={place === p ? 'is-on' : ''} onClick={() => onPlace(p)}>
@@ -485,6 +494,11 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
           </nav>
           <span className="desk-me">
             {OPEN_BETA && <span className="desk-pill">{t.meBetaTitle} · {t.meBetaOn}</span>}
+            {onWeb() && (
+              <a className="desk-intro" href="/" onClick={goHomepage}>
+                {settings.lang === 'en' ? 'About Wengua' : '网站首页'}
+              </a>
+            )}
             <button
               type="button"
               onClick={() => {

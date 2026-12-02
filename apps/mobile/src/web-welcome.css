@@ -54,6 +54,8 @@
 .ww .hero .lead { margin: 26px 0 0; max-width: 31em; font-size: 17px; line-height: 1.95; color: var(--ya-2); }
 .ww .ctas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
 .ww .hero .free { margin-top: 16px; font-size: 15.5px; color: var(--ya-2); }
+.ww .hero .main { align-items: start; }
+.ww .hero .card-jian { margin-top: 64px; }
 .ww .card-jian { border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); border: 1px solid var(--gold-rule); }
 .ww .card-jian .xiang { background: var(--lu); padding: 26px 30px; border-bottom: 1px solid var(--gold-rule); }
 .ww .card-jian .xiang small { color: var(--jin); font-size: 14px; letter-spacing: .2em; }
@@ -357,6 +359,7 @@
 .ww .faq details p { margin: 0 0 18px; max-width: 46em; font-size: 16px; line-height: 1.9; color: var(--mo-2); }
 
 @media (max-width: 900px) {
+  .ww .hero .card-jian { margin-top: 0; }
   .ww .ww-band { padding: 64px 0; }
   .ww .pcases, .ww .origin { grid-template-columns: 1fr; }
   .ww .read-demo { grid-template-columns: 1fr; }

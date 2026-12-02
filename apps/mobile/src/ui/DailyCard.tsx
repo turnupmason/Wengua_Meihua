@@ -1,5 +1,5 @@
 /**
- * 今日一卦 in the hall: one slim line under the top bar until it is opened that day; the card shows
+ * 今日一卦 in the hall: one slim line under the top bar, all day (dimmer once opened); the card shows
  * the hexagram, its 卦辞 and 象 in plain words, and the moving line, to think on — no question, no
  * prediction, not counted.
  */
@@ -20,7 +20,7 @@ export interface DailyView {
   movingLine: number;
   line: { label: string; text: string; vernacular: string };
   timeLabel: string;
-  /** Already opened today: the hall stops offering it. */
+  /** Already opened today (the line stays, a little dimmer). */
   seen: boolean;
   onSeen: () => void;
   /** Its page in 藏经阁. */
@@ -36,13 +36,12 @@ export function DailyCard({ t, daily }: { t: Strings; daily: DailyView | null })
   };
   return (
     <>
-      {!daily.seen && (
-      <button type="button" className="followup-strip daily-strip" onClick={() => setOpen(true)} aria-haspopup="dialog">
+      {/* Stays all day (2026-12-02, the user's direction): opened, it can be read again. */}
+      <button type="button" className={`followup-strip daily-strip${daily.seen ? ' is-seen' : ''}`} onClick={() => setOpen(true)} aria-haspopup="dialog">
         <b>{t.dailyKicker}</b>
         <span>{daily.name}</span>
         <em aria-hidden="true">›</em>
       </button>
-      )}
       {createPortal(
         <Exit show={open}>
           {open && (

@@ -1,5 +1,6 @@
 /**
- * Local-only cast history. Questions never leave the device; export is an explicit user action.
+ * Cast history on this device. Typed text and notes never leave it; casts given a 断语 are also kept
+ * under the account on the server and come back after signing in (services/historySync).
  */
 import { CAST_SCHEMA, type CastRecord } from './cast';
 import { safeStore, type KeyValueStore } from './storage';

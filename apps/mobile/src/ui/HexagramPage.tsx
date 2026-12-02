@@ -49,8 +49,8 @@ export function HexagramPage({ knowledge, target, t, lang, onNavigate, onBack }:
     <article className="hex-page" aria-labelledby={`hp-${h.id}`}>
       <div ref={top} />
       <header className="hex-page-head">
-        <button className="icon-btn" onClick={onBack} aria-label={t.back}>
-          ←
+        <button className="icon-btn desk-back" onClick={onBack} aria-label={t.back}>
+          ←<span className="desk-back-label">{t.allHexagrams}</span>
         </button>
         <p className="hex-page-kicker">{t.library}</p>
         <span />

@@ -7,6 +7,7 @@
  * question, 查看说明 at once (no cast). Library, history and settings are small icons at the top.
  */
 import { PAPER } from './paper';
+import { goHomepage, onWeb } from './WebWelcome';
 import { BrandMark } from './BrandMark';
 import { placeStore } from './placeStore';
 import { useDesktop } from './desktop';
@@ -419,7 +420,9 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
   // The six fields, shown until a matter is chosen (and again when the visitor wants to change it).
   const [pickOpen, setPickOpen] = useState(false);
   // On paper (2026-11-15): 首页 → 立问 (the six fields, folding) → 确认 (所问之事, 起卦方式, 时辰, 诚心起卦).
-  const [step, setStep] = useState<'home' | 'ask' | 'confirm'>(() => (takeArrivalAsk() ? 'confirm' : 'home'));
+  // Arrived from the web homepage with a question chosen: 确认 first, and its ← goes back to the homepage.
+  const [arrived, setArrived] = useState(() => takeArrivalAsk());
+  const [step, setStep] = useState<'home' | 'ask' | 'confirm'>(() => (arrived ? 'confirm' : 'home'));
   const [openDomain, setOpenDomain] = useState<string | null>(null);
   const [drawerStart, setDrawerStart] = useState<CatalogSubtype | null>(null);
   // While asking, the tab bar and the rest of the app stay out of the way (TempleView hides the bar).
@@ -609,11 +612,19 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
             {/* 首页 (2026-11-15, the user's direction: 深色 · 问): the name, 乾 in its ring, the motto, one
                 way in (开始问卦), and two quiet ways on: the method and the archive. 我的 is in the menu. */}
             <header className="dark-top">
-              <span className="dark-brand">
+              {onWeb() ? (
+                <a className="dark-brand" href="/" onClick={goHomepage} aria-label="问卦首页">
+                <BrandMark className="dark-mark" />
+                <b>{t.appLatin}</b>
+                <small>{t.homeBrandSub}</small>
+              </a>
+              ) : (
+                <span className="dark-brand">
                 <BrandMark className="dark-mark" />
                 <b>{t.appLatin}</b>
                 <small>{t.homeBrandSub}</small>
               </span>
+              )}
               <button type="button" className="dark-menu" aria-label={t.meTitle} onClick={() => (me ? setShowMe(true) : setShowSettings(true))}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 8h14M9 14h10" />
@@ -621,10 +632,13 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               </button>
             </header>
             <div className="dark-hero">
-              <div className="dark-emblem" aria-hidden="true">
-                {[0, 1, 2, 3, 4, 5].map((i) => (
-                  <i key={i} />
-                ))}
+              {/* Today's hexagram (今日一卦), top line first, its moving line in 朱; 乾 until it is known. */}
+              <div className="dark-emblem" aria-hidden="true" title={daily?.name}>
+                {[5, 4, 3, 2, 1, 0].map((i) => {
+                  const yang = daily ? daily.bits[i] === 1 : true;
+                  const moving = !!daily && daily.movingLine === i + 1;
+                  return <i key={i} className={`${yang ? '' : 'yin'}${moving ? ' mv' : ''}`.trim() || undefined} />;
+                })}
               </div>
               <h1>{t.homeTitle}</h1>
               <p className="dark-lead">{t.homeLead2}</p>
@@ -788,7 +802,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
             {!desk && step === 'confirm' && chosen && (
               <section className="flow-page" aria-label={t.confirmTitle}>
                 <header className="flow-bar">
-                  <button type="button" className="flow-back" onClick={() => setStep('ask')} aria-label={t.confirmBack}>
+                  <button type="button" className="flow-back" onClick={() => (arrived && onWeb() ? (setArrived(false), goHomepage()) : setStep('ask'))} aria-label={t.confirmBack}>
                     ←
                   </button>
                   <span>WENGUA / {t.flowConfirm}</span>

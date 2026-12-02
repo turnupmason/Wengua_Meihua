@@ -542,3 +542,8 @@ body.paper .jian-xiang .jian-tiyong i { color: var(--jin); }
 body.paper .home-panel.v3 .flow-page .enter-row { display: block; width: 100%; }
 /* 确认的按钮: as wide as the page, the words plain (「确认，进入起卦」). */
 body.paper .home-panel.v3 .flow-page .enter-row .enter-seal { flex: 1; width: 100%; max-width: none; min-width: 0; margin: 0; text-indent: 0; letter-spacing: 0.04em; font: 500 16px var(--sans); }
+body.paper a.dark-brand { text-decoration: none; color: inherit; }
+/* 今日一卦 in the emblem (2026-12-02): broken lines and the moving line. */
+body.paper .dark-emblem i.yin { background: linear-gradient(90deg, var(--jin) 0 43%, transparent 43% 57%, var(--jin) 57%); }
+body.paper .dark-emblem i.mv { background: #b5523f; }
+body.paper .dark-emblem i.yin.mv { background: linear-gradient(90deg, #b5523f 0 43%, transparent 43% 57%, #b5523f 57%); }
