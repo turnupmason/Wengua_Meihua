@@ -33,7 +33,7 @@
 | 25、26 | m13 | a892dfb5fd8458b6d | 完，通读 r11 改 79 篇，GATE PASSED，已推送 |
 | 27、28 | m14 | a56561cd9cc32adcd | 完，通读 r12 改 59 篇，GATE PASSED，已推送 |
 | 29、30 | m15 | acc331b61d5e5dc27 | 完，GATE PASSED；通读 r16 a58d7ed55bccf65b4 |
-| 31、32 | m16 | ab7ed7f3605a9e5ba | 完，GATE PASSED；通读 r15 a3c6bbd29bbf3cd73 |
+| 31、32 | m16 | ab7ed7f3605a9e5ba | 完，通读 r15 改 23 篇，GATE PASSED，已推送 |
 | 33、34 | m17 | a293ace9857b67446 | 首爻放行 |
 | 35、36 | m18 | ae63341f3ac08f0fa | 首爻放行 |
 | 37、38 | m19 | a6f5e41d769688f2f | 首爻放行（第 9 栏 37#4 已改同步） |
