@@ -26,19 +26,19 @@
 | 11、12 | m6 | a3e06ba6d8b3d69e3 | 完，通读 r1 改 58 篇，GATE PASSED，已推送 |
 | 13、14 | m7 | a9452e6fe2bec0d89 | 完，通读 r7 改 49 篇，GATE PASSED，已推送 |
 | 15、16 | m8 | a36234d11ed3e8ff3 | 完，通读 r2 改 48 篇，GATE PASSED，已推送 |
-| 17、18 | m9 | af85767b51e87478b | 完，通读 r9 改 81 篇；体力心绪回改中 |
+| 17、18 | m9 | af85767b51e87478b | 完，通读 r9 改 81 篇，GATE PASSED，已推送 |
 | 19、20 | m10 | a2a152b5543d33b32 | 完，GATE PASSED；通读 r13 a7b943f1d2c1ae70e |
 | 21、22 | m11 | ae5a90773963f944a | 完，GATE PASSED；通读 r14 a4d80a508ea1bb684 |
-| 23、24 | m12 | a9ea775e12b6fab08 | 完，通读 r10 改 38 篇；体力心绪回改中 |
+| 23、24 | m12 | a9ea775e12b6fab08 | 完，通读 r10 改 38 篇，GATE PASSED，已推送 |
 | 25、26 | m13 | a892dfb5fd8458b6d | 完，GATE PASSED；通读 r11 a79f90e36e0234cd1 |
-| 27、28 | m14 | a56561cd9cc32adcd | 完，GATE PASSED；通读 r12 aeaeeaea9e453df19 |
+| 27、28 | m14 | a56561cd9cc32adcd | 完，通读 r12 改 59 篇，GATE PASSED，已推送 |
 | 29、30 | m15 | acc331b61d5e5dc27 | 首爻放行（第 9 栏 29#2、#17 已改） |
 | 31、32 | m16 | ab7ed7f3605a9e5ba | 完，GATE PASSED；通读 r15 a3c6bbd29bbf3cd73 |
 | 33、34 | m17 | a293ace9857b67446 | 首爻放行 |
 | 35、36 | m18 | ae63341f3ac08f0fa | 首爻放行 |
 | 37、38 | m19 | a6f5e41d769688f2f | 首爻放行（第 9 栏 37#4 已改同步） |
 | 39、40 | m20 | a6eab63cdbec314c7 | 写首爻 |
-| 41、42 | m21 | a68214f4bc18b62c3 | 写首爻 |
+| 41、42 | m21 | a68214f4bc18b62c3 | 首爻放行 |
 | 43、44 | m22 | a0f0a717bff7f7a2a | 写首爻 |
 | 45、46 | m23 | a50d21867cea762da | 写首爻 |
 
