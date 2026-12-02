@@ -50,6 +50,8 @@ for (let h = 1; h <= 64; h++) {
   hit('受制之卦说成仍压', /仍压在|都压着|仍压着/u, restrained && item === 'lost-pet-recovery', /为你所克|受你所克/u);
   // 2026-12-02 宠物找回起：休、囚不写「受月令所制」（只死才是受当令所克）；写手反复犯，做成检查。
   hit('休囚说成受月令所制', /(?:休|囚)[^。；，]{0,12}(?:受月令所制|受时令所制|被时令压|被月令压)|(?:受月令所制|受时令所制|被时令压|被月令压)[^。；，]{0,6}(?:休|囚)/u, item === 'lost-pet-recovery');
+  // 2026-12-02 宠物找回：开脱套话（通读整批删过）。
+  hit('开脱套话', /不是你(?:哪一步)?(?:做错|没做好)|与你出了多少力无关|与查找是否用心无关|不是怪谁|怪不到你|不是哪一步(?:做错|没做到)|不在你做了什么|不是做法出了错/u, item === 'lost-pet-recovery');
   hit('用党多说体有力', R_USEPARTY, useParty, CONTRAST);
   // 只拦提到该卦卦名、又无转折（「可它」「偏偏」「按有力」）的句子。
   for (const e of effs.filter(e => e.effect === 'control-strengthened')) { const tg = node(e.role)?.trigram; if (tg) hit('得生而盛之克说成轻', new RegExp(tg + '[^。；]{0,16}(?:' + R_STRONG_LIGHT.source + ')', 'u'), true, /为你所克|受你所克|你克|可它|偏偏|按有力|却|本来|照理|按理/u); }
