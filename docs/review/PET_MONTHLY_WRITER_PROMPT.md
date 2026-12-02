@@ -27,7 +27,7 @@
 | 13、14 | m7 | a9452e6fe2bec0d89 | 完，通读 r7 改 49 篇，GATE PASSED，已推送 |
 | 15、16 | m8 | a36234d11ed3e8ff3 | 完，通读 r2 改 48 篇，GATE PASSED，已推送 |
 | 17、18 | m9 | af85767b51e87478b | 完，通读 r9 改 81 篇，GATE PASSED，已推送 |
-| 19、20 | m10 | a2a152b5543d33b32 | 完，GATE PASSED；通读 r13 a7b943f1d2c1ae70e |
+| 19、20 | m10 | a2a152b5543d33b32 | 完，通读 r13 改 66 篇，GATE PASSED，已推送 |
 | 21、22 | m11 | ae5a90773963f944a | 完，GATE PASSED；通读 r14 a4d80a508ea1bb684 |
 | 23、24 | m12 | a9ea775e12b6fab08 | 完，通读 r10 改 38 篇，GATE PASSED，已推送 |
 | 25、26 | m13 | a892dfb5fd8458b6d | 完，通读 r11 改 79 篇，GATE PASSED，已推送 |
