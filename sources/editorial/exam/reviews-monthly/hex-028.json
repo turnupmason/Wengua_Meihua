@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 24,
+  "wholeArticlesRead": 36,
   "authorshipScope": {
-    "currentReadback": "初六、九二合计24篇。九二十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初六、九二、九三合计36篇。九三十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 24,
+    "wholeArticlesRead": 36,
     "editor": "/root/guan_second",
-    "sourceSha256": "90f141906bbdc64bdda98b0b5c739deb07ea307e0e3df425da9ac47a93f4059e",
+    "sourceSha256": "cdc191f839b7ec3fab335b7b150483a398f4514c4eee2abd788f25fff2e2ec74",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-028.json",
-    "scope": "九二新增十二篇独立核读。原12篇与对应逐篇指纹核对一致。"
+    "scope": "九三新增十二篇独立核读。原24篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -67,6 +67,26 @@
     {
       "path": "sources/editorial/exam/hex-028.json",
       "scope": "五气原断与末艮的两类时间信号"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03大過.txt",
+      "scope": "20–47 行，彖卦体、九三及王注孔疏；与网上《周易正义》03大過对校"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "412–416 行，过刚不中、志相从与难以取人之长；据网上《周易传义附录》卷五下核对"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "212 行，卦中如栋及九三以刚居刚"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、795–799、804 行，体生用及末应、旺衰"
+    },
+    {
+      "path": "sources/editorial/exam/hex-028.json",
+      "scope": "五气原断、原阳爻和亥子取期"
     }
   ],
   "findings": [
@@ -107,6 +127,25 @@
         "28/2/丑"
       ],
       "finding": "以不动上兑为体，下巽为本用且受兑所克，上下两个乾互同金比和。九二动为泽山咸，下艮土生兑；四用间取一层巽木克艮，生体实际之助减而未去，核五气数据均为 support-weakened，原月态仍分别死、相、休、囚、旺。前中随月气写轻重，末段之生照有实助处理，全盘无卦克体，原断均能过。辰、戌、丑、未土日均由末艮，春夏冬只参后段所得；秋与四季土参合格结果可确认，现实安排依考方。"
+    },
+    {
+      "id": "hex-028-line-3-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "28/3/寅",
+        "28/3/卯",
+        "28/3/辰",
+        "28/3/巳",
+        "28/3/午",
+        "28/3/未",
+        "28/3/申",
+        "28/3/酉",
+        "28/3/戌",
+        "28/3/亥",
+        "28/3/子",
+        "28/3/丑"
+      ],
+      "finding": "上兑金为体，本用下巽木受体所克，两个互乾金比和。九三动为泽水困，末用下坎水由上兑所生。无生体无克体，末体生用，原十二月均不过。春囚金制旺木、末休水轻耗；夏死金制休木、末囚水亦薄耗；秋旺金能制死木、相坎耗有力；冬休金制相木费力、旺坎末耗重；四季土相兑能担本段、末死坎耗轻但方向仍往外。亥、子日都只参末坎耗用，真实考试和结果日期依考方。专业说明去旧‘耗去的时间补不回来’等具体经过，结论和应期结构不变。"
     }
   ],
   "lineReviews": [
@@ -123,6 +162,14 @@
       "text": "枯杨生稊，老夫得其女妻，无不利。",
       "image": "「老夫女妻」，过以相与也。",
       "reading": "王弼训「稊者，杨之秀」，孔疏详为杨柳之穗，并以九二阳居阴位、越本分救其弱释。程颐与朱熹以稊为根，朱《本义》刊本文字为梯，根下荣而能生于上；程颐又辨「无所不利，未遽至吉」，两注可供分别取义，不合并成同一异文。应用于考试，只取薄处获助且能实用。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 3,
+      "text": "栋桡，凶。",
+      "image": "「栋桡」之凶，不可以有辅也。",
+      "reading": "王弼以九三阳居阳、自守在下体之极而独应上六，心系于一。孔疏说九三用心窄，不能去辅救衰难。程颐另说刚强过甚，难取人之长，旁人也难亲近相辅。朱熹以三、四居全卦之中取栋，九三以刚居刚难胜其重；九三在全卦中间与在内卦不中各说一层。《彖》本末弱是整卦，不作九三爻位的直接训义。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -167,10 +214,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 3,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-02T17:46:13.194Z",
-  "sourceSha256": "90f141906bbdc64bdda98b0b5c739deb07ea307e0e3df425da9ac47a93f4059e",
+  "reviewedAt": "2026-12-02T18:02:37.527Z",
+  "sourceSha256": "cdc191f839b7ec3fab335b7b150483a398f4514c4eee2abd788f25fff2e2ec74",
   "articleReviews": [
     {
       "key": "28/1/寅",
@@ -291,18 +358,78 @@
       "key": "28/2/丑",
       "articleSha256": "e493e93e9981da96863cc19b912e70977ccc7c45773db9d63251d61426cfc2ef",
       "finding": "丑金相前中可以照应，末艮旺而被巽制，所生之分仅照实看。孔疏救弱只用于补不足，参合格结果可确认。"
+    },
+    {
+      "key": "28/3/寅",
+      "articleSha256": "38f81ecadf6906b6ae1c8427626ce0608fcbbd0aabe90e69fdae688ce71dd34d",
+      "finding": "寅兑囚、巽旺，前起克木用自力、后休水受生耗轻。王孔九三不能救弱本义说明，不入实际试题。亥子参尾耗。"
+    },
+    {
+      "key": "28/3/卯",
+      "articleSha256": "149378ba51133a5580eeae2a8ef4f4d7f87917cec0a92bb161d9b7d76320cb33",
+      "finding": "卯用朱注析卦中两位取栋与九三不中。旺木由囚金制，中间同气俱囚，休坎收尾耗薄，原不过。"
+    },
+    {
+      "key": "28/3/辰",
+      "articleSha256": "f7b372d18232821715695bf385c5262400d95a0de440930342eebb14bf2ccde2",
+      "finding": "辰土令给兑相气与卦内无来生分开，相乾互可用。程颐取巽既终在爻位，不能借换考试法成案。亥子参末轻耗。"
+    },
+    {
+      "key": "28/3/巳",
+      "articleSha256": "e6dc078facae42b9ec27bbfd612ac3cdfbeb5a822689874634b5f05995e12772",
+      "finding": "巳时令火旺无火卦来克，几处金死、巽休、末坎囚。彖本末弱属全卦，朱九三刚居刚分释。"
+    },
+    {
+      "key": "28/3/午",
+      "articleSha256": "13438b95c7535eef85e55b2196c6cb5ed7f7ece7b1459e83b7e18bc792021ac3",
+      "finding": "午休巽由死兑先克，末坎囚受体生，仍薄耗。程颐难取人长亦难亲辅，现代不假定无人相助。亥子照留。"
+    },
+    {
+      "key": "28/3/未",
+      "articleSha256": "3b44515551508ca7a7adce9b102ab12c49600a158b4535a7c491f92e38b9d737",
+      "finding": "未兑得相制囚巽，两乾都相，尾死坎耗轻。孔疏九三不能辅危，分清主客，原不过；应期只参末耗。"
+    },
+    {
+      "key": "28/3/申",
+      "articleSha256": "55d1257e7e877812c4a8b66818de520ff7c630945250d232bff64c28c6f43231",
+      "finding": "申原兑及乾互旺，先制死巽，末相坎会有实耗。王注系一不能救弱，不把断不成解释为缺整个根基。"
+    },
+    {
+      "key": "28/3/酉",
+      "articleSha256": "660e1197a749a415f8c4ec2017e5ab7c732e1faa2c86c5abcdfa40f06b3137f7",
+      "finding": "酉旺金前中有力，末水相由原兑去生，卦名困不用于否定前中。亥子参耗用不作结果日。"
+    },
+    {
+      "key": "28/3/戌",
+      "articleSha256": "9f78994e239f76acbeb401d53133cb787d153e6fed66f39f6772381987c89721",
+      "finding": "戌相兑与相乾互有气，囚巽不写成有气。末坎死仍由金去生，轻耗且无回补。孔疏不能辅救归九三。"
+    },
+    {
+      "key": "28/3/亥",
+      "articleSha256": "cf121801f21b6e1d2dbf7212113f419dd288ab493fcb201d165d63ce2ab2bb99",
+      "finding": "亥原兑、互乾皆休，起相巽、末旺坎，各须原体付力。王注系上与程颐志是否相从不混用。"
+    },
+    {
+      "key": "28/3/子",
+      "articleSha256": "cf2943d3c5444fe02c37784c3adf0255f4ae33af8a951564293d4574147f2a87",
+      "finding": "子水先旺于时令，再看变后盘上真见旺坎而生耗重。孔疏所辅是衰难，原不过，亥子只参末。"
+    },
+    {
+      "key": "28/3/丑",
+      "articleSha256": "4279cdd0f1934794d396f34e8940d97833c1d05bcf7f356098b197e51fdddd93",
+      "finding": "丑金得相、中段可沿原有，尾死坎仍受原兑所生。朱注栋弯曲为所负过重取象，无具体题目与时日。"
     }
   ],
   "checks": {
-    "scope": "泽风大过已发布24篇",
-    "chartComparisons": 648,
+    "scope": "泽风大过已发布36篇",
+    "chartComparisons": 972,
     "chartMismatches": 0,
-    "dateCases": 48,
+    "dateCases": 72,
     "bodyHanRange": [
       455,
       501
     ],
-    "scenarioScanArticles": 24,
+    "scenarioScanArticles": 36,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"

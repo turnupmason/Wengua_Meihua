@@ -1,6 +1,6 @@
-# 考试逐月长稿：1968 篇预览
+# 考试逐月长稿：1980 篇预览
 
-更新日期为 2026-12-02（America/New_York）。本批回修乾为天九五 12 篇。累计 1,968 篇，目标 4,608 篇，尚余 2,640 篇。新稿下一篇为泽风大过九三寅月。
+更新日期为 2026-12-02（America/New_York）。泽风大过九三新增 12 篇，累计 1,980 篇，目标 4,608 篇，尚余 2,628 篇。下一篇为泽风大过九四寅月。
 
 | 卦 | 已上传篇数 | 正文 | 核读与规则审计 |
 |---|---:|---|---|
@@ -31,7 +31,7 @@
 | 天雷无妄 | 72 | [打开全文](hex-025.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-025.json) |
 | 山天大畜 | 72 | [打开全文](hex-026.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-026.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-026.json) |
 | 山雷颐 | 72 | [打开全文](hex-027.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-027.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-027.json) |
-| 泽风大过 · 初六、九二 | 24 | [打开全文](hex-028.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-028.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-028.json) |
+| 泽风大过 · 初六、九二、九三 | 36 | [打开全文](hex-028.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-028.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-028.json) |
 
 
 
@@ -39,7 +39,7 @@
 
 ## 本批阅读入口
 
-- [泽风大过初六、九二全文](hex-028.md)
+- [泽风大过初六、九二、九三全文](hex-028.md)
 - [山雷颐六爻全文](hex-027.md)
 - [山天大畜六爻全文](hex-026.md)
 
@@ -47,7 +47,7 @@
 
 ## 检查与阅读状态
 
-1,968 篇有作者全文核读记录。乾为天 60 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 24 篇有逐篇独立 AI 二读。已发布文稿共 53,136 项独立排盘比较、3,936 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
+1,980 篇有作者全文核读记录。乾为天 60 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 36 篇有逐篇独立 AI 二读。已发布文稿共 53,460 项独立排盘比较、3,960 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
 
 [逐月核查方法](../../review/MONTHLY_AUDIT_METHOD.md) · [机器核查记录](../../review/EXAM_MONTHLY_CHECKS.json) · [交付清单](manifest.json)
 
