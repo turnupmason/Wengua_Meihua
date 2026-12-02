@@ -1,6 +1,6 @@
-# 考试逐月长稿：2016 篇预览
+# 考试逐月长稿：2028 篇预览
 
-更新日期为 2026-12-02（America/New_York）。泽风大过上六新增 12 篇，累计 2,016 篇，目标 4,608 篇，尚余 2,592 篇。下一篇为坎为水初六寅月。
+更新日期为 2026-12-02（America/New_York）。坎为水初六新增 12 篇，累计 2,028 篇，目标 4,608 篇，尚余 2,580 篇。下一篇为坎为水九二寅月。
 
 | 卦 | 已上传篇数 | 正文 | 核读与规则审计 |
 |---|---:|---|---|
@@ -32,6 +32,7 @@
 | 山天大畜 | 72 | [打开全文](hex-026.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-026.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-026.json) |
 | 山雷颐 | 72 | [打开全文](hex-027.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-027.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-027.json) |
 | 泽风大过 | 72 | [打开全文](hex-028.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-028.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-028.json) |
+| 坎为水 · 初六 | 12 | [打开全文](hex-029.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-029.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-029.json) |
 
 
 
@@ -39,6 +40,7 @@
 
 ## 本批阅读入口
 
+- [坎为水初六全文](hex-029.md)
 - [泽风大过六爻全文](hex-028.md)
 - [山雷颐六爻全文](hex-027.md)
 - [山天大畜六爻全文](hex-026.md)
@@ -47,7 +49,7 @@
 
 ## 检查与阅读状态
 
-2,016 篇有作者全文核读记录。乾为天 72 篇、坤为地 24 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇有逐篇独立 AI 二读。已发布文稿共 54,432 项独立排盘比较、4,032 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
+2,028 篇有作者全文核读记录。乾为天 72 篇、坤为地 24 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 12 篇有逐篇独立 AI 二读。已发布文稿共 54,756 项独立排盘比较、4,056 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
 
 [逐月核查方法](../../review/MONTHLY_AUDIT_METHOD.md) · [机器核查记录](../../review/EXAM_MONTHLY_CHECKS.json) · [交付清单](manifest.json)
 
