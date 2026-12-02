@@ -1,10 +1,13 @@
--- No daily limit on casting, for everyone (2026-12-02, the user's direction: 「每天可以起无数卦」);
--- the free plan reads the 简断 of every cast, members the whole 断语.
--- New accounts get 3 days of membership (2026-12-02, the user's direction: 「新账号送 3 天会员」).
--- Not an App Store trial: no card, nothing renews. reading_access() counts a signed-in (not guest)
--- account as a member for 3 days after it was created; the App Store subscriptions are unchanged
--- (yearly $69.99 with no trial; monthly $14.99 with a $4.99 first month for new subscribers).
+-- Plans and daily casts (2026-12-02, the user's direction; 「一事不二占，无事不乱占」):
+--   free: 1 new cast a day, the 简断 (a single reading opens in full for $1.99, or a pack of 10 for $12.99);
+--   monthly member ($14.99, first month $4.99 for new subscribers): 3 new casts a day, in full;
+--   yearly member ($69.99, no trial): 5 new casts a day, in full;
+--   a new signed-in (not guest) account: 3 days as a monthly member, no card, nothing renews.
+-- Only a new cast counts: opening a cast already made (问事录, 复盘) never does.
 -- Run in the Supabase SQL Editor after 20261118000000_readings.sql. Re-running is safe.
+
+-- Which subscription a membership is (claim-purchases writes it), for the yearly plan's 5 a day.
+alter table public.memberships add column if not exists product_id text;
 
 create or replace function public.reading_access(p_cast_id text, p_request jsonb, p_local_day date, p_ready boolean)
 returns jsonb
@@ -16,6 +19,7 @@ declare
   uid uuid := auth.uid();
   guest boolean := coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false);
   member boolean;
+  yearly boolean;
   day date;
   limit_today integer;
   existing public.casts%rowtype;
@@ -36,9 +40,10 @@ begin
   end if;
   insert into public.reading_requests (user_id) values (uid);
 
-  -- Members, and (2026-12-02, the user's direction) every signed-in, non-guest account for its first
-  -- 3 days: three readings a day in full, no card and no charge; then the free plan.
-  member := exists (select 1 from public.memberships where user_id = uid and expires_at > now())
+  -- Members, and every signed-in, non-guest account for its first 3 days (as a monthly member).
+  yearly := exists (select 1 from public.memberships where user_id = uid and expires_at > now() and product_id = 'wengua.member.yearly');
+  member := yearly
+    or exists (select 1 from public.memberships where user_id = uid and expires_at > now())
     or (not guest and exists (select 1 from auth.users u where u.id = uid and u.created_at > now() - interval '3 days'));
 
   select * into existing from public.casts where user_id = uid and cast_id = p_cast_id;
@@ -56,8 +61,11 @@ begin
       return jsonb_build_object('access', 'mismatch');
     end if;
     day := greatest(p_local_day, current_date - 1);
-    -- No daily limit (2026-12-02, the user's direction: 「每天可以起无数卦，没有限制」). Only the hourly
-    -- and daily lookup caps above remain, against scraping.
+    -- New casts a day: yearly 5, monthly (and a new account's 3 days) 3, free 1.
+    limit_today := case when yearly then 5 when member then 3 else 1 end;
+    if (select count(*) from public.casts where user_id = uid and local_day = day) >= limit_today then
+      return jsonb_build_object('access', 'limit', 'limit', limit_today);
+    end if;
     insert into public.casts (user_id, cast_id, request, local_day) values (uid, p_cast_id, p_request, day)
       returning * into existing;
   end if;

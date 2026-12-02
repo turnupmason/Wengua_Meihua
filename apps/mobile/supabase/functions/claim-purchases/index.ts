@@ -28,7 +28,7 @@ Deno.serve(async (req) => {
   // Membership: when the `member` entitlement runs until (null: never had it).
   const ent = body?.subscriber?.entitlements?.member as { expires_date?: string | null; product_identifier?: string } | undefined;
   const expiresAt = ent?.expires_date ?? null;
-  const { error: memberError } = await db.from('memberships').upsert({ user_id: user.id, expires_at: expiresAt, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  const { error: memberError } = await db.from('memberships').upsert({ user_id: user.id, expires_at: expiresAt, product_id: ent?.product_identifier ?? null, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
   if (memberError) return json({ error: memberError.message }, 500);
   const active = !!expiresAt && new Date(expiresAt).getTime() > Date.now();
   const plan = !active ? 'free' : ent?.product_identifier === 'wengua.member.yearly' ? 'yearly' : 'monthly';
