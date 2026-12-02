@@ -65,3 +65,13 @@ export const NEWP_CONTRA = {favourable:NEWP_WORDS.difficult, difficult:/有(?:�
 export const NEWP_BLUNT = /没人要|嫁不出去|娶不到|注定单身|孤独终老|没戏|别想了|死心/u;
 VOCAB['relationship-reconciliation'] = {WORDS:RECON_WORDS, CONTRA:RECON_CONTRA, HEDGE:STATE_HEDGE, BLUNT:RECON_BLUNT, LABEL:ESTABLISH_LABEL, NOTE:ESTABLISH_NOTE};
 VOCAB['new-relationship-opportunity'] = {WORDS:NEWP_WORDS, CONTRA:NEWP_CONTRA, HEDGE:STATE_HEDGE, BLUNT:NEWP_BLUNT, LABEL:ESTABLISH_LABEL, NOTE:ESTABLISH_NOTE};
+// 2026-12-01：宠物找回（docs/review/LOST_PET_POLICY_20261201.md）。只判找回／找不回；不断生死伤病，不许诺以后。
+export const PET_WORDS = {
+ favourable:/能找回|找得回|能找到|找得到|能接回|接得回|能寻回|寻得回|会回来|回得来|能回到家/u,
+ difficult:/找不回|找不到|接不回|难以找回|没能找回|寻不回|回不来|这一回难找回|这一回找回不了/u,
+};
+export const PET_CONTRA = {favourable:PET_WORDS.difficult, difficult:/(?<!不)(?:能找回|找得回|能接回|接得回|会回来|回得来)/u};
+export const PET_BLUNT = /死了|已经死|没救了|别找了|放弃吧|被吃|凶多吉少|遭遇不测|不在人世|尸体|被打死|被毒死/u;
+export const PET_LABEL = {favourable:'能找回', difficult:'找不回'};
+export const PET_NOTE = {favourable:/定为能找回/u, difficult:/定为找不回/u};
+VOCAB['lost-pet-recovery'] = {WORDS:PET_WORDS, CONTRA:PET_CONTRA, HEDGE:STATE_HEDGE, BLUNT:PET_BLUNT, LABEL:PET_LABEL, NOTE:PET_NOTE};

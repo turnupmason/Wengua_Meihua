@@ -5,7 +5,7 @@ import {readFile, readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {loadLibrary} from '../../src/index.js';
 import {createContextualReading, promotionTimingSlots, EXAM_PROFILE, PROMOTION_V3_PROFILE, PROBATION_V3_PROFILE, STABILITY_V3_PROFILE,
- JOB_CHANGE_V3_PROFILE, ESTABLISHMENT_V3_PROFILE, RECONCILIATION_V3_PROFILE, NEW_PARTNER_V3_PROFILE, CONFESSION_DECISION_PROFILE} from '../../src/interview-manuscripts.js';
+ JOB_CHANGE_V3_PROFILE, ESTABLISHMENT_V3_PROFILE, RECONCILIATION_V3_PROFILE, NEW_PARTNER_V3_PROFILE, LOST_PET_V3_PROFILE, CONFESSION_DECISION_PROFILE} from '../../src/interview-manuscripts.js';
 import {resolveManuscriptDates} from '../../src/prewritten-manuscripts.js';
 import {CHOICE_WORDS, CHOICE_CONTRA} from './state-vocab.mjs';
 
@@ -60,6 +60,19 @@ export const ITEMS = {
   },
   note:{favourable:/定为能成/u, difficult:/定为不成/u},
   forbid:/考试|考场|考生|卷面|试卷|阅卷|合格线|及格|分数|面试|晋升|升职|职级|转正|试用期|辞职|跳槽|裁员|复合|前任/u,
+ },
+ // 2026-12-01：宠物找回，定稿口径加《失物占》比和专条（docs/review/LOST_PET_POLICY_20261201.md，用户已定）。第 9 栏先按本问项改写定稿，再写月稿（strict）。
+ 'lost-pet-recovery':{
+  title:'宠物找回', questionId:'search.pets.recovery', profile:LOST_PET_V3_PROFILE, judgmentBaseline:'strict',
+  question:{mode:'narrative', question_type:'lost_pet_recovery', question:'走失的宠物能找回来吗？', sourceDomainIds:['domain-08','domain-02']},
+  scopeNote:'本页只看这一只走失的宠物这一回能否找回、接回家，以及大致何时；不断它的生死、伤病或被谁带走。',
+  verdictLabel:{favourable:'这一回能把它找回来', difficult:'这一回难把它找回来'},
+  verdict:{
+   favourable:/(?<!不)(?:能|能够|可以)(?:找回|找到|接回|寻回)|找得回|找得到|接得回|会回来|回得来/u,
+   difficult:/找不回|找不到|接不回|难以找回|没能找回|寻不回|回不来|难把它找回来|这一回难找回/u,
+  },
+  note:{favourable:/定为能找回/u, difficult:/定为找不回/u},
+  forbid:/考试|考场|考生|卷面|试卷|阅卷|合格线|及格|分数|面试|晋升|升职|职级|转正|试用期|辞职|跳槽|裁员|复合|新感情|恋爱|前任/u,
  },
  'job-change':{
   title:'跳槽去留', questionId:'career.job-change.decision', profile:JOB_CHANGE_V3_PROFILE, judgmentBaseline:'strict',

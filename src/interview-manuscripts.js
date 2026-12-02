@@ -40,6 +40,8 @@ export const ESTABLISHMENT_V3_PROFILE=Object.freeze({questionId:'relationships.d
 // 2026-11-21：复合、新桃花按确定关系同款口径补判（docs/review/LOVE_RECON_NEWPARTNER_POLICY_DRAFT_20261121.md）；运行数据在逐月长稿写定前仍为 1.0.0。
 export const RECONCILIATION_V3_PROFILE=Object.freeze({questionId:'relationships.reconciliation.reconcile',questionType:'relationship_reconciliation',questionScope:'whether-an-ended-relationship-can-be-resumed-by-mutual-choice',manuscriptVersion:'relationship-reconciliation-3.0.0',timingVersion:'relationship-reconciliation-day-3.0.0',directory:'relationship-reconciliation',examLike:true});
 export const NEW_PARTNER_V3_PROFILE=Object.freeze({questionId:'relationships.new-partner.opportunity',questionType:'new_relationship_opportunity',questionScope:'near-term-opportunity-to-start-a-new-relationship',manuscriptVersion:'new-relationship-opportunity-3.0.0',timingVersion:'new-relationship-opportunity-day-3.0.0',directory:'new-relationship-opportunity',examLike:true});
+// 2026-12-01：宠物找回按定稿口径补判（docs/review/LOST_PET_POLICY_20261201.md，用户定：主章《失物占》、比和专条、寻宠爻辞表），只判找回／找不回。
+export const LOST_PET_V3_PROFILE=Object.freeze({questionId:'search.pets.recovery',questionType:'lost_pet_recovery',questionScope:'search-and-safe-reunion-with-a-specific-lost-pet',manuscriptVersion:'lost-pet-recovery-3.0.0',timingVersion:'lost-pet-recovery-day-3.0.0',directory:'lost-pet-recovery',examLike:true});
 export const isExamLike=profile=>profile===EXAM_PROFILE||profile?.examLike===true;
 export const WORKPLACE_STABILITY_PROFILE=Object.freeze({
  questionId:'career.job-stability.layoff',questionType:'employment_stability',

@@ -17,6 +17,7 @@ const OTHER_ITEM = {
  'relationship-reconciliation':/确定关系|确定恋爱|关系能否确定|关系定下来|定得下来|定不下来|确定下来/u,
  'new-relationship-opportunity':/确定关系|确定恋爱|关系能否确定|关系定下来|定得下来|定不下来|确定下来|这段关系|复合|两人之间/u,
  'relationship-establishment':/复合|新桃花/u,
+ 'lost-pet-recovery':/复合|新感情|感情|恋爱|婚姻占|婚易成|婚难成|婚姻吉利|两人之间|这段关系|对方心意|确定关系/u,
 }[item] ?? /$^/u;
 const hits = []; const count = {};
 const add = (k, cat, s) => { count[cat] = (count[cat] ?? 0) + 1; hits.push(`${k}\t${cat}\t${s}`); };

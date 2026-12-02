@@ -74,7 +74,7 @@ function establishmentVerdicts() {
   }
   return out;
 }
-module.exports = {establishmentVerdicts, establishmentOf, LINE_DOWN, LINE_UP};
+module.exports = {establishmentVerdicts, establishmentOf, lineFlip, LINE_DOWN, LINE_UP};
 if (require.main === module) {
   const v = establishmentVerdicts(); const c = {}; for (const x of v) c[x.v] = (c[x.v] || 0) + 1; console.log(c);
   const tr = {}; let diff = 0;
