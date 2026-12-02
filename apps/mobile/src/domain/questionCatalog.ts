@@ -89,6 +89,7 @@ interface ProductQuestion {
   referenceParagraphs?: string[];
   guidanceParagraphs?: string[];
   manuscriptIndexPath?: string;
+  monthlySourcePath?: string;
   archived?: boolean;
 }
 interface ProductFile {
@@ -139,7 +140,7 @@ function toQuestion(q: ProductQuestion): CatalogQuestion {
     source_section_ids: q.sourceSections.map((s) => s.sectionId),
     practical_advice: [...q.practicalAdvice],
     paragraphs: [...(q.referenceParagraphs ?? q.guidanceParagraphs ?? [])],
-    authored: q.mode === 'narrative' && !!q.manuscriptIndexPath,
+    authored: q.mode === 'narrative' && !!(q.manuscriptIndexPath || q.monthlySourcePath),
     enabled: !q.archived,
     ...(conditions ? { conditions } : {}),
   };

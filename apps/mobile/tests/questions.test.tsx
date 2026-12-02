@@ -123,10 +123,12 @@ describe('QuestionCatalog = the formal product catalog', () => {
       [JOB, INTERVIEW], ['career.promotion-pay', 'career.promotion-pay.promotion'],
       ['career.job-change', 'career.job-change.decision'], ['career.workplace', 'career.job-stability.layoff'],
       ['career.exams', 'career.exams.exam'], ['career.probation', 'career.job-stability.probation'],
+      ['wealth.income', 'wealth.near-term.outlook'],
       ['relationships.affection', 'relationships.new-partner.opportunity'],
       ['relationships.confession', 'relationships.confession.decision'],
       ['relationships.dating', 'relationships.developing.relationship'],
       ['relationships.reconciliation', 'relationships.reconciliation.reconcile'],
+      ['relationships.married-life', 'relationships.married-life.continuation'],
       ['search.lost-object', 'search.lost-object.recovery'],
       ['search.pets', 'search.pets.recovery'],
       ['search.missing-contact', 'search.missing-contact.contact'],
@@ -636,7 +638,7 @@ describe('cast, reading and 问事录', () => {
         throw new Error('not to be asked');
       },
     };
-    expect(await judgmentFor(product as never, questionById('wealth.income')!, { ...WELL, questionId: 'wealth.income' })).toEqual({ state: 'missing', season: 'winter', reason: 'pending-authoring' });
+    expect(await judgmentFor(product as never, questionById('wealth.investment')!, { ...WELL, questionId: 'wealth.investment' })).toEqual({ state: 'missing', season: 'winter', reason: 'pending-authoring' });
     expect(asked).toBe(0);
   });
 

@@ -723,6 +723,7 @@
               ],
               "mode": "narrative",
               "answerScope": "同时看进益与耗失，先明确近期范围，不转换为投资指令。",
+              "monthlySourcePath": "sources/editorial/wealth-fortune/monthly/",
               "position": 1,
               "categoryId": "wealth",
               "subcategoryId": "wealth.income",
@@ -733,7 +734,7 @@
                   "sectionId": "mh-072"
                 }
               ],
-              "ruleStatus": "specific-method-review-required",
+              "ruleStatus": "monthly-preview-direct;author-and-independent-ai-read",
               "sourceMappingMeaning": "scope-candidate-or-explicit-question-link;not-proof-of-modern-rule-approval",
               "outputPolicy": {
                 "oneQuestionOnly": true,
@@ -753,6 +754,7 @@
               ],
               "mode": "narrative",
               "answerScope": "回答进账机会，不把进账直接当作扣除成本后的利润。",
+              "monthlySourcePath": "sources/editorial/wealth-fortune/monthly/",
               "position": 2,
               "categoryId": "wealth",
               "subcategoryId": "wealth.income",
@@ -763,7 +765,7 @@
                   "sectionId": "mh-072"
                 }
               ],
-              "ruleStatus": "specific-method-review-required",
+              "ruleStatus": "monthly-preview-direct;author-and-independent-ai-read",
               "sourceMappingMeaning": "scope-candidate-or-explicit-question-link;not-proof-of-modern-rule-approval",
               "outputPolicy": {
                 "oneQuestionOnly": true,
@@ -2096,6 +2098,7 @@
               ],
               "mode": "narrative",
               "answerScope": "回答婚姻维持的传统趋势，不代替法律决定或证实他人行为。",
+              "monthlySourcePath": "sources/editorial/married-life/monthly/",
               "position": 2,
               "categoryId": "relationships",
               "subcategoryId": "relationships.married-life",
@@ -2106,7 +2109,7 @@
                   "sectionId": "mh-067"
                 }
               ],
-              "ruleStatus": "specific-method-review-required",
+              "ruleStatus": "monthly-preview-direct;author-and-independent-ai-read",
               "sourceMappingMeaning": "scope-candidate-or-explicit-question-link;not-proof-of-modern-rule-approval",
               "outputPolicy": {
                 "oneQuestionOnly": true,
@@ -3269,20 +3272,20 @@
           "position": 3,
           "categoryId": "search",
           "exampleQuestions": [
-            "与失联者还能恢复联系吗？",
-            "可以怎样整理现实搜寻线索？"
+            "失联的人能找到吗？",
+            "可以往哪个方向寻找？"
           ],
           "questions": [
             {
               "id": "search.missing-contact.contact",
-              "question": "与这位失联者还能恢复联系吗？",
+              "question": "失联的这个人能找到吗？",
               "question_type": "missing_person_contact_restoration",
               "sourceDomainIds": [
                 "domain-02",
                 "domain-13"
               ],
               "mode": "narrative",
-              "answerScope": "恢复联系是独立事项；不套物品找回或行人归期，不判断人身安危、具体位置或保证联系日期。",
+              "answerScope": "寻人：同一篇断语回答能否寻得，并按传统取象列出方位与寻找线索、处境与安危倾向、可能的失联原因和应期。取象只作寻找参考，不断言真实位置或生死，不代替报警与搜寻。",
               "manuscriptIndexPath": "data/authored-readings/missing-contact/index.json",
               "practicalAdvice": [
                 "先通过已知联系方式和可信共同联系人核实情况。涉及儿童、即时危险或异常失联时，尽快联系当地警方或紧急服务；不要等待卦象或应期。"

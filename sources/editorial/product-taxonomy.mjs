@@ -44,8 +44,8 @@ export const PRODUCT_TAXONOMY=[
  ]},
  {id:'wealth',number:'02',label:'财富财运',subcategories:[
   s('income','财运收入','近期有进账吗？|这笔收入能拿到吗？',[
-   q('near-term.outlook','所选近期范围内，财务得失的传统趋势如何？','near_term_financial_outlook',['domain-10'],o('同时看进益与耗失，先明确近期范围，不转换为投资指令。')),
-   q('near-term.inflow','近期有进账的机会吗？','near_term_money_inflow',['domain-10'],o('回答进账机会，不把进账直接当作扣除成本后的利润。')),
+   q('near-term.outlook','所选近期范围内，财务得失的传统趋势如何？','near_term_financial_outlook',['domain-10'],o('同时看进益与耗失，先明确近期范围，不转换为投资指令。',{monthlySourcePath:'sources/editorial/wealth-fortune/monthly/'})),
+   q('near-term.inflow','近期有进账的机会吗？','near_term_money_inflow',['domain-10'],o('回答进账机会，不把进账直接当作扣除成本后的利润。',{monthlySourcePath:'sources/editorial/wealth-fortune/monthly/'})),
    q('earned-income.income','约定的这笔收入能拿到吗？','earned_income_receipt',['domain-10'],o('回答明确收入是否兑现，不泛断全部财运。')),
    q('earned-income.bonus','这次奖金能发下来吗？','bonus_receipt',['domain-10'],o('回答本次奖金发放，不代答加薪、晋升或奖金金额。'))]),
   s('investment','投资理财','这笔投资的获利前景如何理解？|亏损风险有哪些传统取象？',[
@@ -94,7 +94,7 @@ export const PRODUCT_TAXONOMY=[
    q('marriage-plans.negotiation','这次谈婚事能谈妥吗？','marriage_negotiation',['domain-05'],o('回答本次婚事协商，不把商定等同于婚礼已完成。',{legacyQuestionId:'domain-05-marriage-negotiation'}))]),
   s('married-life','夫妻婚姻','夫妻矛盾能改善吗？|婚姻能继续维持吗？',[
    q('married-life.improvement','夫妻之间目前的矛盾能改善吗？','marital_conflict_resolution',['domain-05','domain-02'],o('回答当前矛盾的改善，不把短期缓和直接当婚姻长期稳定。')),
-   q('married-life.continuation','这段婚姻能继续维持吗？','marriage_continuation',['domain-05'],o('回答婚姻维持的传统趋势，不代替法律决定或证实他人行为。'))])
+   q('married-life.continuation','这段婚姻能继续维持吗？','marriage_continuation',['domain-05'],o('回答婚姻维持的传统趋势，不代替法律决定或证实他人行为。',{monthlySourcePath:'sources/editorial/married-life/monthly/'}))])
  ]},
  {id:'health',number:'04',label:'健康疾病',policy:'traditional-reference-only',subcategories:[
   s('condition','身体象意','古籍如何描述身体状况？|怎样理解古籍中的身体部位取象？',[
@@ -139,8 +139,8 @@ export const PRODUCT_TAXONOMY=[
    q('last-location.review','可以怎样梳理物品可能遗忘的地方？','forgotten_item_search_guidance',['domain-15'],o('以实际使用记录和行程梳理为主，不从卦象指认盗窃或还原已发生的真实经过。',{archived:true,previousSubcategoryId:'search.direction',mergedInto:'search.lost-object.recovery',mode:'guidance',guidanceParagraphs:['从最后一次确认物品还在的时间开始，按使用、收放、移动的顺序回想。核对消费、出行或设备记录，并联系经过场所的失物招领。'],practicalAdvice:['先整理可核实的使用记录与经过地点，再逐一联系场所。']}))]),
   s('pets','宠物走失','走失的宠物能找回来吗？',[
    q('pets.recovery','走失的宠物能找回来吗？','lost_pet_recovery',['domain-08','domain-02'],o('针对指定走失宠物，判断寻找与安全接回的倾向；以求谋作明示现代类推，条件性参考实有场所类象，不断言真实位置、健康、生死或被盗，不以应期代替及时寻找。',{manuscriptIndexPath:'data/authored-readings/lost-pet-recovery/index.json',practicalAdvice:['及时寻找最后出现地点周边，联系附近收容所、兽医及走失登记平台；如有芯片，向登记机构更新失联与联系方式。']}))]),
-  s('missing-contact','失联寻人','与失联者还能恢复联系吗？|可以怎样整理现实搜寻线索？',[
-   q('missing-contact.contact','与这位失联者还能恢复联系吗？','missing_person_contact_restoration',['domain-02','domain-13'],o('恢复联系是独立事项；不套物品找回或行人归期，不判断人身安危、具体位置或保证联系日期。',{manuscriptIndexPath:'data/authored-readings/missing-contact/index.json',practicalAdvice:['先通过已知联系方式和可信共同联系人核实情况。涉及儿童、即时危险或异常失联时，尽快联系当地警方或紧急服务；不要等待卦象或应期。']})),
+  s('missing-contact','失联寻人','失联的人能找到吗？|可以往哪个方向寻找？',[
+   q('missing-contact.contact','失联的这个人能找到吗？','missing_person_contact_restoration',['domain-02','domain-13'],o('寻人：同一篇断语回答能否寻得，并按传统取象列出方位与寻找线索、处境与安危倾向、可能的失联原因和应期。取象只作寻找参考，不断言真实位置或生死，不代替报警与搜寻。',{manuscriptIndexPath:'data/authored-readings/missing-contact/index.json',practicalAdvice:['先通过已知联系方式和可信共同联系人核实情况。涉及儿童、即时危险或异常失联时，尽快联系当地警方或紧急服务；不要等待卦象或应期。']})),
    q('person-leads.guidance','可以从哪些现实线索继续寻找或恢复联系？','missing_person_search_guidance',[],o('提供现实线索整理与求助步骤，不输出卦象定位或人身安危预测。',{mode:'guidance',guidanceParagraphs:['整理最后一次确认联系的时间、地点、出行安排和可信联系人，保存相关通信记录。通过可信渠道核实，避免传播未核实的线索。','涉及儿童、即时危险或异常失联时，及时联系当地警方或紧急服务。在美国有即时危险时拨打911，其他情形可联系当地警方咨询报失与寻找程序。'],practicalAdvice:['优先核实最后联系与行程信息，联系可信共同联系人和适当求助渠道；不要等待占断结果。']}))])
  ]}
 ];

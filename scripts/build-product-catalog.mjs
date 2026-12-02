@@ -57,7 +57,7 @@ for(const c of PRODUCT_TAXONOMY){
    questions.push({...raw,id,position:position+1,categoryId:c.id,subcategoryId,
     chartSourceDomainId:raw.sourceDomainIds[0]||null,
     sourceSections:raw.sourceDomainIds.map(id=>({domainId:id,sectionId:classical.get(id).sectionId})),
-    ruleStatus:raw.archived?'archived':raw.mode==='reference'?'reference-only':raw.mode==='guidance'?'practical-guidance-only':raw.manuscriptIndexPath?'author-checked-exact-cases;other-contexts-pending':possibleBindings.length?'exact-question-link;release-review-separate':'specific-method-review-required',
+    ruleStatus:raw.archived?'archived':raw.mode==='reference'?'reference-only':raw.mode==='guidance'?'practical-guidance-only':raw.monthlySourcePath?'monthly-preview-direct;author-and-independent-ai-read':raw.manuscriptIndexPath?'author-checked-exact-cases;other-contexts-pending':possibleBindings.length?'exact-question-link;release-review-separate':'specific-method-review-required',
     sourceMappingMeaning:'scope-candidate-or-explicit-question-link;not-proof-of-modern-rule-approval',
     outputPolicy:{oneQuestionOnly:true,unverifiedDates:false,mentalStateIsFact:false,symbolicLocationIsFact:false},
     practicalAdvice:raw.practicalAdvice||[],contextFields:raw.contextFields||{}});
