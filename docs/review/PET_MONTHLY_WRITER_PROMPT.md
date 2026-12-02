@@ -46,7 +46,7 @@
 | 51、52 | m26 | a8421f3e79f9c0fe5 | 完，通读 r25 改 82 篇，GATE PASSED，已推送 |
 | 53、54 | m27 | a8558b8842fd06754 | 完，通读 r27 改 45 篇，GATE PASSED，已推送 |
 | 55、56 | m28 | a3a37347079356801 | 完，GATE PASSED；通读 r30 a10bbb22bd5613d66 |
-| 57、58 | m29 | a41624eb7613a01d4 | 完，GATE PASSED；通读 r28 a0f786140c29a70de |
+| 57、58 | m29 | a41624eb7613a01d4 | 完，通读 r28 改 16 篇，GATE PASSED，已推送 |
 | 59、60 | m30 | a5649cda2995e4da1 | 完，GATE PASSED；通读 r31 a05db98b395d1794c |
 | 61、62 | m31 | a77cf87d807cfff66 | 完，GATE PASSED；通读 r29 ad117c63e282eb1a2 |
 | 63、64 | m32 | acac315db4dcd7f3c | 写首爻 |

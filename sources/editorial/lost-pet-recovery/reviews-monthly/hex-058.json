@@ -1,0 +1,341 @@
+{
+ "primaryId": 58,
+ "baselineCommit": "71e9fd61ac7576a3b62e944900bb521bba42c284",
+ "editor": "claude-opus-5-5",
+ "reviewedAt": "2026-12-02T19:55:26.060Z",
+ "wholeArticlesRead": 72,
+ "sourceSha256": "d40f51fe1c55fb653e3fa53ff87528b59e83edac55fa6f3ef43ef63037caf890",
+ "reviewerIsHuman": false,
+ "userIndividuallyAccepted": false,
+ "status": "partially-reviewed",
+ "authorshipScope": {
+  "newlyWritten": "兑为泽六爻×十二月共72篇，逐篇手写标题、简断与五段正文；未用句库、随机拼句、自动扩写或批量替换，改句均为逐处手写的原句与新句对照。结论照抄五气源第2栏（本卦72篇皆为找不回）；专业说明照抄第9栏一字未改，写完后用 monthly-judgment-sync 核对同步；取期照第10栏的种类与位置（初九、九四、九五寅卯巳午为 control，其余为 equal），事件、提示与依据按宠物找回重写为白话。",
+  "currentReadback": "每写完一爻即跑 check-monthly --draft、style-monthly --list、consolation-scan、cross-sim（两种范围）、short-check、climate-scan、rule-audit、line-quote-repeat、tishuai-audit、meihua-attr-audit、intra-repeat、phrase-scan 与引文核对，并把该爻12篇标题、简断、全部自然段完整输出读回。九二与九五、初九与九四、六三与上六盘面同构，后写的一爻初稿与先写的同月篇间相似超8%，盘面段与简断整段改写换讲法后再整篇读回；全卦为补厚与压高频短语（借到找法上、不涉所寻得失、你这一方有、在难的一边）所改句子，改后逐句读过。",
+  "notClaimed": "作者自读不冒充独立全文审稿，不冒充人工或用户逐篇验收；检查脚本通过不等于已读；古籍解释与现行判定之间的张力只登记，不据正文自行翻判。"
+ },
+ "sourceEvidence": [
+  {
+   "path": "sources/editorial/lost-pet-recovery/hex-058.json",
+   "scope": "30行五气源：第2栏结论逐字照用，第9栏专业说明逐字照抄，第10栏取期种类与位置照抄。"
+  },
+  {
+   "path": "sources/editorial/lost-pet-recovery/polish-v5/hex-058.json",
+   "scope": "经 pet-packet.cjs 58 读各行依据栏（R3 无生有克；比和不取两类：结局变用泄体、体与比和之卦皆无气）。"
+  },
+  {
+   "path": "data/authored-readings/exam/hex-058.json",
+   "scope": "经 packet.mjs lost-pet-recovery 58 与 indirect-audit --table --hex 58 核30盘五态与一层间接作用（初九、九四离火生克并见相抵；九二、九五离火得巽、震两木生而盛；六三、上六离火得巽木生而盛）。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/06兌.txt",
+   "scope": "兑卦辞、彖、大象，六爻爻辞、小象与王注孔疏全文读过；正文所引逐字按此本核对。"
+  },
+  {
+   "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷4.txt",
+   "scope": "程传兑卦六爻与小象全文读过，正文所引逐字核过。"
+  },
+  {
+   "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+   "scope": "本义兑卦六爻注全文读过；九四「介然守正而疾恶柔邪也」照本义讲，不讲伤病。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/05困.txt",
+   "scope": "初九变卦困，只作参看。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/02隨.txt",
+   "scope": "九二变卦随，卦辞吉不主断。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/05夬.txt",
+   "scope": "六三变卦夬，不主断。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/06節.txt",
+   "scope": "九四变卦节，取节度、分限之义作形容，不主断。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/05歸妹.txt",
+   "scope": "九五变卦归妹，只取雷泽之象，不用婚嫁字面，不主断。"
+  },
+  {
+   "path": "sources/reference/zhouyi-zhengyi-hans/02履.txt",
+   "scope": "上六变卦履，只取天上泽下之象，不主断。"
+  },
+  {
+   "path": "sources/original/meihua-volumes-1-3.txt",
+   "scope": "实读144观梅占、494体用总诀、574失物占、655复明时令之应、688衰旺论、792占卦诀、796–798体用互变之诀、804体用衰旺之诀；篇名按各节【标题】标注，meihua-attr-audit 为0。"
+  },
+  {
+   "path": "docs/review/PET_MONTHLY_BRIEF.md",
+   "scope": "本问项写法、现实边界与关口；LOST_PET_POLICY_20261201 第六至八节、PET_COL9_BRIEF、LOVE_WRITER_PROMPT 已裁定事项一并照办。"
+  }
+ ],
+ "lineReviews": [
+  {
+   "movingLine": 1,
+   "text": "和兑，吉。",
+   "image": "「和兑」之「吉」，行未疑也。",
+   "reading": "五气皆找不回：寅卯、巳午用互离火生克并见相抵后仍在旺相，克体有力；申酉、四季体有气、离火无力，但结局变用坎水泄体，以变为终应，比和管不到收尾；亥子体与比和之卦皆无气。和兑之吉落在待人和顺、不偏不私，作提醒，不翻；各月分取王注、孔疏、程传、本义不同段。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 2,
+   "text": "孚兑，吉，悔亡。",
+   "image": "「孚兑」之「吉」，信志也。",
+   "reading": "五气皆找不回：用互离火得巽、震两木生而无水制，按一层作用作有力（申酉、四季、亥子离火本身无气亦然，引观梅占144行），克体之卦有力，比和不取；体旺相时只写承得住、阻仍在，不写伤不到你。孚兑之吉落在守信，作提醒，不翻；变卦随吉辞不主断。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 3,
+   "text": "来兑，凶。",
+   "image": "「来兑」之「凶」，位不当也。",
+   "reading": "五气皆找不回：本用、变用与体同为金，申酉、四季同气两处有气，可引「体党多而体势盛」，申酉体旺可引乘旺；但用互离火得巽木生而有力，盘中无生体之卦。寅卯、巳午、亥子同气皆无气，依「皆是衰卦」。来兑之凶落在求取不正，提醒提防来路不正的讨好与收费服务，不涉所寻得失，不翻。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 4,
+   "text": "商兑未宁，介疾有喜。",
+   "image": "「九四」之「喜」，有庆也。",
+   "reading": "与初九同构而离火在体互、紧贴着体：寅卯、巳午克体有力；申酉、四季结局坎水泄体；亥子皆是衰卦，离火处死，可引「如克体卦气，则宜乘衰」。介疾照本义「介然守正而疾恶柔邪」讲，孔疏「佞邪之人，国之疾也」，疾指邪佞，不讲伤病；喜在守正，不翻。变卦节取节度之义作形容。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  },
+  {
+   "movingLine": 5,
+   "text": "孚于剥，有厉。",
+   "image": "「孚于剥」，位正当也。",
+   "reading": "与九二同构而离火在体互：离火得巽、震两木生而有力，五气皆找不回。孚于剥之厉落在信错对象，取提防冒充、核实来电、资料只交机构之意，不指现实中谁是小人；不翻。变卦归妹卦辞凶，有克之盘不凭卦辞断。",
+   "status": "partially-reviewed",
+   "openFindingIds": [
+    "P058-J01"
+   ]
+  },
+  {
+   "movingLine": 6,
+   "text": "引兑。",
+   "image": "「上六，引兑」，未光也。",
+   "reading": "与六三同构而离火在体互：五气皆找不回。引兑辞无吉凶，取被动后时与说极引长之义，落在主动去问、不拖延、话说得恰到好处；不翻。变卦履只取天上泽下之象。",
+   "status": "partially-reviewed",
+   "openFindingIds": []
+  }
+ ],
+ "findings": [
+  {
+   "id": "P058-J01",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "58/2/巳",
+    "58/2/午",
+    "58/5/巳",
+    "58/5/午"
+   ],
+   "finding": "第9栏 58#6（九二巳午）「死金去制它，有心无力」、58#21（九五巳午）「死金制休木也乏力」两处把旺衰说成体力心绪一类白话（只报不改）；正文未跟着写，改用「管不动」「伸不出手」。供协调者定是否再改。 2026-12-02 协调者已改第9栏（上列各处不再写体力心绪一类白话）并用 monthly-judgment-sync 同步专业说明；换人通读核对第9栏与月稿 judgment 一致，已结。"
+  },
+  {
+   "id": "P058-A01",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "58/4/*"
+   ],
+   "finding": "九四「介疾有喜」按本义「介然守正而疾恶柔邪也」讲，各月另取孔疏「夫佞邪之人，国之疾也」等，疾一律讲作邪佞，不讲伤病。"
+  },
+  {
+   "id": "P058-A02",
+   "status": "interpreted-with-limits",
+   "keys": [
+    "58/2/*",
+    "58/5/*",
+    "58/3/*",
+    "58/6/*"
+   ],
+   "finding": "九二、九五离火得巽、震两木生扶，六三、上六离火得巽木生扶，盘中皆无水卦克之，按一层作用作有力（以 indirect-audit 表为准）；体旺相之月正文只写承得住、阻仍在，不写伤不到你、开头之阻轻。六三、上六申酉、四季同气两处有气，引「体党多而体势盛」；申酉体旺引「乘旺之气，虽有他卦克之，亦无大害」只说体承得住，不改找不回。"
+  },
+  {
+   "id": "P058-T01",
+   "status": "corrected-unsupported-scenes",
+   "keys": [
+    "58/*/*"
+   ],
+   "finding": "第10栏依据原有「mh122火日」「mh143金日」等内部编号与「非古疾诊断」「非古引字人物」一类说明，月稿依据改写为白话（如「体互离火克兑金体，取巳、午日参中段核对受阻……不指找回的结局」），种类、位置与取日五行未动；同气月份 timing 完全相同。"
+  },
+  {
+   "id": "S058-J01",
+   "status": "fixed-documentation-conflict",
+   "keys": [
+    "58/2/巳",
+    "58/2/午",
+    "58/5/巳",
+    "58/5/午"
+   ],
+   "finding": "2026-11-20 协调者：第9栏乏力、吃力、有心无力、憋屈等主人体力心绪说法订正，本卦 4 篇的专业说明照新第 9 栏同步，失效的 judgmentCorrection 一并去掉；标题、简断、正文、取期一字未动，结论不变。"
+  },
+  {
+   "id": "I058-R01",
+   "status": "fixed",
+   "keys": [
+    "58/1/午",
+    "58/1/未",
+    "58/1/戌",
+    "58/1/丑",
+    "58/2/辰",
+    "58/3/午",
+    "58/3/戌",
+    "58/4/丑",
+    "58/5/寅",
+    "58/5/巳",
+    "58/5/戌",
+    "58/5/丑",
+    "58/6/戌"
+   ],
+   "finding": "ai-independent-read：换人整卦通读，72 篇标题、简断、全部自然段、专业说明与取期逐篇整篇读完（初九至上六各 12 篇），对照 packet、indirect-audit --table（初九、九四离火得巽生受坎克相抵按原态；九二、九五离火得巽、震两木生而盛；六三、上六离火得巽木生而盛）、pet-packet 依据栏（初九、九四「结局变用泄体」「皆是衰卦」各篇照写）。克体之卦得生有力各篇只写「承得住」「挡得住，卡口仍在」，未写「伤不到你」；无「终可寻」「有望」一类许诺；同爻注疏不重引、旺衰说成体力心绪、开脱套话均为 0。结论、judgment、timing 未动。改 13 篇：(1) 把口径条件说成原书原话（「物不失」须克体之卦无力）：58/2/辰「原书讲比和「物不失矣」，那是克体之卦无力时的话，此局用不上」改「原书讲比和「物不失矣」，此局克你的一方有力，这一句用不上」；58/3/戌「原书讲比和「物不失矣」，须克体之卦不在旺相，此局克体之卦得生而有力」改「比和本可照原书「物不失矣」去看，可此局克体之卦得生而有力」；58/6/戌「原书比和「物不失矣」那一句，要克你的一方无力才成立，此局火有人供，便用不上」改「……此局火有人供、克你的一方有力，便用不上」。(2) 初九四季四篇 P5 同一句式成模子（「某月开头接得上，……；收尾往外泄，宜趁前头……」）：58/1/未 改「未月你这一方有相气，前台与管理处一处处问下来不费事，能托的地方宜早些托到」；58/1/戌 改「戌月你有相气，起头接得稳，这条信息宜早些发出，几处常用的网页都放上一份」；58/1/丑 改「丑月你这一方有相气，几处告示一趟贴得完，贴时宜贴准贴牢」；58/1/辰 留原句。(3) 断主人心绪：58/3/午「不因找得着急就把自家情况全盘托出」改「不为多换一条消息就把自家情况全盘托出」。(4) 近于怪主人：58/5/寅「问题出在你自己这一侧」改「难处就贴在你身边」。(5) 生死字眼：58/5/巳「整盘也找不到一块土替金续命」改「……替金续气」。(6) 「就够」套话：58/1/午「道谢不必送礼，一句实在的进展就够对方安心」改「道谢不必送礼，告诉对方一句实在的进展，比礼物更合用」；58/5/戌「给近照与电话就够用了」改「给近照与电话即可」。(7) 篇内意思重复：58/4/丑 末句「哪一路一直没动静，就把人手挪开」（与上句重复）改「也知道哪些地方已经问遍、哪些还没去过」；58/5/丑 末句「前后说法不一的，多核一层」（上句已有「多核一层」）改「前后说法不一的，先不答应」。改后 13 篇整篇读回；全卦中位仍 500、最短 487。第9栏事实问题：无。"
+  }
+ ],
+ "batchReadback": [
+  {
+   "movingLine": 1,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期整篇输出读回，改动段落改后再读",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 2,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期整篇输出读回，改动段落改后再读",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 3,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期整篇输出读回，改动段落改后再读",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 4,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期整篇输出读回，改动段落改后再读",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 5,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期整篇输出读回，改动段落改后再读",
+   "status": "author-readback-complete"
+  },
+  {
+   "movingLine": 6,
+   "wholeArticlesRead": 12,
+   "months": [
+    "寅",
+    "卯",
+    "辰",
+    "巳",
+    "午",
+    "未",
+    "申",
+    "酉",
+    "戌",
+    "亥",
+    "子",
+    "丑"
+   ],
+   "scope": "标题、简断、全部自然段与取期整篇输出读回，改动段落改后再读",
+   "status": "author-readback-complete"
+  }
+ ],
+ "checks": {
+  "checkMonthly": "passed（72篇，见 monthly-gate）",
+  "styleMonthly": "句均31.6、短句0、宜173‰、简断均81、正文中位500、最短487、月份开头0",
+  "consolation": 0,
+  "crossSim": "别卦与同卦异爻最高7.5%，同爻异月最高12.3%",
+  "intraRepeat8": 0,
+  "phraseScan": "无（最高17篇）",
+  "ruleAudit": 0,
+  "ruleAuditCol9": 0,
+  "shortCheck": 0,
+  "climateScan": 0,
+  "lineQuoteRepeat": 0,
+  "tishuaiAudit": 0,
+  "meihuaAttrAudit": 0,
+  "commentaryAudit": "本卦未核实0"
+ },
+ "independentReview": {
+  "status": "ai-independent-read",
+  "reviewerIsHuman": false,
+  "scope": "换人整卦 72 篇通读（标题、简断、全部自然段、专业说明、取期逐篇整篇读完），见 docs/review/JOBCHANGE_INDEPENDENT_READ.md 与 docs/review/PET_MONTHLY_BRIEF.md；读者未参与本卦写作。"
+ },
+ "realWorldPredictionAccuracy": "not-validated"
+}
