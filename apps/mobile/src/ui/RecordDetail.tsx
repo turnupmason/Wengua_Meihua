@@ -69,8 +69,8 @@ export function RecordDetail({ record: r, journal, followups = null, remindOn = 
   return (
     <article className="record-detail">
       <header className="screen-head">
-        <button className="icon-btn" onClick={onBack} aria-label={t.back}>
-          ←
+        <button className="icon-btn desk-back" onClick={onBack} aria-label={t.back}>
+          ←<span className="desk-back-label">{t.history}</span>
         </button>
         <h2>{t.history}</h2>
         <span />

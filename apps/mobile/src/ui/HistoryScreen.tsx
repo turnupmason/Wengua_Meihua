@@ -125,7 +125,7 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
       {/* ← and the two lists on one row (the place tab above already says 问事录), so the first record
           comes up sooner under the desk. */}
       <header className="screen-head history-head">
-        <button className="icon-btn" onClick={onBack} aria-label={t.back}>
+        <button className="icon-btn top-back" onClick={onBack} aria-label={t.back}>
           ←
         </button>
         <h2 className="sr-only">{t.history}</h2>

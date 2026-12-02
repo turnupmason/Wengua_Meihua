@@ -119,3 +119,17 @@ a.desk-brand { text-decoration: none; color: inherit; cursor: pointer; }
 a.desk-brand:hover b { color: #e2cfa6; }
 .desk-me .desk-intro { font: 14px var(--sans); color: rgba(243, 238, 228, 0.8); text-decoration: none; }
 .desk-me .desk-intro:hover { color: #c6b18b; }
+
+/* 网页版 (2026-12-02): no round phone ← under the top bar. The bar already leads to 问事, 藏经阁 and
+   问事录, so their own ← goes; a page inside them (a hexagram, a record) gets a plain text link back. */
+.desk-back-label { display: none; }
+body.paper.desktop .place-panel .top-back { visibility: hidden; }
+body.paper.desktop .place-panel .screen-head,
+body.paper.desktop .place-panel .hex-page-head { margin-top: 32px; grid-template-columns: auto 1fr auto; }
+body.paper.desktop .place-panel .desk-back {
+  width: auto; height: auto; padding: 6px 0; border: 0; border-radius: 0; background: none; backdrop-filter: none;
+  display: inline-flex; align-items: center; gap: 8px; font: 15px var(--sans); color: #6b7577; cursor: pointer;
+}
+body.paper.desktop .place-panel .desk-back:hover { color: #ac5145; }
+body.paper.desktop .place-panel .desk-back .desk-back-label { display: inline; }
+body.paper.desktop .place-panel .hex-page-kicker { visibility: hidden; }

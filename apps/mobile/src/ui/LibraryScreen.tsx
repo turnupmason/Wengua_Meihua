@@ -55,7 +55,7 @@ export const LibraryScreen = memo(function LibraryScreen({ knowledge, t, lang, o
   return (
     <main className="screen">
       <header className="screen-head">
-        <button className="icon-btn" onClick={onBack} aria-label={t.back}>
+        <button className="icon-btn top-back" onClick={onBack} aria-label={t.back}>
           ←
         </button>
         <h2>{t.allHexagrams}</h2>

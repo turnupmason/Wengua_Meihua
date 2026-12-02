@@ -632,10 +632,13 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               </button>
             </header>
             <div className="dark-hero">
-              <div className="dark-emblem" aria-hidden="true">
-                {[0, 1, 2, 3, 4, 5].map((i) => (
-                  <i key={i} />
-                ))}
+              {/* Today's hexagram (今日一卦), top line first, its moving line in 朱; 乾 until it is known. */}
+              <div className="dark-emblem" aria-hidden="true" title={daily?.name}>
+                {[5, 4, 3, 2, 1, 0].map((i) => {
+                  const yang = daily ? daily.bits[i] === 1 : true;
+                  const moving = !!daily && daily.movingLine === i + 1;
+                  return <i key={i} className={`${yang ? '' : 'yin'}${moving ? ' mv' : ''}`.trim() || undefined} />;
+                })}
               </div>
               <h1>{t.homeTitle}</h1>
               <p className="dark-lead">{t.homeLead2}</p>
