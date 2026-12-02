@@ -6,19 +6,19 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 48,
+  "wholeArticlesRead": 60,
   "authorshipScope": {
-    "currentReadback": "初九、九二、九三、六四合计48篇。六四十二篇逐月读回题名、简断、正文、引文、专业说明和实际取期。",
+    "currentReadback": "初九、九二、九三、六四、六五合计60篇。六五十二篇逐月读回题名、简断、正文、引文、专业说明和实际取期。",
     "previous": "初九原有首读、爻义与力道的考证仍见本回执第一个问题。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 48,
+    "wholeArticlesRead": 60,
     "editor": "/root/guan_second",
-    "sourceSha256": "46f8204dda41dc53a5fcbb40b552e55368cc111ab93928e4d86a667f40603189",
+    "sourceSha256": "f177d575687487a7f28ba78622da5c2bace6811d6c89017805a72d8b987a09a0",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-026.json",
-    "scope": "六四新增十二篇独立全文核读。前36篇的意见和逐篇指纹保留，与此版同篇内容一致。"
+    "scope": "六五新增十二篇独立全文核读。前48篇的意见和逐篇指纹保留，与此版同篇内容一致。"
   },
   "sourceEvidence": [
     {
@@ -112,6 +112,26 @@
     {
       "path": "https://zh.wikisource.org/wiki/禮記/學記",
       "scope": "《学记》大学之法，“禁于未发之谓豫”，对照《本义》六四所引。"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03大畜.txt",
+      "scope": "48–50 行王注孔疏论六五止九二之健、褚氏除牙读法及有庆"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "354–358 行豮其势而牙存，知本得其要"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "202–204 行柔居中而当尊得制，吉不称元"
+    },
+    {
+      "path": "sources/editorial/exam/hex-026.json",
+      "scope": "原五气判词与取期关系"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "第八节一层牵制、原五态不改；考试仅问本次能否合格"
     }
   ],
   "findings": [
@@ -277,6 +297,25 @@
         "26/4/丑"
       ],
       "finding": "六四已经动上卦，原体为下乾金。本用上艮生乾，体互下兑比和，用互上震受乾克；四变火天大有，上离直接克原乾。中震生末离按一层论，盘中无水直接制火，不改离火和震木的月态。春囚金承死土薄生，末相火有力；夏死金虽得相土来生，末旺火直克；季土旺艮确实生相乾，相兑能比，末休离仍有震一层生，尾克保留；秋旺乾有旺兑、休艮，仍见囚离受震生；冬休乾受囚艮薄生与休兑比，震相生末死离，依旧稿按实际增强而不改原月态。春夏取末上离火日参收尾之阻，秋、冬和季土取初上艮土日参已有助力。去掉基础稿自设题类、卷面细节和作答情节，保留原断及原取期角色。"
+    },
+    {
+      "id": "hex-026-line-5-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "26/5/寅",
+        "26/5/卯",
+        "26/5/辰",
+        "26/5/巳",
+        "26/5/午",
+        "26/5/未",
+        "26/5/申",
+        "26/5/酉",
+        "26/5/戌",
+        "26/5/亥",
+        "26/5/子",
+        "26/5/丑"
+      ],
+      "finding": "原体下乾，初上艮生之，内互下兑与之比和，乾金去克用互上震及末用上巽。六五变山天大畜为风天小畜，变上巽仍由原乾克，不作克乾。春原乾囚，震巽旺，制木费力，死艮仍来薄生；冬休乾、相震巽，囚艮生薄，过程亦费。夏相艮、土月旺艮、秋休艮受上震一层牵制，卦内无火续生，原月态保留，实际土生减轻。三季原判断仍能通过，秋旺乾旺兑，制死震巽较易；土月相乾、相兑制囚震巽可担。春夏冬土日是开端生扶，季土和秋取名成参考亦由初土生体，现实结果由考方。"
     }
   ],
   "lineReviews": [
@@ -311,6 +350,14 @@
       "text": "童牛之牿，元吉。",
       "image": "“元吉”，有喜也。",
       "reading": "王弼、孔颖达以艮之初能止乾健之初，释柔以止刚；程颐说童犊始角即加牿，朱熹说「童者未角」，引《礼记·学记》禁于未发之豫。二说皆指防在早处，角是否初生有异。元吉作为可指向成败的吉辞入原定档，但原五气各有力之克都在末变上离，未翻考试原断。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 5,
+      "text": "豮豕之牙，吉。",
+      "image": "“六五之吉”，有庆也。",
+      "reading": "王弼以豕牙比九二刚进，六五能柔制其健；孔颖达在防止牙势下释豮，兼存褚氏除牙说。程传认为牙仍在，关键是去其躁猛之势，知本得要。朱《本义》以柔得中居尊、得时可制说吉，明确本爻不称元。借义只用于备考抓住根本，不把象比作真实题情。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -395,20 +442,40 @@
       ],
       "scope": "逐篇撰写并逐字段读回，退修后复读",
       "status": "author-readback-complete"
+    },
+    {
+      "movingLine": 5,
+      "wholeArticlesRead": 12,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "scope": "逐篇撰写并逐字段读回，退修后复读",
+      "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-12-02T15:45:58.010Z",
-  "sourceSha256": "46f8204dda41dc53a5fcbb40b552e55368cc111ab93928e4d86a667f40603189",
+  "reviewedAt": "2026-12-02T16:01:12.183Z",
+  "sourceSha256": "f177d575687487a7f28ba78622da5c2bace6811d6c89017805a72d8b987a09a0",
   "checks": {
-    "scope": "山天大畜已发布48篇",
-    "chartComparisons": 1296,
+    "scope": "山天大畜已发布60篇",
+    "chartComparisons": 1620,
     "chartMismatches": 0,
-    "dateCases": 96,
+    "dateCases": 120,
     "bodyHanRange": [
       450,
       501
     ],
-    "scenarioScanArticles": 48,
+    "scenarioScanArticles": 60,
     "scenarioScanFlags": 0
   },
   "articleReviews": [
@@ -651,6 +718,66 @@
       "key": "26/4/丑",
       "articleSha256": "ee8875980c2a2ec03b6e2cd391a28ba1f952eb8d68e050b8163cd55dc0efb90b",
       "finding": "程朱对牛角始生、未生二说照原文不混。丑令旺艮来生相乾、兑比、囚木可制、末休火克原乾均核，土日仍参初助。"
+    },
+    {
+      "key": "26/5/寅",
+      "articleSha256": "e673901a574f22567df2d540086d47ac3baaea0f822f0230eb4c9ff36d8bd615",
+      "finding": "由春金制旺木费工夫说起，原艮薄生和兑比同薄，末巽仍是乾制。用程颐根由处置说明能过而慢。"
+    },
+    {
+      "key": "26/5/卯",
+      "articleSha256": "35261788f63ed4df21110850063e91d561e4a6701f4e716ec829f9bbab2f791c",
+      "finding": "王弼以二刚五制释豮豕，补清春乾所受与所克的方向，只有乾克中震、末巽，没有木反克乾。"
+    },
+    {
+      "key": "26/5/辰",
+      "articleSha256": "d676e89a6852bf71fc2748815620ddb8819f7d61a27fdeaaa8cc5407214a66ac",
+      "finding": "旺艮受弱震一层牵制而五态照留，相乾可承并有相兑比和。末巽在囚，乾可制，取艮土名成参考。"
+    },
+    {
+      "key": "26/5/巳",
+      "articleSha256": "bf2bbb55fe049ea2a3db7fb426a06fafeb0979228502d427d42c0bb04916d56a",
+      "finding": "夏有火令而盘无火克乾，弱金仍受上艮之生。取期只看这处初助，和末巽仍须乾自克分清。"
+    },
+    {
+      "key": "26/5/午",
+      "articleSha256": "c47230856a9dddb3bb67b11b8f75380f24ab0d1f3d54b64a668ec579852e0dd6",
+      "finding": "艮生兑比两处所助分开说明，午相艮受上震牵制，弱金实得薄生，末巽没有倒克下乾。"
+    },
+    {
+      "key": "26/5/未",
+      "articleSha256": "305fd875becae1c18428249847d49ae9ac5d6036c3fe1d3cdfe2145752d3c0f5",
+      "finding": "取朱熹柔居中当尊位且得机之义。未艮被牵一层仍能生，乾逢同气又有相力，结局能过。"
+    },
+    {
+      "key": "26/5/申",
+      "articleSha256": "1f7d51771e0d88d2350c1f93eb9eadeb01d13d08df3a0218c5ad594ac9cef56c",
+      "finding": "下乾、下兑皆旺而比和，朱《本义》当尊位的字义已经订准。初艮土候仍作为求名参考。"
+    },
+    {
+      "key": "26/5/酉",
+      "articleSha256": "ebb43c449a9a88482ecc76f0cb5d7bef8e70a9880d1672d582eceff08c883aec",
+      "finding": "结合孔疏防止牙势并记褚氏除牙之说，借到考试查问题起处。秋木尽管有两处，旺乾能制，初艮能生。"
+    },
+    {
+      "key": "26/5/戌",
+      "articleSha256": "c9e4be8d1fcc20feacb08a014d706d11a46e5d2f71178335f57feac13e4ae24f",
+      "finding": "先看末阶段由相乾自己克巽，再回头说艮生、兑比。盘上来助和自己出力都分位置，前后没有克原乾。"
+    },
+    {
+      "key": "26/5/亥",
+      "articleSha256": "bfe007029824d723da910e52ef8e50eb91228f290587acb98cde3fc354d9323f",
+      "finding": "程传重在去其躁急之势，化成备考抓真正所缺。冬艮生及兑比还能接，乾制相震相巽要费工。"
+    },
+    {
+      "key": "26/5/子",
+      "articleSha256": "5ec2caadb7946fb0db3acc19331495164181faeb50de6086add3e3c5030bca64",
+      "finding": "《占卦诀》以有生体、无克体为成的理路明确到两处，冬令原乾在休并未假设考生实际所学。土日参弱助。"
+    },
+    {
+      "key": "26/5/丑",
+      "articleSha256": "289fd4fb5a3c9d41f25ddea1df21d2e237bf045123e1c815a0bb4ff11a960e73",
+      "finding": "六五朱说吉不称元已对照原注。丑相乾收旺艮略减后的真生，有相兑比，弱震弱巽皆归乾制。"
     }
   ],
   "realWorldPredictionAccuracy": "not-validated"
