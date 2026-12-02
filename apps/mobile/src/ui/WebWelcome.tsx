@@ -37,6 +37,7 @@ export function initialWelcome(profile: Profile | null): WelcomePage | null {
 const PRIVACY = 'https://wengualabs.com/privacy';
 const MAIL = 'mailto:support@wengualabs.com';
 const SUPPORT = 'https://wengualabs.com/support';
+const COMPANY = 'https://wengualabs.com/company';
 
 /** Six lines, bottom first ('1' whole, '0' broken); `mv` is the moving line (1–6). */
 function Gua({ l, mv = 0 }: { l: string; mv?: number }) {
@@ -198,7 +199,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
     <footer className="gfoot">
       <span>© 2026 Wengua Labs LLC</span>
       <span>
-        <a href="/about" onClick={go('about')}>关于我们</a>　·　<a href={PRIVACY}>隐私政策</a>　·　<a href={SUPPORT}>帮助</a>　·　<a href={MAIL}>support@wengualabs.com</a>
+        <a href="/about" onClick={go('about')}>关于我们</a>　·　<a href={COMPANY}>公司介绍</a>　·　<a href={PRIVACY}>隐私政策</a>　·　<a href={SUPPORT}>帮助</a>　·　<a href={MAIL}>support@wengualabs.com</a>
       </span>
     </footer>
   );
@@ -372,6 +373,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 <BrandMark />
                 <h3>Wengua Labs LLC</h3>
                 <p>易学 · 术数。第一款是梅花易数「问卦」，大六壬、奇门、紫微等门类陆续推出。</p>
+                <p><a href={COMPANY}>公司介绍 · About Wengua Labs ›</a></p>
                 <p><a href={MAIL}>support@wengualabs.com</a></p>
               </div>
             </div>

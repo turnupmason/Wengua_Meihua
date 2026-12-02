@@ -1,13 +1,13 @@
 # wengualabs.com
 
 Since 2026-12-02 wengualabs.com is the web app itself (the user's direction): the homepage, 关于我们,
-the online-case comparison and casting all live on this one address. Only `/privacy` and `/support`
+the online-case comparison and casting all live on this one address. Only `/company` (the company introduction, in Chinese and English), `/privacy` and `/support`
 are plain pages kept here.
 
 - `worker.js` (the Cloudflare Worker `wengualabs`): `www.wengualabs.com` is sent on to `wengualabs.com`;
   every other request goes to the web app's Worker `wengua-app` (`apps/mobile`, `worker/index.ts`)
   through the `APP` service binding.
-- `public/`: `privacy.html`, `support.html`, their stylesheet and images. These are served first, as they are.
+- `public/`: `company.html`, `privacy.html`, `support.html`, their stylesheet and images. These are served first, as they are.
 - `app.wengualabs.com` stays attached to `wengua-app`: the iOS app reads its 断语 from
   `app.wengualabs.com/api/reading`, and any page there is sent on to `wengualabs.com`.
 - **Publishing**: Cloudflare builds from this repository. Every push to `main` deploys the site with
