@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 48,
+  "wholeArticlesRead": 60,
   "authorshipScope": {
-    "currentReadback": "初九、六二、九三、九四合计48篇。九四十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初九、六二、九三、九四、六五合计60篇。六五十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 48,
+    "wholeArticlesRead": 60,
     "editor": "/root/guan_second",
-    "sourceSha256": "a0c90bfb88314a68104b2bb6d59f262c51de9ee60e7ad354b18171c11fae5b0a",
+    "sourceSha256": "8dd559ce3a22b30ed5ab13037431a52155b6535f978741c171b5f91fe7658d1c",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-030.json",
-    "scope": "九四新增十二篇独立核读。原36篇与对应逐篇指纹核对一致。"
+    "scope": "六五新增十二篇独立核读。原48篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -99,6 +99,26 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "553、682、798、804 行，体生用、生者受制、中末及旺衰"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/03離.txt",
+      "scope": "46–49 行，柔乘刚、离附其位、有忧而得众助"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "478–482 行，六五明而知忧畏、所丽王公正位"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "222–224 行，六五柔丽乎中而未正，上下刚迫"
+    },
+    {
+      "path": "sources/editorial/exam/hex-030.json",
+      "scope": "六五五候能过、体互木日两种参看及秋无应日"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、798、804 行，求名、生者受制、衰得生、中末与旺衰"
     }
   ],
   "findings": [
@@ -177,6 +197,25 @@
         "30/4/丑"
       ],
       "finding": "九四上动，原体下离火，起头上离同气。体互下巽木生原火，用互上兑金须由原火去克；变山火贲，末上艮土受下离生，卦中无水直接来克下离。春火相、巽旺受囚兑制，生薄、克兑轻，死艮受火生轻耗。夏火旺、巽休、兑死、上艮相，末耗有量。秋火囚、巽死、上兑旺、中段克金费力，末艮休仍耗。冬原火死、巽相受休兑制，生薄，中克须出力，末上艮囚仍耗轻。季土火休、巽囚、上兑相、末艮旺，中克费力、末耗有量。保留五候难过，亥子照中段体互下巽木取寅、卯参薄助，其余照末上艮土取辰、戌、丑、未参末处耗力。"
+    },
+    {
+      "id": "hex-030-line-5-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "30/5/寅",
+        "30/5/卯",
+        "30/5/辰",
+        "30/5/巳",
+        "30/5/午",
+        "30/5/未",
+        "30/5/申",
+        "30/5/酉",
+        "30/5/戌",
+        "30/5/亥",
+        "30/5/子",
+        "30/5/丑"
+      ],
+      "finding": "六五上动，原体下离，上离本用同火。体互下巽来生原离，用互上兑由原离去克；上离变上乾，成天火同人，末上乾金亦由下离去克。春火相、木旺受囚兑、囚乾牵制而来生薄，原火克金所费少；夏火旺、巽休、兑乾死，中生薄，两处金易制；秋火囚、木死、金旺，原火克金费力而薄生仍在；冬火死、巽相受两休金制生薄，原火去克上兑与末上乾费力；季土火休、下巽囚、上兑与末上乾相，中来生薄，中末都要原火克。依原局均能过。寅卯巳午照体互下巽木日参合格结果确认，亥子与四季土照同处木日参中段薄助，申酉无单独应日。"
     }
   ],
   "lineReviews": [
@@ -209,6 +248,14 @@
       "text": "突如其来如，焚如，死如，弃如。",
       "image": "突如其来如，无所容也。",
       "reading": "王弼从前明既没、后明刚出说来势突、火炎始盛。九四近君而居非位，欲以盛势迫上故不能终，弃在违离之义、无应无承、众所不容。孔颖达分九三始昏、没与九四始晓、出，依次说明焚、死与弃的缘由。程颐从九四居继明之初说善继当顺承；以刚躁处非中正，凌迫居上的六五，故无所容。朱熹说后明将继而九四以刚迫之，又以无所容统释焚死弃。用于考试仅借急进须量本领，不把古文暴烈的形象或人事移作实际事件。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 5,
+      "text": "出涕沱若，戚嗟若，吉。",
+      "image": "六五之吉，离王公也。",
+      "reading": "王弼以六五履非其位、以柔乘九四刚而有忧，所附在尊，众助而吉。孔颖达训若为语辞，释离王公为附于王公之位。程颐从居尊守中有文明之德，却柔居于上并处刚强之间，知忧虑才能安其所丽而保吉。朱熹以柔丽乎中而不得正、上下阳爻相迫读出忧惧得吉，戒占者随其时处。问考试取慎审手里功夫、所能应的分寸，不作现实流泪、得人助或成绩发布方式的预测。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -293,10 +340,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 5,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-02T21:32:38.973Z",
-  "sourceSha256": "a0c90bfb88314a68104b2bb6d59f262c51de9ee60e7ad354b18171c11fae5b0a",
+  "reviewedAt": "2026-12-02T21:46:52.448Z",
+  "sourceSha256": "8dd559ce3a22b30ed5ab13037431a52155b6535f978741c171b5f91fe7658d1c",
   "articleReviews": [
     {
       "key": "30/1/寅",
@@ -537,18 +604,78 @@
       "key": "30/4/丑",
       "articleSha256": "37c9980b7ea74a9595738e7d1de40ed74af4e4ecfc4cb495756b6c469ac8be5d",
       "finding": "丑原下离休，下巽囚生薄，原火克相上兑费力，末旺艮受下离生耗实。王注区分死弃之由，末土日。"
+    },
+    {
+      "key": "30/5/寅",
+      "articleSha256": "e216e1113ee85b98d6224ca15c9bc2f9eca51b82daacc177542c6f0c38e53748",
+      "finding": "下离与初上离处相同气，中旺下巽受上兑、末上乾囚金牵制仍薄生，原火能克两囚金。王孔离尊位置，巽木日参合格结果。"
+    },
+    {
+      "key": "30/5/卯",
+      "articleSha256": "6995d42e62a74d5d487cdc6163278c82f84cb9982eee2f55175d8a52fe1176f2",
+      "finding": "卯两火相，同气可用，旺下巽受兑和上乾制，生薄；原离克两处囚金仍能应。程忧惧自持，体互木日参结果。"
+    },
+    {
+      "key": "30/5/辰",
+      "articleSha256": "4c55eb659d6b952c2283b170bd54d91d4a19a1491c7ec432043840960a747787",
+      "finding": "辰原火休、下巽囚薄生、原火克相上兑和末上乾费力。朱柔居上中未得正、孔所丽王公之位，木日只参中助。"
+    },
+    {
+      "key": "30/5/巳",
+      "articleSha256": "021dc302e0d7f052b806785346926e50e10373b55cfa437d4483e781f86b7693",
+      "finding": "巳两离旺，休下巽微生、原离克死兑与死乾较易。王注柔乘九四之刚、所丽在尊而得助，取巽木日参结果。"
+    },
+    {
+      "key": "30/5/午",
+      "articleSha256": "53d9191c8f4a8c5597b7031cd719eb718bf46a31a0cb86103d983dd157c1bd64",
+      "finding": "午旺下离先同火，中薄生、下离能克死上兑，末处去克上乾仍可。孔释王公之位与忧惧两层，取下巽木日参结果。"
+    },
+    {
+      "key": "30/5/未",
+      "articleSha256": "1af9dd7317ef18f267b7bb46e765e825c6e384f5648b29954938279350644df7",
+      "finding": "未上、下离休，囚木下巽生薄；两处相金先后由原离克。程丽王公正位而明虑自持，木日仅参中助。"
+    },
+    {
+      "key": "30/5/申",
+      "articleSha256": "659f5f2dbc1dc788292e5bd8bd08ade6d542301dcd9cecab04fb020750b58360",
+      "finding": "申囚下离克旺上兑和末上乾费力，两互中下巽木死仍薄生，卦内无克体。程六五柔在两刚间，秋无单应日。"
+    },
+    {
+      "key": "30/5/酉",
+      "articleSha256": "96a930ace2d4c570ade867f7d52b5c0d0e7bbbb2aaf91b41bb5ef2d8d42e28cf",
+      "finding": "酉两火囚同气有用，死巽薄生，中间克旺兑、末克旺乾费力。孔释若语辞和所丽王公，本月无单独应日。"
+    },
+    {
+      "key": "30/5/戌",
+      "articleSha256": "5bc2b4cfce0002804ac0a9ad723bf3ee1d8c751b5575c0563672d8877f484461",
+      "finding": "戌原下离休，囚巽薄生，中克相上兑，末克相上乾，来生与所用分开。朱上离六五中而未正，木日参中助。"
+    },
+    {
+      "key": "30/5/亥",
+      "articleSha256": "b44b7e3f7c20e058043ae6b33698ab15c7f68e729b80e93cb07b12bcf69cadef",
+      "finding": "亥下离火死，中下巽相受两休金制而薄生，中克上兑、末克上乾。王注九四刚进、六五所附在尊和众助各依原文，木日参中助。"
+    },
+    {
+      "key": "30/5/子",
+      "articleSha256": "dce2ac0a254e4828310b93f4094a352586ed2fde9a5f00499ed905c14ebcb328",
+      "finding": "子两火死初相应，巽相受兑乾休金牵制，生助薄，原火仍要克两金。程释极言忧惧之深及自持得吉，木日只参中助。"
+    },
+    {
+      "key": "30/5/丑",
+      "articleSha256": "3ad8c148fe21817f93d456dfc23f5c84b65b1105f5ac596adce92b8ee5ecd0cc",
+      "finding": "丑原火休，中巽囚生薄，中兑、末乾皆相，原火去克较费力。朱从上下阳刚逼迫阴柔之中说忧而后吉，巽木日参中助。"
     }
   ],
   "checks": {
-    "scope": "离为火已发布48篇",
-    "chartComparisons": 1296,
+    "scope": "离为火已发布60篇",
+    "chartComparisons": 1620,
     "chartMismatches": 0,
-    "dateCases": 96,
+    "dateCases": 120,
     "bodyHanRange": [
       450,
-      482
+      486
     ],
-    "scenarioScanArticles": 48,
+    "scenarioScanArticles": 60,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"

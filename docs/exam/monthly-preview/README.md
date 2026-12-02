@@ -1,6 +1,6 @@
-# 考试逐月长稿：2136 篇预览
+# 考试逐月长稿：2148 篇预览
 
-更新日期为 2026-12-02（America/New_York）。本批回修水雷屯九五 12 篇。累计 2,136 篇，目标 4,608 篇，尚余 2,472 篇。新稿下一篇为离为火六五寅月。
+更新日期为 2026-12-02（America/New_York）。离为火六五新增 12 篇，累计 2,148 篇，目标 4,608 篇，尚余 2,460 篇。下一篇为离为火上九寅月。
 
 | 卦 | 已上传篇数 | 正文 | 核读与规则审计 |
 |---|---:|---|---|
@@ -33,7 +33,7 @@
 | 山雷颐 | 72 | [打开全文](hex-027.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-027.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-027.json) |
 | 泽风大过 | 72 | [打开全文](hex-028.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-028.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-028.json) |
 | 坎为水 | 72 | [打开全文](hex-029.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-029.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-029.json) |
-| 离为火 · 初九、六二、九三、九四 | 48 | [打开全文](hex-030.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-030.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-030.json) |
+| 离为火 · 初九、六二、九三、九四、六五 | 60 | [打开全文](hex-030.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-030.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-030.json) |
 
 
 
@@ -41,7 +41,7 @@
 
 ## 本批阅读入口
 
-- [离为火初九、六二、九三、九四全文](hex-030.md)
+- [离为火初九、六二、九三、九四、六五全文](hex-030.md)
 - [坎为水六爻全文](hex-029.md)
 - [泽风大过六爻全文](hex-028.md)
 - [山雷颐六爻全文](hex-027.md)
@@ -51,7 +51,7 @@
 
 ## 检查与阅读状态
 
-2,136 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 60 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 48 篇有逐篇独立 AI 二读。已发布文稿共 57,672 项独立排盘比较、4,272 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
+2,148 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 60 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 60 篇有逐篇独立 AI 二读。已发布文稿共 57,996 项独立排盘比较、4,296 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
 
 [逐月核查方法](../../review/MONTHLY_AUDIT_METHOD.md) · [机器核查记录](../../review/EXAM_MONTHLY_CHECKS.json) · [交付清单](manifest.json)
 
