@@ -21,5 +21,12 @@ const chk=(t,w)=>{let re=/同章/g,m;while(m=re.exec(t)){const bk=[...t.slice(0,
 JSON.parse(fs.readFileSync(`sources/editorial/${item}/hex-${id}.json`,"utf8")).forEach((d,i)=>chk(String(d[9]),i+" 第9栏"));
 const pp=`sources/editorial/${item}/polish-v5/hex-${id}.json`;if(fs.existsSync(pp))JSON.parse(fs.readFileSync(pp,"utf8")).forEach((r,i)=>chk((r.calculationNotes||[]).join(""),i+" 计算说明"));
 console.log(out.join("\n"));' "$item" "$h"); if [ -n "$c" ]; then echo "$c"; fail=1; else echo 无; fi
+# 内部名目不进第 9 栏、计算说明（2026-12-02 通读查出「寻宠表」）。
+echo "== 内部名目（须 0）"; z=$(node -e '
+const fs=require("fs");const [item,h]=process.argv.slice(1);const id=String(h).padStart(3,"0");const out=[];
+const re=/寻宠(?:爻辞)?表|爻辞表|升档|降档|翻档|R1[abc]|R[23]|比和专条|定稿/;
+JSON.parse(fs.readFileSync(`sources/editorial/${item}/hex-${id}.json`,"utf8")).forEach((d,i)=>{const m=String(d[9]).match(re);if(m)out.push(h+"#"+i+" 第9栏 "+m[0]);});
+const pp=`sources/editorial/${item}/polish-v5/hex-${id}.json`;if(fs.existsSync(pp))JSON.parse(fs.readFileSync(pp,"utf8")).forEach((r,i)=>{const m=(r.calculationNotes||[]).join("").match(re);if(m)out.push(h+"#"+i+" 计算说明 "+m[0]);});
+console.log(out.join("\n"));' "$item" "$h"); if [ -n "$z" ]; then echo "$z"; fail=1; else echo 无; fi
 echo "== 引文"; tmp=$(mktemp); rep=$(cygpath -m "$tmp" 2>/dev/null || echo "$tmp"); node scripts/review/commentary-audit.mjs "$item" --hex "$h" --out "$rep" >/dev/null 2>&1; node -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const a=Array.isArray(r)?r:(r.findings||[]);console.log("本卦未核实",a.length);for(const x of a)console.log(" ",x.who,x.quote);process.exit(a.length?1:0)' "$rep" || fail=1; rm -f "$tmp"
 [ $fail = 0 ] && echo "COL9 GATE PASSED $item $h" || { echo "COL9 GATE FAILED $item $h"; exit 1; }

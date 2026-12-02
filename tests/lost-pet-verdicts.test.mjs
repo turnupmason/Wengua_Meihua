@@ -12,8 +12,8 @@ const at = (hex, line, month) => V.find(v => v.hex === hex && v.line === line &&
 test('只判找回与找不回，全量分布为定案数字', () => {
  assert.equal(V.length, 1920);
  assert.deepEqual([...new Set(V.map(v => v.v))].sort(), ['difficult', 'favourable']);
- assert.equal(V.filter(v => v.v === 'favourable').length, 711);
- assert.equal(V.filter(v => /物不失/.test(v.why)).length, 73);
+ assert.equal(V.filter(v => v.v === 'favourable').length, 666);
+ assert.equal(V.filter(v => /物不失/.test(v.why)).length, 28);
 });
 
 test('《失物占》比和专条（B4）：比和、克体之卦不在旺相、不皆衰、结局不克不泄，判找回', () => {
@@ -29,6 +29,22 @@ test('《失物占》比和专条（B4）：比和、克体之卦不在旺相、
  const w = at(15, 5, 'summer-fire');
  assert.equal(w.v, 'difficult');
  assert.doesNotMatch(w.why, /物不失/);
+});
+
+test('比和专条不用于本用泄体、卦象主断之盘（用户 2026-12-02 定）', () => {
+ // 家人九三：本用泄体、变用比和，与定稿 R1c 同理判不成（网上家人九三实例未成）。
+ for (const m of ['spring-wood', 'summer-fire', 'autumn-metal', 'winter-water', 'seasonal-earth']) {
+  const v = at(37, 3, m);
+  assert.equal(v.v, 'difficult', '37/3/' + m);
+  assert.match(v.why, /本用泄体/);
+ }
+ // 坤上六午月：无生无克，定稿以卦象主断，专条不翻。
+ const k = at(2, 6, 'summer-fire');
+ assert.equal(k.v, 'difficult');
+ assert.match(k.why, /卦象主断，专条不翻/);
+ // 两类合计 45 盘由专条找回改判找不回：本用泄体 37、卦象主断 8。
+ assert.equal(V.filter(v => /专条不用：本用泄体/.test(v.why)).length, 37);
+ assert.equal(V.filter(v => /专条不用：此盘无生无克/.test(v.why)).length, 8);
 });
 
 test('寻宠专属爻辞：讼上九、渐九三、丰上六翻为找不回；不收的三条与旧井无禽不在表中', () => {

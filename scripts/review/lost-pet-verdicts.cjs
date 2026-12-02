@@ -1,7 +1,7 @@
 // 宠物找回（search.pets.recovery）结论规则（2026-12-01，用户定，口径见 docs/review/LOST_PET_POLICY_20261201.md）。
 // 能否类，只判找回 favourable／找不回 difficult。体为主人，用为找回这件事（宠物）。主章《失物占》（574 行），旁证《行人占》（567 行）。
 // 判法：定稿三档 → 有条件按结局拆 → 《失物占》比和专条（B4，见 sameNoLoss）→ 寻宠专属爻辞只翻一次。
-// 比和专条（用户 2026-12-01 定 B）：《失物占》「体用比和，物不失矣」。本用或变用与体比和，且克体之卦（按一层间接作用调整后）都不在旺相，判找回。
+// 比和专条（用户 2026-12-01 定 B）：《失物占》「体用比和，物不失矣」。本用或变用与体比和，且克体之卦（按一层间接作用调整后）都不在旺相，判找回；四类盘不用（见 sameNoLoss）。
 // 爻辞表只用寻宠表，不套确定关系底表的泛辞；中孚六四「马匹亡」、比九五「失前禽」、大壮六五「丧羊」不收，井初六「旧井无禽」删去（用户 2026-12-01 定）。
 const fs = require('fs');
 const {tierFinal} = require('./policy-final.cjs');
@@ -39,8 +39,11 @@ const PET_DOWN = {
 // 比和专条：返回 {hit, note}。2026-12-01 用户定 B4，两类盘不用专条：
 //   一、体与比和之卦（原态）都无气（休、囚、死），盘中无生体之卦能救——《体用衰旺之诀》「内外并无生体，虽体之卦党多，皆是衰卦，终不吉也」；
 //   二、结局变用克体或泄体——「变卦克体，事于末后，必有不吉」（798 行）、《失物占》「体生用，物难见」，「变为事占之终应」。
+// 2026-12-02 用户再定，另两类也不用专条：
+//   三、本用泄体（本用泄、变用比和）——《失物占》「体生用，物难见」；定稿 R1c 判不成，网上家人九三、旅初六、噬嗑上九三例皆未成；
+//   四、定稿以卦象主断之盘（第十一节，无生无克）——卦象已定，专条不翻。
 const weak = q => q === '休' || q === '囚' || q === '死';
-function sameNoLoss(fx) {
+function sameNoLoss(fx, t) {
  const a = adjust(fx), q = k => a.n[k].slice(-1), raw = k => fx.n[k].slice(-1);
  const eq = ['use', 'changed_use'].filter(k => fx.rel[k] === 'equal');
  if (!eq.length) return {hit:false};
@@ -50,6 +53,8 @@ function sameNoLoss(fx) {
  const sheng = P4.some(k => fx.rel[k] === 'use_generates_body');
  if (!sheng && weak(raw('body')) && party.every(k => weak(raw(k)))) return {hit:false, blocked:'皆是衰卦'};
  if (['use_controls_body', 'body_generates_use'].includes(fx.rel.changed_use)) return {hit:false, blocked:'结局克体或泄体'};
+ if (fx.rel.use === 'body_generates_use') return {hit:false, blocked:'本用泄体'};
+ if (t && /卦象主断/.test(t.why)) return {hit:false, blocked:'卦象主断'};
  return {hit:true, note:`《失物占》「体用比和，物不失矣」：${eq.map(k => k === 'use' ? '本用' : '变用').join('、')}与体比和，克体之卦皆不在旺相，体与比和之卦有气或盘中有生体之卦、结局不克体不泄体，判找回`};
 }
 function petOf(fx, hexId, changedId, line) {
@@ -57,7 +62,11 @@ function petOf(fx, hexId, changedId, line) {
  const t = tierFinal(fx, hexId, changedId, false);
  let d0 = split(t, fx, 'end');
  let why = t.why + (t.t === 'C' ? ' → 有条件按结局拆为' + (d0 === 'F' ? '找回' : '找不回') : '');
- if (d0 === 'D') { const s = sameNoLoss(fx); if (s.hit) { d0 = 'F'; why += ' → ' + s.note; } else if (s.blocked) why += ' → 比和专条不用：' + (s.blocked === '皆是衰卦' ? '体与比和之卦皆无气、盘中无生体之卦，「内外并无生体，虽体之卦党多，皆是衰卦，终不吉也」' : '结局变用' + (fx.rel.changed_use === 'use_controls_body' ? '克体，「变卦克体，事于末后，必有不吉」' : '泄体，「体生用，物难见」') + '，「变为事占之终应」'); }
+ if (d0 === 'D') { const s = sameNoLoss(fx, t); if (s.hit) { d0 = 'F'; why += ' → ' + s.note; } else if (s.blocked) why += ' → 比和专条不用：' + ({
+  '皆是衰卦':'体与比和之卦皆无气、盘中无生体之卦，「内外并无生体，虽体之卦党多，皆是衰卦，终不吉也」',
+  '本用泄体':'本用泄体，《失物占》「体生用，物难见」，卦用最紧，与定稿 R1c（本用泄、变用比和判不成）同理',
+  '卦象主断':'此盘无生无克，定稿以卦象主断，专条不翻',
+ }[s.blocked] ?? '结局变用' + (fx.rel.changed_use === 'use_controls_body' ? '克体，「变卦克体，事于末后，必有不吉」' : '泄体，「体生用，物难见」') + '，「变为事占之终应」'); }
  // 爻辞只翻一次，翻档条件同定稿第十三节第 3 步（establishment-verdicts.cjs lineFlip）。
  const s = lineFlip(t, d0, fx, key, PET_DOWN, PET_UP);
  if (s.note) why += ' → ' + s.note.replace(/不成/g, '找不回').replace(/为成/g, '为找回');
