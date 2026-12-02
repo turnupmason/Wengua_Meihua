@@ -37,13 +37,13 @@ describe('Sign-in screen', () => {
 
   it('puts the way in that works first: guest as the main button until an account service is connected', () => {
     const { container, unmount } = login();
-    const order = () => [...container.querySelectorAll('.login-v2 > *')].map((el) => el.className.split(' ')[0] || el.tagName);
+    const order = () => [...container.querySelectorAll('.login-v2 > :not(.login-head)')].map((el) => el.className.split(' ')[0] || el.tagName);
     expect(order().slice(0, 4)).toEqual(['login-guest', 'name-line', 'login-or', 'login-providers']);
     expect(container.querySelector('.login-guest.is-primary')).toBeTruthy();
     expect(container.querySelector('.login-providers.is-compact')).toBeTruthy();
     unmount();
     const connected = render(<Splash t={t} progress={null} leaving={false} onEnter={() => {}} mode="login" auth={{ ...localAuth, methods: [...localAuth.methods, 'apple'] }} onSignIn={() => {}} />);
-    const first = connected.container.querySelector('.login-v2 > *')!;
+    const first = connected.container.querySelector('.login-v2 > :not(.login-head)')!;
     expect(first.className).toMatch(/login-providers/);
     expect(connected.container.querySelector('.login-guest.is-primary')).toBeNull();
   });
