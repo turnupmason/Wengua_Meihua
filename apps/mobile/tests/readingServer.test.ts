@@ -167,8 +167,16 @@ describe('the Worker', () => {
   });
 
   it('serves the page itself from the assets', async () => {
-    const res = await worker.fetch(new Request('https://app.wengualabs.com/index.html'), env);
+    const res = await worker.fetch(new Request('https://wengualabs.com/index.html'), env);
     expect(await res.text()).toBe('asset /index.html');
+  });
+
+  it('sends the old address app.wengualabs.com on to wengualabs.com, but keeps the API there', async () => {
+    const res = await worker.fetch(new Request('https://app.wengualabs.com/about?code=1'), env);
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('https://wengualabs.com/about?code=1');
+    const api = await worker.fetch(new Request('https://app.wengualabs.com/api/reading', { method: 'OPTIONS', headers: { Origin: 'capacitor://localhost' } }), env);
+    expect(api.status).toBe(204);
   });
 
   it('answers the app’s preflight from the iOS app, and no other site', async () => {

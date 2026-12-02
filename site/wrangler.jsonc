@@ -1,16 +1,19 @@
-// wengualabs.com: the Cloudflare Worker `wengualabs` serves the pages in public/ as they are.
+// wengualabs.com: the Cloudflare Worker `wengualabs`. Since 2026-12-02 the site is the web app:
+// worker.js passes every request to the Worker `wengua-app` (apps/mobile), except the plain pages in
+// public/ (/privacy, /support), which are served first as they are.
 // Cloudflare builds it from GitHub on every push to main (root directory `site`, deploy command
 // `npx wrangler@4.156.2 deploy`); see docs/IOS_APP_STORE_RELEASE.md, 第七步.
 {
   "$schema": "https://unpkg.com/wrangler@4.156.2/config-schema.json",
   "name": "wengualabs",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
-    // /privacy serves privacy.html; unknown paths get 404.html.
-    "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    // /privacy serves privacy.html. A path with no file here goes to worker.js (the web app).
+    "html_handling": "auto-trailing-slash"
   },
+  "services": [{ "binding": "APP", "service": "wengua-app" }],
   "workers_dev": true,
   "preview_urls": false,
   "routes": [

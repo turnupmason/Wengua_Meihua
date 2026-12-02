@@ -1,5 +1,7 @@
 /**
- * app.wengualabs.com (Cloudflare Worker `wengua-app`, apps/mobile/wrangler.jsonc).
+ * The web app (Cloudflare Worker `wengua-app`, apps/mobile/wrangler.jsonc). Since 2026-12-02 its home is
+ * wengualabs.com: the site's Worker (site/worker.js) hands every request it has no page for to this one.
+ * app.wengualabs.com still answers /api/reading for the iOS app; its pages move to wengualabs.com.
  *
  * - /api/reading: one cast's 断语, after the sign-in and entitlement checks (server/reading.ts).
  * - /_data/*: the 断语 library and the data the lookup reads. Packed beside the page
@@ -15,7 +17,9 @@ interface Env {
 }
 
 /** The web app itself and the iOS app (Capacitor serves it from capacitor://localhost). */
-const ORIGINS = new Set(['https://app.wengualabs.com', 'capacitor://localhost', 'http://localhost', 'http://localhost:5173']);
+const ORIGINS = new Set(['https://wengualabs.com', 'https://app.wengualabs.com', 'capacitor://localhost', 'http://localhost', 'http://localhost:5173']);
+
+const HOME = 'https://wengualabs.com';
 
 const corsOf = (origin: string | null): Record<string, string> =>
   origin && ORIGINS.has(origin)
@@ -61,6 +65,9 @@ export default {
       });
     }
     if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
+    // The web app lives at wengualabs.com now: an old address (a bookmark, a sign-in link) is sent on,
+    // path and query kept (the browser keeps any #fragment).
+    if (url.hostname === 'app.wengualabs.com') return Response.redirect(`${HOME}${url.pathname}${url.search}`, 301);
     return env.ASSETS.fetch(request);
   },
 };

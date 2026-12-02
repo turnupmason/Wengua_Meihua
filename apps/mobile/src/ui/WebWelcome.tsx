@@ -1,7 +1,7 @@
 /**
  * 网页版欢迎页与「关于我们」(2026-12-01, from docs/design/web-welcome-v1.html). Only in the browser,
  * never in the iOS app: a visitor who has not signed in lands on the welcome page at
- * app.wengualabs.com; /about is the about page. 「开始问卦」/「登录」 hand over to the app's sign-in.
+ * wengualabs.com (the site is the web app since 2026-12-02); /about is the about page. 「开始问卦」/「登录」 hand over to the app's sign-in.
  *
  * Kept out until the user provides them: the founder card and the modern cases (the design left both
  * as slots). Readings are described as written in advance and reviewed by hand (the user, 2026-12-01);
@@ -36,6 +36,7 @@ export function initialWelcome(profile: Profile | null): WelcomePage | null {
 
 const PRIVACY = 'https://wengualabs.com/privacy';
 const MAIL = 'mailto:support@wengualabs.com';
+const SUPPORT = 'https://wengualabs.com/support';
 
 /** Six lines, bottom first ('1' whole, '0' broken); `mv` is the moving line (1–6). */
 function Gua({ l, mv = 0 }: { l: string; mv?: number }) {
@@ -197,7 +198,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
     <footer className="gfoot">
       <span>© 2026 Wengua Labs LLC</span>
       <span>
-        <a href="/about" onClick={go('about')}>关于我们</a>　·　<a href={PRIVACY}>隐私政策</a>　·　<a href={MAIL}>support@wengualabs.com</a>
+        <a href="/about" onClick={go('about')}>关于我们</a>　·　<a href={PRIVACY}>隐私政策</a>　·　<a href={SUPPORT}>帮助</a>　·　<a href={MAIL}>support@wengualabs.com</a>
       </span>
     </footer>
   );
