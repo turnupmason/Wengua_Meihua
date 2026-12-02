@@ -25,7 +25,8 @@ for (let h = 1; h <= 64; h++) {
   const seen = new Map();
   for (const a of arts.filter(x => x.movingLine === line)) {
    const txt = [a.title, a.short, ...(a.paragraphs || [])].join('\n');
-   for (const seg of txt.matchAll(MARK)) for (const m of seg[0].matchAll(Q)) { const k = norm(m[1]); if (k.length < 4) continue; if (EXEMPT.some(e => e.includes(k) || k.includes(e))) continue; if (ex.includes(k)) continue; const arr = seen.get(k) || new Set(); arr.add(a.monthBranch); seen.set(k, arr); }
+   // 2026-12-02 再修：引文按逗号、分号拆成子句逐条比（≥5 字），整句不同而半句相同的重引也算。
+   for (const seg of txt.matchAll(MARK)) for (const m of seg[0].matchAll(Q)) for (const cl of (m[1].split(/[，；。、：！？]/u).length > 1 ? [m[1], ...m[1].split(/[，；。、：！？]/u)] : [m[1]])) { const k = norm(cl); if (k.length < (cl === m[1] ? 4 : 5)) continue; if (EXEMPT.some(e => e.includes(k) || k.includes(e))) continue; if (ex.includes(k)) continue; const arr = seen.get(k) || new Set(); arr.add(a.monthBranch); seen.set(k, arr); }
   }
   for (const [k, set] of seen) if (set.size > 1) out.push(`${h}/${line}\t${[...set].join('、')}\t「${k}」`);
  }
