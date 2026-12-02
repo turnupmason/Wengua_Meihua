@@ -12,15 +12,19 @@ const at = (hex, line, month) => V.find(v => v.hex === hex && v.line === line &&
 test('只判找回与找不回，全量分布为定案数字', () => {
  assert.equal(V.length, 1920);
  assert.deepEqual([...new Set(V.map(v => v.v))].sort(), ['difficult', 'favourable']);
- assert.equal(V.filter(v => v.v === 'favourable').length, 930);
- assert.equal(V.filter(v => /物不失/.test(v.why)).length, 292);
+ assert.equal(V.filter(v => v.v === 'favourable').length, 711);
+ assert.equal(V.filter(v => /物不失/.test(v.why)).length, 73);
 });
 
-test('《失物占》比和专条：本用或变用比和而克体之卦不在旺相，判找回', () => {
- // 睽六五亥月：变用乾与体兑比和，两离死而克体（回测 pet-05，实际找回）。
- const v = at(38, 5, 'winter-water');
+test('《失物占》比和专条（B4）：比和、克体之卦不在旺相、不皆衰、结局不克不泄，判找回', () => {
+ // 蛊九二戌月：变用艮与体比和，体旺，克体之巽、震皆囚（回测 pet-01，实际找回）。
+ const v = at(18, 2, 'seasonal-earth');
  assert.equal(v.v, 'favourable');
  assert.match(v.why, /物不失/);
+ // 睽六五亥月：体兑与比和之乾皆休，盘中无生体之卦——「皆是衰卦」，专条不用（pet-05）。
+ const u = at(38, 5, 'winter-water');
+ assert.equal(u.v, 'difficult');
+ assert.doesNotMatch(u.why, /物不失/);
  // 谦六五午月：本用坤与体艮比和，但克体之震木得坎水生而无制，作有力，专条不翻（回测 pet-10）。
  const w = at(15, 5, 'summer-fire');
  assert.equal(w.v, 'difficult');
