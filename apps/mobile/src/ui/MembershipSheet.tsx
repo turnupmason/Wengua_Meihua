@@ -116,7 +116,7 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
           <div>
             <h2>{t.memberTitle}</h2>
             <p className="sheet-kicker">
-              {member ? t.memberUntil.replace('{date}', until) : t.memberFree} · {t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))}
+              {member ? t.memberUntil.replace('{date}', until) : t.memberFree}
               {credits > 0 && ` · ${t.memberCredits(credits)}`}
             </p>
           </div>

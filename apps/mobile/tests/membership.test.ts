@@ -8,19 +8,17 @@ function memStore() {
 const at = (s: string) => new Date(s);
 
 describe('membership', () => {
-  it('free visitors cast once a day; members three times', () => {
+  it('no daily limit: free visitors and members cast as often as they like (2026-12-02)', () => {
     const ms = createMembership(memStore(), { openBeta: false });
     const now = at('2026-11-10T09:00:00');
+    for (let i = 0; i < 20; i++) ms.recordCast(`q${i}`, now);
+    expect(ms.castsToday(now)).toBe(20);
     expect(ms.canCast(now)).toBe(true);
-    ms.recordCast('一', now);
-    expect(ms.canCast(now)).toBe(false);
-    expect(ms.canCast(at('2026-11-11T09:00:00'))).toBe(true);
+    expect(ms.canReadFull('x', now)).toBe(false);
     ms.grant('wengua.member.monthly', null, now);
     expect(ms.isMember(now)).toBe(true);
-    ms.recordCast('二', now);
-    ms.recordCast('三', now);
-    expect(ms.castsToday(now)).toBe(3);
-    expect(ms.canCast(now)).toBe(false);
+    expect(ms.canCast(now)).toBe(true);
+    expect(ms.canReadFull('x', now)).toBe(true);
   });
 
   it('a month runs out; a year extends from the current end', () => {
@@ -55,7 +53,7 @@ describe('test-store helpers', () => {
     m.grant('wengua.member.yearly', null, now);
     m.grant('wengua.reading.single', 'c1', now);
     for (let i = 0; i < 3; i++) m.recordCast(`q${i}`, now);
-    expect(m.canCast(now)).toBe(false);
+    expect(m.castsToday(now)).toBe(3);
     m.resetToday(now);
     expect(m.castsToday(now)).toBe(0);
     expect(m.canCast(now)).toBe(true);

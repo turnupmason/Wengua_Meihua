@@ -37,7 +37,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
 /** The RevenueCat entitlement both plans give. */
 export const MEMBER_ENTITLEMENT = 'member';
 
-export const DAILY_LIMIT: Record<'free' | 'member', number> = { free: 1, member: 3 };
+/** No daily limit (2026-12-02, the user's direction): anyone casts as often as they like; membership opens the whole 断语. */
+export const DAILY_LIMIT: Record<'free' | 'member', number> = { free: Infinity, member: Infinity };
 
 /**
  * 内测 (2026-11-14, the user: "目前我们还在测试，不要加会员，准备上架了再弄"): every reading is

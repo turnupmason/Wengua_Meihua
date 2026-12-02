@@ -1,3 +1,5 @@
+-- No daily limit on casting, for everyone (2026-12-02, the user's direction: 「每天可以起无数卦」);
+-- the free plan reads the 简断 of every cast, members the whole 断语.
 -- New accounts get 3 days of membership (2026-12-02, the user's direction: 「新账号送 3 天会员」).
 -- Not an App Store trial: no card, nothing renews. reading_access() counts a signed-in (not guest)
 -- account as a member for 3 days after it was created; the App Store subscriptions are unchanged
@@ -54,10 +56,8 @@ begin
       return jsonb_build_object('access', 'mismatch');
     end if;
     day := greatest(p_local_day, current_date - 1);
-    limit_today := case when member then 3 else 1 end;
-    if (select count(*) from public.casts where user_id = uid and local_day = day) >= limit_today then
-      return jsonb_build_object('access', 'limit', 'limit', limit_today);
-    end if;
+    -- No daily limit (2026-12-02, the user's direction: 「每天可以起无数卦，没有限制」). Only the hourly
+    -- and daily lookup caps above remain, against scraping.
     insert into public.casts (user_id, cast_id, request, local_day) values (uid, p_cast_id, p_request, day)
       returning * into existing;
   end if;
