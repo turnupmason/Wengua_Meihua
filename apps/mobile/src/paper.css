@@ -430,7 +430,8 @@ body.paper .home-panel.v3.is-rising {
   color: var(--ya); padding: calc(var(--safe-t) + 14px) 24px 28px;
 }
 body.paper .dark-top { display: flex; align-items: flex-start; justify-content: space-between; }
-body.paper .dark-brand { display: flex; flex-direction: column; gap: 4px; }
+body.paper .dark-brand { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: 10px; row-gap: 4px; }
+body.paper .dark-brand .dark-mark { grid-row: span 2; width: 20px; height: 22px; color: var(--jin); }
 body.paper .dark-brand b { font: 400 13px/1 var(--song-head); letter-spacing: 0.42em; color: var(--jin); }
 body.paper .dark-brand small { font: 11px var(--sans); letter-spacing: 0.06em; color: var(--ya-2); }
 body.paper .dark-menu { width: 40px; height: 40px; margin: -8px -10px 0 0; border: 0; background: none; color: var(--ya); }

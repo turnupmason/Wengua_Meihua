@@ -1,4 +1,5 @@
 import { Component, Suspense, cloneElement, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
+import { BrandMark } from './BrandMark';
 import { questionById, shownQuestion } from '../domain/questionCatalog';
 import { topicById } from '../domain/topics';
 import type { Knowledge } from '../knowledge/knowledge';
@@ -471,7 +472,7 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
         // 网页版 (2026-11-17): one bar across the top — the name, the three places, and the account.
         <header className="desk-nav">
           <span className="desk-brand">
-            <i aria-hidden="true" />
+            <BrandMark className="desk-mark" />
             <b>{t.appLatin}</b>
             <small>{t.homeBrandSub}</small>
           </span>

@@ -69,7 +69,7 @@
 .ww .card-jian .rows { margin-top: 16px; border-top: 1px solid var(--rule); }
 .ww .card-jian .rows div { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; color: var(--mo-2); }
 .ww .card-jian .rows b { color: var(--zhu); font: 400 14px var(--song); }
-.ww .strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--gold-rule); max-width: 1440px; margin: 0 auto; }
+.ww .strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--gold-rule); max-width: 1440px; margin: 0 auto; }
 .ww .strip div { padding: 28px 24px 32px 40px; }
 .ww .strip div + div { border-left: 1px solid var(--gold-rule); }
 .ww .strip b { display: block; font: 400 34px/1.2 var(--song); color: var(--jin); }
@@ -192,10 +192,9 @@
 }
 @media (max-width: 900px) {
   .ww .gnav .links a { display: none; }
-  .ww .strip { grid-template-columns: repeat(2, 1fr); }
+  .ww .strip { grid-template-columns: 1fr; }
   .ww .strip div { padding: 22px 16px 24px 24px; }
-  .ww .strip div:nth-child(3) { border-left: 0; }
-  .ww .strip div:nth-child(n + 3) { border-top: 1px solid var(--gold-rule); }
+  .ww .strip div + div { border-left: 0; border-top: 1px solid var(--gold-rule); }
   .ww .steps, .ww .ww-plans, .ww .cmp-cols { grid-template-columns: 1fr; }
   .ww .cmp-cols > div + div { border-left: 0; border-top: 1px solid var(--rule); }
   .ww .more { flex-direction: column; align-items: flex-start; }

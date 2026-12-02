@@ -292,7 +292,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 <p className="sec-lead">很多算卦软件是你一问，机器当场拼一段话。问卦不这样做。每一种情形的断语都先写好、再审过，才会出现在你面前。</p>
               </div>
               <div className="why-list">
-                <div className="why-item"><b>逐月<small>十二个月令分开写</small></b><div><h3>同一卦，月份不同，断语就不同</h3><p>面试这一问，六十四卦、六个动爻、十二个月令，每一种情形都对到一篇正文。春天的木和秋天的木不一样旺，我们按实际月令分开写。</p></div></div>
+                <div className="why-item"><b>逐月<small>十二个月令分开写</small></b><div><h3>同一卦，月份不同，断语就不同</h3><p>每一问都按六十四卦、六个动爻、十二个月令，每一种情形对到一篇正文。春天的木和秋天的木不一样旺，我们按实际月令分开写。</p></div></div>
                 <div className="why-item"><b>人工<small>每篇上线前读过</small></b><div><h3>一篇一篇审过才上线</h3><p>取象、体用、旺衰、应期，逐篇核对，有一处说不通就退回重写。审过的才放进问卦。</p></div></div>
                 <div className="why-item"><b>到日子<small>应期换算成日期</small></b><div><h3>告诉你哪几天留意</h3><p>按你起卦那天往后推，写清楚是哪件事、是吉是凶。日期跟着起卦日走，过几天再看也不会变。</p></div></div>
                 <div className="why-item"><b>原文<small>古籍一字不改</small></b><div><h3>依据摆在旁边</h3><p>卦辞、爻辞、《梅花易数》的原句和白话释义分开标注。你可以看结论，也可以翻到依据自己对一遍。</p></div></div>
@@ -376,8 +376,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
             </div>
             <div className="strip">
               <div><b>6</b><span>大领域，三十类具体的事</span></div>
-              <div><b>4,608</b><span>种卦象情形，单是面试一问</span></div>
-              <div><b>1,920</b><span>篇面试断语，逐篇写定</span></div>
+              <div><b>4,608</b><span>种卦象情形，每一问都逐一写到</span></div>
               <div><b>20+</b><span>部易学古籍，人工校勘</span></div>
             </div>
           </section>
@@ -389,7 +388,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
               <div className="pipe">
                 <div><small>一</small><h3>校古籍</h3><p>二十多部易学典籍，人工整理、对校。原文一字不改，订正都留出处。</p></div>
                 <div><small>二</small><h3>定断法</h3><p>只用《梅花易数》体用之法：体用生克、互变、月令旺衰。规则写成文，不靠感觉。</p></div>
-                <div><small>三</small><h3>逐情形成篇</h3><p>一问拆成卦、动爻、月令，由我们自研的易学模型按定好的断法逐篇写出。面试一问 4,608 种情形，每种都有对应的正文。</p></div>
+                <div><small>三</small><h3>逐情形成篇</h3><p>一问拆成卦、动爻、月令，由我们自研的易学模型按定好的断法逐篇写出。每一问都是 4,608 种情形，每种都有对应的正文。</p></div>
                 <div><small>四</small><h3>校验与审读</h3><p>先经 AI 校验，再人工逐篇核对取象、体用、旺衰和应期。说不通就退回重写。</p></div>
                 <div><small>五</small><h3>上线留底</h3><p>每篇有版本号。你看到的是哪一版，日后都查得到。</p></div>
               </div>

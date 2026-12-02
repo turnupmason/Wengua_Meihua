@@ -13,8 +13,7 @@ body.paper.desktop { --tabbar: 0px; --desk-nav: 64px; }
   background: #202724; border-bottom: 1px solid rgba(198, 177, 139, 0.26); color: #f3eee4;
 }
 .desk-brand { display: flex; align-items: center; gap: 12px; }
-.desk-brand i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(198, 177, 139, 0.6); display: grid; place-items: center; }
-.desk-brand i::before { content: ''; width: 12px; height: 9px; background: repeating-linear-gradient(#c6b18b 0 1.4px, transparent 1.4px 3.6px); }
+.desk-brand .desk-mark { width: 22px; height: 24px; color: #c6b18b; flex: none; }
 .desk-brand b { font: 400 14px var(--song-head); letter-spacing: 0.4em; color: #c6b18b; }
 .desk-brand small { font: 12px var(--sans); letter-spacing: 0.06em; color: rgba(243, 238, 228, 0.66); }
 .desk-nav nav { display: flex; gap: 44px; }
