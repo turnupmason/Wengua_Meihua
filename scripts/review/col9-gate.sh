@@ -14,5 +14,12 @@ const strip=s=>String(s).replace(/体互最紧|卦用最紧|用互次之|最近/
 JSON.parse(fs.readFileSync(`sources/editorial/${item}/hex-${id}.json`,"utf8")).forEach((d,i)=>{if(/最/.test(strip(d[9])))out.push(`${h}#${i} 第9栏`);});
 const pp=`sources/editorial/${item}/polish-v5/hex-${id}.json`;if(fs.existsSync(pp))JSON.parse(fs.readFileSync(pp,"utf8")).forEach((r,i)=>{if(/最/.test(strip((r.calculationNotes||[]).join(""))))out.push(`${h}#${i} 计算说明`);});
 console.log(out.join("\n"));' "$item" "$h"); if [ -n "$m" ]; then echo "$m"; fail=1; else echo 无; fi
+# 「同章」须紧接《失物占》（2026-12-01 写手查出「同章」误指《占卦诀》《体用衰旺之诀》）。
+echo "== 同章指代（须 0）"; c=$(node -e '
+const fs=require("fs");const [item,h]=process.argv.slice(1);const id=String(h).padStart(3,"0");const out=[];
+const chk=(t,w)=>{let re=/同章/g,m;while(m=re.exec(t)){const bk=[...t.slice(0,m.index).matchAll(/《([^》]+)》/g)].pop();if(!bk||bk[1]!=="失物占")out.push(h+"#"+w+" 同章前一书是「"+(bk?bk[1]:"无")+"」");}};
+JSON.parse(fs.readFileSync(`sources/editorial/${item}/hex-${id}.json`,"utf8")).forEach((d,i)=>chk(String(d[9]),i+" 第9栏"));
+const pp=`sources/editorial/${item}/polish-v5/hex-${id}.json`;if(fs.existsSync(pp))JSON.parse(fs.readFileSync(pp,"utf8")).forEach((r,i)=>chk((r.calculationNotes||[]).join(""),i+" 计算说明"));
+console.log(out.join("\n"));' "$item" "$h"); if [ -n "$c" ]; then echo "$c"; fail=1; else echo 无; fi
 echo "== 引文"; tmp=$(mktemp); rep=$(cygpath -m "$tmp" 2>/dev/null || echo "$tmp"); node scripts/review/commentary-audit.mjs "$item" --hex "$h" --out "$rep" >/dev/null 2>&1; node -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));const a=Array.isArray(r)?r:(r.findings||[]);console.log("本卦未核实",a.length);for(const x of a)console.log(" ",x.who,x.quote);process.exit(a.length?1:0)' "$rep" || fail=1; rm -f "$tmp"
 [ $fail = 0 ] && echo "COL9 GATE PASSED $item $h" || { echo "COL9 GATE FAILED $item $h"; exit 1; }
