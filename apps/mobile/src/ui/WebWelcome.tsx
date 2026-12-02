@@ -96,7 +96,7 @@ function OnlineCases() {
     <>
       <div className="tally">
         <div><b>{data.total}</b><span>例公开卦例，都有当事人自述的结果</span></div>
-        <div className="same"><b>{data.same}</b><span>例断对了（大方向与结果一致）</span></div>
+        <div className="same"><b>{data.same}</b><span>例断对了</span></div>
         <div className="opp"><b>{data.opposite}</b><span>例断错了，照样列出：本馆断错 {data.miss} 例，问事或结果对不上 {data.mismatch} 例，盘外因素 {data.external} 例</span></div>
       </div>
       <div className="filters" role="tablist" aria-label="按领域筛选">
@@ -218,7 +218,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                   <br />
                   就来问一卦。
                 </h1>
-                <p className="lead">按《梅花易数》的体用之法起卦。你问的那件事，断语早就写好了，每一篇都经人工逐篇审过。卦里说什么时候有动静，我们就写到哪几天。</p>
+                <p className="lead">按《梅花易数》的体用之法起卦。断语出自我们用二十多部古籍训练的自研易学大模型，你问的那件事早就写好了，先经 AI 审查，再人工逐条审过。卦里说什么时候有动静，我们就写到哪几天。</p>
                 <div className="ctas">
                   <button type="button" className="btn gold" onClick={onStart}>开始问卦 →</button>
                   <a className="btn line" href="/#cases" onClick={go('welcome', 'cases')}>看古籍里怎么断</a>
@@ -294,8 +294,9 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 <p className="sec-lead">很多算卦软件是你一问，机器当场拼一段话。问卦不这样做。每一种情形的断语都先写好、再审过，才会出现在你面前。</p>
               </div>
               <div className="why-list">
+                <div className="why-item"><b>自研<small>易学大模型</small></b><div><h3>古籍做成数据集，训练我们自己的模型</h3><p>二十多部易学古籍，我们一本本人工整理成数据集，训练、微调出专门的易学大模型。它只按《梅花易数》的断法写，不是通用 AI 现场拼话。</p></div></div>
+                <div className="why-item"><b>两道审查<small>AI 先审，人工逐条审定</small></b><div><h3>一篇一篇审过才上线</h3><p>每篇先经 AI 查验取象、体用、旺衰、应期和引文，再由人一条一条读过，确认没有问题才放进问卦；有一处说不通就退回重写。</p></div></div>
                 <div className="why-item"><b>逐月<small>十二个月令分开写</small></b><div><h3>同一卦，月份不同，断语就不同</h3><p>每一问都按六十四卦、六个动爻、十二个月令，每一种情形对到一篇正文。春天的木和秋天的木不一样旺，我们按实际月令分开写。</p></div></div>
-                <div className="why-item"><b>人工<small>每篇上线前读过</small></b><div><h3>一篇一篇审过才上线</h3><p>取象、体用、旺衰、应期，逐篇核对，有一处说不通就退回重写。审过的才放进问卦。</p></div></div>
                 <div className="why-item"><b>到日子<small>应期换算成日期</small></b><div><h3>告诉你哪几天留意</h3><p>按你起卦那天往后推，写清楚是哪件事、是吉是凶。日期跟着起卦日走，过几天再看也不会变。</p></div></div>
                 <div className="why-item"><b>原文<small>古籍一字不改</small></b><div><h3>依据摆在旁边</h3><p>卦辞、爻辞、《梅花易数》的原句和白话释义分开标注。你可以看结论，也可以翻到依据自己对一遍。</p></div></div>
               </div>
@@ -384,16 +385,31 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
             </div>
           </section>
 
+          <section className="model-sec">
+            <div className="wrap">
+              <p className="kicker">我们的底子</p>
+              <h2 className="sec">自研易学大模型</h2>
+              <div className="model">
+                <p className="model-lead">断语不是拿通用 AI 现场拼凑的。我们把二十多部易学古籍一本本人工整理成数据集，用它训练、微调出自己的易学大模型；模型写出的每一篇断语，先经 AI 审查，再由人一条一条审定，确认没有问题才交到你手里。</p>
+                <div className="model-points">
+                  <div><b>二十多部</b><span>易学古籍，人工做成训练数据集</span></div>
+                  <div><b>自研</b><span>专为易学训练、微调的大模型</span></div>
+                  <div><b>两道审查</b><span>先 AI 审查，再人工逐条审定</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section className="pipe-sec">
             <div className="wrap">
               <p className="kicker">断语从哪里来</p>
               <h2 className="sec">一篇断语上线前走过五步</h2>
               <div className="pipe">
-                <div><small>一</small><h3>校古籍</h3><p>二十多部易学典籍，人工整理、对校。原文一字不改，订正都留出处。</p></div>
-                <div><small>二</small><h3>定断法</h3><p>只用《梅花易数》体用之法：体用生克、互变、月令旺衰。规则写成文，不靠感觉。</p></div>
-                <div><small>三</small><h3>逐情形成篇</h3><p>一问拆成卦、动爻、月令，由我们自研的易学模型按定好的断法逐篇写出。每一问都是 4,608 种情形，每种都有对应的正文。</p></div>
-                <div><small>四</small><h3>校验与审读</h3><p>先经 AI 校验，再人工逐篇核对取象、体用、旺衰和应期。说不通就退回重写。</p></div>
-                <div><small>五</small><h3>上线留底</h3><p>每篇有版本号。你看到的是哪一版，日后都查得到。</p></div>
+                <div><small>一</small><h3>古籍做成数据集</h3><p>二十多部易学典籍，我们一本本人工校对、整理，亲手做成训练用的数据集。原文一字不改，订正都留出处。</p></div>
+                <div><small>二</small><h3>训练自研模型</h3><p>用这套数据集训练、微调出我们自己的易学大模型，断法只依《梅花易数》：体用生克、互变、月令旺衰。</p></div>
+                <div><small>三</small><h3>逐情形写断语</h3><p>每一问拆成卦、动爻、月令，共 4,608 种情形，由自研模型一篇一篇写出断语。</p></div>
+                <div><small>四</small><h3>AI 先审</h3><p>每篇先经 AI 逐项查验：取象、体用、旺衰、应期，引文是否与古籍原文一字不差。</p></div>
+                <div><small>五</small><h3>人工逐条审定</h3><p>再由人一条一条读过，确认没有问题才上线；有一处说不通就退回重写。</p></div>
               </div>
             </div>
           </section>
