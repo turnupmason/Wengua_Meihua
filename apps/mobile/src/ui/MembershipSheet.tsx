@@ -207,10 +207,10 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
                   <span className="plan-price">{price('wengua.reading.single')}</span>
                 </button>
               )}
-              <button type="button" className="plan" disabled={busy || !store.available} onClick={() => buy('wengua.reading.pack10')}>
-                <span className="plan-name">{t.memberPack10}</span>
-                <span className="plan-price">{price('wengua.reading.pack10')}</span>
-                <span className="plan-tag">{t.memberPack10Note}</span>
+              <button type="button" className="plan" disabled={busy || !store.available} onClick={() => buy('wengua.reading.pack5')}>
+                <span className="plan-name">{t.memberPack5}</span>
+                <span className="plan-price">{price('wengua.reading.pack5')}</span>
+                <span className="plan-tag">{t.memberPack5Note}</span>
               </button>
             </div>
           )}

@@ -13,7 +13,7 @@ import { safeStore, type KeyValueStore } from './storage';
 import { accountsReady, storeReady } from '../services/cloud';
 
 export type PlanId = 'free' | 'monthly' | 'yearly';
-export type ProductId = 'wengua.member.monthly' | 'wengua.member.yearly' | 'wengua.reading.single' | 'wengua.reading.pack10';
+export type ProductId = 'wengua.member.monthly' | 'wengua.member.yearly' | 'wengua.reading.single' | 'wengua.reading.pack5';
 
 export interface Product {
   id: ProductId;
@@ -32,7 +32,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
   'wengua.member.monthly': { id: 'wengua.member.monthly', kind: 'subscription', price: { zh: '$14.99 / 月', en: '$14.99 / month' }, months: 1 },
   'wengua.member.yearly': { id: 'wengua.member.yearly', kind: 'subscription', price: { zh: '$69.99 / 年', en: '$69.99 / year' }, months: 12 },
   'wengua.reading.single': { id: 'wengua.reading.single', kind: 'consumable', price: { zh: '$1.99', en: '$1.99' }, credits: 1 },
-  'wengua.reading.pack10': { id: 'wengua.reading.pack10', kind: 'consumable', price: { zh: '$12.99', en: '$12.99' }, credits: 10 },
+  'wengua.reading.pack5': { id: 'wengua.reading.pack5', kind: 'consumable', price: { zh: '$7.99', en: '$7.99' }, credits: 5 },
 };
 /** The RevenueCat entitlement both plans give. */
 export const MEMBER_ENTITLEMENT = 'member';

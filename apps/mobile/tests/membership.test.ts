@@ -83,15 +83,15 @@ describe('内测 (OPEN_BETA)', () => {
 });
 
 describe('reading credits (2026-11-17)', () => {
-  it('a pack gives ten; each opens one reading, the same reading only once', () => {
+  it('a 香火包 gives five; each opens one reading, the same reading only once', () => {
     const m = createMembership(memStore(), { openBeta: false });
-    m.grant('wengua.reading.pack10', 'c1');
+    m.grant('wengua.reading.pack5', 'c1');
     expect(m.canReadFull('c1')).toBe(true);
-    expect(m.credits()).toBe(9);
+    expect(m.credits()).toBe(4);
     expect(m.useCredit('c1')).toBe(true);
-    expect(m.credits()).toBe(9);
+    expect(m.credits()).toBe(4);
     expect(m.useCredit('c2')).toBe(true);
-    expect(m.credits()).toBe(8);
+    expect(m.credits()).toBe(3);
     expect(m.canReadFull('c3')).toBe(false);
   });
 
@@ -120,7 +120,7 @@ describe('reading credits (2026-11-17)', () => {
       'wengua.member.monthly': '$14.99 / month',
       'wengua.member.yearly': '$69.99 / year',
       'wengua.reading.single': '$1.99',
-      'wengua.reading.pack10': '$12.99',
+      'wengua.reading.pack5': '$7.99',
     });
   });
 });

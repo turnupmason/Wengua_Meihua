@@ -4,7 +4,7 @@
  * - The RevenueCat user is the Supabase account (a guest has an anonymous one), so a purchase
  *   always has an owner and follows the visitor to a real account (accounts.ts, adopt-guest).
  * - 月度 / 年度会员 give the entitlement `member`; RevenueCat reads it from the App Store.
- * - 单次 / 十次 give reading credits. The server counts them from RevenueCat's record of the
+ * - 单次 / 5 次香火包 give reading credits. The server counts them from RevenueCat's record of the
  *   purchases (edge function claim-purchases) and spends them (spend_credit), so they cannot be
  *   made up on the device.
  */

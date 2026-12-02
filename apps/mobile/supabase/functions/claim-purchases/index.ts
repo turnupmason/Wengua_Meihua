@@ -5,7 +5,7 @@
 // Secret: REVENUECAT_SECRET_KEY (RevenueCat → API keys → secret key, v1).
 import { admin, balance, cors, json, userOf } from '../_shared/common.ts';
 
-const UNITS: Record<string, number> = { 'wengua.reading.single': 1, 'wengua.reading.pack10': 10 };
+const UNITS: Record<string, number> = { 'wengua.reading.single': 1, 'wengua.reading.pack5': 5 };
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });

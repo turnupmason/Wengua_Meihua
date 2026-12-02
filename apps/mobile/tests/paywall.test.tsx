@@ -23,7 +23,7 @@ function fakeStore(after: ServerState, eligible: ProductId[] = ['wengua.member.m
       return null;
     },
     async prices() {
-      return { 'wengua.reading.pack10': 'US$4.99', 'wengua.member.yearly': 'US$69.99' };
+      return { 'wengua.reading.pack5': 'US$7.99', 'wengua.member.yearly': 'US$69.99' };
     },
     async introEligible() {
       return eligible;
@@ -54,7 +54,7 @@ describe('付费页 (App Store)', () => {
     const { store } = fakeStore({ plan: 'free', expiresAt: null, credits: 0, unlocked: [] });
     render(<MembershipSheet t={t} lang="zh" membership={m} store={store} reason="browse" onClose={() => {}} onChanged={() => {}} />);
     expect(await screen.findByText('US$69.99')).toBeTruthy();
-    expect(screen.getByText('US$4.99')).toBeTruthy();
+    expect(screen.getByText('US$7.99')).toBeTruthy();
     expect(await screen.findByText(t.memberTrial)).toBeTruthy();
     expect(screen.getByText(t.memberMonthlyIntro)).toBeTruthy();
     expect(screen.getByText(t.memberRenewApple)).toBeTruthy();
@@ -62,13 +62,13 @@ describe('付费页 (App Store)', () => {
     expect(screen.getByRole('link', { name: t.memberPrivacy }).getAttribute('href')).toBe('https://wengualabs.com/privacy');
   });
 
-  it('a pack bought from a locked reading opens that reading with one of its ten', async () => {
+  it('a pack bought from a locked reading opens that reading with one of its five', async () => {
     const m = createMembership(memoryStore(), { openBeta: false });
     const { store, bought, opened } = fakeStore({ plan: 'free', expiresAt: null, credits: 10, unlocked: [] });
     render(<MembershipSheet t={t} lang="zh" membership={m} store={store} reason="judgment" castId="cast-1" onClose={() => {}} onChanged={() => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: new RegExp(t.memberPack10) }));
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(t.memberPack5) }));
     await waitFor(() => expect(m.canReadFull('cast-1')).toBe(true));
-    expect(bought).toEqual(['wengua.reading.pack10']);
+    expect(bought).toEqual(['wengua.reading.pack5']);
     expect(opened).toEqual(['cast-1']);
     expect(m.credits()).toBe(9);
   });

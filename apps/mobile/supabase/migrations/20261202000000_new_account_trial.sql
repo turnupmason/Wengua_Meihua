@@ -1,5 +1,5 @@
 -- Plans and daily casts (2026-12-02, the user's direction; 「一事不二占，无事不乱占」):
---   free: 1 new cast a day, the 简断 (a single reading opens in full for $1.99, or a pack of 10 for $12.99);
+--   free: 1 new cast a day, the 简断 (a single reading opens in full for $1.99, or a 5-reading 香火包 for $7.99);
 --   monthly member ($14.99, first month $4.99 for new subscribers): 3 new casts a day, in full;
 --   yearly member ($69.99, no trial): 5 new casts a day, in full;
 --   a new signed-in (not guest) account: 3 days as a monthly member, no card, nothing renews.

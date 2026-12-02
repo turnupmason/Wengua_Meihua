@@ -56,7 +56,7 @@ Apple 开发者后台 → Identifiers：建一个 **Services ID**（如 `com.wen
    - 回调页把 `code` 交给新的 Supabase 函数 `wechat-login`：用 AppSecret 换 `access_token` 和 `unionid`（无 unionid 时用 `openid`），按它找到或建立 Supabase 用户，再签发登录会话返回网页；
    - 用户表记 `wechat_unionid`；同一人以后用 App 的微信登录（若做）也能对上。
    - 隐私政策加上「用微信登录：微信提供的账号标识、昵称和头像」。
-2. **网页收款**：商品与 App 对应：单次 $1.99、十次包 $12.99、月度 $14.99（首月 $4.99，每天三卦）、年度 $69.99（每天五卦，无试用）（网页上用微信 / 支付宝买的会员为一次付清）。先核对 RevenueCat Web Billing 是否支持微信支付和支付宝：支持就全部走它（`claim-purchases` 已按 RevenueCat 记次数与会员）；不支持的话，银行卡和自动续费走 RevenueCat，微信 / 支付宝走 Stripe Checkout 直连，由新的 Stripe webhook 函数把购买记进同一套次数与会员表。
+2. **网页收款**：商品与 App 对应：单次 $1.99、5 次香火包 $7.99、月度 $14.99（首月 $4.99，每天三卦）、年度 $69.99（每天五卦，无试用）（网页上用微信 / 支付宝买的会员为一次付清）。先核对 RevenueCat Web Billing 是否支持微信支付和支付宝：支持就全部走它（`claim-purchases` 已按 RevenueCat 记次数与会员）；不支持的话，银行卡和自动续费走 RevenueCat，微信 / 支付宝走 Stripe Checkout 直连，由新的 Stripe webhook 函数把购买记进同一套次数与会员表。
 3. **登录页**：网页显示 微信、Apple、Google、邮箱；在中国大陆网络下把微信放第一个。
 
 ## 风险与限制
