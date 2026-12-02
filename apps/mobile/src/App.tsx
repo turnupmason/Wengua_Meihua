@@ -54,6 +54,9 @@ import { WebWelcome, initialWelcome, onWeb, type WelcomePage } from './ui/WebWel
 
 type Screen = 'temple' | 'library' | 'history' | 'debug';
 
+/** A homepage question waiting for the sign-in (sessionStorage key). */
+const PENDING_ASK = 'wengua.pendingAsk';
+
 export function App() {
   const [settings, setSettingsState] = useState<Settings>(loadSettings);
   const t = STRINGS[settings.lang];
@@ -79,9 +82,15 @@ export function App() {
   const signInPending = useRef(false);
   const [signInError, setSignInError] = useState<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(() => loadProfile());
+  // Signed in with a real account (Apple, Google or an email code). Where accounts are configured a guest
+  // or a device-only name no longer counts (2026-12-02): casting needs an account.
+  const signedIn = !!profile && (!accountsReady() || (profile.method !== 'guest' && profile.method !== 'local'));
   // 网页版 (2026-12-01): a visitor who has not signed in lands on the welcome page; /about is the
   // about page. Never in the iOS app (ui/WebWelcome).
-  const [welcomePage, setWelcomePage] = useState<WelcomePage | null>(() => initialWelcome(loadProfile()));
+  const [welcomePage, setWelcomePage] = useState<WelcomePage | null>(() => {
+    const p = loadProfile();
+    return initialWelcome(p && (!accountsReady() || (p.method !== 'guest' && p.method !== 'local')) ? p : null);
+  });
   useEffect(() => {
     if (!welcomePage) return;
     window.history.replaceState({ ww: welcomePage }, '', welcomePage === 'about' ? '/about' : '/');
@@ -95,6 +104,25 @@ export function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+  // A question picked on the homepage before signing in with Apple or Google (which leave the page):
+  // once back and signed in, straight to 确认 for it.
+  useEffect(() => {
+    if (!signedIn || !knowledge) return;
+    let id: string | null = null;
+    try {
+      id = sessionStorage.getItem(PENDING_ASK);
+      sessionStorage.removeItem(PENDING_ASK);
+    } catch {
+      return;
+    }
+    const q = id ? questionById(id) : null;
+    if (!q) return;
+    setForm((f) => ({ ...f, questionId: q.question_id, conditions: {}, topicId: q.domain_id, domainId: q.classical_domain_id ?? f.domainId }));
+    askOnArrival();
+    setWelcomePage(null);
+    walkIn();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signedIn, knowledge]);
   // 网页版 (2026-12-02, the user's direction): no beginner tips in the browser. The homepage already
   // explains the steps, and the tips sat over the controls on a phone.
   useEffect(() => {
@@ -612,7 +640,7 @@ export function App() {
     setIntro('done');
   };
   // First visit: sign in (a 道号 or as a guest) before walking in.
-  const onSplashEnter = () => (profile ? walkIn() : setSplashMode('login'));
+  const onSplashEnter = () => (signedIn ? walkIn() : setSplashMode('login'));
   const onSignIn = (method: SignInMethod, name: string, email?: { email: string; code: string }) => {
     if (signInPending.current) return;
     signInPending.current = true;
@@ -692,7 +720,7 @@ export function App() {
         }}
         onStart={() => {
           leaveWelcome();
-          if (profile) return;
+          if (signedIn) return;
           setSplashMode('login');
           setSplash('shown');
         }}
@@ -709,8 +737,17 @@ export function App() {
           askOnArrival();
           coach.done('intro');
           leaveWelcome();
-          if (profile) walkIn();
-          else onSignIn('guest', '');
+          if (signedIn) walkIn();
+          else {
+            // Sign in first. Apple and Google leave the page and come back: the question waits in this tab.
+            try {
+              sessionStorage.setItem(PENDING_ASK, q.question_id);
+            } catch {
+              /* private mode: asked again after signing in */
+            }
+            setSplashMode('login');
+            setSplash('shown');
+          }
         }}
       />
     );

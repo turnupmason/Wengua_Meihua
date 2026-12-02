@@ -7,6 +7,7 @@
  */
 import { useEffect, useState } from 'react';
 import { BrandMark } from './BrandMark';
+import { goHomepage, onWeb } from './WebWelcome';
 import { isSceneReady, onSceneReady } from '../scene/readiness';
 import type { Strings } from '../domain/i18n';
 import { WALK_IN_FILES, walkInUrl } from './walkInArt';
@@ -196,13 +197,18 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
               </p>
             )}
             {signInError && <p className="login-notice" role="alert">{signInError}</p>}
-            {anyProvider && <p className="login-or">{t.loginOr}</p>}
+            {anyProvider && (nameLine || guest) && <p className="login-or">{t.loginOr}</p>}
             {anyProvider && nameLine}
             {anyProvider && guest}
             <p className="login-note">{anyProvider ? t.loginNoteOnline : t.loginNote}</p>
             <button type="button" className="about-link" onClick={() => setShowAbout(true)}>
               {t.aboutJudgments} ›
             </button>
+            {onWeb() && (
+              <a className="about-link login-home" href="/" onClick={(e) => { e.stopPropagation(); goHomepage(e); }}>
+                ← 返回网站首页
+              </a>
+            )}
           </form>
         ) : titleReady ? (
           <>
