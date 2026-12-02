@@ -5,19 +5,19 @@
   "editor": "Codex",
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
-  "status": "partially-reviewed",
-  "wholeArticlesRead": 60,
+  "status": "author-readback-complete",
+  "wholeArticlesRead": 72,
   "authorshipScope": {
-    "currentReadback": "初六、六二、九三、九四、九五合计60篇。九五十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初六、六二、九三、九四、九五、上六合计72篇。上六十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 60,
+    "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "4831ace17b246ff538b3693f420737888c4faab46dc85d8e7835bb960af3649e",
+    "sourceSha256": "c4c943212b9bdf439f045906c55ca051d925b3a2d8b9ddc6a807670d539f62c5",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-031.json",
-    "scope": "九五新增十二篇独立核读。原48篇与对应逐篇指纹核对一致。"
+    "scope": "上六新增十二篇独立核读。原60篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -119,6 +119,26 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "553、655、682、688、792、798、804 行，求名、体用及旺衰"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04咸.txt",
+      "scope": "59–62 行，辅上颔、言语之具、滕竞、媵送"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "48–50 行，阴居感极、徒口舌少至诚"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "20 行，言语之具，兑终感言无其实际"
+    },
+    {
+      "path": "sources/editorial/exam/hex-031.json",
+      "scope": "上六五候原判、中巽木日与末乾金日"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、655、682、688、792、798、804 行，求名，受制，旺衰与末耗"
     }
   ],
   "findings": [
@@ -216,6 +236,25 @@
         "31/5/丑"
       ],
       "finding": "九五上动，下艮为原体，初用上兑、用互上乾先后受艮土生；体互下巽木克原艮。动上兑为上震，变雷山小过，末上震也来克原艮。春原艮死、金囚、木旺而被两金制且无水卦生，实际克有减；夏艮相、生两死金耗轻，两休木受制来克轻；秋艮休而两金旺，前中耗重，两死木受金制而克轻；冬艮囚、生两休金仍耗，两相木受金制且盘内无水生，来克减；四季土艮旺生两相金耗实，两处囚木在金制下克轻。原体无生，五候过不了。寅卯巳午亥子依末上震寅卯日参末克，申酉和四季土用互上乾申酉日参中耗。"
+    },
+    {
+      "id": "hex-031-line-6-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "31/6/寅",
+        "31/6/卯",
+        "31/6/辰",
+        "31/6/巳",
+        "31/6/午",
+        "31/6/未",
+        "31/6/申",
+        "31/6/酉",
+        "31/6/戌",
+        "31/6/亥",
+        "31/6/子",
+        "31/6/丑"
+      ],
+      "finding": "泽山咸上六上动，原体下艮。初用上兑、用互上乾各由下艮土生，体互下巽木克下艮；变天山遁，末上乾再次受原艮生。寅卯原艮死、三处金囚耗轻，旺巽受三金牵制且无水生，克有减。巳午艮相，三金死耗轻，休巽受金制轻克。申酉休艮生三旺金耗重，中死巽轻克。亥子艮囚，三金休耗较轻，相巽受三金制且无水来生，中克有减。四季土艮旺，生三相金耗有实，囚巽轻克。原体全盘无生，五候均过不了。寅卯亥子照体互下巽取寅卯日参中克，其余八个月依末上乾取申酉日参尾耗。"
     }
   ],
   "lineReviews": [
@@ -256,6 +295,14 @@
       "text": "咸其脢，无悔。",
       "image": "咸其脢，志末也。",
       "reading": "王弼定位脢于心上口下，进不能大感，退仍有志，所感浅末，故仅无悔。孔颖达列传说，以爻处九四之心和上六口舌间，所以所感浅于心神、厚于言语。程颐从九五尊位应二而比上说要背去私心，以至诚广感天下，不能局于所见所悦。朱熹释脢为背肉，在心上而相背，不能感物而无私系，虽不能感物亦可无悔。问考试分别取如实认清功夫、去偏私和守持分寸，结果仍依原体实际所承。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 6,
+      "text": "咸其辅、颊、舌。",
+      "image": "咸其辅、颊、舌，滕口说也。",
+      "reading": "王弼由咸道到了末处解为仅在口舌言语；其《象》注以九四憧憧已未光大作比。孔颖达引马融训辅为上颔，自释三者皆言语之具，载旧说滕作竞、郑玄读媵为送，谓王注意可通两解。程颐说上六阴柔、居兑说及咸感之极，未能以至诚感物而只向口舌发出。朱熹释在身上的言语之具、阴居说终而感言无实。问考试借实学与真正能否用出来。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -360,10 +407,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 6,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-02T23:12:17.143Z",
-  "sourceSha256": "4831ace17b246ff538b3693f420737888c4faab46dc85d8e7835bb960af3649e",
+  "reviewedAt": "2026-12-02T23:28:06.050Z",
+  "sourceSha256": "c4c943212b9bdf439f045906c55ca051d925b3a2d8b9ddc6a807670d539f62c5",
   "articleReviews": [
     {
       "key": "31/1/寅",
@@ -664,18 +731,78 @@
       "key": "31/5/丑",
       "articleSha256": "73d16f4227cc8f29e43825b81d779373d3e02103762eff4633dfbe5b8148d282",
       "finding": "丑旺艮生相兑和相乾，耗实，囚下巽、末上震同时受金制克轻。朱解无私系故无悔，金日依用互上乾。"
+    },
+    {
+      "key": "31/6/寅",
+      "articleSha256": "d9f84363c49ea143d523e88c17b6c4a3bd77125402d05b1edb69868985420c88",
+      "finding": "寅初兑、中上乾、末上乾俱囚受死艮生，耗轻；旺下巽受三金制且盘内无水生，来克减却实。孔疏旧滕术语，中巽木日。"
+    },
+    {
+      "key": "31/6/卯",
+      "articleSha256": "e20fcfbd52f8b6df18f5b672704f6c1f848fa9ce4e6421a3da836ed1c0176d80",
+      "finding": "卯死艮三处生囚金，中旺巽受金制仍克。分孔疏载滕竞及郑作媵，义均感薄；木日参中。"
+    },
+    {
+      "key": "31/6/辰",
+      "articleSha256": "6b8384090b85d633bc3e68b9a0dcaaa136ab9b5bdf6c7e8a2ee089febcbefa2e",
+      "finding": "辰旺艮先后生三相金，耗实，囚巽中克轻。程未能以诚感人，只发于口舌。末上乾金日参耗。"
+    },
+    {
+      "key": "31/6/巳",
+      "articleSha256": "ac68668146f232d8a2c6c4a6c88c2d80d222baa30eae0729b0dd243670916e62",
+      "finding": "巳相艮可担一些，三金死所生少，休巽受三金制中克轻。王说咸道到末见口舌，申酉日依末乾。"
+    },
+    {
+      "key": "31/6/午",
+      "articleSha256": "8dde486ea9c08dbd4771677f465223160c935b528d968471f74264648223bf73",
+      "finding": "午原下艮相，生初死兑、中死乾、末死乾，分时耗；下巽休，中制艮轻。程为何列辅颊舌与以诚感人，末乾参耗。"
+    },
+    {
+      "key": "31/6/未",
+      "articleSha256": "392460467549b32ca2dc49596de8ef63ab742ff6ec2916e7a4652b0992c69a9f",
+      "finding": "未旺艮先后生三相金，囚下巽中克轻, 末仍生上乾。朱书言语之具、兑说之终。末乾申酉。"
+    },
+    {
+      "key": "31/6/申",
+      "articleSha256": "1ba7062c8721aabc3a2da2638606728bc1d443142d528dc19a9df452de9c4e28",
+      "finding": "申休艮生三旺金分别耗，死巽轻克，末上乾旺再受生。孔疏旧滕与郑媵并载，王注意义可通两说，末金日。"
+    },
+    {
+      "key": "31/6/酉",
+      "articleSha256": "319eafc7158cac66550ce3ef931aa1304eea417c2cee45dd06794c94d31b02de",
+      "finding": "酉休艮三处生旺金，中下巽在死地仍轻克，旺乾末出。朱兑说终、言感无实。申酉日参尾耗。"
+    },
+    {
+      "key": "31/6/戌",
+      "articleSha256": "a6350dfaeb5d14c9267ec721608a96bb57e8e888fd32aaad847036c73bfd0539",
+      "finding": "戌旺艮生三相金，耗实，囚下巽来克轻。王象比九四未光大与上六所感更薄，末上乾取金日。"
+    },
+    {
+      "key": "31/6/亥",
+      "articleSha256": "4b31441dcea0604016510cbb23f606f3e6b00499969ab25ca0082afb7f7fa709",
+      "finding": "亥囚艮三处生休金，各自耗力；相巽受金制、盘无水生，实克减。马注上颔与孔言语诸具同异，取中巽木日。"
+    },
+    {
+      "key": "31/6/子",
+      "articleSha256": "ccffa3b09e9b6c8bb2867ffe9f49c149e34747ed696de367e68d555a3d9a6777",
+      "finding": "子下艮囚，三处休金均受原艮生，下巽相但受金牵制减克。程以诚与徒口说分别，寅卯日照中巽。"
+    },
+    {
+      "key": "31/6/丑",
+      "articleSha256": "db5c2e442fb2a5ef3b7e2e6e9dac8f6c0f67db70c23db810e561a8d0d46418d9",
+      "finding": "丑旺艮生相兑及相中乾、相末乾，耗力实；中下巽来克轻。朱说出言诸器与兑末求感无实，申酉依末上乾。"
     }
   ],
   "checks": {
-    "scope": "泽山咸已发布60篇",
-    "chartComparisons": 1620,
+    "scope": "泽山咸已发布72篇",
+    "chartComparisons": 1944,
     "chartMismatches": 0,
-    "dateCases": 120,
+    "dateCases": 144,
     "bodyHanRange": [
       450,
       515
     ],
-    "scenarioScanArticles": 60,
+    "scenarioScanArticles": 72,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
