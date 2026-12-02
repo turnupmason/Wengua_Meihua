@@ -20,7 +20,7 @@ export interface Product {
   kind: 'subscription' | 'consumable';
   /**
    * Shown until the App Store's own localized price is read (the user's launch prices,
-   * 2026-11-14; monthly raised to $14.99 with a $4.99 first month, yearly with a 3-day free trial, 2026-12-02; the US store first, so dollars in both languages).
+   * 2026-11-14; monthly raised to $14.99 with a $4.99 first month for new subscribers, yearly with no trial, 2026-12-02; the US store first, so dollars in both languages).
    */
   price: { zh: string; en: string };
   months?: number;
@@ -219,6 +219,12 @@ export interface PurchaseProvider {
   restore(): Promise<{ plan: PlanId; expiresAt: string | null } | null>;
   /** The store's localized prices, when it can say them. */
   prices?(): Promise<Partial<Record<ProductId, string>>>;
+  /**
+   * The subscriptions whose introductory offer (monthly: first month $4.99; yearly has none) Apple
+   * will give this account: once, to an account that has never subscribed. Shown only when listed here.
+   * (The 3 days of membership for new accounts are the server's, not Apple's: 20261202000000_new_account_trial.sql.)
+   */
+  introEligible?(): Promise<ProductId[]>;
   /** The server's state for the signed-in account (subscription, credits, unlocks). */
   sync?(): Promise<ServerState | null>;
   /** Spends one credit on this reading, on the server. */
@@ -268,6 +274,7 @@ function appStoreProxy(): PurchaseProvider {
     buy: async (p) => (await real()).buy(p),
     restore: async () => (await real()).restore(),
     prices: async () => (await real()).prices?.() ?? {},
+    introEligible: async () => (await real()).introEligible?.() ?? [],
     sync: async () => (await real()).sync?.() ?? null,
     unlock: async (id) => (await real()).unlock?.(id) ?? null,
     manage: async () => (await real()).manage?.(),

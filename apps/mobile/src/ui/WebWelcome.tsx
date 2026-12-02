@@ -417,7 +417,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
               <h2 className="sec">免费起卦，按需解锁</h2>
               <div className="ww-plans">
                 <div className="ww-plan"><h3>免费</h3><p className="p">$0</p><ul><li>每天一卦</li><li>看简断</li><li>问事录、卦册、藏经阁</li></ul></div>
-                <div className="ww-plan hl"><h3>会员</h3><p className="p">$69.99<small> / 年</small></p><ul><li>每天三卦，断语全文与应期日期</li><li>年付含 3 天免费试用</li><li>或按月 $14.99，首月 $4.99</li></ul></div>
+                <div className="ww-plan hl"><h3>会员</h3><p className="p">$69.99<small> / 年</small></p><ul><li>每天三卦，断语全文与应期日期</li><li>或按月 $14.99，首次订阅首月 $4.99</li><li>新注册送 3 天会员，不用绑卡</li></ul></div>
                 <div className="ww-plan"><h3>单次</h3><p className="p">$0.99<small> / 篇</small></p><ul><li>解锁一篇断语全文</li><li>十篇 $4.99</li><li>不用订阅</li></ul></div>
               </div>
               <p className="price-note">目前在 iPhone 的问卦 App 里购买；同一账号登录网页，也能读全文。网页付款即将开通。</p>
@@ -425,7 +425,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
                 <details><summary>断语是起卦时由 AI 临时生成的吗？</summary><p>不是。问卦的断语出自我们自己训练的易学大模型：二十余部易学古籍由我们逐部人工校理成训练数据，专为梅花易数的体用断法训练、微调，不是通用聊天 AI。每一种卦象情形的断语都在上线前写定，先经 AI 逐项校验，再由人工逐篇审定，有一处不合古法即退回重写；你起卦时，调取的就是为这一盘写定的那一篇，不临场生成。</p></details>
                 <details><summary>准不准？</summary><p><TallyText />断法严格依《梅花易数》古籍：体用生克、互变、月令旺衰，引文逐字对照原典，并用书中邵康节的古例回测。卦理之外仍有世事变数，断语供你参考。</p></details>
                 <details><summary>断语专业吗？</summary><p>每一问都按六十四卦、六爻、十二月令分为 4,608 种情形，各写一篇，同一卦在不同月份轻重各别。取象、体用、旺衰、应期逐篇核过，经传引文与古注逐字对照古籍原文；断语的依据与条文出处在详断里一并列出，可以自行核对。</p></details>
-                <details><summary>要注册吗？</summary><p>需要登录才能起卦，用 Apple、Google 或邮箱验证码都可以，不用另设密码。登录后每日一卦免费；起过的卦随账号保存，换手机或在网页上用同一账号登录，问事录会自动取回。</p></details>
+                <details><summary>要注册吗？</summary><p>需要登录才能起卦，用 Apple、Google 或邮箱验证码都可以，不用另设密码。新注册的账号送 3 天会员（每天三卦、看全文，不用绑卡、不会自动扣费），之后每日一卦免费；起过的卦随账号保存，换手机或在网页上用同一账号登录，问事录会自动取回。</p></details>
                 <details><summary>应期是什么？</summary><p>卦中所示事情应验的时间。断语自起卦之日推算到具体日期，并注明所应何事、或吉或凶。</p></details>
               </div>
             </div>
