@@ -31,27 +31,28 @@
 3. 管理中心 → 网站应用 → **创建网站应用**：
    - 名称：问卦 · 梅花易数（或 问卦 Wengua）
    - 简介：依《梅花易数》古籍推演的起卦与断语工具
-   - 网站：`https://app.wengualabs.com`
+   - 网站：`https://wengualabs.com`（2026-12-02 起网页版在主域名）
    - 图标：`brand/app-icon/wengua-app-icon-28.png` 和 `wengua-app-icon-108.png`
-   - **授权回调域**：`app.wengualabs.com`
+   - **授权回调域**：`wengualabs.com`
    - 如果表单要求「网站备案号（ICP）」而海外主体没有，截图发给 Claude，再想办法。
 4. 审核通过后，在应用详情里拿到 **AppID** 和 **AppSecret**。AppID 可以发给 Claude；**AppSecret 不要贴到聊天里**，部署时直接填进 Supabase 的密钥（`npx supabase secrets set WECHAT_APP_SECRET=...`）。
 
 ### 3. Stripe（等 Capital One 公司账户开好）
 
-1. 用 Wengua Labs LLC 注册 <https://stripe.com>：EIN、公司地址、公司银行账户（Capital One 的 routing / account number）。
+1. 用 Wengua Labs LLC 注册 <https://stripe.com>：EIN、公司地址、公司银行账户（Capital One 的 routing / account number）。网站填 `https://wengualabs.com`，业务描述如实写「传统易学（梅花易数）文化研习应用，按卦提供预先写定并经人工审定的解读，供参考」；对账单名称 `WENGUA`，客服邮箱 support@wengualabs.com。
+   - 拿到后交给 Claude：可公开的 Publishable key（`pk_live_…`）可以发；Secret key（`sk_live_…`）和 Webhook signing secret（`whsec_…`）**不要贴到聊天里**，部署时由你直接填进 Supabase / Cloudflare 的密钥。
 2. Settings → **Payment methods**：打开 Cards、Apple Pay、Google Pay、**WeChat Pay**、**Alipay**。
 3. RevenueCat → 你的项目 → 添加 **Web（RevenueCat Web Billing）**，按提示连接 Stripe。
 4. 注意：**微信支付不能自动续费**。网页上卖单次、十次包，以及一次付清的月度 / 年度会员（不自动续，到期再买）；能自动续费的订阅只走银行卡、Apple Pay、Google Pay。
 
 ### 4. 网页的 Apple 登录（可选，现在能做）
 
-Apple 开发者后台 → Identifiers：建一个 **Services ID**（如 `com.wengualabs.wengua.web`），打开 Sign in with Apple，域名 `app.wengualabs.com`，回调 `https://yjrldtbxorarrfkndzzt.supabase.co/auth/v1/callback`；Keys 里建一把 Sign in with Apple 的 Key（.p8，**只下载一次**，存好）。然后在 Supabase 的 Apple 提供商里把 Services ID 加进 Client IDs，填 Secret Key。
+Apple 开发者后台 → Identifiers：建一个 **Services ID**（如 `com.wengualabs.wengua.web`），打开 Sign in with Apple，域名 `wengualabs.com`，回调 `https://yjrldtbxorarrfkndzzt.supabase.co/auth/v1/callback`；Keys 里建一把 Sign in with Apple 的 Key（.p8，**只下载一次**，存好）。然后在 Supabase 的 Apple 提供商里把 Services ID 加进 Client IDs，填 Secret Key。
 
 ## Claude 要写的代码（等对应账号办好）
 
 1. **微信扫码登录**：Supabase 没有内置微信提供商。做法：
-   - 网页点「微信登录」→ 跳到微信扫码页（`https://open.weixin.qq.com/connect/qrconnect?appid=…&redirect_uri=https://app.wengualabs.com/auth/wechat&response_type=code&scope=snsapi_login&state=…`）；
+   - 网页点「微信登录」→ 跳到微信扫码页（`https://open.weixin.qq.com/connect/qrconnect?appid=…&redirect_uri=https://wengualabs.com/auth/wechat&response_type=code&scope=snsapi_login&state=…`）；
    - 回调页把 `code` 交给新的 Supabase 函数 `wechat-login`：用 AppSecret 换 `access_token` 和 `unionid`（无 unionid 时用 `openid`），按它找到或建立 Supabase 用户，再签发登录会话返回网页；
    - 用户表记 `wechat_unionid`；同一人以后用 App 的微信登录（若做）也能对上。
    - 隐私政策加上「用微信登录：微信提供的账号标识、昵称和头像」。
