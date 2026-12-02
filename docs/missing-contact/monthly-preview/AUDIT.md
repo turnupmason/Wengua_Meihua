@@ -8,7 +8,7 @@
 
 十二篇正文 505–539 汉字，去引文 482–521 汉字。寅从王孔释失矢难得、誉命另有其由，卯读虞氏坎弓离矢及五动上乾，辰读程颐文明得中。巳依朱熹亡矢之费与本盘尾耗，午区分旅六五和变遁九五刚当位，未读虞氏誉谓二、巽为命。申读干宝所引禄父旧事，酉读小象上逮，戌辨九四末艮与六五末乾。亥对读王注知祸福之萌与《系辞下》知几，子读占卜十应诀原旨，丑读程传令闻释誉、福禄释命。作者、独立读者逐篇核读，三百项盘面对照、三十六项日期用例通过。
 
-[六五十二篇](hex-056-first-read.md#六五动--寅月) · [独立逐篇二读](../../../sources/editorial/missing-contact/second-reviews-monthly/history/hex-056/guan_second/line-5-accepted-readback.json) · [《周易正义》旅](../../../sources/reference/zhouyi-zhengyi-hans/06旅.txt) · [《周易正义》遯](../../../sources/reference/zhouyi-zhengyi-hans/04遯.txt) · [《周易集解》卷十一](https://zh.wikisource.org/wiki/周易集解_(李鼎祚)/卷十一)
+[六五十二篇](hex-056.md#六五动--寅月) · [独立逐篇二读](../../../sources/editorial/missing-contact/second-reviews-monthly/history/hex-056/guan_second/line-5-accepted-readback.json) · [《周易正义》旅](../../../sources/reference/zhouyi-zhengyi-hans/06旅.txt) · [《周易正义》遯](../../../sources/reference/zhouyi-zhengyi-hans/04遯.txt) · [《周易集解》卷十一](https://zh.wikisource.org/wiki/周易集解_(李鼎祚)/卷十一)
 
 ## 火山旅九四十二月
 
@@ -16,7 +16,7 @@
 
 十二篇正文 506–549 汉字，去引文 484–528 汉字。寅按王弼斫棘解资斧，卯依虞翻巽处与离为资斧，辰从程传用柔能下读心志。巳依朱熹非正位和上无刚阳之与，午读《说卦》艮之终始与午令依末相土取日各有其据，未依九四音义辨资斧与齐斧诸训。申辨《集解》按语兑金巽木合象和实盘两互各用，酉读王孔九四与九三之异，并释九四未得位，戌照程传旅五不取君义。亥核旅九三九四离艮体用换位，子从程传“云我者据四而言”辨爻辞所指，丑对读虞注四坎为心的古义及九四实变为艮。作者和独立读者逐篇核读，三百项盘面对照、三十六项日期用例通过。
 
-[九四十二篇](hex-056-first-read.md#九四动--寅月) · [独立逐篇二读](../../../sources/editorial/missing-contact/second-reviews-monthly/history/hex-056/guan_second/line-4-accepted-readback.json) · [《周易正义》旅](../../../sources/reference/zhouyi-zhengyi-hans/06旅.txt) · [《周易正义》说卦](../../../sources/reference/zhouyi-zhengyi-hans/09.05.txt) · [《周易集解》卷十一](https://zh.wikisource.org/wiki/周易集解_(李鼎祚)/卷十一)
+[九四十二篇](hex-056.md#九四动--寅月) · [独立逐篇二读](../../../sources/editorial/missing-contact/second-reviews-monthly/history/hex-056/guan_second/line-4-accepted-readback.json) · [《周易正义》旅](../../../sources/reference/zhouyi-zhengyi-hans/06旅.txt) · [《周易正义》说卦](../../../sources/reference/zhouyi-zhengyi-hans/09.05.txt) · [《周易集解》卷十一](https://zh.wikisource.org/wiki/周易集解_(李鼎祚)/卷十一)
 
 ## 火山旅九三十二月
 
@@ -24,7 +24,7 @@
 
 十二篇正文 502–538 汉字，去引文 479–523 汉字。寅对读六二、九三的次，卯释王孔与萌侵权，辰依虞翻三动艮坏、入坤释焚丧。巳依小象亦以伤矣及孔疏失安，午以晋彖渐进释卦名，未辨以旅与下所指。申对读程传失其心与《本义》丧仆重于失心，酉读晋象自昭明德，戌照《本义》贞连厉。亥依《系辞下》辨三五同功异位，子辨虞注古义所取体剥与梅花单爻变晋，丑依晋象孔疏对读晋明夷藏显，分现实能证与能公开的范围。两轮逐篇检查，三百项盘面对照与三十六个时机用例通过。
 
-[九三十二篇](hex-056-first-read.md#九三动--寅月) · [独立逐篇二读](../../../sources/editorial/missing-contact/second-reviews-monthly/history/hex-056/guan_second/line-3-accepted-readback.json) · [《周易正义》旅](../../../sources/reference/zhouyi-zhengyi-hans/06旅.txt) · [《周易正义》晋](../../../sources/reference/zhouyi-zhengyi-hans/04晉.txt) · [《周易集解》卷十一](https://zh.wikisource.org/wiki/周易集解_(李鼎祚)/卷十一)
+[九三十二篇](hex-056.md#九三动--寅月) · [独立逐篇二读](../../../sources/editorial/missing-contact/second-reviews-monthly/history/hex-056/guan_second/line-3-accepted-readback.json) · [《周易正义》旅](../../../sources/reference/zhouyi-zhengyi-hans/06旅.txt) · [《周易正义》晋](../../../sources/reference/zhouyi-zhengyi-hans/04晉.txt) · [《周易集解》卷十一](https://zh.wikisource.org/wiki/周易集解_(李鼎祚)/卷十一)
 
 ## 火山旅六二十二月
 
@@ -32,7 +32,7 @@
 
 十二篇正文 508–536 汉字，去引文 489–529 汉字。寅读孔疏初六任役、六二得次舍各有所指，卯辨王怀训来和九家承阳释资，辰读童仆之正。巳比初六末离比、六二末巽生，午读鼎以木巽火，未校六二资、九四资斧。申留两死巽薄生，酉对读程传仆之忠信与王孔所守之正，戌取鼎大象正位凝命。亥从孔疏小亨辨实证通到哪一层，子按虞艮取僮仆及九家取位，丑对比王注可安行旅之地及《左传》停舍书法。作者和独立读者逐篇核读，三百项盘面对照、三十六个日期用例通过。
 
-[六二十二篇](hex-056-first-read.md#六二动--寅月) · [独立逐篇二读](../../../sources/editorial/missing-contact/second-reviews-monthly/history/hex-056/guan_second/line-2-accepted-readback.json) · [《周易正义》旅](../../../sources/reference/zhouyi-zhengyi-hans/06旅.txt) · [《周易正义》鼎](../../../sources/reference/zhouyi-zhengyi-hans/05鼎.txt) · [《周易集解》卷十一](https://zh.wikisource.org/wiki/周易集解_(李鼎祚)/卷十一)
+[六二十二篇](hex-056.md#六二动--寅月) · [独立逐篇二读](../../../sources/editorial/missing-contact/second-reviews-monthly/history/hex-056/guan_second/line-2-accepted-readback.json) · [《周易正义》旅](../../../sources/reference/zhouyi-zhengyi-hans/06旅.txt) · [《周易正义》鼎](../../../sources/reference/zhouyi-zhengyi-hans/05鼎.txt) · [《周易集解》卷十一](https://zh.wikisource.org/wiki/周易集解_(李鼎祚)/卷十一)
 
 ## 火山旅初六十二月
 
@@ -40,7 +40,7 @@
 
 十二篇正文 500–539 汉字，去引文 480–526 汉字。寅依王孔寄旅未安，卯校音义疲敝等训，辰辨志穷灾不用于归因于本人。巳辨旅彖止丽明及六五爻位，午辨旅贞吉与初六有戒，未读前耗与末薄比。申分旅后受巽的卦序和盘中互巽生，酉分大象慎刑不留狱的古义，戌分杂卦亲寡及序卦失居。亥据陆绩艮小石释琐琐，子以虞翻坎志坤穷释小象，丑据离大象和程传分明两作、世继明德。作者与独立读者逐篇核读，三百项盘面对照、三十六个日期用例通过。
 
-[初六十二篇](hex-056-first-read.md#初六动--寅月) · [独立逐篇二读](../../../sources/editorial/missing-contact/second-reviews-monthly/history/hex-056/guan_second/line-1-accepted-readback.json) · [《周易正义》旅](../../../sources/reference/zhouyi-zhengyi-hans/06旅.txt) · [四库本《周易注疏》卷九](https://zh.wikisource.org/wiki/周易注疏_(四庫全書本)/卷09) · [《周易集解》卷十一](https://zh.wikisource.org/wiki/周易集解_(李鼎祚)/卷十一)
+[初六十二篇](hex-056.md#初六动--寅月) · [独立逐篇二读](../../../sources/editorial/missing-contact/second-reviews-monthly/history/hex-056/guan_second/line-1-accepted-readback.json) · [《周易正义》旅](../../../sources/reference/zhouyi-zhengyi-hans/06旅.txt) · [四库本《周易注疏》卷九](https://zh.wikisource.org/wiki/周易注疏_(四庫全書本)/卷09) · [《周易集解》卷十一](https://zh.wikisource.org/wiki/周易集解_(李鼎祚)/卷十一)
 
 ## 雷火丰全卦及上六定稿
 
@@ -1800,7 +1800,7 @@
 
 ## 2026-11-26 · 火山旅上九十二月接续
 
-本批新增[旅上九十二篇](hex-056-first-read.md#上九动--寅月)，不是恢复联系旧问项。继承前五爻六十篇逐月稿，合计火山旅六爻七十二篇，已齐稿但整卦正式核读回执另行汇总。前五爻的历史独立审读记录与本批新增十二篇独立核读严格分开，不将继承旧稿当作本批新作。详细取舍、古籍异释、五态与逐稿意见见[旅上九本批规则审计](audits/hex-056-upper-20261126.md)。本批不更改原应用数据、不扩大真人专业验证或用户认可状态。
+本批新增[旅上九十二篇](hex-056.md#上九动--寅月)，不是恢复联系旧问项。继承前五爻六十篇逐月稿，合计火山旅六爻七十二篇，已齐稿但整卦正式核读回执另行汇总。前五爻的历史独立审读记录与本批新增十二篇独立核读严格分开，不将继承旧稿当作本批新作。详细取舍、古籍异释、五态与逐稿意见见[旅上九本批规则审计](audits/hex-056-upper-20261126.md)。本批不更改原应用数据、不扩大真人专业验证或用户认可状态。
 
 ## 2026-11-26 · 巽为风初六十二月续写
 
