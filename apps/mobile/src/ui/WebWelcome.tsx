@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { BrandMark } from './BrandMark';
+import { DOMAINS, enabledQuestions, questionById, readinessOf } from '../domain/questionCatalog';
 import type { Profile } from '../domain/profile';
 import '../web-welcome.css';
 import sample from '../data/webSample.json';
@@ -63,17 +64,89 @@ const MATCH = { same: '断对了', opposite: '断错了' } as const;
 const WRONG = { miss: '本馆断错', mismatch: '问事或结果对不上', external: '盘外因素' } as const;
 const OUTCOME = { positive: '成了', partial: '部分应验', negative: '没成' } as const;
 
-/** 「79 例网上卦例，断对 62 例、断错 17 例。」 for the welcome page. */
-function CaseTally() {
-  const [t, setT] = useState<{ total: number; same: number; opposite: number } | null>(null);
+/** The written questions of each field, for the homepage: one click casts that question. */
+const ASKABLE = DOMAINS.map((d) => ({
+  id: d.domain_id,
+  label: d.label.zh,
+  questions: d.subtypes.flatMap((st) =>
+    enabledQuestions(st)
+      .filter((q) => readinessOf(q) === 'written')
+      .map((q) => ({ id: q.question_id, text: (q.content_id ? questionById(q.content_id)?.question_text.zh : null) ?? q.question_text.zh })),
+  ),
+})).filter((d) => d.questions.length);
+
+/** 「你想问什么」: the fields as tabs, their questions as buttons. */
+function AskPicker({ onAsk }: { onAsk: (questionId: string) => void }) {
+  const [field, setField] = useState(ASKABLE[0]?.id);
+  const current = ASKABLE.find((d) => d.id === field) ?? ASKABLE[0];
+  if (!current) return null;
+  return (
+    <div className="ask">
+      <p className="ask-title">你想问什么</p>
+      <div className="ask-tabs" role="tablist" aria-label="领域">
+        {ASKABLE.map((d) => (
+          <button key={d.id} type="button" role="tab" aria-selected={d.id === current.id} className={d.id === current.id ? 'on' : ''} onClick={() => setField(d.id)}>
+            {d.label}
+          </button>
+        ))}
+      </div>
+      <div className="ask-qs">
+        {current.questions.map((q) => (
+          <button key={q.id} type="button" onClick={() => onAsk(q.id)}>
+            <span>{q.text}</span>
+            <i aria-hidden="true">起卦 →</i>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const clip = (s: string, n: number) => ([...s].length > n ? [...s].slice(0, n).join('') + '……' : s);
+
+/** 真实反馈 on the homepage: the tally and three cases (two right, one wrong), the rest on 关于我们. */
+function ProofCases({ onMore }: { onMore: (e: React.MouseEvent) => void }) {
+  const [data, setData] = useState<WebCases | null>(null);
   useEffect(() => {
     let live = true;
-    void import('../data/webCases.json').then((m) => live && setT(m.default as WebCases));
+    void import('../data/webCases.json').then((m) => live && setData(m.default as WebCases));
     return () => {
       live = false;
     };
   }, []);
-  return t ? <>我们收集的 {t.total} 例网上卦例：本馆断对 {t.same} 例，断错 {t.opposite} 例，</> : <>我们收集的几十例网上卦例与本馆断语的对照，</>;
+  if (!data) return <p className="sec-lead">载入中……</p>;
+  const clear = data.cases.filter((c) => c.latest !== false && c.exactQuestion && c.outcomeType !== 'partial');
+  const right: WebCase[] = [];
+  for (const c of clear) if (c.match === 'same' && !right.some((r) => r.domain === c.domain) && right.length < 2) right.push(c);
+  const wrong = clear.find((c) => c.match === 'opposite' && c.wrongKind === 'miss' && c.wrongReason);
+  const picks = [...right, ...(wrong ? [wrong] : [])];
+  return (
+    <>
+      <div className="proof-nums">
+        <div><b>{data.total}</b><span>例公开卦例</span></div>
+        <div className="same"><b>{data.same}</b><span>例断对</span></div>
+        <div className="opp"><b>{data.opposite}</b><span>例断错，原因逐一写明</span></div>
+      </div>
+      <div className="pcases">
+        {picks.map((c) => (
+          <article key={c.id} className={`pcase ${c.match}`}>
+            <header>
+              <span className="dom">{c.domain}</span>
+              <span className={`badge ${c.match}`}>{MATCH[c.match]}</span>
+            </header>
+            <h3>{c.question}</h3>
+            <p className="chart">{c.chart} · {c.line}动 · {c.month}月</p>
+            <h4>本馆断语 · <em>{c.ourVerdict}</em></h4>
+            <p>{clip(c.ourShort, 70)}</p>
+            <h4>后来 · {OUTCOME[c.outcomeType]}</h4>
+            <p>{clip(c.outcome, 70)}</p>
+            {c.wrongReason && <p className="why-wrong"><b>为什么错：</b>{clip(c.wrongReason, 80)}</p>}
+          </article>
+        ))}
+      </div>
+      <a className="text-link" href="/about#online" onClick={onMore}>看全部 {data.total} 例对照 →</a>
+    </>
+  );
 }
 
 /** 网上卦例对照 (scripts/marketing/build-web-cases.mjs → data/webCases.json, loaded on demand). */
@@ -161,10 +234,12 @@ interface Props {
   page: WelcomePage;
   onStart: () => void;
   onLogin: () => void;
+  /** A question picked on the homepage: cast it at once. */
+  onAsk: (questionId: string) => void;
   onNavigate: (page: WelcomePage, anchor?: string) => void;
 }
 
-export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
+export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     document.title = page === 'about' ? '关于问卦 · Wengua' : '问卦 · 梅花易数';
@@ -186,8 +261,8 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
         <b>WENGUA</b>
       </a>
       <nav className="links" aria-label="网页导航">
-        <a href="/#how" onClick={go('welcome', 'how')}>怎么断</a>
-        <a href="/#cases" onClick={go('welcome', 'cases')}>古籍对照</a>
+        <a href="/#proof" onClick={go('welcome', 'proof')}>真实反馈</a>
+        <a href="/#price" onClick={go('welcome', 'price')}>价格</a>
         <a href="/about" className={page === 'about' ? 'on' : ''} onClick={go('about')}>关于我们</a>
         <button type="button" className="login" onClick={onLogin}>登录</button>
         <button type="button" className="btn gold" onClick={onStart}>开始问卦</button>
@@ -218,12 +293,9 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                   <br />
                   断有所本。
                 </h1>
-                <p className="lead">问卦依《梅花易数》体用之法起卦断事。断语由我们以二十余部易学古籍训练的易学模型撰写，经 AI 校验与人工逐篇审定后收录；凡涉应期，自起卦之日推算到具体日期。</p>
-                <div className="ctas">
-                  <button type="button" className="btn gold" onClick={onStart}>开始问卦 →</button>
-                  <a className="btn line" href="/#cases" onClick={go('welcome', 'cases')}>古籍卦例对照</a>
-                </div>
-                <p className="free">无需注册即可起卦，每日一卦免费。</p>
+                <p className="lead">选一件具体的事起卦，读为这一盘写定的断语：成与不成、过程如何、应在哪几天。</p>
+                <AskPicker onAsk={onAsk} />
+                <p className="free">无需注册，点选问题即可起卦；每日一卦免费。</p>
               </div>
               <div className="card-jian" aria-label="卦笺实例">
                 <div className="xiang">
@@ -249,110 +321,80 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
             </div>
           </section>
 
-          <section className="steps-sec" id="how">
+          <section className="ww-band" id="proof">
             <div className="wrap">
-              <p className="kicker">用法</p>
-              <h2 className="sec">选事、起卦、读断</h2>
-              <p className="sec-lead">先选定一件具体的事。所问越具体，取象与断语越能落到实处。</p>
-              <div className="steps">
-                <div className="step">
-                  <p className="no">一 · 选事</p>
-                  <h3>选定所问之事</h3>
-                  <p>事业、财运、感情、健康、家宅、寻物六大类，下分三十项具体问事。</p>
-                  <div className="demo demo-fields">
-                    <div><span>事业工作</span><span>›</span></div>
-                    <div className="on"><span>求职录用</span><span>✓</span></div>
-                    <div><span>跳槽去留</span><span>›</span></div>
-                    <div><span>晋升加薪</span><span>›</span></div>
-                  </div>
-                </div>
-                <div className="step">
-                  <p className="no">二 · 起卦</p>
-                  <h3>起卦</h3>
-                  <p>默认以起卦时刻的年月日时起卦，也可用报数、声音、字数、方位等《梅花易数》古法。排出本卦、互卦、变卦，分定体用。</p>
-                  <div className="demo demo-gua"><Gua l="011010" mv={5} /><Gua l="110101" /><Gua l="011000" /></div>
-                </div>
-                <div className="step">
-                  <p className="no">三 · 读断</p>
-                  <h3>读断语</h3>
-                  <p>断语分开局、过程、结局。应期换算为具体日期并注明吉凶，事后可回来记录应验与否。</p>
-                  <div className="demo demo-dates">
-                    <div><b>11月21日–23日</b><span className="tag ji">吉</span></div>
-                    <div><b>11月28日</b><span className="tag xiong">凶</span></div>
-                    <div><b>12月5日</b><span className="tag ji">吉</span></div>
-                  </div>
-                </div>
-              </div>
+              <p className="kicker">真实反馈</p>
+              <h2 className="sec">网上公开卦例，逐一对照</h2>
+              <p className="sec-lead">我们从论坛和博客收集了一批梅花易数卦例，每一例都能验算出本卦、动爻与月令，也都有当事人自述的结果。把同一盘交给本馆断语，对与错一并公开。</p>
+              <ProofCases onMore={go('about', 'online')} />
             </div>
           </section>
 
-          <section className="why">
-            <div className="wrap why-grid">
-              <div>
-                <p className="kicker">断语的来历</p>
-                <h2 className="sec">先写定，后审定</h2>
-                <p className="sec-lead">每一种卦象情形的断语都在上线前写成并经审定。起卦时按盘调取，不临场生成。</p>
-              </div>
-              <div className="why-list">
-                <div className="why-item"><b>自研模型<small>以古籍为本训练</small></b><div><h3>专用于易学的模型</h3><p>我们将二十余部易学典籍逐部人工校理，制成训练数据，在开源大模型的基础上训练、微调出专用于易学的模型。断法只依《梅花易数》。</p></div></div>
-                <div className="why-item"><b>两道审定<small>AI 校验 · 人工审读</small></b><div><h3>逐篇审定后收录</h3><p>每篇先由 AI 核对取象、体用、旺衰、应期与引文，再经人工逐篇审读，有一处不合即退回重写。</p></div></div>
-                <div className="why-item"><b>十二月令<small>逐月分写</small></b><div><h3>同卦异月，断语各别</h3><p>六十四卦、六爻、十二月令，每一种情形各有一篇。卦气随月令旺衰，轻重因之不同。</p></div></div>
-                <div className="why-item"><b>应期<small>推算到日</small></b><div><h3>应期落到具体日期</h3><p>自起卦之日推算，注明所应何事、或吉或凶。日期以起卦日为准，日后翻看不变。</p></div></div>
-                <div className="why-item"><b>原文<small>引文对照古籍</small></b><div><h3>依据可查</h3><p>卦辞、爻辞与《梅花易数》原文、白话释义分列，结论与依据可以对照。</p></div></div>
-              </div>
-            </div>
-          </section>
-
-          <section className="cases-teaser" id="cases">
+          <section className="ww-band alt" id="reading">
             <div className="wrap">
-              <p className="kicker">古籍对照</p>
-              <h2 className="sec">以书中古例回测断法</h2>
-              <p className="sec-lead">《梅花易数》载有邵康节断过的卦例及其应验。我们以同一卦象、同一断法重新推演，与原断对照。</p>
-              <div className="cmp">
-                <div className="cmp-head">
-                  <div className="figs">
-                    <div><Gua l="101110" mv={1} />泽火革<small>本卦</small></div>
-                    <div><Gua l="011111" />天风姤<small>互卦</small></div>
-                    <div><Gua l="001110" />泽山咸<small>变卦</small></div>
+              <p className="kicker">你会读到什么</p>
+              <h2 className="sec">一篇断语的样子</h2>
+              <p className="sec-lead">仍以上面这一盘为例：面试，水风井九五动，亥月。</p>
+              <div className="read-demo">
+                <div className="rd-main">
+                  <p className="rd-label">简断</p>
+                  <p className="rd-short">{sample.short}</p>
+                  <p className="rd-label">详断（节选）</p>
+                  {sample.paragraphs.map((x, i) => (
+                    <p key={i} className="rd-para">{x}</p>
+                  ))}
+                  <p className="rd-more">全文另有卦象、爻辞与古注，以及判断所依的条文出处。</p>
+                </div>
+                <div className="rd-side">
+                  <div className="rd-box">
+                    <p className="rd-label">应期</p>
+                    {sample.timing.map((t) => (
+                      <div key={t.event} className="rd-date">
+                        <b>{t.dates}</b>
+                        <span>{t.event}</span>
+                        <span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span>
+                      </div>
+                    ))}
+                    <p className="rd-note">自起卦之日推算，日期随起卦日而定，日后翻看不变。</p>
                   </div>
-                  <div>
-                    <p className="kicker">观梅占 · 辰年十二月十七日申时</p>
-                    <h3>二雀争枝，坠地</h3>
-                    <p>邵康节在园中看梅，见两只麻雀争枝，掉到地上。不动不占，这一动反常，于是起卦。</p>
+                  <div className="rd-box">
+                    <p className="rd-label">一盘一篇</p>
+                    <p className="rd-note">每一问按六十四卦、六爻、十二月令分为 4,608 种情形，各写一篇；同一卦在不同月份，轻重与结论各有不同。</p>
                   </div>
                 </div>
-                <div className="cmp-cols">
-                  <div><h4><i />邵康节原断</h4><p className="quote">明晚当有女子折花，园丁不知而逐之，女子失惊坠地，逐伤其股。……幸变为艮土，兑金得生，知女子但被伤，而不至凶危也。</p><p className="src">《梅花易数》卷一 · 观梅占</p></div>
-                  <div className="ours"><h4><i />本馆推演</h4>
-                    <ul className="tiyong">
-                      <li><span>体</span><span>兑金（丑月 · 相）</span></li>
-                      <li><span>用</span><span>离火克体</span></li>
-                      <li><span>互</span><span>巽木生火，乾金比和</span></li>
-                      <li><span>变</span><span>艮土生体</span></li>
-                    </ul>
-                    <p className="ww-verdict">先受克，有伤；结局得生，不至凶。兑为少女，巽为股。</p>
-                  </div>
-                  <div className="out"><h4><i />书中所记结果</h4><p className="quote">次日晚，果有女子折花，园丁逐之，女子惊坠，伤股，未至危。</p><p className="src">据原书该例所记</p></div>
-                </div>
-                <div className="match"><b>● 推演与原断一致</b>　体受克而终得生：有伤，不重。</div>
-              </div>
-              <div className="more">
-                <span>牡丹占、少年有喜、今日动静等古例，以及 <CaseTally /> 的对照，见「关于我们」。</span>
-                <a className="btn ink" href="/about#ledger" onClick={go('about', 'ledger')}>看全部对照 →</a>
               </div>
             </div>
           </section>
 
-          <section className="price">
+          <section className="ww-band" id="how">
+            <div className="wrap">
+              <p className="kicker">断语的来历</p>
+              <h2 className="sec">自研易学模型撰写，逐篇审定后收录</h2>
+              <div className="origin">
+                <div><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对、整理，制成训练数据。</p></div>
+                <div><h3>训练模型</h3><p>在开源大模型基础上训练、微调，专用于梅花易数的体用断法。</p></div>
+                <div><h3>两道审定</h3><p>每篇先经 AI 校验取象、体用、旺衰、应期与引文，再经人工逐篇审读。</p></div>
+              </div>
+              <a className="text-link" href="/about" onClick={go('about')}>成稿过程与古籍卦例回测 →</a>
+            </div>
+          </section>
+
+          <section className="ww-band alt price" id="price">
             <div className="wrap">
               <p className="kicker">价格</p>
               <h2 className="sec">免费起卦，按需解锁</h2>
               <div className="ww-plans">
                 <div className="ww-plan"><h3>免费</h3><p className="p">$0</p><ul><li>每天一卦</li><li>看简断</li><li>问事录、卦册、藏经阁</li></ul></div>
-                <div className="ww-plan hl"><h3>会员</h3><p className="p">$9.99<small> / 月</small></p><ul><li>每天三卦</li><li>断语全文与应期日子</li><li>年付 $69.99</li></ul></div>
+                <div className="ww-plan hl"><h3>会员</h3><p className="p">$9.99<small> / 月</small></p><ul><li>每天三卦</li><li>断语全文与应期日期</li><li>年付 $69.99</li></ul></div>
                 <div className="ww-plan"><h3>单次</h3><p className="p">$0.99<small> / 篇</small></p><ul><li>解锁一篇断语全文</li><li>十篇 $4.99</li><li>不用订阅</li></ul></div>
               </div>
-              <p className="price-note">会员和次数目前在 iPhone 的问卦 App 里购买，用同一个账号登录网页，也能看全文。网页付款即将开通。</p>
+              <p className="price-note">目前在 iPhone 的问卦 App 里购买；同一账号登录网页，也能读全文。网页付款即将开通。</p>
+              <div className="faq">
+                <details><summary>断语是起卦时由 AI 临时生成的吗？</summary><p>不是。每一种卦象情形的断语都在上线前写成，经 AI 校验与人工审定后收录；起卦时按本卦、动爻与月令调取对应的那一篇。</p></details>
+                <details><summary>准不准？</summary><p>我们把收集到的网上公开卦例逐一与本馆断语对照，对与错都列在上方和「关于我们」里，断错的写明原因。这些是当事人自述，样本有限，不作为准确率；断语是依循传统易学的参考，不是对未来的保证。</p></details>
+                <details><summary>不注册能用吗？</summary><p>可以。点选问题即可起卦，每日一卦免费。起卦记录随账号保存；登录后购买的会员与次数也跟着账号走。</p></details>
+                <details><summary>应期是什么？</summary><p>卦中所示事情应验的时间。断语自起卦之日推算到具体日期，并注明所应何事、或吉或凶。</p></details>
+              </div>
             </div>
           </section>
         </>
@@ -419,6 +461,34 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
               <p className="kicker">古籍对照 · 全表</p>
               <h2 className="sec">四个书里的真实卦例</h2>
               <p className="sec-lead">原断和结果照录《梅花易数》。「本馆推演」是同一卦象按本馆的体用之法排出来的结论。最后一例单看体用会推错，我们照实列出来。</p>
+              <div className="cmp">
+                <div className="cmp-head">
+                  <div className="figs">
+                    <div><Gua l="101110" mv={1} />泽火革<small>本卦</small></div>
+                    <div><Gua l="011111" />天风姤<small>互卦</small></div>
+                    <div><Gua l="001110" />泽山咸<small>变卦</small></div>
+                  </div>
+                  <div>
+                    <p className="kicker">观梅占 · 辰年十二月十七日申时</p>
+                    <h3>二雀争枝，坠地</h3>
+                    <p>邵康节在园中看梅，见两只麻雀争枝，掉到地上。不动不占，这一动反常，于是起卦。</p>
+                  </div>
+                </div>
+                <div className="cmp-cols">
+                  <div><h4><i />邵康节原断</h4><p className="quote">明晚当有女子折花，园丁不知而逐之，女子失惊坠地，逐伤其股。……幸变为艮土，兑金得生，知女子但被伤，而不至凶危也。</p><p className="src">《梅花易数》卷一 · 观梅占</p></div>
+                  <div className="ours"><h4><i />本馆推演</h4>
+                    <ul className="tiyong">
+                      <li><span>体</span><span>兑金（丑月 · 相）</span></li>
+                      <li><span>用</span><span>离火克体</span></li>
+                      <li><span>互</span><span>巽木生火，乾金比和</span></li>
+                      <li><span>变</span><span>艮土生体</span></li>
+                    </ul>
+                    <p className="ww-verdict">先受克，有伤；结局得生，不至凶。兑为少女，巽为股。</p>
+                  </div>
+                  <div className="out"><h4><i />书中所记结果</h4><p className="quote">次日晚，果有女子折花，园丁逐之，女子惊坠，伤股，未至危。</p><p className="src">据原书该例所记</p></div>
+                </div>
+                <div className="match"><b>● 推演与原断一致</b>　体受克而终得生：有伤，不重。</div>
+              </div>
               <div className="ltable-wrap">
                 <table className="ltable">
                   <thead>

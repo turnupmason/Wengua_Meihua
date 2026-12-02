@@ -11,7 +11,7 @@ import { questionById, questionWording, shownQuestion, type ResolvedQuestion } f
 import { createHistory } from './domain/history';
 import { createJournal } from './domain/journal';
 import { placeStore } from './ui/placeStore';
-import { CoachIntro, useCoach } from './ui/coach';
+import { CoachIntro, coach, useCoach } from './ui/coach';
 import { Tour, tour } from './ui/Tour';
 import { ShakeCast } from './ui/ShakeCast';
 import { StudyPage, type StudyExample } from './ui/StudyPage';
@@ -28,7 +28,7 @@ import { effectivePace, isNight, loadSettings, saveSettings, type Settings } fro
 import { STRINGS } from './domain/i18n';
 import { deviceTimeZone } from './domain/calendar';
 import { templeAudio, haptic } from './domain/audio';
-import { EMPTY_FORM, type EntryForm } from './ui/HomeOverlay';
+import { EMPTY_FORM, askOnArrival, type EntryForm } from './ui/HomeOverlay';
 import { Splash } from './ui/Splash';
 import { preloadWalkInArt } from './ui/walkInArt';
 import { PAPER } from './ui/paper';
@@ -657,6 +657,17 @@ export function App() {
           leaveWelcome();
           setSplashMode('login');
           setSplash('shown');
+        }}
+        onAsk={(questionId) => {
+          // A question picked on the homepage: straight to 确认 for it, as a guest when not signed in.
+          const q = questionById(questionId);
+          if (!q) return;
+          setForm({ ...form, questionId: q.question_id, conditions: {}, topicId: q.domain_id, domainId: q.classical_domain_id ?? form.domainId });
+          askOnArrival();
+          coach.done('intro');
+          leaveWelcome();
+          if (profile) walkIn();
+          else onSignIn('guest', '');
         }}
       />
     );

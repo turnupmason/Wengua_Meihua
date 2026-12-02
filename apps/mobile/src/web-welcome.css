@@ -277,3 +277,95 @@
   .ww .model-sec { padding: 64px 0 0; }
   .ww .model-lead { font-size: 17px; }
 }
+
+/* ---------- 首页（2026-12-02 重排）：深色开头，其余一律浅色，同一种卡片 ---------- */
+.ww .ww-band { padding: 104px 0; background: var(--xuan); }
+.ww .ww-band.alt { background: #efe9da; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.ww .text-link { display: inline-block; margin-top: 28px; font-size: 16px; color: var(--zhu); border-bottom: 1px solid rgba(172, 81, 69, .35); padding-bottom: 2px; }
+.ww .text-link:hover { border-bottom-color: var(--zhu); }
+
+/* 你想问什么 */
+.ww .ask { margin-top: 34px; max-width: 560px; }
+.ww .ask-title { margin: 0 0 12px; font: 400 18px var(--song); letter-spacing: .12em; color: var(--jin); }
+.ww .ask-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.ww .ask-tabs button { height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--gold-rule); background: none; color: var(--ya-2); font-size: 15px; }
+.ww .ask-tabs button.on { background: var(--jin); border-color: var(--jin); color: var(--lu); font-weight: 500; }
+.ww .ask-qs { display: grid; gap: 8px; margin-top: 14px; }
+.ww .ask-qs button { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 13px 18px; border-radius: 12px; border: 1px solid var(--gold-rule); background: rgba(243, 238, 228, .04); color: var(--ya); font-size: 16.5px; text-align: left; transition: border-color .15s, background .15s; }
+.ww .ask-qs button i { flex: none; font-style: normal; font-size: 14.5px; color: var(--jin); opacity: .75; }
+.ww .ask-qs button:hover { border-color: var(--jin); background: rgba(198, 177, 139, .1); }
+.ww .ask-qs button:hover i { opacity: 1; }
+
+/* 真实反馈 */
+.ww .proof-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.ww .proof-nums div { padding: 22px 26px; border: 1px solid var(--rule); border-radius: 16px; background: #f8f4ea; }
+.ww .proof-nums b { display: block; font: 400 52px/1.1 var(--song); color: var(--mo); }
+.ww .proof-nums span { font-size: 16px; color: var(--mo-2); }
+.ww .proof-nums .same b { color: #2f7a4a; }
+.ww .proof-nums .opp b { color: #b8322a; }
+.ww .pcases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.ww .pcase { display: flex; flex-direction: column; padding: 22px 24px; border: 1px solid var(--rule); border-radius: 16px; background: #f8f4ea; }
+.ww .pcase.same { border-top: 4px solid #2f7a4a; }
+.ww .pcase.opposite { border-top: 4px solid #b8322a; }
+.ww .pcase header { display: flex; justify-content: space-between; align-items: center; font-size: 14.5px; color: var(--mo-3); letter-spacing: .1em; }
+.ww .pcase .badge { padding: 2px 10px; border-radius: 999px; letter-spacing: .04em; color: #fff; }
+.ww .pcase .badge.same { background: #2f7a4a; }
+.ww .pcase .badge.opposite { background: #b8322a; }
+.ww .pcase h3 { margin: 12px 0 2px; font: 400 19px/1.5 var(--song); }
+.ww .pcase .chart { margin: 0 0 12px; font-size: 14.5px; color: var(--mo-3); }
+.ww .pcase h4 { margin: 12px 0 4px; font: 400 15px var(--song); letter-spacing: .06em; color: var(--mo-3); }
+.ww .pcase h4 em { font-style: normal; color: var(--mo); font-weight: 600; }
+.ww .pcase p { margin: 0; font-size: 15.5px; line-height: 1.85; color: var(--mo-2); }
+.ww .pcase .why-wrong { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: rgba(184, 50, 42, .07); }
+.ww .pcase .why-wrong b { color: #b8322a; font-weight: 600; }
+
+/* 一篇断语的样子 */
+.ww .read-demo { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; margin-top: 40px; align-items: start; }
+.ww .rd-main, .ww .rd-box { padding: 30px 34px; border: 1px solid var(--rule); border-radius: 16px; background: #f8f4ea; }
+.ww .rd-side { display: grid; gap: 16px; }
+.ww .rd-label { margin: 0 0 8px; font-size: 14px; letter-spacing: .24em; color: var(--tong); }
+.ww .rd-short { margin: 0 0 26px; font: 400 20px/1.8 var(--song-body); color: var(--mo); }
+.ww .rd-para { margin: 0 0 14px; font: 16.5px/2 var(--song-body); color: var(--mo-2); }
+.ww .rd-more { margin: 18px 0 0; padding-top: 14px; border-top: 1px dashed var(--rule); font-size: 15px; color: var(--mo-3); }
+.ww .rd-date { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.ww .rd-date b { font: 400 18px var(--song); color: var(--mo); white-space: nowrap; }
+.ww .rd-date span { font-size: 15.5px; color: var(--mo-2); }
+.ww .rd-note { margin: 12px 0 0; font-size: 15px; line-height: 1.85; color: var(--mo-2); }
+
+/* 断语的来历 */
+.ww .origin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.ww .origin div { padding: 26px 28px; border: 1px solid var(--rule); border-radius: 16px; background: #f8f4ea; }
+.ww .origin h3 { margin: 0 0 8px; font: 400 21px var(--song); letter-spacing: .06em; color: var(--zhu); }
+.ww .origin p { margin: 0; font-size: 16px; line-height: 1.9; color: var(--mo-2); }
+
+/* 价格（浅色） */
+.ww .ww-band.price { color: var(--mo); }
+.ww .ww-band.price h2.sec { color: var(--mo); }
+.ww .ww-band.price .kicker { color: var(--tong); }
+.ww .ww-band.price .ww-plans { margin-top: 40px; }
+.ww .ww-band.price .ww-plan { color: var(--mo); border-color: var(--rule); background: #f8f4ea; }
+.ww .ww-band.price .ww-plan.hl { border: 2px solid var(--jin); background: #fbf7ee; }
+.ww .ww-band.price .ww-plan h3 { color: var(--tong); }
+.ww .ww-band.price .ww-plan .p { color: var(--mo); }
+.ww .ww-band.price .ww-plan .p small, .ww .ww-band.price .ww-plan ul, .ww .ww-band.price .price-note { color: var(--mo-2); }
+.ww .faq { margin-top: 48px; border-top: 1px solid var(--rule); }
+.ww .faq details { border-bottom: 1px solid var(--rule); }
+.ww .faq summary { cursor: pointer; padding: 18px 0; font: 400 18px var(--song); letter-spacing: .04em; color: var(--mo); list-style: none; display: flex; justify-content: space-between; }
+.ww .faq summary::-webkit-details-marker { display: none; }
+.ww .faq summary::after { content: '+'; color: var(--tong); font-size: 20px; }
+.ww .faq details[open] summary::after { content: '−'; }
+.ww .faq details p { margin: 0 0 18px; max-width: 46em; font-size: 16px; line-height: 1.9; color: var(--mo-2); }
+
+@media (max-width: 900px) {
+  .ww .ww-band { padding: 64px 0; }
+  .ww .pcases, .ww .origin { grid-template-columns: 1fr; }
+  .ww .read-demo { grid-template-columns: 1fr; }
+  .ww .rd-main, .ww .rd-box { padding: 22px; }
+}
+@media (max-width: 600px) {
+  .ww .proof-nums { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .ww .proof-nums div { padding: 14px; }
+  .ww .proof-nums b { font-size: 34px; }
+  .ww .proof-nums span { font-size: 14px; }
+  .ww .ask-qs button { font-size: 15.5px; padding: 12px 14px; }
+}
