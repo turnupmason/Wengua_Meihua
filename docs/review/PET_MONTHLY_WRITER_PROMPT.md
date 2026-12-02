@@ -20,7 +20,7 @@
 |---|---|---|---|
 | 1、2 | m1 | a257c7c7404d65b0b | 完，GATE PASSED；通读 r6 a317813d16e520af6 |
 | 3、4 | m2 | a7c531e8c638aee16 | 完，GATE PASSED；通读 r8 a97129d740e97eda0 |
-| 5、6 | m3 | a49d0f9239bd6ac12 | 完，GATE PASSED；通读 r4 ac9e2a3ec42b5ea06 |
+| 5、6 | m3 | a49d0f9239bd6ac12 | 完，通读 r4 改 46 篇，GATE PASSED，已推送 |
 | 7、8 | m4 | afe2cbeac610dc110 | 完，GATE PASSED；通读 r5 aad681b2b0becba92 |
 | 9、10 | m5 | a0ecf21adb404bad0 | 完，通读 r3 改 23 篇，GATE PASSED，已推送 |
 | 11、12 | m6 | a3e06ba6d8b3d69e3 | 完，GATE PASSED（第 9 栏落空句改后已同步）；通读 r1 a019f39892ee683cb |

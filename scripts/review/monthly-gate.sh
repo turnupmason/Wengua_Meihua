@@ -19,7 +19,7 @@ case "$item" in relationship-reconciliation|new-relationship-opportunity|lost-pe
   run 口径审计（第9栏） node scripts/review/rule-audit.mjs "$item" --hex "$h" --col9 --list;;
 esac
 # 2026-12-02：简断须过 App 摘要规则（src/interview-decision-checks.js checkInterviewShort），宠物找回起从第一篇就拦；已写完问项另列清单，不在此拦。
-case "$item" in lost-pet-recovery) run 简断用词 node scripts/review/short-check.mjs "$item" --hex "$h" --list; run 不推气候节日 node scripts/review/climate-scan.mjs "$item" --hex "$h" --list;; esac
+case "$item" in lost-pet-recovery) run 简断用词 node scripts/review/short-check.mjs "$item" --hex "$h" --list; run 不推气候节日 node scripts/review/climate-scan.mjs "$item" --hex "$h" --list; run 同爻注疏不重引 node scripts/review/line-quote-repeat.mjs "$item" --hex "$h" --list;; esac
 echo "== 引文"
 tmp=$(mktemp) || exit 1
 trap 'rm -f "$tmp"' EXIT
