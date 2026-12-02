@@ -63,6 +63,26 @@
     {
       "path": "sources/revised/meihua-volumes-1-3.txt",
       "scope": "第553、655、682、688、792、798行，核求名、克体旺衰、克者受制稍缓以及变克看末。"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/01蒙.txt",
+      "scope": "41–44 行，二照其初、刑与释各当、刑不可长"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "150–154 行，立法明禁而后教导"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "70–72 行，说音脱、痛惩暂舍"
+    },
+    {
+      "path": "sources/editorial/exam/hex-004.json",
+      "scope": "初六五候原判与两类取期"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、792、798、804 行，求名、中来克与末变体生用"
     }
   ],
   "findings": [
@@ -178,6 +198,25 @@
         "4/6/丑"
       ],
       "finding": "原断把一处体互震制三处土同时纳入，春、夏和土令分别轻、缓、解有限。古籍能佐克者受制而稍解，未给一处木作用到三个阶段的计算方法。正文保留前中末有克，按各月旺衰写出强弱，避免三处皆轻写成末段无克。"
+    },
+    {
+      "id": "hex-004-line-1-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "4/1/寅",
+        "4/1/卯",
+        "4/1/辰",
+        "4/1/巳",
+        "4/1/午",
+        "4/1/未",
+        "4/1/申",
+        "4/1/酉",
+        "4/1/戌",
+        "4/1/亥",
+        "4/1/子",
+        "4/1/丑"
+      ],
+      "finding": "山水蒙初六动下坎，以上艮为原体，坎水为本用，原体去克坎水。体互上坤土比和，用互下震木直接克上艮；末变山泽损，下兑金受原艮土生。春两土死，初制休坎费力，旺下震中克重，及末囚兑耗轻。夏两土相、初制囚坎有力，休震中克轻、末死兑耗轻但仍体生用。秋两土休、制相坎费力，下震死且受金制中克轻，末旺兑耗重。冬两土囚，初制旺坎费力，相震中克实，末休兑耗轻。四库月两土旺，初制死坎较易，中囚震克轻，末相兑耗有实。春冬仍依原断并计坎生震和兑克震，相抵取震木本月之气。十二篇保留原判过不了，寅卯巳午亥子取中用互下震寅卯日参克；另六个月末变用下兑取申酉日参耗。实际日期照主考通知。"
     }
   ],
   "lineReviews": [
@@ -185,7 +224,7 @@
       "movingLine": 1,
       "text": "发蒙，利用刑人，用说桎梏，以往吝。",
       "image": "利用刑人，以正法也。",
-      "reading": "初六十二月题名、简断、正文、取期均逐篇从最终源读回。原体上艮、本用下坎，体克用。互坤与艮比和，用互震木来克体，山泽损的变用下兑受艮所生。春冬核坎生震及兑制震并见，秋核震失气又受旺兑克。夏和土令保留眼前体能制用、末处依然泄体的原判。初六经义保留正法、疑明可解与治不可长，将其用于按实证订正及停止无效的修改。",
+      "reading": "王弼以近九二、阳明照暗释发蒙，疑事既明，施治与解去束缚各得其当，‘以往吝’告诫刑不可长。孔颖达说正道而往益善，沿刑人之道出往才有鄙吝。程颐先明禁令再行教化，专任刑罚会让人虽畏而蒙终不发。朱熹取开蒙时痛惩而暂舍以察其后。考试取疑处学明后能自用和知止的意思。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "meng-first-wood-counteraction",
@@ -368,17 +407,289 @@
     }
   ],
   "independentReview": {
-    "status": "pending",
-    "reviewerIsHuman": false,
-    "scope": "用互震受坎生、兑制之后的权重，以及中段制约与末段耗用并见时的取期。"
+    "status": "ai-independent-second-read-complete-for-selected-articles",
+    "wholeArticlesRead": 12,
+    "editor": "/root/guan_second",
+    "sourceSha256": "0a82fd6603c69225b884c63072da2b62e5cddd3229011dbc0150b2225599e1c6",
+    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-004.json",
+    "scope": "山水蒙初六12篇回修后独立核读。其余五爻的新版回修与独立核读待续。"
   },
   "realWorldPredictionAccuracy": "not-validated",
-  "reviewedAt": "2026-11-20T16:09:41.792Z",
-  "sourceSha256": "c0f285597e397ba427cc820a4131e75304e03c48d11aa495fc417a6bd5ceb3a8",
+  "reviewedAt": "2026-12-02T22:09:30.633Z",
+  "sourceSha256": "0a82fd6603c69225b884c63072da2b62e5cddd3229011dbc0150b2225599e1c6",
   "checks": {
     "scope": "山水蒙已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
     "chartMismatches": 0,
     "dateCases": 144
-  }
+  },
+  "revisionReadbackHistory": [],
+  "revisionReadback": {
+    "scope": "山水蒙初六十二个月，较早稿复查及全文改写。",
+    "wholeArticlesRead": 12,
+    "sourceSha256": "0a82fd6603c69225b884c63072da2b62e5cddd3229011dbc0150b2225599e1c6",
+    "previousSourceSha256": "c0f285597e397ba427cc820a4131e75304e03c48d11aa495fc417a6bd5ceb3a8",
+    "articleReviews": [
+      {
+        "key": "4/1/寅",
+        "articleSha256": "c2f4a4ff68108b707f206e893cf97de7c9da367cb132b64ec3ebca863997774d",
+        "finding": "寅艮土死、休坎仍需自力制，旺震下互直接克艮；两端坎生兑制仍按旺论。王注近二始明与刑不可长，木日参中克。"
+      },
+      {
+        "key": "4/1/卯",
+        "articleSha256": "14d706b8a2cd2fa621e22da01f66eeefa8bc9b1bc73509b9277fadf3806074fd",
+        "finding": "卯用王孔发蒙与解缚起笔，分清初段克休坎、中段受旺木克、末段囚金受艮生。中下震取木日，只参所受制约。"
+      },
+      {
+        "key": "4/1/辰",
+        "articleSha256": "e6d0fec79cd7a1df47c886b16d2774ef344289e09144afd1618604038cec41cc",
+        "finding": "辰旺艮能制死坎，上坤同旺，轻克落在囚震。相兑末耗重于中克。朱熹痛惩暂舍观其后，末金日参耗。"
+      },
+      {
+        "key": "4/1/巳",
+        "articleSha256": "f316e940eb120a62fabd34dfe757773dbdb2a653854035c64a1a482d2b4a405a",
+        "finding": "巳相艮先制囚坎，中上坤同气，下震休克轻；末死兑受艮生无助。王弼刑不可长，木日参过程，终应依体生用。"
+      },
+      {
+        "key": "4/1/午",
+        "articleSha256": "985397ffe9905b6ced20be9e78c092b8123c9d43174a0c0b3fbfeece4ed5980b",
+        "finding": "午开头土相制囚水有力，休震克轻，死兑末耗轻。程先明限再教化，空用刑未能解蒙，取中木日参受克。"
+      },
+      {
+        "key": "4/1/未",
+        "articleSha256": "d2d9831b4549de24d3eb896c9c5b8194f3ef3fad2cf0b62e3f362e715f18fb8e",
+        "finding": "未原体旺，与上坤同气，中囚震克轻，末相兑实耗。孔疏特分正道而往与沿用刑而往，金日参收尾耗。"
+      },
+      {
+        "key": "4/1/申",
+        "articleSha256": "c3f116d091d3a47298755fdf59cc98915e05143c9b20190b9656aead5ca5fcef",
+        "finding": "申初休艮克相坎较费，中下震死而受兑制来克轻；末艮生旺兑耗重。王注刑不可长，末兑取申酉日。"
+      },
+      {
+        "key": "4/1/酉",
+        "articleSha256": "5c057cc877fec0efe8e24d6ae184fd09fdd756ceefd516b7b3512a230ddf5e34",
+        "finding": "酉分初制相坎、死震受旺兑制的轻克、末艮生旺兑实耗。朱熹开蒙须暂舍观后，金日参末耗。"
+      },
+      {
+        "key": "4/1/戌",
+        "articleSha256": "595591b46c12fe0fc0f41f204cc3f0dc5049b3314f19d0e9a84fa30c972a09f8",
+        "finding": "戌旺艮制死坎，坤旺同气，中囚木轻克，末相金受艮生。王弼刑不可长，不能解释为一概不持久治理。末兑金日。"
+      },
+      {
+        "key": "4/1/亥",
+        "articleSha256": "f6ce0fc554a408579f840ebda133cdd65d860f4881ae0c1e1c03a53d242c614e",
+        "finding": "亥弱艮克旺水，中相震直接来克，先坎生后兑制相抵。末休兑受艮生。程从禁令到教化，木日参中克。"
+      },
+      {
+        "key": "4/1/子",
+        "articleSha256": "a230c03fe849181ada8a0c00081da3a541eeb900fd6465e98b6b302f4b2096a8",
+        "finding": "子旺坎是体克之用，另有相震直接克囚艮。末休兑仍受原艮生。朱取惩戒后暂舍以察，取中下震木日。"
+      },
+      {
+        "key": "4/1/丑",
+        "articleSha256": "d820484b2e12f94fdfd22c6139df27d3ea969169d94f74ad26c7da5d29c1f197",
+        "finding": "丑初旺艮克死坎，坤同气，中囚震轻克，末下兑相耗力有实。王释阳明照初给开蒙之义，属所用分寸；金日照末耗。"
+      }
+    ],
+    "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-004.json"
+  },
+  "legacyStyleReadbacks": [
+    {
+      "primaryId": 4,
+      "movingLine": 1,
+      "previousSourceSha256": "c0f285597e397ba427cc820a4131e75304e03c48d11aa495fc417a6bd5ceb3a8",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "4/1/寅",
+          "articleSha256": "2caae12ab7e8615cd073c7c4086046cf2e02eceabba84bf745b4fe1b76d61244",
+          "finding": "过不了，取中间寅卯木日。把艮土在寅月死误写作寅土无气。题设同时给一般原则和限制、挑一道旧题再找变例均撤。王注处分和解去拘束各得其当，原文意可留。"
+        },
+        {
+          "key": "4/1/卯",
+          "articleSha256": "ffc30e36447adb8088a995d64910e5c0e59a90e264d79942976c6bb70a4e648f",
+          "finding": "过不了，取中间寅卯木日。把一类情形必须具备同前提、旧答订正版等固定的笔试推理和练习撤掉。分明坤同气、震直接克艮、终下兑受艮生。"
+        },
+        {
+          "key": "4/1/辰",
+          "articleSha256": "d8f18b83396bd041dd98525777b6647e9bf78d6d631edee58625ddffd1f5415f",
+          "finding": "过不了，取末申酉金日。原稿臆及题意写出结果、答妥的下文与末句引用何物；取期里也预断有关键推断待改。保留末相兑实耗。"
+        },
+        {
+          "key": "4/1/巳",
+          "articleSha256": "2f231932e666186ef059e7206460bb8b333507b48daccc185d6e96ec2fc8e517",
+          "finding": "过不了，取中间寅卯木日。首段虚设范围、后段又虚设改多遍的短答。末泄轻，依求名取体生用无名，区分末判断与中间取日。"
+        },
+        {
+          "key": "4/1/午",
+          "articleSha256": "d2767fa179e1889f990493f308e36856e83a2c33cead9ccdd231f5a97a54c12a",
+          "finding": "过不了，取中间寅卯木日。旧稿预写有条件可利用及前半清楚后半交代不足的练习，需撤。古义处应直接分说释疑和用刑的分寸。"
+        },
+        {
+          "key": "4/1/未",
+          "articleSha256": "6deae13b9cac995eab9f77a820a7e386cd8b4ab6b184c865bfc4020f80cbc197",
+          "finding": "过不了，取末申酉金日。旧稿写题中明确条件、后面说明适用情形和相连的重算。孔疏分正道而往和用刑出往的原意应落准。"
+        },
+        {
+          "key": "4/1/申",
+          "articleSha256": "c34c98f587bf5a79389379d5e05ab4eb7543e60332824fa8208ceae7dc38d18a",
+          "finding": "过不了，取末申酉金日。去题中条件、错事实须查后文和保留结果。死震确被末兑制，中段轻；下艮休末生旺兑，秋的重处在后。"
+        },
+        {
+          "key": "4/1/酉",
+          "articleSha256": "0a1a4cb55ec154912538995b88e70dc958ce97e0750879e61272bc92deb50fff",
+          "finding": "过不了，取末申酉金日。去两条件连一句、改处牵扯后来判断以及所谓曾返工的答复。校准末旺金的取期是看耗力，不是具体疏漏。"
+        },
+        {
+          "key": "4/1/戌",
+          "articleSha256": "7e650acdb92c4be1bf3fef062a4f55847bc114d2a32a2d87d757b91c29ecc459",
+          "finding": "过不了，取末申酉金日。撤题目先指定范围待后引用、刚改过的练习等。‘治理不能长用’改读王弼‘刑不可长’。"
+        },
+        {
+          "key": "4/1/亥",
+          "articleSha256": "477de246de965c8633e030701beb1e2ae637495b562dd5478e436fccf6961f41",
+          "finding": "过不了，取中间寅卯木日。共同专业说明‘题量压人’撤。去一道题条件已懂一部分、重述一句、按步骤列限制等场景。中相震直接克囚艮。"
+        },
+        {
+          "key": "4/1/子",
+          "articleSha256": "8a9ef460c1788e1ae2fd7c6b85a1ad3e7eef52ce3e80e51124119283a52540e5",
+          "finding": "过不了，取中间寅卯木日。去一条限制对象做法、藏在长题干的限制、重抄等笔试细节。水旺受原体克与相震克原体须辨施受。"
+        },
+        {
+          "key": "4/1/丑",
+          "articleSha256": "342a3c95c39e9a019e3169771fe7a9b45434601bc192fe1dc83b4c116a09b5ec",
+          "finding": "过不了，取末申酉金日。去若有熟悉办法合题意及前一问支持末句、前问需列条件的诸处。重写用得上的旺土与收尾相兑耗气。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 1,
+        "stage": "旧稿独立初读，待回修",
+        "reviewedCommit": "61288a865b6ff7428b9db34a72e4933edd8c7303",
+        "articleReviews": [
+          {
+            "key": "4/1/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "2caae12ab7e8615cd073c7c4086046cf2e02eceabba84bf745b4fe1b76d61244",
+            "retain": "死艮制休坎乏力，上坤亦死，下震旺克艮。坎生震与变兑制震在本盘同看，末囚兑耗较轻。",
+            "problem": "‘寅土无气’易把寅支写成土，应写寅月艮土死。‘源断把两者相抵’是作者工作用语。‘题设同时给出一般原则和一个限制’及‘挑一题曾经答错的练习’另编考法。",
+            "revision": "可从上艮在木令失气写起，再参王弼初近于二，二能照其蒙；勿把‘刑说当也’直接改成查出一题的错。",
+            "timingToPreserve": "原判过不了。control / use_mutual，用互下震、寅卯木日，只参中段木克上艮。"
+          },
+          {
+            "key": "4/1/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "ffc30e36447adb8088a995d64910e5c0e59a90e264d79942976c6bb70a4e648f",
+            "retain": "春旺震于中段克弱艮；本用下坎在休、互坤同死，末下兑囚。没有火直接生艮。",
+            "problem": "‘答到由事例推及一类情形的地方’、‘把两份订正抄熟’指定论证、订正与抄写。‘坎生震与末兑克震按源断相抵’把编校措辞留在正文。",
+            "revision": "王、孔先解释为什么初蒙得发，再讲疑事显明、刑与脱皆合宜；以此立题，不必沿用寅月的新题核前提。",
+            "timingToPreserve": "原判过不了。control / use_mutual，用互下震、寅卯木日，只参中段木克上艮。"
+          },
+          {
+            "key": "4/1/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "d8f18b83396bd041dd98525777b6647e9bf78d6d631edee58625ddffd1f5415f",
+            "retain": "旺艮制死坎，旺坤同气；囚震虽克而轻。末下兑相，艮土生金的付出较实。",
+            "problem": "‘从末句反查它究竟引用了哪些前面的结果’和‘重新改写，牵动下文’设定多段论证；第三段两次要求辨实错与用词变化。",
+            "revision": "可用孔疏释‘在足曰桎，在手曰梏’说明所脱的实物，区别于今人所说疑惑解除；末兑之耗从土生金说。",
+            "timingToPreserve": "原判过不了。drain / changed_use，变用下兑、申酉金日，只参末段艮土生兑的耗用。"
+          },
+          {
+            "key": "4/1/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "2f231932e666186ef059e7206460bb8b333507b48daccc185d6e96ec2fc8e517",
+            "retain": "相艮能制囚坎，上坤得相；下震休、克体较轻，末兑死、土生金之耗亦轻。",
+            "problem": "‘若从题面已经辨明一项事实，能够用平时的办法答出一段’、‘改了多遍的短答’编实际答题方式。简断也预设已经改妥一处。",
+            "revision": "可区分程颐先明刑禁再施教导与孔疏疑事显明、刑释各当之说。另说明休震虽克轻，仍取中段；末耗轻另计。",
+            "timingToPreserve": "原判过不了。control / use_mutual，用互下震、寅卯木日，只参中段木克上艮。"
+          },
+          {
+            "key": "4/1/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "d2767fa179e1889f990493f308e36856e83a2c33cead9ccdd231f5a97a54c12a",
+            "retain": "午令艮、坤相，制囚坎较易；休震克体、末死兑受生皆轻，盘内无火卦生体。",
+            "problem": "‘可取一份前半清楚、后半交代不足的练习’、‘若写过几种答案’直接设成笔试；第3、4段多次说该改才改。",
+            "revision": "可就小象‘以正法也’对读程氏‘立其防限，明其罪罚’。午火作月令与卦上是否有火生艮要分开。",
+            "timingToPreserve": "原判过不了。control / use_mutual，用互下震、寅卯木日，只参中段木克上艮。"
+          },
+          {
+            "key": "4/1/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "6deae13b9cac995eab9f77a820a7e386cd8b4ab6b184c865bfc4020f80cbc197",
+            "retain": "未土旺，艮、坤同气足，制死坎较易；中囚震轻克，末相兑有实耗。",
+            "problem": "‘执意以一种方法行到底就会有吝’放在‘孔疏说’之后范围过宽，原疏特指刑人之道。‘再设想有一个事实被改动’、‘连带重算’把末耗写成计算题。",
+            "revision": "可并列孔疏正道而往则益善、刑人之道而往则吝，不扩大成反对持续做一切事；问考核另按末处体生用。",
+            "timingToPreserve": "原判过不了。drain / changed_use，变用下兑、申酉金日，只参末段艮土生兑的耗用。"
+          },
+          {
+            "key": "4/1/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "c34c98f587bf5a79389379d5e05ab4eb7543e60332824fa8208ceae7dc38d18a",
+            "retain": "休艮制相坎较慢，休坤薄比；死震受旺兑克，中克轻，末旺兑受艮生而耗重。",
+            "problem": "‘改动会牵连哪里’一路写到‘后文几个判断’、‘更正的只是名称’、‘重算’；专业说明把‘以往吝’说成‘应在收尾越改越深’。",
+            "revision": "可引朱子‘痛惩而暂舍之，以观其后’，明这是占辞的条件，不据此假定读者改过答案。把末耗还给上艮生下兑。",
+            "timingToPreserve": "原判过不了。drain / changed_use，变用下兑、申酉金日，只参末段艮土生兑的耗用。"
+          },
+          {
+            "key": "4/1/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "0a1a4cb55ec154912538995b88e70dc958ce97e0750879e61272bc92deb50fff",
+            "retain": "酉秋艮休、坎相，互坤比弱、下震死又受兑金所制；末下兑旺、体向外生耗重。",
+            "problem": "‘题目若把两项条件连在一句中写’、‘一份末段曾经返工的答复’和‘后面直接引用它的判断’预设题面、答卷和返工。‘最重’宜说明是本盘中末两段轻重。",
+            "revision": "可从体生用的方向起笔，取旺兑之日参末耗；如用‘以正法’，说明古义所正是法，另用一句说明今人借义。",
+            "timingToPreserve": "原判过不了。drain / changed_use，变用下兑、申酉金日，只参末段艮土生兑的耗用。"
+          },
+          {
+            "key": "4/1/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "7e650acdb92c4be1bf3fef062a4f55847bc114d2a32a2d87d757b91c29ecc459",
+            "retain": "戌令艮旺、坎死，上坤同旺，震囚克轻；末艮生相兑仍见实耗。",
+            "problem": "‘王弼读“以往吝”在治理不能长用’误把刑扩大成治理，原注‘刑不可长’。‘题中先指定了范围’、‘把每一次修改的理由写在旁边’写成批旧卷。",
+            "revision": "可专讲王注何以先许刑、脱当其时，又戒长刑。旺艮能制下坎是初段，不能借作末处另得生扶。",
+            "timingToPreserve": "原判过不了。drain / changed_use，变用下兑、申酉金日，只参末段艮土生兑的耗用。"
+          },
+          {
+            "key": "4/1/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "477de246de965c8633e030701beb1e2ae637495b562dd5478e436fccf6961f41",
+            "retain": "囚艮制旺坎吃力，上坤囚；下震相受坎生兼受兑制，仍依本气看其中克。末下兑休、泄轻。",
+            "problem": "专业栏‘题量压人’没有卦据，正文‘一道曾读错的题面拆成几项条件’还预设已有错读；‘依原断相抵’属内部术语。",
+            "revision": "可从弱土要制旺水说明初难，转到相震克体解释中段何以更重。古义可读程传禁在初立、教在其后，不能直接译成多读题。",
+            "timingToPreserve": "原判过不了。control / use_mutual，用互下震、寅卯木日，只参中段木克上艮。"
+          },
+          {
+            "key": "4/1/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "8a9ef460c1788e1ae2fd7c6b85a1ad3e7eef52ce3e80e51124119283a52540e5",
+            "retain": "子水旺、体艮囚，互坤也囚，同气有而弱；相震来克的分量比末休兑泄体更实。",
+            "problem": "与亥同有‘题量压人’；‘一句既限制对象又限定做法’、‘前提藏在长句里的旧题’、‘整题重抄’在正文、短断和日期栏互相重复。",
+            "revision": "孔疏‘以往’分正道、刑人之道；王弼不许刑长，不能解成所做的事只要做得久就有失。木日仅参中段克体。",
+            "timingToPreserve": "原判过不了。control / use_mutual，用互下震、寅卯木日，只参中段木克上艮。"
+          },
+          {
+            "key": "4/1/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "342a3c95c39e9a019e3169771fe7a9b45434601bc192fe1dc83b4c116a09b5ec",
+            "retain": "丑令旺艮制死坎、受上坤同气；下震囚、克轻；末下兑相，得艮生而实耗，故以末卦取日。",
+            "problem": "‘若依赖前一问’至‘特别是最后还要说明判断过程时’多次设前后问、书写和引用。‘强于起步也容易使功夫过多落在真的不必再动之处’把开局体旺强说成返工原因。",
+            "revision": "可对比王孔疑明故刑释各当与朱熹惩后暂舍、观其后，各按原说署名。丑月末耗另依体生用，不推出具体失误。",
+            "timingToPreserve": "原判过不了。drain / changed_use，变用下兑、申酉金日，只参末段艮土生兑的耗用。"
+          }
+        ]
+      }
+    }
+  ]
 }
