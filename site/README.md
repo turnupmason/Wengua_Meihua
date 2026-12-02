@@ -7,9 +7,10 @@ are plain pages kept here.
 - `worker.js` (the Cloudflare Worker `wengualabs`): `www.wengualabs.com` is sent on to `wengualabs.com`;
   every other request goes to the web app's Worker `wengua-app` (`apps/mobile`, `worker/index.ts`)
   through the `APP` service binding.
-- `public/`: `company.html`, `privacy.html`, `support.html`, their stylesheet and images. These are served first, as they are.
-- `app.wengualabs.com` stays attached to `wengua-app`: the iOS app reads its 断语 from
-  `app.wengualabs.com/api/reading`, and any page there is sent on to `wengualabs.com`.
+- `public/`: `company.html`, `privacy.html`, `support.html` (each carries its own styles, in the homepage's look) and `icon.png`. These are served first, as they are.
+- `app.wengualabs.com` stays attached to `wengua-app` only for builds made before 2026-12-02: they read
+  their 断语 from `app.wengualabs.com/api/reading`. New builds read `wengualabs.com/api/reading`; any page on
+  the old address is sent on to `wengualabs.com`. Once no such build is in use, the address can be removed.
 - **Publishing**: Cloudflare builds from this repository. Every push to `main` deploys the site with
   `npx wrangler@4.156.2 deploy`, run from this folder. Builds and their logs are under the Worker's **Deployments** tab.
 - **Privacy policy**: `public/privacy.html` is a copy of `apps/mobile/public/legal/privacy.html`. Edit the

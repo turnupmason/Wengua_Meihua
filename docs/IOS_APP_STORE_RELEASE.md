@@ -160,7 +160,7 @@
 
 ## 七之二、网页版（2026-12-02 起在 wengualabs.com）
 
-> 2026-12-02 用户定：官网就是网页版，首页、关于我们、网上卦例对照和起卦都在 `wengualabs.com`。官网的 Worker `wengualabs`（[`site/worker.js`](../site/worker.js)）除 `/privacy`、`/support` 外，把请求都经服务绑定交给 `wengua-app`；`www` 转到不带 www 的地址。`app.wengualabs.com` 仍留给 iOS App 取断语（`/api/reading`），其余页面一律转到 `wengualabs.com`。Supabase 的 Site URL 改为 `https://wengualabs.com`，Redirect URLs 加 `https://wengualabs.com/**`。下文是当初在 app.wengualabs.com 上线的记录。
+> 2026-12-02 用户定：官网就是网页版，首页、关于我们、网上卦例对照和起卦都在 `wengualabs.com`。官网的 Worker `wengualabs`（[`site/worker.js`](../site/worker.js)）除 `/privacy`、`/support` 外，把请求都经服务绑定交给 `wengua-app`；`www` 转到不带 www 的地址。iOS App 自 2026-12-02 的版本起改从 `wengualabs.com/api/reading` 取断语；`app.wengualabs.com` 只为此前打包的测试版保留，页面一律转到 `wengualabs.com`，旧版不再使用后可删除。Supabase 的 Site URL 改为 `https://wengualabs.com`，Redirect URLs 加 `https://wengualabs.com/**`。下文是当初在 app.wengualabs.com 上线的记录。
 
 **进度（2026-12-01）**：网页版还没上线，Cloudflare 上没有 `wengua-app` 的自动构建记录。App（宣纸版，`PAPER = true`）是最新版本，框架已基本搭好，正在逐个问项接通断语。网页版等 App 接通后再按下面的步骤发布。
 

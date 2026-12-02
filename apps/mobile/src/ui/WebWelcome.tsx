@@ -212,18 +212,18 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
             {nav}
             <div className="main wrap">
               <div>
-                <p className="kicker">问卦 · 梅花易数</p>
+                <p className="kicker">梅花易数 · 体用断法</p>
                 <h1>
-                  心里挂着一件事，
+                  一事一占，
                   <br />
-                  就来问一卦。
+                  断有所本。
                 </h1>
-                <p className="lead">按《梅花易数》的体用之法起卦。断语出自我们用二十多部古籍训练的自研易学大模型，你问的那件事早就写好了，先经 AI 审查，再人工逐条审过。卦里说什么时候有动静，我们就写到哪几天。</p>
+                <p className="lead">问卦依《梅花易数》体用之法起卦断事。断语由我们以二十余部易学古籍训练的易学模型撰写，经 AI 校验与人工逐篇审定后收录；凡涉应期，自起卦之日推算到具体日期。</p>
                 <div className="ctas">
                   <button type="button" className="btn gold" onClick={onStart}>开始问卦 →</button>
-                  <a className="btn line" href="/#cases" onClick={go('welcome', 'cases')}>看古籍里怎么断</a>
+                  <a className="btn line" href="/#cases" onClick={go('welcome', 'cases')}>古籍卦例对照</a>
                 </div>
-                <p className="free">不用注册也能问。每天一卦免费，先看简断。</p>
+                <p className="free">无需注册即可起卦，每日一卦免费。</p>
               </div>
               <div className="card-jian" aria-label="卦笺实例">
                 <div className="xiang">
@@ -251,14 +251,14 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
 
           <section className="steps-sec" id="how">
             <div className="wrap">
-              <p className="kicker">怎么断</p>
-              <h2 className="sec">三步，从问到答</h2>
-              <p className="sec-lead">先从清单里挑一件具体的事，这样卦才知道该往哪里看，断语也能写得具体。</p>
+              <p className="kicker">用法</p>
+              <h2 className="sec">选事、起卦、读断</h2>
+              <p className="sec-lead">先选定一件具体的事。所问越具体，取象与断语越能落到实处。</p>
               <div className="steps">
                 <div className="step">
                   <p className="no">一 · 选事</p>
-                  <h3>挑一件具体的事</h3>
-                  <p>事业、财运、感情、健康、家宅、寻物，六大领域，三十类具体的事。问得越具体，卦答得越清楚。</p>
+                  <h3>选定所问之事</h3>
+                  <p>事业、财运、感情、健康、家宅、寻物六大类，下分三十项具体问事。</p>
                   <div className="demo demo-fields">
                     <div><span>事业工作</span><span>›</span></div>
                     <div className="on"><span>求职录用</span><span>✓</span></div>
@@ -268,14 +268,14 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 </div>
                 <div className="step">
                   <p className="no">二 · 起卦</p>
-                  <h3>摇签起一卦</h3>
-                  <p>摇动签筒，卦爻一笔笔写出；也可以用年月日时、报数等古法。排出本卦、互卦、变卦，分出哪一半是你，哪一半是事。</p>
+                  <h3>起卦</h3>
+                  <p>可摇签，也可用年月日时、报数等古法起卦。排出本卦、互卦、变卦，分定体用。</p>
                   <div className="demo demo-gua"><Gua l="011010" mv={5} /><Gua l="110101" /><Gua l="011000" /></div>
                 </div>
                 <div className="step">
                   <p className="no">三 · 读断</p>
-                  <h3>读断语，记应期</h3>
-                  <p>开局、过程、结局、总断，像有人当面讲给你听。应期换算成具体日子，到时候回来记一笔应没应。</p>
+                  <h3>读断语</h3>
+                  <p>断语分开局、过程、结局。应期换算为具体日期并注明吉凶，事后可回来记录应验与否。</p>
                   <div className="demo demo-dates">
                     <div><b>11月21日–23日</b><span className="tag ji">吉</span></div>
                     <div><b>11月28日</b><span className="tag xiong">凶</span></div>
@@ -289,16 +289,16 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
           <section className="why">
             <div className="wrap why-grid">
               <div>
-                <p className="kicker">为什么可以信</p>
-                <h2 className="sec">断语不是现场编的</h2>
-                <p className="sec-lead">很多算卦软件是你一问，机器当场拼一段话。问卦不这样做。每一种情形的断语都先写好、再审过，才会出现在你面前。</p>
+                <p className="kicker">断语的来历</p>
+                <h2 className="sec">先写定，后审定</h2>
+                <p className="sec-lead">每一种卦象情形的断语都在上线前写成并经审定。起卦时按盘调取，不临场生成。</p>
               </div>
               <div className="why-list">
-                <div className="why-item"><b>自研<small>易学大模型</small></b><div><h3>古籍做成数据集，训练我们自己的模型</h3><p>二十多部易学古籍，我们一本本人工整理成数据集，训练、微调出专门的易学大模型。它只按《梅花易数》的断法写，不是通用 AI 现场拼话。</p></div></div>
-                <div className="why-item"><b>两道审查<small>AI 先审，人工逐条审定</small></b><div><h3>一篇一篇审过才上线</h3><p>每篇先经 AI 查验取象、体用、旺衰、应期和引文，再由人一条一条读过，确认没有问题才放进问卦；有一处说不通就退回重写。</p></div></div>
-                <div className="why-item"><b>逐月<small>十二个月令分开写</small></b><div><h3>同一卦，月份不同，断语就不同</h3><p>每一问都按六十四卦、六个动爻、十二个月令，每一种情形对到一篇正文。春天的木和秋天的木不一样旺，我们按实际月令分开写。</p></div></div>
-                <div className="why-item"><b>到日子<small>应期换算成日期</small></b><div><h3>告诉你哪几天留意</h3><p>按你起卦那天往后推，写清楚是哪件事、是吉是凶。日期跟着起卦日走，过几天再看也不会变。</p></div></div>
-                <div className="why-item"><b>原文<small>古籍一字不改</small></b><div><h3>依据摆在旁边</h3><p>卦辞、爻辞、《梅花易数》的原句和白话释义分开标注。你可以看结论，也可以翻到依据自己对一遍。</p></div></div>
+                <div className="why-item"><b>自研模型<small>以古籍为本训练</small></b><div><h3>专用于易学的模型</h3><p>我们将二十余部易学典籍逐部人工校理，制成训练数据，在开源大模型的基础上训练、微调出专用于易学的模型。断法只依《梅花易数》。</p></div></div>
+                <div className="why-item"><b>两道审定<small>AI 校验 · 人工审读</small></b><div><h3>逐篇审定后收录</h3><p>每篇先由 AI 核对取象、体用、旺衰、应期与引文，再经人工逐篇审读，有一处不合即退回重写。</p></div></div>
+                <div className="why-item"><b>十二月令<small>逐月分写</small></b><div><h3>同卦异月，断语各别</h3><p>六十四卦、六爻、十二月令，每一种情形各有一篇。卦气随月令旺衰，轻重因之不同。</p></div></div>
+                <div className="why-item"><b>应期<small>推算到日</small></b><div><h3>应期落到具体日期</h3><p>自起卦之日推算，注明所应何事、或吉或凶。日期以起卦日为准，日后翻看不变。</p></div></div>
+                <div className="why-item"><b>原文<small>引文对照古籍</small></b><div><h3>依据可查</h3><p>卦辞、爻辞与《梅花易数》原文、白话释义分列，结论与依据可以对照。</p></div></div>
               </div>
             </div>
           </section>
@@ -306,8 +306,8 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
           <section className="cases-teaser" id="cases">
             <div className="wrap">
               <p className="kicker">古籍对照</p>
-              <h2 className="sec">邵康节当年怎么断，我们按同一套法子再推一遍</h2>
-              <p className="sec-lead">《梅花易数》里记着邵康节亲手断过的卦，和后来真实发生的事。我们把同一个卦象交给本馆的推演，看能不能走到同一个结论。</p>
+              <h2 className="sec">以书中古例回测断法</h2>
+              <p className="sec-lead">《梅花易数》载有邵康节断过的卦例及其应验。我们以同一卦象、同一断法重新推演，与原断对照。</p>
               <div className="cmp">
                 <div className="cmp-head">
                   <div className="figs">
@@ -337,7 +337,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
                 <div className="match"><b>● 推演与原断一致</b>　体受克而终得生：有伤，不重。</div>
               </div>
               <div className="more">
-                <span>还有牡丹占、少年有喜、今日动静，以及 <CaseTally /> 对的错的都在「关于我们」里。</span>
+                <span>牡丹占、少年有喜、今日动静等古例，以及 <CaseTally /> 的对照，见「关于我们」。</span>
                 <a className="btn ink" href="/about#ledger" onClick={go('about', 'ledger')}>看全部对照 →</a>
               </div>
             </div>
@@ -346,7 +346,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
           <section className="price">
             <div className="wrap">
               <p className="kicker">价格</p>
-              <h2 className="sec">先免费问，觉得准再说</h2>
+              <h2 className="sec">免费起卦，按需解锁</h2>
               <div className="ww-plans">
                 <div className="ww-plan"><h3>免费</h3><p className="p">$0</p><ul><li>每天一卦</li><li>看简断</li><li>问事录、卦册、藏经阁</li></ul></div>
                 <div className="ww-plan hl"><h3>会员</h3><p className="p">$9.99<small> / 月</small></p><ul><li>每天三卦</li><li>断语全文与应期日子</li><li>年付 $69.99</li></ul></div>
@@ -364,11 +364,11 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
               <div>
                 <p className="kicker">关于问卦</p>
                 <h1>
-                  把古籍里的断法，
+                  整理古籍断法，
                   <br />
-                  交到每个人手里。
+                  写成可查的断语。
                 </h1>
-                <p className="lead">找人断一卦，要等，要托人，还要碰运气遇到真懂的。我们把二十多部易学典籍一本本校过，把每一种卦象情形的断语先写好、再一篇篇审，让人在手机和电脑上就能读到有依据的断语。</p>
+                <p className="lead">易学断卦向来倚重师承与经验，好的断语难得，也难以核对。我们校理二十余部易学典籍，把断法落到每一种卦象情形，写成有出处、可复核的断语。</p>
               </div>
               <div className="company">
                 <BrandMark />
@@ -387,14 +387,14 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
 
           <section className="model-sec">
             <div className="wrap">
-              <p className="kicker">我们的底子</p>
+              <p className="kicker">易学模型</p>
               <h2 className="sec">自研易学大模型</h2>
               <div className="model">
-                <p className="model-lead">断语不是拿通用 AI 现场拼凑的。我们把二十多部易学古籍一本本人工整理成数据集，用它训练、微调出自己的易学大模型；模型写出的每一篇断语，先经 AI 审查，再由人一条一条审定，确认没有问题才交到你手里。</p>
+                <p className="model-lead">问卦的断语由我们自己训练的易学模型撰写。训练数据来自二十余部易学古籍，由我们逐部人工校理而成；模型在开源大模型的基础上训练、微调，专用于梅花易数的体用断法。每篇断语先经 AI 校验，再经人工逐篇审定，方才收录。</p>
                 <div className="model-points">
-                  <div><b>二十多部</b><span>易学古籍，人工做成训练数据集</span></div>
-                  <div><b>自研</b><span>专为易学训练、微调的大模型</span></div>
-                  <div><b>两道审查</b><span>先 AI 审查，再人工逐条审定</span></div>
+                  <div><b>二十余部</b><span>易学古籍，人工校理为训练数据</span></div>
+                  <div><b>自研</b><span>专为易学训练、微调的模型</span></div>
+                  <div><b>两道审定</b><span>AI 校验，人工逐篇审读</span></div>
                 </div>
               </div>
             </div>
@@ -403,13 +403,13 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
           <section className="pipe-sec">
             <div className="wrap">
               <p className="kicker">断语从哪里来</p>
-              <h2 className="sec">一篇断语上线前走过五步</h2>
+              <h2 className="sec">一篇断语的成稿过程</h2>
               <div className="pipe">
-                <div><small>一</small><h3>古籍做成数据集</h3><p>二十多部易学典籍，我们一本本人工校对、整理，亲手做成训练用的数据集。原文一字不改，订正都留出处。</p></div>
-                <div><small>二</small><h3>训练自研模型</h3><p>用这套数据集训练、微调出我们自己的易学大模型，断法只依《梅花易数》：体用生克、互变、月令旺衰。</p></div>
-                <div><small>三</small><h3>逐情形写断语</h3><p>每一问拆成卦、动爻、月令，共 4,608 种情形，由自研模型一篇一篇写出断语。</p></div>
-                <div><small>四</small><h3>AI 先审</h3><p>每篇先经 AI 逐项查验：取象、体用、旺衰、应期，引文是否与古籍原文一字不差。</p></div>
-                <div><small>五</small><h3>人工逐条审定</h3><p>再由人一条一条读过，确认没有问题才上线；有一处说不通就退回重写。</p></div>
+                <div><small>一</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对、整理，制成训练数据。原文不改，订正注明出处。</p></div>
+                <div><small>二</small><h3>训练模型</h3><p>以此训练、微调自研易学模型。断法依《梅花易数》：体用生克、互变、月令旺衰。</p></div>
+                <div><small>三</small><h3>逐情形撰写</h3><p>每一问按卦、动爻、月令分为 4,608 种情形，逐篇撰写。</p></div>
+                <div><small>四</small><h3>AI 校验</h3><p>逐项核对取象、体用、旺衰与应期，引文与古籍原文逐字比对。</p></div>
+                <div><small>五</small><h3>人工审定</h3><p>逐篇审读，确认无误方才收录；有一处不合即退回重写。</p></div>
               </div>
             </div>
           </section>
@@ -440,7 +440,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
             <div className="wrap">
               <p className="kicker">网上卦例对照</p>
               <h2 className="sec">同一盘：别人怎么断，本馆怎么断，后来怎样</h2>
-              <p className="sec-lead">我们从公开的论坛和博客收了一批梅花易数卦例，每一例都有起卦时间可以验算出本卦、动爻和月令，也有求测者自己说的结果。把同一盘交给本馆，取最新断语的结论和开头一段放在一起。对的、错的都放。</p>
+              <p className="sec-lead">我们从公开的论坛和博客收了一批梅花易数卦例，每一例都有起卦时间可以验算出本卦、动爻和月令，也有求测者自己说的结果。把同一盘交给本馆，取最新断语的结论和开头一段放在一起。断对与断错一并列出。</p>
               <OnlineCases />
               <div className="rules"><b>怎么算对错：</b>结果是原帖作者或求测者自述，常常只说了一半，所以我们看大方向：本馆断成、结果也成，断不成、结果也没成，或者结果只应验了一部分，都算断对；方向相反的算断错。每一例我们都读过本馆断语全文再定对错；断错的每一例都写了原因：是本馆断错，还是所问的事、原帖结果和本馆这一问对不上，或是结果由盘外的事决定。这些反馈我们没法逐一核实，样本也偏小，不是准确率。网上原断只摘一句，全文请点出处。有的例子问的是录取、找工作，本馆没有一模一样的问项，就按最接近的一问取断语，卡片上会注明。</div>
             </div>
@@ -451,7 +451,7 @@ export function WebWelcome({ page, onStart, onLogin, onNavigate }: Props) {
               <div><p className="kicker">分寸</p><h2 className="sec">卦理可以推得严谨，世事仍有变数</h2></div>
               <div>
                 <p>问卦给的是依循传统易学的解读，供你参考，不是对未来的保证。涉及健康、法律、钱财的事，请以实际情况和专业意见为准。遇到紧急情况，请拨打 911。</p>
-                <p className="gap">有问题或想告诉我们后来怎样了，写信到 <a href={MAIL}>support@wengualabs.com</a>，我们都会看。</p>
+                <p className="gap">如有疑问，或愿意告诉我们事后的结果，请来信 <a href={MAIL}>support@wengualabs.com</a>。</p>
                 <div className="ctas"><button type="button" className="btn gold" onClick={onStart}>开始问卦 →</button></div>
               </div>
             </div>

@@ -15,8 +15,8 @@ import type { ProductRepository } from '../knowledge/knowledge';
 /** Readings come from the server wherever accounts are configured. */
 export const serverReadings = () => accountsReady();
 
-/** Where /api/reading lives: the page's own site on the web, app.wengualabs.com from the iOS app. */
-const apiBase = () => (CLOUD.apiBase ? CLOUD.apiBase.replace(/\/$/, '') : native() ? 'https://app.wengualabs.com' : '');
+/** Where /api/reading lives: the page's own site on the web, wengualabs.com from the iOS app (2026-12-02; app.wengualabs.com answered before). */
+const apiBase = () => (CLOUD.apiBase ? CLOUD.apiBase.replace(/\/$/, '') : native() ? 'https://wengualabs.com' : '');
 
 export type ReadingAccess = 'full' | 'brief';
 export type FullReason = 'member' | 'unlock' | 'gift';

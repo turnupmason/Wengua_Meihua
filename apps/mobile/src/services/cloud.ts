@@ -15,7 +15,7 @@ export const CLOUD = {
   revenueCatIosKey: env.VITE_REVENUECAT_IOS_KEY ?? '',
   googleIosClientId: env.VITE_GOOGLE_IOS_CLIENT_ID ?? '',
   googleWebClientId: env.VITE_GOOGLE_WEB_CLIENT_ID ?? '',
-  /** Where the 断语 server is (default: this site on the web, https://app.wengualabs.com in the app). */
+  /** Where the 断语 server is (default: this site on the web, https://wengualabs.com in the app). */
   apiBase: env.VITE_API_BASE ?? '',
 };
 
