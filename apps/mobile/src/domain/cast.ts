@@ -111,6 +111,8 @@ export interface CastRecord {
   customInstant?: boolean;
   /** The reading as given (absent on records made before 2026-11-11). */
   snapshot?: ReadingSnapshot;
+  /** Brought back from the account (restoredCast): the server keeps what was asked, not how. */
+  restored?: boolean;
 }
 
 const BRANCH_SET = new Set([...'子丑寅卯辰巳午未申酉戌亥']);
@@ -353,3 +355,54 @@ export const recordKind = (r: Pick<CastRecord, 'questionId'>): 'catalog' | 'lega
 
 /** Only a cast given an approved 断语 counts toward today's readings. */
 export const chargesToday = (r: Pick<CastRecord, 'judgment' | 'questionId'>) => !!r.questionId && r.judgment?.state === 'ready';
+
+/** A cast as the server keeps it under the account (public.casts; see server/reading.ts). */
+export interface RemoteCast {
+  castId: string;
+  createdAt: string;
+  request: { q: string; ctx?: Record<string, string | number>; hex: number; line: number; month: string; date: string; method: string };
+}
+
+/**
+ * 问事录 from the account (2026-12-02): a cast kept on the server, made into a record on this
+ * device. The server keeps the question, the chart, the month, the day of casting and the kind of
+ * method, so the record asks for the same 断语 again (same cast id and request: the server finds it
+ * and charges nothing new). The 断语 itself is fetched when the record is opened. Null when the
+ * question is no longer cast (archived or read-only) or the request is not one this app made.
+ */
+export function restoredCast(library: Library, remote: RemoteCast, timeZone: string, calendarProvider: CalendarProvider = createCalendarProvider()): Readonly<CastRecord> | null {
+  const r = remote.request;
+  if (!r || !Number.isInteger(r.hex) || !Number.isInteger(r.line) || !BRANCH_SET.has(r.month) || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) return null;
+  const conditions = Object.fromEntries(Object.entries(r.ctx ?? {}).map(([k, v]) => [k, String(v)]));
+  const noon = new Date(`${r.date}T12:00:00`);
+  let calendar: CalendarResult;
+  try {
+    calendar = calendarProvider.resolve({ instant: noon, timeZone });
+  } catch {
+    return null;
+  }
+  let base: Readonly<CastRecord>;
+  try {
+    base = freezeCast(
+      library,
+      { method: 'manual', questionId: r.q, conditions, instant: noon, timeZone, manual: { primaryId: r.hex, movingLine: r.line, monthBranch: r.month, dayGanzhi: calendar.dayGanzhi } },
+      { castId: remote.castId, now: new Date(remote.createdAt) },
+    );
+  } catch {
+    return null;
+  }
+  const method: CastMethod = r.method === 'post-heaven' ? 'object-direction' : r.method === 'manual' ? 'manual' : 'classical-time';
+  return deepFreeze({
+    ...base,
+    method,
+    methodSources: ['从账号取回的记录'],
+    rawInputs: {},
+    calendar,
+    localWallClock: `${r.date}T12:00:00`,
+    utcOffsetMinutes: calendar.utcOffsetMinutes ?? null,
+    context: { monthBranch: r.month, dayGanzhi: calendar.dayGanzhi, voidBasis: null },
+    // Asked of the server when the record is opened (openSavedJudgment), like a cast whose 断语 came later.
+    judgment: { state: 'missing', season: seasonOf(r.month), reason: 'pending-authoring' },
+    restored: true,
+  } as CastRecord);
+}

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { getKnowledge, type Knowledge } from './knowledge/knowledge';
-import { chargesToday, completeJudgment, fillJudgment, freezeCast, judgmentInput, withJudgment, type CastRecord } from './domain/cast';
+import { chargesToday, completeJudgment, fillJudgment, freezeCast, judgmentInput, restoredCast, withJudgment, type CastRecord } from './domain/cast';
 import { remoteProduct, serverReadings } from './services/readings';
+import { accountCasts } from './services/historySync';
+import { accountsReady } from './services/cloud';
 import { judgmentFor, windowDates } from './domain/judgment';
 import { createFollowups, type Outcome, type TimingRef } from './domain/followup';
 import { createCollection, createDaily } from './domain/daily';
@@ -279,6 +281,33 @@ export function App() {
     }
     bumpFollow();
   }, [history, bumpFollow, productFor]);
+
+  // 问事录 from the account: after signing in (here or on another device), the casts kept under the
+  // account that this device does not have are brought back (services/historySync).
+  useEffect(() => {
+    if (!knowledge || !profile || !accountsReady()) return;
+    let alive = true;
+    void accountCasts()
+      .then((remote) => {
+        if (!alive) return;
+        const have = new Set(history.list().map((r) => r.castId));
+        const tz = deviceTimeZone();
+        let added = 0;
+        // Oldest first, so the newest ends up on top of 问事录.
+        for (const c of [...remote].reverse()) {
+          if (have.has(c.castId)) continue;
+          const rec = restoredCast(knowledge.library, c, tz);
+          if (!rec) continue;
+          history.save(rec as CastRecord);
+          added += 1;
+        }
+        if (added) bumpFollow();
+      })
+      .catch((e: unknown) => console.warn('history restore', e));
+    return () => {
+      alive = false;
+    };
+  }, [knowledge, profile?.id, history, bumpFollow]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Load bundled texts once; failures can be retried.
   useEffect(() => {
