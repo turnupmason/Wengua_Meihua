@@ -494,6 +494,11 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
           </nav>
           <span className="desk-me">
             {OPEN_BETA && <span className="desk-pill">{t.meBetaTitle} · {t.meBetaOn}</span>}
+            {onWeb() && (
+              <a className="desk-intro" href="/" onClick={goHomepage}>
+                {settings.lang === 'en' ? 'About Wengua' : '网站首页'}
+              </a>
+            )}
             <button
               type="button"
               onClick={() => {
