@@ -45,7 +45,7 @@
 | 49、50 | m25 | a31cb22618dc0ef91 | 完，通读 r26 改 42 篇，GATE PASSED，已推送 |
 | 51、52 | m26 | a8421f3e79f9c0fe5 | 完，通读 r25 改 82 篇，GATE PASSED，已推送 |
 | 53、54 | m27 | a8558b8842fd06754 | 完，通读 r27 改 45 篇，GATE PASSED，已推送 |
-| 55、56 | m28 | a3a37347079356801 | 完，GATE PASSED；通读 r30 a10bbb22bd5613d66 |
+| 55、56 | m28 | a3a37347079356801 | 完，通读 r30 改 44 篇，GATE PASSED，已推送 |
 | 57、58 | m29 | a41624eb7613a01d4 | 完，通读 r28 改 16 篇，GATE PASSED，已推送 |
 | 59、60 | m30 | a5649cda2995e4da1 | 完，通读 r31 改 28 篇，GATE PASSED，已推送 |
 | 61、62 | m31 | a77cf87d807cfff66 | 完，通读 r29 改 38 篇，GATE PASSED，已推送 |
