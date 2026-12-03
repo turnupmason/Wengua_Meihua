@@ -19,6 +19,7 @@ Wengua Labs 是母品牌，覆盖易学与各门术数（梅花易数、八字�
 | 文件 | 用在哪里 |
 | --- | --- |
 | `wengua-logo-horizontal-on-dark` / `-on-light` | 官网页头、名片、邮件签名、文件抬头 |
+| `wengua-logo-app-on-light` | 问卦 App 自己的横版（只有标志和「问卦」，宽 1200 px）：付款页、App 内页头等小位置 |
 | `wengua-logo-vertical-on-dark` / `-on-light` | 启动页、海报、社交媒体头图 |
 | `wengua-mark-gold` / `-ink` / `-cream` / `-black` / `-white` | 只放标志的地方：头像、角标、印章、水印 |
 | `wengua-app-icon-*` | App 图标、网页图标 |
