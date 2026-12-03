@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 36,
+  "wholeArticlesRead": 48,
   "authorshipScope": {
-    "currentReadback": "初六、六二、九三合计36篇。九三十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初六、六二、九三、六四合计48篇。六四十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 36,
+    "wholeArticlesRead": 48,
     "editor": "/root/guan_second",
-    "sourceSha256": "c323003c4f726c1f8b13a6469570e3126fdc87b53f22189e2bab7e4b6eeed728",
+    "sourceSha256": "96b2e5bc788f1dcd2e08f8fd3a02f4295e02dfc9b06b6b34638a485e98296597",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-039.json",
-    "scope": "九三新增十二篇独立核读。原24篇与对应逐篇指纹核对一致。"
+    "scope": "六四新增十二篇独立核读。原36篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -91,6 +91,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，互离生初末土只取一层"
+    },
+    {
+      "path": "sources/editorial/exam/hex-039.json",
+      "scope": "六四原断与中助、末耗两组日期"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04蹇.txt",
+      "scope": "50–53 行，往无应、来乘刚，马郑训连，当位实"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "274、276、278 行，诚实与下相合"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "64 行，连九三合力济蹇"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、796、798、804 行，旁制减生、旺衰及变用体生用"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，水制互离只取一层"
     }
   ],
   "findings": [
@@ -150,6 +174,25 @@
         "39/3/丑"
       ],
       "finding": "区分初艮、末坤分别克体，互上离只给初艮末坤各一层旁生；不因原坎制离倒推两土无生。删旧稿题面和假设能力，保留两类时间。"
+    },
+    {
+      "id": "hex-039-line-4-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "39/4/寅",
+        "39/4/卯",
+        "39/4/辰",
+        "39/4/巳",
+        "39/4/午",
+        "39/4/未",
+        "39/4/申",
+        "39/4/酉",
+        "39/4/戌",
+        "39/4/亥",
+        "39/4/子",
+        "39/4/丑"
+      ],
+      "finding": "原艮制两坎不回推离不受制；末兑与原艮的体生用独立，不能接中离来许成。保留两种日候和原判，去具体考试题面与评分暗示。"
     }
   ],
   "lineReviews": [
@@ -174,6 +217,14 @@
       "text": "蹇九三「往蹇，来反」，小象「内喜之也」。王弼以九三为内卦之主，进险而返得位；孔颖达加九三邻坎，下二阴归依。程颐以刚居正、上六阴柔无位不足为援解释来反，《本义》返就二阴得所安。",
       "image": "水山蹇九三动下艮，静上坎为原体；初下艮克坎，用互下坎相和，原坎制体互上离；变水地比，末下坤再克坎。互上离生先艮、后坤，各为一层；无木克土，无金生原坎。",
       "reading": "春原坎休，死艮死坤得相火旁生后有力克；夏原坎囚，初相艮末相坤来克重；秋相坎可和与制，休艮休坤得囚火生仍克；冬旺坎和、制均有力，前后囚土得死火所生而施克；四土原坎死，初末旺土重克。原判均过不了。春冬亥子从互坎参中和，夏秋四土四土日从变坤仅参末克。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 4,
+      "text": "蹇六四「往蹇，来连」，小象「当位实也」。王弼往无应、来乘刚，往来皆难；孔疏引马连亦难、郑以迟久释。程颐说退来与下同患之众相合，诚实为连合之实；朱熹落实与九三相连合力济蹇。",
+      "image": "水山蹇六四动上坎，静下艮为原体；原艮制初上坎与体互下坎。用互上离生艮，受初中两坎旁制，无木生离。变泽山咸，原艮生末上兑。局无直接克艮的卦。",
+      "reading": "春死艮制两休坎费，中相离受坎制而薄生，末囚兑耗轻；夏相艮制两囚坎较轻，中旺离受制后生减，末死兑耗轻；秋休艮制相水费，囚火受两坎制生薄，末旺兑耗重；冬囚土制旺水费，中死离生薄，末休兑耗轻；四土旺艮制死坎较轻，中休离受制生薄，末相兑耗实。春夏巳午从互上离仅参中助，秋冬四土申酉从变上兑仅参末耗；原判皆难。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -238,10 +289,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 4,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T12:54:24.783Z",
-  "sourceSha256": "c323003c4f726c1f8b13a6469570e3126fdc87b53f22189e2bab7e4b6eeed728",
+  "reviewedAt": "2026-12-03T13:23:28.376Z",
+  "sourceSha256": "96b2e5bc788f1dcd2e08f8fd3a02f4295e02dfc9b06b6b34638a485e98296597",
   "articleReviews": [
     {
       "key": "39/1/寅",
@@ -422,18 +493,78 @@
       "key": "39/3/丑",
       "articleSha256": "df7c398f6621176465e3e37c91e72cdbba4af3babe485eb304e23a9f6ba9fa8f",
       "finding": "丑四土日参末旺坤克死坎，开头另有旺艮来克；互中下坎同死和薄，原体制休离费，没由中和改末克。"
+    },
+    {
+      "key": "39/4/寅",
+      "articleSha256": "24f8ca9bc29bab5cba8fae6396bb401a10a2037ab36440ce842412f0a8f47b42",
+      "finding": "寅死土制两休水费力，离相受两坎制，薄生在中；末囚兑受死艮生耗微。王孔马郑不同训连，巳午参中。"
+    },
+    {
+      "key": "39/4/卯",
+      "articleSha256": "bab77722d9a8d8610de12b6d11dbf0575599555883e3b14a294e449fb1337892",
+      "finding": "卯程取与下同患合众，朱落九三相连，原土制两坎、离受坎制及尾兑耗不混，巳午参中火。"
+    },
+    {
+      "key": "39/4/辰",
+      "articleSha256": "ae0f0c319bd6d0f29e034115908a944b6062d0c0f21d6230461a8d5083cff479",
+      "finding": "辰旺艮制初中死水较轻，互离休受水制薄生；末相兑取旺土之气实耗。程说原位诚实相接。"
+    },
+    {
+      "key": "39/4/巳",
+      "articleSha256": "22a8c086c17a1690f0ebb736f3188e7809ccf343f08889b85651c4931f3d223d",
+      "finding": "巳相土制两囚水，旺离受水制后生有减，死兑于末仍取土生。朱解与九三合力，巳午只参中助。"
+    },
+    {
+      "key": "39/4/午",
+      "articleSha256": "b65f175e17e2a2e73e68148db87638f583623520d39116e4f640d77c1c319f1a",
+      "finding": "午王孔出入皆难，爻正而难非邪妄自召；中旺离受两水制，末死兑轻耗。日依用互上离。"
+    },
+    {
+      "key": "39/4/未",
+      "articleSha256": "a177e0b3561e2b06a9e7b57a5316aa919e665813e5625f524cce6156bb360e9d",
+      "finding": "未以申酉参末耗起，旺土制死水，中休离生扶受制，末相兑的耗实。程释实重诚。"
+    },
+    {
+      "key": "39/4/申",
+      "articleSha256": "d67dac4c46c267123abf06b80d60708e9335147d99c9a04439b9c19f0a038546",
+      "finding": "申早中两相坎由休艮制，互囚离受两坎制生薄，尾旺兑才是重耗；孔疏马郑两训分清。"
+    },
+    {
+      "key": "39/4/酉",
+      "articleSha256": "ae27c0df33c710b726e7eeac8306ae7ee0f7d082c724693c570c32e5d13e1d62",
+      "finding": "酉程朱连合实义分署，初中两相水由休土制，中离薄生，最后旺兑取艮气，申酉参尾。"
+    },
+    {
+      "key": "39/4/戌",
+      "articleSha256": "24eec5a7aa2c0ab4cb0a6efe84bf00de35ab797d97282e62702ce56bee10d19e",
+      "finding": "戌原艮旺制两死坎，休离有制而仍生，末相兑耗实。王注往无应、来乘刚，取尾兑。"
+    },
+    {
+      "key": "39/4/亥",
+      "articleSha256": "19d99b3c4779e1b206f4f0aa16dea14621915d386e54bbb7ba2b66456cd78217",
+      "finding": "亥初中两旺水耗原艮之制力，互离失时受制薄生，尾休兑受囚土生，申酉只参末耗。"
+    },
+    {
+      "key": "39/4/子",
+      "articleSha256": "0ddcab9559e62fba60b3a8fad4906331cfaa61531cad9dbb0bed958880751264",
+      "finding": "子两旺水与死离按各自施受，原艮制水不把火的受克回算解去。王孔知时处难，末兑休耗轻。"
+    },
+    {
+      "key": "39/4/丑",
+      "articleSha256": "f16d113783e04167326d4abb3d3a692fb01f89b4100d1d6f658cd0cdc58aaeec",
+      "finding": "丑原艮旺可制两死水，互离休受水制，末相兑耗实。朱连九三、程以诚实相交，申酉参尾。"
     }
   ],
   "checks": {
-    "scope": "水山蹇已发布36篇",
-    "chartComparisons": 972,
+    "scope": "水山蹇已发布48篇",
+    "chartComparisons": 1296,
     "chartMismatches": 0,
-    "dateCases": 72,
+    "dateCases": 96,
     "bodyHanRange": [
       451,
       482
     ],
-    "scenarioScanArticles": 36,
+    "scenarioScanArticles": 48,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
