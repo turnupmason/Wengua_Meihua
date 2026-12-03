@@ -80,7 +80,8 @@ export function App() {
   // Opening: title screen → (tap) walk in from the forecourt → home tray.
   const [intro, setIntro] = useState<'waiting' | 'gliding' | 'done'>('waiting');
   const [splash, setSplash] = useState<'shown' | 'leaving' | 'gone'>('shown');
-  const [splashMode, setSplashMode] = useState<'title' | 'login'>('title');
+  // 网页没有「轻触开卷」那一页（那是手机 App 的开篇，2026-12-03 用户）：没登录直接是登录，登录了直接进。
+  const [splashMode, setSplashMode] = useState<'title' | 'login'>(() => (onWeb() ? 'login' : 'title'));
   const [welcoming, setWelcoming] = useState(false);
   const signInPending = useRef(false);
   const [signInError, setSignInError] = useState<string | null>(null);
@@ -185,8 +186,11 @@ export function App() {
   const membership = useMemo(() => createMembership(), []);
   const [memberRev, setMemberRev] = useState(0);
   // Back from the web's Apple / Google sign-in: the session is there, the profile not yet.
+  // Also when a guest or device-only name is saved here (2026-12-03, the user's report): a visitor who
+  // entered as a guest and then signed in with Google kept the guest profile, so the page never saw the
+  // account, went back to the title, and asked for Google again and again.
   useEffect(() => {
-    if (profile) return;
+    if (signedIn) return;
     let live = true;
     void profileFromSession().then((p) => live && p && setProfile(p));
     return () => {
@@ -428,6 +432,7 @@ export function App() {
         ? rec.judgment?.state === 'missing' && rec.judgment.reason === 'daily-limit'
         : chargesToday(rec) && !membership.canCast();
       if (overLimit) {
+        tour.blocked();
         setMemberSheet({ reason: 'limit', castId: null });
         return null;
       }
@@ -665,6 +670,16 @@ export function App() {
     // nothing to do. The title already shows the courtyard; the hall comes up as the title fades.
     setIntro('done');
   };
+  // 网页：登录了就不停在开篇（Google、Apple 跳回来时也是），直接进问事。
+  useEffect(() => {
+    if (!onWeb() || splash !== 'shown') return;
+    if (signedIn) {
+      setSplash('gone');
+      setIntro('done');
+      setWelcoming(false);
+      signInPending.current = false;
+    } else if (splashMode === 'title') setSplashMode('login');
+  }, [signedIn, splash, splashMode]);
   // First visit: sign in (a 道号 or as a guest) before walking in.
   const onSplashEnter = () => (signedIn ? walkIn() : setSplashMode('login'));
   const onSignIn = (method: SignInMethod, name: string, email?: { email?: string; phone?: string; code: string }) => {
@@ -706,6 +721,11 @@ export function App() {
   // again skips the gate walk-in.
   const inHall = useRef(false);
   const backToTitle = () => {
+    // 网页的「返回」回官网首页，不回开篇。
+    if (onWeb()) {
+      window.dispatchEvent(new CustomEvent('wengua:home', { detail: null }));
+      return;
+    }
     inHall.current = true;
     setSplashMode('title');
     setSplash('shown');
@@ -934,8 +954,8 @@ export function App() {
                 symbolOf: (r: CastRecord) => knowledge?.library.getHexagram(r.stages.primary.id).symbol ?? '',
                 questionOf: (r: CastRecord) => (r.question ? shownQuestion(r.questionId, r.question, settings.lang) : r.stages.primary.name),
                 onOpenRecord: (r: CastRecord) => (openDetail(r.castId), placeStore.markFromMe()),
-                onRecords: () => (setPlace('records'), placeStore.markFromMe()),
-                onSaved: () => (setPlace('records'), placeStore.markFromMe()),
+                onRecords: () => (setPlace('records'), placeStore.markFromMe('all')),
+                onSaved: () => (setPlace('records'), placeStore.markFromMe('saved')),
                 onLibrary: () => (setPlace('library'), placeStore.markFromMe()),
                 onStudy: () => setStudy({ example: null }),
                 ...(onWeb() ? {} : { onIntro: () => setFirstRunOpen(true), onSite: (page: WelcomePage) => setAppWelcome(page) }),

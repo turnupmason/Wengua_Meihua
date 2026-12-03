@@ -4,6 +4,7 @@
  * （研习与校订、怎么用、关于我们），最后是设置。退出登录、删除账号收进「设置」（ui/SettingsPage），
  * 不再孤零零摆在页底。日间宣纸、夜间玄墨绿，样式在 me.css。
  */
+import { useLayoutEffect, useRef } from 'react';
 import type { Strings } from '../domain/i18n';
 import type { CastRecord } from '../domain/cast';
 import { BrandMark } from './BrandMark';
@@ -77,6 +78,12 @@ export function Row({ icon, label, note, onClick, tone }: { icon?: string; label
   );
 }
 
+/**
+ * Where 我的 was scrolled to when one of its pages was opened (问卦记录, 收藏, 卦册, 设置…): coming back
+ * shows the same place, not the top (2026-12-03, the user's report). Closing 我的 forgets it.
+ */
+let keptScroll: number | null = null;
+
 export function MeScreen({ t, lang, data, onClose, onSettings }: { t: Strings; lang: 'zh' | 'en'; data: MeData; onClose: () => void; onSettings: () => void }) {
   const { records, tally } = data;
   // How many 应期 the visitor has come back to answer. No 应验率: a rate from a handful of answers
@@ -84,11 +91,39 @@ export function MeScreen({ t, lang, data, onClose, onSettings }: { t: Strings; l
   const answered = tally.happened + tally.not + tally.unsure;
   const recent = records.slice(0, 3);
   const name = data.name || t.meGuest;
-  const swipe = useEdgeSwipeBack(onClose);
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (keptScroll != null && box.current) box.current.scrollTop = keptScroll;
+    keptScroll = null;
+  }, []);
+  /** Opens one of 我的's pages, remembering where 我的 was. */
+  const go =
+    <A extends unknown[]>(f?: (...a: A) => void) =>
+    (...a: A) => {
+      keptScroll = box.current?.scrollTop ?? null;
+      f?.(...a);
+    };
+  const close = () => {
+    keptScroll = null;
+    onClose();
+  };
+  const swipe = useEdgeSwipeBack(close);
+  data = {
+    ...data,
+    onOpenRecord: go(data.onOpenRecord),
+    onRecords: go(data.onRecords),
+    onSaved: go(data.onSaved),
+    onLibrary: go(data.onLibrary),
+    onStudy: data.onStudy && go(data.onStudy),
+    onIntro: data.onIntro && go(data.onIntro),
+    onSite: data.onSite && go(data.onSite),
+    member: data.member && { ...data.member, onOpen: go(data.member.onOpen) },
+  };
+  onSettings = go(onSettings);
   return (
-    <div className="mx mx-me" role="dialog" aria-modal="true" aria-label={t.meTitle} {...swipe}>
+    <div ref={box} className="mx mx-me" role="dialog" aria-modal="true" aria-label={t.meTitle} {...swipe}>
       <header className="mx-bar">
-        <button type="button" className="mx-icon" onClick={onClose} aria-label={t.back}>
+        <button type="button" className="mx-icon" onClick={close} aria-label={t.back}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" />
           </svg>

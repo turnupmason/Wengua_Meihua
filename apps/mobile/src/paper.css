@@ -517,6 +517,13 @@ body.paper .tab-bar button.is-on { color: var(--jin); font-weight: 500; }
 body.in-flow .tab-bar { display: none; }
 /* 问事各步是深绿整页：底部那条浅色渐变会在手机底部露出一道白条（2026-12-03 用户真机所见），这里不要。 */
 body.paper.in-flow .temple .temple-bottom { background: none; }
+/* 立问、确认整页是 position:fixed，却长在可滚动的首页面板里。iOS 会把这种 fixed 子元素裁在面板的框内，
+   面板下沿离屏底还有一截（留给底栏），于是底部露出一大条浅色纸底（2026-12-03 用户真机第二次所见）。
+   问事各步里面板铺满到屏底、自己不滚，底下的纸也换成深绿，裁不裁都不再露白。 */
+body.paper.in-flow .home-panel.v3,
+body.paper.in-flow .home-panel.v3.is-rising { bottom: 0; overflow: hidden; -webkit-overflow-scrolling: auto; }
+body.paper.in-flow .temple { background: #1c2320; }
+body.paper .flow-body { overscroll-behavior: contain; }
 
 /* 象: the 卦笺's head on dark green, the hexagrams in gold, the moving line and marks in a light cinnabar. */
 body.paper .jian-bar:not(.study-bar) { background: var(--lu); color: var(--ya); border-bottom: 1px solid var(--gold-rule); }

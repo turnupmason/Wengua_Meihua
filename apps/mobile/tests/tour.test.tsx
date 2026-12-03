@@ -87,4 +87,13 @@ describe('新手引导', () => {
     tour.reset();
     expect(tour.snapshot()).toEqual({ step: 0, done: false });
   });
+
+  it('a cast refused (today\'s free readings used up) ends the walk-through instead of asking again', () => {
+    tour.go(4);
+    tour.blocked();
+    expect(tour.snapshot().done).toBe(true);
+    tour.go(2);
+    tour.blocked();
+    expect(tour.snapshot()).toEqual({ step: 2, done: false });
+  });
 });

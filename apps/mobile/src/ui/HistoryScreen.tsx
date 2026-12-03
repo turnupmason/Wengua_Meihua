@@ -9,6 +9,7 @@ import { RecordDetail } from './RecordDetail';
 import '../records.css';
 import { isAsking, localDay, timingOf, type Followups } from '../domain/followup';
 import { CoachTip, coach } from './coach';
+import { placeStore } from './placeStore';
 import type { Strings } from '../domain/i18n';
 
 async function shareOrDownload(json: string) {
@@ -82,6 +83,9 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
   // Kept mounted in the hall: re-read when the visitor comes back to 问事录.
   useEffect(() => {
     if (!active) return;
+    // 我的 → 问卦记录 opens 全部, 我的 → 我的收藏 opens 收藏.
+    const want = placeStore.takeTab();
+    if (want) setOnlySaved(want === 'saved');
     // After the panel has slid in, so the slide itself never waits on reading storage.
     const id = window.setTimeout(refresh, 650);
     return () => window.clearTimeout(id);

@@ -68,6 +68,13 @@ export const tour = {
   cast: () => {
     if (!state.done && TOUR[state.step]?.id === 'cast') tour.next();
   },
+  /**
+   * The 起卦 step could not cast (today's free readings are used up, the membership sheet opens instead):
+   * the rest of the walk-through needs a cast, so it ends here rather than asking to cast again and again.
+   */
+  blocked: () => {
+    if (!state.done && TOUR[state.step]?.id === 'cast') tour.end();
+  },
   /** 重看新手引导 */
   reset: () => save({ step: 0, done: false }),
   active: () => !state.done,
