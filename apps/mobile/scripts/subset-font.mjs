@@ -49,6 +49,27 @@ for (const f of walk(authored).filter((x) => /hex-\d{3}\.json$/.test(x))) {
   for (const row of JSON.parse(text).rows ?? []) add(chars.heading, row.copy?.title);
 }
 
+// The monthly readings (逐月稿, 2026-12-02: what the app now shows) and the web pages' own texts.
+const editorial = join(repo, 'sources/editorial');
+for (const d of readdirSync(editorial)) {
+  const monthly = join(editorial, d, 'monthly');
+  try {
+    if (!statSync(monthly).isDirectory()) continue;
+  } catch {
+    continue;
+  }
+  for (const f of readdirSync(monthly).filter((x) => /^hex-\d{3}\.json$/.test(x))) {
+    const text = readFileSync(join(monthly, f), 'utf8');
+    add(chars.body, text);
+    for (const a of JSON.parse(text).articles ?? []) add(chars.heading, a.title);
+  }
+}
+for (const f of walk(join(repo, 'site/public')).filter((x) => x.endsWith('.html'))) {
+  const text = readFileSync(f, 'utf8');
+  add(chars.heading, text);
+  add(chars.body, text);
+}
+
 for (const [name, weight, set] of [['heading', '600SemiBold', chars.heading], ['body', '400Regular', chars.body]]) {
   const ttf = readFileSync(join(src, weight, `NotoSerifSC_${weight}.ttf`));
   const text = [...set].join('') + ascii;
