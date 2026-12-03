@@ -253,6 +253,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，互上巽制三土只各取一层、不逆推解土"
+    },
+    {
+      "path": "sources/editorial/exam/hex-012.json",
+      "scope": "九四原判及两组初耗、尾克取日"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02否.txt",
+      "scope": "41–44 行，命初六附福，象疏初六志意行"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "388、390 行，君命、威柄归上，九四行济否之志及同类附福"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "124 行，命天命，三阳同类得祉"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "495、553、682、688、792、796、798、804 行，体生用初耗与变用克体"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，乾制两巽只各论一层"
     }
   ],
   "lineReviews": [
@@ -290,7 +314,7 @@
       "movingLine": 4,
       "text": "有命无咎。畴离祉。",
       "image": "有命无咎，志行也。",
-      "reading": "王孔以九四命守正有应的初六得无咎，初六为畴，离通丽，初六受命而附祉。《象》之志行就初六守正应上说。朱熹以命为天命、畴为三阳之类，正文从王孔借题目明示的要求和卷上依要求所得之分。春借《巽》申命写同一种指定解法两见，冬借之卦《观》风行地上写编号与次序规定落实；秋以「大往小来」借写第一页时长与所得分之差。",
+      "reading": "春死土初生囚乾耗轻，中和薄，旺巽虽受制仍克；夏相坤初生死乾耗轻，中和有气，两休木受制克轻；秋休土生旺金初耗实，中末死巽旁受旺金制所克轻；冬两相巽受休金制仍克囚坤，头耗轻而和薄；四土旺坤先生相金有耗，中同旺和，囚巽受金制尾克轻。五候原判均难。秋二篇本乾申酉参初耗，余十变巽寅卯参末克。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "exam-012-line-4-metal-restrains-two-woods"
@@ -722,18 +746,37 @@
         "12/3/丑"
       ],
       "finding": "把相同名的中、末两个下艮按卦位分别写，受制后仍有生。删去早期拿乾气推测既有能力或实际援助的句子，保五候原判与尾助应期。王孔、程、朱不混写成考生掩短。"
+    },
+    {
+      "id": "hex-012-line-4-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "12/4/寅",
+        "12/4/卯",
+        "12/4/辰",
+        "12/4/巳",
+        "12/4/午",
+        "12/4/未",
+        "12/4/申",
+        "12/4/酉",
+        "12/4/戌",
+        "12/4/亥",
+        "12/4/子",
+        "12/4/丑"
+      ],
+      "finding": "校正共同判断中孔疏‘志行’主语，与程传九四奉君命济否分署。卦象上不把旺衰和阻力写成考生实际本领或已得支持，原判、应期据原稿。"
     }
   ],
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-selected-articles",
-    "wholeArticlesRead": 36,
+    "wholeArticlesRead": 48,
     "editor": "/root/guan_second",
-    "sourceSha256": "8262a4a10704205b0d6eb3d4a50a5477b0cabff5b7d908f7e84be983555dd763",
+    "sourceSha256": "07eaaa84d0739698782ee149b95e092692aab34f7acb09f3e7b635224da82c69",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json",
-    "scope": "天地否初六、六二、六三共36篇回修后独立核读。其余爻的新版回修及独立核读待续。"
+    "scope": "天地否初六、六二、六三、九四共48篇回修后独立核读。其余爻的新版回修及独立核读待续。"
   },
-  "reviewedAt": "2026-12-03T13:07:45.654Z",
-  "sourceSha256": "8262a4a10704205b0d6eb3d4a50a5477b0cabff5b7d908f7e84be983555dd763",
+  "reviewedAt": "2026-12-03T13:32:48.541Z",
+  "sourceSha256": "07eaaa84d0739698782ee149b95e092692aab34f7acb09f3e7b635224da82c69",
   "checks": {
     "scope": "天地否已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
@@ -1767,73 +1810,142 @@
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json"
+    },
+    {
+      "scope": "天地否六三十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "8262a4a10704205b0d6eb3d4a50a5477b0cabff5b7d908f7e84be983555dd763",
+      "previousSourceSha256": "99391039732f52fc61033a81f24a9789060bb43c7d01bbd9d97e4226335edd39",
+      "articleReviews": [
+        {
+          "key": "12/3/寅",
+          "articleSha256": "fa89632351b005298e06c573b97d94a874661372d46b1090b37a02d8f1b46811",
+          "finding": "寅原乾囚制旺巽费力，初坤、中艮、末艮受旺木制均薄生，王孔失位承上不作考生过错。四土末艮参助。"
+        },
+        {
+          "key": "12/3/卯",
+          "articleSha256": "1fbc4a76e9fab2fdc459261f47fedbf6440cfe8320981ee9a69567faea77b3e7",
+          "finding": "卯朱以阴居阳、伤善未发释包羞，小象指位。两处同名艮在中与末，囚乾受末薄生仍能成。"
+        },
+        {
+          "key": "12/3/辰",
+          "articleSha256": "e2398b470084af88920f1ecfae30f22aa5ca3ebd9de82fbfc33c206adc17b9a3",
+          "finding": "辰从四土日参末助起，旺土三处受弱巽制，乾相。程说所包邪滥，卦应则末有生可成。"
+        },
+        {
+          "key": "12/3/巳",
+          "articleSha256": "98c28284cd64de4d7dc7d842efaacab36e7800bc15ff918986102be7682ef5ea",
+          "finding": "巳夏乾死，三相土受休巽制仍给薄生，巳令火旺并非卦中有火。末下艮之生给失时的乾。"
+        },
+        {
+          "key": "12/3/午",
+          "articleSha256": "9497570165ec51167d55ab2ff150051e5e992f9173e91428793c26b264d70552",
+          "finding": "午朱说伤善之事未发，程说处否包畜邪滥，分别署注。三相土受制仍施生，尾艮日期只参末助。"
+        },
+        {
+          "key": "12/3/未",
+          "articleSha256": "7d6cd9fe84d7f920d734ccaf81474cfa289abea1844928bf33e22a1d9d086f75",
+          "finding": "未原乾相，初中末皆旺土受囚巽制，得生有减，仍无一处直接克体。程释象归处位不当。"
+        },
+        {
+          "key": "12/3/申",
+          "articleSha256": "cc60ac1e66f67666887d9c9662e40035ee2902c1fcb296200927114d34fa95a8",
+          "finding": "申先见旺乾制死巽，再看受休土之生，中下艮、变下艮不同一卦位。末艮四土日参尾助。"
+        },
+        {
+          "key": "12/3/酉",
+          "articleSha256": "43d4bc440c40f332ea116fd74ec741aabf74a5da06aa300328cee2cd293c19ca",
+          "finding": "酉旺乾制死巽轻，休末艮受制仍薄生。朱所说伤善已有其志而未发，王说群阴小道承上。"
+        },
+        {
+          "key": "12/3/戌",
+          "articleSha256": "f279a6e401a661cf00d00d7a365ee2018b74f053b9362d0b7462b8b3f2017f44",
+          "finding": "戌起王孔解包羞，三旺土有制，原乾相，制囚巽所费轻，末艮施生实际落在结果。四土参末。"
+        },
+        {
+          "key": "12/3/亥",
+          "articleSha256": "d07dc4cbfee47ecf423b253b5d0c6b27743a57bf53d4eb278b95f7ee66ce6de5",
+          "finding": "亥同在囚地的三土受相巽制而薄生，休乾制相木费力，末仍有生无直接克。孔朱注分别引。"
+        },
+        {
+          "key": "12/3/子",
+          "articleSha256": "29fb564f7d5cc6726549aad7a15abb7ddf11ad3f055a55d80e623511d6c96d81",
+          "finding": "子处冬休乾，中间制相巽费力，前二土与末变下艮各施薄生，按终应能缓成。程说包畜谋虑。"
+        },
+        {
+          "key": "12/3/丑",
+          "articleSha256": "2b066013375d2b68f5ca81d29b4210cec10dd18dd0fc248e61828716eb12f867",
+          "finding": "丑三土旺受弱巽制，各自施生有减。相乾制弱木，末非比和而是变艮来生乾，按本用互变分别计。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json"
     }
   ],
   "revisionReadback": {
-    "scope": "天地否六三十二个月，较早稿复查及全文改写。",
+    "scope": "天地否九四十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "8262a4a10704205b0d6eb3d4a50a5477b0cabff5b7d908f7e84be983555dd763",
-    "previousSourceSha256": "99391039732f52fc61033a81f24a9789060bb43c7d01bbd9d97e4226335edd39",
+    "sourceSha256": "07eaaa84d0739698782ee149b95e092692aab34f7acb09f3e7b635224da82c69",
+    "previousSourceSha256": "8262a4a10704205b0d6eb3d4a50a5477b0cabff5b7d908f7e84be983555dd763",
     "articleReviews": [
       {
-        "key": "12/3/寅",
-        "articleSha256": "fa89632351b005298e06c573b97d94a874661372d46b1090b37a02d8f1b46811",
-        "finding": "寅原乾囚制旺巽费力，初坤、中艮、末艮受旺木制均薄生，王孔失位承上不作考生过错。四土末艮参助。"
+        "key": "12/4/寅",
+        "articleSha256": "74a85caabf271b1c2f71e76e09c214c619aa7ac7aecb949b6887a310441adc57",
+        "finding": "寅从孔疏志行初六起，春坤艮死薄和，囚金初耗轻、两旺巽受乾制仍克，寅卯从变上巽。"
       },
       {
-        "key": "12/3/卯",
-        "articleSha256": "1fbc4a76e9fab2fdc459261f47fedbf6440cfe8320981ee9a69567faea77b3e7",
-        "finding": "卯朱以阴居阳、伤善未发释包羞，小象指位。两处同名艮在中与末，囚乾受末薄生仍能成。"
+        "key": "12/4/卯",
+        "articleSha256": "4200f318a331c7ad4b4524b93c5101d7500276c88a7aafcb50945c8e41f43fff",
+        "finding": "卯起中末各见旺木，初耗轻不抵后克。朱说命是天命、同类三阳得福，中艮同类只和。"
       },
       {
-        "key": "12/3/辰",
-        "articleSha256": "e2398b470084af88920f1ecfae30f22aa5ca3ebd9de82fbfc33c206adc17b9a3",
-        "finding": "辰从四土日参末助起，旺土三处受弱巽制，乾相。程说所包邪滥，卦应则末有生可成。"
+        "key": "12/4/辰",
+        "articleSha256": "7fd516b9e9f5dd064dab0457ddc9a515aebf49e01d254ab195a1a5f7823b5f77",
+        "finding": "辰以末巽木日开头，旺土具中和，初生相乾切实有耗，末囚木受制而克轻。程说九四奉君命而志行。"
       },
       {
-        "key": "12/3/巳",
-        "articleSha256": "98c28284cd64de4d7dc7d842efaacab36e7800bc15ff918986102be7682ef5ea",
-        "finding": "巳夏乾死，三相土受休巽制仍给薄生，巳令火旺并非卦中有火。末下艮之生给失时的乾。"
+        "key": "12/4/巳",
+        "articleSha256": "c8294f005c21db929977ba87df8c084d72ab1045f60c5e7d19c42adce972e89f",
+        "finding": "巳原坤相、乾死，初耗轻，中同相土可和，巽在休地受死金制而轻克，原土无火生。孔疏所志是初六。"
       },
       {
-        "key": "12/3/午",
-        "articleSha256": "9497570165ec51167d55ab2ff150051e5e992f9173e91428793c26b264d70552",
-        "finding": "午朱说伤善之事未发，程说处否包畜邪滥，分别署注。三相土受制仍施生，尾艮日期只参末助。"
+        "key": "12/4/午",
+        "articleSha256": "44f85a68612feddaf829941a8ae8a2c164c25b5271e83b37b2576b13dbd68db3",
+        "finding": "午以程传君命和归威于上居中，末巽休且受金制仍克相土，原坤无末生。寅卯只参末克。"
       },
       {
-        "key": "12/3/未",
-        "articleSha256": "7d6cd9fe84d7f920d734ccaf81474cfa289abea1844928bf33e22a1d9d086f75",
-        "finding": "未原乾相，初中末皆旺土受囚巽制，得生有减，仍无一处直接克体。程释象归处位不当。"
+        "key": "12/4/未",
+        "articleSha256": "9b0be3fd82f4d6afe262e3b9169b3b1e26c3b204f311211b95e01e7e588abdc1",
+        "finding": "未旺坤先耗于相乾，中艮同旺相和，两巽囚受制仍克轻。朱天命说，与孔程分别。"
       },
       {
-        "key": "12/3/申",
-        "articleSha256": "cc60ac1e66f67666887d9c9662e40035ee2902c1fcb296200927114d34fa95a8",
-        "finding": "申先见旺乾制死巽，再看受休土之生，中下艮、变下艮不同一卦位。末艮四土日参尾助。"
+        "key": "12/4/申",
+        "articleSha256": "4fbb123d251ea8252b40793342aaaa466ac4149f401027d34282539d74931f4b",
+        "finding": "申旺乾初受休坤之生，初耗最实，两死巽受旺金制，后阻轻。申酉日仅本用上乾初耗。"
       },
       {
-        "key": "12/3/酉",
-        "articleSha256": "43d4bc440c40f332ea116fd74ec741aabf74a5da06aa300328cee2cd293c19ca",
-        "finding": "酉旺乾制死巽轻，休末艮受制仍薄生。朱所说伤善已有其志而未发，王说群阴小道承上。"
+        "key": "12/4/酉",
+        "articleSha256": "3a67a02561adf0f69e43236056202201747b29776a51a872662f1f0ee0296c58",
+        "finding": "酉乾可制弱木，却在首处从休坤取生。孔疏畴匹初六、离丽附福、初六志得行，金日初耗。"
       },
       {
-        "key": "12/3/戌",
-        "articleSha256": "f279a6e401a661cf00d00d7a365ee2018b74f053b9362d0b7462b8b3f2017f44",
-        "finding": "戌起王孔解包羞，三旺土有制，原乾相，制囚巽所费轻，末艮施生实际落在结果。四土参末。"
+        "key": "12/4/戌",
+        "articleSha256": "1ad7d1db46eb113b8678415a34cc2983bff1d3a9d1c5b9068b141a077da648d2",
+        "finding": "戌坤艮皆旺，中和与直接受生分开，初相乾受生，末下坤仍被囚巽轻克。王孔初六受命守正。"
       },
       {
-        "key": "12/3/亥",
-        "articleSha256": "d07dc4cbfee47ecf423b253b5d0c6b27743a57bf53d4eb278b95f7ee66ce6de5",
-        "finding": "亥同在囚地的三土受相巽制而薄生，休乾制相木费力，末仍有生无直接克。孔朱注分别引。"
+        "key": "12/4/亥",
+        "articleSha256": "65652597abc07b7e45277039f3c074aa93d990093d7d3e2c0f651bb115cdbbb1",
+        "finding": "亥初生休乾有轻耗、中同囚土薄和、两相巽受制仍克。程志行在九四奉君命，孔在初六守正。"
       },
       {
-        "key": "12/3/子",
-        "articleSha256": "29fb564f7d5cc6726549aad7a15abb7ddf11ad3f055a55d80e623511d6c96d81",
-        "finding": "子处冬休乾，中间制相巽费力，前二土与末变下艮各施薄生，按终应能缓成。程说包畜谋虑。"
+        "key": "12/4/子",
+        "articleSha256": "74a64e6771528e5096b9ec382f06109818dce7704203067fefcd2ec7c530c5a0",
+        "finding": "子同一乾有受生和制木两面，不能将减克当作原坤得扶。朱取天命及同类阳爻，寅卯末巽。"
       },
       {
-        "key": "12/3/丑",
-        "articleSha256": "2b066013375d2b68f5ca81d29b4210cec10dd18dd0fc248e61828716eb12f867",
-        "finding": "丑三土旺受弱巽制，各自施生有减。相乾制弱木，末非比和而是变艮来生乾，按本用互变分别计。"
+        "key": "12/4/丑",
+        "articleSha256": "76591db4176196a1270ad428eeaf3c76443f0090e96529797b3747f3680d7d99",
+        "finding": "丑原坤旺先耗于相乾，中土同旺和实，两囚巽受旁制仍克轻，无火生坤。王、孔所命与志明确。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json"
@@ -2460,6 +2572,214 @@
           "天地否六三动，下坤变下艮，上乾仍为体，成天山遁。初本用下坤、中用互下艮、末变用下艮三处生乾。体互上巽为乾所制，又制三土，各按一层参生力减弱。盘中无火生土，也无卦直接克乾。",
           "原五候均能过，十二月同一取期角色 support/changed_use，四土日只参尾助。三处土分阶段，不能当作三次实际获助。春冬成迟；季土保留旺态，生力因受制有减。",
           "五候底稿有材料题、题干图表、公式化简、逐句找依据及卷面熟题等设定。月稿多已撤具体题目，仍普遍拿体卦旺衰实断已学本领或能发挥。爻义宜独立于全盘结论，去掉专业栏面向编辑的「依源断」等语。"
+        ]
+      }
+    },
+    {
+      "primaryId": 12,
+      "movingLine": 4,
+      "previousSourceSha256": "8262a4a10704205b0d6eb3d4a50a5477b0cabff5b7d908f7e84be983555dd763",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "12/4/寅",
+          "articleSha256": "73446597ae1f26cf09cd88be2e13ce2770d9c18864a24c3da33e64a2568dc24c",
+          "finding": "‘原有的根基’及‘已经付出’把春坤当成现场状态。整理初轻耗、互艮同死薄和及中末两旺巽受金制而仍克。"
+        },
+        {
+          "key": "12/4/卯",
+          "articleSha256": "dc2d940c8703713f8a2c57824e1482a02d07818b83a77f051ae99f11319fb485",
+          "finding": "‘自己的本领可守’无实据；‘志意得以施行’未分孔解是初六还是程解九四。正义孔疏释初六合位和志得行。"
+        },
+        {
+          "key": "12/4/辰",
+          "articleSha256": "22f36db762bb0454098299d00c67e611a39db6f3fbb5621eed6c2509f6a3aaf8",
+          "finding": "‘有力…经得起消耗’隐喻本人实际表现。保旺土能承轻克、相乾初耗实、中艮实和，四处无火生坤。"
+        },
+        {
+          "key": "12/4/巳",
+          "articleSha256": "d32a1cb4008c2fd4c1f7cd883e8851c9e2a963d053c5209907dce74d6225614a",
+          "finding": "‘能让原先所有的本事有所依凭’错用艮同土，爻释志行含混。巳令两休巽受死乾制后仍轻克，相坤初耗轻。"
+        },
+        {
+          "key": "12/4/午",
+          "articleSha256": "15ab680c36d799f072a4d5afedbd598758511596c58a47e5f5f7917cade185ec",
+          "finding": "‘艮能让你的本领继续用得上’推实际能力。前耗轻、同艮和有气、末巽克体仍在，四土不是取期。"
+        },
+        {
+          "key": "12/4/未",
+          "articleSha256": "62c919a6d33b5ab46b586ebbd941d58dff4988868c2c298c4b00087962219e2a",
+          "finding": "‘在你能使得出本领’式措辞换为旺坤与旺艮相和；旺土和相乾生耗俱实，尾巽囚，取木日末克。"
+        },
+        {
+          "key": "12/4/申",
+          "articleSha256": "5b4e8d2064b482f25ae439300c78e4f3de70fcb4bb56b463b990a502168d188a",
+          "finding": "‘你能够少受些牵制’及‘自己的实力’变具体承受；正释末弱巽与旺乾受生的初耗，取本用上乾金日。"
+        },
+        {
+          "key": "12/4/酉",
+          "articleSha256": "626f0385fc6e33b4711883aedde5635ab909cf3cf2b96a7f87da558afdc811f5",
+          "finding": "‘守住一点本领’与‘其志才行’无明确主语，改休坤生旺乾初耗、互下休艮同土、孔释初六志行。"
+        },
+        {
+          "key": "12/4/戌",
+          "articleSha256": "386e891adbf38d3dc075cc1b37361c1ea3cf6f07854c381e326ef3a3ebcf8707",
+          "finding": "‘原有的本领能有依托’‘两头的消耗和阻力’冒称具体表现；旺坤确有互助而无真生，末囚巽受乾制以后仍轻克。"
+        },
+        {
+          "key": "12/4/亥",
+          "articleSha256": "6f78a324587832a8e935488c065d644c681b14bd61a4a68610d7cc59f27cb227",
+          "finding": "‘仍然承受不起’写成个人实际能力，王孔‘所以志行’含混。厘清两相木受乾制、囚坤承尾克与孔、程主语。"
+        },
+        {
+          "key": "12/4/子",
+          "articleSha256": "cafc4cded2199bca538efc712ddd36855dac060892ff9001836aa56cea4501ef",
+          "finding": "‘原有的能力有可用之处’预估实际能力。保持初休乾受生、冬土囚、相木中末克、寅卯末阻。"
+        },
+        {
+          "key": "12/4/丑",
+          "articleSha256": "5c5781e73c2dee8b32926bf2327b9fd68f3ba97ef916103e4ff9dadb2da066f8",
+          "finding": "‘凭你的底子’把土旺当事实，程王混用了‘志行’。依旺土承受弱木克、初相乾受生的向外耗、无火生坤。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 4,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "13dbb48c83d2060a1720abca59e4a27da9dbc225",
+        "sourceSha256": "8262a4a10704205b0d6eb3d4a50a5477b0cabff5b7d908f7e84be983555dd763",
+        "articleReviews": [
+          {
+            "key": "12/4/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "73446597ae1f26cf09cd88be2e13ce2770d9c18864a24c3da33e64a2568dc24c",
+            "retain": "春坤死，囚乾受生初耗轻；中、末旺巽皆受乾制，无水生，仍克死坤。",
+            "problem": "原句「卦里真正要紧的转折，恰恰在你已经付出之后」。把初坤生乾说成已付出，末段「又回到同一处阻力」也容易混同用互上巽和变用上巽。",
+            "revision": "王注初志在君，孔疏明九四命初六，得福者为初；勿将初耗解释成肯付出。",
+            "timingToPreserve": "寅、卯日取变用上巽，只参末克。末巽旺，受乾制而无水生，原坤死，无生体。"
+          },
+          {
+            "key": "12/4/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "dc2d940c8703713f8a2c57824e1482a02d07818b83a77f051ae99f11319fb485",
+            "retain": "原坤和体互艮同死，只薄和；中、末旺巽受制仍有克。",
+            "problem": "原句「九四所应得人，志意得以施行」。承前直读似指九四之志。后文又把「自己的本领可守」当作已有能力。",
+            "revision": "据孔的象疏明确初六志意得行，九四之命因而无咎。",
+            "timingToPreserve": "寅、卯日取变用上巽，只参末克。末巽旺，受乾制而无水生，原坤死，无生体。"
+          },
+          {
+            "key": "12/4/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "22f36db762bb0454098299d00c67e611a39db6f3fbb5621eed6c2509f6a3aaf8",
+            "retain": "相乾受旺坤生，初有耗；中旺艮比和，两囚巽受乾制，克旺土轻。",
+            "problem": "原句「你能守住的本领也还在」。乾坤的月气无法证明实际本领尚在。首尾两段也重复讲「守得住」和「补不上」。",
+            "revision": "若署王孔，畴具体指初六，避免随后模糊成「同类得福」。",
+            "timingToPreserve": "寅、卯日取变用上巽，只参末克。末巽月令囚，又受乾制而无水生，克旺坤的分量较轻。"
+          },
+          {
+            "key": "12/4/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "d32a1cb4008c2fd4c1f7cd883e8851c9e2a963d053c5209907dce74d6225614a",
+            "retain": "初相坤生死乾耗轻，两休巽受乾制又无水生；无火生坤，末阻尚在。",
+            "problem": "原句「它也有力，能让你原先所有的本事有所依凭」。以相艮比和作既有能力的证明。把小象写成一道联系笼统成立，没讲清志行者。",
+            "revision": "分别说初六受命附福、九四命得无咎，若引孔释象须交代志属初六。",
+            "timingToPreserve": "寅、卯日取变用上巽，只参末克。末巽休，受乾制仍克相坤。"
+          },
+          {
+            "key": "12/4/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "15ab680c36d799f072a4d5afedbd598758511596c58a47e5f5f7917cade185ec",
+            "retain": "午相坤可承初轻耗，互下艮同气而无来生；休巽受制，末克轻。",
+            "problem": "原句「中间的艮同属土，能让你的本领继续用得上」。把比和写成继续发挥的保证；同段末又以巽克推断个人发挥受限。",
+            "revision": "区分爻位相应与五行比和，两者依据不同。",
+            "timingToPreserve": "寅、卯日取变用上巽，只参末克。末巽休，受乾制仍克相坤。"
+          },
+          {
+            "key": "12/4/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "62c919a6d33b5ab46b586ebbd941d58dff4988868c2c298c4b00087962219e2a",
+            "retain": "未月土旺、乾相，初施生；中旺艮比和，囚巽受制无水生。",
+            "problem": "原句「有底子的人遇上一点阻力，自然比力薄时好应付，未月的你便有这样的长处」。首句给考生预先判了底子，结尾再保证面对限制仍能稳定。",
+            "revision": "去「本该完整保留」等编稿话，补足王孔畴指初六的因果。",
+            "timingToPreserve": "寅、卯日取变用上巽，只参末克。末巽月令囚，又受乾制而无水生，克旺坤的分量较轻。"
+          },
+          {
+            "key": "12/4/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "5b4e8d2064b482f25ae439300c78e4f3de70fcb4bb56b463b990a502168d188a",
+            "retain": "秋休坤生旺乾，初耗为重；旺乾约束死巽，中末克轻。",
+            "problem": "原句「初六有它所受的好处，九四有它所行的志意」。置于王弼说之后，读者会误以为孔象疏也说九四的志得行。未明言程颐之志属九四。",
+            "revision": "可据王孔明确受命者与发命者；另引程则需同时点出九四奉君命。",
+            "timingToPreserve": "申、酉日取本用上乾，只参初耗。本乾旺，由休坤所生，起手泄重。"
+          },
+          {
+            "key": "12/4/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "626f0385fc6e33b4711883aedde5635ab909cf3cf2b96a7f87da558afdc811f5",
+            "retain": "旺乾起处受休土生，又制两死巽；初耗重，末阻轻。",
+            "problem": "原句「所命得人，其志才行」。上句主语九四，按孔疏应明说初六之志得行。中艮「能让你守住一点本领」另属推定。",
+            "revision": "九四解爻之命与酉月取本用乾有各自根据。",
+            "timingToPreserve": "申、酉日取本用上乾，只参初耗。本乾旺，由休坤所生，起手泄重。"
+          },
+          {
+            "key": "12/4/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "386e891adbf38d3dc075cc1b37361c1ea3cf6f07854c381e326ef3a3ebcf8707",
+            "retain": "旺坤生相乾，旺艮在中同气，末上囚巽受制克轻。",
+            "problem": "原句「把初六能得其福也明明白白写了出来」。爻辞写「畴」，由王注指为初六。简断「你的底子正在得时」亦混月态和真实能力。",
+            "revision": "区分初六为王注所指、附著得福为孔疏阐释，再落戌月盘断。",
+            "timingToPreserve": "寅、卯日取变用上巽，只参末克。末巽月令囚，又受乾制而无水生，克旺坤的分量较轻。"
+          },
+          {
+            "key": "12/4/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "6f78a324587832a8e935488c065d644c681b14bd61a4a68610d7cc59f27cb227",
+            "retain": "冬休乾受囚坤生；中、末巽木相而受制，克力减，囚坤承末克仍重。",
+            "problem": "原句「到最需要余力的时候，还是拿不出够用的一份」。推定考生在具体关口余力不够，结论前多次重述外压减轻但土弱。",
+            "revision": "写清「木受制」与「土难当」的不同主语，不能由此安排临场失力。",
+            "timingToPreserve": "寅、卯日取变用上巽，只参末克。末巽本态相，受乾制，仍克囚坤。"
+          },
+          {
+            "key": "12/4/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "cafc4cded2199bca538efc712ddd36855dac060892ff9001836aa56cea4501ef",
+            "retain": "囚坤初生休乾，中艮同囚，中、末巽本态相，均受乾制。",
+            "problem": "原句「两个巽木在冬月都有生长的势头」。应落实冬巽在相地，盘内无水另生木。「原有的能力有可用之处」没有个体事实依据。",
+            "revision": "可用孔疏初六守正而应于上解释小象，与末木取期各自落点。",
+            "timingToPreserve": "寅、卯日取变用上巽，只参末克。末巽本态相，受乾制，仍克囚坤。"
+          },
+          {
+            "key": "12/4/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "5c5781e73c2dee8b32926bf2327b9fd68f3ba97ef916103e4ff9dadb2da066f8",
+            "retain": "旺坤生相乾，旺艮中和，两囚巽受金制轻克旺土，全盘无生体。",
+            "problem": "原句「由有本领可守，到整场都能发挥完，还差一股实在的扶助」。给实际能力和发挥都下了定论；以「自己站得住」照见「志行」也混古义与卦气。",
+            "revision": "保留发命者九四、受命得福者初六的界限，不替考生安排谁给援助。",
+            "timingToPreserve": "寅、卯日取变用上巽，只参末克。末巽月令囚，又受乾制而无水生，克旺坤的分量较轻。"
+          }
+        ],
+        "classicalNotes": [
+          "《正义·否》41–44行。王注把畴具体解为初六，初志在君而处穷下。孔疏说初六守正不进，故九四有命命之；九四无咎，初六受命，附得福祉。孔疏解象明确是初六志意得行、守正而应于上。十二篇共用判断「王孔所说初六守正受命得福、九四志行」应校后半句。",
+          "《伊川易传》卷一388–390行。九四阳刚近君可济否，近君须防居功取忌，动必出于君命，威柄归上，四可无咎而得行济否之志，同类亦附其福。与王孔九四向初六下命的方向各有不同。",
+          "《周易本义》卷一124行。否过中有将济之意；九四阳居阴，不极其刚。「命」为天命，畴类三阳皆获福，不可把朱说列为王孔的初六或程说的君命。"
+        ],
+        "notes": [
+          "天地否九四动上乾成上巽，静下坤为原体，变风地观。初坤生乾而耗；体互下艮比和；用互上巽、变用上巽两处克坤。初乾制中、末巽，各照一层核克力，卦中无水来生两木、无火生坤。",
+          "五候均过不了。申酉月两篇以申酉日参本用旺乾受休坤生的初耗；其余十篇均以寅卯日参变用上巽对坤的末克。春木旺受金制后仍克死土，冬相木受制仍为囚土难当；夏与四土的末阻轻。",
+          "旧五候写限法题、举例题、前页小题占时、指定格式、列得分点。旧月稿多撤具体题型，仍把气势写成已有的个人本领、实际发挥或亲历的劳耗，并有「不入弱克特例」「依源断」等编辑口吻。"
         ]
       }
     }
