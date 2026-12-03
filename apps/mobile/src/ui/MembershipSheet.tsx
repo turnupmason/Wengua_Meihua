@@ -110,7 +110,7 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
     });
 
   return (
-    <div className="sheet-backdrop" onClick={onClose}>
+    <div className="sheet-backdrop member-backdrop" onClick={onClose}>
       <section className="sheet member-sheet" role="dialog" aria-label={t.memberTitle} onClick={(e) => e.stopPropagation()}>
         <header className="sheet-head">
           <div>

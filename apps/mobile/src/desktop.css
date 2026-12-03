@@ -71,8 +71,8 @@ body.paper.desktop .desk-col .flow-title { margin: 10px 0 24px; font: 400 26px/1
 .desk-fields button em { display: block; font: 10.5px var(--sans); font-style: normal; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 238, 228, 0.6); }
 .desk-fields button:hover b, .desk-fields button.is-on b { color: #c6b18b; }
 .desk-fields button.is-on::before { content: ''; position: absolute; left: -40px; top: 0; bottom: 0; width: 3px; background: #c6b18b; }
-.desk-back { margin-top: 24px; border: 0; background: none; cursor: pointer; font: 14px var(--sans); color: rgba(243, 238, 228, 0.66); }
-.desk-back:hover { color: #f3eee4; }
+body.desktop .desk-back { margin-top: 24px; border: 0; background: none; cursor: pointer; font: 14px var(--sans); color: rgba(243, 238, 228, 0.66); }
+body.desktop .desk-back:hover { color: #f3eee4; }
 .desk-caution { margin: -8px 0 18px; padding: 12px 14px; border-radius: 8px; background: #2a332e; font: 13px/1.6 var(--sans); color: rgba(243, 238, 228, 0.7); }
 .desk-entries { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
 .desk-entry {

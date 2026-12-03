@@ -1,53 +1,42 @@
 /**
- * 新手引导 (2026-11-14, third pass): an arrow takes the newcomer through the real screens, one step
- * at a time — the hall (方面 → 具体的事 → 起卦方法 → 起卦), then the stone (三卦, 体用, 卦名, 等级,
- * 断语). The rest of the screen dims, the thing in question is lit, and a black-and-gold card says
- * what it is. Steps that ask for a tap wait for it; the others have 上一步 / 下一步. Skippable; 设置 ·
- * 重看新手引导 starts it again. Kept on the device only.
+ * 新手引导（2026-12-03 第四版，用户真机试用后定）：以「求职录用」为例，一步一步带着做一次——
+ * 首页「开始问卦」→ 事业工作 → 求职录用 → 核对 → 起卦 → 卦笺上的三卦、体用、简断。一次只亮一处，
+ * 要点的那一步点了才往下走；只解释的那几步有「下一步」。说明卡贴在屏幕另一头，不挡住要点的地方。
+ * 可跳过；「设置 · 重看新手引导」从头再来。只记在本机。只在 iPhone App 里出现（网页有首页讲解）。
  */
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import type { Strings } from '../domain/i18n';
 
-export type TourStepId =
-  | 'domain' | 'entry' | 'chosen' | 'method' | 'cast'
-  | 'stone' | 'primary' | 'mutual' | 'changed' | 'role' | 'relation' | 'name' | 'grade' | 'verdict';
+export type TourStepId = 'start' | 'domain' | 'entry' | 'confirm' | 'cast' | 'guas' | 'tiyong' | 'brief';
 
 interface Step {
   id: TourStepId;
   /** What to light: every match of these selectors, as one box. */
   anchor: string[];
-  /** When the first anchor is not there (another drawer opened, say), light this instead. */
+  /** When the first anchor is not there (another field opened, say), light this instead. */
   fallback?: string;
-  /** A step done by tapping: it moves on when this selector appears (or the home tray goes). */
+  /** A step done by tapping: it moves on when this selector appears (or the test holds). */
   until?: string | (() => boolean);
-  /** Shown only once this is on screen (the stone steps wait for the reading). */
+  /** Shown only once this is on screen. */
   when?: string;
   /** The first step of a part: 上一步 does not go back across it. */
   starts?: boolean;
 }
 
-const band = (s: string) => [`.band-${s} .ptab-tablet`, `.band-${s} .ptab-line`, `.band-${s} .ptab-name`];
-
 export const TOUR: readonly Step[] = [
-  { id: 'domain', anchor: ['.home-panel [data-tour="career"]'], until: '.ask-sheet', starts: true },
-  { id: 'entry', anchor: ['.ask-sheet [data-tour="career.interview"]'], fallback: '.ask-sheet .subtype-grid', until: '.home-panel .chosen-question' },
-  { id: 'chosen', anchor: ['.home-panel .chosen-question'] },
-  { id: 'method', anchor: ['.home-panel .method-line'] },
-  // Moves on when a cast is made (tour.cast(), from the app), by either button.
-  { id: 'cast', anchor: ['.home-panel .enter-row'], until: () => false },
-  { id: 'stone', anchor: ['.painted-table .ptab-face'], when: '.view-judgment', starts: true },
-  { id: 'primary', anchor: band('primary'), when: '.view-judgment' },
-  { id: 'mutual', anchor: band('mutual'), when: '.view-judgment' },
-  { id: 'changed', anchor: band('changed'), when: '.view-judgment' },
-  { id: 'role', anchor: ['.painted-table .ptab-role'], when: '.view-judgment' },
-  { id: 'relation', anchor: ['.painted-table .ptab-relation'], when: '.view-judgment' },
-  { id: 'name', anchor: ['.band-primary .ptab-name'], when: '.view-judgment' },
-  { id: 'grade', anchor: ['.band-primary .ptab-grade', '.band-mutual .ptab-grade', '.band-changed .ptab-grade'], when: '.view-judgment' },
-  { id: 'verdict', anchor: ['.view-judgment'], when: '.view-judgment' },
+  { id: 'start', anchor: ['.dark-cta'], until: () => document.body.classList.contains('in-flow'), starts: true },
+  { id: 'domain', anchor: ['.flow-page [data-tour="career"]'], until: '.flow-page .fold-body' },
+  { id: 'entry', anchor: ['.flow-page [data-tour="career.interview"]'], fallback: '.flow-page .fold-body', until: '.flow-confirm' },
+  { id: 'confirm', anchor: ['.flow-confirm .chosen-question', '.flow-confirm .cast-row'], when: '.flow-confirm' },
+  // Moves on when a cast is made (tour.cast(), from the app).
+  { id: 'cast', anchor: ['.flow-confirm .enter-row'], until: () => false },
+  { id: 'guas', anchor: ['.jian-guas'], when: '.jian-page', starts: true },
+  { id: 'tiyong', anchor: ['.jian-tiyong'], when: '.jian-page' },
+  { id: 'brief', anchor: ['.jian-brief'], when: '.jian-page' },
 ];
 
-const KEY = 'wengua.tour.v1';
+const KEY = 'wengua.tour.v2';
 type State = { step: number; done: boolean };
 const listeners = new Set<() => void>();
 function load(): State {
@@ -160,28 +149,22 @@ export function Tour({ t }: { t: Strings }) {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const hole = { left: box.left - PAD, top: box.top - PAD, width: box.width + PAD * 2, height: box.height + PAD * 2 };
-  // The card goes where there is more room, the arrow between it and the lit thing.
-  const roomAbove = hole.top;
-  const roomBelow = vh - (hole.top + hole.height);
-  const below = roomBelow >= roomAbove;
-  const ARROW = 40;
-  const w = Math.min(344, vw - 24);
-  const left = Math.max(12, Math.min(vw - 12 - w, hole.left + hole.width / 2 - w / 2));
-  const top = below ? Math.min(vh - cardH - 12, hole.top + hole.height + ARROW + 4) : Math.max(12, hole.top - ARROW - 4 - cardH);
-  const ax = Math.max(left + 22, Math.min(left + w - 22, hole.left + hole.width / 2));
-  const ay = below ? hole.top + hole.height + 2 : hole.top - ARROW - 2;
+  // The card sits at the far end of the screen from what is lit, so it never covers what to tap next.
+  const atTop = hole.top + hole.height / 2 > vh / 2;
+  const w = Math.min(380, vw - 24);
+  const left = (vw - w) / 2;
+  const top = atTop ? 'calc(var(--safe-t) + 12px)' : undefined;
+  const bottom = atTop ? undefined : 'calc(var(--safe-b) + 14px)';
+  void cardH;
   const first = !!step.starts;
   const last = s.step === TOUR.length - 1;
   const n = TOUR.length;
   return createPortal(
-    <div className="tour-layer" role="dialog" aria-modal={!waits} aria-label={t.tourLabel}>
+    <div className={`tour-layer ${waits ? 'is-tap' : ''}`} role="dialog" aria-modal={!waits} aria-label={t.tourLabel}>
       {/* Steps that only explain hold the screen still; steps that ask for a tap leave it open. */}
       {!waits && <div className="tour-block" />}
       <div className="tour-hole" style={hole} />
-      <svg className={`tour-arrow ${below ? 'is-up' : 'is-down'}`} style={{ left: ax - 14, top: ay, height: ARROW }} viewBox="0 0 28 40" aria-hidden="true">
-        <path d="M14 38V6M4 15l10-11 10 11" />
-      </svg>
-      <section ref={card} className="tour-card" style={{ left, top, width: w }}>
+      <section ref={card} className="tour-card is-pinned" style={{ left, width: w, top, bottom }}>
         <p className="tour-count">
           {t.tourKicker} · {s.step + 1} / {n}
         </p>
@@ -192,7 +175,6 @@ export function Tour({ t }: { t: Strings }) {
             {t.tourSkip}
           </button>
           <span className="tour-nav">
-            {/* Back only between explanations (a tap step's earlier anchor may be covered now). */}
             {!first && !waits && !TOUR[s.step - 1]?.until && (
               <button type="button" className="tour-prev" onClick={() => tour.prev()}>
                 {t.introPrev}

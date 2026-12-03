@@ -13,7 +13,8 @@ import { questionById, questionWording, shownQuestion, type ResolvedQuestion } f
 import { createHistory } from './domain/history';
 import { createJournal } from './domain/journal';
 import { placeStore } from './ui/placeStore';
-import { CoachIntro, coach, useCoach } from './ui/coach';
+import { coach } from './ui/coach';
+import { FirstRun, firstRun } from './ui/FirstRun';
 import { Tour, tour } from './ui/Tour';
 import { ShakeCast } from './ui/ShakeCast';
 import { StudyPage, type StudyExample } from './ui/StudyPage';
@@ -124,10 +125,20 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signedIn, knowledge]);
   // 网页版 (2026-12-02, the user's direction): no beginner tips in the browser. The homepage already
-  // explains the steps, and the tips sat over the controls on a phone.
+  // explains the steps, and the tips sat over the controls on a phone. In the app (2026-12-03) the old
+  // five-page card and the scattered bubbles are retired too: the pages before login (ui/FirstRun)
+  // explain the app, and ui/Tour walks one example cast step by step.
   useEffect(() => {
-    if (onWeb()) coach.skipAll();
+    coach.skipAll();
   }, []);
+  // App 第一次打开、还没登录：先看几页介绍，再登录（2026-12-03 用户真机试用后定）。
+  const [firstRunOpen, setFirstRunOpen] = useState(() => {
+    if (onWeb() || firstRun.seen()) return false;
+    const p = loadProfile();
+    return !(p && (!accountsReady() || (p.method !== 'guest' && p.method !== 'local')));
+  });
+  // 「看完整介绍」与「我的 · 了解问卦」：官网首页与关于我们，在 App 里打开。
+  const [appWelcome, setAppWelcome] = useState<WelcomePage | null>(null);
   // The name in the app's top bar (web only) leads back to the homepage.
   useEffect(() => {
     const home = (e: Event) => {
@@ -208,8 +219,6 @@ export function App() {
   // 研习与校订; from a 卦笺 it works through that very cast.
   const [study, setStudy] = useState<{ example: StudyExample | null } | null>(null);
   // The five-page introduction comes first; the arrow tour waits for it.
-  const introPending = useCoach('intro');
-  const introSeen = !introPending;
 
   const setSettings = useCallback((s: Settings) => {
     setSettingsState(s);
@@ -704,8 +713,64 @@ export function App() {
   // (no cast open), so the title never covers a ritual.
   const splashLayer =
     splash !== 'gone' && knowledge ? (
-      <Splash t={t} progress={null} leaving={splash === 'leaving'} onEnter={onSplashEnter} onSwitch={onSwitchAccount} mode={splashMode} profile={profile} auth={auth} onSignIn={onSignIn} signInError={signInError} live={!PAPER && settings.quality !== '2d' && hasWebGL() && ritual.phase === 'idle'} welcoming={welcoming} />
+      <Splash t={t} progress={null} leaving={splash === 'leaving'} onEnter={onSplashEnter} onSwitch={onSwitchAccount} mode={splashMode} profile={profile} auth={auth} onSignIn={onSignIn} onAbout={() => setFirstRunOpen(true)} signInError={signInError} live={!PAPER && settings.quality !== '2d' && hasWebGL() && ritual.phase === 'idle'} welcoming={welcoming} />
     ) : null;
+
+  // 开头介绍与 App 内的官网页：盖在开篇和殿内之上（只在 App 里）。
+  const finishFirstRun = () => {
+    firstRun.done();
+    setFirstRunOpen(false);
+    if (!signedIn) {
+      setSplashMode('login');
+      setSplash('shown');
+    }
+  };
+  const appLayers = (
+    <>
+      {firstRunOpen && (
+        <FirstRun
+          signedIn={signedIn}
+          onDone={finishFirstRun}
+          onMore={() => {
+            firstRun.done();
+            setAppWelcome('welcome');
+          }}
+        />
+      )}
+      {appWelcome && (
+        <WebWelcome
+          page={appWelcome}
+          onClose={() => setAppWelcome(null)}
+          onNavigate={(page, anchor) => {
+            setAppWelcome(page);
+            window.setTimeout(() => {
+              const box = document.querySelector('.ww');
+              const target = anchor ? box?.querySelector(`#${anchor}`) : null;
+              if (target) target.scrollIntoView({ block: 'start' });
+              else if (box) box.scrollTop = 0;
+            }, 0);
+          }}
+          onStart={() => {
+            setAppWelcome(null);
+            if (firstRunOpen) finishFirstRun();
+          }}
+          onLogin={() => {
+            setAppWelcome(null);
+            if (firstRunOpen) finishFirstRun();
+          }}
+          onAsk={(questionId) => {
+            const q = questionById(questionId);
+            setAppWelcome(null);
+            if (firstRunOpen) finishFirstRun();
+            if (!q) return;
+            setForm({ ...form, questionId: q.question_id, conditions: {}, topicId: q.domain_id, domainId: q.classical_domain_id ?? form.domainId });
+            askOnArrival();
+            if (signedIn && splash !== 'gone') walkIn();
+          }}
+        />
+      )}
+    </>
+  );
 
   if (welcomePage) {
     const leaveWelcome = () => {
@@ -761,15 +826,19 @@ export function App() {
     );
   }
   if (!knowledge) {
-    return <Splash t={t} progress={loadState.done / Math.max(1, loadState.total)} error={loadState.error} leaving={false} onEnter={() => {}} onRetry={() => setLoadAttempt((n) => n + 1)} />;
+    return (
+      <>
+        <Splash t={t} progress={loadState.done / Math.max(1, loadState.total)} error={loadState.error} leaving={false} onEnter={() => {}} onRetry={() => setLoadAttempt((n) => n + 1)} />
+        {appLayers}
+      </>
+    );
   }
   switch (screen) {
     case 'temple':
       return (
         <>
         {splashLayer}
-        {/* The first time in the hall (title gone, no cast open): the five-page introduction. */}
-        {splash === 'gone' && ritual.phase === 'idle' && <CoachIntro t={t} />}
+        {appLayers}
         <Exit show={!!study && !!knowledge}>{study && knowledge && <StudyPage knowledge={knowledge} t={t} example={study.example} onClose={() => setStudy(null)} />}</Exit>
         {/* 完整仪式: the 签筒 before the 三清 (the hall stays behind it), then the slip that fell. */}
         <ShakeCast
@@ -802,8 +871,8 @@ export function App() {
           }}
           onHaptic={(ms) => haptic(settings.haptics, ms)}
         />
-        {/* After the five pages, the arrow takes a first visit through the hall and the stone. */}
-        {splash === 'gone' && introSeen && screen === 'temple' && <Tour t={t} />}
+        {/* 新手引导（只在 App 里）：以「求职录用」为例，跟着做一次起卦。 */}
+        {splash === 'gone' && !onWeb() && !firstRunOpen && screen === 'temple' && <Tour t={t} />}
         <TempleView
           knowledge={knowledge}
           record={record}
@@ -857,6 +926,7 @@ export function App() {
                 onSaved: () => setPlace('records'),
                 onLibrary: () => setPlace('library'),
                 onStudy: () => setStudy({ example: null }),
+                ...(onWeb() ? {} : { onIntro: () => setFirstRunOpen(true), onSite: () => setAppWelcome('welcome') }),
                 onSignIn: onSignOut,
                 onSignOut,
                 // Purchases open: the membership card, with its plans.
