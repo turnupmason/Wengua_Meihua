@@ -107,6 +107,26 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "494–495、553、688、792、798、804 行，体用本互变、月令、比和克体与求名"
+    },
+    {
+      "path": "sources/editorial/exam/hex-008.json",
+      "scope": "比六三五候原断，三类初中末土日"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02比.txt",
+      "scope": "41–42 行，四自外比、二为五贞、近不相得和远无应"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "268、270 行，六二中正，随时取义不同，伤所比失当"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "98 行，三阴柔不中正，承乘应皆阴，凶意可见"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "494–495、553、688、792、798、804 行，体用、月态、克体与终应"
     }
   ],
   "lineReviews": [
@@ -134,7 +154,7 @@
       "movingLine": 3,
       "text": "比之匪人。",
       "image": "比之匪人，不亦伤乎。",
-      "reading": "王注说二比五、四外比，六三近不相得而远无应；孔疏以所欲亲比皆非己亲释伤。应试取解法、原例与设问不相合，局中四处土克坎，无生体，依次分月读回。",
+      "reading": "王弼、孔颖达从六二应五、六四自外比、六三近不相得及远无正应释匪人，为所欲亲皆非其所亲，故小象伤之。程颐以六三不中正而失所比，求安吉反得悔吝，并明言六二本身中正，在六三的关系中随时取义各不同。朱熹由六三阴柔不中正、承乘应皆阴而有失其人的象，凶意无需另写凶字。问考试依当月卦气判断。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "bi-third-four-controls-strength"
@@ -531,18 +551,37 @@
         "8/2/丑"
       ],
       "finding": "水地比六二动下坤，上坎原体不动。本用下坤来克，互卦用互下坤与体互上艮亦各克原坎。变坎为水，末下坎与原坎比和。盘中无金生水，也无木制三土。春坎休，三土死，克轻而末两坎比和薄。夏坎囚，三土相，实克，末比和薄。秋坎相，三土休，克轻，末同相可照气实。冬坎旺，三土囚，克轻可承，末同旺最能稳收束。四土坎死，三土旺，初中克重，末同死比和薄。十二篇定为过不了。寅卯申酉四篇据中体互上艮取辰、戌、丑、未日，其余八篇据中用互下坤取相同四土日，均只参中段土克。实际考试和成绩日期依考方。"
+    },
+    {
+      "id": "hex-008-line-3-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "8/3/寅",
+        "8/3/卯",
+        "8/3/辰",
+        "8/3/巳",
+        "8/3/午",
+        "8/3/未",
+        "8/3/申",
+        "8/3/酉",
+        "8/3/戌",
+        "8/3/亥",
+        "8/3/子",
+        "8/3/丑"
+      ],
+      "finding": "水地比六三动下坤，取不动上坎为原体。本用下坤、用互下坤、体互上艮分别克坎，变水山蹇，末变用下艮进一步克坎。全卦无金生水，无木制土。春坎休，四土死，四克轻。夏坎囚，四土相，四克实。秋坎相，四土休，四克轻。冬坎旺，四土囚，四克轻而可承。四土月坎死、四土旺，先后克皆重，末艮仍实克。十二月定为过不了。巳午四土日随本用下坤参初克，申酉随用互下坤参中克，春冬与四土月共八篇随末变用下艮参末克。由原判留同一组日支，分清各时段。实际考试及成绩日期依考方。"
     }
   ],
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-selected-articles",
-    "wholeArticlesRead": 24,
+    "wholeArticlesRead": 36,
     "editor": "/root/guan_second",
-    "sourceSha256": "6b2a18d9aa01b9a672f30e4657c975636b8336c38819ca76b39da6f109f56ee0",
+    "sourceSha256": "483f2b27dedf22ecb1213d3816359e1ca619121168cb237e525df511a9d5a4ec",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-008.json",
-    "scope": "水地比初六、六二共24篇回修后独立核读。其余爻的新版回修及独立核读待续。"
+    "scope": "水地比初六、六二、六三共36篇回修后独立核读。其余爻的新版回修及独立核读待续。"
   },
-  "reviewedAt": "2026-12-03T04:41:29.070Z",
-  "sourceSha256": "6b2a18d9aa01b9a672f30e4657c975636b8336c38819ca76b39da6f109f56ee0",
+  "reviewedAt": "2026-12-03T04:55:14.801Z",
+  "sourceSha256": "483f2b27dedf22ecb1213d3816359e1ca619121168cb237e525df511a9d5a4ec",
   "checks": {
     "scope": "水地比已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
@@ -1516,73 +1555,142 @@
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-008.json"
+    },
+    {
+      "scope": "水地比六二十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "6b2a18d9aa01b9a672f30e4657c975636b8336c38819ca76b39da6f109f56ee0",
+      "previousSourceSha256": "36b674334d92ec3b38e3e3b5b6b82ac6b69e334e6bf6e818b80b19a03c5f4d82",
+      "articleReviews": [
+        {
+          "key": "8/2/寅",
+          "articleSha256": "fb8315578843123ca37cfdc0fc4dea691705227f09bb074d701b971212ac698e",
+          "finding": "寅：改作尾卦切入，三土在初中分别制水，休水比和只能稳尾。明确王注正应在外卦九五，小象所应之偶出自孔疏。依中体互上艮取四土日。"
+        },
+        {
+          "key": "8/2/卯",
+          "articleSha256": "3a93b6e36783dafbcd068610acc023b0d42162f9a88a28dc3ab9b8ccb35141ff",
+          "finding": "卯：以小象起笔，解释孔疏所应有定、不能使其余人都来，保留爻辞原句。前中轻克分位，尾休坎仅相和，中上艮土日。"
+        },
+        {
+          "key": "8/2/辰",
+          "articleSha256": "dd910c87ec1a50b5439d8bdab222a6c4822cb0e7c61805221ab864596489b949",
+          "finding": "辰：将原体旺衰落实为辰令上坎死，三土旺克，取中用互下坤土日。程传守己中正待应，末段着重卦内无木制旺土。"
+        },
+        {
+          "key": "8/2/巳",
+          "articleSha256": "193897d2cab2bf40752c2b7077d59f1746b8a77bb714fe71cad88d6000fabb26",
+          "finding": "巳：简断写清受克的是囚上坎，三相土施克。王注不能来它从孔疏释为不能尽致来亲附者，四土日取中互坤。"
+        },
+        {
+          "key": "8/2/午",
+          "articleSha256": "cec6d466434603a1b2e26d75406bfb30071a1f1a46d9e0e1be5c2b167a3f72c1",
+          "finding": "午：从囚水初见相土起笔，三处土克关系各说清，删复问有无金。末同水仍囚，按中互坤取四土日。"
+        },
+        {
+          "key": "8/2/未",
+          "articleSha256": "e4f21d7598e6557ee24fd66752c7b9e9633543dde6936372fc413b937ad8ed62",
+          "finding": "未：从同名坤分先后起笔取日，只按中用互。程传守中待在上者求贤，整盘旺土克死水，尾比和薄。"
+        },
+        {
+          "key": "8/2/申",
+          "articleSha256": "3b9317bcede28e6dde00dbd1761b36f989723f2f481b0b1fd0555b1a35f5b528",
+          "finding": "申：区分月令金定相水与卦中无金来生，上下相水同类只稳末。朱注得正不自失，体互上艮取四土日。"
+        },
+        {
+          "key": "8/2/酉",
+          "articleSha256": "8ca10a350f7a9fc9fa141a885c6dfcd4c55423fa824c403b5b334828b5bde72f",
+          "finding": "酉：两互土均休，体互上艮有中土来克，取期只参此处。尾下坎同相能稳，孔疏得应指九五，不移给考试。"
+        },
+        {
+          "key": "8/2/戌",
+          "articleSha256": "34d1c351fe119fcc9c54c2b37b324f17587b7e2fabdb117ee9d1b6ac4a6309bc",
+          "finding": "戌：据程传自内由己，择才用人在上，以身许国取决于己。三旺土克死水，取中用互下坤土日。"
+        },
+        {
+          "key": "8/2/亥",
+          "articleSha256": "457081d6cdf504cd492c986e1d7f666c7c8abaf8403183b82b9e2d8fc1e750c4",
+          "finding": "亥：从旺坎承弱克入手，互下坤与上艮均处中段，分清初本用地位。末旺坎比和有力，三处囚土轻克仍在。"
+        },
+        {
+          "key": "8/2/子",
+          "articleSha256": "018cf7744df27b70c3a91585205c567872351e8721bff90141d9136790e0d27a",
+          "finding": "子：原坎得令能承三处囚土，明确中坤取日的理由。王注所应在五和不能使他悉来各有一义，删两处重复。"
+        },
+        {
+          "key": "8/2/丑",
+          "articleSha256": "baffa6f10998637e329d467964a1dda27d11b51b059b09a721619afc8f8ea90c",
+          "finding": "丑：从中坤日期入，原体死而遇旺土。末处有下坎同死比和，朱注把占者如是的条件讲实，未添涉考试个人情形。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-008.json"
     }
   ],
   "revisionReadback": {
-    "scope": "水地比六二十二个月，较早稿复查及全文改写。",
+    "scope": "水地比六三十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "6b2a18d9aa01b9a672f30e4657c975636b8336c38819ca76b39da6f109f56ee0",
-    "previousSourceSha256": "36b674334d92ec3b38e3e3b5b6b82ac6b69e334e6bf6e818b80b19a03c5f4d82",
+    "sourceSha256": "483f2b27dedf22ecb1213d3816359e1ca619121168cb237e525df511a9d5a4ec",
+    "previousSourceSha256": "6b2a18d9aa01b9a672f30e4657c975636b8336c38819ca76b39da6f109f56ee0",
     "articleReviews": [
       {
-        "key": "8/2/寅",
-        "articleSha256": "fb8315578843123ca37cfdc0fc4dea691705227f09bb074d701b971212ac698e",
-        "finding": "寅：改作尾卦切入，三土在初中分别制水，休水比和只能稳尾。明确王注正应在外卦九五，小象所应之偶出自孔疏。依中体互上艮取四土日。"
+        "key": "8/3/寅",
+        "articleSha256": "f080d9e7fa9651a9a0e04b3619e8ecd3aa00004801745c94fbeee1cb3af2f627",
+        "finding": "寅：改由四处轻克而全程不得生入，王孔的二应五、四自外、远无应写实。下艮为末用，取四土日，以死艮对休坎论轻。"
       },
       {
-        "key": "8/2/卯",
-        "articleSha256": "3a93b6e36783dafbcd068610acc023b0d42162f9a88a28dc3ab9b8ccb35141ff",
-        "finding": "卯：以小象起笔，解释孔疏所应有定、不能使其余人都来，保留爻辞原句。前中轻克分位，尾休坎仅相和，中上艮土日。"
+        "key": "8/3/卯",
+        "articleSha256": "e2564f8d5f8ddf59561ff0cebc369d1b74b87ba1b07ef3119b19acfb0754121d",
+        "finding": "卯：由坤变艮不改土性入，四死土轻克虽多仍分别计。朱注阴柔不中正、承乘应皆阴，末艮四土日。"
       },
       {
-        "key": "8/2/辰",
-        "articleSha256": "dd910c87ec1a50b5439d8bdab222a6c4822cb0e7c61805221ab864596489b949",
-        "finding": "辰：将原体旺衰落实为辰令上坎死，三土旺克，取中用互下坤土日。程传守己中正待应，末段着重卦内无木制旺土。"
+        "key": "8/3/辰",
+        "articleSha256": "c96ca098f496a81c8b438b76a97db031d4ad2766ea76c8b42680f2c234e91fc2",
+        "finding": "辰：从末旺艮重克死坎落笔，前面三旺土按先后说。程自六三所比释二，不改六二本爻的中正，尾下艮应四土日。"
       },
       {
-        "key": "8/2/巳",
-        "articleSha256": "193897d2cab2bf40752c2b7077d59f1746b8a77bb714fe71cad88d6000fabb26",
-        "finding": "巳：简断写清受克的是囚上坎，三相土施克。王注不能来它从孔疏释为不能尽致来亲附者，四土日取中互坤。"
+        "key": "8/3/巳",
+        "articleSha256": "fcdb8f315cc807f1626284dd7742e9980b32fe04fcc2a004370317e91636d583",
+        "finding": "巳：本坤相土先克囚水，四土日从初取。后面下坤、上艮及变用下艮另施相土之克，写明王孔的近远。"
       },
       {
-        "key": "8/2/午",
-        "articleSha256": "cec6d466434603a1b2e26d75406bfb30071a1f1a46d9e0e1be5c2b167a3f72c1",
-        "finding": "午：从囚水初见相土起笔，三处土克关系各说清，删复问有无金。末同水仍囚，按中互坤取四土日。"
+        "key": "8/3/午",
+        "articleSha256": "e9fe3527de32a9bfed55f1ade0ce86bc3c4f72596225d7c357f226e7c0dcbb77",
+        "finding": "午：从小象的伤起句，程传说求安而失所亲，不写临场能力。初取本用下坤，互土与末下艮虽俱相，各属后段。"
       },
       {
-        "key": "8/2/未",
-        "articleSha256": "e4f21d7598e6557ee24fd66752c7b9e9633543dde6936372fc413b937ad8ed62",
-        "finding": "未：从同名坤分先后起笔取日，只按中用互。程传守中待在上者求贤，整盘旺土克死水，尾比和薄。"
+        "key": "8/3/未",
+        "articleSha256": "983830f463cdf9c0780cafe75acabb778b303af6a08077eabea1f0427a60f4fa",
+        "finding": "未：以取日的末艮为切入，讲旺土重克死水与末、中两个艮的分位。孔疏以所亲非其亲释伤，全篇不题设人事。"
       },
       {
-        "key": "8/2/申",
-        "articleSha256": "3b9317bcede28e6dde00dbd1761b36f989723f2f481b0b1fd0555b1a35f5b528",
-        "finding": "申：区分月令金定相水与卦中无金来生，上下相水同类只稳末。朱注得正不自失，体互上艮取四土日。"
+        "key": "8/3/申",
+        "articleSha256": "a0f8f14da2f82cf174bae880424a41a4447df7c61c62ac2fe9b7dab80345f5f6",
+        "finding": "申：中用互下坤休土克相坎，选中段四土日。初、中、末四土均休不加重，朱注之凶不改变月气。"
       },
       {
-        "key": "8/2/酉",
-        "articleSha256": "8ca10a350f7a9fc9fa141a885c6dfcd4c55423fa824c403b5b334828b5bde72f",
-        "finding": "酉：两互土均休，体互上艮有中土来克，取期只参此处。尾下坎同相能稳，孔疏得应指九五，不移给考试。"
+        "key": "8/3/酉",
+        "articleSha256": "4328678b47159bd6932a4165b867777bcf5ff895c0fdddb22cdd720d66a2e7d9",
+        "finding": "酉：酉金只定坎相，卦内无金生坎。明确二应五和四自外比，两个近爻的归处性质不同，四土日参中下坤。"
       },
       {
-        "key": "8/2/戌",
-        "articleSha256": "34d1c351fe119fcc9c54c2b37b324f17587b7e2fabdb117ee9d1b6ac4a6309bc",
-        "finding": "戌：据程传自内由己，择才用人在上，以身许国取决于己。三旺土克死水，取中用互下坤土日。"
+        "key": "8/3/戌",
+        "articleSha256": "7f7f3120c611cb3d68c426207f77d17a57729b530d3ea40603b9c6d9f71c645e",
+        "finding": "戌：坤换艮不改末土的克，前中三土旺、原坎死，尾旺艮照重取日。朱读六三不中正及承乘应皆阴。"
       },
       {
-        "key": "8/2/亥",
-        "articleSha256": "457081d6cdf504cd492c986e1d7f666c7c8abaf8403183b82b9e2d8fc1e750c4",
-        "finding": "亥：从旺坎承弱克入手，互下坤与上艮均处中段，分清初本用地位。末旺坎比和有力，三处囚土轻克仍在。"
+        "key": "8/3/亥",
+        "articleSha256": "0b2aaff1a7989d84a318acc86315e12eb1d38e1e710e47a0938a37d641e0c688",
+        "finding": "亥：亥坎旺能承几重囚土轻克，中上艮与末下艮不视为同一步，王孔所释无应不牵扯考场人物。末艮取四土日。"
       },
       {
-        "key": "8/2/子",
-        "articleSha256": "018cf7744df27b70c3a91585205c567872351e8721bff90141d9136790e0d27a",
-        "finding": "子：原坎得令能承三处囚土，明确中坤取日的理由。王注所应在五和不能使他悉来各有一义，删两处重复。"
+        "key": "8/3/子",
+        "articleSha256": "a5845359598ff8956ee33017fe04a628fe7533aca72e9ceb968700d32cc4b57b",
+        "finding": "子：撤去数值暗示，四囚土均轻，旺体可承不当相生。程传随时取义，六二本爻之中正不动，取末艮四土日。"
       },
       {
-        "key": "8/2/丑",
-        "articleSha256": "baffa6f10998637e329d467964a1dda27d11b51b059b09a721619afc8f8ea90c",
-        "finding": "丑：从中坤日期入，原体死而遇旺土。末处有下坎同死比和，朱注把占者如是的条件讲实，未添涉考试个人情形。"
+        "key": "8/3/丑",
+        "articleSha256": "f191246f27e7b5b9d2cada9def9c7f3de235b869e983c6db03079d3e7d3a2406",
+        "finding": "丑：前中已见三旺土，变下艮再重克死坎，末层应四土日，朱注无凶字而凶意可见，不给考生增添表现。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-008.json"
@@ -1980,6 +2088,204 @@
             "problem": "「让人惋惜」「两处同水能让原先会的仍用得出」给读者设心情和本领；题名、简断与正文都反复说末后才来、已经太迟。",
             "revision": "两坎俱死，比和是末处关系，非兆示实际成绩迟来。明确初、中旺土重克，日期取中下坤，勿讲抢回发挥。",
             "timingToPreserve": "control / use_mutual，辰戌丑未日，用互下坤旺土参中段重克。"
+          }
+        ]
+      }
+    },
+    {
+      "primaryId": 8,
+      "movingLine": 3,
+      "previousSourceSha256": "6b2a18d9aa01b9a672f30e4657c975636b8336c38819ca76b39da6f109f56ee0",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "8/3/寅",
+          "articleSha256": "eba2f54e0e041317809d9409853146f38912b40fdfccc789b34071c423ac8df2",
+          "finding": "整篇数次称已有把握、平日本领与本领尽展，属于给考生安上情形。保留春坎休、四土死克轻、末艮取日，复述前中末只需依段一次。王孔近远须明确二、四的归向。"
+        },
+        {
+          "key": "8/3/卯",
+          "articleSha256": "5047d7268d6a9dc5a57f46e2813485c09ad31f8dd4f8e19f8d07bd2afe7069e9",
+          "finding": "‘能用的本领大体可以用出去’和‘眼看一段过去’加了发挥、进程。保留变坤为艮仍克和四土不因多而单处变重，末日只参艮。孔疏的近与远可直讲。"
+        },
+        {
+          "key": "8/3/辰",
+          "articleSha256": "6acfe3ae3775a4720fcd86a7f28c85e8d1ea7fb0754970a80f209ddfeb7f5313",
+          "finding": "四段先后重复缺一份扶助、原有薄根基，均去掉考生状态。改从旺艮与原坎死的差距入手，分清三处在初中已来克与末下艮。王注二贞五、四在外亲五。"
+        },
+        {
+          "key": "8/3/巳",
+          "articleSha256": "30ad8f6d0ef84b76d1429648e8ed86969e973c7e1f2726da0321980159bcd6ce",
+          "finding": "原有工夫、本领若能尽展等无从在卦上确定。相土克囚坎的分量讲清，本用下坤取初处，保留无金无木和王孔经注。"
+        },
+        {
+          "key": "8/3/午",
+          "articleSha256": "ed4a7b51b72554a9859a531c97d87ac97a48959e41e3b097a351612377662cdc",
+          "finding": "‘平时会的尽数发挥’‘中间想找一份帮助’成为具体考生经历。改按初坤实克、中坤艮与末艮各照实取，经义可从小象的伤意说。"
+        },
+        {
+          "key": "8/3/未",
+          "articleSha256": "5bbbb941a1c7e47c105ec1fd3386cd7589d2701650087e68b93c0c2cfe90714c",
+          "finding": "三段回到收尾补回、临场所遇和能保住本领。用四旺土遇死水说明重处，末艮取日有自身所指。孔疏六三近远皆无所亲。"
+        },
+        {
+          "key": "8/3/申",
+          "articleSha256": "05978f7502753a6596ba2a2db1cd8477fd669047966adb7b57904438544ef11f",
+          "finding": "‘你有足以承担这些轻微约束的力量’将相水转换为已有实力。正文只辨相坎能受轻克，将取日中下坤和相同属土的初、末分开。"
+        },
+        {
+          "key": "8/3/酉",
+          "articleSha256": "6fdd3c463a92260d98f3a193fab7241b117ba1e9d4934047c4e34d8f93d39d16",
+          "finding": "‘旁边之爻各有其应’将六四外比写成有正应，另从王孔区分二应五与四外比。月令金定水相，盘无金来生，这一点可保留。"
+        },
+        {
+          "key": "8/3/戌",
+          "articleSha256": "1c1d131e763dc42bc4f4dae4ea336b76b7d1bf3ea52243d67878a35fd0f5c8ec",
+          "finding": "‘中间本来能做的一部分可以保住’给人物加能力。保留坤换艮不改土克和无木制土，理清问应期的末艮跟初坤的区分。"
+        },
+        {
+          "key": "8/3/亥",
+          "articleSha256": "d17ccc5db5684da996c82f86d3692084fe73ea25aba6f2d262f961af622e2bc5",
+          "finding": "‘冬令的旺水把平时会的用出来’全撤。旺坎能承囚土、末艮另来克，各依卦说。原文‘早先已经遇过的艮土’应标明一处互上、一处末下。"
+        },
+        {
+          "key": "8/3/子",
+          "articleSha256": "2bc79ff404a27a263ed34c093c24045417511126b65534e2392deccb52c864bb",
+          "finding": "‘每一处都能应付大半’‘原先学会的多数’编造具体幅度。其余类同的人物描写全部删，保留旺坎与四囚土、末参土日。"
+        },
+        {
+          "key": "8/3/丑",
+          "articleSha256": "d2ac1cb073dce6c9b03ab920f7197582a1b03a32791531cf0002b79ae1419632",
+          "finding": "‘开头已经难把所学充分用出来’与‘在有些地方依然能发挥’反复设考生本事。原坎死、末旺艮的实克照实重断，增加程朱或王孔原意的具体出处。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 3,
+        "stage": "已刊旧稿预读",
+        "reviewedCommit": "c798b8c955e0ae7cc500d278d5d660396eb9e4f6",
+        "sourceSha256": "6b2a18d9aa01b9a672f30e4657c975636b8336c38819ca76b39da6f109f56ee0",
+        "articleReviews": [
+          {
+            "key": "8/3/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "eba2f54e0e041317809d9409853146f38912b40fdfccc789b34071c423ac8df2",
+            "retain": "坎休，四土死，克轻而未断。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "题‘每一段都能应付一些’，简断‘一路都不太能将本领完全使出来’，正文又断‘平日有的那份本领只能靠自己发挥’，把轻克推成真实能力。",
+            "revision": "从王注四自外比、二为五贞说所亲失当，再说四处死土轻克。删‘前面少发挥的’。",
+            "timingToPreserve": "control / changed_use。变用死艮仍克休坎，取辰、戌、丑、未日参末段轻阻。"
+          },
+          {
+            "key": "8/3/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "5047d7268d6a9dc5a57f46e2813485c09ad31f8dd4f8e19f8d07bd2afe7069e9",
+            "retain": "休水承四处死土之轻克。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "起笔‘随后本来最需要有一点帮助’预设过程；第三、四段都说下坤变艮仍制水，末称‘能用的本领大体可以用出去’。",
+            "revision": "保留孔疏欲亲者非其亲与休坎、死土的量级。只交代一次初坤、末艮同土但节点不同。",
+            "timingToPreserve": "control / changed_use。变用死艮仍克休坎，取辰、戌、丑、未日参末段轻阻。"
+          },
+          {
+            "key": "8/3/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "6acfe3ae3775a4720fcd86a7f28c85e8d1ea7fb0754970a80f209ddfeb7f5313",
+            "retain": "坎死，初中末四土皆旺，末克重。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "首段‘仍是那份原来就不多的根基’直接替读者定基础。‘六三自身近远皆无所应’抹平王注近不相得、远无应。第二、四段重复收尾旺艮。",
+            "revision": "写明初下坤、中下坤及上艮、末下艮俱旺，原上坎死。疏中近是邻爻各有归向，远是无正应。",
+            "timingToPreserve": "control / changed_use。变用旺艮克死坎，取辰、戌、丑、未日参末段受制。"
+          },
+          {
+            "key": "8/3/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "30ad8f6d0ef84b76d1429648e8ed86969e973c7e1f2726da0321980159bcd6ce",
+            "retain": "坎囚，对四处相土，克力实。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "开头‘自己的本领能用出来几分’到第三段‘原有工夫仍可说有’，末段‘先有一些本领用不出来’一路预断。‘下坤土有夏火滋养’容易误成盘内火生。",
+            "revision": "夏令火旺土相，盘中无火卦；用互和变用也属土，但巳日候只参本用下坤。小象说所比可伤，不替读者指人。",
+            "timingToPreserve": "control / use。本用相坤克囚坎，取辰、戌、丑、未日参开始所受的限制。"
+          },
+          {
+            "key": "8/3/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "ed4a7b51b72554a9859a531c97d87ac97a48959e41e3b097a351612377662cdc",
+            "retain": "原水囚，四土相，初克即有力。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "简断‘一路都难将本领充分用出来’，结尾‘一开始就难把平时会的尽数发挥’无据。起笔把‘不相得’先套到本人和考试局面。",
+            "revision": "经疏先讲六三与二四和上六的关系，再独立评囚水承相土之克。从初下坤取日，不把考场开端写成事实。",
+            "timingToPreserve": "control / use。本用相坤克囚坎，取辰、戌、丑、未日参开始所受的限制。"
+          },
+          {
+            "key": "8/3/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "5bbbb941a1c7e47c105ec1fd3386cd7589d2701650087e68b93c0c2cfe90714c",
+            "retain": "体坎死，四旺土连续克原体。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "简断‘原本可用的本领尚在’，正文‘自己本来能做的那些事’‘开考时的吃力’‘原有的本领可以保住一些’，同一设定从头到尾。",
+            "revision": "旺土制死水，互上艮和末下艮同属土但不是同一节点，取后一处。程传以亲比求安吉却反得悔吝释小象，可另立一篇。",
+            "timingToPreserve": "control / changed_use。变用旺艮克死坎，取辰、戌、丑、未日参末段受制。"
+          },
+          {
+            "key": "8/3/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "05978f7502753a6596ba2a2db1cd8477fd669047966adb7b57904438544ef11f",
+            "retain": "相坎受四休土，克轻，无金生。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "题‘距离处处都能尽力还差一点’暗示分差。起笔‘这场有不少地方可以安心’、末段‘原来的本领……大体还保持得住’都无材料。",
+            "revision": "秋令原水相可承轻克，不确定读者的掌握程度。中段下坤与上艮均休，但土日只参用互下坤。",
+            "timingToPreserve": "control / use_mutual。用互休坤克相坎，取辰、戌、丑、未日参中段轻制。"
+          },
+          {
+            "key": "8/3/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "6fdd3c463a92260d98f3a193fab7241b117ba1e9d4934047c4e34d8f93d39d16",
+            "retain": "上坎相，四处土休，末艮亦只轻克。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "起笔‘宜先把你实在能承担的部分说足’和正文‘你原有所长的地方仍能派上用场’预设实力。‘旁边之爻各有其应’使六四也像有正应；王孔只说四自外比。",
+            "revision": "保留秋金得令使水相、盘内却无金生水的区别。王孔分二应五与四外比，三与上六无正应。",
+            "timingToPreserve": "control / use_mutual。用互休坤克相坎，取辰、戌、丑、未日参中段轻制。"
+          },
+          {
+            "key": "8/3/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "1c1d131e763dc42bc4f4dae4ea336b76b7d1bf3ea52243d67878a35fd0f5c8ec",
+            "retain": "死坎受四旺土，变用旺艮仍克。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "简断‘能发挥的地方从头就不多’，收尾‘中间本来能做的一部分可以保住’是两项无据发挥。问最缺什么的开头与末段均答无扶，拖长。",
+            "revision": "初下坤、中上下互土、末下艮四处旺克死坎。若据朱子，分别说六三阴柔不中正及承乘应皆阴，不把相邻者当作真人。",
+            "timingToPreserve": "control / changed_use。变用旺艮克死坎，取辰、戌、丑、未日参末段受制。"
+          },
+          {
+            "key": "8/3/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "d17ccc5db5684da996c82f86d3692084fe73ea25aba6f2d262f961af622e2bc5",
+            "retain": "坎旺，四土囚，体能承轻克。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "起笔‘实力够稳，是你本有的长处’、‘平日有根基的部分当然有力量发挥’将月令直接当考生事实。‘早先已经遇过的艮土’易抹去中上艮与末下艮之别。",
+            "revision": "旺水可承囚土，卦中无金；分别标明两个艮的上下位置，土日只取后一个。",
+            "timingToPreserve": "control / changed_use。变用囚艮克旺坎，取辰、戌、丑、未日参收束轻阻。"
+          },
+          {
+            "key": "8/3/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "2bc79ff404a27a263ed34c093c24045417511126b65534e2392deccb52c864bb",
+            "retain": "旺坎承囚土，四处方向相同。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "题‘本领够厚’，简断‘有相当扎实的把握’，末段‘每一处都能应付大半’‘原先学会的多数还能够发挥’，不仅预设本领还估比例。",
+            "revision": "旺体受弱克仅限卦上力道，保留中、末同为土克而无生，不从小象推出实际受伤、考生诚意或发挥比例。",
+            "timingToPreserve": "control / changed_use。变用囚艮克旺坎，取辰、戌、丑、未日参收束轻阻。"
+          },
+          {
+            "key": "8/3/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "d2ac1cb073dce6c9b03ab920f7197582a1b03a32791531cf0002b79ae1419632",
+            "retain": "体坎死，前中末旺土来克，末无扶。 本用下坤、中用互下坤与体互上艮、变用下艮皆克上坎，变水山蹇，整体有克无生，原判过不了。",
+            "problem": "起笔‘最希望的是已经付出的力量有一个可以安顿的地方’替读者说意愿。‘起初那份较薄的根基’和‘开头已经难把所学充分用出来’预设学力。",
+            "revision": "上坎不动，下坤变为下艮，成水山蹇。旺末艮对死坎之克单独取期；闭卷、笔试等故事不带回。",
+            "timingToPreserve": "control / changed_use。变用旺艮克死坎，取辰、戌、丑、未日参末段受制。"
           }
         ]
       }
