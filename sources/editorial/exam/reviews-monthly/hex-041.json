@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 24,
+  "wholeArticlesRead": 36,
   "authorshipScope": {
-    "currentReadback": "初九、九二合计24篇。九二十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初九、九二、六三合计36篇。六三十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 24,
+    "wholeArticlesRead": 36,
     "editor": "/root/guan_second",
-    "sourceSha256": "1bef36daab5dfa31dc464fef79b5f7f6857701a8fb89b0df8d56a22cc0ac172e",
+    "sourceSha256": "076470a0a1d93f96672b247b73c86b0dced80e604bbc3dda81e52efd0822973f",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-041.json",
-    "scope": "九二新增十二篇独立核读。原12篇与对应逐篇指纹核对一致。"
+    "scope": "六三新增十二篇独立核读。原24篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -67,6 +67,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，兑分别制两震、卦中无水生木，克以弱论"
+    },
+    {
+      "path": "sources/editorial/exam/hex-041.json",
+      "scope": "六三五候原判与两档取期"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04損.txt",
+      "scope": "50–53 行，王孔六三等三阴与上九、三疑"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "342、344、346 行，损益、两爻升降与两两相与"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "74 行，阳上阴下、两相专、三杂乱、当致一"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、655、682、688、792、796、798 行，体生用、受制之克轻、中段与事末"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，兑和乾直接制互下震，局无水生木"
     }
   ],
   "findings": [
@@ -107,6 +131,25 @@
         "41/2/丑"
       ],
       "finding": "王孔认为初已有刚损，九二若复进顺柔则下刚再削而无正，故以中为志使损益有节；孔疏以再损而成剥作说明，与本占变颐区别。程取守住刚中而不迎合柔六五才真正有益；朱取刚中自守，不改变所守就是益上。去原文所编考试试题。细分初耗与末克日期，木受制仍克。"
+    },
+    {
+      "id": "hex-041-line-3-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "41/3/寅",
+        "41/3/卯",
+        "41/3/辰",
+        "41/3/巳",
+        "41/3/午",
+        "41/3/未",
+        "41/3/申",
+        "41/3/酉",
+        "41/3/戌",
+        "41/3/亥",
+        "41/3/子",
+        "41/3/丑"
+      ],
+      "finding": "王注三阴并往，上失其友、内无其主；孔疏以六三应上九，若再带四五上九反疑作释。程取两画升降和初二相比、四五相比、三上相应的两两相与；朱取一阳上升、一阴下行而相与、三杂乱，说明占者当致一。六三爻辞不直接作考试判词，删底稿具体题目与行为，核准卦位及各月应期。"
     }
   ],
   "lineReviews": [
@@ -123,6 +166,14 @@
       "text": "损九二「利贞，征凶。弗损，益之」，小象「九二利贞，中以为志也」。",
       "image": "山泽损九二动在下兑，不动的上艮为原体，原艮生本用下兑而耗。互卦地雷复，体互上坤与原艮比和，用互下震克艮。九二变山雷颐，变用下震亦克原艮。两震均受初下兑从旁制，卦中没有水来生震，按受制的轻处取克；无离火生原艮。",
       "reading": "春艮死，生囚兑耗轻，死坤薄和，两旺震受制轻克；夏艮相，生死兑耗轻，同相坤实和，两休震受制轻克；秋艮休，生旺兑耗重，同休坤薄和，两死震受制克轻；冬艮囚，初休兑有耗，同囚坤薄和，两相震受制仍轻克而艮承受力少；四土艮旺，初相兑实耗，同旺坤实和，两囚震受制轻克。初耗、无生、末克相合，原判全难。秋两篇申酉日只参初耗，其余十篇寅卯只参末克。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 3,
+      "text": "损六三「三人行则损一人，一人行则得其友」。小象「一人行，三则疑也」。",
+      "image": "山泽损六三动下兑，静上艮为体。初艮生下兑而耗，互卦地雷复上坤与体比和，下震来克艮。下震受初兑、末乾旁制，卦中无水生震，实际克减轻。变山天大畜，下乾仍由上艮施生为末耗，内外无离火生原体。",
+      "reading": "春艮死，囚兑、囚乾首尾耗轻，同死坤薄和，旺震受两金制后轻克。夏艮相，两死金耗轻，同相坤实和，休震受制轻克。秋艮休，初兑与末乾俱旺，首尾耗重，同休坤薄和，死震轻克。冬艮囚，两休金前后各耗，同囚坤薄和，冬相震受制轻克。四土艮旺，同旺坤实和，两相金首尾耗实，囚震克轻。原判全难。春夏冬寅卯只参互下震中克，秋、四土申酉只参变下乾末耗。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -167,10 +218,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 3,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T16:28:00.124Z",
-  "sourceSha256": "1bef36daab5dfa31dc464fef79b5f7f6857701a8fb89b0df8d56a22cc0ac172e",
+  "reviewedAt": "2026-12-03T16:45:01.993Z",
+  "sourceSha256": "076470a0a1d93f96672b247b73c86b0dced80e604bbc3dda81e52efd0822973f",
   "articleReviews": [
     {
       "key": "41/1/寅",
@@ -291,18 +362,78 @@
       "key": "41/2/丑",
       "articleSha256": "ff348efb84b06f984833407eb6b579c9b12d4e39c5511183e1e092b43fcf6344",
       "finding": "丑旺艮初向相兑给生实耗，旺坤中助，末囚震受制克仍在，日期只参末克。"
+    },
+    {
+      "key": "41/3/寅",
+      "articleSha256": "0d7faa4d68e99db15192dcb7473aa72f8f44d1ff883ee8a7cbd954537d56f031",
+      "finding": "寅初囚兑、末囚乾生耗轻，旺震受两金制来克轻，同死坤薄和，寅卯只参中阻。"
+    },
+    {
+      "key": "41/3/卯",
+      "articleSha256": "a51f4e012d56f3c0248e55b730f7003512c0c055b25e580124a471bf14d3d625",
+      "finding": "卯从朱熹两相与取致一起笔，王孔三阴并往另说，卦无火生原艮，首尾均耗。"
+    },
+    {
+      "key": "41/3/辰",
+      "articleSha256": "ecbeba35c755d028dac51cd93a7f6d8b8320b402882a8f0a44278a522fc6ca02",
+      "finding": "辰旺艮、旺坤实和，初末相金受生有耗，程传二爻升降与三组相与分清。"
+    },
+    {
+      "key": "41/3/巳",
+      "articleSha256": "26de444528c03a2c0b16c12981bac5970db9c4ce623619143c4588c14b30a903",
+      "finding": "巳火旺是月气，不当盘里另有火生艮；两死金耗轻，木受制轻克，孔王分署。"
+    },
+    {
+      "key": "41/3/午",
+      "articleSha256": "eb90c5d02f87f4cdc8e501e39bf58f2da5c0615b5badb2451f67b2f5a902a0c5",
+      "finding": "午相坤与原艮同土实和，死乾兑受生各轻耗，程所指两两相与不作技术相应。"
+    },
+    {
+      "key": "41/3/未",
+      "articleSha256": "b817275eb6fe70317cd7ed56577e19973ea998ecb79321191a69fea838b2ef4d",
+      "finding": "未朱以两相与则专、占者当致一起笔，相金首尾所耗实，申酉只参末乾耗。"
+    },
+    {
+      "key": "41/3/申",
+      "articleSha256": "33ef20d88f49509fbc1dd2ec373d6c87974135b4e45e71a37298c9204fa5e224",
+      "finding": "申孔三阴并往反疑起笔，初旺兑与末旺乾耗都重，取日只因末乾为变用。"
+    },
+    {
+      "key": "41/3/酉",
+      "articleSha256": "7e8a3e39bed3fb1576e5775bce00cf99b4c2c4ac78f8d511e1adf58bf8ea6a3a",
+      "finding": "酉程释初九九二及六四六五相比，三上才相应；秋死震受两金制轻克。"
+    },
+    {
+      "key": "41/3/戌",
+      "articleSha256": "bdf2ca3d92175ac309ab6f6f5a12f77e152fbb894f1b38ba7be3b9a0f4de0a64",
+      "finding": "戌原艮与同坤皆旺实和，首末相金受生两耗仍在，无火生艮，申酉只参末耗。"
+    },
+    {
+      "key": "41/3/亥",
+      "articleSha256": "7bfc1238f3a0607b31a0180f6215bb7b3b94c3a6a4be990b7e0f6aca48753fe1",
+      "finding": "亥冬水旺只定时气，局无水生震也无火生土，两休金耗有，寅卯只参中克。"
+    },
+    {
+      "key": "41/3/子",
+      "articleSha256": "089804abbaf98f7809cfbcfcf9862f1bdbb0e2db78905229d9eadce3acf7441d",
+      "finding": "子将寅卯参中克与获知合格区分，弱坤相和不厚，变乾仍耗原艮，原判难。"
+    },
+    {
+      "key": "41/3/丑",
+      "articleSha256": "d5fe414786929c99ae085cd6f380cd11c064a1d19e3a644a3c3ee0311d7889d7",
+      "finding": "丑以程损有余益不足起笔，朱爻注和小象三疑分开，中坤照应末艮生乾。"
     }
   ],
   "checks": {
-    "scope": "山泽损已发布24篇",
-    "chartComparisons": 648,
+    "scope": "山泽损已发布36篇",
+    "chartComparisons": 972,
     "chartMismatches": 0,
-    "dateCases": 48,
+    "dateCases": 72,
     "bodyHanRange": [
       452,
       484
     ],
-    "scenarioScanArticles": 24,
+    "scenarioScanArticles": 36,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
