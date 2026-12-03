@@ -373,7 +373,7 @@ export function Places({ onPlace }: { onPlace?: (p: Place) => void }) {
   const LAMP = useMemo(() => ({ library: new THREE.Vector3(lib.pos[0] + 1.8, 2.6, lib.pos[2]), records: new THREE.Vector3(rec.pos[0] - 1.7, 2.5, rec.pos[2]) }), [lib, rec]);
   useFrame(() => {
     const p = sceneInsets.place;
-    if (lamp.current && p !== 'altar') lamp.current.position.copy(LAMP[p]);
+    if (lamp.current && (p === 'library' || p === 'records')) lamp.current.position.copy(LAMP[p]);
   });
   return (
     <group>

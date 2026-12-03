@@ -42,10 +42,14 @@ export interface DayFacts {
   lunarMonth: number; // 闰月为负
   lunarDay: number;
   lunarLabel: string;
+  /** 日历格里显示的农历：初一写月名，其余写日。 */
+  lunarDayLabel: string;
   jianchu: string;
   xiu: string;
   /** 次日为二分二至（四离）或四立（四绝）。 */
   siLiJue: string | null;
+  /** 当日交节气（如「冬至」），否则空。 */
+  jieqi: string;
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -71,9 +75,11 @@ export function dayFacts(date: string): DayFacts {
     lunarMonth: l.getMonth(),
     lunarDay: l.getDay(),
     lunarLabel: `${l.getMonth() < 0 ? '闰' : ''}${l.getMonthInChinese()}月${l.getDayInChinese()}`,
+    lunarDayLabel: l.getDay() === 1 ? `${l.getMonth() < 0 ? '闰' : ''}${l.getMonthInChinese()}月` : l.getDayInChinese(),
     jianchu: l.getZhiXing(),
     xiu: l.getXiu(),
     siLiJue,
+    jieqi: l.getJieQi(),
   };
 }
 
