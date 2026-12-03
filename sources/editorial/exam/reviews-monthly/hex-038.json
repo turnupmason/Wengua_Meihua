@@ -5,19 +5,19 @@
   "editor": "Codex",
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
-  "status": "partially-reviewed",
-  "wholeArticlesRead": 60,
+  "status": "author-readback-complete",
+  "wholeArticlesRead": 72,
   "authorshipScope": {
-    "currentReadback": "初九、九二、六三、九四、六五合计60篇。六五十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初九、九二、六三、九四、六五、上九合计72篇。上九十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 60,
+    "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "2fec80390ffd25b0cdf022831261073136ea7858d5f49bb1992be75f5be3bc31",
+    "sourceSha256": "6b76f74cbbc2b0024888219eea382a4a3c5e9a07c56ee439416607302cc232fa",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-038.json",
-    "scope": "六五新增十二篇独立核读。原48篇与对应逐篇指纹核对一致。"
+    "scope": "上九新增十二篇独立核读。原60篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -139,6 +139,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，坎制离只计一层"
+    },
+    {
+      "path": "sources/editorial/exam/hex-038.json",
+      "scope": "上九五候原判及中离克、互坎耗取期"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04睽.txt",
+      "scope": "51–54 行，张弧、释弓、遇雨阴阳和、群疑消散"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "250–252 行，上九错疑六三、睽极向合"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "58–60 行，以无为有、疑稍释与疑尽释"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、796、798、804 行，弱体重克、旺衰与有克无生"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，旁生旁克并见按原五态，不连算"
     }
   ],
   "findings": [
@@ -236,6 +260,25 @@
         "38/5/丑"
       ],
       "finding": "坎水制火与原兑去生坎分两条，不把缓克当直接给气。末金同类仅和，盘无土生兑，原判和两路应期准确保留，去题型、答题与成绩的虚设。"
+    },
+    {
+      "id": "hex-038-line-6-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "38/6/寅",
+        "38/6/卯",
+        "38/6/辰",
+        "38/6/巳",
+        "38/6/午",
+        "38/6/未",
+        "38/6/申",
+        "38/6/酉",
+        "38/6/戌",
+        "38/6/亥",
+        "38/6/子",
+        "38/6/丑"
+      ],
+      "finding": "坎制火和震生火只取单层，按本气计两离，不将水制火改成兑得生、不把兑制震再回算离弱。十二篇保留原判与应期，移除考题、评分与实际能力的虚设。"
     }
   ],
   "lineReviews": [
@@ -276,6 +319,14 @@
       "text": "睽六五「悔亡，厥宗噬肤，往何咎」，小象「往有庆也」。王弼处失位得应而悔亡，训噬肤为啮柔。孔疏宗主九二、以肤譬六三，去间而合五。程颐以诚任贤辅、其道深入释噬肤，朱熹以柔中与二易合说。",
       "image": "火泽睽六五动上离，静下兑为体。初上离、体互下离来克兑；用互上坎旁制两离，无木生火。原兑生互上坎为中耗。变天泽履，上乾同金和原兑，卦无土生体。",
       "reading": "春囚、夏死原金初中承克虽受水制，仍无直接生，末两金薄和。秋兑旺、两离囚、坎相耗实，末两金和有力。冬兑休、火死受制、坎旺耗重，末休乾薄和。四土兑乾相、两离休受制、坎死耗轻。十二篇保难，春夏秋四土巳午参中下离，冬亥子参中上坎耗。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 6,
+      "text": "睽上九「睽孤」，先疑而张弓，后疑释而解弓。王弼从极而通与阴阳和解雨，孔颖达释小象群疑亡。程颐从上九错疑正应六三说终能相合，朱熹区分疑稍释与疑尽释。",
+      "image": "火泽睽上九动上离，原体下兑静，互水火既济，变雷泽归妹。初上离、体互下离均克兑；原兑生互上坎，制变上震。旁卦坎制离、震生离并见，两离按原月态。无土生原兑。",
+      "reading": "春兑囚而遭两相火克，末旺震难制；夏兑死而遭旺火克，末休震亦难制；秋兑旺两离囚克轻，生相坎实耗，末制死木；冬兑休、两离死克轻，生旺坎重耗，末相震难制；四土相兑、两离休、坎死、震囚，克耗轻而末制有力。五候仍过不了。春夏四土巳午参中离，秋冬亥子参中坎耗。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -380,10 +431,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 6,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T11:38:50.784Z",
-  "sourceSha256": "2fec80390ffd25b0cdf022831261073136ea7858d5f49bb1992be75f5be3bc31",
+  "reviewedAt": "2026-12-03T11:58:22.528Z",
+  "sourceSha256": "6b76f74cbbc2b0024888219eea382a4a3c5e9a07c56ee439416607302cc232fa",
   "articleReviews": [
     {
       "key": "38/1/寅",
@@ -684,18 +755,78 @@
       "key": "38/5/丑",
       "articleSha256": "fff1af5167c017df59e7355be10c1a7bedc8d55d78c77940d341a676edab2f3b",
       "finding": "丑兑乾相、两离休、有死水制火，火克轻、生水耗轻、末实和。王注啮柔、孔以六三譬肤、朱柔中易合另述，巳午参中离。"
+    },
+    {
+      "key": "38/6/寅",
+      "articleSha256": "f9c638ac217e8c0e1712cbacdeb43d1fabb5fc633c050eab18996ffc7e9c627d",
+      "finding": "寅首起程传放弓与疑解，初中两相离克囚兑；休坎耗，末旺震难制。只从中离取巳午。"
+    },
+    {
+      "key": "38/6/卯",
+      "articleSha256": "c1045d4e3e78929e185529655f802f91e09327c9deeb9ec1100cc591ef66f96e",
+      "finding": "卯原兑无土生，初用与体互下离各克，兑另生休坎。依朱释泥豕、鬼车所见，末旺震难制。中离日参阻。"
+    },
+    {
+      "key": "38/6/辰",
+      "articleSha256": "a49341c8396fe9c223e43344fba40da526c3d7362d909a75132cda36812c9067",
+      "finding": "辰相兑能制囚震，开头和中间休火所克轻，中兑生死坎耗轻。程传是上九错疑六三，末可制仍无生体。巳午参中离。"
+    },
+    {
+      "key": "38/6/巳",
+      "articleSha256": "d9e69113dc2bc5cc2a7da1774712fc30dca15c4c6b305e798790fa187b6fdb73",
+      "finding": "巳夏金死，两离旺，初中重克；中耗轻，末震休而死金难制。王注的雨是阴阳和，不能与原兑生坎混算。"
+    },
+    {
+      "key": "38/6/午",
+      "articleSha256": "6d8aa122a9428ef3308b05e4ddb2969c67315cf03588d845d21c3bcb469a8724",
+      "finding": "午两旺火只在初中，末位换震，月令仍属夏，死兑难制休木。朱熹张弓与解弓分层。中火日参克。"
+    },
+    {
+      "key": "38/6/未",
+      "articleSha256": "92ecaa378e49f627185701340087734562491d2adebcaa62b11b07baa8ff5dbc",
+      "finding": "未两休离克轻，死坎中耗轻；相兑能制囚震。孔疏群疑消散有事理所指，卦内仍无土生金。巳午中离。"
+    },
+    {
+      "key": "38/6/申",
+      "articleSha256": "38011f532ecc99df9a414b46983f2d11dc72ea9d5b58eee38c7db74dc62f8bf8",
+      "finding": "申旺兑能制末死震，两离囚克轻而在，中旺兑生相水较耗。朱熹将疑归于上九，亥子只参中坎。"
+    },
+    {
+      "key": "38/6/酉",
+      "articleSha256": "08ed3ee8461eefbcb05603f5136ed38a9c6b9b2a8297287b21ee3a081a5fd76b",
+      "finding": "酉原兑旺、末震死，末可制；原金生相坎实耗，不作有生论。王孔遇雨与疑散不写成考试情节，亥子取中坎。"
+    },
+    {
+      "key": "38/6/戌",
+      "articleSha256": "adddc15bc2b242783b6b58cc116c5dd422fe019e0d247f00fc01977706f9983d",
+      "finding": "戌戌土旺只定原兑相，卦中实无土；两休离克轻、中坎耗轻、末囚震可制，巳午只看中段下离。"
+    },
+    {
+      "key": "38/6/亥",
+      "articleSha256": "98a825bad2f0ffbb45ab2c511e4d44fb9492196df494b96c0b89edc7631585f8",
+      "finding": "亥冬火死而克轻，休兑生旺坎是所取耗，中耗与轻克不互减。程说上九单方面起疑，末相震难制。"
+    },
+    {
+      "key": "38/6/子",
+      "articleSha256": "744767982c909f71de7a2e3f715983969bb67d6b9525d005e1035dd07c368ef0",
+      "finding": "子冬休兑与末相震制用难；旺坎真耗在中。朱说解弓疑稍释、遇雨才尽释，各自所指清楚。"
+    },
+    {
+      "key": "38/6/丑",
+      "articleSha256": "8513cb293ddd8c809574554be06674326c1844a276b0220c2c8491d4ce26dcc4",
+      "finding": "丑原兑相，休火初中轻克，死水中耗轻，末弱木受制。程说上九疑恶而后知误，巳午参中离，无土生兑。"
     }
   ],
   "checks": {
-    "scope": "火泽睽已发布60篇",
-    "chartComparisons": 1620,
+    "scope": "火泽睽已发布72篇",
+    "chartComparisons": 1944,
     "chartMismatches": 0,
-    "dateCases": 120,
+    "dateCases": 144,
     "bodyHanRange": [
       450,
       500
     ],
-    "scenarioScanArticles": 60,
+    "scenarioScanArticles": 72,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
