@@ -10,6 +10,8 @@ import type { Place } from '../scene/placeLayout';
 const listeners = new Set<() => void>();
 // Opened from 我的 (问卦记录, 收藏, 卦册): ← goes back to 我的, not to 首页 (2026-12-03, the user's report).
 let fromMe = false;
+// Which list 问事录 opens on when 我的 asked for one (问卦记录 → 全部, 我的收藏 → 收藏).
+let wantTab: 'all' | 'saved' | null = null;
 
 export const placeStore = {
   get: (): Place => sceneInsets.place,
@@ -20,8 +22,15 @@ export const placeStore = {
     listeners.forEach((l) => l());
   },
   /** The page just opened was opened from 我的. */
-  markFromMe() {
+  markFromMe(tab?: 'all' | 'saved') {
     fromMe = true;
+    if (tab) wantTab = tab;
+  },
+  /** The list 问事录 was asked to open on, once. */
+  takeTab(): 'all' | 'saved' | null {
+    const t = wantTab;
+    wantTab = null;
+    return t;
   },
   /** ← on 藏经阁 / 问事录: back to 我的 when it was opened from there, else to 首页. */
   back() {
