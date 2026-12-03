@@ -1,6 +1,6 @@
-# 考试逐月长稿：2556 篇预览
+# 考试逐月长稿：2568 篇预览
 
-更新日期为 2026-12-03（America/New_York）。本批回修风天小畜六四 12 篇。累计 2,556 篇，目标 4,608 篇，尚余 2,052 篇。新稿下一篇为地火明夷六四寅月。
+更新日期为 2026-12-03（America/New_York）。地火明夷六四新增 12 篇，累计 2,568 篇，目标 4,608 篇，尚余 2,040 篇。下一篇为地火明夷六五寅月。
 
 | 卦 | 已上传篇数 | 正文 | 核读与规则审计 |
 |---|---:|---|---|
@@ -39,7 +39,7 @@
 | 天山遁 | 72 | [打开全文](hex-033.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-033.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-033.json) |
 | 雷天大壮 | 72 | [打开全文](hex-034.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-034.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-034.json) |
 | 火地晋 | 72 | [打开全文](hex-035.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-035.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-035.json) |
-| 地火明夷 · 初九、六二、九三 | 36 | [打开全文](hex-036.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-036.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-036.json) |
+| 地火明夷 · 初九、六二、九三、六四 | 48 | [打开全文](hex-036.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-036.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-036.json) |
 
 
 
@@ -47,7 +47,7 @@
 
 ## 本批阅读入口
 
-- [地火明夷初九、六二、九三全文](hex-036.md)
+- [地火明夷初九、六二、九三、六四全文](hex-036.md)
 - [火地晋六爻全文](hex-035.md)
 - [雷天大壮六爻全文](hex-034.md)
 - [天山遁六爻全文](hex-033.md)
@@ -63,7 +63,7 @@
 
 ## 检查与阅读状态
 
-2,556 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、水天需 72 篇、天水讼 72 篇、地水师 72 篇、水地比 72 篇、风天小畜 48 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇、雷风恒 72 篇、天山遁 72 篇、雷天大壮 72 篇、火地晋 72 篇、地火明夷 36 篇有逐篇独立 AI 二读。已发布文稿共 69,012 项独立排盘比较、5,112 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
+2,568 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、水天需 72 篇、天水讼 72 篇、地水师 72 篇、水地比 72 篇、风天小畜 48 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇、雷风恒 72 篇、天山遁 72 篇、雷天大壮 72 篇、火地晋 72 篇、地火明夷 48 篇有逐篇独立 AI 二读。已发布文稿共 69,336 项独立排盘比较、5,136 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
 
 [逐月核查方法](../../review/MONTHLY_AUDIT_METHOD.md) · [机器核查记录](../../review/EXAM_MONTHLY_CHECKS.json) · [交付清单](manifest.json)
 
