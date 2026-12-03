@@ -4,7 +4,8 @@
  * 账号上，与 App 内购买共用：RevenueCat 用户就是 Supabase 账号，服务器照旧从 RevenueCat 的记录里数次数
  * （edge function claim-purchases），所以网页上买的会员在 App 里也有，反过来也一样。
  *
- * 只在浏览器里、配了 VITE_REVENUECAT_WEB_KEY（RevenueCat → Web Billing 的公开 key，rcb_ 开头）时启用。
+ * 只在浏览器里启用。公开 key 是 RevenueCat 里 Stripe 应用的 strp_…（内置在 services/cloud.ts，可用
+ * VITE_REVENUECAT_WEB_KEY 换成别的，Web Billing 的 rcb_… 也能用）。
  * Web Billing 里的商品 ID 要与 App Store 的相同（wengua.member.monthly 等，见 domain/membership PRODUCTS）。
  * iOS App 里不出现，App 内仍按 Apple 规定走 App 内购买。
  */
@@ -38,11 +39,14 @@ async function state(): Promise<ServerState> {
   return { plan: data?.plan ?? 'free', expiresAt: data?.expiresAt ?? null, credits: Number(data?.credits ?? 0), unlocked: Array.isArray(data?.unlocked) ? data.unlocked : [] };
 }
 
+/** A package's product (Stripe apps and Web Billing name the field differently across SDK versions). */
+const productOf = (p: Package) => p.webBillingProduct ?? p.rcBillingProduct;
+
 /** Every package on sale, by product id. */
 async function packages(purchases: Purchases): Promise<Map<string, Package>> {
   const offerings = await purchases.getOfferings();
   const out = new Map<string, Package>();
-  for (const o of Object.values(offerings.all)) for (const p of o.availablePackages) if (!out.has(p.webBillingProduct.identifier)) out.set(p.webBillingProduct.identifier, p);
+  for (const o of Object.values(offerings.all)) for (const p of o.availablePackages) if (productOf(p) && !out.has(productOf(p).identifier)) out.set(productOf(p).identifier, p);
   return out;
 }
 
@@ -71,7 +75,7 @@ export const webStore: PurchaseProvider = {
     try {
       const { purchases } = await ready();
       const all = await packages(purchases);
-      return Object.fromEntries((Object.keys(PRODUCTS) as ProductId[]).flatMap((id) => (all.get(id) ? [[id, all.get(id)!.webBillingProduct.price.formattedPrice]] : []))) as Partial<Record<ProductId, string>>;
+      return Object.fromEntries((Object.keys(PRODUCTS) as ProductId[]).flatMap((id) => (all.get(id) ? [[id, productOf(all.get(id)!).price.formattedPrice]] : []))) as Partial<Record<ProductId, string>>;
     } catch {
       return {};
     }
