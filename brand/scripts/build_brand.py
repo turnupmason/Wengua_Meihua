@@ -165,7 +165,7 @@ def app_lockup(color: str) -> str:
 def app_icon() -> str:
     """Square 1024, opaque (iOS rounds the corners itself)."""
     n = 1024
-    mh = n * 0.50
+    mh = n * 0.56  # 2026-12-03: up from 0.50 so the mark holds its own beside other home-screen icons
     s = mh / MARK_BOX[3]
     mw = MARK_BOX[2] * s
     grad = (f'<defs><radialGradient id="g" cx="50%" cy="46%" r="70%"><stop offset="0" stop-color="{INK_LIGHT}"/>'
