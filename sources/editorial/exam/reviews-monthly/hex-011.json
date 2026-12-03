@@ -242,6 +242,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，震制坤只作一层"
+    },
+    {
+      "path": "sources/editorial/exam/hex-011.json",
+      "scope": "上六原判和变用上艮四土日"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02泰.txt",
+      "scope": "50–53 行，泰极上下不交、城基譬喻、教命乱"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "370、372 行，民心离散、自近处告命虽正亦可羞吝"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "120 行，戒力争与可自守、告命治乱"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、796、798、804 行，旺衰、生体卦受旁克、末用生体"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，互上震制初坤及末艮，不连环回算"
     }
   ],
   "lineReviews": [
@@ -299,7 +323,7 @@
       "movingLine": 6,
       "text": "城复于隍，勿用师。自邑告命，贞吝。",
       "image": "城复于隍，其命乱也。",
-      "reading": "王孔从泰极上下不相承释城隍、命乱。程颐谓告命始于亲近，处正于将否之时亦有可羞吝。借写题面条件改变后止错、就近修正，已答之分仍据卷面。",
+      "reading": "春囚乾见两死土受旺震制，初末薄生；夏死乾得两相土，休震制而生存；秋乾兑旺中和足，两休土受死震制仍薄生；冬休乾制相震较费力，两囚土受制仍能略生；四土乾兑相，旺土受囚木制后仍有足够生扶。全卦无直接克体，末艮生体，保原判能过。十二月四土日同从变用上艮，仅参末助。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "exam-011-line-6-two-sources-restrained"
@@ -749,18 +773,37 @@
         "11/5/丑"
       ],
       "finding": "分初坤生原乾与后来原乾生上坎；原乾制震和震制坤分别看。末坎若论水生互木，只一层相对关系，不再连计为初坤更受制。删原文对考生已有本领、发挥和成绩的预设，保原应期。"
+    },
+    {
+      "id": "hex-011-line-6-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "11/6/寅",
+        "11/6/卯",
+        "11/6/辰",
+        "11/6/巳",
+        "11/6/午",
+        "11/6/未",
+        "11/6/申",
+        "11/6/酉",
+        "11/6/戌",
+        "11/6/亥",
+        "11/6/子",
+        "11/6/丑"
+      ],
+      "finding": "爻辞的泰极将否是经义，实际变为山天大畜。原月稿将卦气当考生实际能力、答题表现及已获得外援的内容删除，按静卦为体、互中相和和木制两土分别释读，保留五候原判与末助应期。"
     }
   ],
   "independentReview": {
-    "status": "ai-independent-second-read-complete-for-selected-articles",
-    "wholeArticlesRead": 60,
+    "status": "ai-independent-second-read-complete",
+    "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "7d2f2aa1254186882c1edcab781aefc71af22ee77889044003d96a719d6dd6d2",
+    "sourceSha256": "9a3d40d2bd14598d082eb02340d71d91cf60dae1cfc1e8d938ed861fa3ceaddc",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-011.json",
-    "scope": "地天泰初九、九二、九三、六四、六五共60篇回修后独立核读。其余爻的新版回修及独立核读待续。"
+    "scope": "地天泰初九、九二、九三、六四、六五、上六共72篇回修后独立核读。"
   },
-  "reviewedAt": "2026-12-03T11:47:56.455Z",
-  "sourceSha256": "7d2f2aa1254186882c1edcab781aefc71af22ee77889044003d96a719d6dd6d2",
+  "reviewedAt": "2026-12-03T12:04:47.601Z",
+  "sourceSha256": "9a3d40d2bd14598d082eb02340d71d91cf60dae1cfc1e8d938ed861fa3ceaddc",
   "checks": {
     "scope": "地天泰已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
@@ -1784,73 +1827,142 @@
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-011.json"
+    },
+    {
+      "scope": "地天泰六五十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "7d2f2aa1254186882c1edcab781aefc71af22ee77889044003d96a719d6dd6d2",
+      "previousSourceSha256": "c57544ba492beecb5125791401c5c048006bb062a19c4378543841a11459cec5",
+      "articleReviews": [
+        {
+          "key": "11/5/寅",
+          "articleSha256": "fb882ab52c5f744c7ba5888ca56ae99efe3455848b1bc02bcba55cadd7c1be60",
+          "finding": "春乾兑囚，死坤受旺上震克后薄生；原乾制旺震要费力，末休坎仍耗。王弼居尊降身应二，孔释祉福。"
+        },
+        {
+          "key": "11/5/卯",
+          "articleSha256": "08a3267f3fe458b952657c8e1cc11f7e96e64fd1d8116b4b4b7ae87c1b3b0886",
+          "finding": "卯初坤受制生弱乾，中兑同囚和薄，末坎从原乾求生；按本用四土日，不作尾期。朱本义古占明确为朱释。"
+        },
+        {
+          "key": "11/5/辰",
+          "articleSha256": "8c2975e5b2a0ec8a51eae22a0fb8951472b261f518730fdc862fd5f092e9c3eb",
+          "finding": "辰原乾相、中兑相，旺坤仅受互上一震制而初生有减，末坎死耗轻而方向向外。小象中以行愿从古注。"
+        },
+        {
+          "key": "11/5/巳",
+          "articleSha256": "af6f0c2de476d234708cff12345d9dc85e05e7cc1fe25cec62d35b4a5075854b",
+          "finding": "巳原乾死，初相坤受休震制，初扶弱，中同金和薄，变囚坎轻耗；程任九二贤，王孔礼合分开。"
+        },
+        {
+          "key": "11/5/午",
+          "articleSha256": "0a04a2acf6743ec347eb18a634b6a1c55d8907b111d732436f0f230492ea1296",
+          "finding": "午同死金薄和，初上坤相也受木制，月令火不充卦内之火；末囚坎所受轻仍耗原体，四土日参初。"
+        },
+        {
+          "key": "11/5/未",
+          "articleSha256": "e52901108f654074ad2d7d9eb8647c33b9baf89d3a36d6a4c2cd159249a60ce7",
+          "finding": "未相乾兑比和有力，旺坤受互震为初扶所减。死坎从原乾受生，终应耗而非生。核程六五有中德任贤。"
+        },
+        {
+          "key": "11/5/申",
+          "articleSha256": "8ba8761d589955b135765a0669ec256682325bb1e069a233102b2b22b2f741fd",
+          "finding": "申旺乾、旺中兑相和实，初休坤受死震制仍薄生，末相坎耗实。古注归嫁与以祉分，四土日随初上坤。"
+        },
+        {
+          "key": "11/5/酉",
+          "articleSha256": "681456d457a04613a18dc94449f1c6b2ddeadc4a4cfb96eb13cf0b718069dde5",
+          "finding": "酉旺乾兑在前中相和实，弱木仍向坤旁克，初薄扶；上坎相在尾，耗还实。孔以公羊训归有出处。"
+        },
+        {
+          "key": "11/5/戌",
+          "articleSha256": "7d293a875e4175b797c2533d928adaca29efc127965f80824a3f2d810d6efade",
+          "finding": "戌旺坤制而给相金初生，互兑同相，末死坎耗轻但体仍向外。朱旧占是注释，未核为史实。"
+        },
+        {
+          "key": "11/5/亥",
+          "articleSha256": "19a64becb2d419a1a6607f9990cc377dbdcae8d1f92279f7541051420d0db641",
+          "finding": "亥休乾休兑和薄，囚坤受相震制初生薄，旺上坎到尾处耗重。程未定帝乙为谁、从礼与任贤看。"
+        },
+        {
+          "key": "11/5/子",
+          "articleSha256": "b03ff106de3628f6fcb9d3fa1be740965bed4f18a56d5fe4ecc62378bc464dd7",
+          "finding": "子中上相震制囚坤，原乾另要制有气之木，末旺上坎由休金来生。王孔朱下应九二，四土日只留开头。"
+        },
+        {
+          "key": "11/5/丑",
+          "articleSha256": "27bdd777d15453d417de02f84cad37fd2b5e93a9c8702762cf3c48bc761aef42",
+          "finding": "丑两相金和实、旺坤受制后初助有分量，末死坎较轻所耗仍实为体生用。孔归嫁获福，爻辞与考试分。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-011.json"
     }
   ],
   "revisionReadback": {
-    "scope": "地天泰六五十二个月，较早稿复查及全文改写。",
+    "scope": "地天泰上六十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "7d2f2aa1254186882c1edcab781aefc71af22ee77889044003d96a719d6dd6d2",
-    "previousSourceSha256": "c57544ba492beecb5125791401c5c048006bb062a19c4378543841a11459cec5",
+    "sourceSha256": "9a3d40d2bd14598d082eb02340d71d91cf60dae1cfc1e8d938ed861fa3ceaddc",
+    "previousSourceSha256": "7d2f2aa1254186882c1edcab781aefc71af22ee77889044003d96a719d6dd6d2",
     "articleReviews": [
       {
-        "key": "11/5/寅",
-        "articleSha256": "fb882ab52c5f744c7ba5888ca56ae99efe3455848b1bc02bcba55cadd7c1be60",
-        "finding": "春乾兑囚，死坤受旺上震克后薄生；原乾制旺震要费力，末休坎仍耗。王弼居尊降身应二，孔释祉福。"
+        "key": "11/6/寅",
+        "articleSha256": "aa9b6b931654352b1c5dca1de0d99327a6330b5e81a3650419b1d6b0502276a0",
+        "finding": "寅首说孔疏基土承城，初末死土受旺震制而仍生，原乾囚、中下兑薄和，末艮的四土日只参尾助。"
       },
       {
-        "key": "11/5/卯",
-        "articleSha256": "08a3267f3fe458b952657c8e1cc11f7e96e64fd1d8116b4b4b7ae87c1b3b0886",
-        "finding": "卯初坤受制生弱乾，中兑同囚和薄，末坎从原乾求生；按本用四土日，不作尾期。朱本义古占明确为朱释。"
+        "key": "11/6/卯",
+        "articleSha256": "a02eaa125d244c0eaddcfc890511da3c0c942a3f31110696d31fb9297f522f0c",
+        "finding": "卯前半先辨金制旺木费力，后释朱戒力争；初坤与末艮各薄生，囚兑和薄，去掉推测会做哪些事。"
       },
       {
-        "key": "11/5/辰",
-        "articleSha256": "8c2975e5b2a0ec8a51eae22a0fb8951472b261f518730fdc862fd5f092e9c3eb",
-        "finding": "辰原乾相、中兑相，旺坤仅受互上一震制而初生有减，末坎死耗轻而方向向外。小象中以行愿从古注。"
+        "key": "11/6/辰",
+        "articleSha256": "2df47018d902abfd99905e16e5d2aeed5498e5da9eab0fbeefbef2cac7bd411b",
+        "finding": "辰程说告命得正仍吝，及时势变非命所致。辰金相、初坤末艮旺，受囚震制后仍生。"
       },
       {
-        "key": "11/5/巳",
-        "articleSha256": "af6f0c2de476d234708cff12345d9dc85e05e7cc1fe25cec62d35b4a5075854b",
-        "finding": "巳原乾死，初相坤受休震制，初扶弱，中同金和薄，变囚坎轻耗；程任九二贤，王孔礼合分开。"
+        "key": "11/6/巳",
+        "articleSha256": "99ed68f704db04744fe59568bf409e4ad8b9dfcfecd97cf257d139f2ca1a6cdd",
+        "finding": "巳夏金死、相土施生，月令火旺而卦内无火；下兑同死相和。小象教命乱正从城失相扶释。"
       },
       {
-        "key": "11/5/午",
-        "articleSha256": "0a04a2acf6743ec347eb18a634b6a1c55d8907b111d732436f0f230492ea1296",
-        "finding": "午同死金薄和，初上坤相也受木制，月令火不充卦内之火；末囚坎所受轻仍耗原体，四土日参初。"
+        "key": "11/6/午",
+        "articleSha256": "770e10e92d41f6e0a04581408b35b627d1e1ca701aefb402bc336792014cd35a",
+        "finding": "午开头即视上坤变艮；初末相土、中兑同死，休震制两土，与乾制震分别。程说众心不从不可用众。"
       },
       {
-        "key": "11/5/未",
-        "articleSha256": "e52901108f654074ad2d7d9eb8647c33b9baf89d3a36d6a4c2cd159249a60ce7",
-        "finding": "未相乾兑比和有力，旺坤受互震为初扶所减。死坎从原乾受生，终应耗而非生。核程六五有中德任贤。"
+        "key": "11/6/未",
+        "articleSha256": "5fd30977e85d75cbf3fe79943a14dde74ac495a315512d9ff3b46c5d31071621",
+        "finding": "未旺艮先立末应，旺坤另作初生；下兑相和，中震囚而受相乾制。朱说治命乱仅解释爻义。"
       },
       {
-        "key": "11/5/申",
-        "articleSha256": "8ba8761d589955b135765a0669ec256682325bb1e069a233102b2b22b2f741fd",
-        "finding": "申旺乾、旺中兑相和实，初休坤受死震制仍薄生，末相坎耗实。古注归嫁与以祉分，四土日随初上坤。"
+        "key": "11/6/申",
+        "articleSha256": "01e3da39beaada600947ea664af72112bb0cc0b9b8daad3111f40c20044ea51f",
+        "finding": "申秋乾、兑旺中和实，休坤休艮施薄生，死震施制较轻，去掉以本事推定实际表现。"
       },
       {
-        "key": "11/5/酉",
-        "articleSha256": "681456d457a04613a18dc94449f1c6b2ddeadc4a4cfb96eb13cf0b718069dde5",
-        "finding": "酉旺乾兑在前中相和实，弱木仍向坤旁克，初薄扶；上坎相在尾，耗还实。孔以公羊训归有出处。"
+        "key": "11/6/酉",
+        "articleSha256": "8329445d30ed59572a49558fc94b2c2539e0de19f94923de0d91d29f645970d8",
+        "finding": "酉起朱氏勿用师与告命治乱，中相和论旺金。初休坤末休艮并有薄生，不写为何考生能独自应对。"
       },
       {
-        "key": "11/5/戌",
-        "articleSha256": "7d293a875e4175b797c2533d928adaca29efc127965f80824a3f2d810d6efade",
-        "finding": "戌旺坤制而给相金初生，互兑同相，末死坎耗轻但体仍向外。朱旧占是注释，未核为史实。"
+        "key": "11/6/戌",
+        "articleSha256": "605a8c78b5bf47b42ef718aabb7a70fb817a092b644a9538917071891e001ede",
+        "finding": "戌先辨囚木制旺土的力，程说虽得正而可吝，指泰势非告命而否。初末旺土受制后均能生乾。"
       },
       {
-        "key": "11/5/亥",
-        "articleSha256": "19a64becb2d419a1a6607f9990cc377dbdcae8d1f92279f7541051420d0db641",
-        "finding": "亥休乾休兑和薄，囚坤受相震制初生薄，旺上坎到尾处耗重。程未定帝乙为谁、从礼与任贤看。"
+        "key": "11/6/亥",
+        "articleSha256": "ccac00465e3bc0a1f69b5ad4af74b5e1bcadc6da9caa43fa6d83e09fede8f43a",
+        "finding": "亥休乾制相震费力，互下兑同休，囚土两处受制后仍给薄生，孔疏基土承城与本卦末应两层。"
       },
       {
-        "key": "11/5/子",
-        "articleSha256": "b03ff106de3628f6fcb9d3fa1be740965bed4f18a56d5fe4ecc62378bc464dd7",
-        "finding": "子中上相震制囚坤，原乾另要制有气之木，末旺上坎由休金来生。王孔朱下应九二，四土日只留开头。"
+        "key": "11/6/子",
+        "articleSha256": "9ff7b7c4b02628b613e43f01f0cad0325373b59e8091cf5f8ecedffc2a299ff5",
+        "finding": "子子令休乾制相震费力，初坤、末艮囚而施生，中兑同休为和。程氏所告得正明确承告命。"
       },
       {
-        "key": "11/5/丑",
-        "articleSha256": "27bdd777d15453d417de02f84cad37fd2b5e93a9c8702762cf3c48bc761aef42",
-        "finding": "丑两相金和实、旺坤受制后初助有分量，末死坎较轻所耗仍实为体生用。孔归嫁获福，爻辞与考试分。"
+        "key": "11/6/丑",
+        "articleSha256": "8d1e1a6e084e56ebd5dd4ee018b88f79db6ecb82be61dfcd986d3dc22c3dafd8",
+        "finding": "丑相乾能制囚震，互下兑同相；初坤和末艮旺土各有一生，分开初末，不拿来猜中途考试实情。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-011.json"
@@ -2890,6 +3002,213 @@
           "六五动上坤成上坎，变水天需。静下乾受本坤生，体互下兑与乾同金；用互上震受乾克，又制本坤，盘内无火生坤或克乾；末乾向上坎施生。末坎生震只列关系，不经震递推坤又折损。",
           "十二篇原判均过不了，以体生变用为终应。十二个月只从本用上坤取四土日参初助。春水休、夏水囚、季土水死，耗轻；秋水相耗实；冬水旺耗最重。",
           "旧月文普遍把中互相和写成考生既会又能发挥，并将爻义元吉移成初段确实受人帮助。判断栏带定稿、初判、列入复核等内部记录。五候底稿中示例、原题、失分与题型不宜复用。"
+        ]
+      }
+    },
+    {
+      "primaryId": 11,
+      "movingLine": 6,
+      "previousSourceSha256": "7d2f2aa1254186882c1edcab781aefc71af22ee77889044003d96a719d6dd6d2",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "11/6/寅",
+          "articleSha256": "f0569b556aa7598d1fd4ab35bce47c3d8d80354420c0bdff95cf37319135f32a",
+          "finding": "首句猜测原无把握，二段将兑囚写成能用已会之事，末段拟人所助。需留两土受旺震克、末仍薄生，孔疏城基义不可推作考题实事。"
+        },
+        {
+          "key": "11/6/卯",
+          "articleSha256": "4612837e22721b41c7faca1e34a589e16e15b5fcf610da90a00f4107df370ff4",
+          "finding": "短断『本领终究有用得上的地方』与结尾重说实际考试发挥；疑虑开头预设读者。校归初坤、下兑、上震及末艮；可取朱注自守。"
+        },
+        {
+          "key": "11/6/辰",
+          "articleSha256": "a6c5793282bff504c0faff1558d3cc148291fffdcd551d11a05abc1c3f6ad8f0",
+          "finding": "三次把相乾改说已有个人能力；开头承接便利和末段现施生重复。程说暂可独立起笔，初旺坤、末旺艮分时，囚震不是克乾。"
+        },
+        {
+          "key": "11/6/巳",
+          "articleSha256": "a510a5d4442b0ab4d0077491766dd0f214d2e26aeb8a81c6b5bbb57875d30036",
+          "finding": "起首猜测当下感受、真实得到外援，木弱不等于能掌握事务；校死乾相土的轻扶，时火不等于卦内见火，小象教命乱可说清。"
+        },
+        {
+          "key": "11/6/午",
+          "articleSha256": "b7595df2b223ecefdec8188a9e6032f766a3f769ece208295da73698903aad17",
+          "finding": "首段写『用到自己力量最薄的地方』虚设考试情状，二段推本领可用，末段又引假设。保休震制两相土、死金中和薄和末生，古辞讲近处告命。"
+        },
+        {
+          "key": "11/6/未",
+          "articleSha256": "c445bd6ea9a7374ae10db1185547be0ae77fd4503c2526c812f9f69a27da1f0b",
+          "finding": "短断及正文明许以本领掌控中途，第三段用爻义替卦术断定条件削减。只说同金相和、弱木受相乾制、两旺土仍生。"
+        },
+        {
+          "key": "11/6/申",
+          "articleSha256": "fe19f2a7ec0fc261850e3f068386e6d405ab1122b01291a7b1427ac71c661baa",
+          "finding": "『所欠的本来不多』无从得知，『自己的实力』多次重复，甄别旺乾体气与末上艮所生。秋金旺可用中兑比和，不写实绩。"
+        },
+        {
+          "key": "11/6/酉",
+          "articleSha256": "ebf6a4f37f142cd63fd840f1363c81028d351a79ae96517c61ecc48ccbd9f288",
+          "finding": "『自己的本领应付大半』『熟悉、能够掌握的东西』均无依据。留秋金旺、相对休土与死震；释《本义》自守和治命乱不能作直接结果。"
+        },
+        {
+          "key": "11/6/戌",
+          "articleSha256": "f5bcaab92743313b93b9a57e28ddbc01023b6482534ce9bb3d5fc3cb6e08e977",
+          "finding": "将原兑同相作亲自处理之范围；第三四段重复外援折损。用程颐贞吝因告命时位解释，分初末土生，互中制木一层不回算土。"
+        },
+        {
+          "key": "11/6/亥",
+          "articleSha256": "39dcfe8eb9a845a9eb4cd7222d995d1277818e386d44ce6d8c4bcfa0e7bd153a",
+          "finding": "开头先替读者认定吃力，末保证本领得保，文字里薄扶重复。保休乾制相震费力、两囚土均薄生及末助日期。"
+        },
+        {
+          "key": "11/6/子",
+          "articleSha256": "0135ad2472d30bd1c1eeac08c33ce3af709348ed7372637623eaa2cebb23cc12",
+          "finding": "中兑与乾同休，不等于有个人专长；『即使自己所行有据』误泛化程说所告之命得正。首尾各有生扶但不算结果日。"
+        },
+        {
+          "key": "11/6/丑",
+          "articleSha256": "b514b0eada621e476d55cf171fb2d289f81d7da88edca99d022664bee414c3bb",
+          "finding": "第三段把两土初末生扶纳入中途，末说实际遇到要求可办，前段猜个人能力。重新按初坤、下兑及上震、末艮分别落位。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 6,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "57ea0d59a0fc67b4e5f96371331e9a6191da748f",
+        "sourceSha256": "7d2f2aa1254186882c1edcab781aefc71af22ee77889044003d96a719d6dd6d2",
+        "articleReviews": [
+          {
+            "key": "11/6/寅",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "f0569b556aa7598d1fd4ab35bce47c3d8d80354420c0bdff95cf37319135f32a",
+            "retain": "旺震既制死坤又制死艮，两处给囚乾的生都薄。",
+            "problem": "原句「能帮你用出自己原来会的东西」。兑囚而比和，推不到已会哪些东西。标题「肯托住你」把末艮拟作愿意援手的人。",
+            "revision": "分清孔疏的基土扶城比喻与盘中实际仍见末生。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。末艮死，受震旁克，仍生囚乾，尾助薄。"
+          },
+          {
+            "key": "11/6/卯",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "4612837e22721b41c7faca1e34a589e16e15b5fcf610da90a00f4107df370ff4",
+            "retain": "囚乾制旺震费力，中兑同囚和薄，末艮仍生乾。",
+            "problem": "原句「你的本领终究有用得上的地方」。简断和末段两次预许实际表现，第三段又把一时借力写成考试中真实可借之力。",
+            "revision": "可保孔疏基土不扶与上下不交的因果，删主观担心与保证发挥。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。末艮死，受震旁克，仍生囚乾，尾助薄。"
+          },
+          {
+            "key": "11/6/辰",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "a6c5793282bff504c0faff1558d3cc148291fffdcd551d11a05abc1c3f6ad8f0",
+            "retain": "相乾与相兑中和；囚震制旺土有减，旺艮末生有效。",
+            "problem": "原句「因此有些地方凭自己就能办得妥当」。由相兑同气直接断实际办事表现，标题把相乾当已知能力。正文容易将初坤尾艮说成同一份帮助。",
+            "revision": "从程传虽使所告得正仍可羞吝起读，把初、末两土落在两个阶段。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。旺艮受震制而生相乾，原月态照记，盘中无直接克体。"
+          },
+          {
+            "key": "11/6/巳",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "a510a5d4442b0ab4d0077491766dd0f214d2e26aeb8a81c6b5bbb57875d30036",
+            "retain": "死乾前后受相土生，休震制土，卦内无火；能成而慢。",
+            "problem": "原句「自己偏弱的事实依然在，有实在的帮助到手」。将卦内乾死、坤相改说成本人不足与外援已到。开头还推测考生当时感受。",
+            "revision": "区分夏令火旺与卦内无火；借小象说教命乱，勿假设逢人帮助。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。相艮受震制，仍生死乾，助薄。"
+          },
+          {
+            "key": "11/6/午",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "b7595df2b223ecefdec8188a9e6032f766a3f769ece208295da73698903aad17",
+            "retain": "休震制相坤和相艮有减，死乾仍得初生与末生。",
+            "problem": "原句「它所给的也只是过程里有本领可用」。兑与乾同死只能谈中途同气。首句虚设用到自身最薄的地方，末段再来一遍自己能应付。",
+            "revision": "可留程颐虽正而吝，点出泰将否时才从近处告命。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。相艮受震制，仍生死乾，助薄。"
+          },
+          {
+            "key": "11/6/未",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "c445bd6ea9a7374ae10db1185547be0ae77fd4503c2526c812f9f69a27da1f0b",
+            "retain": "两土旺，囚震能制其生，乾兑同相，末生获益。",
+            "problem": "原句「所以你所擅长的能够有所发挥」。首段和结尾反复假定有能力使用便利，且「等到最需要它的时候」添加实际需求时点。",
+            "revision": "以卦中能否直接克乾说明成败，把孔疏基土不再承城留在爻象。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。旺艮受震制而生相乾，原月态照记，盘中无直接克体。"
+          },
+          {
+            "key": "11/6/申",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "fe19f2a7ec0fc261850e3f068386e6d405ab1122b01291a7b1427ac71c661baa",
+            "retain": "旺乾与旺兑比和，制死木不甚费力，休艮末生偏薄。",
+            "problem": "原句「好在你所欠的本来不多」。秋金旺被说成缺口小、自有强项；「中途有能发挥的场合」又添发挥机会。",
+            "revision": "王注释上下不交，勿用师训不烦攻；四土日随末艮。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。休艮受震制而生旺乾，体有力，直接无克。"
+          },
+          {
+            "key": "11/6/酉",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "ebf6a4f37f142cd63fd840f1363c81028d351a79ae96517c61ecc48ccbd9f288",
+            "retain": "旺金有力；死震制休土，不能因此说木直接克乾。",
+            "problem": "原句「已经能靠自己的本领应付大半」。虚估能完成的比例。首段「你手上的本领够用」与中末相互复写。",
+            "revision": "小象命乱与末艮有生分别解释，删能力、熟悉度及比例。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。休艮受震制而生旺乾，体有力，直接无克。"
+          },
+          {
+            "key": "11/6/戌",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "f5bcaab92743313b93b9a57e28ddbc01023b6482534ce9bb3d5fc3cb6e08e977",
+            "retain": "旺坤、旺艮均受囚震制，原乾及下兑相；兑克震不再回算土力。",
+            "problem": "原句「因此真正轮到你自己发挥时，可用的本领并不少」。把中兑比和写成特定发挥时机；末段「你原先能借到的便利要少算一点」重说前两段。",
+            "revision": "保留程说贞吝，分清告命可吝的时间与造成否的原因。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。旺艮受震制而生相乾，原月态照记，盘中无直接克体。"
+          },
+          {
+            "key": "11/6/亥",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "39dcfe8eb9a845a9eb4cd7222d995d1277818e386d44ce6d8c4bcfa0e7bd153a",
+            "retain": "休乾制相震费力，中兑薄和；两囚土生乾受震牵制，慢而可成。",
+            "problem": "原句「到了决定结果时却仍留得住本领」。旧稿先假定平常有某种本领，再以退气和末生保证它被保留。中段「真正到手」将薄生写实。",
+            "revision": "保留孔疏城隍譬喻；过程制木费力不把日期转给震。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。囚艮受震制而生休乾，助薄可用。"
+          },
+          {
+            "key": "11/6/子",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "0135ad2472d30bd1c1eeac08c33ce3af709348ed7372637623eaa2cebb23cc12",
+            "retain": "休乾制相震，中兑同休；初坤末艮囚而有生，首尾各计。",
+            "problem": "原句「能帮你发挥所长」。中兑同休无据推出个人专长。「即使自己所行有据」将程所告命得正泛指考生行动。",
+            "revision": "把自邑告命、所告虽正的对象留给上六，末土日只参尾助。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。囚艮受震制而生休乾，助薄可用。"
+          },
+          {
+            "key": "11/6/丑",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "b514b0eada621e476d55cf171fb2d289f81d7da88edca99d022664bee414c3bb",
+            "retain": "旺艮受囚震克仍生相乾；初旺坤、中相兑、末艮分位。",
+            "problem": "原句「以你自己的本领，加上这份照应已经够用」。另有「中间遇到的要求，原在你够得着的范围」，添设具体要求和个人能够应付。",
+            "revision": "第三段「中途所能借到的力量也要看生你的两处土」易混阶段；中途为兑比和、乾制震。",
+            "timingToPreserve": "取变用上艮辰、戌、丑、未日，仅参收尾土生乾。旺艮受震制而生相乾，原月态照记，盘中无直接克体。"
+          }
+        ],
+        "classicalNotes": [
+          "王注以卑不上承、尊不下施释城复于隍，不烦攻释勿用师，否道已成、命不行释自邑告命。孔疏引《子夏传》训隍，以基土扶城喻臣辅君，又以教命错乱释小象。",
+          "程颐说城土积累如治道积累，泰终将否而民心已离，众不可用，只能向亲近者告命；即使所告得正仍可羞吝，否并非由告命所致。",
+          "朱熹释泰极而否，戒占者不可力争、但可自守；得正仍不免羞吝。小象注分命乱故复否、告命所以治之。泰极而否属爻义，实际上坤动上艮为山天大畜。"
+        ],
+        "notes": [
+          "五候原判都能过，旧季稿日期栏的换题、补条件、查漏、答卷等不宜转写入月稿。十二个月均为变用上艮的末助，没有合格消息或具体考试日角色。",
+          "四时与季土各保木制两土一层。月令无从改变卦位，乾克震或兑制震也不连环返算出更强的土助。共用专业说明宜除去「原态照录」「依源断」等编辑过程语。"
         ]
       }
     }
