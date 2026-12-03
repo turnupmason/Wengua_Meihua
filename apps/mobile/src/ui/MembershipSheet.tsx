@@ -12,7 +12,7 @@ import type { Lang } from '../domain/settings';
 import { PRODUCTS, type Membership, type ProductId, type PurchaseProvider } from '../domain/membership';
 import { LEGAL } from '../services/cloud';
 
-export type MembershipReason = 'browse' | 'limit' | 'judgment';
+export type MembershipReason = 'browse' | 'limit' | 'judgment' | 'almanac';
 
 interface Props {
   t: Strings;
@@ -137,6 +137,12 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
             <div className="member-reason">
               <h3>{t.memberLimitTitle}</h3>
               <p>{t.memberLimitText}</p>
+            </div>
+          )}
+          {!member && reason === 'almanac' && (
+            <div className="member-reason">
+              <h3>{t.memberAlmanacTitle}</h3>
+              <p>{t.memberAlmanacText}</p>
             </div>
           )}
           {opening && credits > 0 && (
