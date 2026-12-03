@@ -6,20 +6,23 @@
  */
 import { CLOUD, accountsReady, nativeSignIn, supabase } from './cloud';
 
-export type CloudMethod = 'apple' | 'google' | 'email';
+export type CloudMethod = 'apple' | 'google' | 'email' | 'phone';
 
 export interface CloudUser {
   id: string;
   email: string | null;
+  /** E.164 number, for an account made with a phone code. */
+  phone: string | null;
   name: string;
   anonymous: boolean;
   /** apple, google or email */
   provider: string;
 }
 
-const toUser = (u: { id: string; email?: string | null; is_anonymous?: boolean; user_metadata?: Record<string, unknown>; app_metadata?: Record<string, unknown> }): CloudUser => ({
+const toUser = (u: { id: string; email?: string | null; phone?: string | null; is_anonymous?: boolean; user_metadata?: Record<string, unknown>; app_metadata?: Record<string, unknown> }): CloudUser => ({
   id: u.id,
   email: u.email ?? null,
+  phone: u.phone ? `+${String(u.phone).replace(/^\+/, '')}` : null,
   name: String(u.user_metadata?.full_name ?? u.user_metadata?.name ?? '').slice(0, 16),
   anonymous: !!u.is_anonymous,
   provider: String(u.app_metadata?.provider ?? 'email'),
@@ -119,6 +122,38 @@ export async function verifyEmailCode(email: string, code: string): Promise<Clou
   const sb = await supabase();
   const guest = await guestToken();
   const { data, error } = await sb.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' });
+  if (error || !data.user) throw error ?? new Error('sign-in-failed');
+  await adopt(guest);
+  return toUser(data.user);
+}
+
+/**
+ * 手机号登录（2026-12-03）：短信验证码。要在 Supabase 后台 Authentication → Sign In / Providers → Phone
+ * 打开并接好短信服务商（Twilio 等）才能用；没打开时登录页不显示这个按钮（看 /auth/v1/settings），
+ * 也可以用 VITE_PHONE_LOGIN=1 强制显示。
+ */
+let phoneCheck: Promise<boolean> | null = null;
+export function phoneLoginReady(): Promise<boolean> {
+  if (!accountsReady()) return Promise.resolve(false);
+  if (CLOUD.phoneLogin) return Promise.resolve(true);
+  phoneCheck ??= fetch(`${CLOUD.supabaseUrl.replace(/\/$/, '')}/auth/v1/settings`, { headers: { apikey: CLOUD.supabaseAnonKey } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((s: { external?: { phone?: boolean } } | null) => !!s?.external?.phone)
+    .catch(() => false);
+  return phoneCheck;
+}
+
+/** Sends a six-digit sign-in code by text message. */
+export async function sendPhoneCode(phone: string) {
+  const sb = await supabase();
+  const { error } = await sb.auth.signInWithOtp({ phone, options: { shouldCreateUser: true, channel: 'sms' } });
+  if (error) throw error;
+}
+
+export async function verifyPhoneCode(phone: string, code: string): Promise<CloudUser> {
+  const sb = await supabase();
+  const guest = await guestToken();
+  const { data, error } = await sb.auth.verifyOtp({ phone, token: code.trim(), type: 'sms' });
   if (error || !data.user) throw error ?? new Error('sign-in-failed');
   await adopt(guest);
   return toUser(data.user);

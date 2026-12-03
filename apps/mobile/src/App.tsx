@@ -667,7 +667,7 @@ export function App() {
   };
   // First visit: sign in (a 道号 or as a guest) before walking in.
   const onSplashEnter = () => (signedIn ? walkIn() : setSplashMode('login'));
-  const onSignIn = (method: SignInMethod, name: string, email?: { email: string; code: string }) => {
+  const onSignIn = (method: SignInMethod, name: string, email?: { email?: string; phone?: string; code: string }) => {
     if (signInPending.current) return;
     signInPending.current = true;
     setSignInError(null);
@@ -689,7 +689,7 @@ export function App() {
         signInPending.current = false;
         // Closing Apple's or Google's own sheet is not a failure.
         if (/cancel/i.test(String((e as Error)?.message ?? e))) return;
-        setSignInError(method === 'email' ? t.loginCodeFailed : t.loginFailed);
+        setSignInError(method === 'email' || method === 'phone' ? t.loginCodeFailed : t.loginFailed);
       });
   };
   // 退出前把改动推上去；正式账号的记录推上去之后从本机清掉，下一个登录的人看不到（services/vault）。
