@@ -67,6 +67,26 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "第134–139行。本用、两互、变用之间旁生旁制只看一层，有生无制的克体卦按有力，生制同见取原气。"
+    },
+    {
+      "path": "sources/editorial/exam/hex-008.json",
+      "scope": "初六五候原判，四类取日"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02比.txt",
+      "scope": "34–35 行，王孔质素之缶、应不在一、终始如一"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "262、264 行，内诚而不饰外，外人亦应"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "96、98 行，有信无咎，实于内又有他吉"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "494–495、553、655、682、688、792、798、804 行，体用旺衰、制克、体生用及终应"
     }
   ],
   "lineReviews": [
@@ -74,7 +94,7 @@
       "movingLine": 1,
       "text": "有孚比之，无咎。有孚盈缶，终来有它吉。",
       "image": "比之初六，有它吉也。",
-      "reading": "王注以著信立诚说明盈于质素之器，孔疏重在始终如一及应者不止一人。考试借前后按要求如实写出过程，盘中本用坤、用互坤、体互艮克上坎，末震泄坎，原判依此。",
+      "reading": "王弼以初六处比之始为比之首，先以信立诚，无私吝，应不在一。缶质素，所盛可信者实，别人亦来相亲。孔颖达由初六无正应释应不在一，说以诚信相亲终始如一，来者不限一人。程颐取缶之质素，内有诚信而外不文饰，又训他为非此或在外，外之人亦能感而来比。朱熹说比之初贵有信而无咎，若诚信充实又有他吉。爻说亲比之初有信和他应的吉处，考试依卦实际生克旺衰。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "bi-first-multiple-earth-wood"
@@ -453,15 +473,37 @@
         "8/6/丑"
       ],
       "finding": "无首依王注、孔疏读为亲道已成而独后，无所终对应卷末缺答。沿用 control / changed_use 以巽木寅卯日参末阻，十二篇均据缺在卷末判断。"
+    },
+    {
+      "id": "hex-008-line-1-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "8/1/寅",
+        "8/1/卯",
+        "8/1/辰",
+        "8/1/巳",
+        "8/1/午",
+        "8/1/未",
+        "8/1/申",
+        "8/1/酉",
+        "8/1/戌",
+        "8/1/亥",
+        "8/1/子",
+        "8/1/丑"
+      ],
+      "finding": "水地比初六动下坤，上坎原体未动。初本用下坤、用互下坤、体互上艮三土先后克原坎。变水雷屯，末变用下震木能制三土，也从原坎受生而耗。全盘无金生水。春坎休、三土死，轻克，末旺震受休坎所生耗最重。夏坎囚、三土相，三土为休震所制且无火生土，只减实克，尾耗轻。秋坎相、三土休又受死震稍制，克轻，尾耗也轻。冬坎旺、三土囚，初中克轻但末生相震耗不轻。四土坎死、三土旺，初中克重，变囚震能稍制而耗轻，无金生水。十二月定为过不了。春冬四篇由变用下震取寅、卯日参末耗，巳午二篇从用互下坤取辰、戌、丑、未日参中克，申酉二篇从体互上艮取土日参中克，辰未戌丑四篇从本用下坤取土日参初克。实际考试及成绩日期依考方。"
     }
   ],
   "independentReview": {
-    "status": "pending",
-    "reviewerIsHuman": false,
-    "scope": "作者逐篇读回、出处核查与机器排盘已有各自记录，独立全文和古籍解释复核待定。"
+    "status": "ai-independent-second-read-complete-for-selected-articles",
+    "wholeArticlesRead": 12,
+    "editor": "/root/guan_second",
+    "sourceSha256": "36b674334d92ec3b38e3e3b5b6b82ac6b69e334e6bf6e818b80b19a03c5f4d82",
+    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-008.json",
+    "scope": "水地比初六12篇回修后独立核读。其余五爻的新版回修与独立核读待续。"
   },
-  "reviewedAt": "2026-11-22T02:43:43.554Z",
-  "sourceSha256": "671bb29e6c3cf9d8d694023531a511fdf206b4a0721afa383da40b03938d4404",
+  "reviewedAt": "2026-12-03T04:21:21.307Z",
+  "sourceSha256": "36b674334d92ec3b38e3e3b5b6b82ac6b69e334e6bf6e818b80b19a03c5f4d82",
   "checks": {
     "scope": "水地比已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
@@ -1364,6 +1406,276 @@
           ]
         }
       ]
+    }
+  ],
+  "revisionReadbackHistory": [],
+  "revisionReadback": {
+    "scope": "水地比初六十二个月，较早稿复查及全文改写。",
+    "wholeArticlesRead": 12,
+    "sourceSha256": "36b674334d92ec3b38e3e3b5b6b82ac6b69e334e6bf6e818b80b19a03c5f4d82",
+    "previousSourceSha256": "671bb29e6c3cf9d8d694023531a511fdf206b4a0721afa383da40b03938d4404",
+    "articleReviews": [
+      {
+        "key": "8/1/寅",
+        "articleSha256": "4381d23a5430fcd4dab5daabf9c859a194c21fc2c58a40bae995e53c6192279f",
+        "finding": "原上坎休，三土死而克轻。尾旺下震制三土也受水生，末耗重，取末震木日。王注心无私吝与相亲之吉。"
+      },
+      {
+        "key": "8/1/卯",
+        "articleSha256": "782dd5dd2cbc828294d895b04f95b55a241453feec0d0fe9856ba1338b6f30f3",
+        "finding": "孔疏始终如一、应非一人。卯三土死克轻，尾震旺且受休水生，原体末处出气重。取末下震。"
+      },
+      {
+        "key": "8/1/辰",
+        "articleSha256": "bdd574594dbcb9e4834ac943e28f4cbadb172b32893a09b8466fad97449a2c8b",
+        "finding": "辰死上坎遇三旺土，初旺坤有实克，中两土同旺，囚震只能稍制又受水生。程以他为外。初下坤土日。"
+      },
+      {
+        "key": "8/1/巳",
+        "articleSha256": "4efa02eb15387cc51a06f0e5df6c639e7d3fe39b2ff9f26bb912e735674a2978",
+        "finding": "巳囚上坎遭三相土来克，变休震稍制土且原水生木轻耗。取中用互下坤。王说处比首以信。"
+      },
+      {
+        "key": "8/1/午",
+        "articleSha256": "2d4c970556bc7831babf896c6aae8a439de24e1aff3af3665584a19a2d594a67",
+        "finding": "午初下坤及两互相土，末休震减克亦受原坎生。孔释盈缶与终来有它，程以初诚可致它吉。中坤日。"
+      },
+      {
+        "key": "8/1/未",
+        "articleSha256": "c4fb9bcef21d361ad513361a5b48198f227c7264549b8671823ba647ac2c164e",
+        "finding": "未三旺土克死上坎，囚下震为制与耗两头，初克重。朱先有信无咎、后诚信充实有他吉。"
+      },
+      {
+        "key": "8/1/申",
+        "articleSha256": "365d44dc6b7e61b4f665f6e4bdf5b3a7f9180d9b6f6927a0f03164a9eb85be9d",
+        "finding": "申相上坎可承三休土轻克，尾死震制土且耗轻。孔无应不私而来者不一。体互上艮取中克。"
+      },
+      {
+        "key": "8/1/酉",
+        "articleSha256": "c3547fa78f384cae408cd0718b209e69d0fcbc070beda09ae336b16db42a82d2",
+        "finding": "酉秋相水、三休土、末死震，前中轻克、尾轻耗均承得住，无金水相生。王无私吝，取互上艮。"
+      },
+      {
+        "key": "8/1/戌",
+        "articleSha256": "2ceb47eed19b2c6bcf39bf49f6a5d9856acb4f7c5520e10a2e54a5477a87faad",
+        "finding": "戌故从初本用下坤参初克，三旺土向死坎来克，中互下坤同名位置不同。末囚震略制亦耗。程传外不饰。"
+      },
+      {
+        "key": "8/1/亥",
+        "articleSha256": "4138f404160e8ec469f936b6ec3a2c76443464d479930c05242e54630ed18e40",
+        "finding": "亥原体旺，初下坤与两互下坤上艮全囚克轻，尾相下震生耗实，原判仍不过，末下震木日。"
+      },
+      {
+        "key": "8/1/子",
+        "articleSha256": "a79e5813265a7145b5d2862d5121fb3e06ee61ef1c25ef523eed33e0cd172840",
+        "finding": "子月令原坎旺与盘内无金生水分别，孔说诚信终始一。旺坎生相末震，耗实，取变用下震木日。"
+      },
+      {
+        "key": "8/1/丑",
+        "articleSha256": "a81fa57da3a064de98aab3465a89ee143c16f7df5c199af9c8aac5b780be5297",
+        "finding": "丑三旺土克死坎，起重。末下震囚微制土并受坎生。朱信免咎与实诚他吉，程解它为外。土日初下坤。"
+      }
+    ],
+    "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-008.json"
+  },
+  "legacyStyleReadbacks": [
+    {
+      "primaryId": 8,
+      "movingLine": 1,
+      "previousSourceSha256": "671bb29e6c3cf9d8d694023531a511fdf206b4a0721afa383da40b03938d4404",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "8/1/寅",
+          "articleSha256": "8d5761362e6719b7de5211f9d15fbfd3038c87522b5f93243e4e4877441e9567",
+          "finding": "起首模板式反问并预设本人肯用心，后文援王弼释有孚推平日实有本领。三弱土与末旺木分清，补末震木日。"
+        },
+        {
+          "key": "8/1/卯",
+          "articleSha256": "34244ae261119b4a42a90bf1dc9e4bfde8f2b5a319bd28fa0ac6f095a2b052ab",
+          "finding": "篇题与正文断言真工夫、认真应考。孔疏不止一人可保留，外克轻、末耗最重要照卦本身，末下震取木日。"
+        },
+        {
+          "key": "8/1/辰",
+          "articleSha256": "0c99e30952458da37a776ae2ee1746ddfdcdb18ecee2b3882849049cffba0a59",
+          "finding": "将根基、旺土压制重复落在临场少发挥的实际状态。稳住初本用下坤旺克、中坤艮两土，末下震在土月按囚算。土日照初。"
+        },
+        {
+          "key": "8/1/巳",
+          "articleSha256": "0c8b33325b8dc54ed0aabefe9ef12041ae7906afd297abd9916101a7651948da",
+          "finding": "几段反复推断已经可以减轻自己的压力并已有功夫。夏令相土与卦内无火分开，取用互下坤日。"
+        },
+        {
+          "key": "8/1/午",
+          "articleSha256": "b463a74c35d263ce371f121e1fc1081fc873512fc459e733645a123b98746239",
+          "finding": "开篇模板解释为何难通过，推本人已有用处。三相土受休震制只减其重，末耗轻。中下坤土日。"
+        },
+        {
+          "key": "8/1/未",
+          "articleSha256": "b1dc2571bf750883f131fd0eb6ceeffb34fb3a30b771b43b251873ff76b68681",
+          "finding": "旧稿称末尾确可把有把握的做稳、平日积累，需删实设。正文三土旺、变震囚，初坤取土日。"
+        },
+        {
+          "key": "8/1/申",
+          "articleSha256": "945291fabbc02fed3b3cf82b9f93ede58e9fa0441d0e02e90c26c3256a90d088",
+          "finding": "从秋水有力直接推实际本领。早坤休、中下坤与上艮皆休，末震死，克耗轻但无生。中上艮取日。"
+        },
+        {
+          "key": "8/1/酉",
+          "articleSha256": "a7812d4f257761be6db4cc8dfe89d30c0ad69ef8084932d17071bf948bb5c31e",
+          "finding": "三次说平日所学与能守住功夫，去掉。王弼无私吝心不偏私，与考试合格分开。取体互上艮。"
+        },
+        {
+          "key": "8/1/戌",
+          "articleSha256": "0dcd68a9776c519bf19b9d412e479c8ff1c1bba22c7a5b7917a20e4802170955",
+          "finding": "推开始发挥不利、最后回稳为考场事实。旺土克贯初中，囚末震制土只能稍减。初下坤土日。"
+        },
+        {
+          "key": "8/1/亥",
+          "articleSha256": "65393f3c30881513875a623fa7bac9ee5c63c5715b369a50e50148e6edea0984",
+          "finding": "称考生已有根基与收尾也不算慌乱，应回到旺坎所受轻克、尾相震泄。纠正三土并非全在中段，末震日。"
+        },
+        {
+          "key": "8/1/子",
+          "articleSha256": "1ca6f439c80e9fd5db16728f46a1b972dae33079a5eee09e6b5b82cfa1328582",
+          "finding": "断平时扎实、本场已能承担出力均无依据。孔疏诚始终如一可取，冬旺水承囚土而要生相震，末震取日。"
+        },
+        {
+          "key": "8/1/丑",
+          "articleSha256": "bcd12e1dc7690d1e6d0ac77772036c0d5d23fa216ff3b2f10b8fe77d7c6b8b73",
+          "finding": "把已有学力和末实际做得稳混入，旺土制水最明显于初处。后囚木有制但同时受生，初下坤取日。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 1,
+        "stage": "已刊旧稿预读",
+        "reviewedCommit": "5bbc602600685dd8e0940072576d2dfe781d628e",
+        "sourceSha256": "671bb29e6c3cf9d8d694023531a511fdf206b4a0721afa383da40b03938d4404",
+        "articleReviews": [
+          {
+            "key": "8/1/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "8d5761362e6719b7de5211f9d15fbfd3038c87522b5f93243e4e4877441e9567",
+            "retain": "上坎休，三土死，受克轻，末下震旺，坎生木耗重。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "「有些事你肯用心」「能把本来会的继续用」未有考生资料可据。第二、四段两次推旺震耗休水，首题“心力”也让人误读为事实。",
+            "revision": "用孔疏质素之缶或王注无私吝立题，不从有孚推出备考用心。说清震一面制土，一面由坎所生。",
+            "timingToPreserve": "drain / changed_use，取寅卯日参末下震旺木受生。"
+          },
+          {
+            "key": "8/1/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "34244ae261119b4a42a90bf1dc9e4bfde8f2b5a319bd28fa0ac6f095a2b052ab",
+            "retain": "上坎休，三土死，受克轻，末下震旺，坎生木耗重。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "题名「有真工夫，仍有真工夫顾不过来的地方」自绕；「你认真应考自有可取之处」把古辞中的诚改作考试行为。",
+            "revision": "保留孔疏“终始如一”、所应不止一人，删考试态度判断。正文集中讲春木旺，日候在末。",
+            "timingToPreserve": "drain / changed_use，取寅卯日参末下震旺木受生。"
+          },
+          {
+            "key": "8/1/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "0c99e30952458da37a776ae2ee1746ddfdcdb18ecee2b3882849049cffba0a59",
+            "retain": "上坎死，三土旺，前中重克。末下震囚，稍制旺土，受体所生而耗轻。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "「你平常肯下实在工夫」「刚开考便有旺土压着弱水」「开头少发挥的部分追回来」把三个卦段写作实际考场上先失手。",
+            "revision": "明列初下坤、中下坤与上艮。辰令旺土克死水，取初坤日。孔疏所说诚信充缶宜按譬喻读。",
+            "timingToPreserve": "control / use，取辰戌丑未日参初本用下坤旺土来克。"
+          },
+          {
+            "key": "8/1/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "0c8b33325b8dc54ed0aabefe9ef12041ae7906afd297abd9916101a7651948da",
+            "retain": "上坎囚，三土相，前中实克。末震休，略减土克，同时耗坎较轻。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "「原来熟悉的东西到了要用时便会少发挥一些」「让已会的再用上一点」假设学习情况与临场表现；「下面的坤土却得夏火相生」易误认卦中见火。",
+            "revision": "在开头说夏火当令使土相、盘内无火卦；中间只取下互坤，末震稍减土克仍泄水。王注有孚为免咎的条件。",
+            "timingToPreserve": "control / use_mutual，取辰戌丑未日参中段用互下坤相土来克。"
+          },
+          {
+            "key": "8/1/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "b463a74c35d263ce371f121e1fc1081fc873512fc459e733645a123b98746239",
+            "retain": "上坎囚，三土相，前中实克。末震休，略减土克，同时耗坎较轻。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "简断「这件事可以放心些」预判考生担心；结尾「早先没有发挥出来的部分却无从补回来」直接叙述实际表现。二、四段又重复木解土而耗水。",
+            "revision": "可从孔疏以外象喻人事入题，勿把‘有它吉’落实为补分。休震与夏令相土的力量及所取中互坤各写一次。",
+            "timingToPreserve": "control / use_mutual，取辰戌丑未日参中段用互下坤相土来克。"
+          },
+          {
+            "key": "8/1/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "b1dc2571bf750883f131fd0eb6ceeffb34fb3a30b771b43b251873ff76b68681",
+            "retain": "上坎死，三土旺，前中重克。末下震囚，稍制旺土，受体所生而耗轻。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "「平日有把握的部分」「最重的一处早在开考时就出现了」「末尾确可把有把握的做稳」强定考场起止和能做稳的事。",
+            "revision": "王弼从初六应不在一、心无私吝谈来比。旺本用所克说在卦初即可，无需定开考先失、收尾找回。",
+            "timingToPreserve": "control / use，取辰戌丑未日参初本用下坤旺土来克。"
+          },
+          {
+            "key": "8/1/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "945291fabbc02fed3b3cf82b9f93ede58e9fa0441d0e02e90c26c3256a90d088",
+            "retain": "上坎相，三土休，末震死，受克与生木之耗俱轻。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "「许多自己原能做到的部分依然用得上」「已经有积累，做得到的地方有根有据」两次预认考生能力。题名与末两段都落在少一份补助。",
+            "revision": "申金令下水相而土休木死，有时气并不等于盘中另遇金生。孔疏终来不限一人，日期取中上体互艮的轻克。",
+            "timingToPreserve": "control / body_mutual，取辰戌丑未日参中段体互上艮休土轻克。"
+          },
+          {
+            "key": "8/1/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "a7812d4f257761be6db4cc8dfe89d30c0ad69ef8084932d17071bf948bb5c31e",
+            "retain": "上坎相，三土休，末震死，受克与生木之耗俱轻。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "「这份实力本来就该据实肯定」「平日会的用得出来」「仍差合格的一步」凭相水肯定已会及实际距合格的幅度。",
+            "revision": "删臆测成绩与能力。可从王注应者岂一道而来入手，区分原体相、三土休、尾震死并受生，所参是中艮。",
+            "timingToPreserve": "control / body_mutual，取辰戌丑未日参中段体互上艮休土轻克。"
+          },
+          {
+            "key": "8/1/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "0dcd68a9776c519bf19b9d412e479c8ff1c1bba22c7a5b7917a20e4802170955",
+            "retain": "上坎死，三土旺，前中重克。末下震囚，稍制旺土，受体所生而耗轻。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "「自己的本领虽在」「这个好处能让已有的表现稳一稳」「开头和中间已少发挥的分量更重」把受克量化为实际已损失的表现。",
+            "revision": "保留旺初坤克死坎作取期来源，囚震末耗轻且略制土。程传‘他’指外、诚在内无需外饰，可与反复说学力拉开。",
+            "timingToPreserve": "control / use，取辰戌丑未日参初本用下坤旺土来克。"
+          },
+          {
+            "key": "8/1/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "65393f3c30881513875a623fa7bac9ee5c63c5715b369a50e50148e6edea0984",
+            "retain": "上坎旺，三土囚，轻克能承。末震相，旺坎生木的支出仍有分量。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "题名「有底子能扛住前面」及「根基经得起一点压力，是你在这场的长处」「收尾也不算慌乱」断定心理表现。日期栏「中段三土之制」又把初本用也挪入中段。",
+            "revision": "删未见的考生心态。用原坎旺能承囚土、末生相震不轻并读；日期应用文字改作前、中三土，保留变用木日。",
+            "timingToPreserve": "drain / changed_use，取寅卯日参末下震相木受生。"
+          },
+          {
+            "key": "8/1/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "1ca6f439c80e9fd5db16728f46a1b972dae33079a5eee09e6b5b82cfa1328582",
+            "retain": "上坎旺，三土囚，轻克能承。末震相，旺坎生木的支出仍有分量。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "「你能用原来的积累担起许多地方」「这样的消耗你确有能力承担」把冬旺等同实际个人实力。二、四段重复相震要从原水取气。",
+            "revision": "王孔谈亲比有信、终始如一，勿解成应试能力。旺是原体所处季气，不另作生体；取日参末木受生。",
+            "timingToPreserve": "drain / changed_use，取寅卯日参末下震相木受生。"
+          },
+          {
+            "key": "8/1/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "bcd12e1dc7690d1e6d0ac77772036c0d5d23fa216ff3b2f10b8fe77d7c6b8b73",
+            "retain": "上坎死，三土旺，前中重克。末下震囚，稍制旺土，受体所生而耗轻。 不动上坎为体，初本用下坤及中互上艮、下坤均克坎。初六动下坤变下震，水雷屯，体生末木。全盘无金生坎，原判过不了。",
+            "problem": "「刚开考时的限制最重」「早些时候少发挥的那一段并没有追上」「能在尾声把一部分做稳」虚定实际考场时间和发挥。",
+            "revision": "把考场发生过什么改回初下坤克死坎，互中两土亦旺，末震囚、受生且稍克土。朱氏分有信无咎与充实有他吉可另立一义。",
+            "timingToPreserve": "control / use，取辰戌丑未日参初本用下坤旺土来克。"
+          }
+        ]
+      }
     }
   ]
 }
