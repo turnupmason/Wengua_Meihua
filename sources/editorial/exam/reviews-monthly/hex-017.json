@@ -11,9 +11,13 @@
     "currentReadback": "泽雷随已写72篇，按篇从作者源读回标题、简断、正文、取期，修订处再读。"
   },
   "independentReview": {
-    "status": "pending",
+    "status": "ai-independent-selected-read-complete",
     "reviewerIsHuman": false,
-    "scope": "逐篇作者读回与机器排盘已另记。独立全文复核待定。"
+    "scope": "已刊各篇的逐篇指纹有效，本次修订由独立读者另行回读。",
+    "sourceSha256": "80b83db46de3697b31507d2113662a9ec92948025bf6a45ad2bc52bf9c85a454",
+    "editor": "/root/ordinary_reader",
+    "wholeArticlesRead": 12,
+    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-017.json"
   },
   "sourceEvidence": [
     {
@@ -183,6 +187,25 @@
         "17/6/丑"
       ],
       "finding": "兑变乾并未解除金克木，勿把中间同木当作末段扶助，也不据上穷归咎考生。核五气的体强弱、艮与金木双方关系及末乾申酉日。"
+    },
+    {
+      "id": "hex-017-reader-feedback-80b83db46d",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "17/3/寅",
+        "17/3/卯",
+        "17/3/辰",
+        "17/3/巳",
+        "17/3/午",
+        "17/3/未",
+        "17/3/申",
+        "17/3/酉",
+        "17/3/戌",
+        "17/3/亥",
+        "17/3/子",
+        "17/3/丑"
+      ],
+      "finding": "重读原稿与已通过项目的同卦文章，删去就近重复的结论、顺序和生硬转述，按普通读者回评再修。"
     }
   ],
   "lineReviews": [
@@ -357,8 +380,8 @@
       "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-11-21T19:16:46.828Z",
-  "sourceSha256": "0db9e4c7f82858b26f4cd23d1a41425df6c47f8cbbf0c9ed3a7615ccec744e01",
+  "reviewedAt": "2026-12-03T21:47:08.905Z",
+  "sourceSha256": "80b83db46de3697b31507d2113662a9ec92948025bf6a45ad2bc52bf9c85a454",
   "checks": {
     "scope": "泽雷随已写72篇",
     "chartComparisons": 1944,
@@ -368,5 +391,849 @@
       470,
       544
     ]
-  }
+  },
+  "revisionReadbackHistory": [],
+  "revisionReadback": {
+    "scope": "依用户反馈回修正文语序、解释和独立起笔，参照已通过的问项同卦断语。",
+    "wholeArticlesRead": 12,
+    "sourceSha256": "80b83db46de3697b31507d2113662a9ec92948025bf6a45ad2bc52bf9c85a454",
+    "previousSourceSha256": "0db9e4c7f82858b26f4cd23d1a41425df6c47f8cbbf0c9ed3a7615ccec744e01",
+    "articleReviews": [
+      {
+        "key": "17/3/寅",
+        "articleSha256": "34a1e9dcc4e31871b9baace97297f96f788e57777350f1293473b2dcb1473c06",
+        "oldArticleSha256": "c23694e88cef1697a7759548efc8d6d0b4145727d9cdc67e0b6c842dc40177fb",
+        "finding": "删去考生已有本领、获利的说法，首木中木费力与中艮薄助各有位置，末离日只参收尾受制。"
+      },
+      {
+        "key": "17/3/卯",
+        "articleSha256": "18de32b406f9ab5c3c7530341460462c24e653c1b54b09fb0c8e842b62a00ec6",
+        "oldArticleSha256": "4d2a596dc383494cb81b5ecb8eb40b13bc460b3c554fa1262f78136432ba7134",
+        "finding": "辨六三从九四而四接纳，不作反向。春旺木制艮、生离，兑制旺木费，艮之助薄，末火真克。"
+      },
+      {
+        "key": "17/3/辰",
+        "articleSha256": "f7ef9097783b5266fdb68fea249db44d801b78aa2de2f40b9b7e7ad5240dcdf8",
+        "oldArticleSha256": "62f9fc5f1f442b035aab97f119c86035cfbec10fd9b4faf26f89c9824538c769",
+        "finding": "中艮受两木制也得离生，旺土的生扶实。未由兑制两木推离失生，尾火仍克。四土日只看中途。"
+      },
+      {
+        "key": "17/3/巳",
+        "articleSha256": "858c70134b766f6a9fbcf658b0e81e88c5fcd2eea2610592100ec44ac4ad2fd8",
+        "oldArticleSha256": "0f133e16c45bcea3c4b03e43e4dfbb90c3a66c347ffd26623cc7a730763a8da9",
+        "finding": "艮得夏气真生兑，夏火旺再受木生、直接克夏弱金，既有中助也有末克，巳午只参末段。"
+      },
+      {
+        "key": "17/3/午",
+        "articleSha256": "966ae247c66cf704b8b38f7a06a008e307fcff75609245aaf00252b8e0c04925",
+        "oldArticleSha256": "cea4657cad0df806264a4b35cef3d2b199e294ce8222bc78b502798240b68a50",
+        "finding": "避免写考生已经获得。六三归从九四，得有所从但须守正。中艮有气、末离旺克，参末阻。"
+      },
+      {
+        "key": "17/3/未",
+        "articleSha256": "489ffd0b83097ded4614d1df4dabcae8ed15e13b9a560b76425dff5efe034e5a",
+        "oldArticleSha256": "e49363dbf92b200cf8a739fd552ecc6ba3a355b9f7d66f3d3b193c8cd92812db",
+        "finding": "开头下震未动前属木，末变下离生艮并直接克原兑，各有所施。兑有气仍受克，土日参中助。"
+      },
+      {
+        "key": "17/3/申",
+        "articleSha256": "106d41d6f3d5d17959550196096ffad55a9097f59b3cfd60d78191d6295d30af",
+        "oldArticleSha256": "ae90df77db7f371bbad81c61d883e6fc41ebe081ef4a3c9747d0d568e1677e94",
+        "finding": "将旧稿‘本来就有实力’回到秋兑有力，前中制弱木较易、艮助薄，弱离有木生的克照算。"
+      },
+      {
+        "key": "17/3/酉",
+        "articleSha256": "f768a09a590243cfade0e196e2278c3033c1ef0226135f8929df727b4a254b13",
+        "oldArticleSha256": "008ee2dfc0e99439eb3b8cc42b5234d78d0eca7c6a26b921fb43aae1ee95a3dc",
+        "finding": "前遇震巽由兑制，末才换离火克。朱释三近而系四、利居贞，土日只看中间可得薄助。"
+      },
+      {
+        "key": "17/3/戌",
+        "articleSha256": "94bc16ca5583c0151d61ad0bdfab4acb1c6f5e856818e59925389c5f20f8f95b",
+        "oldArticleSha256": "4a5f7d959484c838c619257f33fc33351a2166e33ab80fb9f859c986e1b86d12",
+        "finding": "旺艮受两木制仍得火生，土生兑是真助。末火有生克兑仍实，日期只从下艮参中途助"
+      },
+      {
+        "key": "17/3/亥",
+        "articleSha256": "62e6885422dfad9be81cbf7ebc333377d32aece0921943f9435d90a81776dec4",
+        "oldArticleSha256": "2ecdded48182ff5ff152ebf3368184db0e322bb7c8e3c3be40ddb3e5216cdf49",
+        "finding": "冬水旺为时令，卦无实水制离。兑制有气两木费力，艮助薄，末离所遇关系不同。"
+      },
+      {
+        "key": "17/3/子",
+        "articleSha256": "e91056d24be4e615141eae66b808ff0483b3404ac4840a16bc037c1f027158e0",
+        "oldArticleSha256": "4703b5af477e3a6ef90970ada00698703ce5462e289f425a5b8c7517a0a16743",
+        "finding": "震巽与末火各自生克分开，与‘中途有助’同在不冲突。四土日不作合格消息。"
+      },
+      {
+        "key": "17/3/丑",
+        "articleSha256": "d65bc3628891346d9f4b20b37fb66fda65d74250432df0ab159580fc8bfaacb1",
+        "oldArticleSha256": "87015669c28c993d9170f34fe8b574fe0f5c79a1d5768cb91979b7d2aae1ff23",
+        "finding": "土旺能生上兑、末离仍受生来克。孔程朱解从四有得而守正，不作现实已得或已奉承。"
+      }
+    ],
+    "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-017.json"
+  },
+  "legacyStyleReadbacks": [
+    {
+      "primaryId": 17,
+      "movingLine": 3,
+      "previousSourceSha256": "0db9e4c7f82858b26f4cd23d1a41425df6c47f8cbbf0c9ed3a7615ccec744e01",
+      "editor": "Codex",
+      "wholeArticlesRead": 12,
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 3,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "993db55e180b4cb1f78fb9be16ae172aba91303a",
+        "sourcePath": "sources/editorial/exam/monthly/hex-017.json",
+        "sourceSha256": "0db9e4c7f82858b26f4cd23d1a41425df6c47f8cbbf0c9ed3a7615ccec744e01",
+        "articleReviews": [
+          {
+            "key": "17/3/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "c23694e88cef1697a7759548efc8d6d0b4145727d9cdc67e0b6c842dc40177fb",
+            "retain": "春金囚制旺木较费力，艮死生薄，末离相又受木生。",
+            "problem": "「你花力气在该顾的地方，手上也确有所得」",
+            "otherOriginalQuote": "你使得上本领",
+            "revision": "题称“要求变了”，说成试题要求失准；变化是本下震受兑制，末下离来克兑。中艮微生不可当已经得分或用功。",
+            "timingToPreserve": "由变用下离取巳、午，只参末段火克兑。",
+            "originalTiming": [
+              [
+                "control",
+                "changed_use",
+                "末后离火得木生，参考巳、午日",
+                "取变离制兑，春令火有气、金弱，互艮之生在过程。",
+                "相离变用克囚兑，取巳、午日。"
+              ]
+            ]
+          },
+          {
+            "key": "17/3/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "4d2a596dc383494cb81b5ecb8eb40b13bc460b3c554fa1262f78136432ba7134",
+            "retain": "春两木旺；中下艮生兑薄，末离有气克弱兑。",
+            "problem": "「你已有的本领便有用处」",
+            "otherOriginalQuote": "你确能将所学用在应当顾的地方",
+            "revision": "删对选择有根据、所学已经用对的判断。春木旺是原兑制两木较费力的原因，卯月薄艮生助有限。",
+            "timingToPreserve": "由变用下离取巳、午，只参末段火克兑。",
+            "originalTiming": [
+              [
+                "control",
+                "changed_use",
+                "收束处有气的离火制金，参巳、午日",
+                "两木能生离，无水制火，不能以中间微助代末势。",
+                "相离变用克囚兑，取巳、午日。"
+              ]
+            ]
+          },
+          {
+            "key": "17/3/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "62f9fc5f1f442b035aab97f119c86035cfbec10fd9b4faf26f89c9824538c769",
+            "retain": "相兑制囚木较轻，旺艮受木制又得火生，能实助；休离得木生克兑。",
+            "problem": "「你自己有实力」",
+            "otherOriginalQuote": "对本来已有根底的你，这份支持是实在的",
+            "revision": "四土令相兑配旺艮，中助实；末离虽休，得木生无水制而仍克。把“果然有所获”留在爻辞所指的三随四。",
+            "timingToPreserve": "由用互下艮取辰、戌、丑、未，只参中段土生兑；此候扶助实。",
+            "originalTiming": [
+              [
+                "support",
+                "use_mutual",
+                "宜看中间已有相助的一段，参辰、戌、丑、未日",
+                "艮土旺，取过程中的生扶，末离克兑另断结果。",
+                "旺艮用互生相兑，取辰、戌、丑、未日看中段助力。"
+              ]
+            ]
+          },
+          {
+            "key": "17/3/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "0f133e16c45bcea3c4b03e43e4dfbb90c3a66c347ffd26623cc7a730763a8da9",
+            "retain": "夏兑死、两木休，中艮相有实生；末离旺得木生，末克最重。",
+            "problem": "「你所从有据，花在上面的心力也有了相应的收获」",
+            "otherOriginalQuote": "用在考试，哪些本领确是自己所长",
+            "revision": "不设已得收获、自己所长或手里抱有把握。夏艮土相能生弱兑；末旺离再受两木生，末克胜中助。",
+            "timingToPreserve": "由变用下离取巳、午，只参末段火克兑。",
+            "originalTiming": [
+              [
+                "control",
+                "changed_use",
+                "末后旺火制弱金，可参考巳、午日",
+                "取变离所见末阻，夏日艮土实能助兑而不能抵末克。",
+                "旺离变用克死兑，参巳、午日观末阻。"
+              ]
+            ]
+          },
+          {
+            "key": "17/3/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "cea4657cad0df806264a4b35cef3d2b199e294ce8222bc78b502798240b68a50",
+            "retain": "夏相艮有助与末旺离克死兑各就一段判断。",
+            "problem": "「自己曾得到过接济」",
+            "otherOriginalQuote": "自己有能力办成一部分",
+            "revision": "改掉过去时与部分答成的保证。离能生中艮和末离直接克兑是不同对象，中助有力不能用来证明六三必然有所得。",
+            "timingToPreserve": "由变用下离取巳、午，只参末段火克兑。",
+            "originalTiming": [
+              [
+                "control",
+                "changed_use",
+                "末离既旺又有木生，参巳、午日",
+                "变用制体是取期所凭，互艮相助属中段之利。",
+                "旺离变用克死兑，参巳、午日观末阻。"
+              ]
+            ]
+          },
+          {
+            "key": "17/3/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "e49363dbf92b200cf8a739fd552ecc6ba3a355b9f7d66f3d3b193c8cd92812db",
+            "retain": "未土旺，生相兑的中助实；末离休得生，体有气能减害。",
+            "problem": "「若问自己已经掌握的本领有没有用，这一卦是有用的」",
+            "otherOriginalQuote": "自然能够把可以发挥的本领集中起来",
+            "revision": "随有求得不能推出选准方向。只可说初震与中巽囚、兑有气，中旺艮可生兑；末休离有木生而克。",
+            "timingToPreserve": "由用互下艮取辰、戌、丑、未，只参中段土生兑；此候扶助实。",
+            "originalTiming": [
+              [
+                "support",
+                "use_mutual",
+                "中段艮土生兑可参辰、戌、丑、未日",
+                "按旺艮取过程得助之期，与末后离火克体分别衡量。",
+                "旺艮用互生相兑，取辰、戌、丑、未日看中段助力。"
+              ]
+            ]
+          },
+          {
+            "key": "17/3/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "ae90df77db7f371bbad81c61d883e6fc41ebe081ef4a3c9747d0d568e1677e94",
+            "retain": "秋兑旺制死木有余，中艮休助薄，末离囚得生有克；体旺减害。",
+            "problem": "「上兑金旺，是你本来就有能拿得出来的实力」",
+            "otherOriginalQuote": "你有足够的本领应付开始与中途",
+            "revision": "标题“本有实力”亦属同误。旺兑只是相对于秋月弱木易制，承克可减害；秋艮休所助薄，秋离囚得生仍有实克。",
+            "timingToPreserve": "由用互下艮取辰、戌、丑、未，只参中段土生兑；此候扶助薄。",
+            "originalTiming": [
+              [
+                "support",
+                "use_mutual",
+                "中间微得艮土扶持，参辰、戌、丑、未日",
+                "用互艮土休，取过程轻助，末离克兑决定收束。",
+                "休艮用互生旺兑，取辰、戌、丑、未日看中段小助。"
+              ]
+            ]
+          },
+          {
+            "key": "17/3/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "008ee2dfc0e99439eb3b8cc42b5234d78d0eca7c6a26b921fb43aae1ee95a3dc",
+            "retain": "秋旺兑不是增加得分；艮在休地，中有轻助，末离虽囚仍得两木生。",
+            "problem": "「从本领看，你有从容的一面，取舍也有根据」",
+            "otherOriginalQuote": "须承认你将心力放在适当的地方",
+            "revision": "区分秋兑旺能承克与实际发挥。制木、省力属前中；秋土薄助不等于人已经获得回报。",
+            "timingToPreserve": "由用互下艮取辰、戌、丑、未，只参中段土生兑；此候扶助薄。",
+            "originalTiming": [
+              [
+                "support",
+                "use_mutual",
+                "按用互艮土取辰、戌、丑、未日",
+                "看中间有所生扶的那一面，秋土退气，所助有限。",
+                "休艮用互生旺兑，取辰、戌、丑、未日看中段小助。"
+              ]
+            ]
+          },
+          {
+            "key": "17/3/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "4a5f7d959484c838c619257f33fc33351a2166e33ab80fb9f859c986e1b86d12",
+            "retain": "戌月相兑制囚木、旺艮助实，末休离受木生仍克。",
+            "problem": "「照眼下的实力也能应付」",
+            "otherOriginalQuote": "能帮助你拿出原有的实力",
+            "revision": "干支土令只赋兑金相气，不代人做过选择。末火对中艮有旁生、对原兑直接克，不能把中土生兑折算成免掉末克。",
+            "timingToPreserve": "由用互下艮取辰、戌、丑、未，只参中段土生兑；此候扶助实。",
+            "originalTiming": [
+              [
+                "support",
+                "use_mutual",
+                "戌月互艮有力生兑，可参辰、戌、丑、未日",
+                "取中间实助的时段，末离受木生而制体另论。",
+                "旺艮用互生相兑，取辰、戌、丑、未日看中段助力。"
+              ]
+            ]
+          },
+          {
+            "key": "17/3/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "2ecdded48182ff5ff152ebf3368184db0e322bb7c8e3c3be40ddb3e5216cdf49",
+            "retain": "冬兑休，两木相使初中费力；囚艮生薄，末死离得相木生且无水制。",
+            "problem": "「把力气用在合宜的地方，才较能将本来会的那一部分稳稳用出来」",
+            "otherOriginalQuote": "代表你的根基并不宽裕",
+            "revision": "删除会哪些、已经出力、欠余力的设定；冬金休制相木较难，艮囚助薄；冬令水旺绝非盘内水制末火。",
+            "timingToPreserve": "由用互下艮取辰、戌、丑、未，只参中段土生兑；此候扶助薄。",
+            "originalTiming": [
+              [
+                "support",
+                "use_mutual",
+                "以中途微得扶持参辰、戌、丑、未日",
+                "用互艮土在冬令力薄，日期指过程所得，末后另看离火。",
+                "囚艮用互生休兑，取辰、戌、丑、未日参弱助。"
+              ]
+            ]
+          },
+          {
+            "key": "17/3/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "4703b5af477e3a6ef90970ada00698703ce5462e289f425a5b8c7517a0a16743",
+            "retain": "子令水旺而盘无坎水来制火，冬死火仍由两处相木给生。",
+            "problem": "「你已有一定根基也能在那里派上用场」",
+            "otherOriginalQuote": "自己的实力却仍在退气",
+            "revision": "“实力退气”是把金气写成人的学习能力在退步。只结算休兑制两相木、薄艮生兑、死离得木生而实克。",
+            "timingToPreserve": "由用互下艮取辰、戌、丑、未，只参中段土生兑；此候扶助薄。",
+            "originalTiming": [
+              [
+                "support",
+                "use_mutual",
+                "中间的艮土能少许生兑，可参辰、戌、丑、未日",
+                "土囚而有生意，取助力出现的过程，不把它解释成通过的日子。",
+                "囚艮用互生休兑，取辰、戌、丑、未日参弱助。"
+              ]
+            ]
+          },
+          {
+            "key": "17/3/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "87015669c28c993d9170f34fe8b574fe0f5c79a1d5768cb91979b7d2aae1ff23",
+            "retain": "丑旺艮实助相兑，木囚较易制；末火虽休仍有实克，只减所受之害。",
+            "problem": "「原有的实力可以用在值得用的地方」",
+            "otherOriginalQuote": "还须所求的结果也肯与你相合",
+            "revision": "结果无意愿；删“能做好的事”及所选已有所得。土旺金相、离休得木生，两者同时成立，接受火克较轻仍不改原判。",
+            "timingToPreserve": "由用互下艮取辰、戌、丑、未，只参中段土生兑；此候扶助实。",
+            "originalTiming": [
+              [
+                "support",
+                "use_mutual",
+                "取旺艮生有气之兑，可参考辰、戌、丑、未日",
+                "按用互取中段助益，所参的好处不更改结果处受克。",
+                "旺艮用互生相兑，取辰、戌、丑、未日看中段助力。"
+              ]
+            ]
+          }
+        ],
+        "classicalNotes": {
+          "经象": "库经作“係丈夫，失小子。随有求得，利居贞。”小象“係丈夫，志舍下也”。",
+          "王弼": "六三阴在随时必有所系，初已为六二所据，舍初而系四；三、四皆无正应。初在己下、四在己上，小象之下即初。",
+          "孔颖达": "初九被六二所据，三近四；三往随于四，四无他应不能逆己，三所求得。不可妄动，唯利俱处守正。丈夫、小子借阴阳之象明人事，非实际人物。不要写成九四反来追随六三。",
+          "程颐": "三虽与初同体，却切近九四；舍下从上，取从明从善之义。四无应，无随之者，三来则亲善。“利居贞”戒非理枉道而取爱遂求，自守正才是君子之随。",
+          "朱熹": "三近而系四、失初，与六二正相反。九四阳刚当任，六三随之而求可得；非正应故有邪媚之嫌，告诫占者居贞。朱释小象只注“舍”之读音。"
+        },
+        "notes": [
+          "固定刊本全部难；无一篇无日期或参成绩消息。重点是全部十二篇都有日期，但春夏火日只看末阻，秋冬及四土只看中助。",
+          "泽雷随静上兑为体，本用下震受兑制。二至四取下艮为用互，三至五取上巽为体互，合风山渐；中段兑制上巽、下艮生兑。末六三动，下震变下离，静上兑不动，成泽火革；离克兑。",
+          "震、巽各可生离、制艮；离又可生艮。每组作用各就直接施受说明，不沿离生艮再生金抵销离克原兑，不从兑制木推为离失生。五候保留原旺衰，不增盘内水制火。",
+          "旧稿不只是假设能力，多数还把爻辞有求得写成考生已选对、先前已收获，或称考试要求临场改变。原标题、简断、结尾都需一并检查。"
+        ],
+        "existingIndependentCoverage": {
+          "path": "sources/editorial/exam/second-reviews-monthly/hex-017.json",
+          "trackedAtFixedCommit": false
+        },
+        "evidence": [
+          {
+            "path": "sources/original/yijing64.txt",
+            "sha256": "cb3f5b347970a49a46ced459e34928797187fa23e86e42e0da80850b9caf38f6",
+            "lines": [
+              724,
+              726
+            ],
+            "original": [
+              {
+                "line": 724,
+                "text": "六三，係丈夫，失小子。随有求得，利居贞。"
+              },
+              {
+                "line": 726,
+                "text": "《象》曰：“係丈夫”，志舍下也。"
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/zhouyi-zhengyi-hans/02隨.txt",
+            "sha256": "a82129d595777dd13ca504f8bc34aa6562636de495b59d72139124e175cb7435",
+            "lines": [
+              36,
+              37,
+              38
+            ],
+            "original": [
+              {
+                "line": 36,
+                "text": "六三：系丈夫，失小子。随有求得，利居贞。阴之为物，以处随世，不能独立，必有系也。虽体下卦，二巳据初，将何所附？故舍初系四，志在“丈夫”。四俱无应，亦欲于巳随之，则得其所求矣，故曰“随有求得”也。应非其正，以系于人，何可以妄曰“利居贞”也？初处己下，四处已上，故曰“系丈夫，失小子”也。 "
+              },
+              {
+                "line": 37,
+                "text": "[疏]“六三系丈夫”至“利居贞”。○正义曰：六三阴柔，近于九四，是系于“丈夫”也。初九既被六二之所据，六三不可复往从之，是“失小子”也。“随有求得”者，三从往随于四，四亦更无他应。己往随于四，四不能逆己，是三之所随，有求而皆得也。“利居贞”者，己非其正，以系于人，不可妄动，唯利在俱处守正，故云“利居贞也”。○注“四俱无应”至“小子也”。○正义曰：“四俱无应”者，三既无应，四亦无应，是四与三俱无应也。此六二、六三因阴阳之象，假丈夫、小子以明人事，馀无义也。 "
+              },
+              {
+                "line": 38,
+                "text": "《象》曰：“系丈夫”，志舍下也。“下”谓初也。 "
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+            "sha256": "d36a94ba505cd18c7d2b6a3d553c4fb06c15b0fd5888544e5d413e7b14efca6b",
+            "lines": [
+              92,
+              94,
+              96
+            ],
+            "original": [
+              {
+                "line": 92,
+                "text": "人之所随得正则远邪从非则失是无两从之理二苟系初则失五矣弗能兼与也所以戒人从正当专一也六三系丈夫失小子随有求得利居贞丈夫九四也小子初也阳之在上者丈夫也居下者小子也三虽与初同体而切近于四故系于四也大抵阴柔不能自立常亲系于所近者上系于四故下失于初舎初从上得随之宜也上随则善也如昏之"
+              },
+              {
+                "line": 94,
+                "text": "随明事之从善上随也背是从非舎明逐暗下随也四亦无应无随之者也近得三之随必与之亲善故三之随四有求必得也人之随于上而上与之是得所求也又凡所求者可得也虽然固不可非理枉道以随于上苟取爱以遂所求如此乃小人邪謟趋利之为也故云利居贞自处于正则所谓有求而必得者乃正事君子之随也象曰系丈夫志舎下也"
+              },
+              {
+                "line": 96,
+                "text": "既随于上则是其志舎下而不从也舎下而从上舎卑而从高也于随为善矣九四随有获贞凶有孚在道以明何咎九四以阳刚之才处臣位之极若于随有获则虽正亦凶有获谓得天下之心随于己为臣之道当使恩威一出于上众心皆随于君若人心从己危疑之道也故凶居此地者奈何唯孚诚积于中动为合于道以明哲处之则又何咎古之人有行之者伊尹周公"
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+            "sha256": "dbd6db4c6c90f8d4df1344a2d4c988ccafaabe200b40583093c541fa1c027649",
+            "lines": [
+              152
+            ],
+            "original": [
+              {
+                "line": 152,
+                "text": "象曰官有渝从正吉也出门交有功不失也○六二系小子失丈夫〈初阳在下而近五阳正应而远二阴柔不能自守以须正应故其象如此凶吝可知〉〈不假言矣〉象曰系小子弗兼与也○六三系丈夫失小子随有求得利居贞〈丈夫谓九四小子亦谓初也三近系四而失于初其象与六二正相反四阳当〉〈任而已随之有求必得然非正应故有不正而为邪媚之嫌故其占如此而又戒以居贞也〉象曰系丈夫志舍下也〈舍音舍〉○九四随有获贞凶有孚在道以明何咎〈九四以刚居上之下与五同德故其占随而有获然势陵于五故虽正而凶惟有孚在道而明〉〈则上安而下从之可以无咎也占者当时之任宜审此戒〉象曰随有获其义凶也有"
+              }
+            ]
+          }
+        ],
+        "seasonRuleSource": "sources/editorial/exam/hex-017.json",
+        "seasonRuleSourceSha256": "3021350ed4e311f7b67aa017043a9758730daa390d955d673d08576ee06408d7",
+        "recalculationSource": {
+          "path": "sources/audit/exam-six-role/blind-facts.json",
+          "sha256": "8df58fbb35bed6a543b2afa54ad80a3ca3138c64c415098b6f7dbe841e8f4f36"
+        },
+        "formalReview": {
+          "path": "sources/editorial/exam/review-v2/hex-017.json",
+          "sha256": "14bf8e1f03d1c60bc965db06825fa9fe0fcd2d2864443afacd30818792c7356b"
+        },
+        "fiveSeasons": [
+          {
+            "season": "spring-wood",
+            "outcome": "difficult",
+            "stages": [
+              [
+                17,
+                "泽雷随"
+              ],
+              [
+                53,
+                "风山渐"
+              ],
+              [
+                49,
+                "泽火革"
+              ]
+            ],
+            "nodes": [
+              [
+                "use",
+                "震",
+                "木",
+                "旺"
+              ],
+              [
+                "body",
+                "兑",
+                "金",
+                "囚"
+              ],
+              [
+                "use_mutual",
+                "艮",
+                "土",
+                "死"
+              ],
+              [
+                "body_mutual",
+                "巽",
+                "木",
+                "旺"
+              ],
+              [
+                "changed_use",
+                "离",
+                "火",
+                "相"
+              ],
+              [
+                "body_inherited",
+                "兑",
+                "金",
+                "囚"
+              ]
+            ],
+            "relations": [
+              [
+                "use",
+                "body_controls_use"
+              ],
+              [
+                "use_mutual",
+                "use_generates_body"
+              ],
+              [
+                "body_mutual",
+                "body_controls_use"
+              ],
+              [
+                "changed_use",
+                "use_controls_body"
+              ]
+            ],
+            "originalJudgment": "体兑金，用互艮土生体，变用离火克体，有生有克，克在末后。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。离火得震、巽二木相生而无水制，《观梅占》「克体之卦气盛」（144 行），按有力论。旺衰：寅卯月兑金囚，震、巽木旺，前两段费力；艮土死，生力薄；离火相克体。《衰旺论》「若体衰而逢克，则其凶甚矣」（688 行）。六三「係丈夫，失小子。随有求得，利居贞」，小象「志舍下也」。寅卯月求得的是主问里写对的几步；前段耗时、末段克体之卦相，吉辞不改结论。",
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原声明：该位置对原体的关系与事件种类一致，事件吉凶与新结论相合。"
+            }
+          },
+          {
+            "season": "summer-fire",
+            "outcome": "difficult",
+            "stages": [
+              [
+                17,
+                "泽雷随"
+              ],
+              [
+                53,
+                "风山渐"
+              ],
+              [
+                49,
+                "泽火革"
+              ]
+            ],
+            "nodes": [
+              [
+                "use",
+                "震",
+                "木",
+                "休"
+              ],
+              [
+                "body",
+                "兑",
+                "金",
+                "死"
+              ],
+              [
+                "use_mutual",
+                "艮",
+                "土",
+                "相"
+              ],
+              [
+                "body_mutual",
+                "巽",
+                "木",
+                "休"
+              ],
+              [
+                "changed_use",
+                "离",
+                "火",
+                "旺"
+              ],
+              [
+                "body_inherited",
+                "兑",
+                "金",
+                "死"
+              ]
+            ],
+            "relations": [
+              [
+                "use",
+                "body_controls_use"
+              ],
+              [
+                "use_mutual",
+                "use_generates_body"
+              ],
+              [
+                "body_mutual",
+                "body_controls_use"
+              ],
+              [
+                "changed_use",
+                "use_controls_body"
+              ]
+            ],
+            "originalJudgment": "体兑金，用互艮土生体，变用离火克体，有生有克，克在末后。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。离火得震、巽二木相生而无水制，《观梅占》「克体之卦气盛」（144 行），按有力论。旺衰：巳午月兑金死，离火旺克体；艮土相，中段之助是实的，抵不过末段之克。《衰旺论》「若体衰而逢克，则其凶甚矣」（688 行），本爻五月中最重。六三「随有求得」为吉辞，得在中间两道复习过的题；巳午月离火旺而体死，最后一问丢得重，所得抵不回，不改结论。",
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原声明：该位置对原体的关系与事件种类一致，事件吉凶与新结论相合。"
+            }
+          },
+          {
+            "season": "autumn-metal",
+            "outcome": "difficult",
+            "stages": [
+              [
+                17,
+                "泽雷随"
+              ],
+              [
+                53,
+                "风山渐"
+              ],
+              [
+                49,
+                "泽火革"
+              ]
+            ],
+            "nodes": [
+              [
+                "use",
+                "震",
+                "木",
+                "死"
+              ],
+              [
+                "body",
+                "兑",
+                "金",
+                "旺"
+              ],
+              [
+                "use_mutual",
+                "艮",
+                "土",
+                "休"
+              ],
+              [
+                "body_mutual",
+                "巽",
+                "木",
+                "死"
+              ],
+              [
+                "changed_use",
+                "离",
+                "火",
+                "囚"
+              ],
+              [
+                "body_inherited",
+                "兑",
+                "金",
+                "旺"
+              ]
+            ],
+            "relations": [
+              [
+                "use",
+                "body_controls_use"
+              ],
+              [
+                "use_mutual",
+                "use_generates_body"
+              ],
+              [
+                "body_mutual",
+                "body_controls_use"
+              ],
+              [
+                "changed_use",
+                "use_controls_body"
+              ]
+            ],
+            "originalJudgment": "体兑金，用互艮土生体，变用离火克体，有生有克，克在末后。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。离火得震、巽二木相生而无水制，《观梅占》「克体之卦气盛」（144 行），按有力论。旺衰：申酉月兑金旺，前两段答得稳；艮土休为无气，中段之助轻；离火囚而得生。《体用衰旺之诀》「凡体卦宜乘旺……虽有他卦克之，亦无大害」（804 行），体旺只减其害，不改方向。六三「随有求得，利居贞」。申酉月体旺，主问跟得准而得分；末段克体之卦得生而有力，追讨省掉的理由，不改结论。",
+            "formalTiming": {
+              "changed": true,
+              "reason": "仍取 support / use_mutual 中段过程吉应（不成之篇可留过程阶段的局部帮助，不用变用吉应与结果日）；艮休为无气，事件改写为一小段补助。"
+            }
+          },
+          {
+            "season": "winter-water",
+            "outcome": "difficult",
+            "stages": [
+              [
+                17,
+                "泽雷随"
+              ],
+              [
+                53,
+                "风山渐"
+              ],
+              [
+                49,
+                "泽火革"
+              ]
+            ],
+            "nodes": [
+              [
+                "use",
+                "震",
+                "木",
+                "相"
+              ],
+              [
+                "body",
+                "兑",
+                "金",
+                "休"
+              ],
+              [
+                "use_mutual",
+                "艮",
+                "土",
+                "囚"
+              ],
+              [
+                "body_mutual",
+                "巽",
+                "木",
+                "相"
+              ],
+              [
+                "changed_use",
+                "离",
+                "火",
+                "死"
+              ],
+              [
+                "body_inherited",
+                "兑",
+                "金",
+                "休"
+              ]
+            ],
+            "relations": [
+              [
+                "use",
+                "body_controls_use"
+              ],
+              [
+                "use_mutual",
+                "use_generates_body"
+              ],
+              [
+                "body_mutual",
+                "body_controls_use"
+              ],
+              [
+                "changed_use",
+                "use_controls_body"
+              ]
+            ],
+            "originalJudgment": "体兑金，用互艮土生体，变用离火克体，有生有克，克在末后。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。离火得震、巽二木相生而无水制，《观梅占》「克体之卦气盛」（144 行），按有力论。旺衰：亥子月兑金休，震、巽木相，前两段费力；艮土囚，生力薄；离火死而得生，末阻不轻。六三小象「志舍下也」，跟定一种写法而舍其余。亥子月所得落在选定写法的几题，来回换写法耗时，末阻不轻，不改结论。",
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原声明：support / use_mutual 与囚艮生体相符，是过程阶段的局部帮助，不用变用吉应与结果日，与不成相合。"
+            }
+          },
+          {
+            "season": "seasonal-earth",
+            "outcome": "difficult",
+            "stages": [
+              [
+                17,
+                "泽雷随"
+              ],
+              [
+                53,
+                "风山渐"
+              ],
+              [
+                49,
+                "泽火革"
+              ]
+            ],
+            "nodes": [
+              [
+                "use",
+                "震",
+                "木",
+                "囚"
+              ],
+              [
+                "body",
+                "兑",
+                "金",
+                "相"
+              ],
+              [
+                "use_mutual",
+                "艮",
+                "土",
+                "旺"
+              ],
+              [
+                "body_mutual",
+                "巽",
+                "木",
+                "囚"
+              ],
+              [
+                "changed_use",
+                "离",
+                "火",
+                "休"
+              ],
+              [
+                "body_inherited",
+                "兑",
+                "金",
+                "相"
+              ]
+            ],
+            "relations": [
+              [
+                "use",
+                "body_controls_use"
+              ],
+              [
+                "use_mutual",
+                "use_generates_body"
+              ],
+              [
+                "body_mutual",
+                "body_controls_use"
+              ],
+              [
+                "changed_use",
+                "use_controls_body"
+              ]
+            ],
+            "originalJudgment": "体兑金，用互艮土生体，变用离火克体，有生有克，克在末后。《体用互变之诀》「变卦克体，事于末后，必有不吉」（798 行），定为过不了。离火得震、巽二木相生而无水制，《观梅占》「克体之卦气盛」（144 行），按有力论。旺衰：辰戌丑未月兑金相，体有气；艮土旺，受木克又得火生，中段之助实；离火休而得生，末阻有力。体有气只减其害。六三「随有求得」。辰戌丑未月艮旺，中段练熟的题型确有所得；末段克体之卦得生而有力，串链之题补不全，不改结论。",
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原声明：support / use_mutual 旺艮生体之中段过程吉应，写成局部帮助，不用变用吉应与结果日，与不成相合。"
+            }
+          }
+        ]
+      }
+    }
+  ]
 }
