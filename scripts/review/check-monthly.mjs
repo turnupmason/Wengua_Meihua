@@ -177,7 +177,11 @@ export async function auditMonthly(name,{ids,draft=false,docs=false}={}) {
     const opening=sentences.slice(0,2).join('。');
     return verdict.test(opening)?opening:sentences.slice(2).find(sentence=>verdict.test(sentence))??opening;
    };
-   const first=verdictLead(a.paragraphs[0],true),shortFirst=verdictLead(a.short);
+   // An exam article can introduce its evidence before giving the verdict.
+   const verdictParagraph=name==='exam'
+    ? a.paragraphs.find(p=>c.verdict[a.outcome].test(p))??a.paragraphs[0]
+    : a.paragraphs[0];
+   const first=verdictLead(verdictParagraph,true),shortFirst=verdictLead(a.short);
    if(name==='exam' && calendarLead.test(a.paragraphs[0]))
     err(key,'exam-opening', '正文首句重复了标题中的爻位和月令');
    if(workplace){
@@ -202,7 +206,7 @@ export async function auditMonthly(name,{ids,draft=false,docs=false}={}) {
      if(!found||found.articleSha256!==sha256(JSON.stringify(a))||typeof found.finding!=='string'||han(found.finding)<8)err(key,label+'-article-receipt','Exact article hash and substantive reading finding required');else report.confession[field]++;
     }
    }
-   if(!confession)for(const [label,sent] of [['opening-verdict',first],['short-verdict',shortFirst]]) {
+   if(!confession)for(const [label,sent] of [[name==='exam'?'body-verdict':'opening-verdict',first],['short-verdict',shortFirst]]) {
     if(!c.verdict[a.outcome].test(sent))err(key,label,sent);
     if(c.contra){if(c.contra[a.outcome].test(sent))err(key,label,'含相反说法：'+sent);}
     else for(const o of outcomes)if(o!==a.outcome&&c.verdict[o].test(sent.replace(c.verdict[a.outcome],'')))err(key,label,'含另一档判词：'+sent);
