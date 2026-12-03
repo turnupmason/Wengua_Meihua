@@ -1,6 +1,6 @@
 # 考试逐月长稿：3072 篇预览
 
-更新日期为 2026-12-03（America/New_York）。本批回修天雷无妄六二，共 12 篇。累计 3,072 篇，目标 4,608 篇，尚余 1,536 篇。新稿下一篇为泽天夬九五寅月。
+更新日期为 2026-12-03（America/New_York）。本批回修地雷复六四，共 12 篇。累计 3,072 篇，目标 4,608 篇，尚余 1,536 篇。新稿下一篇为泽天夬九五寅月。
 
 每篇正文下方可直接查看应期。有日期时会说明所参的事。有些篇只适合看整场的得失，应期一栏会写明原因。
 
@@ -29,7 +29,7 @@
 | 火雷噬嗑 | 72 | [打开全文](hex-021.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-021.json) |
 | 山火贲 | 72 | [打开全文](hex-022.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-022.json) |
 | 山地剥 | 72 | [打开全文](hex-023.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-023.json) |
-| 地雷复 | 72 | [打开全文](hex-024.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-024.json) · [已复核 12 篇](../../../sources/editorial/exam/second-reviews-monthly/hex-024.json) |
+| 地雷复 | 72 | [打开全文](hex-024.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-024.json) · [已复核 24 篇](../../../sources/editorial/exam/second-reviews-monthly/hex-024.json) |
 | 天雷无妄 | 72 | [打开全文](hex-025.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-025.json) · [已复核 12 篇](../../../sources/editorial/exam/second-reviews-monthly/hex-025.json) |
 | 山天大畜 | 72 | [打开全文](hex-026.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-026.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-026.json) |
 | 山雷颐 | 72 | [打开全文](hex-027.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-027.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-027.json) |
@@ -79,7 +79,7 @@
 
 ## 检查与阅读状态
 
-3,072 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、水天需 72 篇、天水讼 72 篇、地水师 72 篇、水地比 72 篇、风天小畜 72 篇、天泽履 72 篇、地天泰 72 篇、天地否 72 篇、天火同人 72 篇、火天大有 72 篇、地山谦 72 篇、泽雷随 12 篇、山风蛊 12 篇、地雷复 12 篇、天雷无妄 12 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇、雷风恒 72 篇、天山遁 72 篇、雷天大壮 72 篇、火地晋 72 篇、地火明夷 72 篇、风火家人 72 篇、火泽睽 72 篇、水山蹇 72 篇、雷水解 72 篇、山泽损 72 篇、风雷益 72 篇、泽天夬 48 篇有逐篇独立 AI 二读。已发布文稿共 82,944 项独立排盘比较、6,144 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
+3,072 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、水天需 72 篇、天水讼 72 篇、地水师 72 篇、水地比 72 篇、风天小畜 72 篇、天泽履 72 篇、地天泰 72 篇、天地否 72 篇、天火同人 72 篇、火天大有 72 篇、地山谦 72 篇、泽雷随 12 篇、山风蛊 12 篇、地雷复 24 篇、天雷无妄 12 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇、雷风恒 72 篇、天山遁 72 篇、雷天大壮 72 篇、火地晋 72 篇、地火明夷 72 篇、风火家人 72 篇、火泽睽 72 篇、水山蹇 72 篇、雷水解 72 篇、山泽损 72 篇、风雷益 72 篇、泽天夬 48 篇有逐篇独立 AI 二读。已发布文稿共 82,944 项独立排盘比较、6,144 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
 
 [逐月核查方法](../../review/MONTHLY_AUDIT_METHOD.md) · [机器核查记录](../../review/EXAM_MONTHLY_CHECKS.json) · [交付清单](manifest.json)
 
