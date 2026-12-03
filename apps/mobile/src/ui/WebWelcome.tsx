@@ -9,6 +9,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
+import { CLOUD, native } from '../services/cloud';
 import { BrandMark } from './BrandMark';
 import { DOMAINS, enabledQuestions, questionById, readinessOf } from '../domain/questionCatalog';
 import type { Profile } from '../domain/profile';
@@ -267,23 +268,35 @@ const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
   },
 ];
 
+/** 常见问题：一次只展开一条，点开另一条时前一条自动收起，页面不会越拉越长（2026-12-03 用户要求）。 */
 function Faq() {
   const [group, setGroup] = useState(FAQ[0].group);
+  const [open, setOpen] = useState<string | null>(FAQ[0].items[0].q);
   const current = FAQ.find((g) => g.group === group) ?? FAQ[0];
   return (
     <div className="faq2">
       <div className="faq2-tabs" role="tablist" aria-label="问题分类">
         {FAQ.map((g) => (
-          <button key={g.group} type="button" role="tab" aria-selected={g.group === current.group} className={g.group === current.group ? 'on' : ''} onClick={() => setGroup(g.group)}>
+          <button key={g.group} type="button" role="tab" aria-selected={g.group === current.group} className={g.group === current.group ? 'on' : ''} onClick={() => {
+              setGroup(g.group);
+              setOpen(g.items[0]?.q ?? null);
+            }}>
             {g.group}
             <small>{g.items.length}</small>
           </button>
         ))}
       </div>
       <div className="faq" role="tabpanel">
-        {current.items.map((it, i) => (
-          <details key={it.q} open={i === 0}>
-            <summary>{it.q}</summary>
+        {current.items.map((it) => (
+          <details key={it.q} open={open === it.q}>
+            <summary
+              onClick={(e) => {
+                e.preventDefault();
+                setOpen((o) => (o === it.q ? null : it.q));
+              }}
+            >
+              {it.q}
+            </summary>
             <p>{it.a}</p>
           </details>
         ))}
@@ -512,6 +525,52 @@ function useWebTheme(): [boolean, () => void] {
   return [dark, toggle];
 }
 
+/** iPhone / iPad 上的浏览器（不是 App 本身）。 */
+function iosBrowser() {
+  if (typeof navigator === 'undefined' || native()) return false;
+  const ua = navigator.userAgent;
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+/**
+ * 手机用 App（2026-12-03 用户定：手机上主要用 App，网页是退一步的办法）：iPhone 上打开网站时顶部一条，
+ * 上架后（填了 VITE_APP_STORE_URL）是「下载 App」，上架前说「即将上架」。关掉后本机记住。
+ */
+function AppBar() {
+  const [show, setShow] = useState(() => {
+    if (!iosBrowser()) return false;
+    try {
+      return localStorage.getItem('wengua.appbar.closed') !== (CLOUD.appStoreUrl || 'soon');
+    } catch {
+      return true;
+    }
+  });
+  if (!show) return null;
+  const close = () => {
+    setShow(false);
+    try {
+      localStorage.setItem('wengua.appbar.closed', CLOUD.appStoreUrl || 'soon');
+    } catch {
+      /* 不记也行 */
+    }
+  };
+  return (
+    <div className="appbar" role="region" aria-label="问卦 App">
+      <BrandMark />
+      <p>
+        <b>问卦 App</b>
+        <small>{CLOUD.appStoreUrl ? '手机上用 App，起卦更顺手' : 'iPhone 版即将上架 App Store'}</small>
+      </p>
+      {CLOUD.appStoreUrl && (
+        <a className="appbar-go" href={CLOUD.appStoreUrl} target="_blank" rel="noopener noreferrer">
+          下载
+        </a>
+      )}
+      <button type="button" className="appbar-x" onClick={close} aria-label="关闭">✕</button>
+    </div>
+  );
+}
+
 export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [dark, toggleTheme] = useWebTheme();
@@ -596,6 +655,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
 
   return (
     <div className={`ww ${dark ? 'dark' : ''}`} ref={root}>
+      <AppBar />
       {page === 'welcome' ? (
         <>
           <section className="hero">

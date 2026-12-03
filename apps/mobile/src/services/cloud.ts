@@ -17,6 +17,8 @@ export const CLOUD = {
   googleWebClientId: env.VITE_GOOGLE_WEB_CLIENT_ID ?? '',
   /** Where the 断语 server is (default: this site on the web, https://wengualabs.com in the app). */
   apiBase: env.VITE_API_BASE ?? '',
+  /** 问卦在 App Store 的页面（上架后填 VITE_APP_STORE_URL；没填时手机网页只提示「即将上架」）。 */
+  appStoreUrl: env.VITE_APP_STORE_URL ?? '',
 };
 
 /**
