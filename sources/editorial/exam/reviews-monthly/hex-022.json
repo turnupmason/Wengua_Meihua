@@ -11,9 +11,13 @@
     "currentReadback": "山火贲已写72篇，按篇从作者源读回标题、简断、正文、取期，修订处再读。"
   },
   "independentReview": {
-    "status": "pending",
+    "status": "ai-independent-selected-read-complete",
     "reviewerIsHuman": false,
-    "scope": "逐篇作者读回与机器排盘已另记。独立全文复核待定。"
+    "scope": "已刊各篇的逐篇指纹有效，本次修订由独立读者另行回读。",
+    "sourceSha256": "5af6d5e7895b41a26529d45390540a783989db45e816a3360ba586bd3b9b18b3",
+    "editor": "/root/ordinary_reader",
+    "wholeArticlesRead": 12,
+    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-022.json"
   },
   "sourceEvidence": [
     {
@@ -223,6 +227,25 @@
         "22/6/丑"
       ],
       "finding": "本用艮与末用坤同土，皆由离火生。两土制坎按第八节合盘一次计作用，未将末土提前记作一段已发生的情节，也无倍数相加。春季互震旺，参经过有利，不移为通过之期。夏土得相且火旺，土令土旺而火休，皆取末坤所耗。申酉与亥子以中坎取期，秋水相而受制，冬水旺而弱土只稍解，震相有助不抵末泄。白贲之无咎指能反素，仍判过不了。"
+    },
+    {
+      "id": "hex-022-reader-feedback-5af6d5e789",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "22/5/寅",
+        "22/5/卯",
+        "22/5/辰",
+        "22/5/巳",
+        "22/5/午",
+        "22/5/未",
+        "22/5/申",
+        "22/5/酉",
+        "22/5/戌",
+        "22/5/亥",
+        "22/5/子",
+        "22/5/丑"
+      ],
+      "finding": "重读原稿与已通过项目的同卦文章，删去就近重复的结论、顺序和生硬转述，按普通读者回评再修。"
     }
   ],
   "lineReviews": [
@@ -407,8 +430,8 @@
       "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-11-22T01:08:59.072Z",
-  "sourceSha256": "5ca32a654a852ddd7fdbc31a7993da9b4815ece449bb7b49b820660e9fd9791b",
+  "reviewedAt": "2026-12-03T22:51:53.835Z",
+  "sourceSha256": "5af6d5e7895b41a26529d45390540a783989db45e816a3360ba586bd3b9b18b3",
   "checks": {
     "scope": "山火贲已写72篇",
     "chartComparisons": 1944,
@@ -418,5 +441,1206 @@
       484,
       560
     ]
-  }
+  },
+  "revisionReadbackHistory": [],
+  "revisionReadback": {
+    "scope": "依用户反馈回修正文语序、解释和独立起笔，参照已通过的问项同卦断语。",
+    "wholeArticlesRead": 12,
+    "sourceSha256": "5af6d5e7895b41a26529d45390540a783989db45e816a3360ba586bd3b9b18b3",
+    "previousSourceSha256": "5ca32a654a852ddd7fdbc31a7993da9b4815ece449bb7b49b820660e9fd9791b",
+    "articleReviews": [
+      {
+        "key": "22/5/寅",
+        "articleSha256": "9af97d2c494e287823ca62d10f0b95a897e7ec27eecd2641e0eaa62cd2e77847",
+        "oldArticleSha256": "88aade11ab9fd03a48d0c8e394a7525b4a4360d0105e6522490d8fd951154b12",
+        "finding": "将初艮受火生又制中坎、旺震与末巽两处生火分别说。寅卯日恢复参合格消息。"
+      },
+      {
+        "key": "22/5/卯",
+        "articleSha256": "55410b3224b39d0c25d5d6d6a839ee305fdea543108da0b54423170f02928d0f",
+        "oldArticleSha256": "8cb2c7bf8489133a6bc701c292c7d1e8962503197181ceec45d2a5a19a5f8e6c",
+        "finding": "从礼薄、守质解释吝终吉，卦上两旺木分中末。恢复原名成用途，排除题面或成绩日断言。"
+      },
+      {
+        "key": "22/5/辰",
+        "articleSha256": "09102d29dc0b987195e66b01409788b0e1298f607e2d9a6991c506b0acb48f1b",
+        "oldArticleSha256": "e2d520c300a90370a9bf862a6204cae804989c7af9477c595ae6d8e47f1c7469",
+        "finding": "旺艮初耗与制弱坎并见，弱震末巽虽薄仍有生。四土日只参最初的费力。"
+      },
+      {
+        "key": "22/5/巳",
+        "articleSha256": "f06c9b220b0b883c9349311c87e5578977ab80b16d31c57bfbcdaecce060671a",
+        "oldArticleSha256": "c69bcf26f61468c8316d83c3c07713d7cc0814def5654bd430c963fa26773be7",
+        "finding": "旺离能担初耗，坎弱又受制，末巽薄生保留；同组木日只参可能获知合格。"
+      },
+      {
+        "key": "22/5/午",
+        "articleSha256": "a2f79b079490f1819080a9936efb1ec34eef1f98d643822d3811f34afe8c3369",
+        "oldArticleSha256": "7c85d26672f59fc6a469c9a9adfeb3a5c4f950890f5e008ff7e2dadbc3da3751",
+        "finding": "以夏火自身有力说明不靠薄木独撑。补正寅卯日不是只看末段扶助，而是参获知合格。"
+      },
+      {
+        "key": "22/5/未",
+        "articleSha256": "a6580c9d0203b4e246f95789839c70225d101d3191a88a389e835cbc8793cc7f",
+        "oldArticleSha256": "9f30edb10c745f77b59279b5c04a1c801e9cadc7346e1eb957ff0dc89059bc25",
+        "finding": "初艮旺而被退离所生，中坎弱受其制，末巽少气仍生。期栏照四土日参起头耗。"
+      },
+      {
+        "key": "22/5/申",
+        "articleSha256": "ad26c6a0a6d763d6128447c88cf0f6f041fcdf523006889d0a6ac123a2f94b59",
+        "oldArticleSha256": "806f68008ab104a3750a4103e74818596729857b917686cb6238bb2075b597e9",
+        "finding": "秋火弱中坎有气，艮退势所制有限，末巽的生很薄。厘清末生断成与中坎受阻的取期不同。"
+      },
+      {
+        "key": "22/5/酉",
+        "articleSha256": "f9cd2454fec3b2cb90d66411e6d1cb357e709e9458b85da95cf9f97d9bb70ee3",
+        "oldArticleSha256": "dc14763a22d7b74ed7cf0134f986ef05c1379839c7bb500a3e6087d235960a88",
+        "finding": "秋水有气、木弱及水受土制都照原卦，结果取末生，亥子日仅看中途克制。"
+      },
+      {
+        "key": "22/5/戌",
+        "articleSha256": "53dc64ca1dd5eddb7c3628c9b78a7a3df0309eeb9f84fe5b0c04bf8564285a45",
+        "oldArticleSha256": "4d2288f0bd32ed9899dca72234b80f488512517140785428898f5d8e8b93e679",
+        "finding": "艮转向不同对象有耗也有制，末巽弱仍生；留四土日只参初段出力及原判能过。"
+      },
+      {
+        "key": "22/5/亥",
+        "articleSha256": "0993a0af38f8b2cb4ad31a58809fc2d4817c9d221058b5c22757c4453e7c9bab",
+        "oldArticleSha256": "d70177f0dad99eddbe229b6f3c42500fcf20ee2c031e8ab2d21349b860d4808f",
+        "finding": "旺坎克冬弱火、弱艮薄制、两木有气所生分别说明。寅卯日只参末助。"
+      },
+      {
+        "key": "22/5/子",
+        "articleSha256": "3f802c46f68a95a21573716bcd4c7294ca4e19f1e8abf69c1a46ff070ebd18e0",
+        "oldArticleSha256": "7dd098f285e4d8c39c30012a242a668d41b900cfd06aeee32b2a05e3f7f12c23",
+        "finding": "冬日中段水克与木生并见，末巽得气能扶原离。寅卯日是末助参照，非公布成绩。"
+      },
+      {
+        "key": "22/5/丑",
+        "articleSha256": "ab585cf07c5c331c5fff2a16abdff0d151accf8898cf6dd9b66f25c95e9bf7bd",
+        "oldArticleSha256": "bc3eff663833367a08488d3d13d9a6c163b4efb0c03c21034e75dc4e00b1e03f",
+        "finding": "原离助旺土的开头耗较重，中坎弱又受旺艮之制。末处薄生与终吉相应，日只看初耗。"
+      }
+    ],
+    "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-022.json"
+  },
+  "timingReaderCorrections": [
+    {
+      "sourceSha256": "5af6d5e7895b41a26529d45390540a783989db45e816a3360ba586bd3b9b18b3",
+      "previousSourceSha256": "5ca32a654a852ddd7fdbc31a7993da9b4815ece449bb7b49b820660e9fd9791b",
+      "sourceEvidence": [
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《求名占》553 行，名成之日按生体的卦气。"
+        }
+      ],
+      "reason": "恢复合格消息窗口的原用途，保留日期推算方法和取用卦位；注明正式发布日期依考试方安排。",
+      "changes": [
+        {
+          "key": "22/5/寅",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "旺巽在末处生相离，与途中旺震相续",
+            "寅、卯日参末处有力相助与得成。"
+          ],
+          "newWording": [
+            "参何时可能获知合格",
+            "寅、卯日可留意合格消息，实际出成绩以考方公布为准。"
+          ]
+        },
+        {
+          "key": "22/5/卯",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "旺巽在结果处实际生扶离火",
+            "寅、卯日依末巽参通过。"
+          ],
+          "newWording": [
+            "留意可能获知合格的时点",
+            "寅、卯日参考何时可能知道合格，正式公布由考方安排。"
+          ]
+        },
+        {
+          "key": "22/5/巳",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "末巽虽休，仍由木生旺离",
+            "寅、卯日参最后薄助与得成。"
+          ],
+          "newWording": [
+            "参可能知道合格的时候",
+            "寅、卯日可参考合格消息的时点。实际成绩按考方公布。"
+          ]
+        },
+        {
+          "key": "22/5/午",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "退气末巽在结果处生旺火",
+            "寅、卯日参收尾所得。"
+          ],
+          "newWording": [
+            "参看可能获知合格的时间",
+            "寅、卯日参考合格消息。考试方何时公布，仍依正式安排。"
+          ]
+        }
+      ]
+    }
+  ],
+  "legacyStyleReadbacks": [
+    {
+      "primaryId": 22,
+      "movingLine": 5,
+      "previousSourceSha256": "5ca32a654a852ddd7fdbc31a7993da9b4815ece449bb7b49b820660e9fd9791b",
+      "editor": "Codex",
+      "wholeArticlesRead": 12,
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 5,
+        "stage": "已刊旧稿独立预读",
+        "reviewedCommit": "04645e19c7541bee069b9a7c150c03ac95a807ac",
+        "sourcePath": "sources/editorial/exam/monthly/hex-022.json",
+        "sourceSha256": "5ca32a654a852ddd7fdbc31a7993da9b4815ece449bb7b49b820660e9fd9791b",
+        "articleReviews": [
+          {
+            "key": "22/5/寅",
+            "verdict": "退修",
+            "originalTitle": "先要靠自己，中间和最后都能得到援手",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "88aade11ab9fd03a48d0c8e394a7525b4a4360d0105e6522490d8fd951154b12",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "旺巽在末处生相离，与途中旺震相续",
+                "寅、卯日参末处有力相助与得成。",
+                "旺巽变用生相离，按求名取寅、卯日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格名单公布，名字在上面",
+              "名单以主办方官网发布的为准，截个图留底。",
+              "旺巽变用生相离，按求名取寅、卯日。"
+            ],
+            "formalKey": "career.exams.exam/22/5/spring-wood",
+            "publicDateSentence": "可留意本月12、13号前后，旺巽在末处生相离，与途中旺震相续，属吉应。寅、卯日参末处有力相助与得成。",
+            "bodyTimingSentences": [
+              "寅、卯日宜由末巽取，参的是最后这一份有气的扶助。"
+            ],
+            "timingToPreserve": "寅卯日从末上巽取，参可能何时获知合格，以考方正式通知为准。",
+            "timingFinding": "正文明确改参末助，未讲得知合格；核对原始事件与正式审，应保留结果日。",
+            "retain": "春离相，生死艮耗轻；中休坎受艮克、无金生，压力打折，旺震、末旺巽各生火。",
+            "originalPassages": [
+              "两处同时有作用，之前用掉的一份力得到补益，中间也少了再往下耗的来路。",
+              "寅、卯日宜由末巽取，参的是最后这一份有气的扶助。"
+            ],
+            "revision": "“耗的来路”拗口，初耗、中克、中生三个作用混在一起。末巽生离是取日依据，所参为能知道合格的时点。"
+          },
+          {
+            "key": "22/5/卯",
+            "verdict": "退修",
+            "originalTitle": "起头的力没有白费，到了收尾还有新的支持",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "8cb2c7bf8489133a6bc701c292c7d1e8962503197181ceec45d2a5a19a5f8e6c",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "旺巽在结果处实际生扶离火",
+                "寅、卯日依末巽参通过。",
+                "旺巽变用生相离，按求名取寅、卯日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格名单公布，名字在上面",
+              "名单以主办方官网发布的为准，截个图留底。",
+              "旺巽变用生相离，按求名取寅、卯日。"
+            ],
+            "formalKey": "career.exams.exam/22/5/spring-wood",
+            "publicDateSentence": "可留意本月12、13号前后，旺巽在结果处实际生扶离火，属吉应。寅、卯日依末巽参通过。",
+            "bodyTimingSentences": [
+              "这个先后决定了为什么寅、卯日取巽，虽然中间的震也属木。",
+              "前一次使损去的可以补，后一次扶的是所求真正落定的地方，寅、卯日也宜照末巽取，参这份有力的末助。"
+            ],
+            "timingToPreserve": "寅卯日从末上巽取，参可能何时获知合格，以考方正式通知为准。",
+            "timingFinding": "正文明确改参末助，未讲得知合格；核对原始事件与正式审，应保留结果日。",
+            "retain": "春离相，生死艮耗轻；中休坎受艮克、无金生，压力打折，旺震、末旺巽各生火。",
+            "originalPassages": [
+              "这回能过，已经得到的帮助在收尾还有接续。",
+              "若只看经过，已经能说早段所费有人帮着补起来。"
+            ],
+            "revision": "把中震写成已经发生的帮助，又凭空指定有人相助。末段正文另将结果木日说成扶助日。"
+          },
+          {
+            "key": "22/5/辰",
+            "verdict": "退修",
+            "originalTitle": "最花力在起头，后来还有小而管用的帮助",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "e2d520c300a90370a9bf862a6204cae804989c7af9477c595ae6d8e47f1c7469",
+            "originalTiming": [
+              [
+                "drain",
+                "use",
+                "旺艮居最初，受当时退气的离所生",
+                "辰、戌、丑、未日参开始所耗。",
+                "旺艮本用受休离生，参辰、戌、丑、未日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "drain",
+              "use",
+              "开篇材料题抄得太满，时间耗多了",
+              "材料题只写自己归纳的话，原文点到一两处。",
+              "旺艮本用受休离生，参辰、戌、丑、未日。"
+            ],
+            "formalKey": "career.exams.exam/22/5/seasonal-earth",
+            "publicDateSentence": "可留意本月11、14号前后，旺艮居最初，受当时退气的离所生，属耗应。辰、戌、丑、未日参开始所耗。",
+            "bodyTimingSentences": [
+              "按旺艮取的辰、戌、丑、未日，指的是头上所用的那份力。"
+            ],
+            "timingToPreserve": "辰戌丑未日从本用上艮取，只参开头付出较多。",
+            "timingFinding": "取日来源及用途符合五候正式审。",
+            "retain": "四土离休而初艮旺，初耗重；中坎死，复受旺艮制，中克轻，两木囚而只有薄生，收尾仍按生体判断。",
+            "originalPassages": [
+              "离火生艮，头上既自己余力有限，又得去承担分量不小的一边。",
+              "这里的木之所以有用，靠的是经过没有强水续克，自己留到了末处，也才得得到最后一份助。"
+            ],
+            "revision": "“头上既自己”“才得得到”不通顺。中水死而受旺土制，故此处阻轻；不必虚设本人撑到最后。"
+          },
+          {
+            "key": "22/5/巳",
+            "verdict": "退修",
+            "originalTitle": "开头担得住，末后还有扶助",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "c69bcf26f61468c8316d83c3c07713d7cc0814def5654bd430c963fa26773be7",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "末巽虽休，仍由木生旺离",
+                "寅、卯日参最后薄助与得成。",
+                "休巽变用生旺离，依求名取寅、卯日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格通知发到报名时留的邮箱",
+              "收到通知后，回主办方的查询系统再核一遍。",
+              "休巽变用生旺离，依求名取寅、卯日。"
+            ],
+            "formalKey": "career.exams.exam/22/5/summer-fire",
+            "publicDateSentence": "可留意本月12、13号前后，末巽虽休，仍由木生旺离，属吉应。寅、卯日参最后薄助与得成。",
+            "bodyTimingSentences": [
+              "寅、卯日照末巽参这一步，所应是力虽薄而仍有助，前头自己能承担，到了这里又得到一点补力，前后合看，这次能过。"
+            ],
+            "timingToPreserve": "寅卯日从末上巽取，参可能何时获知合格，以考方正式通知为准。",
+            "timingFinding": "正文明确改参末助，未讲得知合格；核对原始事件与正式审，应保留结果日。",
+            "retain": "夏离旺，生相艮有实际初耗；中囚坎受土克而力轻，休震、末休巽各只薄生，有旺火可承。",
+            "originalPassages": [
+              "碰到开头那层费力的事，你有本领担下来，这一场考试能过。",
+              "寅、卯日照末巽参这一步，所应是力虽薄而仍有助，前头自己能承担，到了这里又得到一点补力，前后合看，这次能过。"
+            ],
+            "revision": "旺火可承初耗不等于已知考生本领。日期被用来参得到补力，春夏用的是结果日。"
+          },
+          {
+            "key": "22/5/午",
+            "verdict": "退修",
+            "originalTitle": "原有的气力够用，收尾的一点帮助也能接上",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "7c85d26672f59fc6a469c9a9adfeb3a5c4f950890f5e008ff7e2dadbc3da3751",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "退气末巽在结果处生旺火",
+                "寅、卯日参收尾所得。",
+                "休巽变用生旺离，依求名取寅、卯日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格通知发到报名时留的邮箱",
+              "收到通知后，回主办方的查询系统再核一遍。",
+              "休巽变用生旺离，依求名取寅、卯日。"
+            ],
+            "formalKey": "career.exams.exam/22/5/summer-fire",
+            "publicDateSentence": "可留意本月12、13号前后，退气末巽在结果处生旺火，属吉应。寅、卯日参收尾所得。",
+            "bodyTimingSentences": [
+              "木少气，能给的薄，只在结果临成时接上已有的力量，寅、卯日宜照这一处巽木参末后所助。"
+            ],
+            "timingToPreserve": "寅卯日从末上巽取，参可能何时获知合格，以考方正式通知为准。",
+            "timingFinding": "正文明确改参末助，未讲得知合格；核对原始事件与正式审，应保留结果日。",
+            "retain": "夏离旺，生相艮有实际初耗；中囚坎受土克而力轻，休震、末休巽各只薄生，有旺火可承。",
+            "originalPassages": [
+              "凭你已有的力量，这场考试能过。",
+              "木少气，能给的薄，只在结果临成时接上已有的力量，寅、卯日宜照这一处巽木参末后所助。"
+            ],
+            "revision": "预设已有力量，又将末巽休气薄生当成日期事件。应辨末助轻重与得知合格消息。"
+          },
+          {
+            "key": "22/5/未",
+            "verdict": "退修",
+            "originalTitle": "艰难在最先，后来得到的虽少却能派上用处",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "9f30edb10c745f77b59279b5c04a1c801e9cadc7346e1eb957ff0dc89059bc25",
+            "originalTiming": [
+              [
+                "drain",
+                "use",
+                "旺土在初处受衰火所生，由自己担力",
+                "辰、戌、丑、未日参开端耗用。",
+                "旺艮本用受休离生，参辰、戌、丑、未日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "drain",
+              "use",
+              "开篇材料题抄得太满，时间耗多了",
+              "材料题只写自己归纳的话，原文点到一两处。",
+              "旺艮本用受休离生，参辰、戌、丑、未日。"
+            ],
+            "formalKey": "career.exams.exam/22/5/seasonal-earth",
+            "publicDateSentence": "可留意本月11、14号前后，旺土在初处受衰火所生，由自己担力，属耗应。辰、戌、丑、未日参开端耗用。",
+            "bodyTimingSentences": [
+              "辰、戌、丑、未日照初艮取，参起头承担的分量。"
+            ],
+            "timingToPreserve": "辰戌丑未日从本用上艮取，只参开头付出较多。",
+            "timingFinding": "取日来源及用途符合五候正式审。",
+            "retain": "四土离休而初艮旺，初耗重；中坎死，复受旺艮制，中克轻，两木囚而只有薄生，收尾仍按生体判断。",
+            "originalPassages": [
+              "这一点薄助能够用在剩下的力量上，从头所承担的也就能接到结果。",
+              "走到末处，木虽支援不多，借的是前一段少受克制留下的力。"
+            ],
+            "revision": "“薄助用在剩力上”“木借的是力”都找不出是谁做什么；中水受制、末木生火为不同关系。"
+          },
+          {
+            "key": "22/5/申",
+            "verdict": "退修",
+            "originalTitle": "最不好走是在中间，后面还有一点扶力可接",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "806f68008ab104a3750a4103e74818596729857b917686cb6238bb2075b597e9",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "坎在途中克弱离，另受艮土牵制",
+                "亥、子日参途中所受约束。",
+                "相坎体互克囚离，取亥、子日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "control",
+              "body_mutual",
+              "说理题写得太简，漏了成立条件那半句",
+              "每题写完，回头查前提那半句交代了没有。",
+              "相坎体互克囚离，取亥、子日。"
+            ],
+            "formalKey": "career.exams.exam/22/5/autumn-metal",
+            "publicDateSentence": "可留意本月21、22号前后，坎在途中克弱离，另受艮土牵制，属凶应。亥、子日参途中所受约束。",
+            "bodyTimingSentences": [
+              "亥、子日照体互坎，参的是中途已经出力又受约束之际。"
+            ],
+            "timingToPreserve": "亥子日从体互下坎取，只参中途受制。",
+            "timingFinding": "取日来源及用途符合五候正式审。",
+            "retain": "秋离囚，生休艮有耗；中相坎虽为艮所制仍来克，两木皆死、所得极少。仍按末生判能过，保留权重分歧。",
+            "originalPassages": [
+              "经过里受制是在初耗之后，自己剩下可用的力量并不多。",
+              "申月取末助，须照分量薄的情形来说，原来的火和后来生它的木都已失势，所能接续的是一点余力。"
+            ],
+            "revision": "将囚火写成已耗掉的个人余力。“申月取末助”紧邻取日期语境，易误读为应期在末，真正亥子日只参中下坎克；末生是成败依据。"
+          },
+          {
+            "key": "22/5/酉",
+            "verdict": "退修",
+            "originalTitle": "中间有一道约束，到了末尾还能得到薄助",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "dc14763a22d7b74ed7cf0134f986ef05c1379839c7bb500a3e6087d235960a88",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "秋坎有气，制弱离于中途",
+                "亥、子日参经过里实际的水克。",
+                "相坎体互克囚离，取亥、子日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "control",
+              "body_mutual",
+              "说理题写得太简，漏了成立条件那半句",
+              "每题写完，回头查前提那半句交代了没有。",
+              "相坎体互克囚离，取亥、子日。"
+            ],
+            "formalKey": "career.exams.exam/22/5/autumn-metal",
+            "publicDateSentence": "可留意本月21、22号前后，秋坎有气，制弱离于中途，属凶应。亥、子日参经过里实际的水克。",
+            "bodyTimingSentences": [
+              "亥、子日取中坎参难处，最吃紧的一节在中间，收尾所遇的性质已变。"
+            ],
+            "timingToPreserve": "亥子日从体互下坎取，只参中途受制。",
+            "timingFinding": "取日来源及用途符合五候正式审。",
+            "retain": "秋离囚，生休艮有耗；中相坎虽为艮所制仍来克，两木皆死、所得极少。仍按末生判能过，保留权重分歧。",
+            "originalPassages": [
+              "前头用去力，后来来帮你的也薄，真正觉得吃力是又遇到一层约束。",
+              "前面少费一分、少受一分，留到最后便有东西可接，两处薄木也只补到自己仍能用得上的那一点。"
+            ],
+            "revision": "第一句臆判实际感受；后一段用“留”“接”“补”连续绕说，且似可按分量抵消。秋中坎受土制仍克囚离，末死巽薄生。"
+          },
+          {
+            "key": "22/5/戌",
+            "verdict": "退修",
+            "originalTitle": "所费集中在前头，最后补上的一份力用得着",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "4d2288f0bd32ed9899dca72234b80f488512517140785428898f5d8e8b93e679",
+            "originalTiming": [
+              [
+                "drain",
+                "use",
+                "最初艮旺，须由退气离火所生",
+                "辰、戌、丑、未日参起头力有消耗。",
+                "旺艮本用受休离生，参辰、戌、丑、未日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "drain",
+              "use",
+              "开篇材料题抄得太满，时间耗多了",
+              "材料题只写自己归纳的话，原文点到一两处。",
+              "旺艮本用受休离生，参辰、戌、丑、未日。"
+            ],
+            "formalKey": "career.exams.exam/22/5/seasonal-earth",
+            "publicDateSentence": "可留意本月11、14号前后，最初艮旺，须由退气离火所生，属耗应。辰、戌、丑、未日参起头力有消耗。",
+            "bodyTimingSentences": [
+              "辰、戌、丑、未日随初艮参开端所费。"
+            ],
+            "timingToPreserve": "辰戌丑未日从本用上艮取，只参开头付出较多。",
+            "timingFinding": "取日来源及用途符合五候正式审。",
+            "retain": "四土离休而初艮旺，初耗重；中坎死，复受旺艮制，中克轻，两木囚而只有薄生，收尾仍按生体判断。",
+            "originalPassages": [
+              "末处得到的帮扶不厚，却落在成事的时候，从开头费过的力走到能通过，靠的就是这份接续。",
+              "先有较大的消耗，经过中耗去的又少，最后的巽给一份助力，照前后情形断这一场能过。"
+            ],
+            "revision": "开头与结尾几乎同意；“经过中耗去的又少”易误认有第二个施生耗，中段实际为水克有减、木生很薄。"
+          },
+          {
+            "key": "22/5/亥",
+            "verdict": "退修",
+            "originalTitle": "受制时得了一份力，到最后又来一份",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "d70177f0dad99eddbe229b6f3c42500fcf20ee2c031e8ab2d21349b860d4808f",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末巽在冬日有气，生弱离于结果处",
+                "寅、卯日参结尾相扶。",
+                "相巽变用生死离，取寅、卯日参末助。"
+              ]
+            ],
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "末题给的条件，正好说清前面那层关系",
+              "末题写完留几分钟，照它的条件回补前面几题。",
+              "相巽变用生死离，取寅、卯日参末助。"
+            ],
+            "formalKey": "career.exams.exam/22/5/winter-water",
+            "publicDateSentence": "可留意本月12、13号前后，末巽在冬日有气，生弱离于结果处，属吉应。寅、卯日参结尾相扶。",
+            "bodyTimingSentences": [
+              "寅、卯日宜照这处末巽参相扶之时，和中间受强水之克各有所在。"
+            ],
+            "timingToPreserve": "寅卯日从末上巽取，只参收束可能得到支持。",
+            "timingFinding": "取日来源及用途符合五候正式审。",
+            "retain": "冬离死，生囚艮的耗不能看太重；中旺坎虽受弱艮制，余克仍重。中震与末巽皆相，先后各生火。",
+            "originalPassages": [
+              "这一场能过，最难受的地方在中间。",
+              "这里有两处生扶，受到了也各管一段。"
+            ],
+            "revision": "“最难受”“受到了”把卦势写成本人即时感受或所历。冬旺坎在中受弱土制有限，木日所参却是收尾。"
+          },
+          {
+            "key": "22/5/子",
+            "verdict": "退修",
+            "originalTitle": "经过最紧时有实助，收尾还能受益",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "7dd098f285e4d8c39c30012a242a668d41b900cfd06aeee32b2a05e3f7f12c23",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "有气的末巽在收尾补益死离",
+                "寅、卯日参巽木在末处所助。",
+                "相巽变用生死离，取寅、卯日参末助。"
+              ]
+            ],
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "末题给的条件，正好说清前面那层关系",
+              "末题写完留几分钟，照它的条件回补前面几题。",
+              "相巽变用生死离，取寅、卯日参末助。"
+            ],
+            "formalKey": "career.exams.exam/22/5/winter-water",
+            "publicDateSentence": "可留意本月12、13号前后，有气的末巽在收尾补益死离，属吉应。寅、卯日参巽木在末处所助。",
+            "bodyTimingSentences": [
+              "寅、卯日宜依后面巽木取，参这一份末助。"
+            ],
+            "timingToPreserve": "寅卯日从末上巽取，只参收束可能得到支持。",
+            "timingFinding": "取日来源及用途符合五候正式审。",
+            "retain": "冬离死，生囚艮的耗不能看太重；中旺坎虽受弱艮制，余克仍重。中震与末巽皆相，先后各生火。",
+            "originalPassages": [
+              "自己气力薄时，来帮你的力量恰有两处够用，这场考试仍能过。",
+              "同时有气的震木来生离，正落在火最需要人来帮的一段，能从这一边确实补上一些力量。"
+            ],
+            "revision": "凭冬火死便断气力薄，将中木生火具象为有人助；后文又重算旺水和两木。结果虽能过，专期只有末助。"
+          },
+          {
+            "key": "22/5/丑",
+            "verdict": "退修",
+            "originalTitle": "担过最初那份消耗，后面仍有两处扶助",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "bc3eff663833367a08488d3d13d9a6c163b4efb0c03c21034e75dc4e00b1e03f",
+            "originalTiming": [
+              [
+                "drain",
+                "use",
+                "初艮旺而取力于休离",
+                "辰、戌、丑、未日参最先所费。",
+                "旺艮本用受休离生，参辰、戌、丑、未日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "drain",
+              "use",
+              "开篇材料题抄得太满，时间耗多了",
+              "材料题只写自己归纳的话，原文点到一两处。",
+              "旺艮本用受休离生，参辰、戌、丑、未日。"
+            ],
+            "formalKey": "career.exams.exam/22/5/seasonal-earth",
+            "publicDateSentence": "可留意本月11、14号前后，初艮旺而取力于休离，属耗应。辰、戌、丑、未日参最先所费。",
+            "bodyTimingSentences": [
+              "辰、戌、丑、未日循初艮取，应最先有所耗之处。"
+            ],
+            "timingToPreserve": "辰戌丑未日从本用上艮取，只参开头付出较多。",
+            "timingFinding": "取日来源及用途符合五候正式审。",
+            "retain": "四土离休而初艮旺，初耗重；中坎死，复受旺艮制，中克轻，两木囚而只有薄生，收尾仍按生体判断。",
+            "originalPassages": [
+              "后来再压到身上的分量较轻，所余的力能够留住，两处帮你的虽然薄，到最后还能够接上已经用得出来的力气，所问便有成处。",
+              "末处的一份来力虽然薄，又正好给到经过里还留有些余力的人，能在最后用得上，这就是它成的来由。"
+            ],
+            "revision": "两句都假定有人还有具体余力，说了两次末助来了便能用上；此月日期取初耗而非末助。"
+          }
+        ],
+        "fiveSeasons": [
+          {
+            "season": "spring-wood",
+            "branches": "寅卯",
+            "formalKey": "career.exams.exam/22/5/spring-wood",
+            "earlyVerdict": "favourable",
+            "v21": {
+              "from": "favourable",
+              "to": "favourable",
+              "indirect": [
+                "体互坎水克体，本用艮土克坎，盘中无金生坎：克体之卦受制而衰，按气弱论"
+              ],
+              "note": "克体之坎本休，再受艮制而更弱，结论仍为吉；正文写中段小疑问停一停就能理清，与新强弱同向，不改。脚本提示「body_mutual 克体受制而衰」，按盘面核对无误：坎受土制，四处无金生坎；生体之震木（及巽木）无金克之，不受影响。"
+            },
+            "final": {
+              "from": "favourable",
+              "to": "favourable",
+              "rules": [
+                "第十三节第 2 步：有生有克，变用巽木生体，按结局拆为成（《体用互变之诀》798 行）",
+                "第十三节第 3 步：六五「吝，终吉」，吝不落在结果上，不翻"
+              ],
+              "note": "结论不变；简断、总断改为第一二句明说结论，轻重按调整后强弱。"
+            },
+            "formalTiming": {
+              "changed": false,
+              "reason": "原取变用生体之结果日（name-support / changed_use），新结论仍为吉，保留。 定稿判成：原事件仍成立，保留。"
+            },
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "合格名单公布，名字在上面",
+                "名单以主办方官网发布的为准，截个图留底。",
+                "旺巽变用生相离，按求名取寅、卯日。"
+              ]
+            ],
+            "retain": "春离相，生死艮耗轻；中休坎受艮克、无金生，压力打折，旺震、末旺巽各生火。",
+            "timingToPreserve": "寅卯日从末上巽取，参可能何时获知合格，以考方正式通知为准。",
+            "nodes": [
+              [
+                "body",
+                "离",
+                "火",
+                "相"
+              ],
+              [
+                "use",
+                "艮",
+                "土",
+                "死"
+              ],
+              [
+                "body_mutual",
+                "坎",
+                "水",
+                "休"
+              ],
+              [
+                "use_mutual",
+                "震",
+                "木",
+                "旺"
+              ],
+              [
+                "body_inherited",
+                "离",
+                "火",
+                "相"
+              ],
+              [
+                "changed_use",
+                "巽",
+                "木",
+                "旺"
+              ]
+            ],
+            "stages": [
+              [
+                22,
+                "山火贲"
+              ],
+              [
+                40,
+                "雷水解"
+              ],
+              [
+                37,
+                "风火家人"
+              ]
+            ]
+          },
+          {
+            "season": "summer-fire",
+            "branches": "巳午",
+            "formalKey": "career.exams.exam/22/5/summer-fire",
+            "earlyVerdict": "favourable",
+            "v21": null,
+            "final": {
+              "from": "favourable",
+              "to": "favourable",
+              "rules": [
+                "第十三节第 2 步：有生有克，变用巽木生体，按结局拆为成（《体用互变之诀》798 行）",
+                "第十三节第 3 步：六五「吝，终吉」，吝不落在结果上，不翻"
+              ],
+              "note": "结论不变；简断、总断改为第一二句明说结论，轻重按调整后强弱。"
+            },
+            "formalTiming": {
+              "changed": false,
+              "reason": "原取变用生体之结果日（name-support / changed_use），新结论仍为吉，保留。 定稿判成：原事件仍成立，保留。"
+            },
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "合格通知发到报名时留的邮箱",
+                "收到通知后，回主办方的查询系统再核一遍。",
+                "休巽变用生旺离，依求名取寅、卯日。"
+              ]
+            ],
+            "retain": "夏离旺，生相艮有实际初耗；中囚坎受土克而力轻，休震、末休巽各只薄生，有旺火可承。",
+            "timingToPreserve": "寅卯日从末上巽取，参可能何时获知合格，以考方正式通知为准。",
+            "nodes": [
+              [
+                "body",
+                "离",
+                "火",
+                "旺"
+              ],
+              [
+                "use",
+                "艮",
+                "土",
+                "相"
+              ],
+              [
+                "body_mutual",
+                "坎",
+                "水",
+                "囚"
+              ],
+              [
+                "use_mutual",
+                "震",
+                "木",
+                "休"
+              ],
+              [
+                "body_inherited",
+                "离",
+                "火",
+                "旺"
+              ],
+              [
+                "changed_use",
+                "巽",
+                "木",
+                "休"
+              ]
+            ],
+            "stages": [
+              [
+                22,
+                "山火贲"
+              ],
+              [
+                40,
+                "雷水解"
+              ],
+              [
+                37,
+                "风火家人"
+              ]
+            ]
+          },
+          {
+            "season": "autumn-metal",
+            "branches": "申酉",
+            "formalKey": "career.exams.exam/22/5/autumn-metal",
+            "earlyVerdict": "difficult",
+            "v21": {
+              "from": "conditional",
+              "to": "conditional",
+              "indirect": [
+                "体互坎水克体，本用艮土克坎，盘中无金生坎：克体之卦受制而衰，按气弱论"
+              ],
+              "note": "克体之坎由重变轻；体囚，吉辞仍不升，结论仍为未定。正文去掉「压力比较实」「最吃力」。脚本提示「body_mutual 克体受制而衰」，按盘面核对无误：坎受土制，四处无金生坎；生体之震木（及巽木）无金克之，不受影响。"
+            },
+            "final": {
+              "from": "conditional",
+              "to": "favourable",
+              "rules": [
+                "第十三节第 2 步：有生有克，变用巽木生体，按结局拆为成（《体用互变之诀》798 行）",
+                "第十三节第 3 步：六五「吝，终吉」，吝不落在结果上，不翻"
+              ],
+              "note": "定为能过；阻节写成过程中要过的坎。"
+            },
+            "formalTiming": {
+              "changed": false,
+              "reason": "原取体互克体之过程凶应（control / body_mutual），事件为中途写得太简缺一条件，与结论相符，保留。 定稿判成：原事件仍成立，保留。"
+            },
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "说理题写得太简，漏了成立条件那半句",
+                "每题写完，回头查前提那半句交代了没有。",
+                "相坎体互克囚离，取亥、子日。"
+              ]
+            ],
+            "retain": "秋离囚，生休艮有耗；中相坎虽为艮所制仍来克，两木皆死、所得极少。仍按末生判能过，保留权重分歧。",
+            "timingToPreserve": "亥子日从体互下坎取，只参中途受制。",
+            "nodes": [
+              [
+                "body",
+                "离",
+                "火",
+                "囚"
+              ],
+              [
+                "use",
+                "艮",
+                "土",
+                "休"
+              ],
+              [
+                "body_mutual",
+                "坎",
+                "水",
+                "相"
+              ],
+              [
+                "use_mutual",
+                "震",
+                "木",
+                "死"
+              ],
+              [
+                "body_inherited",
+                "离",
+                "火",
+                "囚"
+              ],
+              [
+                "changed_use",
+                "巽",
+                "木",
+                "死"
+              ]
+            ],
+            "stages": [
+              [
+                22,
+                "山火贲"
+              ],
+              [
+                40,
+                "雷水解"
+              ],
+              [
+                37,
+                "风火家人"
+              ]
+            ]
+          },
+          {
+            "season": "winter-water",
+            "branches": "亥子",
+            "formalKey": "career.exams.exam/22/5/winter-water",
+            "earlyVerdict": "difficult",
+            "v21": {
+              "from": "conditional",
+              "to": "conditional",
+              "indirect": [
+                "体互坎水克体，本用艮土克坎，盘中无金生坎：克体之卦受制而衰，按气弱论"
+              ],
+              "note": "克体之坎由重变轻；体死，吉辞仍不升，结论仍为未定。标题「中段压力重」与正文「压力也大」改写。脚本提示「body_mutual 克体受制而衰」，按盘面核对无误：坎受土制，四处无金生坎；生体之震木（及巽木）无金克之，不受影响。"
+            },
+            "final": {
+              "from": "conditional",
+              "to": "favourable",
+              "rules": [
+                "第十三节第 2 步：有生有克，变用巽木生体，按结局拆为成（《体用互变之诀》798 行）",
+                "第十三节第 3 步：六五「吝，终吉」，吝不落在结果上，不翻"
+              ],
+              "note": "定为能过；阻节写成过程中要过的坎。"
+            },
+            "formalTiming": {
+              "changed": false,
+              "reason": "原取变用生体之过程吉应（support / changed_use），与结论相符，保留。 定稿判成：原事件仍成立，保留。"
+            },
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末题给的条件，正好说清前面那层关系",
+                "末题写完留几分钟，照它的条件回补前面几题。",
+                "相巽变用生死离，取寅、卯日参末助。"
+              ]
+            ],
+            "retain": "冬离死，生囚艮的耗不能看太重；中旺坎虽受弱艮制，余克仍重。中震与末巽皆相，先后各生火。",
+            "timingToPreserve": "寅卯日从末上巽取，只参收束可能得到支持。",
+            "nodes": [
+              [
+                "body",
+                "离",
+                "火",
+                "死"
+              ],
+              [
+                "use",
+                "艮",
+                "土",
+                "囚"
+              ],
+              [
+                "body_mutual",
+                "坎",
+                "水",
+                "旺"
+              ],
+              [
+                "use_mutual",
+                "震",
+                "木",
+                "相"
+              ],
+              [
+                "body_inherited",
+                "离",
+                "火",
+                "死"
+              ],
+              [
+                "changed_use",
+                "巽",
+                "木",
+                "相"
+              ]
+            ],
+            "stages": [
+              [
+                22,
+                "山火贲"
+              ],
+              [
+                40,
+                "雷水解"
+              ],
+              [
+                37,
+                "风火家人"
+              ]
+            ]
+          },
+          {
+            "season": "seasonal-earth",
+            "branches": "辰未戌丑",
+            "formalKey": "career.exams.exam/22/5/seasonal-earth",
+            "earlyVerdict": "difficult",
+            "v21": null,
+            "final": {
+              "from": "conditional",
+              "to": "favourable",
+              "rules": [
+                "第十三节第 2 步：有生有克，变用巽木生体，按结局拆为成（《体用互变之诀》798 行）",
+                "第十三节第 3 步：六五「吝，终吉」，吝不落在结果上，不翻"
+              ],
+              "note": "定为能过；阻节写成过程中要过的坎。"
+            },
+            "formalTiming": {
+              "changed": false,
+              "reason": "原取本用体生之耗应（drain / use），事件为开卷在不必要说明上花时间；取过程事件，仍成立，保留。 定稿判成：原事件仍成立，保留。"
+            },
+            "originalTiming": [
+              [
+                "drain",
+                "use",
+                "开篇材料题抄得太满，时间耗多了",
+                "材料题只写自己归纳的话，原文点到一两处。",
+                "旺艮本用受休离生，参辰、戌、丑、未日。"
+              ]
+            ],
+            "retain": "四土离休而初艮旺，初耗重；中坎死，复受旺艮制，中克轻，两木囚而只有薄生，收尾仍按生体判断。",
+            "timingToPreserve": "辰戌丑未日从本用上艮取，只参开头付出较多。",
+            "nodes": [
+              [
+                "body",
+                "离",
+                "火",
+                "休"
+              ],
+              [
+                "use",
+                "艮",
+                "土",
+                "旺"
+              ],
+              [
+                "body_mutual",
+                "坎",
+                "水",
+                "死"
+              ],
+              [
+                "use_mutual",
+                "震",
+                "木",
+                "囚"
+              ],
+              [
+                "body_inherited",
+                "离",
+                "火",
+                "休"
+              ],
+              [
+                "changed_use",
+                "巽",
+                "木",
+                "囚"
+              ]
+            ],
+            "stages": [
+              [
+                22,
+                "山火贲"
+              ],
+              [
+                40,
+                "雷水解"
+              ],
+              [
+                37,
+                "风火家人"
+              ]
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "path": "sources/editorial/exam/hex-022.json",
+            "sha256": "e8d75cdf0f7f17bd28eccccf14754d75258d9a4238976a1216d20ed4526c5cd7"
+          },
+          {
+            "path": "sources/editorial/exam/review-v2/hex-022.json",
+            "sha256": "b17910ddea7de8e753e3e3540e6fa55651d9bf2c0e5d4074c98542383914eeed"
+          },
+          {
+            "path": "sources/audit/exam-six-role/blind-facts.json",
+            "sha256": "8df58fbb35bed6a543b2afa54ad80a3ca3138c64c415098b6f7dbe841e8f4f36"
+          },
+          {
+            "path": "sources/editorial/exam/reviews-monthly/hex-022.json",
+            "sha256": "71490af7b7752ad6e6e5b89f9e191a927675de094041151fd068ae11372d9164"
+          },
+          {
+            "path": "docs/exam/monthly-preview/hex-022.md",
+            "sha256": "f5921b8f460376f8f5cd353025778081c2393cbe2957189f529586fa2c946c23"
+          }
+        ],
+        "classicalNotes": {
+          "经象": "「贲于丘园，束帛戋戋；吝，终吉。」《象》「六五之吉，有喜也」。库本标点和《正义》不同，结论取末生；有喜并不指定任何通知媒介或日期。",
+          "王孔": "王弼以居尊为饰主、用莫过俭、泰而能约释终吉。孔疏训丘园质素；不尚华费，所存束帛戋戋为众多。不得把帛薄归到孔疏。",
+          "程颐": "丘园指外近的上九之贤；六五阴柔居尊，自身之质如束帛，受上九裁制如剪裁成衣。初吝在不能自为，能从人成贲终吉。",
+          "朱熹": "六五柔中敦本尚实；束帛为薄物，戋戋训浅小。礼奢宁俭，所以虽吝而终吉。不可与孔疏的众多或程传的剪裁合成同一说。"
+        },
+        "evidence": [
+          {
+            "path": "sources/original/yijing64.txt",
+            "sha256": "cb3f5b347970a49a46ced459e34928797187fa23e86e42e0da80850b9caf38f6",
+            "lines": [
+              929,
+              931
+            ],
+            "sourceExcerpts": [
+              {
+                "line": 929,
+                "text": "六五，贲于丘园，束帛戋戋；吝，终吉。"
+              },
+              {
+                "line": 931,
+                "text": "《象》曰：“六五之吉”，有喜也。"
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/zhouyi-zhengyi-hans/03賁.txt",
+            "sha256": "f804d852e0342c8c04bbffe720966bc9db4314ca961fc43a9c4887033e8f9a0c",
+            "lines": [
+              49,
+              50,
+              51
+            ],
+            "sourceExcerpts": [
+              {
+                "line": 49,
+                "text": "六五：贲于丘园，束帛戋戋。吝，终吉。〈处得尊位，为饰之主，饰之盛者也。施饰于物，其道害也。施饰丘园，盛莫大焉，故贲于束帛，丘园乃落，贲于丘园帛，乃“戋戋”。用莫过俭，泰而能约，故必“吝”焉乃得终吉也。 〉"
+              },
+              {
+                "line": 50,
+                "text": "[疏]“六五，贲于丘园”至“终吉”。○正义曰：“贲于丘园”者，丘园是质素之处。六五“处得尊位，为饰之主”。若能施饰在于质素之处，不华侈费用，则所束之帛，“戋戋”众多也。“吝终吉”者，初时俭约，故是其“吝”也。必俭约之“吝”，乃得“终吉”，而有喜也，故《象》云“六五之吉，有喜”也。○注“处得尊位”至“乃得终吉也”。○正义曰：“为饰之主，饰之盛者”，若宫室舆服之属，五为饰主。若施设华饰在于舆服宫馆之物，则大道损害也。“施饰丘园盛莫大焉”者，丘谓丘墟，园谓园圃。唯草木所生，是质素之处，非华美之所。若能施饰，每事质素，与丘园相似，“盛莫大焉”。故“贲于束帛，丘园乃落”者，束帛，财物也。举束帛言之，则金银珠玉之等皆是也。若贲饰于此束帛，珍宝则素质之道乃陨落，故云“丘园乃落”也。“贲于丘园，帛乃戋戋”者，设饰在于丘园质素之所，则不靡费财物，束帛乃“戋戋”众多也。诸儒以为若贲饰束帛，不用聘士，则丘园之上乃落也。若贲饰丘园之士与之，故束帛乃“戋戋”也。诸家注《易》，多为此解。但今案：辅嗣之《注》全无聘贤之意，且爻之与《象》，亦无待士之文。辅嗣云：“用莫过俭，泰而能约，故必吝焉，乃得终吉。”此则普论为国之道，不尚华侈，而贵俭约也。若从先师，唯用束帛招聘丘园，以俭约待贤，岂其义也？所以汉聘隐士，或乃用羔雁玄𫄸，蒲轮驷马，岂止“束帛”之间，而云俭约之事？今观《注》意，故为此解耳。 "
+              },
+              {
+                "line": 51,
+                "text": "《象》曰：六五之“吉”，有喜也。 "
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+            "sha256": "d36a94ba505cd18c7d2b6a3d553c4fb06c15b0fd5888544e5d413e7b14efca6b",
+            "lines": [
+              244,
+              246,
+              248
+            ],
+            "sourceExcerpts": [
+              {
+                "line": 244,
+                "text": "所乘与动于下者马之象也初四正应终必获亲第始为其间隔耳象曰六四当位疑也匪寇婚媾终无尤也四与初相远而三介于其间是所当之位为可疑也虽为三寇雠所隔未得亲于婚媾然其正应理直义胜终必得合故云终无尤也尤怨也终得相贲故无怨尤也六五贲于丘园束帛戋戋吝终吉"
+              },
+              {
+                "line": 246,
+                "text": "六五以阴柔之质密比于上九刚阳之贤阴比于阳复无所系应从之者也受贲于上九也自古设险守国故城垒多依丘坂丘谓在外而近且高者园圃之地最近城邑亦在外而近者丘园谓在外而近者指上九也六五虽居君位而阴柔之才不足自守与上之刚阳相比而志从焉𫉬贲于外比之贤贲于丘园也若能受贲于上九受其裁制如束帛而戋戋则虽其柔弱不能自为为可吝少然能从于人成贲之功"
+              },
+              {
+                "line": 248,
+                "text": "终𫉬其吉也戋戋剪裁分裂之状帛未用则束之故谓之束帛及其制为衣服必剪裁分裂戋戋然束帛喻六五本质戋戋谓受人剪制而成用也其资于人与蒙同而蒙不言吝者盖童蒙而赖于人乃其宜也非童幼而资贲于人为可吝耳然享其功终为吉也象曰六五之吉有喜也能从人以成贲之功亨其吉美是有喜也上九白贲无咎"
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+            "sha256": "dbd6db4c6c90f8d4df1344a2d4c988ccafaabe200b40583093c541fa1c027649",
+            "lines": [
+              182
+            ],
+            "sourceExcerpts": [
+              {
+                "line": 182,
+                "text": "〈可疑也终无尤谓若守正而不与亦无他患也〉○六五贲于丘园束帛戋戋吝终吉〈戋在千反又音笺○六五柔中为贲之主敦本尚实得贲之道故有丘园之象然阴性吝啬故有束〉〈帛戋戋之象束帛薄物戋戋浅小之意人而如此虽可羞吝然礼奢宁俭故得终吉〉象曰六五之吉有喜也○上九白贲无咎〈贲极反本复于无色善补过矣故其象占如此〉象曰白贲无咎上得志也䷖〈坤下艮上〉剥不利有攸往〈剥落也五阴在下而方生一阳在上而将尽阴盛长而阳消落九月之卦也阴〉〈盛阳衰小人壮而君子病又内坤而外艮有顺时而止之象故占得之者不可有所往也〉○彖曰剥"
+              }
+            ]
+          }
+        ],
+        "readerVoiceComparisons": [
+          {
+            "question": "job-change",
+            "key": "22/5/寅",
+            "path": "sources/editorial/job-change/monthly/hex-022.json",
+            "articleSha256": "91202b5c8684bce75d10ec7e5a6770fa7be6dc60657d8727cfb0e1a6c1154499",
+            "title": "束帛起初薄，第二版写定再走",
+            "excerpt": "新工作可取，先把薪资条款谈妥再提辞职。",
+            "note": "先回答去留，再让“先”“再”带出读者关心的行动。报价、薪资和辞职都是换工作专属内容。"
+          },
+          {
+            "question": "missing-contact",
+            "key": "22/5/午",
+            "path": "sources/editorial/missing-contact/monthly/hex-022.json",
+            "articleSha256": "f8e6868851805eb845623be1ea6ee766f98640de5ecba0a53041e636cb08651e",
+            "title": "不必铺张，能落地的协助就有用",
+            "excerpt": "午月仍有机会找到本人，帮助不必声势很大，只要能够落实到一处真实去向，就值得接着用。",
+            "note": "明确等的是核实下落，并交代归家另依事实。此处可学清楚命名事件；考试只能依本条规则谈结果消息或过程帮助。"
+          }
+        ],
+        "authorLineReview": {
+          "movingLine": 5,
+          "text": "贲于丘园，束帛戋戋；吝，终吉。",
+          "image": "“六五之吉”，有喜也。",
+          "reading": "经称吝而终吉。王孔由质素俭约说终吉，朱熹由柔中敦本说礼薄之吝。用于本占，初耗与末获两处分别审定。",
+          "status": "author-readback-complete",
+          "openFindingIds": [
+            "hex-022-line-5"
+          ]
+        },
+        "openInterpretation": {
+          "id": "hex-022-line-5",
+          "status": "open-interpretation",
+          "keys": [
+            "22/5/寅",
+            "22/5/卯",
+            "22/5/辰",
+            "22/5/巳",
+            "22/5/午",
+            "22/5/未",
+            "22/5/申",
+            "22/5/酉",
+            "22/5/戌",
+            "22/5/亥",
+            "22/5/子",
+            "22/5/丑"
+          ],
+          "finding": "火生艮为初耗，艮制坎为中克受制，震生离在经过，末巽生离在结果。寅卯两木旺，巳午两木休而离旺能担，土令两木囚且坎死。亥子旺坎克死火而弱艮只稍缓，震、巽俱相，末助实有气。申酉体囚、二木俱死、中水相而受约，现以第十三节有生有克而末生判能过，复核时要查中坎仍有气与末巽无气如何计权。戋戋众多与浅小分属孔疏与朱熹，各注明。"
+        },
+        "notes": [
+          "固定提交实际刊本十二篇均能过。秋冬四土的历史判难及有条件是先前状态，正式 final.to 皆为 favourable。秋木死、中克尚在的权重疑义须照存，不改最终判定。",
+          "本为山火贲，互雷水解，上艮动成风火家人。静下离先生本用上艮，中体互下坎克离、受原上艮克，用互上震生离，末上巽生离。无金生坎、无金克两木。不能以中震和末巽都为木便交换日期节点。",
+          "12篇4种事件：4名成、2中阻、2末助、4初耗。所有旧日期均保留，0新增或撤日。名成四篇是同一错误，春季原输入写合格名单、夏季写合格通知；不强求具体媒介。其他五候底稿的考试细节不必移回。",
+          "逐篇除核期栏，也核正文：春夏四篇把日子转成末助。申月“取末助”与正用中坎日相近，建议说明前者仅是结论依据。朗读十二篇常要经过“用去一份、留下一份、再补一份”；直接说读者何时能知道合格、或哪一段较费力，较易懂。参照的两问项只作写法对照，不作为考试规则。"
+        ]
+      }
+    }
+  ]
 }
