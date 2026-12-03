@@ -11,9 +11,11 @@
     "currentReadback": "地山谦已写72篇，按篇从作者源读回标题、简断、正文、取期，修订处再读。"
   },
   "independentReview": {
-    "status": "pending",
+    "status": "ai-independent-selected-read-complete",
     "reviewerIsHuman": false,
-    "scope": "逐篇作者读回与机器排盘已另记。独立全文复核待定。"
+    "scope": "本卦所列 13 篇已由独立审稿人核读。",
+    "wholeArticlesRead": 13,
+    "sourceSha256": "b1344ee616b63e441f165d393817b236147c05b830357e9650918f03203b3f4f"
   },
   "sourceEvidence": [
     {
@@ -75,6 +77,30 @@
     {
       "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
       "scope": "谦上六，征邑国取自治其私。"
+    },
+    {
+      "path": "sources/editorial/exam/monthly/hex-015.json",
+      "scope": "初六原刊十二月判、旁生克和统一变用下离时日。"
+    },
+    {
+      "path": "sources/original/yijing64.txt",
+      "scope": "636、638 行，谦谦君子、涉大川、卑以自牧。"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02謙.txt",
+      "scope": "30–33 行，处谦之下，涉川借象，牧训为养。"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "24、26 行，初六柔居下常理，众所共与，自牧为自处。"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "140 行，柔处下，谦之至，占者若如此则涉川有利。"
+    },
+    {
+      "path": "sources/revised/meihua-volumes-1-3.txt",
+      "scope": "495、553、682、688、796、798、804 行，有克而末生、旁生旁制、互变时序与旺衰。"
     }
   ],
   "findings": [
@@ -200,6 +226,25 @@
         "15/2/丑"
       ],
       "finding": "修订所列篇次的开头及相关题名、简断。逐篇回读，原判断、古义、取期字段均照旧。"
+    },
+    {
+      "id": "hex-015-line-1-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "15/1/寅",
+        "15/1/卯",
+        "15/1/辰",
+        "15/1/巳",
+        "15/1/午",
+        "15/1/未",
+        "15/1/申",
+        "15/1/酉",
+        "15/1/戌",
+        "15/1/亥",
+        "15/1/子",
+        "15/1/丑"
+      ],
+      "finding": "王弼看处谦之下且真能体谦，遇大难无害；孔颖达以涉大川为借象，牧训养、恒以谦卑养德；程颐以柔居下面为合宜，未说得正位，训自牧为自处，谦而众所共与；朱熹以居下之柔、谦至为君子之行，占者如是方利。删除已有准备、可稳定发挥等现实能力判断，沿用逐篇原判、技术栏和应期。"
     }
   ],
   "lineReviews": [
@@ -207,7 +252,7 @@
       "movingLine": 1,
       "text": "谦谦君子，用涉大川，吉。",
       "image": "“谦谦君子”，卑以自牧也。",
-      "reading": "王弼读处谦之下、谦而又谦，孔疏言用涉大川为假象，牧为养，卑以自养其德。正文借其意于肯承认暂缺的根据、读全所问，不将涉川实写成考题。",
+      "reading": "春初死土薄和，中旺震得坎生克实，末相离能生，费力仍能过。夏初两土相，中休震得囚坎生仍有克，坤制弱坎较省，末离旺，旁见弱坎制、震生，仍照旺生，较稳能过。秋初土休薄和，中坎相令原坤制之费，死震得坎生有克，末离囚薄生，费力能过。冬初土囚薄和，中旺坎与相震造成施制、受克，末死火有微生，原判能过而余地窄。四土坤艮旺，制死坎较易，囚震得水生有克，旺坤可承，末休火薄扶，能过。各月巳午从末下离取，参结束阶段受助。",
       "status": "author-readback-complete",
       "openFindingIds": []
     },
@@ -374,8 +419,8 @@
       "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-12-02T16:22:20.618Z",
-  "sourceSha256": "438ef66adc8ffc689ccaf41993474e782e68054acaf5bc2cee21e857b30dfac3",
+  "reviewedAt": "2026-12-03T19:28:55.070Z",
+  "sourceSha256": "b1344ee616b63e441f165d393817b236147c05b830357e9650918f03203b3f4f",
   "checks": {
     "scope": "地山谦已写72篇",
     "chartComparisons": 1944,
@@ -465,20 +510,422 @@
     }
   ],
   "revisionReadback": {
-    "sourceSha256": "438ef66adc8ffc689ccaf41993474e782e68054acaf5bc2cee21e857b30dfac3",
-    "wholeArticlesRead": 2,
+    "scope": "地山谦初六十二个月，较早稿复查及全文改写。",
+    "wholeArticlesRead": 12,
+    "sourceSha256": "b1344ee616b63e441f165d393817b236147c05b830357e9650918f03203b3f4f",
+    "previousSourceSha256": "438ef66adc8ffc689ccaf41993474e782e68054acaf5bc2cee21e857b30dfac3",
     "articleReviews": [
       {
-        "key": "15/1/酉",
-        "articleSha256": "842e261014945bf97c6e0d81627983d095f43232ce219510cbe5281072a61dc5",
-        "finding": "先讲秋土与相坎既有制水之费，又见坎生弱震；去掉前文相提的起句。离生坤的薄助、原断能过照留。"
+        "key": "15/1/寅",
+        "articleSha256": "30d0d67af8e4d4fff06c46c06ada8d754d976d88ee8622128251e1d66dfcadc7",
+        "finding": "寅初两死土薄和，中震旺克且坎生震，末相离生坤有助，日期只末段。"
       },
       {
-        "key": "15/2/丑",
-        "articleSha256": "5b8808c89962ecf808308d521d247efa2bb2bf252184e94f9c6115d868f01918",
-        "finding": "开头写明旺土同气能担当，但中震、末巽克坤，仍无火生体。谦德的说明只保有自己的本领，过不了未改。"
+        "key": "15/1/卯",
+        "articleSha256": "11f929aec14fba87142cba078da32d416944a96ffc090f1e9356994c2fec7f7e",
+        "finding": "末成明夷，下离相而实生上坤，不能凭卦名误判，初和与中克分别说。"
+      },
+      {
+        "key": "15/1/辰",
+        "articleSha256": "ed53510f20680613802a69b7fb0d7fcb80d0073baa5a139a058c2fc768c88f80",
+        "finding": "辰土旺可承中克，退火仍薄生，旁生克各照当月之势，不写火旺过头。"
+      },
+      {
+        "key": "15/1/巳",
+        "articleSha256": "be82163acb503351f98a95424ac05f8b538c2fc24b8069096b97cda7e91f71fb",
+        "finding": "区分巳令火旺和卦末离火实际旺生坤，中退震得水生，初同土有气。"
+      },
+      {
+        "key": "15/1/午",
+        "articleSha256": "d93ea4478d6f2af7cfea1c99dbd4a24a1ad796a4f319b029b934b78b3463e3b4",
+        "finding": "午从牧养与自处引到末段有旺离，坎制离、震生离按各自关系读。"
+      },
+      {
+        "key": "15/1/未",
+        "articleSha256": "7759859ae5c62af647182c778eca6ed6bbfb752472b877e4b2fc71a811616cd2",
+        "finding": "未土有气、原坤能承中克，末休离给薄助，不能拿时令虚设当事人本领。"
+      },
+      {
+        "key": "15/1/申",
+        "articleSha256": "4278904a30fd89eec580f8bf7cf7bfc67ab7b900a686d841859cc79a44ba2abd",
+        "finding": "申坎水正有气，休坤去制费，震木虽死受生仍克，末弱火有薄扶。"
+      },
+      {
+        "key": "15/1/酉",
+        "articleSha256": "328b3df79ce4ccd92dd33bbed72b5d022fe5cd3b4ef3b425ca47e0e90cf80287",
+        "finding": "酉保旧文中段两层负担，先说坤制坎与受震克分开，一并识末坎不上卦。"
+      },
+      {
+        "key": "15/1/戌",
+        "articleSha256": "6bb735c207253c496b3dbd5d34fd59e9b0eb9aa13e0514739beb8316aad6f79e",
+        "finding": "戌由程颐释牧为自处和孔疏训养不同起，时令同土实和、末离退势薄助。"
+      },
+      {
+        "key": "15/1/亥",
+        "articleSha256": "83596c699a1d6efb599de47087ec04754c4f94ff6c8c0728483fd9e21f354b15",
+        "finding": "亥冬土弱制旺水最费，震相并得坎生，末死火薄薄生土，过而余地有限。"
+      },
+      {
+        "key": "15/1/子",
+        "articleSha256": "6a31dd94249b347579af82467ffe916d5c4213445d7bb931acf416346e5bc862",
+        "finding": "子由为什么取火日在尾段讲开，主要阻力在中互，受震克与制旺水各分。"
+      },
+      {
+        "key": "15/1/丑",
+        "articleSha256": "896e8cfe5c5c501f376f0c6ffb62340d1d47396d785365c9acea9bd0c91e781b",
+        "finding": "丑训自处入手，开头为两土和、末火生坤，冬末土旺，可承中震之克。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-015.json"
-  }
+  },
+  "revisionReadbackHistory": [
+    {
+      "sourceSha256": "438ef66adc8ffc689ccaf41993474e782e68054acaf5bc2cee21e857b30dfac3",
+      "wholeArticlesRead": 2,
+      "articleReviews": [
+        {
+          "key": "15/1/酉",
+          "articleSha256": "842e261014945bf97c6e0d81627983d095f43232ce219510cbe5281072a61dc5",
+          "finding": "先讲秋土与相坎既有制水之费，又见坎生弱震；去掉前文相提的起句。离生坤的薄助、原断能过照留。"
+        },
+        {
+          "key": "15/2/丑",
+          "articleSha256": "5b8808c89962ecf808308d521d247efa2bb2bf252184e94f9c6115d868f01918",
+          "finding": "开头写明旺土同气能担当，但中震、末巽克坤，仍无火生体。谦德的说明只保有自己的本领，过不了未改。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-015.json"
+    }
+  ],
+  "legacyStyleReadbacks": [
+    {
+      "primaryId": 15,
+      "movingLine": 1,
+      "previousSourceSha256": "438ef66adc8ffc689ccaf41993474e782e68054acaf5bc2cee21e857b30dfac3",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "15/1/寅",
+          "articleSha256": "c0c2024dde3bc3f78ad253329962489a4728207225561b78702f8ede19edc849",
+          "finding": "旧开头说与平日所学相合，卦里只见两土初和薄。中木旺又得水生，尾离相确有生坤。"
+        },
+        {
+          "key": "15/1/卯",
+          "articleSha256": "fe12c5d3cef5ed1e16b4555ec2c84b98e44eb1a2cb4707ca9120cec32d241dd3",
+          "finding": "旧说能靠原来积累继续承担，实际承受力只由卯坤死、坎震与末离的气判断。"
+        },
+        {
+          "key": "15/1/辰",
+          "articleSha256": "11d8d7b0f68cb1a638f11f7941e9d51a110b387463d9307d2b64cf842a1652d0",
+          "finding": "旧‘以已具备的本领应付眼前的要求’，把土当令判为个人能力，改坤艮旺、末火薄。"
+        },
+        {
+          "key": "15/1/巳",
+          "articleSha256": "55d866337c02cea8e1ec0abd9ae9fb28ee0d6897cf7f4c53466b0666a6dbcd2b",
+          "finding": "旧把夏火当令和卦末离生坤写混，又假设原有根基；新稿按时令和位置分开。"
+        },
+        {
+          "key": "15/1/午",
+          "articleSha256": "4698d30a5af29e1a0d05d4335fc6d0f22275b638edec31cb7623c3be4c98232d",
+          "finding": "旧‘你本身有力量’和‘中途所费有原来的根基可担’臆定现实，改相土、坎震与旺离。"
+        },
+        {
+          "key": "15/1/未",
+          "articleSha256": "c391377301d7e76aeef42485783fcc38fdb543fdecedc3787f8db16f8294ce7f",
+          "finding": "旧断‘平常稳定发挥的本领仍能用’，改坤土有气能承中震克、末离薄生。"
+        },
+        {
+          "key": "15/1/申",
+          "articleSha256": "45db0a5dec81154e51cf76e53302649f93981a7588a8e23d3de195549751f29a",
+          "finding": "旧让真实应考者仿佛必有积累，秋土休与克相坎费力才是实际卦据。"
+        },
+        {
+          "key": "15/1/酉",
+          "articleSha256": "842e261014945bf97c6e0d81627983d095f43232ce219510cbe5281072a61dc5",
+          "finding": "旧‘处理自己能管的事’写成能力范围；保独审旧开头区分坎水受制及震克。"
+        },
+        {
+          "key": "15/1/戌",
+          "articleSha256": "3b9423805cc31d0a2e7004d4fbe2e32e7339e1637bb3b8c174fa1638458df69f",
+          "finding": "旧将两土旺写成平日掌握的能够稳定发挥；改初和确实、中木受生、末火轻扶。"
+        },
+        {
+          "key": "15/1/亥",
+          "articleSha256": "d0305960ba5c29126a6ba6fce1669d049734867d757d824d73a6b388dba4b0c2",
+          "finding": "旧以已有准备恰当作起头，且‘只能刚够’近估成绩；保冬令窄过而无分数。"
+        },
+        {
+          "key": "15/1/子",
+          "articleSha256": "6ef00771e32f91e7c796186d184ca56c5457790c5956e5f0b142bbb3868890df",
+          "finding": "旧把艮坤同气说成眼前不违背平日所学，改初薄和、中制坎受震克和末离薄生。"
+        },
+        {
+          "key": "15/1/丑",
+          "articleSha256": "a1cc81ff694d67b2c578fa494f38379776f85b04d97c6f9af738696e4d17dd7d",
+          "finding": "旧‘平日最稳妥的本领能在眼前起作用’，改丑土正旺所以初和实、末弱火仍生。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 1,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "e8a9f5f8aaaea480fdd54a044c459e98b1881c65",
+        "sourceSha256": "438ef66adc8ffc689ccaf41993474e782e68054acaf5bc2cee21e857b30dfac3",
+        "articleReviews": [
+          {
+            "key": "15/1/寅",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "c0c2024dde3bc3f78ad253329962489a4728207225561b78702f8ede19edc849",
+            "retain": "春土死，初艮与坤比和薄；中旺震克坤，坎能生震；末相离生坤，费力能过。",
+            "problem": "「开头的艮也是土，与你相合，说明平日的准备还有用武之地。」",
+            "revision": "先分清春土同气只能薄扶，不能由同气推出已经准备充分；中旺木与末相火的力度才是这篇的转折。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "中段受制之后，离火生土",
+                "所参在收尾得助。起初两处土都弱，相合所能给的力量有限。",
+                "相离末用生死坤，取巳、午日参末助。"
+              ]
+            ]
+          },
+          {
+            "key": "15/1/卯",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "fe12c5d3cef5ed1e16b4555ec2c84b98e44eb1a2cb4707ca9120cec32d241dd3",
+            "retain": "春土死，初艮与坤比和薄；中旺震克坤，坎能生震；末相离生坤，费力能过。",
+            "problem": "「平日的本领使你能够起步，末段得扶使前事能够收成」",
+            "revision": "将已经具备的学力当作起步前提。可从地火明夷之名切入，落实下离生上坤，区分名称和末火的实助。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末后相火扶起弱土",
+                "宜守住中途自己尚能维持的部分，再衡量收尾所得。",
+                "相离末用生死坤，取巳、午日参末助。"
+              ]
+            ]
+          },
+          {
+            "key": "15/1/辰",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "11d8d7b0f68cb1a638f11f7941e9d51a110b387463d9307d2b64cf842a1652d0",
+            "retain": "四土月坤艮旺，坤制死坎较易，囚震得水生仍有实克，旺坤可承；末休离只轻扶，能过。",
+            "problem": "「以已具备的本领应付眼前的要求，较有余地。」",
+            "revision": "土旺只说明坤承受中克的力量；辰水虽弱仍生震，末休离只轻扶。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "最后的火能略作扶助",
+                "辰月坤土当旺，中段阻力要同自身能承受的力量合看。",
+                "休离变用生旺坤，取巳、午日参末段之助。"
+              ]
+            ]
+          },
+          {
+            "key": "15/1/巳",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "55d866337c02cea8e1ec0abd9ae9fb28ee0d6897cf7f4c53466b0666a6dbcd2b",
+            "retain": "夏坤艮相，中休震获囚坎之生，卦无金制震；坤制坎较易。末旺离受坎克、得震生，仍按旺生，能过较稳。",
+            "problem": "「原有根基能用，自己也有力气承担」",
+            "revision": "把夏土相写成考生能发挥，首段“坤土代表你自己，得夏火生养”又把月令与末下离本位的生混在一起。可由两种火分别说明。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "收尾旺火生土，后助较厚",
+                "中段仍须用力，末后另有直接扶助。",
+                "旺离变用生相坤，取巳、午日参末段之助。"
+              ]
+            ]
+          },
+          {
+            "key": "15/1/午",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "4698d30a5af29e1a0d05d4335fc6d0f22275b638edec31cb7623c3be4c98232d",
+            "retain": "夏坤艮相，中休震获囚坎之生，卦无金制震；坤制坎较易。末旺离受坎克、得震生，仍按旺生，能过较稳。",
+            "problem": "「说明你所具备的本领能够用在眼前。」",
+            "revision": "删能力和试题合用的保证；夏旺离直接生坤，下坎制离、上震生离各一层，仍按旺火看。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末后旺火给自身有力的补益",
+                "依离火取日，可参收束时这份支持。",
+                "旺离变用生相坤，取巳、午日参末段之助。"
+              ]
+            ]
+          },
+          {
+            "key": "15/1/未",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "c391377301d7e76aeef42485783fcc38fdb543fdecedc3787f8db16f8294ce7f",
+            "retain": "四土月坤艮旺，坤制死坎较易，囚震得水生仍有实克，旺坤可承；末休离只轻扶，能过。",
+            "problem": "「平常能够稳定发挥的本领在这次仍能用得上」",
+            "revision": "擅定考生本领与发挥。可从休火只轻扶却能过入手，分开土自旺和末离来生。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "收束转为相生，所得轻助",
+                "本月主力在自己，末段扶助按退气之火看。",
+                "休离变用生旺坤，取巳、午日参末段之助。"
+              ]
+            ]
+          },
+          {
+            "key": "15/1/申",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "45db0a5dec81154e51cf76e53302649f93981a7588a8e23d3de195549751f29a",
+            "retain": "秋坤艮休，死震得相坎生，无金制木；坤制坎亦费力。末囚离受坎克又得震生，直接生坤仍薄，吃力能过。",
+            "problem": "「对一个自身已经退气的人来说」",
+            "revision": "把秋令的休坤套到真人身上。重点是死震得到相坎之生还会制土，坤自己去制坎也费力。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "结尾弱火生土，可参薄助",
+                "宜兼顾中途驾驭坎水的消耗。",
+                "囚离变用生休坤，参巳、午日观弱助。"
+              ]
+            ]
+          },
+          {
+            "key": "15/1/酉",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "842e261014945bf97c6e0d81627983d095f43232ce219510cbe5281072a61dc5",
+            "retain": "秋坤艮休，死震得相坎生，无金制木；坤制坎亦费力。末囚离受坎克又得震生，直接生坤仍薄，吃力能过。",
+            "problem": "「也正因为还能凭原有本领担住一段，末后的薄助才接得上中间的消耗」",
+            "revision": "擅定能力且把离生土系于真人发挥。保留已签开头区分两种负担的优点，末火薄扶单独成立。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末离虽弱仍有扶助",
+                "承受中途压力后，收尾转顺，但可借的分量有限。",
+                "囚离变用生休坤，参巳、午日观弱助。"
+              ]
+            ]
+          },
+          {
+            "key": "15/1/戌",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "3b9423805cc31d0a2e7004d4fbe2e32e7339e1637bb3b8c174fa1638458df69f",
+            "retain": "四土月坤艮旺，坤制死坎较易，囚震得水生仍有实克，旺坤可承；末休离只轻扶，能过。",
+            "problem": "「平日所掌握的能够稳定发挥。」",
+            "revision": "将当令双土写成稳定发挥。可从小象与程传看“自牧”的不同训法，中震有坎生，末火弱而仍相生。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末后有火生土，轻助可用",
+                "己身有力，中途仍须正视得水相助的震木。",
+                "休离变用生旺坤，取巳、午日参末段之助。"
+              ]
+            ]
+          },
+          {
+            "key": "15/1/亥",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "d0305960ba5c29126a6ba6fce1669d049734867d757d824d73a6b388dba4b0c2",
+            "retain": "冬坤艮囚，坤制旺坎费力，相震获水生又克坤。末死离微生，原判仍过但余地窄，不估分。",
+            "problem": "「已有的准备能够同眼前的要求接上」",
+            "revision": "既设考生准备又设考试要求。冬旺水既为囚坤所制又养相震，中途最吃力；末死离有微助，余地窄。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "收尾的火力微，仍能生土",
+                "按亥月火弱、水旺估量此次得助的分量。",
+                "死离变用生囚坤，力薄，取巳、午日参末段之助。"
+              ]
+            ]
+          },
+          {
+            "key": "15/1/子",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "6ef00771e32f91e7c796186d184ca56c5457790c5956e5f0b142bbb3868890df",
+            "retain": "冬坤艮囚，坤制旺坎费力，相震获水生又克坤。末死离微生，原判仍过但余地窄，不估分。",
+            "problem": "「该留下的把握，是直到最后仍能发挥的本领」",
+            "revision": "标题悬设临场本领；正文又把初土比和说成与平日所学相合。可从火日为什么只看末助说起，保留中段旺水相木。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末后有极薄的相生之力",
+                "从中途能稳住多少来衡量最后这点帮助。",
+                "死离变用生囚坤，力薄，取巳、午日参末段之助。"
+              ]
+            ]
+          },
+          {
+            "key": "15/1/丑",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "a1cc81ff694d67b2c578fa494f38379776f85b04d97c6f9af738696e4d17dd7d",
+            "retain": "四土月坤艮旺，坤制死坎较易，囚震得水生仍有实克，旺坤可承；末休离只轻扶，能过。",
+            "problem": "「对于已有稳定基础的你」",
+            "revision": "把丑令两土旺作事实前提；初同类、末相生本不同，旺土较能受克，末休离只是轻扶。",
+            "timingToPreserve": "巳、午日均由变用下离取，只参末段之助；原判能过。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "弱火在收束处生旺土",
+                "参考后段得助之时，主要的把握仍在自身。",
+                "休离变用生旺坤，取巳、午日参末段之助。"
+              ]
+            ]
+          }
+        ],
+        "classicalNotes": "本库《易》636、638行：谦谦君子，用涉大川，吉；卑以自牧也。《正义》02謙30–33：王以处谦之下释谦之谦，君子能体谦而涉大难；孔疏称涉川为假像言，释小象为恒以谦卑自养其德。程传卷二24、26：以柔顺处谦又居最下，众所共与，涉险亦无患；柔居下为常，见其至未见过；特训自牧为自处。朱本义卷一140：以柔处下，谦之至，君子之行；占者如是则利以涉川。",
+        "notes": "地山谦→互雷水解→地火明夷。静上坤、本下艮；互上震克坤，互下坎为坤所制而能生震；末下离生坤。旁制旁生按五候核，不把木经火传力给坤连环计。十二篇无已知考题，不把同气写成实际准备合题或能够稳定发挥。",
+        "existingIndependentCoverage": {
+          "path": "sources/editorial/exam/second-reviews-monthly/hex-015.json",
+          "sourceSha256": "438ef66adc8ffc689ccaf41993474e782e68054acaf5bc2cee21e857b30dfac3",
+          "checks": [
+            {
+              "key": "15/1/酉",
+              "articleSha256": "842e261014945bf97c6e0d81627983d095f43232ce219510cbe5281072a61dc5",
+              "finding": "起笔落在秋令中途的两份负担。休坤既须制相坎，中震又因水生而能克坤；下艮的同气和变离的薄生各占一个阶段。王孔以谦涉难的解释与能过而吃力相合，火日取末助。",
+              "arrayIndex": 7,
+              "matchesOriginal": true
+            },
+            {
+              "key": "15/2/丑",
+              "articleSha256": "5b8808c89962ecf808308d521d247efa2bb2bf252184e94f9c6115d868f01918",
+              "finding": "首段分清旺坤能承压力与整场能否合格，接到中震、末巽得坎水生而克坤。六二得位居中、鸣谦见于外是原注所指；木日取末巽，本场缺火生坤，仍断过不了。",
+              "arrayIndex": 23,
+              "matchesOriginal": true
+            }
+          ],
+          "afterRewritingLine1": "15/1/酉需以新全文重新审签；15/2/丑保持原篇则沿用其有效回执。全部初六签后两个集合按key去重合13篇。"
+        }
+      }
+    }
+  ]
 }
