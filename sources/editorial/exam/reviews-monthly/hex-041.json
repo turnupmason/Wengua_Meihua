@@ -5,19 +5,19 @@
   "editor": "Codex",
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
-  "status": "partially-reviewed",
-  "wholeArticlesRead": 60,
+  "status": "author-readback-complete",
+  "wholeArticlesRead": 72,
   "authorshipScope": {
-    "currentReadback": "初九、九二、六三、六四、六五合计60篇。六五十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初九、九二、六三、六四、六五、上九合计72篇。上九十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 60,
+    "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "c728d552a42f7d4f435ec97350e15a45699194128bc30611503e24c412f164e6",
+    "sourceSha256": "9af3328f4236f3634dc8ad587c3ae36eb99c79bffbc822ec492a3036000063b7",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-041.json",
-    "scope": "六五新增十二篇独立核读。原48篇与对应逐篇指纹核对一致。"
+    "scope": "上九新增十二篇独立核读。原60篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -139,6 +139,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，体施制与震巽直接旁制分算。"
+    },
+    {
+      "path": "sources/editorial/exam/hex-041.json",
+      "scope": "上九五候原判及两类末坤应期。"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04損.txt",
+      "scope": "62–65 行，损终反益、刚正、得臣归一。"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "352、354、356 行，损极而变为益下，归服无远近内外及君子志在益于人。"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "76 行，惠而不费、得正、惠及甚广。"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、796、798 行，名成取所生、旁制、末生晚及事终可成。"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，原兑去制互下震与震直接制初中末三土分开。"
     }
   ],
   "findings": [
@@ -236,6 +260,25 @@
         "41/5/丑"
       ],
       "finding": "分王注朋为党、龟决疑及不自任，孔疏或为有来益、上谓天，程以虚中应九二、众人公论合乎理释不可违，朱以两龟为朋、十朋为大宝且有其德方应。补末巽对两土的旁制，删除卷面分数、陌生公式、题干问法等编造情节。五候结论、期役与日期保留。"
+    },
+    {
+      "id": "hex-041-line-6-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "41/6/寅",
+        "41/6/卯",
+        "41/6/辰",
+        "41/6/巳",
+        "41/6/午",
+        "41/6/未",
+        "41/6/申",
+        "41/6/酉",
+        "41/6/戌",
+        "41/6/亥",
+        "41/6/子",
+        "41/6/丑"
+      ],
+      "finding": "分王孔损终反益、得臣则天下归一，程以不损下反益下释大得志、得臣为人心归服无远近内外，朱以惠而不费释居上益下且必守其正。正文避免编写压轴题、题目条件及答卷动作。确认库内有攸往与传本利有攸往字差，各从所引来源。"
     }
   ],
   "lineReviews": [
@@ -276,6 +319,14 @@
       "text": "「或益之，十朋之龟，弗克违，元吉」。小象「元吉，自上祐也」。",
       "image": "山泽损六五动上艮，静下兑为体。初用上艮、互卦地雷复的用互上坤先后生兑。体互下震和变风泽中孚的变用上巽皆由原兑去制，各自直接制艮和坤。无火生土，两个生体土按受制后的薄生，不把兑制木连环抵消。无火克兑。",
       "reading": "春兑囚，两死土薄生，制中末两旺木费力。夏兑死，两相土受制所生薄、接得慢，制两休木较易。秋兑旺，薄生仍得，制两死木较轻。冬兑休，两囚土薄生，制两相木费力，收尾最慢。四土兑相，旺土受制给生较薄，制两囚木较轻。五候均能过。取用互上坤辰、戌、丑、未日，秋与四土参得知合格，其余只参中坤生扶。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 6,
+      "text": "库内「弗损益之；无咎，贞吉，有攸往，得臣无家」，王孔、程、朱传本于攸往前有「利」。小象「弗损益之，大得志也」。",
+      "image": "山泽损上九动上艮，静下兑为原体。初上艮、互地雷复上坤和变地泽临上坤分别生兑。互下震为体互，原兑去制，同时震能直接制三处土。无火生三土，土受木制后按薄生取，不以兑制震作连环抵消。无火克兑。",
+      "reading": "春兑囚、三土死、震旺，原兑制震费；夏兑死，三土相被制薄生，震休制较轻但承助慢；秋兑旺、三土休、震死，制之轻；冬兑休、三土囚、震相，原兑费力；四土兑相、三土旺受制薄生、震囚制轻。五候均能过，末上坤取辰、戌、丑、未日，春夏冬只参末助，秋与四土参得知合格。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -380,10 +431,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 6,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T17:22:37.646Z",
-  "sourceSha256": "c728d552a42f7d4f435ec97350e15a45699194128bc30611503e24c412f164e6",
+  "reviewedAt": "2026-12-03T17:48:38.932Z",
+  "sourceSha256": "9af3328f4236f3634dc8ad587c3ae36eb99c79bffbc822ec492a3036000063b7",
   "articleReviews": [
     {
       "key": "41/1/寅",
@@ -684,18 +755,78 @@
       "key": "41/5/丑",
       "articleSha256": "3978f45486f0f75d7ccb62b5d755aa3510c76dbc688e33eaf78efe1bc0ca5085",
       "finding": "丑旺艮坤前中生薄，原兑相、所制两木囚，龟筮不能违公论从程，合格消息从中坤。"
+    },
+    {
+      "key": "41/6/寅",
+      "articleSha256": "80119c06dc8672184466c645df912724cd2e8211d83b0df49ca7ed9992af767b",
+      "finding": "寅春金弱制旺震所费较多，三死土受震制仍先后生，末土日只参收尾助。"
+    },
+    {
+      "key": "41/6/卯",
+      "articleSha256": "d74f9005409c74c680226c9bcf711d0f13e6099263df90e23a9929c8761d01be",
+      "finding": "卯从朱惠而不费与上九爻义开篇，春兑受生薄且制旺震费力，末生较迟。"
+    },
+    {
+      "key": "41/6/辰",
+      "articleSha256": "259029c227ea57c1aec92248df63b0006ed2aa49fd4dfd26ede13db0d341d937",
+      "finding": "辰辨月令土旺与各土受震制后薄生，原兑相、制囚震较轻，名成从末土。"
+    },
+    {
+      "key": "41/6/巳",
+      "articleSha256": "8586b4c3eee4e2886571c4eb6926d1a76b7cc3129764173709b59fce180b6fb7",
+      "finding": "巳夏金死、三相土给薄生，木受旺衰与施制的方向分看，坤日不作成绩。"
+    },
+    {
+      "key": "41/6/午",
+      "articleSha256": "c77d23551ad66096fb57b18792200037f86aa464cbe312e9d5301772ddf565be",
+      "finding": "午讲清月火旺并无火直接入卦，两前土与末坤给生均薄，金弱所以成慢。"
+    },
+    {
+      "key": "41/6/未",
+      "articleSha256": "ffedaa476e96517e3f95b0293803f31e3b361d7eecc37385f6430fbb7a5796ae",
+      "finding": "未从开始艮与末坤同土而先后各给生说起，兑相而中震弱，末日参消息。"
+    },
+    {
+      "key": "41/6/申",
+      "articleSha256": "37a2ed515bf23b8d92d42e00798953d7093744be467315c8a9929cc0ade0301f",
+      "finding": "申旺兑接受薄生、制死震所费轻，初中末三土同受震制，取变上坤参名成。"
+    },
+    {
+      "key": "41/6/酉",
+      "articleSha256": "6689af7db0c4e72e0d6fa5cb65a17198920e54234206e2c6e07fce2a50bfb848",
+      "finding": "酉王孔归一、朱惠而不费能广两说分清，秋兑旺而末生薄可用，结果从末坤。"
+    },
+    {
+      "key": "41/6/戌",
+      "articleSha256": "67bc522db5fc751906312c4b1a743051e0587e52f4b209f9b073cf75f961254a",
+      "finding": "戌先说明当令土实际所给仍薄，中途制木轻，程以反益下说君子之志。"
+    },
+    {
+      "key": "41/6/亥",
+      "articleSha256": "ab76c12a7582140b4787bf9353601d6b45afceb1bedf1fbaaffca973892909fc",
+      "finding": "亥中震相而原兑休，出力重，末坤同囚助薄而有，日期只看末来生气。"
+    },
+    {
+      "key": "41/6/子",
+      "articleSha256": "0a7613e71ebefc91354de5b7b82e87b48f2cbb182cf051184a9f0bb9bae99273",
+      "finding": "子冬水旺属月令，卦内三土各生、无火克，所需之力在中震，末坤助晚。"
+    },
+    {
+      "key": "41/6/丑",
+      "articleSha256": "1c65b6e70a3aa447d1262bdecbad417ff03a936251c76b16739173fe01dc0bee",
+      "finding": "丑从为什么只看最后那一处土取合格消息起句，三土受制及原兑相制囚震分别说。"
     }
   ],
   "checks": {
-    "scope": "山泽损已发布60篇",
-    "chartComparisons": 1620,
+    "scope": "山泽损已发布72篇",
+    "chartComparisons": 1944,
     "chartMismatches": 0,
-    "dateCases": 120,
+    "dateCases": 144,
     "bodyHanRange": [
       450,
-      498
+      507
     ],
-    "scenarioScanArticles": 60,
+    "scenarioScanArticles": 72,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
