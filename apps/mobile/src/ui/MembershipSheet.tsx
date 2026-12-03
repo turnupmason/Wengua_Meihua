@@ -232,7 +232,7 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
               </button>
             )}
           </div>
-          {store.available && <p className="member-fine">{store.isTest ? t.memberRenew : t.memberRenewApple}</p>}
+          {store.available && <p className="member-fine">{store.isTest ? t.memberRenew : store.payer === 'stripe' ? t.memberRenewWeb : t.memberRenewApple}</p>}
           <p className="member-legal">
             <a href={LEGAL.terms} target="_blank" rel="noreferrer">
               {t.memberTerms}

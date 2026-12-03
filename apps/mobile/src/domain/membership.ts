@@ -10,7 +10,7 @@
  * they opened; what is kept here is a copy of that, refreshed from the server (applyServer).
  */
 import { safeStore, type KeyValueStore } from './storage';
-import { accountsReady, storeReady } from '../services/cloud';
+import { accountsReady, storeReady, webStoreReady } from '../services/cloud';
 
 export type PlanId = 'free' | 'monthly' | 'yearly';
 export type ProductId = 'wengua.member.monthly' | 'wengua.member.yearly' | 'wengua.reading.single' | 'wengua.reading.pack5';
@@ -220,6 +220,8 @@ export interface PurchaseProvider {
   available: boolean;
   /** Development test store: grants immediately, never charges. */
   isTest: boolean;
+  /** Who takes the payment: the App Store (default) or Stripe on the website. */
+  payer?: 'apple' | 'stripe';
   buy(product: ProductId): Promise<PurchaseResult>;
   restore(): Promise<{ plan: PlanId; expiresAt: string | null } | null>;
   /** The store's localized prices, when it can say them. */
@@ -264,18 +266,26 @@ export const noStore: PurchaseProvider = {
 
 /**
  * The iOS app with its keys: the App Store through RevenueCat (services/store.ts, loaded only
- * there). Where the server gives the 断语 (accounts configured), nothing can be bought outside the
- * App Store yet: a test purchase here would open nothing on the server. Development without keys:
- * the test store. Otherwise purchases are not open.
+ * there). The website with RevenueCat Web Billing's key: Stripe (services/webStore.ts, 2026-12-03).
+ * Elsewhere with accounts nothing can be bought: a test purchase would open nothing on the server.
+ * Development without keys: the test store. Otherwise purchases are not open.
  */
-export const purchaseProvider: PurchaseProvider = storeReady() ? appStoreProxy() : accountsReady() ? noStore : import.meta.env?.DEV ? testStore : noStore;
+export const purchaseProvider: PurchaseProvider = storeReady()
+  ? lazyStore(() => import('../services/store').then((m) => m.appStore), 'apple')
+  : webStoreReady()
+    ? lazyStore(() => import('../services/webStore').then((m) => m.webStore), 'stripe')
+    : accountsReady()
+      ? noStore
+      : import.meta.env?.DEV
+        ? testStore
+        : noStore;
 
-/** Loads the App Store provider on first use, so the web build never pulls in RevenueCat. */
-function appStoreProxy(): PurchaseProvider {
-  const real = () => import('../services/store').then((m) => m.appStore);
+/** Loads a store on first use: the web build never pulls in the App Store SDK, nor the app the web one. */
+function lazyStore(real: () => Promise<PurchaseProvider>, payer: 'apple' | 'stripe'): PurchaseProvider {
   return {
     available: true,
     isTest: false,
+    payer,
     buy: async (p) => (await real()).buy(p),
     restore: async () => (await real()).restore(),
     prices: async () => (await real()).prices?.() ?? {},

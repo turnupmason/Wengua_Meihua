@@ -83,7 +83,8 @@
   flex: 1; height: 50px; border-radius: 12px; font: 500 16px var(--fr-sans); letter-spacing: 0.12em;
 }
 .fr-prev { border: 1px solid var(--fr-line); background: none; color: var(--fr-dim); }
-.fr-prev:disabled { opacity: 0.35; }
+/* 第一页没有上一页：留着位置不显示，「下一页」不跳动。 */
+.fr-prev:disabled { visibility: hidden; }
 .fr-next, .fr-go { border: 0; background: var(--fr-jin); color: #1b221f; }
 .fr-go { width: 100%; max-width: 360px; flex: none; }
 .fr-more { border: 0; background: none; color: var(--fr-jin); font: 14px var(--fr-sans); padding: 2px 8px; }

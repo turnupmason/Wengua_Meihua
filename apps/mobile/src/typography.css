@@ -111,3 +111,10 @@ body.paper .jian-basis b {
 .hex-page-vern {
   line-height: 1.8;
 }
+
+/* 弹窗与卡片里的成段文字（今日一卦、确认页的说明）也两端对齐。 */
+.daily-body p,
+.confirm-get {
+  text-align: justify;
+  text-justify: inter-character;
+}

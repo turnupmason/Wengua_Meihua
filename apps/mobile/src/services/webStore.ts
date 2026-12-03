@@ -1,0 +1,99 @@
+/**
+ * 网页版付款（2026-12-03）：Stripe，经 RevenueCat Web Billing。银行卡、Apple Pay、Google Pay、Link 等
+ * Stripe 里开着的付款方式都能用（微信支付、支付宝待 Stripe 批准后自动出现）。买到的会员和次数记在同一个
+ * 账号上，与 App 内购买共用：RevenueCat 用户就是 Supabase 账号，服务器照旧从 RevenueCat 的记录里数次数
+ * （edge function claim-purchases），所以网页上买的会员在 App 里也有，反过来也一样。
+ *
+ * 只在浏览器里、配了 VITE_REVENUECAT_WEB_KEY（RevenueCat → Web Billing 的公开 key，rcb_ 开头）时启用。
+ * Web Billing 里的商品 ID 要与 App Store 的相同（wengua.member.monthly 等，见 domain/membership PRODUCTS）。
+ * iOS App 里不出现，App 内仍按 Apple 规定走 App 内购买。
+ */
+import { ErrorCode, Purchases, type CustomerInfo, type Package } from '@revenuecat/purchases-js';
+import { CLOUD, supabase } from './cloud';
+import { MEMBER_ENTITLEMENT, PRODUCTS, type PlanId, type ProductId, type PurchaseProvider, type ServerState } from '../domain/membership';
+
+let rc: Purchases | null = null;
+
+/** RevenueCat for the signed-in account (the web asks for a real sign-in before buying). */
+async function ready(): Promise<{ purchases: Purchases; email: string | null }> {
+  const sb = await supabase();
+  const { data } = await sb.auth.getSession();
+  const u = data.session?.user;
+  if (!u) throw new Error('no-account');
+  if (!rc) rc = Purchases.configure({ apiKey: CLOUD.revenueCatWebKey, appUserId: u.id });
+  else if (rc.getAppUserId() !== u.id) await rc.changeUser(u.id);
+  return { purchases: rc, email: u.email ?? null };
+}
+
+function subscriptionOf(info: CustomerInfo): { plan: PlanId; expiresAt: string | null } {
+  const e = info.entitlements.active[MEMBER_ENTITLEMENT];
+  if (!e) return { plan: 'free', expiresAt: null };
+  return { plan: e.productIdentifier === 'wengua.member.yearly' ? 'yearly' : 'monthly', expiresAt: e.expirationDate ? e.expirationDate.toISOString() : null };
+}
+
+async function state(): Promise<ServerState> {
+  const sb = await supabase();
+  const { data, error } = await sb.functions.invoke('claim-purchases', { body: {} });
+  if (error) throw error;
+  return { plan: data?.plan ?? 'free', expiresAt: data?.expiresAt ?? null, credits: Number(data?.credits ?? 0), unlocked: Array.isArray(data?.unlocked) ? data.unlocked : [] };
+}
+
+/** Every package on sale, by product id. */
+async function packages(purchases: Purchases): Promise<Map<string, Package>> {
+  const offerings = await purchases.getOfferings();
+  const out = new Map<string, Package>();
+  for (const o of Object.values(offerings.all)) for (const p of o.availablePackages) if (!out.has(p.webBillingProduct.identifier)) out.set(p.webBillingProduct.identifier, p);
+  return out;
+}
+
+export const webStore: PurchaseProvider = {
+  available: true,
+  isTest: false,
+  payer: 'stripe',
+  async buy(product: ProductId) {
+    try {
+      const { purchases, email } = await ready();
+      const pkg = (await packages(purchases)).get(product);
+      if (!pkg) return { ok: false, error: 'product-not-found' };
+      await purchases.purchase({ rcPackage: pkg, ...(email ? { customerEmail: email } : {}), selectedLocale: document.documentElement.lang || 'zh' });
+      return { ok: true, product, state: await state() };
+    } catch (e) {
+      const code = (e as { errorCode?: number })?.errorCode;
+      return code === ErrorCode.UserCancelledError ? { ok: false, cancelled: true } : { ok: false, error: (e as Error)?.message ?? 'purchase-failed' };
+    }
+  },
+  async restore() {
+    const { purchases } = await ready();
+    const sub = subscriptionOf(await purchases.getCustomerInfo());
+    return sub.plan === 'free' ? null : sub;
+  },
+  async prices() {
+    try {
+      const { purchases } = await ready();
+      const all = await packages(purchases);
+      return Object.fromEntries((Object.keys(PRODUCTS) as ProductId[]).flatMap((id) => (all.get(id) ? [[id, all.get(id)!.webBillingProduct.price.formattedPrice]] : []))) as Partial<Record<ProductId, string>>;
+    } catch {
+      return {};
+    }
+  },
+  async sync() {
+    try {
+      await ready();
+      return await state();
+    } catch {
+      return null;
+    }
+  },
+  async unlock(castId: string) {
+    const sb = await supabase();
+    const { data, error } = await sb.rpc('spend_credit', { p_cast_id: castId });
+    if (error || !data?.ok) return null;
+    return state();
+  },
+  async manage() {
+    // Stripe's own page for the subscription (change card, cancel).
+    const { purchases } = await ready();
+    const url = (await purchases.getCustomerInfo()).managementURL;
+    if (url) window.open(url, '_blank', 'noopener');
+  },
+};
