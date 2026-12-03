@@ -14,13 +14,13 @@ Wengua Labs 是母品牌，覆盖易学与各门术数（梅花易数、八字�
 | --- | --- |
 | `svg/` | 矢量原件，文字已转成路径，不需要装字体 |
 | `png/` | 透明底 PNG：单独标志高 1024 px，横版、竖版宽 2400 px |
+| `fonts/` | 「问卦」两字的 Noto Serif SC Bold 子集（SIL OFL），App 横版用 |
 | `app-icon/` | 方形不透明图标：1024（App Store / Xcode）、512（Google Play）、180–20（iOS 各处）、32 与 16（网页 favicon） |
 
 | 文件 | 用在哪里 |
 | --- | --- |
 | `wengua-logo-horizontal-on-dark` / `-on-light` | 官网页头、名片、邮件签名、文件抬头 |
-| `wengua-logo-app-on-light` | 问卦 App 自己的横版（只有标志和「问卦」，宽 1200 px）：付款页、App 内页头等小位置 |
-| `wengua-logo-app-labs-on-light` | 同上，「问卦」下加一行 WENGUA LABS：付款页（扣款记录显示公司名，对得上） |
+| `wengua-logo-app-on-light` / `-on-dark` | 问卦 App 自己的横版：只有标志和「问卦」，用在付款页、App 内页头等小位置 |
 | `wengua-logo-vertical-on-dark` / `-on-light` | 启动页、海报、社交媒体头图 |
 | `wengua-mark-gold` / `-ink` / `-cream` / `-black` / `-white` | 只放标志的地方：头像、角标、印章、水印 |
 | `wengua-app-icon-*` | App 图标、网页图标 |
@@ -43,7 +43,9 @@ Wengua Labs 是母品牌，覆盖易学与各门术数（梅花易数、八字�
 
 ## 重新生成
 
-字形取自 App 里的 Noto Serif SC 子集（`apps/mobile/public/fonts/`，SIL OFL 授权）。
+字形取自 App 里的 Noto Serif SC 子集（`apps/mobile/public/fonts/`，SIL OFL 授权）；App 横版的「问卦」用粗体，取自 `brand/fonts/`。
+
+App 横版的比例（2026-12-03 定）：「问卦」用粗体，让字的竖笔和标志的爻一样有分量；字高是标志高的 56%，上下居中；字离标志是标志高的 32%；两字间距是字高的 16%。
 
 ```bash
 pip install fonttools brotli

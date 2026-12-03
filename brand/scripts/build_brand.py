@@ -9,6 +9,7 @@ from the app's Noto Serif SC subsets (SIL OFL), so the SVGs need no fonts instal
 """
 from pathlib import Path
 
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
@@ -44,8 +45,8 @@ def mark_shapes(color: str, dx: float = 0, dy: float = 0, s: float = 1) -> str:
 
 
 class Face:
-    def __init__(self, file: str):
-        self.font = TTFont(FONTS / file)
+    def __init__(self, file: str, folder: Path = FONTS):
+        self.font = TTFont(folder / file)
         self.cmap = self.font.getBestCmap()
         self.glyphs = self.font.getGlyphSet()
         self.upm = self.font['head'].unitsPerEm
@@ -65,6 +66,8 @@ class Face:
 
 
 HEAD = Face('wengua-serif-heading.woff2')
+# 问卦 App lockup: Noto Serif SC Bold, subset to the two characters (brand/fonts, SIL OFL).
+BOLD = Face('noto-serif-sc-bold-wengua.woff2', ROOT / 'brand' / 'fonts')
 BODY = Face('wengua-serif-body.woff2')
 
 
@@ -129,6 +132,36 @@ def vertical(color: str, muted: str) -> str:
     return svg(width, 8 + mh + 30 + th + 8, body_mark + text)
 
 
+def app_lockup(color: str) -> str:
+    """问卦 App's own horizontal logo: the mark and 「问卦」 only, for small places (checkout, page headers).
+
+    The two characters are Bold so their stems weigh about the same as the mark's bars; their ink is 56% of
+    the mark's height, centred on it, 32% of the mark's height away from it, tracked 16% of their height.
+    """
+    mh = 132
+    s = mh / MARK_BOX[3]
+    mw = MARK_BOX[2] * s
+    pad = 8
+    body_mark = mark_shapes(color, pad - MARK_BOX[0] * s, pad - MARK_BOX[1] * s, s)
+    ink_h = mh * 0.56
+    boxes = []
+    for ch in '问卦':
+        bp = BoundsPen(BOLD.glyphs)
+        BOLD.glyphs[BOLD.cmap[ord(ch)]].draw(bp)
+        boxes.append(bp.bounds)
+    k = ink_h / max(b[3] - b[1] for b in boxes)
+    x = pad + mw + mh * 0.32
+    paths = []
+    for ch, (x0, y0, x1, y1) in zip('问卦', boxes):
+        top = pad + (mh - (y1 - y0) * k) / 2
+        pen = SVGPathPen(BOLD.glyphs)
+        BOLD.glyphs[BOLD.cmap[ord(ch)]].draw(TransformPen(pen, (k, 0, 0, -k, x - x0 * k, top + y1 * k)))
+        paths.append(pen.getCommands())
+        x += (x1 - x0) * k + ink_h * 0.16
+    x -= ink_h * 0.16
+    return svg(x + pad, mh + 2 * pad, body_mark + f'<path fill="{color}" d="{" ".join(paths)}"/>')
+
+
 def app_icon() -> str:
     """Square 1024, opaque (iOS rounds the corners itself)."""
     n = 1024
@@ -149,6 +182,8 @@ def main():
     write('wengua-logo-horizontal-on-light.svg', horizontal(INK, MUTED_ON_LIGHT))
     write('wengua-logo-vertical-on-dark.svg', vertical(GOLD, MUTED_ON_DARK))
     write('wengua-logo-vertical-on-light.svg', vertical(INK, MUTED_ON_LIGHT))
+    write('wengua-logo-app-on-light.svg', app_lockup(INK))
+    write('wengua-logo-app-on-dark.svg', app_lockup(GOLD))
     write('wengua-app-icon-1024.svg', app_icon())
     print('\n'.join(sorted(p.name for p in OUT.glob('*.svg'))))
 
