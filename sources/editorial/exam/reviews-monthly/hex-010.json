@@ -192,6 +192,30 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "494–495、655、682、688、792、796、798、804 行，生克比和、时令、末变克体"
+    },
+    {
+      "path": "sources/editorial/exam/hex-010.json",
+      "scope": "上九五候原判，巳午日取体互下离参过程克"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02履.txt",
+      "scope": "52–55 行，履极道成、征祥及旋反"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "336、338 行，终始周完"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "114 行，视履之终、周旋无亏"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "495、682、688、792、796、798、804 行，体用时令、互克与末比和"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "43–45、134–139 行，中克以及只计一层旁参"
     }
   ],
   "lineReviews": [
@@ -249,7 +273,7 @@
       "movingLine": 6,
       "text": "视履考祥，其旋元吉。",
       "image": "元吉，在上大有庆也。",
-      "reading": "王孔于履之极回视所履而考得失，释旋为旋反。朱熹以周旋无亏为元吉，祸福视其实履，卷面借作末后回看、已改所得，各季仍依中段欠处断全卷。",
+      "reading": "春夏冬首末和薄，秋与四季土和实。金自身旺相可缓承克，不能算卦内另得土生；中离五候承巽旁生，不落无气。初末比和无法补中所受，十二篇均维持过不了。巳午随体互下离参中克。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "exam-010-line-6-metal-controls-wood"
@@ -709,18 +733,37 @@
         "10/5/丑"
       ],
       "finding": "履九五动上乾，静下兑为原体，本上乾同金比和。中原兑克用互上巽，体互下离火克兑；变火泽睽，尾用上离再克原兑。中上巽为木，向中下离及尾上离均能施生；无水卦制火、无土卦生兑。春初两囚金和薄，制旺巽有费，两相离还得旺巽生，先后火克实。夏原兑、本乾死，初和薄，休巽仍生两旺离，火克重。秋乾兑旺，初和实，制中死巽少费，两离本囚而受死巽薄生，实际火克仍有力；旺兑所受减轻。冬两金俱休，原兑制相巽有费，中末死离得相木生，实克不可忽。四土兑乾俱相，初和有气，丑未等土令的旺气不能算作土卦生兑，休离得囚巽薄生，原兑同有相气，所受较轻而实克未失。依《体用互变之诀》末克于事后有碍，五候原断均难。全十二篇取变用上离巳午日只参尾克，实际考试和成绩日期依考方。旧设能力与发挥全部去掉。"
+    },
+    {
+      "id": "hex-010-line-6-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "10/6/寅",
+        "10/6/卯",
+        "10/6/辰",
+        "10/6/巳",
+        "10/6/午",
+        "10/6/未",
+        "10/6/申",
+        "10/6/酉",
+        "10/6/戌",
+        "10/6/亥",
+        "10/6/子",
+        "10/6/丑"
+      ],
+      "finding": "以中离有克而无生体裁定，区分巽向离旁生及兑制上巽两条关系，不串为巽无气。逐篇撤去考生本领、实际发挥和答题场景，保首尾好处及过程克的分别。"
     }
   ],
   "independentReview": {
-    "status": "ai-independent-second-read-complete-for-selected-articles",
-    "wholeArticlesRead": 60,
+    "status": "ai-independent-second-read-complete",
+    "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "a2cca04d919a5a10fa11db5a8544ea49d9a535e6036d8e96f5f7c49afbd13509",
+    "sourceSha256": "4b7a948d2d22aad5cd35d28b7a2c84c92e02317c8a030b7c465d6dceac831d86",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-010.json",
-    "scope": "天泽履初九、九二、六三、九四、九五共60篇回修后独立核读。其余爻的新版回修及独立核读待续。"
+    "scope": "天泽履初九、九二、六三、九四、九五、上九共72篇回修后独立核读。"
   },
-  "reviewedAt": "2026-12-03T09:55:55.047Z",
-  "sourceSha256": "a2cca04d919a5a10fa11db5a8544ea49d9a535e6036d8e96f5f7c49afbd13509",
+  "reviewedAt": "2026-12-03T10:15:24.230Z",
+  "sourceSha256": "4b7a948d2d22aad5cd35d28b7a2c84c92e02317c8a030b7c465d6dceac831d86",
   "checks": {
     "scope": "天泽履已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
@@ -1504,70 +1547,70 @@
     }
   ],
   "revisionReadback": {
-    "scope": "天泽履九五十二个月，较早稿复查及全文改写。",
+    "scope": "天泽履上九十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "a2cca04d919a5a10fa11db5a8544ea49d9a535e6036d8e96f5f7c49afbd13509",
-    "previousSourceSha256": "b14ce325af199a06905378014ec3ccd0a55867e36bdfc53f9aa1774e5d2a4937",
+    "sourceSha256": "4b7a948d2d22aad5cd35d28b7a2c84c92e02317c8a030b7c465d6dceac831d86",
+    "previousSourceSha256": "a2cca04d919a5a10fa11db5a8544ea49d9a535e6036d8e96f5f7c49afbd13509",
     "articleReviews": [
       {
-        "key": "10/5/寅",
-        "articleSha256": "75fdc14b062e9e4184f425a69a46b1295c0c7e6f4d78546654dd91a1cdefd89c",
-        "finding": "寅囚兑与初乾和薄，中段制旺巽有费，上巽向中下离和尾上离施生，尾克未解。本义不把位当误作考试人的实况。"
+        "key": "10/6/寅",
+        "articleSha256": "fdc59f4ebdd4cd44db714b203143a40428662d89f4f28bd1881e175e5f9ec42d",
+        "finding": "寅旺巽生相离中克实，首尾同囚只薄和，无水制火、无土生体；兑制巽另计，巳午不用于末兑。"
       },
       {
-        "key": "10/5/卯",
-        "articleSha256": "3ea072c902b3c8381280032854646527072667459e859953f25c3db0e66288c0",
-        "finding": "卯程传从专任刚决及所处尊位说贞厉，考试依囚兑、中末相离与旺木两路；只从尾上离取日。"
+        "key": "10/6/卯",
+        "articleSha256": "cbb8620d43d723ff9c02bf4856ff6ecb0222a2ffc4cac78ceb903434493dfefc",
+        "finding": "卯以程朱无亏详明回察义，明确上乾、末上兑和原兑，旺巽旁生相离与原兑制木各有所在。"
       },
       {
-        "key": "10/5/辰",
-        "articleSha256": "c88c87a85a0af7c68374807ca8c0c20d2e76e22c11bbd7e4919632b25ae26ec7",
-        "finding": "辰相兑实和、制囚巽耗轻，两休离均有囚木薄生，实际克轻仍在。朱下兑悦应说明容易刚决，月令相金不是生兑。"
+        "key": "10/6/辰",
+        "articleSha256": "dc79dad5017ebf2bfe1e382d80fdff673cd6f428e04ca0bfa12d6ac0016d6239",
+        "finding": "辰令土旺定原兑为相；中离休得囚巽薄生、无水制火，末为上兑同金。保持五候断和中离日。"
       },
       {
-        "key": "10/5/巳",
-        "articleSha256": "edb3c3b33718a0f5a38815f4a98467a8204e31dde7902daed365daa90d155eed",
-        "finding": "巳死兑同初乾薄和，中巽休生前后旺火，两处克重，避将中火和尾火并成同一个应。"
+        "key": "10/6/巳",
+        "articleSha256": "548c94b538b0b3a4d07dc9882accbc74ccd6e3dee1926193f5ca315c6f188b30",
+        "finding": "巳令两段同金和薄、旺中火克死兑，木薄生不定旺度；分王注履道成与孔疏旋反。"
       },
       {
-        "key": "10/5/午",
-        "articleSha256": "47a65c5c39883d11c5011ed7b65bbdeac87105a0b944297898cb08a5a6d52e47",
-        "finding": "午程传用圣王兼听刍荛说明有位能专反须谨慎，原兑在死地，所承两旺离，尾处克体取巳午。"
+        "key": "10/6/午",
+        "articleSha256": "9b59b81273b6ecfcabf9ee5cc39649002f0491ae377eaf2d8a71c4b93408ac8b",
+        "finding": "午初本乾、终上兑和原兑，中旺火克体或可被水与土改变，盘里两者都没有。只按离巳午参中克。"
       },
       {
-        "key": "10/5/未",
-        "articleSha256": "83a850c1726204998b0ca8854f356a9c20c19fb685d79852621c1bf4d9fe3408",
-        "finding": "未相金初和有实气，未令中下离与末上离俱休，原兑相而所受较轻。初气未从变末补给，尾火来克仍在。"
+        "key": "10/6/未",
+        "articleSha256": "f5e8fb06c0fa3c2f53575dddd6ba9952b7d282c646b1287155f33ec0f3faa16d",
+        "finding": "未月三金相有和，巽囚生休离，所克轻而实，季候本土非卦中土，去个人已发挥的断语。"
       },
       {
-        "key": "10/5/申",
-        "articleSha256": "be51ae435a98ebb3744f96617722bbcfb061e4360de5ddab5b49676627585cda",
-        "finding": "申秋火囚受死巽薄生，来克有力；旺兑所受减轻，初旺乾比和已在前，应用末上离取巳午日。"
+        "key": "10/6/申",
+        "articleSha256": "deba5f3e4dac5a055dc366b04acee86b4ebbefd7801cb3d9769da3b7bcea08be",
+        "finding": "申月三金旺，兑制死巽费轻，弱木仍向囚离施生，不另连算成中火无力，体互下离取日。"
       },
       {
-        "key": "10/5/酉",
-        "articleSha256": "799beab58c5fc4689c7114b170f1602a89f67e66d2d3c97d711d33a3d66ac8ed",
-        "finding": "酉程传从任一己刚决立戒，旺兑得初乾同气而实际助。两囚离得薄生，同五行不同中末应。"
+        "key": "10/6/酉",
+        "articleSha256": "1b31217ff35ddc8ac5ac0243d7dad855f34ccab09b0a001fd2388202d1374e50",
+        "finding": "酉以周旋无亏起古注，酉旺金比和实、承火克轻，卦无水制火，末上兑只相和，未有额外生养。"
       },
       {
-        "key": "10/5/戌",
-        "articleSha256": "c3c2f8f5e457c1c5f93edc3d6d6a93b68847bf7a817c696f74238e11b24fcef4",
-        "finding": "戌相兑可承休离部分克；同一囚巽给两离薄生，局无水制和土生兑。王孔说当位需要决，也有危。"
+        "key": "10/6/戌",
+        "articleSha256": "084f80d3aec2109fa00de9fb0a11fc3e7a39d31022f38f7a2dce07ec6a9630cf",
+        "finding": "戌月土令给金相气，已定首末同气实。互下离虽休，微木有生，又无水制，克留在过程。"
       },
       {
-        "key": "10/5/亥",
-        "articleSha256": "c4b0e87a95ec0f006af5332bf730ef6c7f2efcf36f732fe24e8141b1d2c2481e",
-        "finding": "亥冬两火死得相巽生仍实克，巽受休兑去制也费力，亥水旺作时令，非卦内水克离。"
+        "key": "10/6/亥",
+        "articleSha256": "8a9eef0efebba24b6fec67ab3622d4400373900b95c939aef7231cfb1dee8d23",
+        "finding": "亥令三金休，中巽相木生死离兼原兑费力制巽，冬水当令不等于出现水卦，核孔、程分别释旋。"
       },
       {
-        "key": "10/5/子",
-        "articleSha256": "6044e9b81c6e331d8e7e58b932b1b8d9df4e90faddf473b1d208fb05f4b4314b",
-        "finding": "子初用同休金相和薄，末用换上离，两个离皆冬死而得相木生，所克轻重与原兑休合断。"
+        "key": "10/6/子",
+        "articleSha256": "5947188ffcca93b9168cb8d22f5ecf6b35d9d373713d37dcf6ab8c1104366915",
+        "finding": "子初乾末兑同金仅薄和；休金去制有气的巽需费，木能接济死火，巳午落中离而不落末兑。"
       },
       {
-        "key": "10/5/丑",
-        "articleSha256": "ca4ee233772eccc7622785b816daf4b4af80c5d4bc99179c27316caa05017012",
-        "finding": "丑土令给相兑气，初上乾确实比和。两休火各由中巽受生，末上离再克原兑，巳午照变用上离。"
+        "key": "10/6/丑",
+        "articleSha256": "0f842c05be1995b48c21c6335642ea7607ccdffd1c001895d889bc6a96830c1e",
+        "finding": "丑月相兑承克轻，木弱旁生还在，末同气不是土生，爻须反观所履全程，避免虚构能力和发挥。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-010.json"
@@ -1857,6 +1900,75 @@
           "key": "10/4/丑",
           "articleSha256": "0d4d138699ba0982b72dbf8391461b91a8450a5fa022292d87fdb95c3f603dea",
           "finding": "丑相兑先和本上乾，末相金去制囚巽。两巽生休离、无水制在中段见，月令土旺未另外入卦生兑。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-010.json"
+    },
+    {
+      "scope": "天泽履九五十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "a2cca04d919a5a10fa11db5a8544ea49d9a535e6036d8e96f5f7c49afbd13509",
+      "previousSourceSha256": "b14ce325af199a06905378014ec3ccd0a55867e36bdfc53f9aa1774e5d2a4937",
+      "articleReviews": [
+        {
+          "key": "10/5/寅",
+          "articleSha256": "75fdc14b062e9e4184f425a69a46b1295c0c7e6f4d78546654dd91a1cdefd89c",
+          "finding": "寅囚兑与初乾和薄，中段制旺巽有费，上巽向中下离和尾上离施生，尾克未解。本义不把位当误作考试人的实况。"
+        },
+        {
+          "key": "10/5/卯",
+          "articleSha256": "3ea072c902b3c8381280032854646527072667459e859953f25c3db0e66288c0",
+          "finding": "卯程传从专任刚决及所处尊位说贞厉，考试依囚兑、中末相离与旺木两路；只从尾上离取日。"
+        },
+        {
+          "key": "10/5/辰",
+          "articleSha256": "c88c87a85a0af7c68374807ca8c0c20d2e76e22c11bbd7e4919632b25ae26ec7",
+          "finding": "辰相兑实和、制囚巽耗轻，两休离均有囚木薄生，实际克轻仍在。朱下兑悦应说明容易刚决，月令相金不是生兑。"
+        },
+        {
+          "key": "10/5/巳",
+          "articleSha256": "edb3c3b33718a0f5a38815f4a98467a8204e31dde7902daed365daa90d155eed",
+          "finding": "巳死兑同初乾薄和，中巽休生前后旺火，两处克重，避将中火和尾火并成同一个应。"
+        },
+        {
+          "key": "10/5/午",
+          "articleSha256": "47a65c5c39883d11c5011ed7b65bbdeac87105a0b944297898cb08a5a6d52e47",
+          "finding": "午程传用圣王兼听刍荛说明有位能专反须谨慎，原兑在死地，所承两旺离，尾处克体取巳午。"
+        },
+        {
+          "key": "10/5/未",
+          "articleSha256": "83a850c1726204998b0ca8854f356a9c20c19fb685d79852621c1bf4d9fe3408",
+          "finding": "未相金初和有实气，未令中下离与末上离俱休，原兑相而所受较轻。初气未从变末补给，尾火来克仍在。"
+        },
+        {
+          "key": "10/5/申",
+          "articleSha256": "be51ae435a98ebb3744f96617722bbcfb061e4360de5ddab5b49676627585cda",
+          "finding": "申秋火囚受死巽薄生，来克有力；旺兑所受减轻，初旺乾比和已在前，应用末上离取巳午日。"
+        },
+        {
+          "key": "10/5/酉",
+          "articleSha256": "799beab58c5fc4689c7114b170f1602a89f67e66d2d3c97d711d33a3d66ac8ed",
+          "finding": "酉程传从任一己刚决立戒，旺兑得初乾同气而实际助。两囚离得薄生，同五行不同中末应。"
+        },
+        {
+          "key": "10/5/戌",
+          "articleSha256": "c3c2f8f5e457c1c5f93edc3d6d6a93b68847bf7a817c696f74238e11b24fcef4",
+          "finding": "戌相兑可承休离部分克；同一囚巽给两离薄生，局无水制和土生兑。王孔说当位需要决，也有危。"
+        },
+        {
+          "key": "10/5/亥",
+          "articleSha256": "c4b0e87a95ec0f006af5332bf730ef6c7f2efcf36f732fe24e8141b1d2c2481e",
+          "finding": "亥冬两火死得相巽生仍实克，巽受休兑去制也费力，亥水旺作时令，非卦内水克离。"
+        },
+        {
+          "key": "10/5/子",
+          "articleSha256": "6044e9b81c6e331d8e7e58b932b1b8d9df4e90faddf473b1d208fb05f4b4314b",
+          "finding": "子初用同休金相和薄，末用换上离，两个离皆冬死而得相木生，所克轻重与原兑休合断。"
+        },
+        {
+          "key": "10/5/丑",
+          "articleSha256": "ca4ee233772eccc7622785b816daf4b4af80c5d4bc99179c27316caa05017012",
+          "finding": "丑土令给相兑气，初上乾确实比和。两休火各由中巽受生，末上离再克原兑，巳午照变用上离。"
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-010.json"
@@ -2897,6 +3009,211 @@
         "notes": [
           "十二篇均断过不了。初上乾比下兑；互下离克兑、互上巽受兑所克又生中末两离；上乾变上离成火泽睽，末上离再克原兑。",
           "旧刊突出的问题是把时气当作已有学力、判断能力和发挥。更早五候底稿中的具体题型与答题行动也不宜迁入。"
+        ]
+      }
+    },
+    {
+      "primaryId": 10,
+      "movingLine": 6,
+      "previousSourceSha256": "a2cca04d919a5a10fa11db5a8544ea49d9a535e6036d8e96f5f7c49afbd13509",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "10/6/寅",
+          "articleSha256": "92c5f72400725a0cc194122537890ca5bd6ccedc53259af11188142dcddc68f9",
+          "finding": "首尾、自身所能、已受制等均被写成实况。「使不上力」「重新站稳」撤掉。保初乾末兑同囚薄和，中旺巽生相离、无水制火，巳午从体互下离。"
+        },
+        {
+          "key": "10/6/卯",
+          "articleSha256": "97127ea7059de31290da0079debab4323296c2958cf5715ab5c1abf55eb1f744",
+          "finding": "肯定考生已有本领还能发挥、结尾较稳，并将火克、制木改说现实感受，均还原为卦象。程颐周旋完备和朱熹无亏分别落实出处。"
+        },
+        {
+          "key": "10/6/辰",
+          "articleSha256": "fbef050edfca58377000ae878f9c2a5f86647058e4826ed673c704b4d8cacd3d",
+          "finding": "「你自己有根基」「自己能够独立承担」说过头。土令只使兑金相，不能兼作另一处土生，休离得囚巽薄生，仍克而力轻。"
+        },
+        {
+          "key": "10/6/巳",
+          "articleSha256": "38a232e72f5cf0d08a0e4c94d579d673b7576b0c378de2bdeb1dcee54e0e7e91",
+          "finding": "「有理由相信这场还不错」和首尾本领已有发挥删改。核夏金死，起终双比和薄，旺离得休巽旁生，过程克重。"
+        },
+        {
+          "key": "10/6/午",
+          "articleSha256": "f22e229399353dc9ccc6f28ca2842cb207d0da515b881e10ad10f1f10fab4808",
+          "finding": "「你自己知道应按平常分寸行事」无此题情；「本有能力」只可对应金同气。午旺离克死兑，末用仍非克题，巳午由中离出。"
+        },
+        {
+          "key": "10/6/未",
+          "articleSha256": "4a54d4738c5f522aa6e646637b4ce07b056dfe4cc45132ab2af8c63de0afe895",
+          "finding": "首段自问自答预设「有实力」。未令相金和实，休离得囚巽，作用轻而非无，无水制，无土生，原判照存。"
+        },
+        {
+          "key": "10/6/申",
+          "articleSha256": "02abb74d9789d7bd3dabed3e9c0cdd72ec16db63073417a2393ed9e2ee9e4276",
+          "finding": "「你本来的实力」「原有长处上发挥得好」改旺金本气及干兑比和，不许考生已有现实发挥。囚离、死巽保薄生一层。"
+        },
+        {
+          "key": "10/6/酉",
+          "articleSha256": "59470b045c101f98d997de53fd44df7484c46d72a2d9adaa3f272c1315508d77",
+          "finding": "「金旺」推成已有能力、已承担压力，须改旺兑承克轻及制死巽少耗。离克、木生、兑制木分开，末相和无生。"
+        },
+        {
+          "key": "10/6/戌",
+          "articleSha256": "4c3cf1fbbde8e35ef90e75d28a9439c7c03a222cfc55139980c397b9e58006f3",
+          "finding": "「按你的情形」及自己确实能顶住处境，落不到卦凭。戌令定三相金，离休受囚巽微生仍克，末兑有照应、并无新生气。"
+        },
+        {
+          "key": "10/6/亥",
+          "articleSha256": "5cce7b5c89a97f467ce841d5e12b5c7ee47a54d0663e10a5fc41b915c7196bc9",
+          "finding": "「实际所履」「中间所费的力」被说成该考生已发生；删去。休兑制相巽费、死离得相木生克原兑，无水制火，兼说明冬令水非卦中水。"
+        },
+        {
+          "key": "10/6/子",
+          "articleSha256": "a67ab1199f3183b21a162d83c6779635d64b14c70238cd0560601fea80adabac",
+          "finding": "「两个时段都能依本来能力行事」撤去，首尾各是休金回应；巽所受在体克用互，巽所给在用互生体互。应期只取中克。"
+        },
+        {
+          "key": "10/6/丑",
+          "articleSha256": "bc78f515091125f3bd1ed3a54ecec1e2e0cba41fbf09016d920367cd5e063151",
+          "finding": "「有实力」「靠前三段拿得稳」没有题情凭据，换作丑令相金。末上兑同气，离有木生无水制，原兑制囚木轻，考祥从前后看。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 6,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "32950d7fa12bd530e8b16edf1f8ef4b5eb210488",
+        "sourceSha256": "a2cca04d919a5a10fa11db5a8544ea49d9a535e6036d8e96f5f7c49afbd13509",
+        "articleReviews": [
+          {
+            "key": "10/6/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "92c5f72400725a0cc194122537890ca5bd6ccedc53259af11188142dcddc68f9",
+            "retain": "囚金初末薄和，旺巽生相离，原兑制旺木也费力。",
+            "problem": "「原来有按本领发挥的条件」「你已经承受过什么」先替读者确认过往，日期栏也把末兑说成能维持原有能力。",
+            "revision": "起头可先写王注履极道成，接本月中克重；末兑只论卦气。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          },
+          {
+            "key": "10/6/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "97127ea7059de31290da0079debab4323296c2958cf5715ab5c1abf55eb1f744",
+            "retain": "两处同金在春令均囚，守住原判，水不在盘。",
+            "problem": "「首尾并没有跟你的能力相逆」「收尾的安稳可信」无从落实。把孔疏旋反简化为回看整条路也失原意。",
+            "revision": "分开孔疏下应兑说、能旋反行之与朱氏履行周旋无亏的条件。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          },
+          {
+            "key": "10/6/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "fbef050edfca58377000ae878f9c2a5f86647058e4826ed673c704b4d8cacd3d",
+            "retain": "土令乾兑相，两端有同气，囚巽薄生休离，卦内无土生兑。",
+            "problem": "「你确有自己能够独立承担的部分」「末兑能让你守住已有的本事」两次从月令推知能力。",
+            "revision": "写清月令使金相与盘上有土来生是两回事，末和可以承多少只按金气论。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          },
+          {
+            "key": "10/6/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "38a232e72f5cf0d08a0e4c94d579d673b7576b0c378de2bdeb1dcee54e0e7e91",
+            "retain": "死金首末薄和；中离旺而有休巽生，克原兑重。",
+            "problem": "「末后重新回到自己熟悉的情形」「能够用上本来会的」让读者以为会遇熟悉考情，日期栏再说照本领发挥。",
+            "revision": "末上兑只是不再遇另一种五行来克。火日仍从中间的下离取。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          },
+          {
+            "key": "10/6/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "f22e229399353dc9ccc6f28ca2842cb207d0da515b881e10ad10f1f10fab4808",
+            "retain": "午旺火克死兑，休巽来生离，初乾和末兑均弱。",
+            "problem": "「已有的本领还各有发挥机会」「它们能使你守住自己已经懂得的」把前后同气写成已懂、能用。",
+            "revision": "王注履道大成、孔疏能旋反行之可各交代所指，不必另设两次发挥。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          },
+          {
+            "key": "10/6/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "4a54d4738c5f522aa6e646637b4ce07b056dfe4cc45132ab2af8c63de0afe895",
+            "retain": "未土令金相，休离来克、囚木薄生，前后两处同气均在。",
+            "problem": "「未月的好处确实不少，你有根基」「你可以相信自己确有本领」，日期栏又称原有能力仍可用。",
+            "revision": "用程传终始周完无疚讲何以元吉，考试占断另依中段实有来克。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          },
+          {
+            "key": "10/6/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "02abb74d9789d7bd3dabed3e9c0cdd72ec16db63073417a2393ed9e2ee9e4276",
+            "retain": "秋金旺而同气实，囚离受死巽薄生仍克，兑承得较多。",
+            "problem": "「平日的本事能充分用起来」「在原有长处上发挥得好」，应期又称首尾能发挥有实据。",
+            "revision": "明确可承克为盘面轻重；另举观梅须保留它自己的卦数。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          },
+          {
+            "key": "10/6/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "59470b045c101f98d997de53fd44df7484c46d72a2d9adaa3f272c1315508d77",
+            "retain": "旺兑可制死巽，同时中巽仍薄生囚离，无水制火。",
+            "problem": "「你自己有实力」「确实能将原有的本领维持下去」「你有力量料理」共同把旺金换成人物评语。",
+            "revision": "分开卦与人，去掉对考生的三次肯定；不可由金制巽便消去巽生离。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          },
+          {
+            "key": "10/6/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "4c3cf1fbbde8e35ef90e75d28a9439c7c03a222cfc55139980c397b9e58006f3",
+            "retain": "戌土令金相，前后相和，离休得薄生依然对兑有克。",
+            "problem": "「它到底限制了发挥」「你有拿得稳的底子」分别认定已有受阻和已有长处。",
+            "revision": "从中段克兑和首末相金衡量通过难度；不用假定此人已发挥如何。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          },
+          {
+            "key": "10/6/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "5cce7b5c89a97f467ce841d5e12b5c7ee47a54d0663e10a5fc41b915c7196bc9",
+            "retain": "亥令乾兑休；相巽得时生死离，盘内无水制离，制相木亦耗兑力。",
+            "problem": "「自己已有的部分仍能发挥」「末段确能回到相对稳定的情形」把收尾比和写成已经可知的实际表现。",
+            "revision": "水旺为亥令；卦内另查制火有无。古注考祥也不等于预测个人表现已经证实。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          },
+          {
+            "key": "10/6/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "a67ab1199f3183b21a162d83c6779635d64b14c70238cd0560601fea80adabac",
+            "retain": "子水当令、卦内无水，休金制相木花力，相巽仍生死离。",
+            "problem": "「最后还能保持自己的本领，是子月这卦中可以肯定的话」又写两个时段能依本来能力行事。「给火的那一层是它有所得」失指。",
+            "revision": "分别指明出力的是兑、受生的是离，日期从中离取一次。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          },
+          {
+            "key": "10/6/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "bc78f515091125f3bd1ed3a54ecec1e2e0cba41fbf09016d920367cd5e063151",
+            "retain": "丑令乾兑相，末两兑比和有力，仍无土来生、无水制离。",
+            "problem": "「丑月土旺，你确有承担的力量」「足以说明你能够较稳地收束」把令气、末和说成能完成。",
+            "revision": "先说明上九变上兑，再以小象有庆的古义设限，删专业栏的项目口吻。",
+            "timingToPreserve": "control/body_mutual，巳、午日仅参中段体互下离克原下兑。末上兑比和不另取日。"
+          }
+        ],
+        "classicalNotes": [
+          "《正义》王弼注履极道成、居极应说，高而不危，故元吉。孔疏训祥为征祥，据所履善恶得失以考祸福；旋为旋反，联系下应兑说、能旋反行之。小象大有庆也，孔释为福庆。",
+          "程传旋为周旋完备无不至，贵在有终。朱《本义》周旋无亏则元吉，占者祸福视所履而未定。勿把两说改读成回查试卷。"
+        ],
+        "notes": [
+          "十二篇原断均过不了，实务日期依考方。全组共用判断含项目编辑措辞，修时宜直说中上巽由兑所制且生下离，中离仍克原兑。"
         ]
       }
     }
