@@ -213,7 +213,8 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
             {anyProvider && nameLine}
             {anyProvider && guest}
             <p className="login-note">{anyProvider ? t.loginNoteOnline : t.loginNote}</p>
-            <button type="button" className="about-link" onClick={() => setShowAbout(true)}>
+            {/* On the web the explanation is the homepage's own section, not a popup over the sign-in. */}
+            <button type="button" className="about-link" onClick={(e) => (onWeb() ? (e.stopPropagation(), goHomepage(undefined, 'why')) : setShowAbout(true))}>
               {t.aboutJudgments} ›
             </button>
             {onWeb() && (

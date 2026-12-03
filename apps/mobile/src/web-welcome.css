@@ -575,3 +575,10 @@
   .ww .why-stats span { font-size: 13.5px; }
   .ww .gnav .theme-toggle { width: 32px; height: 32px; }
 }
+
+/* 四档价格（2026-12-03） */
+.ww .ww-plans { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.ww .ww-plan { padding: 28px 24px; }
+.ww .ww-plan .p { font-size: 36px; }
+@media (max-width: 1100px) { .ww .ww-plans { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .ww .ww-plans { grid-template-columns: 1fr; } }

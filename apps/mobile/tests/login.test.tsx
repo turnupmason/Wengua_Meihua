@@ -16,10 +16,13 @@ describe('Sign-in screen', () => {
     // Nothing over the face: the title keeps only the name and 三清殿 · 梅花易数.
     expect(container.querySelector('.splash-title .model-badge, .splash-title .about-link')).toBeNull();
     expect(container.querySelector('.splash-foot .about-link')!.textContent).toMatch(/人工审查/);
+    // In the browser (as here) it leads to the homepage's 「为什么选问卦」, not a popup over the sign-in (2026-12-03).
+    let asked: string | null = null;
+    const listen = (e: Event) => (asked = (e as CustomEvent<string | null>).detail);
+    window.addEventListener('wengua:home', listen);
     fireEvent.click(screen.getByRole('button', { name: `${t.aboutJudgments} ›` }));
-    const card = screen.getByRole('dialog', { name: t.modelStoryTitle });
-    for (const line of t.modelStory) expect(card.textContent).toContain(line);
-    fireEvent.click(screen.getByRole('button', { name: t.close }));
+    window.removeEventListener('wengua:home', listen);
+    expect(asked).toBe('why');
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 

@@ -130,9 +130,17 @@ export function App() {
   }, []);
   // The name in the app's top bar (web only) leads back to the homepage.
   useEffect(() => {
-    const home = () => {
-      window.history.pushState({ ww: 'welcome' }, '', '/');
+    const home = (e: Event) => {
+      const anchor = (e as CustomEvent<string | null>).detail;
+      window.history.pushState({ ww: 'welcome' }, '', anchor ? `/#${anchor}` : '/');
       setWelcomePage('welcome');
+      setSplash('gone');
+      window.setTimeout(() => {
+        const box = document.querySelector('.ww');
+        const target = anchor ? box?.querySelector(`#${anchor}`) : null;
+        if (target) target.scrollIntoView({ block: 'start' });
+        else if (box) box.scrollTop = 0;
+      }, 50);
     };
     window.addEventListener('wengua:home', home);
     return () => window.removeEventListener('wengua:home', home);
