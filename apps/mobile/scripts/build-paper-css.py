@@ -202,6 +202,12 @@ PAPER_NATIVE = re.compile(r'\.jian|\.study')
 DAY_ONLY = re.compile(r'\.home-panel|\.dark-|\.flow-|\.fold-|\.tab-bar|\.jian-xiang|\.jian-bar|\.splash|\.login-|\.provider-btn|\.name-line|\.phone-row|\.code-row|\.model-badge|\.model-story|\.about-link')
 
 
+# The brand's own colours (玄墨绿, 香槟金, 象牙白) are for the pages that are dark by day too (首页, 立问,
+# 开头介绍): they stay as they are at night. Turning them made the 首页's words green-black on green-black
+# (2026-12-03, the user's report).
+BRAND_TOKENS = {'--lu', '--lu-2', '--jin', '--ya', '--ya-2', '--gold-rule'}
+
+
 def night(r, g, b, a, shadow=False):
     h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
     hue = h * 360
@@ -249,7 +255,7 @@ def convert_night(css, keep=None):
             continue
         mapped = []
         for p, v in decls(body):
-            if not COLOR_PROPS.match(p):
+            if not COLOR_PROPS.match(p) or p in BRAND_TOKENS:
                 continue
             important = v.endswith('!important')
             core = v[: -len('!important')].strip() if important else v

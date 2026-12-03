@@ -615,7 +615,7 @@ export function App() {
   }, [knowledge, splash, dailyRev, settings.ziHour, settings.calendarClock]);
 
   // 藏经阁 and 问事录 pages: built once per language/data change, reused across renders.
-  const goAltar = useCallback(() => placeStore.set('altar'), []);
+  const goAltar = useCallback(() => placeStore.back(), []);
   const libraryPanel = useMemo(
     () => (knowledge ? <LibraryScreen knowledge={knowledge} t={t} lang={settings.lang} onBack={goAltar} collection={collection} metRev={dailyRev + (newMet?.ids.length ?? 0)} openRequest={bookRequest} /> : null),
     [knowledge, t, settings.lang, goAltar, collection, dailyRev, newMet, bookRequest],
@@ -915,18 +915,19 @@ export function App() {
                 name: profile?.name ?? '',
                 id: profile && profile.method !== 'guest' ? profile.id.replace(/[^a-z0-9]/gi, '').slice(-8).toUpperCase() : '',
                 guest: !profile || profile.method === 'guest',
+                method: profile?.method,
                 records,
                 saved: records.filter((r) => book[r.castId]).length,
                 met: collection.count(),
                 tally: followups.tally(records),
                 symbolOf: (r: CastRecord) => knowledge?.library.getHexagram(r.stages.primary.id).symbol ?? '',
                 questionOf: (r: CastRecord) => (r.question ? shownQuestion(r.questionId, r.question, settings.lang) : r.stages.primary.name),
-                onOpenRecord: (r: CastRecord) => openDetail(r.castId),
-                onRecords: () => setPlace('records'),
-                onSaved: () => setPlace('records'),
-                onLibrary: () => setPlace('library'),
+                onOpenRecord: (r: CastRecord) => (openDetail(r.castId), placeStore.markFromMe()),
+                onRecords: () => (setPlace('records'), placeStore.markFromMe()),
+                onSaved: () => (setPlace('records'), placeStore.markFromMe()),
+                onLibrary: () => (setPlace('library'), placeStore.markFromMe()),
                 onStudy: () => setStudy({ example: null }),
-                ...(onWeb() ? {} : { onIntro: () => setFirstRunOpen(true), onSite: () => setAppWelcome('welcome') }),
+                ...(onWeb() ? {} : { onIntro: () => setFirstRunOpen(true), onSite: (page: WelcomePage) => setAppWelcome(page) }),
                 onSignIn: onSignOut,
                 onSignOut,
                 // Purchases open: the membership card, with its plans.

@@ -644,3 +644,6 @@ body.paper.night .member-story p { color: rgba(239, 230, 210, 0.78); }
 
 /* 会员页从「我的」里打开时要盖在「我的」之上（2026-12-03 自查：原来开在下面，点「开通」像没反应）。 */
 .sheet-backdrop.member-backdrop { z-index: 80; }
+
+/* 问事录的单条记录在问事录页里：那一页已让出状态栏，不再多空一截（2026-12-03）。 */
+.place-panel .record-detail { padding-top: 12px; }

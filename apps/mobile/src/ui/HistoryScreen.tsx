@@ -1,5 +1,5 @@
 import { otherTimeZone, recordWhen } from './timeText';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { shownQuestion } from '../domain/questionCatalog';
 import { STRINGS } from '../domain/i18n';
 import type { CastRecord } from '../domain/cast';
@@ -94,11 +94,15 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
   useEffect(() => {
     if (!active) setDetail(null);
   }, [active]);
+  const direct = useRef(false);
   // Asked to open one record (回访 card, reminder): straight to its page.
   useEffect(() => {
     if (!openDetail) return;
     const r = history.get(openDetail.castId);
-    if (r) setDetail(r);
+    if (r) {
+      setDetail(r);
+      direct.current = true;
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openDetail]);
   const today = localDay(new Date());
@@ -113,7 +117,14 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
         remindOn={remindOn}
         t={t}
         onOpen={(read) => onOpen(detail, read)}
-        onBack={() => setDetail(null)}
+        onBack={() => {
+          setDetail(null);
+          // Opened straight from elsewhere (我的 · 最近问卦, a reminder): ← goes back there.
+          if (direct.current) {
+            direct.current = false;
+            onBack();
+          }
+        }}
         onChanged={() => {
           refresh();
           onFollowup();
@@ -158,6 +169,7 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
                   onClick={() => {
                     coach.done('records');
                     setMenu(null);
+                    direct.current = false;
                     setDetail(r);
                   }}
                 >

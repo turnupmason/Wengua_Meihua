@@ -47,7 +47,7 @@ export function HexagramPage({ knowledge, target: opened, t, lang, onBack: leave
   const h = lib.getHexagram(target.hexagramId);
   const mutual = lib.getMutualHexagram(h.id);
   const lineRefs = useRef<(HTMLElement | null)[]>([]);
-  const top = useRef<HTMLDivElement>(null);
+  const top = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = target.line ? lineRefs.current[target.line] : null;
     if (el) el.scrollIntoView?.({ block: 'center' });
@@ -56,8 +56,7 @@ export function HexagramPage({ knowledge, target: opened, t, lang, onBack: leave
   const src = (ref: { startLine: number; endLine: number }) => t.bookSourceLines(ref.startLine, ref.endLine);
 
   return (
-    <article className="hex-page" aria-labelledby={`hp-${h.id}`} {...swipe}>
-      <div ref={top} />
+    <article ref={top} className="hex-page" aria-labelledby={`hp-${h.id}`} {...swipe}>
       <header className="hex-page-head">
         <button className="icon-btn desk-back" onClick={onBack} aria-label={t.back}>
           ←<span className="desk-back-label">{trail.length ? t.back : t.allHexagrams}</span>
