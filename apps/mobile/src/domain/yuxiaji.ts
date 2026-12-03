@@ -50,6 +50,16 @@ export interface DayFacts {
   siLiJue: string | null;
   /** 当日交节气（如「冬至」），否则空。 */
   jieqi: string;
+  /** 传统节日（春节、端午、中秋、除夕等）与元旦，否则空。 */
+  festival: string;
+  /** 年、月干支（年以立春、月以节气为界）与年生肖。 */
+  yearGanzhi: string;
+  monthGanzhi: string;
+  yearAnimal: string;
+  /** 冲煞：本日日支所冲的生肖（附冲日干支），煞方。 */
+  chong: string;
+  chongGanzhi: string;
+  sha: string;
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -80,6 +90,13 @@ export function dayFacts(date: string): DayFacts {
     xiu: l.getXiu(),
     siLiJue,
     jieqi: l.getJieQi(),
+    festival: [...l.getFestivals(), ...solar.getFestivals().filter((x: string) => x === '元旦节').map(() => '元旦')][0] ?? '',
+    yearGanzhi: l.getYearInGanZhiByLiChun(),
+    monthGanzhi: l.getMonthInGanZhiExact(),
+    yearAnimal: l.getYearShengXiaoByLiChun(),
+    chong: l.getDayChongShengXiao(),
+    chongGanzhi: l.getDayChongDesc().replace(/[()（）]/g, '').slice(0, 2),
+    sha: l.getDaySha(),
   };
 }
 

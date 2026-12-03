@@ -63,4 +63,17 @@ describe('玉匣记择日', () => {
     expect(t.pengzu.zhi).toContain('亥不嫁娶');
     expect(t.yi.length + t.ji.length).toBeGreaterThan(0);
   });
+
+  it('marks festivals and 冲煞 on the calendar', () => {
+    const cny = dayFacts('2027-02-06');
+    expect(cny.festival).toBe('春节');
+    expect(cny.chong).toBe('狗');
+    expect(cny.chongGanzhi).toBe('庚戌');
+    expect(cny.sha).toBe('南');
+    expect(cny.yearGanzhi).toBe('丁未');
+    expect(cny.yearAnimal).toBe('羊');
+    expect(dayFacts('2027-02-05').festival).toBe('除夕');
+    expect(dayFacts('2027-01-01').festival).toBe('元旦');
+    expect(dayFacts('2026-12-03').festival).toBe('');
+  });
 });
