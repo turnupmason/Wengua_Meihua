@@ -39,10 +39,10 @@ body.paper.night .alm-page, .ww.dark .alm-page, .alm.is-dark .alm-page {
 .alm-events button:hover { border-color: var(--zhu); color: var(--zhu); }
 .alm-events button.on { background: var(--zhu); border-color: var(--zhu); color: #fff; box-shadow: 0 6px 16px -8px rgba(172, 81, 69, 0.7); }
 .alm-couple { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--rule); }
-.alm-couple label { display: grid; gap: 6px; font: 13.5px var(--sn); color: var(--mo-2); }
+.alm-couple label { display: grid; gap: 6px; font: 14px var(--sn); color: var(--mo-2); }
 .alm-couple select { height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--rule-2); background: var(--leaf); color: var(--mo); font: 16px var(--sn); }
 .alm-couple .alm-src { grid-column: 1 / -1; margin: 0; }
-.alm-warnline { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--xiong-bg); color: var(--xiong); font: 14.5px var(--sn); }
+.alm-warnline { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--xiong-bg); color: var(--xiong); font: 15px var(--sn); }
 @media (max-width: 999px) {
   /* 手机上十五件事一眼全看见（2026-12-03：横向滑动时用户找不到要看的事）。 */
   .alm-events { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
@@ -65,10 +65,10 @@ body.paper.night .alm-page, .ww.dark .alm-page, .alm.is-dark .alm-page {
 .alm-ym select:hover { background-color: var(--rule); }
 .alm-today-btn { margin-left: auto; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--zhu); background: none; color: var(--zhu); font: 14px var(--sn); cursor: pointer; }
 .alm-today-btn:disabled { opacity: 0.35; cursor: default; }
-.alm-calnote { margin: 8px 2px 10px; font: 13.5px var(--sn); color: var(--mo-3); }
+.alm-calnote { margin: 8px 2px 10px; font: 14px var(--sn); color: var(--mo-3); }
 .alm-calnote b { color: var(--ji); font-size: 15px; }
 .alm-calnote.is-empty { color: var(--mo-2); }
-.alm-calnote button { margin-left: 8px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--ji); background: var(--ji-bg); color: var(--ji); font: 600 13.5px var(--sn); cursor: pointer; }
+.alm-calnote button { margin-left: 8px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--ji); background: var(--ji-bg); color: var(--ji); font: 600 14px var(--sn); cursor: pointer; }
 
 .alm-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .alm-wk { padding: 6px 0 8px; text-align: center; font: 13px var(--sn); color: var(--mo-3); border-bottom: 1px solid var(--rule-2); }
@@ -80,7 +80,7 @@ body.paper.night .alm-page, .ww.dark .alm-page, .alm.is-dark .alm-page {
 .alm-cell::before { content: ''; position: absolute; inset: 3px; z-index: -1; border-radius: 12px; transition: background 0.15s, box-shadow 0.15s; }
 .alm-cell:hover::before { background: rgba(160, 135, 87, 0.1); }
 .alm-cell b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 600 19px/1 var(--hd); font-variant-numeric: lining-nums; }
-.alm-cell small { max-width: 100%; overflow: hidden; white-space: nowrap; font: 11.5px var(--sn); color: var(--mo-3); }
+.alm-cell small { max-width: 100%; overflow: hidden; white-space: nowrap; font: 12px var(--sn); color: var(--mo-3); }
 .alm-cell small.is-fest { color: var(--zhu); font-weight: 600; }
 .alm-cell small.is-jq { color: var(--jin); font-weight: 600; }
 .alm-cell small.is-month { color: var(--mo-2); font-weight: 600; }
@@ -101,12 +101,12 @@ body.paper.night .alm-cell.lv-top::before, .ww.dark .alm-cell.lv-top::before, .a
 .alm-cell.is-sel.lv-yi::before, .alm-cell.is-sel.lv-top::before { box-shadow: inset 0 0 0 1.5px var(--ji); }
 .seal, .seal-key {
   display: inline-block; padding: 0 4px; border: 1px solid var(--ji); border-radius: 4px; color: var(--ji);
-  font: 600 10.5px/1.45 var(--hd); font-style: normal; letter-spacing: 0.04em; transform: rotate(-5deg);
+  font: 600 11px/1.45 var(--hd); font-style: normal; letter-spacing: 0.04em; transform: rotate(-5deg);
 }
 .alm-cell .seal { margin-top: 1px; }
 .alm-cell.lv-top .seal, .seal.is-top, .seal-key.is-top { background: var(--ji); color: #fff; }
 
-.alm-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 12px; font: 12.5px var(--sn); color: var(--mo-2); }
+.alm-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 12px; font: 13px var(--sn); color: var(--mo-2); }
 .alm-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .alm-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 .alm-legend .seal-key { transform: none; }
@@ -139,10 +139,10 @@ body.paper.night .alm-cell.lv-top::before, .ww.dark .alm-cell.lv-top::before, .a
 .leaf-day { margin: 2px 0 0; font: 600 112px/1 var(--hd); letter-spacing: -0.02em; color: var(--mo); font-variant-numeric: lining-nums; }
 .leaf-day.is-weekend { color: var(--zhu); }
 .leaf-week { margin: 8px 0 0; font: 15px var(--sn); color: var(--mo-2); letter-spacing: 0.06em; }
-.leaf-gz { margin: 8px 0 0; font: 15.5px var(--bd); color: var(--mo-2); letter-spacing: 0.06em; }
+.leaf-gz { margin: 8px 0 0; font: 16px var(--bd); color: var(--mo-2); letter-spacing: 0.06em; }
 .leaf-gz b { color: var(--zhu); font-weight: 600; }
 .leaf-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 0; }
-.leaf-tags span { padding: 2px 10px; border-radius: 999px; background: var(--rule); font: 12.5px var(--sn); color: var(--mo-2); }
+.leaf-tags span { padding: 2px 10px; border-radius: 999px; background: var(--rule); font: 13px var(--sn); color: var(--mo-2); }
 .leaf-tags span.is-yi { background: var(--ji-bg); color: var(--ji); font-weight: 600; }
 .leaf-tags span.is-ji { background: var(--xiong-bg); color: var(--xiong); font-weight: 600; }
 .leaf-verdict { display: inline-flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 6px 8px 6px 16px; border-radius: 999px; font: 15px var(--sn); }
@@ -168,7 +168,7 @@ body.paper.night .alm-cell.lv-top::before, .ww.dark .alm-cell.lv-top::before, .a
 .alm-verdict { margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; }
 .alm-verdict.is-yi { background: var(--ji-bg); color: var(--ji); }
 .alm-verdict.is-ji { background: var(--xiong-bg); color: var(--xiong); }
-.alm-verdict p { margin: 4px 0 0; font: 14.5px/1.7 var(--sn); }
+.alm-verdict p { margin: 4px 0 0; font: 15px/1.7 var(--sn); }
 .alm-verdict .alm-verdict-head { margin: 0 0 2px; font: 600 16px var(--hd); letter-spacing: 0.04em; }
 .alm-why-note { color: var(--mo-3); }
 .alm-basis-title { margin: 0 0 4px; font: 600 16px var(--hd); letter-spacing: 0.08em; color: var(--mo); }
@@ -180,21 +180,21 @@ body.paper.night .alm-cell.lv-top::before, .ww.dark .alm-cell.lv-top::before, .a
 .alm-rows .is-warn dt { color: var(--xiong); }
 .alm-row-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 4px; }
 .alm-row-head:empty { display: none; }
-.alm-row-head b { font: 600 15.5px var(--hd); color: var(--mo); }
-.alm-tag { padding: 0 9px; border-radius: 999px; font: 600 12.5px/1.7 var(--sn); }
+.alm-row-head b { font: 600 16px var(--hd); color: var(--mo); }
+.alm-tag { padding: 0 9px; border-radius: 999px; font: 600 13px/1.7 var(--sn); }
 .alm-tag.is-yi { background: var(--ji-bg); color: var(--ji); }
 .alm-tag.is-ji { background: var(--xiong-bg); color: var(--xiong); }
-.alm-quote { margin: 0; font: 14.5px/1.8 var(--bd); color: var(--mo-2); text-wrap: pretty; }
-.alm-src { margin: 4px 0 0; font: 12.5px/1.7 var(--sn); color: var(--mo-3); }
-.alm-foot { margin: 0; font: 12.5px/1.7 var(--sn); color: var(--mo-3); }
+.alm-quote { margin: 0; font: 15px/1.8 var(--bd); color: var(--mo-2); text-wrap: pretty; }
+.alm-src { margin: 4px 0 0; font: 13px/1.7 var(--sn); color: var(--mo-3); }
+.alm-foot { margin: 0; font: 13px/1.7 var(--sn); color: var(--mo-3); }
 .alm-foot a { color: var(--jin); }
 
 @media (max-width: 999px) {
   .alm-cal { padding: 14px 10px 12px; }
   .alm-cell { height: 62px; padding-top: 6px; }
   .alm-cell b { width: 28px; height: 28px; font-size: 17px; }
-  .alm-cell small { font-size: 10.5px; }
-  .alm-cell .seal { font-size: 9.5px; padding: 0 3px; }
+  .alm-cell small { font-size: 11px; }
+  .alm-cell .seal { font-size: 10px; padding: 0 3px; }
   .alm-ym select { font-size: 19px; }
   .leaf-day { font-size: 96px; }
 }
@@ -221,11 +221,11 @@ body.paper.night .alm-cell.lv-top::before, .ww.dark .alm-cell.lv-top::before, .a
 .followup-strip.alm-strip > i { margin-left: auto; }
 
 /* 免费与会员 */
-.alm-member-tag { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; background: var(--jin); color: #fff; font: 600 11.5px/1.7 var(--sn); vertical-align: 1px; }
+.alm-member-tag { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; background: var(--jin); color: #fff; font: 600 12px/1.7 var(--sn); vertical-align: 1px; }
 .alm-events button.is-locked:not(.on) { color: var(--mo-2); }
 .alm-lock { margin-top: 10px; padding: 16px; border-radius: 14px; border: 1px dashed var(--rule-2); background: linear-gradient(180deg, rgba(160, 135, 87, 0.08), transparent); text-align: center; }
 .alm-lock-title { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font: 600 16px var(--hd); color: var(--mo); }
-.alm-lock-title span { padding: 0 8px; border-radius: 999px; background: var(--jin); color: #fff; font: 600 11.5px/1.7 var(--sn); }
+.alm-lock-title span { padding: 0 8px; border-radius: 999px; background: var(--jin); color: #fff; font: 600 12px/1.7 var(--sn); }
 .alm-lock-text { word-break: keep-all; margin: 8px auto 0; max-width: 26em; font: 14px/1.8 var(--sn); color: var(--mo-2); text-wrap: pretty; }
 .alm-lock button { margin-top: 12px; height: 40px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--zhu); color: #fff; font: 600 15px var(--sn); cursor: pointer; }
 .alm-page p, .alm-page dd { text-wrap: pretty; }
