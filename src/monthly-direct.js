@@ -18,6 +18,14 @@ export const MONTHLY_DIRECT = freeze({
   'wealth.near-term.inflow': freeze({directory: 'wealth-fortune', outcomeField: 'inflow', timing: 'wealth'}),
 });
 
+/** 简断修订文件（逐月稿与旧稿分片接入时都读它）。 */
+export const MONTHLY_SHORT_FIXES = 'sources/editorial/monthly-short-fixes.json';
+/** 该篇要显示的简断：修订文件里有、且原句仍与作者源一致时用改写句，否则用作者源原句。 */
+export function fixedShort(fixes, directory, key, original) {
+  const fix = fixes?.items?.[directory]?.[key];
+  return fix && fix.original === original ? fix.short : original;
+}
+
 export function createMonthlyDirectRepository({library, readJSON, questionId}) {
   const spec = MONTHLY_DIRECT[questionId];
   if (!spec) throw new Error('No monthly source for ' + questionId);
@@ -41,7 +49,12 @@ export function createMonthlyDirectRepository({library, readJSON, questionId}) {
     try { source = await read(`sources/editorial/${spec.directory}/monthly/${stem}`); } catch { return pending(); }
     const article = source.articles?.find(a => Number(a.movingLine) === reading.movingLine && a.monthBranch === options.monthBranch);
     if (!article || !Array.isArray(article.paragraphs) || !article.paragraphs.length) return pending();
-    try { checkInterviewShort(article.short); } catch { return pending(); }
+    // 简断修订（2026-12-03）：原简断写进了应期、月令等计算用词的篇，用 sources/editorial/monthly-short-fixes.json 里改写的那句；
+    // 只在作者源的简断仍是修订时那句时才用，作者以后自己改了就以作者为准。
+    let fixes = null;
+    try { fixes = await read(MONTHLY_SHORT_FIXES); } catch {}
+    const short = fixedShort(fixes, spec.directory, `${reading.primaryId}/${reading.movingLine}/${options.monthBranch}`, article.short);
+    try { checkInterviewShort(short); } catch { return pending(); }
     const outcome = article[spec.outcomeField];
     const key = `${reading.primaryId}/${reading.movingLine}/${options.monthBranch}`;
     const decision = freeze({id: `${questionId}/${key}/${outcome}`, outcomeCode: outcome, question_type: question.question_type});
@@ -75,7 +88,7 @@ export function createMonthlyDirectRepository({library, readJSON, questionId}) {
       ],
     };
     const paragraphs = [...article.paragraphs];
-    return freeze({status: 'ready', reading, title: article.title, short: article.short, decision,
+    return freeze({status: 'ready', reading, title: article.title, short, decision,
       paragraphs, story: paragraphs.join('\n\n'), narrativeParagraphs: paragraphs, timingSection, calculationExplanation,
       monthBranch: options.monthBranch, monthOrder: reading.monthOrder, manuscriptVersion: article.editorialVersion ?? `${spec.directory}-monthly`,
       productionAllowed: true, predictionAllowed: true, reportedOutcome: null,

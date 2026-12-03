@@ -14,12 +14,15 @@ import {createHash} from 'node:crypto';
 import {loadLibrary} from '../src/index.js';
 import {createContextualReading, promotionTimingSlots, INTERVIEW_V3_PROFILE, PROMOTION_V3_PROFILE, EXAM_PROFILE,
   STABILITY_V3_PROFILE, JOB_CHANGE_V3_PROFILE, CONFESSION_DECISION_PROFILE, RELATIONSHIP_ESTABLISHMENT_PROFILE,
-  MISSING_CONTACT_PROFILE} from '../src/interview-manuscripts.js';
+  MISSING_CONTACT_PROFILE, RELATIONSHIP_RECONCILIATION_PROFILE, NEW_RELATIONSHIP_OPPORTUNITY_PROFILE, LOST_PET_RECOVERY_PROFILE} from '../src/interview-manuscripts.js';
 import {checkInterviewShort} from '../src/interview-decision-checks.js';
 import {interpretationArtifactDigest} from '../src/interpretation-audit.js';
+import {MONTHLY_SHORT_FIXES, fixedShort} from '../src/monthly-direct.js';
 
 const PROFILES = Object.fromEntries([INTERVIEW_V3_PROFILE, PROMOTION_V3_PROFILE, EXAM_PROFILE, STABILITY_V3_PROFILE,
-  JOB_CHANGE_V3_PROFILE, CONFESSION_DECISION_PROFILE, RELATIONSHIP_ESTABLISHMENT_PROFILE, MISSING_CONTACT_PROFILE].map(p => [p.directory, p]));
+  JOB_CHANGE_V3_PROFILE, CONFESSION_DECISION_PROFILE, RELATIONSHIP_ESTABLISHMENT_PROFILE, MISSING_CONTACT_PROFILE,
+  // 2026-12-03 用户定：复合、新桃花、宠物找回的逐月稿也已写满，一并接入。
+  RELATIONSHIP_RECONCILIATION_PROFILE, NEW_RELATIONSHIP_OPPORTUNITY_PROFILE, LOST_PET_RECOVERY_PROFILE].map(p => [p.directory, p]));
 const MONTHS = [...'寅卯辰巳午未申酉戌亥子丑'];
 const QI = {寅:'spring-wood',卯:'spring-wood',辰:'seasonal-earth',巳:'summer-fire',午:'summer-fire',未:'seasonal-earth',
   申:'autumn-metal',酉:'autumn-metal',戌:'seasonal-earth',亥:'winter-water',子:'winter-water',丑:'seasonal-earth'};
@@ -36,6 +39,7 @@ if (outIndex < 0 || !args[outIndex + 1]) throw new Error('Specify the output dir
 const OUT = args[outIndex + 1];
 const wanted = args.filter((a, i) => !a.startsWith('--') && i !== outIndex + 1);
 const items = (wanted.length ? wanted : Object.keys(PROFILES));
+const shortFixes = await readJSON(MONTHLY_SHORT_FIXES).catch(() => null);
 const report = {schemaVersion: '1.0.0', rule: '逐月稿（monthly-preview）为新稿；未写到或摘要不合 App 摘要规则的盘保留旧稿', items: {}};
 
 for (const item of items) {
@@ -53,7 +57,7 @@ for (const item of items) {
     report.items[item] = {status: 'not-complete', monthlyFiles: monthlyFiles.length, monthlyArticles: written, note: '逐月稿未写完，整项用旧稿'};
     continue;
   }
-  const r = report.items[item] = {status: 'applied', monthlyArticles: 0, applied: 0, keptOld: 0, shortRejected: [], notWritten: 0, outcomeChanged: 0};
+  const r = report.items[item] = {status: 'applied', monthlyArticles: 0, applied: 0, keptOld: 0, shortFixed: 0, shortRejected: [], notWritten: 0, outcomeChanged: 0};
   for (let id = 1; id <= 64; id++) {
     const stem = `hex-${String(id).padStart(3, '0')}`;
     const shardPath = `data/authored-readings/${item}/${stem}.json`;
@@ -70,7 +74,9 @@ for (const item of items) {
       if (!a) { r.notWritten++; if (oldIndex !== undefined) slots[key] = {old: oldIndex}; continue; }
       r.monthlyArticles++;
       if (oldIndex === undefined) { r.keptOld++; continue; }
-      try { checkInterviewShort(a.short); } catch {
+      const short = fixedShort(shortFixes, item, `${id}/${line}/${month}`, a.short);
+      if (short !== a.short) r.shortFixed++;
+      try { checkInterviewShort(short); } catch {
         r.shortRejected.push(`${id}/${line}/${month}`); r.keptOld++; slots[key] = {old: oldIndex}; continue;
       }
       const base = shard.rows[oldIndex];
@@ -87,7 +93,7 @@ for (const item of items) {
       Object.assign(row, {
         monthBranches: [month],
         decision: {...row.decision, id: decisionId, outcomeCode: a.outcome},
-        copy: {title: a.title, short: {decisionId, text: a.short}, long: {decisionId, paragraphs}},
+        copy: {title: a.title, short: {decisionId, text: short}, long: {decisionId, paragraphs}},
         counterevidence: [{fact: 'monthly-preview judgment', resolution: a.judgment}],
         calculationNotes: [a.judgment],
         timingSpecs, timingSlots,
