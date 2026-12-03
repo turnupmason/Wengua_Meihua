@@ -1,6 +1,5 @@
 import UIKit
 import Capacitor
-import GoogleSignIn
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -37,10 +36,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
         // Called when the app was launched with a url. Feel free to add additional processing here,
         // but if you want the App API to support tracking app url opens, make sure to keep this call
-        // Google sign-in comes back through its URL scheme (Info.plist CFBundleURLTypes).
-        if GIDSignIn.sharedInstance.handle(url) {
-            return true
-        }
+        // Google sign-in comes back through its URL scheme (Info.plist CFBundleURLTypes); the social
+        // login plugin hands it to GoogleSignIn itself once this proxy (or SceneDelegate's) posts it.
         return ApplicationDelegateProxy.shared.application(app, open: url, options: options)
     }
 
@@ -51,4 +48,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
     }
 
+
+    func application(_ application: UIApplication,
+                     configurationForConnecting connectingSceneSession: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+
+        let config = UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
+        config.delegateClass = SceneDelegate.self
+        return config
+    }
 }

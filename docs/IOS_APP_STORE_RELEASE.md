@@ -221,7 +221,7 @@
 
 1. Mac 上安装：
    - App Store 里的最新 **Xcode**；
-   - [Node.js 20](https://nodejs.org)；
+   - [Node.js 22](https://nodejs.org)（Capacitor 8 要求）；
    - CocoaPods：在终端运行下面这一行。
 
    ```bash
@@ -258,6 +258,7 @@
    - **In-App Purchase** 在新版 Xcode 的列表里可能没有，可跳过：App ID 默认开着内购。
 8. 顶部设备选 **Any iOS Device (arm64)** → 菜单 **Product → Archive** → 弹出窗口里 **Distribute App → App Store Connect → Upload**。
 
+   - 报错 RevenueCat「PaywallColor：Invalid redeclaration of synthesized memberwise init」：旧版 RevenueCat 不支持 Xcode 27。2026-12-03 已升到 Capacitor 8 与 RevenueCat 插件 14.2；苹果电脑要 Node 22（`node -v` 查看），拉最新代码后在 `apps/mobile` 运行 `npm ci && npm run build && npx cap sync ios`。
    - 报错 “The iOS deployment target … is set to 14.0”：新版 Xcode 只支持 iOS 15 起。2026-12-03 已把工程与 Podfile 升到 15.0；拉最新代码后运行 `npx cap sync ios`，再 **Product → Clean Build Folder**。
 
 ## 九、TestFlight 自测（先自己试，再交审核）【你】
