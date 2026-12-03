@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 12,
+  "wholeArticlesRead": 24,
   "authorshipScope": {
-    "currentReadback": "初九十二个月的题名、简断、正文、专业说明与应期逐篇核读。"
+    "currentReadback": "初九、九二合计24篇。九二十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 12,
+    "wholeArticlesRead": 24,
     "editor": "/root/guan_second",
-    "sourceSha256": "6ee259d300042638ca1f4acd97e624e6414be990e44b7fc8de62cb6010bfe548",
+    "sourceSha256": "68d0da93beca33c3d298e1a2a614acee4aff8ba785f21450d9764283a9d9e012",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-038.json",
-    "scope": "火泽睽初九十二个月独立读回。"
+    "scope": "九二新增十二篇独立核读。原12篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -43,6 +43,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，旁参一层的口径"
+    },
+    {
+      "path": "sources/editorial/exam/hex-038.json",
+      "scope": "九二五候及末震、中坎两种日支取法"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04睽.txt",
+      "scope": "36–38 行，二五失位同趣、不期而遇、主谓五"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "230、232、234 行，正应未固，善道宛转"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "56 行，二五正应、委曲相求而会"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、796、798、804 行，初克用、互克、变生体、衰旺"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，旁参一层和生克并见保留本气"
     }
   ],
   "findings": [
@@ -64,6 +88,25 @@
         "38/1/丑"
       ],
       "finding": "按上离静体与各处用的关系取原断。兑生双坎只计一层，土月不另当实土制坎。已查无虚构试题、成绩、考试过程或考生能力，保原判和应期来源。"
+    },
+    {
+      "id": "hex-038-line-2-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "38/2/寅",
+        "38/2/卯",
+        "38/2/辰",
+        "38/2/巳",
+        "38/2/午",
+        "38/2/未",
+        "38/2/申",
+        "38/2/酉",
+        "38/2/戌",
+        "38/2/亥",
+        "38/2/子",
+        "38/2/丑"
+      ],
+      "finding": "区分初体克用、中互的和与克、末木生火。不将末扶倒算成中克没有发生。正文无虚设答题、成绩和成绩日期等，保原判和应期来源。"
     }
   ],
   "lineReviews": [
@@ -72,6 +115,14 @@
       "text": "睽初九「悔亡，丧马，勿逐，自复。见恶人，无咎」。王弼与孔疏以初四合志、睽时马难容隐及谦逊相接论。程颐以马为所以行，同德相与使行动有凭。朱熹举孔子见阳货譬见以避咎。",
       "image": "火泽睽初九动下兑，静上离为体。初原离克下兑，互中用互下离比和，体互上坎克体；变火水未济，末用下坎仍克上离，本兑金旁生中、末两坎，局无土制水、无木生体。",
       "reading": "春火相金囚水休，夏火旺金死水囚，初克用所费轻、同火实和；两水有金生且无土制。秋火囚金旺水相，冬火死金休水旺，制金有费、中末水克实。四土火休金相水死，原火制有气之金，双水借相金仍克。春夏秋冬亥子参变下坎，四土巳午参互下离比和。十二篇维持过不了。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 2,
+      "text": "睽九二「遇主于巷，无咎」，小象「未失道也」。王、孔从二五失位、处睽同趣不期相遇、主谓六五说。程颐与朱熹从正应而睽时未能合说，程颐释委曲为善道宛转，朱熹言本其正应。",
+      "image": "火泽睽九二动下兑，静上离为体；本兑受原离克，互下离同火比和、互上坎水克原离，兑金生互坎而无土制。变卦火雷噬嗑，下震木生原离；兑克震和坎生震并见，本来时气照月令。",
+      "reading": "春旺震生相离足，夏旺离承克而末休震薄生，秋囚离遇旺兑、相坎而末死震弱生，冬死离受旺水克重而末相木生实，四土休火制相兑费，中死坎得生实际克，末木囚薄生。秋亥子取中上坎参克，其余寅卯取下震参尾助，十二篇原判能过。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -96,10 +147,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写与全文核读，处理退修后对照终稿。"
+    },
+    {
+      "movingLine": 2,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T10:25:31.035Z",
-  "sourceSha256": "6ee259d300042638ca1f4acd97e624e6414be990e44b7fc8de62cb6010bfe548",
+  "reviewedAt": "2026-12-03T10:41:56.800Z",
+  "sourceSha256": "68d0da93beca33c3d298e1a2a614acee4aff8ba785f21450d9764283a9d9e012",
   "articleReviews": [
     {
       "key": "38/1/寅",
@@ -160,18 +231,78 @@
       "key": "38/1/丑",
       "articleSha256": "d5c27cf3d1825c84e5d74f15931a1f181ea36b3cded6348e4abcdc30c631c72c",
       "finding": "丑日候先落中互同火，变下坎应末而克；丑月有时气之旺土却无卦内之土制坎，朱氏同德相应、见以避咎保持原出处。"
+    },
+    {
+      "key": "38/2/寅",
+      "articleSha256": "b4cf95ec9505cb06d7a58416c722e8b01d253814a7ee58bc08de10d897b9004b",
+      "finding": "寅相离制囚兑所费轻，互下离实和、上坎虽休得兑金生，中克有力，下变震旺实生，寅卯只参末助。王孔点明不期得援、同趣。"
+    },
+    {
+      "key": "38/2/卯",
+      "articleSha256": "909ac72352235edb6170d71029f9a598a823279bdbcf762b23dfdcb1d6e39042",
+      "finding": "卯程传正应有阻以善道宛转，木旺真生原离；中上坎休有金生、无土制，下离同相相和，不将冷暖当作考生实际。"
+    },
+    {
+      "key": "38/2/辰",
+      "articleSha256": "71d4904f353dc6b3e6a0d3bd61ebc614c547d9ce1a2a8131d38d752215516115",
+      "finding": "辰令离休兑相，初制费。中相兑生死坎、薄同火相和，末囚震薄生；寅卯参末，不以月土算制水。"
+    },
+    {
+      "key": "38/2/巳",
+      "articleSha256": "72e396393b222624f2fc5a7ca0c53be656d5063a0c5e4b27835e33700454b0d3",
+      "finding": "巳旺离制死兑较轻，互下旺离相和，囚坎得兑生仍有中克，变下休震末助不厚。王孔失位而有相援的说法分别落本义项。"
+    },
+    {
+      "key": "38/2/午",
+      "articleSha256": "822de2082d699785a6e3b59c6647087804ea9e399183f56ba71e3a76494d454c",
+      "finding": "午旺火初有力，互下同旺相和，互上囚坎有金生，末下休震薄助。朱氏正应、求遇照原说，寅卯只参末处。"
+    },
+    {
+      "key": "38/2/未",
+      "articleSha256": "0f57aac7a7b07fc4bd6cc1a73b95ea17b1c098b5731936ce4a3519c951bf6df0",
+      "finding": "未令休离制相兑费，死坎有相兑生有克，互火和薄，末囚震薄生。兑克震和坎生震皆见，按囚震本气。"
+    },
+    {
+      "key": "38/2/申",
+      "articleSha256": "b31f3ec46fb539d6286931f7d5241eeb47220c5169390e0e1ec0d13eb99284bb",
+      "finding": "申囚离制旺兑费力，互下囚离薄和，互上相坎得金生而克实，尾震薄扶；只取亥子参中上坎。"
+    },
+    {
+      "key": "38/2/酉",
+      "articleSha256": "b71c3e067a93c1b7e58fdfb85bc10f0f9894f5defb3fd9507183c5c772539b37",
+      "finding": "酉原离囚，旺兑所耗和生坎旁助不同，互坎相有克，尾震死而薄生，仍归能过。程氏委曲守道按原注，亥子不指尾段。"
+    },
+    {
+      "key": "38/2/戌",
+      "articleSha256": "57910a8d70e5f1a1bb0016428bfd0dad9468ff73df24ee6642701a177c979d5e",
+      "finding": "戌土月不加一处土来制中坎，兑相生坎后有克，尾下震囚而给生。朱氏正应与程氏善道宛转注明。"
+    },
+    {
+      "key": "38/2/亥",
+      "articleSha256": "7bb27b5bf12b868b07d453c668aaecdfba4a2416a54b94354b25613e85e9210f",
+      "finding": "亥死离制休兑费，中上旺坎来克最重，互下同火薄和，尾相震实生使衰稍解。寅卯从末木取，未反消中克。"
+    },
+    {
+      "key": "38/2/子",
+      "articleSha256": "0e337fb34250ace62eb7c0c3d269935f55a59940db38402bbb476439f2ec3b49",
+      "finding": "子一入冬木、火、水时气分清，旺坎中克有来处，尾相震真生。程氏巷为宛转求同及正应独立。"
+    },
+    {
+      "key": "38/2/丑",
+      "articleSha256": "6587a9730c8895d4ac13d06f50db061212d0f354492b223ac1e35aecf253885c",
+      "finding": "丑月土令不等于有土卦制坎。相兑使死坎得生，中克有力；尾囚震生休离薄，寅卯取尾助。朱氏因正应而相求可知未失道。"
     }
   ],
   "checks": {
-    "scope": "火泽睽初九十二个月",
-    "chartComparisons": 324,
+    "scope": "火泽睽已发布24篇",
+    "chartComparisons": 648,
     "chartMismatches": 0,
-    "dateCases": 24,
+    "dateCases": 48,
     "bodyHanRange": [
-      458,
+      450,
       487
     ],
-    "scenarioScanArticles": 12,
+    "scenarioScanArticles": 24,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
