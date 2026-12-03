@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 36,
+  "wholeArticlesRead": 48,
   "authorshipScope": {
-    "currentReadback": "初九、九二、六三合计36篇。六三十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初九、九二、六三、九四合计48篇。九四十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 36,
+    "wholeArticlesRead": 48,
     "editor": "/root/guan_second",
-    "sourceSha256": "839a606c80fbf6b6c652dff724758e5bc8d4b00fe6da291ddf38598e2ecbe45d",
+    "sourceSha256": "19b3bf7dac4c14c2248f8c6adb75b7c4c4b2413332bda2394e195c55f3de18e4",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-038.json",
-    "scope": "六三新增十二篇独立核读。原24篇与对应逐篇指纹核对一致。"
+    "scope": "九四新增十二篇独立核读。原36篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -91,6 +91,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，兑乾旁生坎一层，不叠增"
+    },
+    {
+      "path": "sources/editorial/exam/hex-038.json",
+      "scope": "九四原判、三类应期"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04睽.txt",
+      "scope": "44–46 行，王孔注疏初、四无应同类，初九居始"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "240、242、244 行，元善、同德相亲及相孚志行"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "58 行，睽孤无应、遇初九、交孚危厉"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、655、682、688、792、796、798、804 行，火受水制，末土生金，求名"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，坎制离只取旁参一层"
     }
   ],
   "findings": [
@@ -150,6 +174,25 @@
         "38/3/丑"
       ],
       "finding": "分清中段的互离相和、上坎克体，首尾的离制兑乾。中坎得初末金生不连算，月令不作卦内的土，未因爻辞有终翻判；移除原始条目的具体考试题面、答题与成绩。"
+    },
+    {
+      "id": "hex-038-line-4-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "38/4/寅",
+        "38/4/卯",
+        "38/4/辰",
+        "38/4/巳",
+        "38/4/午",
+        "38/4/未",
+        "38/4/申",
+        "38/4/酉",
+        "38/4/戌",
+        "38/4/亥",
+        "38/4/子",
+        "38/4/丑"
+      ],
+      "finding": "天时给各卦旺衰，卦内末上艮可直接生体。辨水制火的一层与原体生水的一层，均各照原关系，不串连增减。无虚设考试情节，保原判、三种应期。"
     }
   ],
   "lineReviews": [
@@ -174,6 +217,14 @@
       "text": "睽六三「见舆曳，其牛掣。其人天且劓，无初有终」。王、孔说当位不正、近邻不合，所应在上九而最终得助。程颐取二牵后、四阻前，终遇上九之刚；朱熹另点出在睽时上九本有猜疑，终得合。小象位不当与遇刚各有所指。",
       "image": "火泽睽六三动下兑，静上离为体。初本用下兑、末在火天大有的下乾均受原离所克；用互下离同火，体互上坎水克体。兑乾两金仅一层旁生中坎，局无土制坎，亦无木生离。",
       "reading": "春相离、夏旺离承制用较轻，互下离同气实；秋火囚金旺，冬火死水旺，首尾制金仍费，中水克有力。四土火休金相，虽死坎得相乾兑生而中克有来处。春夏及四土巳午参互下离相和，秋冬亥子参体互上坎水克。皆有克体无生体，原断过不了。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 4,
+      "text": "睽九四「睽孤，遇元夫。交孚，厉，无咎」，小象「交孚、无咎，志行也」。王弼谓两阳各无应而同类，孔疏元为初九在卦始、夫以两阳称。程颐释元取善、同德以至诚合而志行。朱熹以无应释睽孤，得初九为元夫，睽中必危厉方免咎。",
+      "image": "火泽睽九四动上离，下兑作原体。初上离与互下离火皆克兑，互上坎水制两离无木生火，原兑又须生互上坎。变山泽损，上艮土来生下兑。",
+      "reading": "春囚兑承受制相火，中生休坎有耗，末死艮薄生；夏死兑承受制旺火，囚坎耗轻，末相艮实生，春夏巳午仅参中下离之克。秋兑旺而相水耗实、尾休土薄生；四土兑相、火休受制、坎死耗轻，尾旺艮实生，秋四土四土日参合格消息。冬休兑生旺坎耗重，二离死且受制，尾囚艮薄生；亥子只参中水耗。十二篇能过。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -238,10 +289,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 4,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T11:01:48.919Z",
-  "sourceSha256": "839a606c80fbf6b6c652dff724758e5bc8d4b00fe6da291ddf38598e2ecbe45d",
+  "reviewedAt": "2026-12-03T11:21:20.984Z",
+  "sourceSha256": "19b3bf7dac4c14c2248f8c6adb75b7c4c4b2413332bda2394e195c55f3de18e4",
   "articleReviews": [
     {
       "key": "38/1/寅",
@@ -422,18 +493,78 @@
       "key": "38/3/丑",
       "articleSha256": "bdc39e8c92781217e38e5fd88af2d3fdce9dd36eaa14fae3559cac498add1d58",
       "finding": "丑土令和卦中土区分；休火制相乾兑费，两金生死坎不落无克，巳午参中下离相和，末乾仍受原火所制。"
+    },
+    {
+      "key": "38/4/寅",
+      "articleSha256": "af8774e16c3201ded04a54b9fa630be57ed57429ea92dcc7b35fd6ac388c0382",
+      "finding": "寅囚兑承两相火克，休互坎来制、无木生火故所克减，兑生休坎仍耗，死艮薄生。巳午取中下离，孔疏元为卦始。"
+    },
+    {
+      "key": "38/4/卯",
+      "articleSha256": "4ebee77742052e7a804d74c3febab7e8acd50998ee89fedb76993b54b0b128a2",
+      "finding": "卯体互下离与初上离分应，互上坎休而制火、受兑生另耗，末上艮死仍薄生。程释元善与同德相亲有据。"
+    },
+    {
+      "key": "38/4/辰",
+      "articleSha256": "eb6c0e6a9a41532967ff70cb6d2f9a019679af8addc60618fc416dc079aabc8e",
+      "finding": "辰相兑承初中休火及互坎死的薄耗、末旺艮实生，土令与实出现上艮分开。四土日参合格消息。"
+    },
+    {
+      "key": "38/4/巳",
+      "articleSha256": "c8691501031ccee71452730791c423e3d1ce287d0b1ede820995093207cc2044",
+      "finding": "巳死兑对两旺离，互上囚坎制火使克减，兑生弱坎耗不厚，末相艮实生；王孔释元夫与交孚各归其源。巳午参中克。"
+    },
+    {
+      "key": "38/4/午",
+      "articleSha256": "300d36586dab794188b85b82c5726bc7b00c8ff233fc60ccfdbd35b7117ecd57",
+      "finding": "午旺初离旺互下离皆被坎制、无木生；囚坎所耗轻，末相艮实生死兑。朱同德相孚需危厉方免咎，巳午参体互。"
+    },
+    {
+      "key": "38/4/未",
+      "articleSha256": "5d21969d9b6c5ebf79fe2832a2482bf20ec7e78f0f167b6afca2a0294096aed7",
+      "finding": "未相兑身有气、二休火受死坎制而克轻，坎从兑受生薄；变上艮旺直接生兑，四土日传统参合格结果。"
+    },
+    {
+      "key": "38/4/申",
+      "articleSha256": "69e6fc41e948402c7123699d0c9d3a22fc681039d67be55be7a1d61a6c9e1bf6",
+      "finding": "申原兑旺承轻克及实耗；相坎虽能制两囚离仍由原金生，末休艮给薄生。四土日依求名参消息。"
+    },
+    {
+      "key": "38/4/酉",
+      "articleSha256": "5aa63e656cdecd82830e297c10d663ebf5040923ccdc3d2e5ac3527b6a3898c2",
+      "finding": "酉秋金旺、坎相、火囚，坎耗与水制火分清，末休土生兑薄而真实。程氏元善、初约同德，小象志行；四土日参名成。"
+    },
+    {
+      "key": "38/4/戌",
+      "articleSha256": "b413814037cfa6bdc836fe534f499a3721cdf7b35dfcf58d09d24f90c8f10830",
+      "finding": "戌相兑承克轻、死坎所耗薄、上变旺艮真生，月土不代卦内土。朱程各解初九与相信，四土日参合格结果。"
+    },
+    {
+      "key": "38/4/亥",
+      "articleSha256": "a968fb91aa1d2eaf1c0dfff2df348acd3f558a8d228e2b9f03ac597b0967c369",
+      "finding": "亥休兑生用互旺水中耗为重，两个死离受制克微，末囚艮薄生。亥子只参互上坎耗，经注孔释元始与同类合求。"
+    },
+    {
+      "key": "38/4/子",
+      "articleSha256": "fc1d1c3d2a44710282f53894d85e7ed4877b059fec8b015e1db2301c869986dd",
+      "finding": "子初中两死离受旺坎制，耗在原兑生旺水，末上囚艮薄生。王义无正应、邻不同后得初九，亥子从用互。"
+    },
+    {
+      "key": "38/4/丑",
+      "articleSha256": "6554fb1280af27ecbb2ab2c35058248c46d7a5a250a989230651d75eeeb2ef4c",
+      "finding": "丑相兑承二休火受死水制的轻克，初中末分开，末上艮旺直接生相兑。程元善与孔元始分开，四土日参合格消息。"
     }
   ],
   "checks": {
-    "scope": "火泽睽已发布36篇",
-    "chartComparisons": 972,
+    "scope": "火泽睽已发布48篇",
+    "chartComparisons": 1296,
     "chartMismatches": 0,
-    "dateCases": 72,
+    "dateCases": 96,
     "bodyHanRange": [
       450,
       500
     ],
-    "scenarioScanArticles": 36,
+    "scenarioScanArticles": 48,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
