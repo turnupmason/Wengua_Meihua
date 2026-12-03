@@ -755,7 +755,7 @@ describe('cast, reading and 问事录', () => {
     expect(judgmentInput(old)).toBeNull();
     expect(sameMatterCandidate([old], INTERVIEW)).toBeNull();
     render(<RecordDetail record={old} journal={createJournal(memoryStore())} t={STRINGS.zh} onOpen={() => {}} onBack={() => {}} onChanged={() => {}} />);
-    expect(screen.getByText('“我能拿到 Amazon 的工作吗？”')).toBeTruthy();
+    expect(screen.getByText('「我能拿到 Amazon 的工作吗？」')).toBeTruthy();
     expect(screen.getByText(STRINGS.zh.legacyRecord)).toBeTruthy();
   });
 

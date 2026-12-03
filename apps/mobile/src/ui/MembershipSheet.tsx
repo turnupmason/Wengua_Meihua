@@ -150,12 +150,6 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
               {t.memberUseCredit(credits)}
             </button>
           )}
-          <div className="member-story">
-            <h3>{t.modelStoryTitle}</h3>
-            {t.modelStory.map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
-          </div>
           {!store.available && <p className="member-note" role="status">{native() ? t.memberStorePending : t.memberWebPending}</p>}
           {store.isTest && <p className="member-test">{t.memberTestStore}</p>}
           {store.isTest && (
@@ -189,7 +183,12 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
           )}
           {!member && (
             <>
-              <p className="member-benefits">{t.memberBenefits}</p>
+              {/* 权益一条一行打勾，先看到能得到什么，再选方案（2026-12-03）。 */}
+              <ul className="member-perks" aria-label={t.memberTitle}>
+                {t.memberBenefits.split(' · ').map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
               <div className="plans">
                 <button type="button" className="plan is-best" disabled={busy || !store.available} onClick={() => buy('wengua.member.yearly')}>
                   <span className="plan-name">{t.memberYearly}</span>
@@ -222,6 +221,17 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
             </div>
           )}
           {note && <p className="member-note" role="status">{note}</p>}
+          {/* 断语何以可信：收成一行，想看再展开，不把价格挤到下面。 */}
+          <details className="member-story">
+            <summary>
+              {t.modelStoryTitle}
+              <small className="ms-more">{t.expand} ›</small>
+              <small className="ms-less">{t.collapse}</small>
+            </summary>
+            {t.modelStory.map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
+          </details>
           <div className="member-links">
             <button type="button" className="text-btn member-restore" disabled={busy || !store.available} onClick={restore}>
               {t.memberRestore}

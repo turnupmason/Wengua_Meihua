@@ -13,7 +13,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { JudgmentView } from './DetailSheet';
 import type { Reading } from '../knowledge/knowledge';
 import type { Strings } from '../domain/i18n';
-import { ELEMENT_EN, SYNTH_EN } from '../domain/i18n';
+import { ELEMENT_EN, STRINGS, SYNTH_EN } from '../domain/i18n';
 import type { Lang } from '../domain/settings';
 import type { StageKey } from '../domain/layout';
 import type { LinePick } from '../scene/StoneTable';
@@ -305,7 +305,7 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
       <div className="read-body" ref={body}>
         <section className="read-ask">
           <p className="read-kicker">{t.askedMatter}</p>
-          <p className="read-question">{question ? `“${question}”` : t.noQuestion}</p>
+          <p className="read-question">{question ? (t === STRINGS.en ? `“${question}”` : `「${question}」`) : t.noQuestion}</p>
           <p className="read-meta">
             {/* The classical 门类 (人事占第二…) is internal; it is cited only beside its passages under 专业依据. */}
             {[topicLabel, entryLabel, topicLabel ? null : domainTitle(reading.domain, lang), castTime].filter(Boolean).join(' · ')}

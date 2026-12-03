@@ -48,7 +48,7 @@ describe('conclusion first', () => {
     render(
       <ReadingView reading={reading} question="这份工作能拿到吗" castTime="" t={STRINGS.zh} lang="zh" focus={null} saved={false} onPick={onPick} onSave={() => {}} judgment={{ state: 'legacy' }} onUnlock={() => {}} onClose={() => {}} />,
     );
-    expect(screen.getByText('“这份工作能拿到吗”')).toBeTruthy();
+    expect(screen.getByText('「这份工作能拿到吗」')).toBeTruthy();
     expect(screen.getByText(/初九动，动在下卦，下卦乾金为用；另一卦震木为体/)).toBeTruthy();
     expect(screen.getByText(/与体同侧的兑金为体互/)).toBeTruthy();
     expect(screen.getByText(/用卦乾金变为巽木；体卦震木不变/)).toBeTruthy();

@@ -157,7 +157,19 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
       {active && all.length > 0 && <CoachTip id="records" t={t} text={t.coachRecords} anchor=".place-panel.is-on .history-main" below />}
       {writeError && <p className="error" role="alert">{t.storageWriteFailed}</p>}
       {items.length === 0 ? (
-        <p className="muted center">{onlySaved ? t.bookEmpty : t.emptyHistory}</p>
+        // 空的时候：一个卦符、一句话、一个去问事的按钮（2026-12-03，不再只有一行灰字）。
+        <div className="history-empty">
+          <span className="history-empty-mark" aria-hidden="true">
+            {onlySaved ? '䷀' : '䷁'}
+          </span>
+          <p className="muted center">{onlySaved ? t.bookEmpty : t.emptyHistory}</p>
+          <p className="history-empty-hint">{onlySaved ? t.historyEmptySavedHint : t.historyEmptyHint}</p>
+          {!onlySaved && (
+            <button type="button" className="history-empty-go" onClick={onBack}>
+              {t.historyEmptyGo}
+            </button>
+          )}
+        </div>
       ) : (
         <>
           <ul className="history-list">

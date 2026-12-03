@@ -37,12 +37,7 @@ body {
   font-kerning: normal;
   text-rendering: optimizeLegibility;
 }
-/* 中文与英文、数字之间自动留出四分之一空（支持的浏览器上；不支持时照常显示）。 */
-@supports (text-autospace: normal) {
-  body {
-    text-autospace: normal;
-  }
-}
+/* 中文与数字之间不自动加空：日期、次数写作「12月3日」「每日三卦」，紧排。 */
 /* 行首行尾的标点按中文习惯处理：句号逗号不出现在行首，引号括号不落在行尾。 */
 p,
 li,
@@ -102,11 +97,6 @@ body.paper .jian-basis b {
 .classical {
   line-height: var(--lh-classic);
   hanging-punctuation: allow-end;
-}
-.hex-page .classical {
-  letter-spacing: 0.04em;
-  text-align: justify;
-  text-justify: inter-character;
 }
 .hex-page-vern {
   line-height: 1.8;

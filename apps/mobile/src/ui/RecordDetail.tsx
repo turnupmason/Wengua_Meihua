@@ -83,7 +83,7 @@ export function RecordDetail({ record: r, journal, followups = null, remindOn = 
           <i>1</i>
           {t.rdAsked}
         </h3>
-        <p className="rd-q">{r.question ? `“${shownQuestion(r.questionId, r.question, t === STRINGS.en ? 'en' : 'zh')}”` : t.noQuestion}</p>
+        <p className="rd-q">{r.question ? (t === STRINGS.en ? `“${shownQuestion(r.questionId, r.question, 'en')}”` : `「${shownQuestion(r.questionId, r.question, 'zh')}」`) : t.noQuestion}</p>
         <p className="rd-meta">
           {tp ? `${tp.zh} · ` : ''}
           {/* The entry is the question (求职录用): not repeated when it is the line above. */}
