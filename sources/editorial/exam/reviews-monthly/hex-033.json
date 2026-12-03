@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 36,
+  "wholeArticlesRead": 48,
   "authorshipScope": {
-    "currentReadback": "初六、六二、九三合计36篇。九三十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初六、六二、九三、九四合计48篇。九四十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 36,
+    "wholeArticlesRead": 48,
     "editor": "/root/guan_second",
-    "sourceSha256": "3441402b588b4be7a1622d15af36bc7579d823848451b69b7daeb79f866f4085",
+    "sourceSha256": "5e6f6631d14946acd90dfb70d9c049b35ec1711a05eb5db46502253ce0c10f48",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-033.json",
-    "scope": "九三新增十二篇独立核读。原24篇与对应逐篇指纹核对一致。"
+    "scope": "九四新增十二篇独立核读。原36篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -79,6 +79,26 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "682、688、792、798、804 行，制生体卦、体衰得生、无克体、终变、旺衰"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04遯.txt",
+      "scope": "50–53 行，处外应内、好遁能舍、小人系恋和臧否读音"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "96、98 行，四初正应、义当舍所好、乾刚处阴有系"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "30 行，乾体刚健、下应初六，能自克而绝所好"
+    },
+    {
+      "path": "sources/editorial/exam/hex-033.json",
+      "scope": "九四五候、末上巽木日、用互上乾金日"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、798、804 行，生用耗、克体卦受制、体衰、吉事有克无生及终应"
     }
   ],
   "findings": [
@@ -138,6 +158,25 @@
         "33/3/丑"
       ],
       "finding": "天山遁九三动下艮，原体上乾。本用下艮土生原乾，体互上乾比和，原乾克用互下巽。变天地否，末下坤土生原乾。春两乾囚、两土死，生薄，旺巽中段费力；夏两乾死，两土相而受巽制，卦内无火来生土，初末实助极薄，休木可制，体衰得生稍解；秋两乾旺，两土休而先后扶乾，中死巽易制；冬两乾休，两土囚薄生，原乾制相巽费力；四土两乾相，土旺而受木制无盘火生，实助不厚，末下坤仍生原乾。全盘无用卦来克，按吉事无克体及变用末生，十二篇均按原判能过。十二篇由变用下坤取辰、戌、丑、未日参末段扶持，初下艮虽然同属土，取期另有所归。实际考试和成绩日期依考方。"
+    },
+    {
+      "id": "hex-033-line-4-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "33/4/寅",
+        "33/4/卯",
+        "33/4/辰",
+        "33/4/巳",
+        "33/4/午",
+        "33/4/未",
+        "33/4/申",
+        "33/4/酉",
+        "33/4/戌",
+        "33/4/亥",
+        "33/4/子",
+        "33/4/丑"
+      ],
+      "finding": "天山遁九四动上乾，不动下艮为原体。本用上乾与用互上乾都从原艮受生；体互下巽来克原体。变风山渐，末上巽再克下艮。全盘无火生土。春艮死、两乾囚耗轻，两巽旺受乾制且无水生，实际克力减而仍在。夏艮相，乾死耗轻、巽休克轻。秋艮休，两乾旺，前中耗重，两巽死而克轻。冬艮囚、两乾休耗轻，两巽相而受乾制无盘水生，克缓仍在。四土旺艮两度生相上乾，两囚巽之克轻。十二月按有克无生为过不了。寅卯巳午亥子从变用上巽取寅、卯日参尾上所受木克；申酉辰未戌丑从用互上乾取申、酉日参中段艮生乾之耗，两组分别对应所取节点，考试与成绩日期依考方。"
     }
   ],
   "lineReviews": [
@@ -162,6 +201,14 @@
       "text": "系遯，有疾厉，畜臣妾，吉。",
       "image": "系遯之厉，有疾惫也。畜臣妾吉，不可大事也。",
       "reading": "王弼说九三在内近六二，以阳附阴，当遁而系，不能远害；这份亲近可以施于畜养，若施于大事则凶。孔颖达点明上无应、与二相比，困惫从所系来。程颐以二三切比、非正应说明遁贵速远却受私系牵制；正当事而有所系虽危未必有咎，是另举反例。朱熹原文作下比二阴，指初、二两个阴爻，畜臣妾取古人家内畜养关系。古爻的一处吉不可扩大，考试依体用另断。经文沿本库写系遯，《周易正义》作系遁。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 4,
+      "text": "好遯，君子吉，小人否。",
+      "image": "君子好遯，小人否也。",
+      "reading": "王弼取九四处外而有应于内，君子好遁故能舍，小人系恋则否。孔颖达析处外有远退之意、内有应则有牵，君子超然不顾；小象王注注明臧否之否。程颐明言九四与初六正应，是其所好爱，义当遁则能舍，以道制欲，否指不善；乾性虽能刚断，九四处阴位而有所系，故有小人之戒。朱熹兼取乾刚健与下应初六，有所好而能绝之以遁，惟自克者为之。爻辞之吉说明能舍，不能代替求名一事的体用判断。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -226,10 +273,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 4,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T01:41:09.671Z",
-  "sourceSha256": "3441402b588b4be7a1622d15af36bc7579d823848451b69b7daeb79f866f4085",
+  "reviewedAt": "2026-12-03T01:55:46.607Z",
+  "sourceSha256": "5e6f6631d14946acd90dfb70d9c049b35ec1711a05eb5db46502253ce0c10f48",
   "articleReviews": [
     {
       "key": "33/1/寅",
@@ -410,18 +477,78 @@
       "key": "33/3/丑",
       "articleSha256": "64e4e93025ade517e7f6648941610c7e9cb655348412e6731a4788edbbcfa31f",
       "finding": "丑两土受下巽制，原乾分看初末两段之生，不把同见土日算作两次。朱说古义畜养可以不必以贤为前提。"
+    },
+    {
+      "key": "33/4/寅",
+      "articleSha256": "8b7170780425dfa0fa68b7fbb1c190a72fc6140fa4bbbdc7004a12f5c94adb46",
+      "finding": "寅令下艮死，两囚乾轻耗。中下巽与末上巽虽旺都受乾制无水生，木克有减。王注好遁故能舍，不把君子吉当考试结果。"
+    },
+    {
+      "key": "33/4/卯",
+      "articleSha256": "bd9966cf970744c367cfea77e5f021796c9eb710add5c29969a1526c8d9f5939",
+      "finding": "卯春死艮生初中囚乾，末上巽克方向明确，取末木日。孔疏超然不顾义与臧否读音分别说明。"
+    },
+    {
+      "key": "33/4/辰",
+      "articleSha256": "e1801979db2faeaaeba36abde65ba4b8d31bf6341c51ec433ea23eca9502b126",
+      "finding": "辰旺艮生本用上乾和互上乾两处相金，轻克仍在，无火生原体。程颐四初应、义当遁能舍所好。"
+    },
+    {
+      "key": "33/4/巳",
+      "articleSha256": "045e8b9c57776a7194797b36c641772e6c192a7c1840630e96c7b51f499cfca2",
+      "finding": "夏相艮有气、两死乾耗轻，两休巽克轻，盘内无火所以不能混以夏火令为生。朱熹自克绝所好。"
+    },
+    {
+      "key": "33/4/午",
+      "articleSha256": "356ca4740553b6b9844e174059b63d0518698873c8788832a18dbd2b96ad6b97",
+      "finding": "午令火旺与盘中无火相生分开，取末上巽寅卯日。程传乾刚断、九四处阴有系所以著戒。"
+    },
+    {
+      "key": "33/4/未",
+      "articleSha256": "25a2e8294d32a933f286029d37f728937fd607585e9c1e0285f831c62b7b1051",
+      "finding": "未令原艮旺、所生本用与互上乾俱相，两处耗在先后。王注处外应内，好遁者能舍所应。"
+    },
+    {
+      "key": "33/4/申",
+      "articleSha256": "97380ce8096db0d0eb9ca3a4d612783411d71c3c59998868d38b5261adee51c9",
+      "finding": "申两上乾旺，有原艮前后生金的实耗，死巽末克轻但不能改有克无生。金日只取互处。"
+    },
+    {
+      "key": "33/4/酉",
+      "articleSha256": "c9a68718c6831ba04a6c3d380709404b004b5d926469553a62d60e3e541592a6",
+      "finding": "酉前中生旺乾耗实，死下巽与末上巽来克轻。孔疏外欲遁而内有应，音注臧否，末轻中重。"
+    },
+    {
+      "key": "33/4/戌",
+      "articleSha256": "d5b7ca208f6c37d348b476845ef12273e191ee17d1383da2784d3caa70ca153b",
+      "finding": "旺戌艮有力而无盘火生，囚巽两处轻克，原艮先后又生两相乾。朱注自克而绝所好。"
+    },
+    {
+      "key": "33/4/亥",
+      "articleSha256": "55f706a6b2fa535037757f9df8541132afb892951d95aa90e10e72cff9d5d268",
+      "finding": "亥艮囚，初中两上乾休，巽虽相受乾制又无水接生，克实少。孔疏能舍则远去，取末上巽木日。"
+    },
+    {
+      "key": "33/4/子",
+      "articleSha256": "7f8d3dd8104afb91d63c034e1876150fee91d098c08a3ea2a26bb578b34d329a",
+      "finding": "子令两处巽相，被乾所制且无水来生，木的克力折减不等于木的月气变。程传初应所爱、道制欲。"
+    },
+    {
+      "key": "33/4/丑",
+      "articleSha256": "373ce879dd7b5978e71589e94b11c095b186e888280dfc67b0884739c9423d92",
+      "finding": "丑卦旺艮能生两相乾而未尽，囚下巽和末上巽的克各在自身时位。朱熹以下应初和能自克释吉。"
     }
   ],
   "checks": {
-    "scope": "天山遁已发布36篇",
-    "chartComparisons": 972,
+    "scope": "天山遁已发布48篇",
+    "chartComparisons": 1296,
     "chartMismatches": 0,
-    "dateCases": 72,
+    "dateCases": 96,
     "bodyHanRange": [
-      456,
+      450,
       491
     ],
-    "scenarioScanArticles": 36,
+    "scenarioScanArticles": 48,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
