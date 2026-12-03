@@ -582,3 +582,22 @@
 .ww .ww-plan .p { font-size: 36px; }
 @media (max-width: 1100px) { .ww .ww-plans { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .ww .ww-plans { grid-template-columns: 1fr; } }
+
+/* 今日宜忌（玉匣记） */
+.ww .today-band { padding: 40px 0; }
+.ww .today-alm { display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; padding: 26px 30px; border-radius: 18px; background: var(--card); border: 1px solid var(--rule); box-shadow: 0 14px 40px -28px rgba(23, 37, 42, .45); }
+.ww .ta-date b { display: block; margin-top: 6px; font: 400 32px var(--song); color: var(--mo); }
+.ww .ta-date span { display: block; margin-top: 4px; font-size: 14.5px; color: var(--mo-2); }
+.ww .ta-yiji { display: grid; gap: 10px; }
+.ww .ta-yiji > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ww .ta-yiji i { display: grid; place-items: center; width: 30px; height: 30px; margin-right: 6px; border-radius: 8px; font: 600 16px var(--song); font-style: normal; color: #fff; }
+.ww .ta-yiji i.yi { background: var(--ji); }
+.ww .ta-yiji i.ji { background: var(--xiong); }
+.ww .ta-yiji em { padding: 3px 12px; border-radius: 999px; font-style: normal; font-size: 14.5px; }
+.ww .ta-yiji em.yi { background: rgba(47, 122, 74, .12); color: var(--ji); }
+.ww .ta-yiji em.ji { background: rgba(184, 50, 42, .1); color: var(--xiong); }
+.ww .ta-yiji em.none { color: var(--mo-3); }
+.ww .ta-cta { display: grid; gap: 10px; }
+.ww .ta-cta .btn { height: 44px; font-size: 15px; }
+.ww .btn.line-dark { border: 1px solid var(--rule); color: var(--mo); background: none; }
+@media (max-width: 900px) { .ww .today-alm { grid-template-columns: 1fr; gap: 18px; padding: 20px; } .ww .ta-cta { grid-template-columns: 1fr 1fr; } }

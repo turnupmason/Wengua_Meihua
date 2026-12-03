@@ -7,12 +7,14 @@
  * as slots). Readings are described as written in advance and reviewed by hand (the user, 2026-12-01);
  * the about page also names the model and the AI check, as on wengualabs.com.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { BrandMark } from './BrandMark';
 import { DOMAINS, enabledQuestions, questionById, readinessOf } from '../domain/questionCatalog';
 import type { Profile } from '../domain/profile';
 import '../web-welcome.css';
+import { AlmanacSheet } from './AlmanacSheet';
+import { today as almanacToday, ymd } from '../domain/yuxiaji';
 import sample from '../data/webSample.json';
 
 export type WelcomePage = 'welcome' | 'about';
@@ -155,6 +157,33 @@ function CountUp({ value }: { value: number }) {
     };
   }, [value]);
   return <b ref={ref}>{n}</b>;
+}
+
+
+/** 首页「今日宜忌」：按玉匣记推算今天，点开看全部依据或选吉日。 */
+function TodayAlmanac() {
+  const t = useMemo(() => almanacToday(ymd(new Date())), []);
+  const [open, setOpen] = useState<null | 'today' | 'pick'>(null);
+  const f = t.facts;
+  const d = new Date();
+  return (
+    <div className="today-alm">
+      <div className="ta-date">
+        <p className="kicker">今日宜忌 · 玉匣记</p>
+        <b>{d.getMonth() + 1}月{d.getDate()}日</b>
+        <span>农历{f.lunarLabel} · {f.ganzhi}日 · {f.jianchu}日 · {t.xiu?.name}</span>
+      </div>
+      <div className="ta-yiji">
+        <div><i className="yi">宜</i>{t.yi.length ? t.yi.map((r) => <em key={r.id} className="yi">{r.label}</em>) : <em className="none">诸事平平</em>}</div>
+        <div><i className="ji">忌</i>{[...t.warnings.map((w) => w.name), ...t.ji.map((r) => r.label)].slice(0, 6).map((x) => <em key={x} className="ji">{x}</em>)}{!t.warnings.length && !t.ji.length && <em className="none">无特别所忌</em>}</div>
+      </div>
+      <div className="ta-cta">
+        <button type="button" className="btn line-dark" onClick={() => setOpen('today')}>看今日详解</button>
+        <button type="button" className="btn gold" onClick={() => setOpen('pick')}>选个好日子 →</button>
+      </div>
+      {open && <AlmanacSheet start={open} onClose={() => setOpen(null)} />}
+    </div>
+  );
 }
 
 /** What each paragraph of the sample 详断 does (the monthly readings keep this order). */
@@ -431,6 +460,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
         <b>WENGUA</b>
       </a>
       <nav className="links" aria-label="网页导航">
+        <a href="/#today" onClick={go('welcome', 'today')}>今日宜忌</a>
         <a href="/#why" onClick={go('welcome', 'why')}>为什么选问卦</a>
         <a href="/#proof" onClick={go('welcome', 'proof')}>真实反馈</a>
         <a href="/#price" onClick={go('welcome', 'price')}>价格</a>
@@ -501,6 +531,12 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
                 </div>
               </div>
               </div>
+            </div>
+          </section>
+
+          <section className="ww-band today-band" id="today">
+            <div className="wrap">
+              <TodayAlmanac />
             </div>
           </section>
 
