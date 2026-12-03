@@ -1,6 +1,6 @@
 # 考试逐月长稿：2688 篇预览
 
-更新日期为 2026-12-03（America/New_York）。火泽睽九二新增 12 篇，累计 2,688 篇，目标 4,608 篇，尚余 1,920 篇。下一篇为火泽睽六三寅月。
+更新日期为 2026-12-03（America/New_York）。本批回修地天泰九二 12 篇。累计 2,688 篇，目标 4,608 篇，尚余 1,920 篇。新稿下一篇为火泽睽六三寅月。
 
 | 卦 | 已上传篇数 | 正文 | 核读与规则审计 |
 |---|---:|---|---|
@@ -14,7 +14,7 @@
 | 水地比 | 72 | [打开全文](hex-008.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-008.json) · [六爻逐篇独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-008.json) |
 | 风天小畜 | 72 | [打开全文](hex-009.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-009.json) · [六爻逐篇独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-009.json) |
 | 天泽履 | 72 | [打开全文](hex-010.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-010.json) · [六爻逐篇独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-010.json) |
-| 地天泰 | 72 | [打开全文](hex-011.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-011.json) · [初九独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-011.json) |
+| 地天泰 | 72 | [打开全文](hex-011.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-011.json) · [初九、九二独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-011.json) |
 | 天地否 | 72 | [打开全文](hex-012.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-012.json) |
 | 天火同人 | 72 | [打开全文](hex-013.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-013.json) |
 | 火天大有 | 72 | [打开全文](hex-014.md) | [查看记录](../../../sources/editorial/exam/reviews-monthly/hex-014.json) |
@@ -67,7 +67,7 @@
 
 ## 检查与阅读状态
 
-2,688 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、水天需 72 篇、天水讼 72 篇、地水师 72 篇、水地比 72 篇、风天小畜 72 篇、天泽履 72 篇、地天泰 12 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇、雷风恒 72 篇、天山遁 72 篇、雷天大壮 72 篇、火地晋 72 篇、地火明夷 72 篇、风火家人 72 篇、火泽睽 24 篇有逐篇独立 AI 二读。已发布文稿共 72,576 项独立排盘比较、5,376 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
+2,688 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、水天需 72 篇、天水讼 72 篇、地水师 72 篇、水地比 72 篇、风天小畜 72 篇、天泽履 72 篇、地天泰 24 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇、雷风恒 72 篇、天山遁 72 篇、雷天大壮 72 篇、火地晋 72 篇、地火明夷 72 篇、风火家人 72 篇、火泽睽 24 篇有逐篇独立 AI 二读。已发布文稿共 72,576 项独立排盘比较、5,376 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
 
 [逐月核查方法](../../review/MONTHLY_AUDIT_METHOD.md) · [机器核查记录](../../review/EXAM_MONTHLY_CHECKS.json) · [交付清单](manifest.json)
 
