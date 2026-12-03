@@ -78,6 +78,85 @@ const MATCH = { same: '断对了', opposite: '断错了' } as const;
 const WRONG = { miss: '本馆断错', mismatch: '问事或结果对不上', external: '盘外因素' } as const;
 const OUTCOME = { positive: '成了', partial: '部分应验', negative: '没成' } as const;
 
+
+/** 先天八卦 around a circle (乾 at the top, as the 先天 chart is drawn), bottom line nearest the centre. */
+const BAGUA: [string, string][] = [['乾', '111'], ['巽', '011'], ['坎', '010'], ['艮', '001'], ['坤', '000'], ['震', '100'], ['离', '101'], ['兑', '110']];
+function BaguaRing({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="188" />
+      <circle cx="200" cy="200" r="176" />
+      <circle cx="200" cy="200" r="104" />
+      <circle cx="200" cy="200" r="60" />
+      {BAGUA.map(([name, bits], i) => (
+        <g key={name} transform={`rotate(${i * 45} 200 200)`}>
+          {[...bits].map((b, k) => {
+            const y = 200 - 120 - k * 14;
+            return b === '1' ? <rect key={k} x="178" y={y} width="44" height="6" rx="1" /> : (
+              <g key={k}>
+                <rect x="178" y={y} width="19" height="6" rx="1" />
+                <rect x="203" y={y} width="19" height="6" rx="1" />
+              </g>
+            );
+          })}
+          <text x="200" y="40" textAnchor="middle">{name}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Faint ink mountains along the bottom of a dark band. */
+function InkHills() {
+  return (
+    <svg className="ink-hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 160 C120 120 200 70 300 96 C390 118 430 60 520 52 C610 44 660 110 760 120 C860 130 920 78 1010 70 C1110 62 1180 120 1280 112 C1360 106 1400 88 1440 92 L1440 220 L0 220 Z" />
+      <path d="M0 190 C140 160 240 130 360 150 C470 168 540 120 660 126 C780 132 860 176 980 170 C1100 164 1200 130 1320 138 C1380 142 1420 154 1440 158 L1440 220 L0 220 Z" />
+    </svg>
+  );
+}
+
+/** A few points of gold light drifting up (decoration; still when motion is reduced). */
+const DUST = Array.from({ length: 22 }, (_, i) => ({ left: (i * 37) % 100, delay: (i * 1.7) % 14, size: 2 + (i % 3), dur: 14 + (i % 5) * 3 }));
+function GoldDust() {
+  return (
+    <div className="gold-dust" aria-hidden="true">
+      {DUST.map((d, i) => (
+        <i key={i} style={{ left: `${d.left}%`, width: d.size, height: d.size, animationDelay: `${d.delay}s`, animationDuration: `${d.dur}s` }} />
+      ))}
+    </div>
+  );
+}
+
+/** A number that counts up once it scrolls into view. */
+function CountUp({ value }: { value: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const [n, setN] = useState(value);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    setN(0);
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const k = Math.min(1, (t - t0) / 1200);
+        setN(Math.round(value * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [value]);
+  return <b ref={ref}>{n}</b>;
+}
+
 /** The written questions of each field, for the homepage: one click casts that question. */
 const ASKABLE = DOMAINS.map((d) => ({
   id: d.domain_id,
@@ -155,9 +234,9 @@ function ProofCases({ onMore }: { onMore: (e: React.MouseEvent) => void }) {
   return (
     <>
       <div className="proof-nums">
-        <div><b>{data.total}</b><span>例公开卦例</span></div>
-        <div className="same"><b>{data.same}</b><span>例断对，约{Math.round((data.same / data.total) * 100)}%</span></div>
-        <div className="opp"><b>{data.opposite}</b><span>例断错，原因逐一写明</span></div>
+        <div><CountUp value={data.total} /><span>例公开卦例</span></div>
+        <div className="same"><CountUp value={data.same} /><span>例断对，约{Math.round((data.same / data.total) * 100)}%</span></div>
+        <div className="opp"><CountUp value={data.opposite} /><span>例断错，原因逐一写明</span></div>
       </div>
       <div className="pcases">
         {picks.map((c) => (
@@ -276,6 +355,37 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
   useEffect(() => {
     document.title = page === 'about' ? '关于问卦 · Wengua' : '问卦 · 梅花易数';
   }, [page]);
+  // Things rise into place as they scroll into view (none when motion is reduced).
+  useEffect(() => {
+    const box = root.current;
+    if (!box || typeof IntersectionObserver === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const sel = '.ww-band .kicker, .ww-band h2.sec, .ww-band .sec-lead, .proof-nums > div, .pcase, .rd-main, .rd-box, .origin > div, .ww-plan, .faq, .model, .pipe > div, .ltable-wrap, .cmp, .ocase, .tally > div, .strip > div';
+    const seen = new WeakSet<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    const scan = () => {
+      box.querySelectorAll(sel).forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        const sibs = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+        (el as HTMLElement).style.setProperty('--rv-delay', `${Math.min(sibs, 5) * 90}ms`);
+        el.classList.add('rv');
+        io.observe(el);
+      });
+    };
+    scan();
+    // Cases load later: watch for them.
+    const mo = new MutationObserver(scan);
+    mo.observe(box, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
+  }, [page]);
 
   const go = (target: WelcomePage, anchor?: string) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -316,6 +426,8 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
       {page === 'welcome' ? (
         <>
           <section className="hero">
+            <GoldDust />
+            <InkHills />
             {nav}
             <div className="main wrap">
               <div>
@@ -329,6 +441,8 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
                 <AskPicker onAsk={onAsk} />
                 <p className="free">用 Apple、Google 或邮箱登录后即可起卦；新注册送 3 天会员。</p>
               </div>
+              <div className="card-stage">
+              <BaguaRing className="bagua-ring" />
               <div className="card-jian" aria-label="卦笺实例">
                 <div className="xiang">
                   <small>求职录用 · {sample.castingLabel}起卦 · {sample.monthBranch}月</small>
@@ -349,6 +463,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
                     ))}
                   </div>
                 </div>
+              </div>
               </div>
             </div>
           </section>
