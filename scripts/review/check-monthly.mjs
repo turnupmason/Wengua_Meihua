@@ -69,10 +69,10 @@ export async function auditMonthly(name,{ids,draft=false,docs=false}={}) {
   const bundle=await loadHex(c,id),{source,receipt,secondReceipt}=bundle;
   const keyRoot=String(id);let doc=null;
   if(docs)try {doc=await readFile(`${c.DOC_DIR}/${stem(id)}.md`,'utf8');}catch(e){err(keyRoot,'reading-document',e.message);}
-  const sections=workplace&&doc?doc.replace(/\r\n/gu,'\n').split(/^## /mu).slice(1):null;
+  const sections=(workplace||name==='exam')&&doc?doc.replace(/\r\n/gu,'\n').split(/^## /mu).slice(1):null;
   if(source.schemaVersion!=='1.0.0'||source.primaryId!==id)err(keyRoot,'identity','schemaVersion or primaryId mismatch');
   if(!Array.isArray(source.articles)){err(keyRoot,'articles','Expected array');continue;}
-  if(sections&&sections.length!==source.articles.length)err(keyRoot,'workplace-rendered-section','预览篇数与逐月源文不符');
+  if(sections&&sections.length!==source.articles.length)err(keyRoot,'reading-document-sections','预览篇数与逐月源文不符');
   if(!draft&&(confession?source.articles.length<12||source.articles.length>72||source.articles.length%12!==0:source.articles.length!==72))err(keyRoot,'coverage',confession?`Expected complete moving-line batches (12 to 72), got ${source.articles.length}`:`Expected 72, got ${source.articles.length}`);
   const requiredCount=confession?source.articles.length:72, requiredLines=requiredCount/12;
   const keys=new Set(),sameQi=new Map();const counts=Object.fromEntries(outcomes.map(o=>[o,0]));
@@ -263,7 +263,14 @@ export async function auditMonthly(name,{ids,draft=false,docs=false}={}) {
     batch.articles++;batch.chartComparisons+=report.chartComparisons-startChart;batch.dateCases+=report.dateCases-startDates;
     batch.bodyHanRange=[Math.min(batch.bodyHanRange[0],bLen),Math.max(batch.bodyHanRange[1],bLen)];
    }
-   if(sections){
+   if(sections&&name==='exam'){
+    const section=sections[i]??'';
+    const visible=section.split('<details>',1)[0];
+    const expectedTiming=resolveTiming(c,r,a).paragraphs.join('\n\n');
+    if(!visible.includes('\n\n### 应期参考\n\n')||!visible.trimEnd().endsWith(expectedTiming))
+     err(key,'exam-visible-timing','正文后须显示本篇的应期参考或不单取日的理由，且应与原稿一致');
+   }
+   if(sections&&workplace){
     const section=sections[i]??'',heading=`${r.selectedMovingLine.label}动 · ${a.monthBranch}月`;
     if(!section.startsWith(heading+'\n\n'+a.title+'\n\n')||
        !section.includes('\n\n'+body+'\n\n### 应期参考')||
