@@ -72,7 +72,7 @@ def masked(img: Image.Image, shape: str) -> Image.Image:
 
 def web_svg() -> str:
     """public/icon.svg: the icon with rounded corners, for the browser tab."""
-    n, h = 64, 32
+    n, h = 64, 36
     s = h / BOX_H
     x0, y0 = (n - BOX_W * s) / 2, (n - h) / 2
     rects = ''.join(f'<rect x="{x0 + (x - BOX_X) * s:.2f}" y="{y0 + (y - BOX_Y) * s:.2f}" width="{w * s:.2f}" height="{hh * s:.2f}"/>' for x, y, w, hh in RECTS)
@@ -80,7 +80,7 @@ def web_svg() -> str:
 
 
 def main():
-    icon = picture(1024, 0.50)
+    icon = picture(1024, 0.56)
     icon.save(ROOT / 'ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png', optimize=True)
     icon.resize((512, 512), Image.LANCZOS).save(ROOT / 'public/icon.png', optimize=True)
     (ROOT / 'public/icon.svg').write_text(web_svg(), encoding='utf-8')
@@ -93,11 +93,11 @@ def main():
     # Android: 48dp legacy icons and the 108dp adaptive foreground (mark inside the 66dp safe zone).
     res = ROOT / 'android/app/src/main/res'
     for folder, px in (('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)):
-        base = picture(px * 2, 0.50).resize((px, px), Image.LANCZOS)
+        base = picture(px * 2, 0.56).resize((px, px), Image.LANCZOS)
         masked(base, 'square').save(res / f'mipmap-{folder}/ic_launcher.png', optimize=True)
         masked(base, 'circle').save(res / f'mipmap-{folder}/ic_launcher_round.png', optimize=True)
         fg = px * 108 // 48
-        layer(fg, 0.36).resize((fg, fg), Image.LANCZOS).save(res / f'mipmap-{folder}/ic_launcher_foreground.png', optimize=True)
+        layer(fg, 0.375).resize((fg, fg), Image.LANCZOS).save(res / f'mipmap-{folder}/ic_launcher_foreground.png', optimize=True)
     bg = res / 'values/ic_launcher_background.xml'
     bg.write_text('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#202724</color>\n</resources>\n', encoding='utf-8')
     print('icon, launch images, web and Android icons written')
