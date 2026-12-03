@@ -8,7 +8,7 @@ import { safeStore } from './domain/storage';
 import { accountsReady } from './services/cloud';
 import { judgmentFor, windowDates } from './domain/judgment';
 import { createFollowups, type Outcome, type TimingRef } from './domain/followup';
-import { createCollection, createDaily } from './domain/daily';
+import { createCollection, createDaily, dailySeen, dailySnapshot, keepDailySnapshot } from './domain/daily';
 import { createCalendarProvider } from './domain/calendar';
 import { askReminderPermission, onReminderTap, syncReminders } from './domain/reminders';
 import { questionById, questionWording, shownQuestion, type ResolvedQuestion } from './domain/questionCatalog';
@@ -33,7 +33,7 @@ import { effectivePace, isNight, loadSettings, saveSettings, type Settings } fro
 import { STRINGS } from './domain/i18n';
 import { deviceTimeZone } from './domain/calendar';
 import { templeAudio, haptic } from './domain/audio';
-import { EMPTY_FORM, askOnArrival, type EntryForm } from './ui/HomeOverlay';
+import { EMPTY_FORM, type EntryForm } from './ui/HomeOverlay';
 import { Splash } from './ui/Splash';
 import { preloadWalkInArt } from './ui/walkInArt';
 import { PAPER } from './ui/paper';
@@ -58,7 +58,6 @@ import { WebWelcome, initialWelcome, onWeb, type WelcomePage } from './ui/WebWel
 type Screen = 'temple' | 'library' | 'history' | 'debug';
 
 /** A homepage question waiting for the sign-in (sessionStorage key). */
-const PENDING_ASK = 'wengua.pendingAsk';
 
 export function App() {
   const [settings, setSettingsState] = useState<Settings>(loadSettings);
@@ -91,10 +90,8 @@ export function App() {
   const signedIn = !!profile && (!accountsReady() || (profile.method !== 'guest' && profile.method !== 'local'));
   // 网页版 (2026-12-01): a visitor who has not signed in lands on the welcome page; /about is the
   // about page. Never in the iOS app (ui/WebWelcome).
-  const [welcomePage, setWelcomePage] = useState<WelcomePage | null>(() => {
-    const p = loadProfile();
-    return initialWelcome(p && (!accountsReady() || (p.method !== 'guest' && p.method !== 'local')) ? p : null);
-  });
+  // 2026-12-03 第二版（用户：官网首页就是介绍，点起卦再出来起卦）：/ 永远是公司首页，起卦在 /app。
+  const [welcomePage, setWelcomePage] = useState<WelcomePage | null>(() => initialWelcome());
   useEffect(() => {
     if (!welcomePage) return;
     window.history.replaceState({ ww: welcomePage }, '', welcomePage === 'about' ? '/about' : '/');
@@ -102,31 +99,18 @@ export function App() {
   }, []);
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
-      const ww = (e.state as { ww?: WelcomePage | null } | null)?.ww;
-      setWelcomePage(window.location.pathname === '/about' ? 'about' : ww === 'welcome' ? 'welcome' : null);
+      void e;
+      setWelcomePage(initialWelcome());
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
-  // A question picked on the homepage before signing in with Apple or Google (which leave the page):
-  // once back and signed in, straight to 确认 for it.
+  // Back from Apple / Google on the web (they return to /): once signed in, the address says /app, so a
+  // reload stays in the app and the homepage stays at /.
   useEffect(() => {
-    if (!signedIn || !knowledge) return;
-    let id: string | null = null;
-    try {
-      id = sessionStorage.getItem(PENDING_ASK);
-      sessionStorage.removeItem(PENDING_ASK);
-    } catch {
-      return;
-    }
-    const q = id ? questionById(id) : null;
-    if (!q) return;
-    setForm((f) => ({ ...f, questionId: q.question_id, conditions: {}, topicId: q.domain_id, domainId: q.classical_domain_id ?? f.domainId }));
-    askOnArrival();
-    setWelcomePage(null);
-    walkIn();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [signedIn, knowledge]);
+    if (!signedIn || !onWeb() || welcomePage) return;
+    if (window.location.pathname === '/' && !/access_token|refresh_token/.test(window.location.hash)) window.history.replaceState({ ww: null }, '', '/app');
+  }, [signedIn, welcomePage]);
   // 网页版 (2026-12-02, the user's direction): no beginner tips in the browser. The homepage already
   // explains the steps, and the tips sat over the controls on a phone. In the app (2026-12-03) the old
   // five-page card and the scattered bubbles are retired too: the pages before login (ui/FirstRun)
@@ -637,38 +621,52 @@ export function App() {
     return () => document.removeEventListener('visibilitychange', onVis);
   }, []);
   const dailyView = useMemo(() => {
-    if (!knowledge || splash !== 'gone') return null;
-    try {
-      const d = daily.today(knowledge.library, createCalendarProvider(), deviceTimeZone(), { ziHour: settings.ziHour, clock: settings.calendarClock });
-      const h = knowledge.library.getHexagram(d.primaryId);
-      const line = h.lines[d.movingLine - 1];
-      return {
-        id: h.id,
-        name: h.name,
-        theme: h.grade?.theme ?? '',
-        bits: h.bitsBottomUp,
-        text: h.reading.text,
-        vernacular: h.reading.vernacular,
-        imageVernacular: h.reading.imageVernacular,
-        movingLine: d.movingLine,
-        line: { label: line.label, text: line.text, vernacular: line.vernacular },
-        timeLabel: d.timeLabel,
-        seen: d.seen,
-        onSeen: () => {
-          daily.markSeen();
-          collection.meet([d.primaryId], 'daily');
-          setDailyRev((n) => n + 1);
-        },
-        onRead: () => {
-          setBookRequest({ hexagramId: d.primaryId, at: Date.now() });
-          placeStore.set('library');
-        },
-      };
-    } catch {
-      return null;
+    // Today's, as kept earlier today, so 首页 shows it at once; otherwise worked out as soon as the texts are in.
+    let snap = dailySnapshot();
+    let at: { primaryId: number; seen: boolean } | null = snap ? { primaryId: snap.id, seen: dailySeen() } : null;
+    if (knowledge) {
+      try {
+        const d = daily.today(knowledge.library, createCalendarProvider(), deviceTimeZone(), { ziHour: settings.ziHour, clock: settings.calendarClock });
+        if (!snap || snap.id !== d.primaryId || snap.movingLine !== d.movingLine) {
+          const h = knowledge.library.getHexagram(d.primaryId);
+          const line = h.lines[d.movingLine - 1];
+          snap = {
+            day: d.day,
+            id: h.id,
+            name: h.name,
+            theme: h.grade?.theme ?? '',
+            bits: [...h.bitsBottomUp],
+            text: h.reading.text,
+            vernacular: h.reading.vernacular,
+            imageVernacular: h.reading.imageVernacular,
+            movingLine: d.movingLine,
+            line: { label: line.label, text: line.text, vernacular: line.vernacular },
+            timeLabel: d.timeLabel,
+          };
+          keepDailySnapshot(snap);
+        }
+        at = { primaryId: d.primaryId, seen: d.seen };
+      } catch {
+        /* keep what was kept */
+      }
     }
+    if (!snap || !at) return null;
+    const primaryId = at.primaryId;
+    return {
+      ...snap,
+      seen: at.seen,
+      onSeen: () => {
+        daily.markSeen();
+        collection.meet([primaryId], 'daily');
+        setDailyRev((n) => n + 1);
+      },
+      onRead: () => {
+        setBookRequest({ hexagramId: primaryId, at: Date.now() });
+        placeStore.set('library');
+      },
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [knowledge, splash, dailyRev, settings.ziHour, settings.calendarClock]);
+  }, [knowledge, dailyRev, settings.ziHour, settings.calendarClock]);
 
   // 藏经阁 and 问事录 pages: built once per language/data change, reused across renders.
   const goAltar = useCallback(() => placeStore.back(), []);
@@ -831,15 +829,6 @@ export function App() {
             setAppWelcome(null);
             if (firstRunOpen) finishFirstRun();
           }}
-          onAsk={(questionId) => {
-            const q = questionById(questionId);
-            setAppWelcome(null);
-            if (firstRunOpen) finishFirstRun();
-            if (!q) return;
-            setForm({ ...form, questionId: q.question_id, conditions: {}, topicId: q.domain_id, domainId: q.classical_domain_id ?? form.domainId });
-            askOnArrival();
-            if (signedIn && splash !== 'gone') walkIn();
-          }}
         />
       )}
     </>
@@ -847,7 +836,7 @@ export function App() {
 
   if (welcomePage) {
     const leaveWelcome = () => {
-      window.history.pushState({ ww: null }, '', '/');
+      window.history.pushState({ ww: null }, '', '/app');
       setWelcomePage(null);
       document.title = '问卦';
     };
@@ -875,26 +864,7 @@ export function App() {
           setSplashMode('login');
           setSplash('shown');
         }}
-        onAsk={(questionId) => {
-          // A question picked on the homepage: straight to 确认 for it, as a guest when not signed in.
-          const q = questionById(questionId);
-          if (!q) return;
-          setForm({ ...form, questionId: q.question_id, conditions: {}, topicId: q.domain_id, domainId: q.classical_domain_id ?? form.domainId });
-          askOnArrival();
-          coach.done('intro');
-          leaveWelcome();
-          if (signedIn) walkIn();
-          else {
-            // Sign in first. Apple and Google leave the page and come back: the question waits in this tab.
-            try {
-              sessionStorage.setItem(PENDING_ASK, q.question_id);
-            } catch {
-              /* private mode: asked again after signing in */
-            }
-            setSplashMode('login');
-            setSplash('shown');
-          }
-        }}
+        signedIn={signedIn}
       />
     );
   }

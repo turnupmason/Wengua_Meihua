@@ -17,6 +17,8 @@ import { preloadShrine } from './scene/Sanqing';
 import { watchKeyboard } from './ui/keyboard';
 import { templeAudio } from './domain/audio';
 import { installStatusTap } from './ui/statusTap';
+import { fetchLeaf } from './services/almanac';
+import { ymd } from './domain/almanacShared';
 
 // Start loading the carving font early so inscriptions and the plaque use it.
 void loadCarveFont();
@@ -26,6 +28,8 @@ else preloadShrine();
 watchKeyboard();
 // iPhone: tapping the status bar scrolls the page being read back to the top.
 installStatusTap();
+// 今日黄历: asked for while the title shows, so 首页 has it when it opens.
+void fetchLeaf(ymd(new Date())).catch(() => undefined);
 // Build the sound engine in idle time while the title screen shows (see TempleAudio.prepare).
 setTimeout(() => templeAudio.prepare(), 1200);
 

@@ -26,7 +26,9 @@ describe('导出问事录：能读的文字与 PDF，不是 JSON', () => {
     expect(text).toContain('收到二面通知');
     expect(text).not.toMatch(/castId|"schema"|\{/);
     const html = recordsHtml(items, 'zh', new Date(2026, 11, 6));
-    expect(html).toContain('<h1>问卦 · 问事录</h1>');
+    expect(html).toContain('<h1>问事录</h1>');
+    expect(html).toContain('收到二面通知');
+    expect(html).toContain('class="seal good"');
     expect(html).toContain('能过，但要等一阵');
   });
 });

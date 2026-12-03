@@ -12,9 +12,8 @@ import { Capacitor } from '@capacitor/core';
 import { CLOUD, native } from '../services/cloud';
 import { BrandMark } from './BrandMark';
 import { useEdgeSwipeBack } from './edgeSwipe';
-import { DOMAINS, enabledQuestions, questionById, readinessOf } from '../domain/questionCatalog';
-import type { Profile } from '../domain/profile';
 import '../web-welcome.css';
+import '../site.css';
 import { AlmanacLeaf, AlmanacSheet } from './AlmanacSheet';
 import { ymd } from '../domain/almanacShared';
 import sample from '../data/webSample.json';
@@ -36,11 +35,11 @@ export const goHomepage = (e?: { preventDefault(): void }, anchor?: string) => {
 };
 
 /**
- * Which page the browser opens on: /about always shows the about page; / shows the welcome page to a
- * visitor who has not signed in. Never in the native app, and never on the way back from a sign-in
- * (the token or code is in the address).
+ * Which page the browser shows (2026-12-03 第二版): / is the company's homepage (signed in or not),
+ * /about the about page, /app the app itself (sign-in, casting). Never in the native app, and never on
+ * the way back from a sign-in (the token or code is in the address): that lands in the app.
  */
-export function initialWelcome(profile: Profile | null): WelcomePage | null {
+export function initialWelcome(): WelcomePage | null {
   try {
     if (Capacitor.isNativePlatform() || typeof window === 'undefined') return null;
   } catch {
@@ -49,7 +48,7 @@ export function initialWelcome(profile: Profile | null): WelcomePage | null {
   const { pathname, hash, search } = window.location;
   if (/access_token|refresh_token|error_description/.test(hash) || /[?&](code|error)=/.test(search)) return null;
   if (pathname === '/about' || pathname === '/about/') return 'about';
-  if ((pathname === '/' || pathname === '/index.html') && !profile) return 'welcome';
+  if (pathname === '/' || pathname === '/index.html') return 'welcome';
   return null;
 }
 
@@ -255,7 +254,7 @@ const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
       { q: '会员怎么收费？', a: '月度会员 $14.99 / 月，首次订阅首月 $4.99，每天三卦；年度会员 $69.99 / 年，每天五卦，折合每月约 $5.83。会员看断语全文与应期，黄历择日与依据也一直可用。不想订阅，可以买「5 次香火包」$7.99，不过期。新注册的账号送 3 天会员，与月度相同。' },
       { q: '新账号送的 3 天会扣费吗？', a: '不会。这 3 天由我们直接送到账号上，不用绑卡，也不是订阅试用；到期自动回到免费版。' },
       { q: '怎么取消订阅？', a: '订阅由 Apple 管理：在 iPhone 的「设置」里点你的名字，进「订阅」，选问卦取消即可。取消后本期结束前仍可使用。' },
-      { q: '网页上能付款吗？', a: '目前在 iPhone 的问卦 App 里购买；用同一账号登录网页，也能读全文。网页付款即将开通。' },
+      { q: '网页上能付款吗？', a: '能。网页上用银行卡付款（由 Stripe 处理），iPhone 上在问卦 App 里购买；会员和单次解锁跟着账号走，用同一账号登录，网页和 App 两边通用。' },
     ],
   },
   {
@@ -309,40 +308,80 @@ function Faq() {
 /** What each paragraph of the sample 详断 does (the monthly readings keep this order). */
 const READING_PARTS = ['结论与走向', '卦理：月令与体用', '爻辞怎么说', '该怎么做', '收束'];
 
-/** The written questions of each field, for the homepage: one click casts that question. */
-const ASKABLE = DOMAINS.map((d) => ({
-  id: d.domain_id,
-  label: d.label.zh,
-  questions: d.subtypes.flatMap((st) =>
-    enabledQuestions(st)
-      .filter((q) => readinessOf(q) === 'written')
-      .map((q) => ({ id: q.question_id, text: (q.content_id ? questionById(q.content_id)?.question_text.zh : null) ?? q.question_text.zh })),
-  ),
-})).filter((d) => d.questions.length);
-
-/** 「你想问什么」: the fields as tabs, their questions as buttons. */
-function AskPicker({ onAsk }: { onAsk: (questionId: string) => void }) {
-  const [field, setField] = useState(ASKABLE[0]?.id);
-  const current = ASKABLE.find((d) => d.id === field) ?? ASKABLE[0];
-  if (!current) return null;
+/** 详断全文，每段上面一个小标签；先显示两段，点「展开全文」看其余（手机上不必滑过一整屏）。 */
+function ReadingParts({ paragraphs }: { paragraphs: readonly string[] }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? paragraphs : paragraphs.slice(0, 2);
   return (
-    <div className="ask">
-      <p className="ask-title">你想问什么</p>
-      <div className="ask-tabs" role="tablist" aria-label="领域">
-        {ASKABLE.map((d) => (
-          <button key={d.id} type="button" role="tab" aria-selected={d.id === current.id} className={d.id === current.id ? 'on' : ''} onClick={() => setField(d.id)}>
-            {d.label}
-          </button>
-        ))}
+    <>
+      {shown.map((x, i) => (
+        <div key={i} className="sh-part">
+          <span>{READING_PARTS[i] ?? '收束'}</span>
+          <p>{x}</p>
+        </div>
+      ))}
+      {paragraphs.length > 2 && (
+        <button type="button" className="sh-more" onClick={() => setAll((a) => !a)} aria-expanded={all}>
+          {all ? '收起' : `展开全文（还有 ${paragraphs.length - 2} 段）`}
+        </button>
+      )}
+    </>
+  );
+}
+
+const RIVALS = ['常见起卦 App', '通用 AI 聊天', '网上真人测算'] as const;
+
+/**
+ * 对比（2026-12-03 用户：手机上那个对比列表是乱的）。电脑上一张表；手机上先选跟谁比，再一行一行看
+ * 「他们」与「问卦」两句，不再把四列挤成一堆。
+ */
+function Compare() {
+  const [rival, setRival] = useState(0);
+  return (
+    <div className="sh-cmp">
+      <div className="sh-cmp-table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" />
+              {RIVALS.map((r) => (
+                <th key={r} scope="col">{r}</th>
+              ))}
+              <th scope="col" className="us">问卦</th>
+            </tr>
+          </thead>
+          <tbody>
+            {VS_ROWS.map(([k, a, b, c, us]) => (
+              <tr key={k}>
+                <th scope="row">{k}</th>
+                <td>{a}</td>
+                <td>{b}</td>
+                <td>{c}</td>
+                <td className="us">{us}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-      <div className="ask-qs">
-        {current.questions.map((q) => (
-          <button key={q.id} type="button" onClick={() => onAsk(q.id)}>
-            <span>{q.text}</span>
-            <i aria-hidden="true">起卦 →</i>
-          </button>
-        ))}
+      <div className="sh-cmp-list">
+        <div className="sh-cmp-tabs" role="tablist" aria-label="跟谁比">
+          {RIVALS.map((r, i) => (
+            <button key={r} type="button" role="tab" aria-selected={rival === i} className={rival === i ? 'on' : ''} onClick={() => setRival(i)}>
+              {r}
+            </button>
+          ))}
+        </div>
+        <ul>
+          {VS_ROWS.map(([k, ...v]) => (
+            <li key={k}>
+              <h4>{k}</h4>
+              <p className="them"><small>{RIVALS[rival]}</small>{v[rival]}</p>
+              <p className="us"><small>问卦</small>{v[3]}</p>
+            </li>
+          ))}
+        </ul>
       </div>
+      <p className="sh-cmp-note">「常见起卦 App」「通用 AI 聊天」「网上真人测算」指的是这几类产品的常见做法，不针对某一家。</p>
     </div>
   );
 }
@@ -497,8 +536,8 @@ interface Props {
   page: WelcomePage;
   onStart: () => void;
   onLogin: () => void;
-  /** A question picked on the homepage: cast it at once. */
-  onAsk: (questionId: string) => void;
+  /** Signed in already: the button says 进入问卦 and there is no 登录. */
+  signedIn?: boolean;
   onNavigate: (page: WelcomePage, anchor?: string) => void;
   /** Shown inside the iPhone app (我的 · 了解问卦, the first-run pages): a ← back, no sign-in buttons. */
   onClose?: () => void;
@@ -574,7 +613,7 @@ function AppBar() {
   );
 }
 
-export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate, onClose }: Props) {
+export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigate, onClose }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [dark, toggleTheme] = useWebTheme();
   useEffect(() => {
@@ -623,53 +662,126 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate, onClose 
     onNavigate(target, anchor);
   };
 
-  const nav = (
-    <header className="gnav">
-      {onClose && (
-        <button type="button" className="ww-close" onClick={onClose} aria-label="返回">
-          ←
-        </button>
+  const [menu, setMenu] = useState(false);
+  const goClose = (target: WelcomePage, anchor?: string) => (e: React.MouseEvent) => {
+    setMenu(false);
+    go(target, anchor)(e);
+  };
+  const start = () => {
+    setMenu(false);
+    onStart();
+  };
+  // 官网的栏目（2026-12-03 第二版）：电脑上一排，手机上收进右上角的菜单。
+  const SECTIONS: [string, string][] = [['method', '我们的方法'], ['reading', '一次问卦'], ['why', '为什么选问卦'], ['proof', '公开对照'], ['today', '黄历择日'], ['price', '价格'], ['faq', '常见问题']];
+  const themeBtn = (
+    <button type="button" className="sn-icon" onClick={toggleTheme} aria-label={dark ? '切换到日间模式' : '切换到夜间模式'} title={dark ? '日间模式' : '夜间模式'}>
+      {dark ? (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
       )}
-      <a className="brand" href="/" onClick={go('welcome')}>
-        <BrandMark />
-        <b>WENGUA</b>
-      </a>
-      <nav className="links" aria-label="网页导航">
-        <a href="/#today" onClick={go('welcome', 'today')}>黄历择日</a>
-        <a href="/#why" onClick={go('welcome', 'why')}>为什么选问卦</a>
-        <a href="/#proof" onClick={go('welcome', 'proof')}>真实反馈</a>
-        <a href="/#price" onClick={go('welcome', 'price')}>价格</a>
-        <a href="/#faq" onClick={go('welcome', 'faq')}>常见问题</a>
-        <a href="/about" className={page === 'about' ? 'on' : ''} onClick={go('about')}>关于我们</a>
-        <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={dark ? '切换到日间模式' : '切换到夜间模式'} title={dark ? '日间模式' : '夜间模式'}>
-          {dark ? (
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
-          ) : (
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
-          )}
-        </button>
-        {onClose ? (
-          page === 'about' ? (
-            <a href="/" className="ww-switch" onClick={go('welcome')}>问卦介绍</a>
-          ) : (
-            <a href="/about" className="ww-switch" onClick={go('about')}>关于我们</a>
-          )
-        ) : (
-          <>
-            <button type="button" className="login" onClick={onLogin}>登录</button>
-            <button type="button" className="btn gold" onClick={onStart}>开始问卦</button>
-          </>
+    </button>
+  );
+  const nav = (
+    <header className={`sn${menu ? ' is-open' : ''}`}>
+      <div className="sn-in">
+        {onClose && (
+          <button type="button" className="sn-icon sn-back" onClick={onClose} aria-label="返回">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
         )}
-      </nav>
+        <a className="sn-brand" href="/" onClick={goClose('welcome')}>
+          <BrandMark />
+          <span>
+            <b>问卦</b>
+            <small>WENGUA LABS</small>
+          </span>
+        </a>
+        <nav className="sn-links" aria-label="网页导航">
+          {SECTIONS.map(([id, label]) => (
+            <a key={id} href={`/#${id}`} onClick={goClose('welcome', id)}>
+              {label}
+            </a>
+          ))}
+          <a href="/about" className={page === 'about' ? 'on' : ''} onClick={goClose('about')}>
+            关于我们
+          </a>
+        </nav>
+        <div className="sn-act">
+          {themeBtn}
+          {!onClose && !signedIn && (
+            <button type="button" className="sn-login" onClick={onLogin}>
+              登录
+            </button>
+          )}
+          <button type="button" className="sn-go" onClick={start}>
+            {signedIn ? '进入问卦' : '开始问卦'}
+          </button>
+          <button type="button" className="sn-icon sn-menu" aria-expanded={menu} aria-label={menu ? '收起菜单' : '菜单'} onClick={() => setMenu((m) => !m)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
+          </button>
+        </div>
+      </div>
+      {menu && (
+        <nav className="sn-drop" aria-label="网页导航">
+          {SECTIONS.map(([id, label]) => (
+            <a key={id} href={`/#${id}`} onClick={goClose('welcome', id)}>
+              {label}
+              <i aria-hidden="true">›</i>
+            </a>
+          ))}
+          <a href="/about" onClick={goClose('about')}>
+            关于我们
+            <i aria-hidden="true">›</i>
+          </a>
+          {!onClose && !signedIn && (
+            <button
+              type="button"
+              onClick={() => {
+                setMenu(false);
+                onLogin();
+              }}
+            >
+              登录
+              <i aria-hidden="true">›</i>
+            </button>
+          )}
+        </nav>
+      )}
     </header>
   );
 
   const foot = (
-    <footer className="gfoot">
-      <span>© 2026 Wengua Labs LLC</span>
-      <span>
-        <a href="/about" onClick={go('about')}>关于我们</a>　·　<a href={COMPANY}>公司介绍</a>　·　<a href={PRIVACY}>隐私政策</a>　·　<a href={SUPPORT}>帮助</a>　·　<a href={MAIL}>support@wengualabs.com</a>
-      </span>
+    <footer className="sf">
+      <div className="wrap sf-in">
+        <div className="sf-co">
+          <p className="sf-brand">
+            <BrandMark />
+            <b>Wengua Labs</b>
+          </p>
+          <p>易学 · 术数。第一款产品是梅花易数「问卦」，附《玉匣记》黄历择日；大六壬、奇门、紫微等门类陆续推出。</p>
+          <p>
+            <a href={MAIL}>support@wengualabs.com</a>
+          </p>
+        </div>
+        <nav className="sf-links" aria-label="页脚">
+          <div>
+            <b>问卦</b>
+            <a href="/#method" onClick={go('welcome', 'method')}>我们的方法</a>
+            <a href="/#reading" onClick={go('welcome', 'reading')}>一次问卦</a>
+            <a href="/#price" onClick={go('welcome', 'price')}>价格</a>
+            <a href="/#faq" onClick={go('welcome', 'faq')}>常见问题</a>
+          </div>
+          <div>
+            <b>公司</b>
+            <a href="/about" onClick={go('about')}>关于我们</a>
+            <a href={COMPANY}>公司介绍</a>
+            <a href={PRIVACY}>隐私政策</a>
+            <a href={SUPPORT}>帮助</a>
+          </div>
+        </nav>
+      </div>
+      <p className="wrap sf-legal">© 2026 Wengua Labs LLC · 依传统易学所作的解读，供参考，不是对未来的保证。</p>
     </footer>
   );
 
@@ -678,165 +790,145 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate, onClose 
       {!onClose && <AppBar />}
       {page === 'welcome' ? (
         <>
-          <section className="hero">
+          {nav}
+          {/* 首屏（2026-12-03 用户：官网首页就是介绍我们公司，点「开始问卦」再去起卦）。 */}
+          <section className="sh-hero">
             <GoldDust />
             <InkHills />
-            {nav}
-            <div className="main wrap">
-              <div>
-                <p className="kicker">梅花易数 · 体用断法</p>
+            <div className="wrap sh-hero-in">
+              <div className="sh-hero-copy">
+                <p className="sh-eyebrow">WENGUA LABS · 易学 × 人工智能</p>
                 <h1>
-                  一事一占，
+                  <span>把千年易学，</span>
                   <br />
-                  断有所本。
+                  <span>写成可以核对的断语。</span>
                 </h1>
-                <p className="lead">选一件具体的事起卦，读为这一盘写定的断语：成与不成、过程如何、应在哪几天。</p>
-                <AskPicker onAsk={onAsk} />
-                <p className="free">用 Apple、Google 或邮箱登录后即可起卦；新注册送 3 天会员。</p>
-              </div>
-              <div className="card-stage">
-              <BaguaRing className="bagua-ring" />
-              <div className="card-jian" aria-label="卦笺实例">
-                <div className="xiang">
-                  <small>求职录用 · {sample.castingLabel}起卦 · {sample.monthBranch}月</small>
-                  <h3>这次面试能通过吗？</h3>
-                  <div className="trio">
-                    <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small></div>
-                    <div><Gua l="110101" />{sample.names[1]}<small>互卦 · 经过</small></div>
-                    <div><Gua l="011000" />{sample.names[2]}<small>变卦 · 结果</small></div>
-                  </div>
+                <p className="sh-lead">我们校理二十余部易学古籍，训练专门的易学模型，按事、按卦、按月令写定每一篇断语，再逐篇人工审定。你问一件事，读到的是有出处、有应期、对错公开的解读。</p>
+                <div className="sh-ctas">
+                  <button type="button" className="btn gold" onClick={onStart}>
+                    {signedIn ? '进入问卦 →' : '开始问卦 →'}
+                  </button>
+                  <a className="btn line" href="/#method" onClick={go('welcome', 'method')}>
+                    看我们怎么做
+                  </a>
                 </div>
-                <div className="jie">
-                  <p className="tiny">简断（实例，取自本馆断语）</p>
-                  <p className="brief">{sample.brief}</p>
-                  <div className="rows">
-                    <div><b>过程</b>{sample.process}</div>
-                    {sample.timing.map((t) => (
-                      <div key={t.event}><b>应期</b><span>{t.dates}前后，{t.event}　<span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span></span></div>
-                    ))}
-                  </div>
-                </div>
+                <p className="sh-free">每天一卦免费 · 新注册送 3 天会员 · Apple、Google 或邮箱登录</p>
               </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="ww-band today-band" id="today">
-            <div className="wrap">
-              <TodayAlmanac onStart={onStart} />
-            </div>
-          </section>
-
-          <section className="ww-band why-band" id="why">
-            <div className="wrap">
-              <p className="kicker">为什么选问卦</p>
-              <h2 className="sec">同样是起一卦，断语差在哪里</h2>
-              <p className="sec-lead">市面上的起卦 App 多是一卦给一段通用解释；通用 AI 是你问一句、它临场编一段；网上真人测算全凭测算师个人经验。问卦把古籍的断法落到每一种情形上，提前写好、逐篇审过，对错公开，还在一直变准。</p>
-              <div className="why-stats">
-                <div><b>20+</b><span>部易学古籍，人工校理为训练数据</span></div>
-                <div><b>4,608</b><span>篇断语，每一问按卦、动爻、月令分写</span></div>
-                <div><b>到日</b><span>应期从起卦日推算，写明哪天、何事、吉凶</span></div>
-                <div><b>{'≈'}85%</b><span>网上公开卦例中断对的比例，错的也公开</span></div>
-              </div>
-              <div className="vs-wrap">
-                <table className="vs">
-                  <thead>
-                    <tr><th scope="col"></th><th scope="col">常见起卦 App</th><th scope="col">通用 AI 聊天</th><th scope="col">网上真人测算</th><th scope="col" className="us">问卦</th></tr>
-                  </thead>
-                  <tbody>
-                    {VS_ROWS.map(([k, ...v]) => (
-                      <tr key={k}><th scope="row">{k}</th><td data-k="常见起卦 App">{v[0]}</td><td data-k="通用 AI 聊天">{v[1]}</td><td data-k="网上真人测算">{v[2]}</td><td className="us" data-k="问卦">{v[3]}</td></tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="vs-note">「常见起卦 App」「通用 AI 聊天」「网上真人测算」指的是这几类产品的常见做法，不针对某一家。</p>
-              <div className="grow">
-                <div className="grow-head">
-                  <p className="kicker">越断越准</p>
-                  <h3>卦例一直在收，模型一直在练</h3>
-                  <p>断语上线不是终点。我们一直在网上和身边收集真实卦例，定期更新卦例库，追踪断语的准确率；新收的卦例再回到训练数据里，继续完善模型。</p>
-                </div>
-                <ol className="grow-steps">
-                  <li><small>一</small><b>收集卦例</b><span>从论坛、博客和身边的求测者收集卦例，起卦时间与后来的结果都要齐全</span></li>
-                  <li><small>二</small><b>对照追踪</b><span>每一例都和本馆断语逐一对照，记下对错与原因，准确率定期更新、公开</span></li>
-                  <li><small>三</small><b>继续训练</b><span>新卦例回到训练数据，继续训练、微调模型，断错的地方逐条修正</span></li>
-                </ol>
-              </div>
-            </div>
-          </section>
-
-          <section className="ww-band alt" id="proof">
-            <div className="wrap">
-              <p className="kicker">真实反馈</p>
-              <h2 className="sec">网上公开卦例，逐一对照</h2>
-              <p className="sec-lead">我们从论坛和博客收集了一批梅花易数卦例，每一例都能验算出本卦、动爻与月令，也都有当事人自述的结果。把同一盘交给本馆断语，对与错一并公开。卦例还在一直收集，准确率定期更新。</p>
-              <ProofCases onMore={go('about', 'online')} />
-            </div>
-          </section>
-
-          <section className="ww-band" id="reading">
-            <div className="wrap">
-              <p className="kicker">你会读到什么</p>
-              <h2 className="sec">一次完整的问卦，长这样</h2>
-              <div className="story">
-                <div className="story-step"><i>1</i><div><b>你的处境</b><p>假设你 {sample.castingLabel} 下午刚面完一家公司，正在等通知，心里放不下。</p></div></div>
-                <div className="story-step"><i>2</i><div><b>选事、起卦</b><p>在问卦里选「这次面试能通过吗？」，按起卦时刻得 <em>{sample.names[0]}</em>，九五动；互卦 {sample.names[1]}，变卦 {sample.names[2]}；当时是{sample.monthBranch}月。</p></div></div>
-                <div className="story-step"><i>3</i><div><b>读断语</b><p>先看一句话的简断，再看详断：为什么这么断、过程会怎样、该怎么准备、哪天有消息。</p></div></div>
-              </div>
-              <div className="read-demo">
-                <div className="rd-main">
-                  <p className="rd-label">简断 · 一句话结论</p>
-                  <p className="rd-short">{sample.short}</p>
-                  <p className="rd-label">详断 · 全文</p>
-                  {sample.paragraphs.map((x, i) => (
-                    <div key={i} className="rd-part">
-                      <span className="rd-note">{READING_PARTS[i] ?? '收束'}</span>
-                      <p className="rd-para">{x}</p>
+              <div className="sh-hero-shot">
+                <BaguaRing className="bagua-ring" />
+                <div className="card-jian" aria-label="卦笺实例">
+                  <div className="xiang">
+                    <small>求职录用 · {sample.castingLabel}起卦 · {sample.monthBranch}月</small>
+                    <h3>这次面试能通过吗？</h3>
+                    <div className="trio">
+                      <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small></div>
+                      <div><Gua l="110101" />{sample.names[1]}<small>互卦 · 经过</small></div>
+                      <div><Gua l="011000" />{sample.names[2]}<small>变卦 · 结果</small></div>
                     </div>
-                  ))}
-                </div>
-                <div className="rd-side">
-                  <div className="rd-box">
-                    <p className="rd-label">应期 · 哪天有消息</p>
-                    {sample.timing.map((t) => (
-                      <div key={t.event} className="rd-date">
-                        <div className="rd-date-head">
-                          <b>{t.dates}前后</b>
-                          <span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span>
-                        </div>
-                        <span>{t.event}</span>
-                      </div>
-                    ))}
-                    <p className="rd-note-line">从起卦那天往后推，取与本卦相应的日子。日期跟着起卦日走，日后翻看不会变。</p>
                   </div>
-                  <div className="rd-box">
-                    <p className="rd-label">判断依据 · 给想深究的人</p>
-                    <p className="rd-basis">{sample.judgment}</p>
-                  </div>
-                  <div className="rd-box rd-cta">
-                    <p>同一卦换到别的月份、别的事，断语就不一样。</p>
-                    <button type="button" className="btn gold" onClick={() => onAsk('career.interview.interview-pass')}>我也问一卦 →</button>
+                  <div className="jie">
+                    <p className="tiny">简断（实例，取自本馆断语）</p>
+                    <p className="brief">{sample.brief}</p>
+                    <div className="rows">
+                      {sample.timing.map((t) => (
+                        <div key={t.event}><b>应期</b><span>{t.dates}前后，{t.event}　<span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span></span></div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+            <div className="wrap">
+              <div className="sh-stats">
+                <div><b>20+</b><span>部易学古籍，人工校理</span></div>
+                <div><b>4,608</b><span>篇断语，每一问逐情形写定</span></div>
+                <div><b>{'≈'}85%</b><span>公开卦例断对，错的也公开</span></div>
+                <div><b>到日</b><span>应期换算成具体日子</span></div>
+              </div>
+            </div>
           </section>
 
-          <section className="ww-band alt" id="how">
+          <section className="sh-sec" id="method">
             <div className="wrap">
-              <p className="kicker">断语的来历</p>
-              <h2 className="sec">自研易学模型撰写，逐篇审定后收录</h2>
-              <div className="origin">
-                <div><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对、整理，制成训练数据。原文不改，订正注明出处。</p></div>
-                <div><h3>训练模型</h3><p>在开源大模型基础上训练、微调，专用于梅花易数的体用断法，不是通用聊天 AI。</p></div>
-                <div><h3>两道审定</h3><p>每篇先经 AI 校验取象、体用、旺衰、应期与引文，再经人工逐篇审读，有一处不合即退回重写。</p></div>
+              <p className="kicker">我们的方法</p>
+              <h2 className="sec">把古籍断法，做到每一种情形</h2>
+              <p className="sec-lead">好的断语向来靠师承与经验，难得，也难核对。Wengua Labs 做的，是把这份功夫变成一套能检查、能复核、会越来越准的方法。</p>
+              <div className="sh-pillars">
+                <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文不改，订正注明出处，整理成训练数据。</p></article>
+                <article><small>02</small><h3>自研易学模型</h3><p>在开源大模型上专门训练、微调，只做梅花易数的体用断法，不是通用聊天 AI。</p></article>
+                <article><small>03</small><h3>逐情形写定</h3><p>每一问按六十四卦、六爻、十二月令分成 4,608 种情形，一篇一篇写好，起卦时不临场生成。</p></article>
+                <article><small>04</small><h3>两道审定</h3><p>AI 逐项校验取象、体用、旺衰、应期与引文；再由人工逐篇审读，有一处不合即退回重写。</p></article>
+              </div>
+              <div className="sh-loop">
+                <p className="sh-loop-head"><b>越断越准</b>断语上线不是终点</p>
+                <ol>
+                  <li><b>收集卦例</b><span>论坛、博客与身边的求测者，起卦时间与后来的结果都要齐全</span></li>
+                  <li><b>对照追踪</b><span>每一例与本馆断语逐一对照，对错与原因定期公开</span></li>
+                  <li><b>继续训练</b><span>新卦例回到训练数据，断错的地方逐条修正</span></li>
+                </ol>
               </div>
               <a className="text-link" href="/about" onClick={go('about')}>成稿过程与古籍卦例回测 →</a>
             </div>
           </section>
 
-          <section className="ww-band price" id="price">
+          <section className="sh-sec alt" id="reading">
+            <div className="wrap">
+              <p className="kicker">你会读到什么</p>
+              <h2 className="sec">一次完整的问卦，长这样</h2>
+              <p className="sec-lead">假设你 {sample.castingLabel} 下午刚面完一家公司，在等通知。在问卦里选「这次面试能通过吗？」，按起卦时刻得 {sample.names[0]}，九五动，当时是{sample.monthBranch}月。</p>
+              <div className="sh-demo">
+                <article className="sh-read">
+                  <p className="sh-label">简断 · 一句话结论</p>
+                  <p className="sh-short">{sample.brief}</p>
+                  <p className="sh-label">详断 · 全文</p>
+                  <ReadingParts paragraphs={sample.paragraphs} />
+                </article>
+                <aside className="sh-side">
+                  <div className="sh-box">
+                    <p className="sh-label">应期 · 哪天有消息</p>
+                    {sample.timing.map((t) => (
+                      <div key={t.event} className="sh-date">
+                        <b>{t.dates}前后</b>
+                        <span>{t.event}</span>
+                        <span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span>
+                      </div>
+                    ))}
+                    <p className="sh-note">从起卦那天往后推算。日期跟着起卦日走，日后翻看不会变。</p>
+                  </div>
+                  <div className="sh-box">
+                    <p className="sh-label">判断依据 · 可以逐条核对</p>
+                    <p className="sh-basis">{sample.judgment}</p>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <section className="sh-sec" id="why">
+            <div className="wrap">
+              <p className="kicker">为什么选问卦</p>
+              <h2 className="sec">同样起一卦，差在哪里</h2>
+              <p className="sec-lead">常见的起卦 App 一卦一段通用解释；通用 AI 是你问一句、它临场编一段；网上真人测算全凭个人经验。问卦把断法落到每一种情形上，提前写好、逐篇审过，对错公开。</p>
+              <Compare />
+            </div>
+          </section>
+
+          <section className="sh-sec alt" id="proof">
+            <div className="wrap">
+              <p className="kicker">公开对照</p>
+              <h2 className="sec">网上公开卦例，逐一对照</h2>
+              <p className="sec-lead">每一例都能验算出本卦、动爻与月令，也都有当事人自述的结果。把同一盘交给本馆断语，对与错一并公开。</p>
+              <ProofCases onMore={go('about', 'online')} />
+            </div>
+          </section>
+
+          <section className="sh-sec" id="today">
+            <div className="wrap">
+              <TodayAlmanac onStart={onStart} />
+            </div>
+          </section>
+
+          <section className="sh-sec alt sh-price" id="price">
             <div className="wrap">
               <p className="kicker">价格</p>
               <h2 className="sec">免费起卦，按需解锁</h2>
@@ -846,22 +938,33 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate, onClose 
                 <div className="ww-plan hl"><h3>年度会员</h3><p className="p">$69.99<small> / 年</small></p><ul><li>每天五卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>折合每月 $5.83，省六成</li><li>复盘以前的卦，不计次数</li></ul></div>
                 <div className="ww-plan"><h3>单次</h3><p className="p">$1.99<small> / 篇</small></p><ul><li>解锁一篇断语全文</li><li>5 次香火包 $7.99</li><li>折合每次 $1.59，不过期</li><li>不用订阅</li></ul></div>
               </div>
-              {onClose ? <p className="price-note">在「我的 · 会员」里开通或购买；同一账号登录网页，也能读全文。</p> : <p className="price-note">目前在 iPhone 的问卦 App 里购买；同一账号登录网页，也能读全文。网页付款即将开通。</p>}
+              {onClose ? <p className="price-note">在「我的 · 会员」里开通或购买；同一账号登录网页，也能读全文。</p> : <p className="price-note">在 iPhone 的问卦 App 或网页上购买；同一账号两边通用。</p>}
             </div>
           </section>
 
-          <section className="ww-band alt faq-band" id="faq">
+          <section className="sh-sec faq-band" id="faq">
             <div className="wrap">
               <p className="kicker">常见问题</p>
               <h2 className="sec">问之前，你可能想知道</h2>
               <Faq />
             </div>
           </section>
+
+          <section className="sh-end">
+            <div className="wrap">
+              <BrandMark />
+              <h2>心有所问，就问一卦。</h2>
+              <p>每天一卦免费；新注册送 3 天会员，不用绑卡。</p>
+              <button type="button" className="btn gold" onClick={onStart}>
+                {signedIn ? '进入问卦 →' : '开始问卦 →'}
+              </button>
+            </div>
+          </section>
         </>
       ) : (
         <>
+          {nav}
           <section className="about-hero">
-            {nav}
             <div className="main wrap">
               <div>
                 <p className="kicker">关于问卦</p>
