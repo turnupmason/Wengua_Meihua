@@ -11,9 +11,13 @@
     "currentReadback": "山风蛊已写72篇，按篇从作者源读回标题、简断、正文、取期，修订处再读。"
   },
   "independentReview": {
-    "status": "pending",
+    "status": "ai-independent-selected-read-complete",
     "reviewerIsHuman": false,
-    "scope": "逐篇作者读回与机器排盘已另记。独立全文复核待定。"
+    "scope": "已刊各篇的逐篇指纹有效，本次修订由独立读者另行回读。",
+    "sourceSha256": "f934a4a5aa6a7aa32741b363fb3240d52ce67119609b45814d9d96efc05ebc42",
+    "editor": "/root/ordinary_reader",
+    "wholeArticlesRead": 12,
+    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-018.json"
   },
   "sourceEvidence": [
     {
@@ -167,6 +171,25 @@
         "18/6/丑"
       ],
       "finding": "核清同一对土既为体所制又生中兑。春冬中震取木日只论过程；秋及四土月兑克取金日，夏难处分散不单取日。"
+    },
+    {
+      "id": "hex-018-reader-feedback-f934a4a5aa",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "18/6/寅",
+        "18/6/卯",
+        "18/6/辰",
+        "18/6/巳",
+        "18/6/午",
+        "18/6/未",
+        "18/6/申",
+        "18/6/酉",
+        "18/6/戌",
+        "18/6/亥",
+        "18/6/子",
+        "18/6/丑"
+      ],
+      "finding": "重读原稿与已通过项目的同卦文章，删去就近重复的结论、顺序和生硬转述，按普通读者回评再修。"
     }
   ],
   "lineReviews": [
@@ -341,8 +364,8 @@
       "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-11-21T20:34:07.650Z",
-  "sourceSha256": "0ae91eb420646209ae66794fd4365fdb637608d696543e9fd98a75bd4218cf41",
+  "reviewedAt": "2026-12-03T22:06:11.847Z",
+  "sourceSha256": "f934a4a5aa6a7aa32741b363fb3240d52ce67119609b45814d9d96efc05ebc42",
   "checks": {
     "scope": "山风蛊已写72篇",
     "chartComparisons": 1944,
@@ -352,5 +375,900 @@
       480,
       540
     ]
-  }
+  },
+  "revisionReadbackHistory": [],
+  "revisionReadback": {
+    "scope": "依用户反馈回修正文语序、解释和独立起笔，参照已通过的问项同卦断语。",
+    "wholeArticlesRead": 12,
+    "sourceSha256": "f934a4a5aa6a7aa32741b363fb3240d52ce67119609b45814d9d96efc05ebc42",
+    "previousSourceSha256": "0ae91eb420646209ae66794fd4365fdb637608d696543e9fd98a75bd4218cf41",
+    "articleReviews": [
+      {
+        "key": "18/6/寅",
+        "articleSha256": "8b559d803eeedd87ff74fb71ecdbd16d4c40e2eff7bc109ea31c0e4f58ebe832",
+        "oldArticleSha256": "e1ddc64bac2d4bc4dc6f532b965ee5800e875b85945562f72d349e5f1e4720e3",
+        "finding": "保留春木有力的两个方向，说明同在中途得到震木照应又受兑克；删去考生已有本领及兴趣的断言。"
+      },
+      {
+        "key": "18/6/卯",
+        "articleSha256": "d8b576ffb2cc5eade8ba08d789387bf40335680734ef2f67dfa355f39dc85a33",
+        "oldArticleSha256": "ddc095c9b5748d14bcc1c74abc09c1ccd9ed2f7f793ec40e3420714bda56103d",
+        "finding": "从象传称许落笔，分清木制土的可办与震木给的照应，末段只根据相助和克制各自分量定难。"
+      },
+      {
+        "key": "18/6/辰",
+        "articleSha256": "ab5c9e891ae0b9a84c74164f6238b2d277a619fba357f366286e55f93923d8fa",
+        "oldArticleSha256": "a1e9ccdb3598ac44441dc5902e1b00cb90deb3f88e3182b65e42d5540c72ae50",
+        "finding": "用两土与巽、兑两种关系建立理由；保留旺土生金和原木制土，申酉日只参中间受阻。"
+      },
+      {
+        "key": "18/6/巳",
+        "articleSha256": "9b536dffa0396d5f8fa461daf8ca8b33a77e39e6412ff4d2f119a5632ea19070",
+        "oldArticleSha256": "6a9c4bb426690ef5f8849d30a221d41b9012cfd041d802d58ab08351be3711ee",
+        "finding": "原稿把学过、能施展写成事实，回到夏金虽弱却有土生；把三处难各自说明，维持无单独日期。"
+      },
+      {
+        "key": "18/6/午",
+        "articleSha256": "1c8f5d9e8fd46bf7eb44b3d8d9d00148d7ef780f50ad301889f8491aeecfd328",
+        "oldArticleSha256": "b70fe8373ccbe8a7d7151dd007e7c6f80c081ae955e28bac9e5bb2f7ff9f92d9",
+        "finding": "分开时令旺火和卦中实见之火，照实审两相土生金；用程颐说自守各有其因替换直接称许考生志向。"
+      },
+      {
+        "key": "18/6/未",
+        "articleSha256": "4cd781531db87285d70c56364eed37edcbdfc3b211ae528dca6943fa65a59d4e",
+        "oldArticleSha256": "1e0d51011dff9214660c006fbd61abeda19349446fb70e120d4d6b5140dc0e9b",
+        "finding": "删出能够掌握哪些事的判断；说明未月同木力弱不能抵旺土养出的金，申酉日不连带推首尾。"
+      },
+      {
+        "key": "18/6/申",
+        "articleSha256": "608947f73405e937870dbd00e0a15c9026478ea13a910656e2db67a0c0517f58",
+        "oldArticleSha256": "e5cb7e1c2b196ecd582e46e0c14de044adc22f2e244cd2a6996f9f256ab2a516",
+        "finding": "按秋令王相和兑受两土生解释中段最重，删去考生已有学问的推断，保留中段阻力参日。"
+      },
+      {
+        "key": "18/6/酉",
+        "articleSha256": "6daa00f9d1cbda447ca43356423891ece1b3ca207e63eccc5b9e4e6f46ff92bd",
+        "oldArticleSha256": "80605012d0452e11e729d244f434ceb45d44f4e87562e989833d3fed670c3b79",
+        "finding": "从志可则与成败分开起笔，说明秋兑直接克木而两弱木同气有限，去掉具体学业履历和重复期栏。"
+      },
+      {
+        "key": "18/6/戌",
+        "articleSha256": "465508d2310d2de36fe18e55f99b082fbcd592cfb9a1ff18e4e3176e9c934fe6",
+        "oldArticleSha256": "8a448e8a0c33e91297948d701e211a8697c1cc6127eacd7d76ffaf2a75969798",
+        "finding": "变成升不借名字下判，仍看土旺木弱；将前后自己出力与中途另外受兑克区分开。"
+      },
+      {
+        "key": "18/6/亥",
+        "articleSha256": "f83643e2d914aed8f46d4f32e19a2fc00c64139cf9865d38b988d556729e3a2d",
+        "oldArticleSha256": "f466f09d3d10d64a8469ee0931b73ba772f4dddf75ca8362dad89e82341815ba",
+        "finding": "冬木有气与受水来生分开；中间震有实际同气条件，兑退气受两土生而仍能克木，期栏写回中段助。"
+      },
+      {
+        "key": "18/6/子",
+        "articleSha256": "a3045154816e906084a47850594fdb1daf43516cd17eafd5fa2221dd86178c8d",
+        "oldArticleSha256": "146deb77603089178d7709f7ac806771b99bb0b4c53f9dae546ac0f91d14899e",
+        "finding": "一个中段有助力也有阻力，删先定考生已有把握的句子。木日只关注是否得到接应。"
+      },
+      {
+        "key": "18/6/丑",
+        "articleSha256": "b1a6192c3e7aad5c48e29081122893087a68f004f6e28ec8b94c86d5813ee3fe",
+        "oldArticleSha256": "4d7a4daf6500b5b88f22f706ef2bd690765acda167e63b9c7511f21ee177ce54",
+        "finding": "对先后两处土与中段兑来克分层，去掉考生具体想法和名次；申酉只参过程中受阻。"
+      }
+    ],
+    "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-018.json"
+  },
+  "legacyStyleReadbacks": [
+    {
+      "primaryId": 18,
+      "movingLine": 6,
+      "previousSourceSha256": "0ae91eb420646209ae66794fd4365fdb637608d696543e9fd98a75bd4218cf41",
+      "editor": "Codex",
+      "wholeArticlesRead": 12,
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 6,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "5cdc5e9ca04119f6fa0e24972c3038cc427d3edd",
+        "sourcePath": "sources/editorial/exam/monthly/hex-018.json",
+        "sourceSha256": "0ae91eb420646209ae66794fd4365fdb637608d696543e9fd98a75bd4218cf41",
+        "articleReviews": [
+          {
+            "key": "18/6/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "e1ddc64bac2d4bc4dc6f532b965ee5800e875b85945562f72d349e5f1e4720e3",
+            "retain": "巽震旺，艮坤死，首末可制；中下兑囚，仍各得两土生，盘无火制。",
+            "problem": "你自己的根基并不弱",
+            "otherOriginalQuote": "能够使原来已有的本领彼此相合、一起发挥",
+            "revision": "题、简断、正文反复许诺两头能做好；把两卦同木写成多项本领彼此合作，听来费解。",
+            "readerFinding": "题、简断、正文反复许诺两头能做好；把两卦同木写成多项本领彼此合作，听来费解。",
+            "sourceFinding": "春巽与震同旺；寅卯日仅参中段相和。王注释不累于位，孔释其志可法，都未肯定学生在意哪些学问。",
+            "timingToPreserve": "取用互上震寅、卯日，只参中段同气。",
+            "originalTiming": [
+              [
+                "equal",
+                "use_mutual",
+                "用互震木与旺巽相合，过程有实在的同气之助",
+                "寅、卯日参这份照应，兑得两土相生的中段限制仍须兼看。",
+                "旺震用互比和旺巽，按寅、卯日参过程。"
+              ]
+            ]
+          },
+          {
+            "key": "18/6/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "ddc095c9b5748d14bcc1c74abc09c1ccd9ed2f7f793ec40e3420714bda56103d",
+            "retain": "巽震旺，艮坤死，首末可制；中下兑囚，仍各得两土生，盘无火制。",
+            "problem": "能够守住真心认定并有所积累的学问",
+            "otherOriginalQuote": "若只看你有没有可用的本领，答案其实很清楚",
+            "revision": "开头用小象设问本可成立，随即替读者证明学问和用心，末段又重复首尾易制。",
+            "readerFinding": "开头用小象设问本可成立，随即替读者证明学问和用心，末段又重复首尾易制。",
+            "sourceFinding": "小象肯定上九之志；旺木可制死土与两土能生中兑是两个直接关系。卯的期栏也有「能发挥」，仅保留过程同气。",
+            "timingToPreserve": "取用互上震寅、卯日，只参中段同气。",
+            "originalTiming": [
+              [
+                "equal",
+                "use_mutual",
+                "旺震与旺巽比和，中段本有能发挥的好处",
+                "寅、卯日看同木相合，所参在过程，不能作合格通知之期。",
+                "旺震用互比和旺巽，按寅、卯日参过程。"
+              ]
+            ]
+          },
+          {
+            "key": "18/6/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "a1e9ccdb3598ac44441dc5902e1b00cb90deb3f88e3182b65e42d5540c72ae50",
+            "retain": "巽震囚，艮坤旺，首末难制；兑相又得两旺土生，中段约束有力。",
+            "problem": "你有自己愿意认真学下去的东西",
+            "otherOriginalQuote": "起步就须耗用不多的本领",
+            "revision": "从愿意学什么讲到“本领不多”，两次评价素未谋面的考生；结末又绕回已有的力量。",
+            "readerFinding": "从愿意学什么讲到“本领不多”，两次评价素未谋面的考生；结末又绕回已有的力量。",
+            "sourceFinding": "土月的不足是囚木制旺土费力与中兑受生；不能由此推出本领大小。这里的出力是体克用，不是木生他卦。",
+            "timingToPreserve": "取体互下兑申、酉日，只参中段受克。",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "中兑得初艮、末坤两旺土相生，克制辰月弱巽",
+                "申、酉日参中段压力，前后制土也须凭自己的力量。",
+                "相兑体互克囚巽，参申、酉日。"
+              ]
+            ]
+          },
+          {
+            "key": "18/6/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "6a9c4bb426690ef5f8849d30a221d41b9012cfd041d802d58ab08351be3711ee",
+            "retain": "巽震休，艮坤相难制；中下兑死，受两相土生，克木不可只说轻。",
+            "problem": "你原来有自己的坚持",
+            "otherOriginalQuote": "自己已经能发挥的部分仍有价值",
+            "revision": "这两处框定考生态度、表现。收尾“手里所余”还把分段关系讲成一笔可分摊的存量。",
+            "readerFinding": "这两处框定考生态度、表现。收尾“手里所余”还把分段关系讲成一笔可分摊的存量。",
+            "sourceFinding": "夏火只是月令；盘无火，不能减少兑克。两相土受巽制并各生兑，初中末均费力，正式复审仍不列日。",
+            "timingToPreserve": "此月无独立日期，保留三段分有难处的说明。",
+            "originalTiming": "初艮与末坤皆有气，制土费力；中兑得两土生，压力分在前中后，本月不另推单一日期。"
+          },
+          {
+            "key": "18/6/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "b70fe8373ccbe8a7d7151dd007e7c6f80c081ae955e28bac9e5bb2f7ff9f92d9",
+            "retain": "巽震休，艮坤相难制；中下兑死，受两相土生，克木不可只说轻。",
+            "problem": "这两句话用来肯定你的志向是贴切的",
+            "otherOriginalQuote": "开头费力，中间受制，末后又要去掌握有分量的事",
+            "revision": "“志可则”被移给考生。后二段均重复首尾所须承担，可从夏月为什么不单取一个环节进入。",
+            "readerFinding": "“志可则”被移给考生。后二段均重复首尾所须承担，可从夏月为什么不单取一个环节进入。",
+            "sourceFinding": "认可的是上九不累于位之志。此月原木休，首尾制相土、中兑虽死有生，受力分散而无专日。",
+            "timingToPreserve": "此月无独立日期，保留三段分有难处的说明。",
+            "originalTiming": "两端制土皆不易，中段兑受艮坤相生；几处所需同时存在，未单取某一日作应。"
+          },
+          {
+            "key": "18/6/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "1e0d51011dff9214660c006fbd61abeda19349446fb70e120d4d6b5140dc0e9b",
+            "retain": "巽震囚，艮坤旺，首末难制；兑相又得两旺土生，中段约束有力。",
+            "problem": "这里称许的是你肯在所学上用心",
+            "otherOriginalQuote": "两者落在同一个力薄的人身上",
+            "revision": "“肯用心”与“力薄的人”一褒一贬，都不是读者告诉我们的事实。前三段讲过首尾重，中兑受生，结尾又全讲一次。",
+            "readerFinding": "“肯用心”与“力薄的人”一褒一贬，都不是读者告诉我们的事实。前三段讲过首尾重，中兑受生，结尾又全讲一次。",
+            "sourceFinding": "原木囚与互震同弱；原木制两土和中兑克木方向相反，前者不能当作木被两土克。",
+            "timingToPreserve": "取体互下兑申、酉日，只参中段受克。",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "中兑有气，前后的旺艮、旺坤都能生金，兑克弱巽较重",
+                "申、酉日参过程之克，首尾弱木制旺土也都有负担。",
+                "相兑体互克囚巽，参申、酉日。"
+              ]
+            ]
+          },
+          {
+            "key": "18/6/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "e5cb7e1c2b196ecd582e46e0c14de044adc22f2e244cd2a6996f9f256ab2a516",
+            "retain": "巽震死，首末艮坤休，原巽制休土仍费力；中下兑旺又受土生，中阻重。",
+            "problem": "这是原有的所学能够相接的地方",
+            "otherOriginalQuote": "你有值得坚持的东西",
+            "revision": "“所学能够相接”不知何物与何物相接；尾段又从升名回头把三个位置重数。",
+            "readerFinding": "“所学能够相接”不知何物与何物相接；尾段又从升名回头把三个位置重数。",
+            "sourceFinding": "秋季最鲜明之处是中兑当令，受两土生，旺金克死木；兑金日只参中阻，不由升字断成绩。",
+            "timingToPreserve": "取体互下兑申、酉日，只参中段受克。",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "秋兑得艮、坤两土之生，旺金制弱巽，中段最重",
+                "申、酉日参中间所承压力，震木同气而薄。",
+                "旺兑体互克死巽，参申、酉日观过程阻力。"
+              ]
+            ]
+          },
+          {
+            "key": "18/6/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "80605012d0452e11e729d244f434ceb45d44f4e87562e989833d3fed670c3b79",
+            "retain": "巽震死，首末艮坤休，原巽制休土仍费力；中下兑旺又受土生，中阻重。",
+            "problem": "也有已经掌握的部分",
+            "otherOriginalQuote": "手里已有的那一份可以照实用出来",
+            "revision": "简断和尾段都在安慰读者已有把握，中段与尾段又各说一次两土生金、有根的约束。",
+            "readerFinding": "简断和尾段都在安慰读者已有把握，中段与尾段又各说一次两土生金、有根的约束。",
+            "sourceFinding": "中震与原巽同死，相和只薄。爻辞没有“骄矜”的裁断，也不能据此推出个人的投入或操守。",
+            "timingToPreserve": "取体互下兑申、酉日，只参中段受克。",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "当令兑金得前后两土之助，无火节制，克死巽有力",
+                "申、酉日参过程中最实在的约束。",
+                "旺兑体互克死巽，参申、酉日观过程阻力。"
+              ]
+            ]
+          },
+          {
+            "key": "18/6/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "8a448e8a0c33e91297948d701e211a8697c1cc6127eacd7d76ffaf2a75969798",
+            "retain": "巽震囚，艮坤旺，首末难制；兑相又得两旺土生，中段约束有力。",
+            "problem": "已有本领中有相合的部分",
+            "otherOriginalQuote": "这场里你的长处是已有可以珍视的本领",
+            "revision": "“能让你维持自己的尺度”把同气绕成品格；第一句又先为“无心争取”辩护，读者没说过这件事。",
+            "readerFinding": "“能让你维持自己的尺度”把同气绕成品格；第一句又先为“无心争取”辩护，读者没说过这件事。",
+            "sourceFinding": "应分巽制旺土和土生中兑，不把生兑算为原木接受生扶。王注不累于位，只说上九。",
+            "timingToPreserve": "取体互下兑申、酉日，只参中段受克。",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "两旺土扶中兑，金有气而制囚巽，过程承压实在",
+                "申、酉日参兑金中克，两端旺土不另外当成来生木的帮助。",
+                "相兑体互克囚巽，参申、酉日。"
+              ]
+            ]
+          },
+          {
+            "key": "18/6/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "f466f09d3d10d64a8469ee0931b73ba772f4dddf75ca8362dad89e82341815ba",
+            "retain": "巽震相，能制首末囚土；兑休，仍受两土生而克巽。冬水为时令，盘无水生木。",
+            "problem": "亥月你有应考的底子",
+            "otherOriginalQuote": "中间也得过照应",
+            "revision": "从「有底子」说到「得过」成了事后回忆；正文起头和第三段末都复说首尾掌握得住。",
+            "readerFinding": "从「有底子」说到「得过」成了事后回忆；正文起头和第三段末都复说首尾掌握得住。",
+            "sourceFinding": "冬相木与相震同气，不等于现实获得帮助。取日理由亦写「本领相应」，应把本领改回中段相和，保寅卯。",
+            "timingToPreserve": "取用互上震寅、卯日，只参中段同气。",
+            "originalTiming": [
+              [
+                "equal",
+                "use_mutual",
+                "用互震木与有力的巽相合，进行中得助",
+                "取寅、卯日参中段本领相应之时，不能据此定合格之期。",
+                "相震用互与相巽比和，取寅、卯日。"
+              ]
+            ]
+          },
+          {
+            "key": "18/6/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "146deb77603089178d7709f7ac806771b99bb0b4c53f9dae546ac0f91d14899e",
+            "retain": "巽震相，能制首末囚土；兑休，仍受两土生而克巽。冬水为时令，盘无水生木。",
+            "problem": "这个感觉在卦里是找得到来由的",
+            "otherOriginalQuote": "自然会觉得比独自应付轻松一些",
+            "revision": "直接揣测读者自信和轻松；三段轮番解释两端能掌握、中间有助，再问一遍为什么不合格。",
+            "readerFinding": "直接揣测读者自信和轻松；三段轮番解释两端能掌握、中间有助，再问一遍为什么不合格。",
+            "sourceFinding": "木得冬令相，无盘水生木；中兑休但受两土生。即使没有自信或外援的真实材料，也不影响五候的原判。",
+            "timingToPreserve": "取用互上震寅、卯日，只参中段同气。",
+            "originalTiming": [
+              [
+                "equal",
+                "use_mutual",
+                "中段震木比和，巽震皆有力",
+                "寅、卯木日参过程相助，所得仍限于中段。",
+                "相震用互与相巽比和，取寅、卯日。"
+              ]
+            ]
+          },
+          {
+            "key": "18/6/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "4d7a4daf6500b5b88f22f706ef2bd690765acda167e63b9c7511f21ee177ce54",
+            "retain": "巽震囚，艮坤旺，首末难制；兑相又得两旺土生，中段约束有力。",
+            "problem": "到收尾时你还得靠自己拿主意",
+            "otherOriginalQuote": "你自己觉得难以负担的地方",
+            "revision": "先虚设个人要作决定，继而主观揣测“觉得”，最后又借经义判断本人肯下工夫。",
+            "readerFinding": "先虚设个人要作决定，继而主观揣测“觉得”，最后又借经义判断本人肯下工夫。",
+            "sourceFinding": "丑月弱木首末制旺土难、中兑受两土生；“不事王侯”讲处事之外，不宜扩成占者在高位之外或临场如何决策。",
+            "timingToPreserve": "取体互下兑申、酉日，只参中段受克。",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "体互兑金得当旺两土所生，中段制木有力",
+                "申、酉日参中段所受约束，首尾难制与过程助薄并存。",
+                "相兑体互克囚巽，参申、酉日。"
+              ]
+            ]
+          }
+        ],
+        "existingIndependentCoverage": {
+          "path": "sources/editorial/exam/reviews-monthly/hex-018.json",
+          "sourceSha256": "0ae91eb420646209ae66794fd4365fdb637608d696543e9fd98a75bd4218cf41",
+          "receiptSha256": "2ddc90f4a8cba7f77d1ba57e0d10e0c5c29edfcabfc0af07393973eda9656479",
+          "authorReadback": {
+            "movingLine": 6,
+            "wholeArticlesRead": 12,
+            "months": [
+              "寅",
+              "卯",
+              "辰",
+              "巳",
+              "午",
+              "未",
+              "申",
+              "酉",
+              "戌",
+              "亥",
+              "子",
+              "丑"
+            ],
+            "scope": "十二月各从作者源读回短断、四段长断、取期，移除五季旧断中具体题目或行为的假定。",
+            "status": "author-readback-complete"
+          },
+          "independentWholeArticleReview": {
+            "status": "pending",
+            "reviewerIsHuman": false,
+            "scope": "逐篇作者读回与机器排盘已另记。独立全文复核待定。"
+          },
+          "publishedIndependentReceipt": "指定提交无 sources/editorial/exam/second-reviews-monthly/hex-018.json。五候规则 review-v2 另存，不充独立出版签。",
+          "userIndividuallyAccepted": false
+        },
+        "classicalNotes": {
+          "经象": "「不事王侯，高尚其事」是上九爻辞；「志可则也」出小象。无直接成败辞，不能据此断无心应试、已有本领或考生品格。",
+          "王": "最处事上而不累于位。",
+          "孔": "爻疏说不复以世事为心、不系累于职位，自尊高慕尚其清虚之事。象疏说志清虚高尚，可法则。",
+          "程": "蛊终无系应、处事之外。自高尚的几种情形有得失小大之殊，小象可法特指进退合道、用舍随时。不能把凡退者一概赞为善。",
+          "朱": "刚阳居上，在事之外，故为此象，占与戒皆在其中；此条未把“戒”具体断为读者取消考试。"
+        },
+        "notes": [
+          "静下巽；上艮变上坤，末地风升。二至四为下兑体互、三至五为上震用互，中为雷泽归妹。原巽制初艮和末坤，两土各可生中兑。中兑克原巽，上震同气。不能再用原巽制土连环削兑，卦中无火制兑，无水生巽。",
+          "五候全难，四篇木日参中和，六篇金日参中阻，两篇无单日。规则依据《占卦诀》792。688论体与克体的旺衰；144《观梅占》是巽助离而克体有力，类比本卦两土助兑，古例里并非两土生兑。",
+          "横读十二篇，八篇以上先后列开头与收尾能否料理，再转中途限制；还经常把“有相合”解释成几种本领协同，又把小象变成本人确实肯学。题、简断、正文各自重复相同解释。",
+          "样本文类取自指定十二问项，十二份均有该爻十二个月。每问选读一份同爻完整刊本，轮用十二月以比较不同切口。问项获准不代表例文每条经用户逐篇签可，其他问项的具体事由、强弱及日期不可移入考试。"
+        ],
+        "approvedTopicExamples": [
+          {
+            "topic": "interview-pass",
+            "path": "sources/editorial/interview-pass/monthly/hex-018.json",
+            "sourceSha256": "f607ddb927f004a9e71390370b57759408f70301b0a65eafc4674c161d1365f0",
+            "availableLineArticles": 12,
+            "key": "18/6/寅",
+            "articleSha256": "3da54fd9ce455806f42742688aa97067dc71d65aa7b8d0dc230cbf012c2a0481",
+            "title": "有能力承事，也要守住所择的原则",
+            "firstSentence": "本轮面试不能通过",
+            "readerComparison": "从志节怎样与岗位责任分别理解出发，木日专参过程；只有现实存在的岗位责任才可举例。"
+          },
+          {
+            "topic": "job-change",
+            "path": "sources/editorial/job-change/monthly/hex-018.json",
+            "sourceSha256": "9f584bc1978f31973252d73daee93f2559c2b9703eec7713d0650287c1c87152",
+            "availableLineArticles": 12,
+            "key": "18/6/卯",
+            "articleSha256": "526ab8a190fc2565825452cf803419505ebe313977ab0d24cff348a39330120d",
+            "title": "志可则也，按自己定的标准取舍",
+            "firstSentence": "这一回不换为好，此局你自己正旺，开头与收尾都在你手里，可中段被两土撑着的一克作数，生体之卦又一处也没有，新工作这件事落不下来",
+            "readerComparison": "直接问应当按什么标准取舍，孔疏按爻与象分别引；岗位名头或职责不能移入考试。"
+          },
+          {
+            "topic": "promotion-pay",
+            "path": "sources/editorial/promotion-pay/monthly/hex-018.json",
+            "sourceSha256": "656bc78c596ff7d040881888ec56d44865e53d3fdc8278a317cdb7fde7bde772",
+            "availableLineArticles": 12,
+            "key": "18/6/辰",
+            "articleSha256": "940811982fca58d02e52f70471c8134c51f1e3e692f2284f30c67958de2242fd",
+            "title": "首尾旺土难制，所志仍须自有其本",
+            "firstSentence": "首尾旺土都难制，中段又有较实金克，这次升不了，当前承担宜与力量相称",
+            "readerComparison": "升名与得升、志向与职级，各自分开；考试篇也可辨爻义与成否，无须照搬职责。"
+          },
+          {
+            "topic": "workplace-stability",
+            "path": "sources/editorial/workplace-stability/monthly/hex-018.json",
+            "sourceSha256": "c4b6b93d72546e73f92fe202f132ef210b3c92a292872c835759a32900ba8f23",
+            "availableLineArticles": 12,
+            "key": "18/6/巳",
+            "articleSha256": "a540261846f8a2ec6a20d12eca41b0eb48e6f5de0d909cf53593a6e942eb887f",
+            "title": "多出来的任务占了时间，主要职责还会不会照原分工做",
+            "firstSentence": "手里各种事仍在加，原本由你把关的工作如果一再被往后挪、相应权限也在减少，岗位风险大",
+            "readerComparison": "以现实条件句提出读者关心的问题；不该移用主管或授权，更不应把排盘术语串作正文。"
+          },
+          {
+            "topic": "relationship-establishment",
+            "path": "sources/editorial/relationship-establishment/monthly/hex-018.json",
+            "sourceSha256": "f5e96c52cacf1c5e263aee55f2e535edb9df012224db801e0d867ea2bdaab399",
+            "availableLineArticles": 12,
+            "key": "18/6/午",
+            "articleSha256": "367a21e2414cd8812c543d1fb97f34c285d37d0f23340e448660d7364ae048ea",
+            "title": "心思在远处，眼前没顾上",
+            "firstSentence": "这段来往这一回还定不下来",
+            "readerComparison": "志趣与眼前日常的区分易懂，但将心思在远处说成实际状态不能用于考试。"
+          },
+          {
+            "topic": "relationship-reconciliation",
+            "path": "sources/editorial/relationship-reconciliation/monthly/hex-018.json",
+            "sourceSha256": "0bcfb3d744611f57e951eab9d89a3cca91b7150a75b1245f2e7274d570b59013",
+            "availableLineArticles": 12,
+            "key": "18/6/未",
+            "articleSha256": "c45013dcc6dbd6e9d9b3a5a7b26263dca3379b53c745e5f6dd71969d61f26fec",
+            "title": "柔以时升，未月时未至",
+            "firstSentence": "这一回回不到一起，未月首尾与中段都压着你",
+            "readerComparison": "用升彖讲“得时”，先交代变卦只取象；不转移婚姻占的取法或反复强调时未至。"
+          },
+          {
+            "topic": "new-relationship-opportunity",
+            "path": "sources/editorial/new-relationship-opportunity/monthly/hex-018.json",
+            "sourceSha256": "4601f3f564922a053f51e9c8bb42b0ee65c942b5c5df060f96a97acdc439db0f",
+            "availableLineArticles": 12,
+            "key": "18/6/申",
+            "articleSha256": "69b72dba42b1f053af2e38f1c1150440d112323087fedf3e958044bf4fa4c0e6",
+            "title": "独洁其身，体死受克",
+            "firstSentence": "秋金最盛而木绝，上九这一盘近期开始不了新感情，在本爻五气中，申月压得最沉",
+            "readerComparison": "程传区分知止自保与独洁其身，宜按出处分说。不能写考生需要退避或自认能力不济。"
+          },
+          {
+            "topic": "confession-decision",
+            "path": "sources/editorial/confession-decision/monthly/hex-018.json",
+            "sourceSha256": "19268d6bdcb828ef012a0d0090867ac02a9c10dca17be6c1d3ae164b6dcef39c",
+            "availableLineArticles": 12,
+            "key": "18/6/酉",
+            "articleSha256": "e58cf15ffe1139a6c2defe48202b1491dbc0eb258ee2dfca44d7e00b66d8ca67",
+            "title": "如果原来来往已不自在，先把自己的生活放回原位",
+            "firstSentence": "你可能明明已经很想改变一项原来的安排，却又担心对方会因而不高兴，不知怎么开口",
+            "readerComparison": "在当事人真实意向与能从经义得知之事间划清边界；不把假想心理放在考试开篇。"
+          },
+          {
+            "topic": "married-life",
+            "path": "sources/editorial/married-life/monthly/hex-018.json",
+            "sourceSha256": "f1f06e798310f27a30f9c2e45fad1f8d26b0d34d7156c1974dac5184f4f88908",
+            "availableLineArticles": 12,
+            "key": "18/6/戌",
+            "articleSha256": "86efa3c2a4ec9c64ddb84ded46d8323d92eda04ea9a41b2686228db1beed99ac",
+            "title": "两个人要先弄清现实中哪些责任办不下去，不必争论谁应承担所有困难",
+            "firstSentence": "在夫妻共同处理家事的过程中，如果现有的安排并没有给两个人带来可以长期维持的生活方式，宜先考虑是不是还有其他做法能解决真正需要照应的事情，而不是只要求某一边继续多付出",
+            "readerComparison": "用条件句问哪项责任办不下去，古典身份也不代今人事实。此问的金旺月不能换成考试应日。"
+          },
+          {
+            "topic": "wealth-fortune",
+            "path": "sources/editorial/wealth-fortune/monthly/hex-018.json",
+            "sourceSha256": "fb845925757786d46af5c30b396693c478bfbe416c3d1951cc333ff1925c9f6d",
+            "availableLineArticles": 12,
+            "key": "18/6/亥",
+            "articleSha256": "a37016c19f39d4d3b71fefb6292f269beed0eb846ba6a32669b4398840be262d",
+            "title": "已有能力取实在的财，自己的工作和协作都比较有条件",
+            "firstSentence": "现在有比较好的能力把原先熟悉的财事办下来，尤其前面已经有客户、自己确能办妥的工作，值得争取实际报酬",
+            "readerComparison": "财取艮坤为对象、另取数种财期，其条件分列可参考。财占“兑克浅”、既有技能及取日都不可移入考试。"
+          },
+          {
+            "topic": "lost-pet-recovery",
+            "path": "sources/editorial/lost-pet-recovery/monthly/hex-018.json",
+            "sourceSha256": "af72be886c7927f68e28600e27821307a4cc45b83bf920e88ef3ef46074aa475",
+            "availableLineArticles": 12,
+            "key": "18/6/子",
+            "articleSha256": "d0efa8ca7c169f97c9024ba5bca4d61c4b6b8144ad9e50047388207543c55925",
+            "title": "积小以高大，每日一刻",
+            "firstSentence": "难以找回，子月水旺生木，你与同类都有气，首尾两处要料理的土在囚地，你制它们不难；可中段那一处兑金得了两土之生，克你有力，盘中又没有一处生你",
+            "readerComparison": "分清冬令水气与盘中无水、木日只参过程；寻找步骤和每日一刻都不是考试推断。"
+          },
+          {
+            "topic": "missing-contact",
+            "path": "sources/editorial/missing-contact/monthly/hex-018.json",
+            "sourceSha256": "3ec4b4e7bd7aff66223b73dd3281b04def85382f54a21ca9667f7f4fc71de78f",
+            "availableLineArticles": 12,
+            "key": "18/6/丑",
+            "articleSha256": "7fb5fb31896a76c3d60db161e95d5f70e1aa08396ccb45eb40a57dc00d300744",
+            "title": "从最后可靠的事实接查，不凭身份猜去向",
+            "firstSentence": "丑月继续寻找仍较难，宜从最后可靠的事实接查，不凭过去身份替本人猜一个去向",
+            "readerComparison": "从最后可靠事实切入，明确居事外不证明隐居。其丑月无寻获日，不能覆盖考试丑月本有的金日中阻。"
+          }
+        ],
+        "evidence": [
+          {
+            "path": "sources/original/yijing64.txt",
+            "lines": [
+              778,
+              780
+            ],
+            "sha256": "cb3f5b347970a49a46ced459e34928797187fa23e86e42e0da80850b9caf38f6"
+          },
+          {
+            "path": "sources/reference/zhouyi-zhengyi-hans/03蠱.txt",
+            "lines": [
+              52,
+              53,
+              54,
+              55
+            ],
+            "sha256": "7aa811a748c1730bc2414849417c2770e5eb1e9fb4ad0f64b27049ed0482f9cd"
+          },
+          {
+            "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+            "lines": [
+              132,
+              134,
+              136
+            ],
+            "sha256": "d36a94ba505cd18c7d2b6a3d553c4fb06c15b0fd5888544e5d413e7b14efca6b"
+          },
+          {
+            "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+            "lines": [
+              160
+            ],
+            "sha256": "dbd6db4c6c90f8d4df1344a2d4c988ccafaabe200b40583093c541fa1c027649"
+          },
+          {
+            "path": "sources/original/meihua-volumes-1-3.txt",
+            "lines": [
+              144,
+              688,
+              792
+            ],
+            "sha256": "90a9b3592fa95b91cec39efe0afb6d4854a9c6f667e35436bfb10c474dc53c09"
+          }
+        ],
+        "seasonRuleSource": "sources/editorial/exam/hex-018.json",
+        "seasonRuleSourceSha256": "1d7e18bd0bad86388de423982a9d9c9b2d54a68cc729c559e8e1ab1e4ff61375",
+        "recalculationSource": {
+          "path": "sources/audit/exam-six-role/blind-facts.json",
+          "sha256": "8df58fbb35bed6a543b2afa54ad80a3ca3138c64c415098b6f7dbe841e8f4f36"
+        },
+        "formalReview": {
+          "path": "sources/editorial/exam/review-v2/hex-018.json",
+          "sha256": "d8d94f85ae2903c4518d060fbbdc986d7472710d7fdb5c4eb26baf6e7259f6bc"
+        },
+        "fiveSeasons": [
+          {
+            "branches": "寅卯",
+            "season": "spring-wood",
+            "retain": "巽震旺，艮坤死，首末可制；中下兑囚，仍各得两土生，盘无火制。",
+            "formalKey": "career.exams.exam/18/6/spring-wood",
+            "formalTiming": {
+              "changed": false,
+              "reason": "原取用互旺震比和之过程事件（寅、卯日），属过程阶段的局部帮助，难档可保留；事件仍写成用熟办法核作答是否切题，与难档相符。"
+            },
+            "nodes": [
+              [
+                "body",
+                "巽",
+                "木",
+                "旺"
+              ],
+              [
+                "use",
+                "艮",
+                "土",
+                "死"
+              ],
+              [
+                "body_mutual",
+                "兑",
+                "金",
+                "囚"
+              ],
+              [
+                "use_mutual",
+                "震",
+                "木",
+                "旺"
+              ],
+              [
+                "body_inherited",
+                "巽",
+                "木",
+                "旺"
+              ],
+              [
+                "changed_use",
+                "坤",
+                "土",
+                "死"
+              ]
+            ],
+            "stages": [
+              [
+                18,
+                "山风蛊"
+              ],
+              [
+                54,
+                "雷泽归妹"
+              ],
+              [
+                46,
+                "地风升"
+              ]
+            ]
+          },
+          {
+            "branches": "巳午",
+            "season": "summer-fire",
+            "retain": "巽震休，艮坤相难制；中下兑死，受两相土生，克木不可只说轻。",
+            "formalKey": "career.exams.exam/18/6/summer-fire",
+            "formalTiming": {
+              "changed": true,
+              "reason": "V2.1：原无期说明称「死兑轻克」，与兑得两土相生按有力论相反，改写为首尾、中段三处皆有难处；仍不列日期。"
+            },
+            "nodes": [
+              [
+                "body",
+                "巽",
+                "木",
+                "休"
+              ],
+              [
+                "use",
+                "艮",
+                "土",
+                "相"
+              ],
+              [
+                "body_mutual",
+                "兑",
+                "金",
+                "死"
+              ],
+              [
+                "use_mutual",
+                "震",
+                "木",
+                "休"
+              ],
+              [
+                "body_inherited",
+                "巽",
+                "木",
+                "休"
+              ],
+              [
+                "changed_use",
+                "坤",
+                "土",
+                "相"
+              ]
+            ],
+            "stages": [
+              [
+                18,
+                "山风蛊"
+              ],
+              [
+                54,
+                "雷泽归妹"
+              ],
+              [
+                46,
+                "地风升"
+              ]
+            ]
+          },
+          {
+            "branches": "申酉",
+            "season": "autumn-metal",
+            "retain": "巽震死，首末艮坤休，原巽制休土仍费力；中下兑旺又受土生，中阻重。",
+            "formalKey": "career.exams.exam/18/6/autumn-metal",
+            "formalTiming": {
+              "changed": false,
+              "reason": "原取法（control / body_mutual）与该处对原体的关系一致，事件与新结论相符，保留。"
+            },
+            "nodes": [
+              [
+                "body",
+                "巽",
+                "木",
+                "死"
+              ],
+              [
+                "use",
+                "艮",
+                "土",
+                "休"
+              ],
+              [
+                "body_mutual",
+                "兑",
+                "金",
+                "旺"
+              ],
+              [
+                "use_mutual",
+                "震",
+                "木",
+                "死"
+              ],
+              [
+                "body_inherited",
+                "巽",
+                "木",
+                "死"
+              ],
+              [
+                "changed_use",
+                "坤",
+                "土",
+                "休"
+              ]
+            ],
+            "stages": [
+              [
+                18,
+                "山风蛊"
+              ],
+              [
+                54,
+                "雷泽归妹"
+              ],
+              [
+                46,
+                "地风升"
+              ]
+            ]
+          },
+          {
+            "branches": "亥子",
+            "season": "winter-water",
+            "retain": "巽震相，能制首末囚土；兑休，仍受两土生而克巽。冬水为时令，盘无水生木。",
+            "formalKey": "career.exams.exam/18/6/winter-water",
+            "formalTiming": {
+              "changed": false,
+              "reason": "原取法（equal / use_mutual）与该处对原体的关系一致，事件与新结论相符，保留。"
+            },
+            "nodes": [
+              [
+                "body",
+                "巽",
+                "木",
+                "相"
+              ],
+              [
+                "use",
+                "艮",
+                "土",
+                "囚"
+              ],
+              [
+                "body_mutual",
+                "兑",
+                "金",
+                "休"
+              ],
+              [
+                "use_mutual",
+                "震",
+                "木",
+                "相"
+              ],
+              [
+                "body_inherited",
+                "巽",
+                "木",
+                "相"
+              ],
+              [
+                "changed_use",
+                "坤",
+                "土",
+                "囚"
+              ]
+            ],
+            "stages": [
+              [
+                18,
+                "山风蛊"
+              ],
+              [
+                54,
+                "雷泽归妹"
+              ],
+              [
+                46,
+                "地风升"
+              ]
+            ]
+          },
+          {
+            "branches": "辰戌丑未",
+            "season": "seasonal-earth",
+            "retain": "巽震囚，艮坤旺，首末难制；兑相又得两旺土生，中段约束有力。",
+            "formalKey": "career.exams.exam/18/6/seasonal-earth",
+            "formalTiming": {
+              "changed": false,
+              "reason": "原取法（control / body_mutual）与该处对原体的关系一致，事件与新结论相符，保留。"
+            },
+            "nodes": [
+              [
+                "body",
+                "巽",
+                "木",
+                "囚"
+              ],
+              [
+                "use",
+                "艮",
+                "土",
+                "旺"
+              ],
+              [
+                "body_mutual",
+                "兑",
+                "金",
+                "相"
+              ],
+              [
+                "use_mutual",
+                "震",
+                "木",
+                "囚"
+              ],
+              [
+                "body_inherited",
+                "巽",
+                "木",
+                "囚"
+              ],
+              [
+                "changed_use",
+                "坤",
+                "土",
+                "旺"
+              ]
+            ],
+            "stages": [
+              [
+                18,
+                "山风蛊"
+              ],
+              [
+                54,
+                "雷泽归妹"
+              ],
+              [
+                46,
+                "地风升"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }
