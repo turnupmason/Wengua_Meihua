@@ -11,11 +11,11 @@
     "currentReadback": "地山谦已写72篇，按篇从作者源读回标题、简断、正文、取期，修订处再读。"
   },
   "independentReview": {
-    "status": "ai-independent-selected-read-complete",
+    "status": "ai-independent-second-read-complete",
     "reviewerIsHuman": false,
-    "scope": "本卦所列 60 篇已由独立审稿人核读。",
-    "wholeArticlesRead": 60,
-    "sourceSha256": "4743235fddbd9c553391fd9970887c3f12937f4f2bad60902d8b6b69e99599c3"
+    "scope": "本卦所列 72 篇已由独立审稿人核读。",
+    "wholeArticlesRead": 72,
+    "sourceSha256": "10eee7b8a773027196ec2737565e527cd62e644334613c4aefa31367846a0337"
   },
   "sourceEvidence": [
     {
@@ -193,6 +193,30 @@
     {
       "path": "sources/revised/meihua-volumes-1-3.txt",
       "scope": "495、553、682、688、792、796、798、804 行，首和中克、两水旁生、体衰制水与旺衰。"
+    },
+    {
+      "path": "sources/editorial/exam/monthly/hex-015.json",
+      "scope": "固定旧刊上六十二月五候原判、互卦上震取日。"
+    },
+    {
+      "path": "sources/original/yijing64.txt",
+      "scope": "661、663 行，鸣谦、志未得及行师征邑国。"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02謙.txt",
+      "scope": "49–52 行，王孔居外无内功、可征外旁国邑，孔经利象可。"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+      "scope": "40、42、44 行，谦极居高、适可刚武自治己邑。"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "142 行，有闻得人之与，柔无位只治己邑。"
+    },
+    {
+      "path": "sources/revised/meihua-volumes-1-3.txt",
+      "scope": "495、682、688、792、796、798、804 行，旺衰、旁生、同气与有克无生。"
     }
   ],
   "findings": [
@@ -413,6 +437,25 @@
         "15/5/丑"
       ],
       "finding": "王弼说六五居尊用谦顺，可不富而用邻、所征骄逆。孔颖达训以为用，邻自来归，无须先以财物周济；爻疏说征骄逆而不滥罚，小象限定征不服。程颐说居尊的谦德得人心，不能专尚谦柔，文德谦让所不能服者才用征。朱熹说以柔居尊而谦，随从已众，有未服者则利征，具此德方应占。经注不作考生实际所学及实有邻助证据。修掉四土日期虚称发挥本领，原判、卦体、取日期类别不变。"
+    },
+    {
+      "id": "hex-015-line-6-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "15/6/寅",
+        "15/6/卯",
+        "15/6/辰",
+        "15/6/巳",
+        "15/6/午",
+        "15/6/未",
+        "15/6/申",
+        "15/6/酉",
+        "15/6/戌",
+        "15/6/亥",
+        "15/6/子",
+        "15/6/丑"
+      ],
+      "finding": "王弼说居外不与内政，有名而志功未得；孔颖达说内功尚未遂、外旁国邑仍可征，并辨经利、象可。程颐说谦极反居高，所以欲谦不遂而鸣；太柔不能失刚，宜用刚武治己之私邑。朱熹以谦极有闻、人所相与，为可用兵之象；因阴柔无位，只够治己邑，释象以才力不足而志未得。古注各见其所志，不作实际能力、心情或已经发生的考试表现。日期说明、专业说明与正文同步去掉实力和既有本领，原判原日期保持。"
     }
   ],
   "lineReviews": [
@@ -460,7 +503,7 @@
       "movingLine": 6,
       "text": "鸣谦，利用行师，征邑国。",
       "image": "“鸣谦”，志未得也；“可用行师”，征邑国也。",
-      "reading": "小象以志未得释鸣谦，王弼、孔颖达从上六处外解释有谦名而功志未遂，程颐以征邑国为自治其私。所能守住的范围与整场能否通过分别衡量。",
+      "reading": "春原艮、初坤、末艮皆死，两处薄和；中下坎休受艮制而生旺震。夏诸土相、首末实和，囚水可制也生休震，震无金制仍实克。秋诸土休、相坎令艮制水费，死震得有气水生仍克。冬诸土囚、中坎旺、中震相并受旺水生，制水费而木克实。四土诸土旺、初末实和，死坎受制轻亦生囚震，使之仍有实克。十二难且一律取中间上震寅卯日，只参中克，不从土或水另取日期。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -587,8 +630,8 @@
       "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-12-03T20:47:39.503Z",
-  "sourceSha256": "4743235fddbd9c553391fd9970887c3f12937f4f2bad60902d8b6b69e99599c3",
+  "reviewedAt": "2026-12-03T21:07:17.971Z",
+  "sourceSha256": "10eee7b8a773027196ec2737565e527cd62e644334613c4aefa31367846a0337",
   "checks": {
     "scope": "地山谦已写72篇",
     "chartComparisons": 1944,
@@ -678,70 +721,70 @@
     }
   ],
   "revisionReadback": {
-    "scope": "地山谦六五十二个月，较早稿复查及全文改写。",
+    "scope": "地山谦上六十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "4743235fddbd9c553391fd9970887c3f12937f4f2bad60902d8b6b69e99599c3",
-    "previousSourceSha256": "3741574222d8a62a3aaf8211675fc33b4f6ef62de5737034859338022aa41008",
+    "sourceSha256": "10eee7b8a773027196ec2737565e527cd62e644334613c4aefa31367846a0337",
+    "previousSourceSha256": "4743235fddbd9c553391fd9970887c3f12937f4f2bad60902d8b6b69e99599c3",
     "articleReviews": [
       {
-        "key": "15/5/寅",
-        "articleSha256": "3fec321b4ea3b153b6f3ef6d24c0fd42febb769b9d4b725f253c0999a2c6feca",
-        "finding": "寅春土薄和，旺震得两休坎生而克艮，日期在中上震；王孔说得众、征骄逆非凭财。"
+        "key": "15/6/寅",
+        "articleSha256": "9a81d3e385691066bd94228591246ff3fdb68ccb2a5a42cffc3d4c3f4a2ae583",
+        "finding": "寅初末薄和，中旺震得唯一休坎生，艮制水费；孔释内志未得而可征外旁。"
       },
       {
-        "key": "15/5/卯",
-        "articleSha256": "2151c3a44e125d5736ea9d1bfe36aa08ce5a5cf0e11670d25c076e9f89fc1710",
-        "finding": "卯从孔疏明古辞征伐不滥，双坎受艮制且各生中震，中段克与末段耗归其本位。"
+        "key": "15/6/卯",
+        "articleSha256": "f164513880290d4962d20d4504976bb016ac3325276fe156d641f809ad285620",
+        "finding": "卯孔经利、象可，内功未遂仍可在外；程志为谦极反居高，卦中旺震实克另论。"
       },
       {
-        "key": "15/5/辰",
-        "articleSha256": "0208b88ef965fa9d80be7c7f904f1816bafb57941c097c0895f6edd5aad1762e",
-        "finding": "辰上坤取四土日，旺艮制两弱坎费轻，震得两坎生仍克；朱称有其德才应爻占。"
+        "key": "15/6/辰",
+        "articleSha256": "43c0b483ae33ba6dc0da3fb7a013e25bebd838cfa4a4a7734723580f6852e724",
+        "finding": "辰旺土首尾能实和，囚木得死水生、无金制故仍实克，末不直接生原艮。"
       },
       {
-        "key": "15/5/巳",
-        "articleSha256": "71c4b1b1821a890338d312796dad58aa42c4fc917082ec544297cf5816e0513b",
-        "finding": "巳火旺为令、卦中无火生艮；两囚坎可生休震，程传说文德谦让未能使之服才用征。"
+        "key": "15/6/巳",
+        "articleSha256": "0c40b11aedc8b2ad48b5ca2cb79e9d7f070a96643854a41d94493ce552a0d0e0",
+        "finding": "巳月令火旺不作卦上有火；坎囚弱易制、震休仍得水生，中震日不变。"
       },
       {
-        "key": "15/5/午",
-        "articleSha256": "cba90e87c3a6d373478d7b4099935b589526a0f98659dfff2f9ea832addf8885",
-        "finding": "午互下坎有两层关系，受艮制也生上震，末上坎另生震；孔疏以用其邻、征不服。"
+        "key": "15/6/午",
+        "articleSha256": "1f9f36e6f8b0e242f988ea3a814d1225b2791bb1be8b515494758f93407a2577",
+        "finding": "午先从程私邑与欲谦未得入手，夏艮相、制囚坎费轻，水养木实克为中途。"
       },
       {
-        "key": "15/5/未",
-        "articleSha256": "9017d2c72c9a75b977fc2cc92a367c1ed7d74807f09d631c6e5d69573fa2f690",
-        "finding": "未初坤、原艮皆旺，取四土日只参相和，末坎由旺艮制而非相生，朱说明谦众和征未服。"
+        "key": "15/6/未",
+        "articleSha256": "f292e3404b813878b820b6a2154084beb7e2da5ba5146d95854a7751ce19f2b5",
+        "finding": "未艮旺不等于考生已有本领，前后相和实、中木仍实际受坎生，朱谓柔无位只治己邑。"
       },
       {
-        "key": "15/5/申",
-        "articleSha256": "52eeeeecdb1124424bd2283a116061dcc87fffc1d06cc853086fdbb65700f096",
-        "finding": "申秋艮弱而两坎有气，土制水费，死震得两水生仍克，寅卯日取中上震。"
+        "key": "15/6/申",
+        "articleSha256": "f74c77420e884bc620386bbe55c84d51c77da704ef41e581e331dcbaa0f7af7f",
+        "finding": "申中水有气使艮制坎费，同时养退势之震；原艮首尾只得薄同土，寅卯只看克。"
       },
       {
-        "key": "15/5/酉",
-        "articleSha256": "3f52d967d95148cc07d1376a2ac3237e606fe03787861d94297658e50c0a8036",
-        "finding": "酉从震本弱而得相水生讲来克之力，秋令无金在卦中制震，两坎所及方向清楚。"
+        "key": "15/6/酉",
+        "articleSha256": "335ed35489ea4f0f91130a5a1a31297c9fa74108c28df8720bd05b5a92846c26",
+        "finding": "酉朱释谦名得人相与又限己邑，孔释外旁国邑；秋水生木而由艮所制，各分施受。"
       },
       {
-        "key": "15/5/戌",
-        "articleSha256": "df43cbcf2e64295e3ad3f3660738279604d568a0cd034ecb92ec3aafe64cdd55",
-        "finding": "戌初上坤化末上坎，首相和、尾艮制水；四土日只初相和，中震所受两水之生保留。"
+        "key": "15/6/戌",
+        "articleSha256": "a85953c4973f0c8aff58dff8ca994b9fe124fa32e649d25702fbd92dd0f568a5",
+        "finding": "戌旺土初末实和但只取中震日，中弱坎受制也能养中震使实克，盘无火金助。"
       },
       {
-        "key": "15/5/亥",
-        "articleSha256": "44c7b7939e7dc643755d9004cb1dc31dfb2459bbed44bb5c91d45a2efb304230",
-        "finding": "亥两旺坎分别生中相震，原艮弱而制两水费重，寅卯日只参中克。"
+        "key": "15/6/亥",
+        "articleSha256": "281e3d76ffb85631a5cc4f82c87f0cddb137c369790258d2e9a9fd518c15ff61",
+        "finding": "亥中坎是一处，旺水既受艮制又生中震，木本相、实际一水生，初末土囚薄和。"
       },
       {
-        "key": "15/5/子",
-        "articleSha256": "23c82e66d6ab9077db72469770e2e4d1d82240db5d408d99e1e0ca53cbc90fc7",
-        "finding": "子末旺坎属艮所制，原艮囚、中木有气得旺水生，朱说人有其德可应古辞。"
+        "key": "15/6/子",
+        "articleSha256": "d8f301a614ba0f78d2d19db6e64ef0e15eae9cd6439301ac5a3693500d9e5dcf",
+        "finding": "子末上艮新现与下艮同土，旺水养相震使中克实，寅卯日非末同气。"
       },
       {
-        "key": "15/5/丑",
-        "articleSha256": "0dc05e5faeddc475558718413806abc6a69c04002b3757457f893811f36b02ec",
-        "finding": "丑原坤四土日落首段，旺艮末能制死坎，中震受两坎生仍克，无火生艮，不评已有本领。"
+        "key": "15/6/丑",
+        "articleSha256": "13fed9c8cb7120e47455bfd3e1bb2bc95c55c36b8cc604c4ace3757c8112afd8",
+        "finding": "丑中坎死易制而养囚震能克，旺土初末只照应各段，孔征外旁与程朱治私邑异解。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-015.json"
@@ -1036,6 +1079,75 @@
           "key": "15/4/丑",
           "articleSha256": "9a103b60d3449dc2ee1ff796a14afe391a6debf7b9602afa11d88ee800ddc376",
           "finding": "丑艮有旺气只是能减轻压力，非成绩保证，孔动合于理与王承五谦三分别说。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-015.json"
+    },
+    {
+      "scope": "地山谦六五十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "4743235fddbd9c553391fd9970887c3f12937f4f2bad60902d8b6b69e99599c3",
+      "previousSourceSha256": "3741574222d8a62a3aaf8211675fc33b4f6ef62de5737034859338022aa41008",
+      "articleReviews": [
+        {
+          "key": "15/5/寅",
+          "articleSha256": "3fec321b4ea3b153b6f3ef6d24c0fd42febb769b9d4b725f253c0999a2c6feca",
+          "finding": "寅春土薄和，旺震得两休坎生而克艮，日期在中上震；王孔说得众、征骄逆非凭财。"
+        },
+        {
+          "key": "15/5/卯",
+          "articleSha256": "2151c3a44e125d5736ea9d1bfe36aa08ce5a5cf0e11670d25c076e9f89fc1710",
+          "finding": "卯从孔疏明古辞征伐不滥，双坎受艮制且各生中震，中段克与末段耗归其本位。"
+        },
+        {
+          "key": "15/5/辰",
+          "articleSha256": "0208b88ef965fa9d80be7c7f904f1816bafb57941c097c0895f6edd5aad1762e",
+          "finding": "辰上坤取四土日，旺艮制两弱坎费轻，震得两坎生仍克；朱称有其德才应爻占。"
+        },
+        {
+          "key": "15/5/巳",
+          "articleSha256": "71c4b1b1821a890338d312796dad58aa42c4fc917082ec544297cf5816e0513b",
+          "finding": "巳火旺为令、卦中无火生艮；两囚坎可生休震，程传说文德谦让未能使之服才用征。"
+        },
+        {
+          "key": "15/5/午",
+          "articleSha256": "cba90e87c3a6d373478d7b4099935b589526a0f98659dfff2f9ea832addf8885",
+          "finding": "午互下坎有两层关系，受艮制也生上震，末上坎另生震；孔疏以用其邻、征不服。"
+        },
+        {
+          "key": "15/5/未",
+          "articleSha256": "9017d2c72c9a75b977fc2cc92a367c1ed7d74807f09d631c6e5d69573fa2f690",
+          "finding": "未初坤、原艮皆旺，取四土日只参相和，末坎由旺艮制而非相生，朱说明谦众和征未服。"
+        },
+        {
+          "key": "15/5/申",
+          "articleSha256": "52eeeeecdb1124424bd2283a116061dcc87fffc1d06cc853086fdbb65700f096",
+          "finding": "申秋艮弱而两坎有气，土制水费，死震得两水生仍克，寅卯日取中上震。"
+        },
+        {
+          "key": "15/5/酉",
+          "articleSha256": "3f52d967d95148cc07d1376a2ac3237e606fe03787861d94297658e50c0a8036",
+          "finding": "酉从震本弱而得相水生讲来克之力，秋令无金在卦中制震，两坎所及方向清楚。"
+        },
+        {
+          "key": "15/5/戌",
+          "articleSha256": "df43cbcf2e64295e3ad3f3660738279604d568a0cd034ecb92ec3aafe64cdd55",
+          "finding": "戌初上坤化末上坎，首相和、尾艮制水；四土日只初相和，中震所受两水之生保留。"
+        },
+        {
+          "key": "15/5/亥",
+          "articleSha256": "44c7b7939e7dc643755d9004cb1dc31dfb2459bbed44bb5c91d45a2efb304230",
+          "finding": "亥两旺坎分别生中相震，原艮弱而制两水费重，寅卯日只参中克。"
+        },
+        {
+          "key": "15/5/子",
+          "articleSha256": "23c82e66d6ab9077db72469770e2e4d1d82240db5d408d99e1e0ca53cbc90fc7",
+          "finding": "子末旺坎属艮所制，原艮囚、中木有气得旺水生，朱说人有其德可应古辞。"
+        },
+        {
+          "key": "15/5/丑",
+          "articleSha256": "0dc05e5faeddc475558718413806abc6a69c04002b3757457f893811f36b02ec",
+          "finding": "丑原坤四土日落首段，旺艮末能制死坎，中震受两坎生仍克，无火生艮，不评已有本领。"
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-015.json"
@@ -2709,6 +2821,359 @@
             "lines": [
               38,
               40
+            ]
+          },
+          {
+            "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+            "sha256": "dbd6db4c6c90f8d4df1344a2d4c988ccafaabe200b40583093c541fa1c027649",
+            "lines": [
+              142
+            ]
+          }
+        ],
+        "seasonRuleSource": "sources/editorial/exam/hex-015.json",
+        "seasonRuleSourceSha256": "290cc4780eee14b0fd9de408aa667dcb182ee5687a0cef242cdb1aff3ee32521"
+      }
+    },
+    {
+      "primaryId": 15,
+      "movingLine": 6,
+      "previousSourceSha256": "4743235fddbd9c553391fd9970887c3f12937f4f2bad60902d8b6b69e99599c3",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "15/6/寅",
+          "articleSha256": "77589ccbcd8b34a272849951e678f06f8071bf487c343d03e75a2776942f9936",
+          "finding": "旧称末变后原有本领能安稳使用、平日根基可凭，卦只见弱艮同弱坤、弱上艮薄和。"
+        },
+        {
+          "key": "15/6/卯",
+          "articleSha256": "10a376ae44427de51eba4dfefb6c6c8e52df2bd9fd13efc5c4cf8169db988b92",
+          "finding": "旧‘守得住的是平日已稳妥掌握的一部分’，又称有心弥补，考验能力与动机俱无此证。"
+        },
+        {
+          "key": "15/6/辰",
+          "articleSha256": "15e8970ed5386e9b5d7e5ffd49e95da91dec1ba8b89278eed31798a3cce644cc",
+          "finding": "旧‘真正学会的东西在这两头能派上用场’，专业说明仍写原有根基；改同土有力相和。"
+        },
+        {
+          "key": "15/6/巳",
+          "articleSha256": "a74ebb335c135be8bdcdad7696dba0865c198f629ddb9255217ba432f78755a6",
+          "finding": "旧以准备有根基、末后有发挥余地读土旺，又以夏火养土如在卦上真生，拆成时令与实际。"
+        },
+        {
+          "key": "15/6/午",
+          "articleSha256": "2a16dc1490a86781da75969960a1c52845d61f52782c7c66d555834cc84cbdba",
+          "finding": "旧以志未得推考生真的有本领可发挥并该承担之事，改经义所志与卦里克艮的力量。"
+        },
+        {
+          "key": "15/6/未",
+          "articleSha256": "1c5e4751c573c176304b076499ebce21b26f09cb64294b824936bb56fca412ff",
+          "finding": "旧称‘水弱你能管住可见确有力量’，日期称旺土能保根基；改旺艮制弱水、中震受水生仍克。"
+        },
+        {
+          "key": "15/6/申",
+          "articleSha256": "07383d548b4b3fd7911f3af282509ba18a292fa5b941fbaae3713d6f7d2fc71f",
+          "finding": "旧假定末段原有所长仍可继续用、原本可由你做主，改秋土首尾薄和、制相水耗实。"
+        },
+        {
+          "key": "15/6/酉",
+          "articleSha256": "62e4c2dfd29c0babb3dcff270ba68772b618a241deb799f6644b081711517d3b",
+          "finding": "旧‘原有的本领到这里还能用得出来’，取日混有水耗与木克，改取上震只看受克。"
+        },
+        {
+          "key": "15/6/戌",
+          "articleSha256": "648a3979f1a1d2f979c6e10db5f80c61bd99c6d37a04cef450707edff79e2a52",
+          "finding": "旧‘自己本领够实，遇到吃力的也担得住’，日期也写保住自身实力，改合末上艮的实处。"
+        },
+        {
+          "key": "15/6/亥",
+          "articleSha256": "815e20e980a66e24a4cafb63f43991573b11264c49aa87268cea4d2e54066c5d",
+          "finding": "旧‘震本已得冬水滋养，旁边的坎又给一份’，混时令木相与实际一处坎生，加上臆测本领。"
+        },
+        {
+          "key": "15/6/子",
+          "articleSha256": "b821c949572cbc5119f43a67aca914019a7983e1904ddefe2f54d7205d06e606",
+          "finding": "旧‘只用志未得便说考试过不了’，日期写旺水与得生木都牵制，改制水和木克各自方向。"
+        },
+        {
+          "key": "15/6/丑",
+          "articleSha256": "a439109dc8fdd584ba9daf35fe6e044de76347613d34c30ebbe76f61d8c52dc9",
+          "finding": "旧‘确实做得好的地方’先有既成表现，改初坤、末上艮同土旺；古注外旁国邑与私邑分开。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 6,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "4e9f6407569d8cd77aaa63eee8247d8f85b3a3a1",
+        "sourcePath": "sources/editorial/exam/monthly/hex-015.json",
+        "sourceSha256": "4743235fddbd9c553391fd9970887c3f12937f4f2bad60902d8b6b69e99599c3",
+        "articleReviews": [
+          {
+            "key": "15/6/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "77589ccbcd8b34a272849951e678f06f8071bf487c343d03e75a2776942f9936",
+            "retain": "春土死，初坤与末上艮皆薄和；中震旺，互下坎休，弱艮制水亦须费力。",
+            "problem": "「这一变的好处是原有的本领还能安稳使用」",
+            "revision": "末上艮与原下艮在春令俱弱，只能薄和；删已掌握本领及知道不足、愿作为的心理。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "旺木在过程中约束弱土",
+                "寅、卯日可参受制的一段。",
+                "旺震用互克死艮，按寅、卯日看过程。"
+              ]
+            ]
+          },
+          {
+            "key": "15/6/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "10a376ae44427de51eba4dfefb6c6c8e52df2bd9fd13efc5c4cf8169db988b92",
+            "retain": "春土死，初坤与末上艮皆薄和；中震旺，互下坎休，弱艮制水亦须费力。",
+            "problem": "「守得住的主要是平日已稳妥掌握的一部分」",
+            "revision": "初坤末艮各与原艮薄和，中间旺震有水养；孔疏的志是外位而欲在内立功，不能代入考生有心弥补。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "春土缺力，卯木又有水生，中途压力重",
+                "随互卦震木取寅、卯日。",
+                "旺震用互克死艮，按寅、卯日看过程。"
+              ]
+            ]
+          },
+          {
+            "key": "15/6/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "15e8970ed5386e9b5d7e5ffd49e95da91dec1ba8b89278eed31798a3cce644cc",
+            "retain": "四土当令，原艮、初坤及末上艮旺而比和；坎死易制，震囚得水生、无金制而能实克。",
+            "problem": "「所以真正学会的东西在这两头确实能派上用场。」",
+            "revision": "初末土旺可以相照，中受坎生的囚震仍有实克。程说刚武自治其私，不能推出谁学会什么。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "旺土能承担，过程中的震木仍有坎水滋养",
+                "寅、卯日参中段受制。",
+                "囚震用互得坎水生，克旺艮，取寅、卯日看中段受阻。"
+              ]
+            ]
+          },
+          {
+            "key": "15/6/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "a74ebb335c135be8bdcdad7696dba0865c198f629ddb9255217ba432f78755a6",
+            "retain": "夏土相，初末同土能照应；中震休得囚坎生、无金制，木仍实克，艮制弱水较省力。",
+            "problem": "「原先的准备既有根基，到最后也还有发挥的余地」",
+            "revision": "夏火是时令，原艮及初坤末艮为相；无盘内火生土。撤去既有准备、有诚意等判断。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "中途的震木已经退气，仍有流水相养",
+                "寅、卯日参受制之应。",
+                "休震用互得囚坎生，克相艮，取寅、卯日看中段受阻。"
+              ]
+            ]
+          },
+          {
+            "key": "15/6/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "2a16dc1490a86781da75969960a1c52845d61f52782c7c66d555834cc84cbdba",
+            "retain": "夏土相，初末同土能照应；中震休得囚坎生、无金制，木仍实克，艮制弱水较省力。",
+            "problem": "「开头应付眼前的事有本来的积累可凭。」",
+            "revision": "午月土相，首末同气；退木仍受水生。程的谦极居高、谦志未遂与王孔不与内政而功未就要分署。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "土有力而中途仍遇水生之木",
+                "寅、卯日参看那段约束。",
+                "休震用互得囚坎生，克相艮，取寅、卯日看中段受阻。"
+              ]
+            ]
+          },
+          {
+            "key": "15/6/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "1c5e4751c573c176304b076499ebce21b26f09cb64294b824936bb56fca412ff",
+            "retain": "四土当令，原艮、初坤及末上艮旺而比和；坎死易制，震囚得水生、无金制而能实克。",
+            "problem": "「你知道哪处尚欠，也肯为此付出」",
+            "revision": "删知情、意愿和发挥保证；timing 的「旺土能保根基」宜落在两端土旺，日期仍只指中段。王不据名声传播远近定功。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "旺土能保根基，中途之木仍有水生",
+                "取寅、卯日参互震的制约。",
+                "囚震用互得坎水生，克旺艮，取寅、卯日看中段受阻。"
+              ]
+            ]
+          },
+          {
+            "key": "15/6/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "07383d548b4b3fd7911f3af282509ba18a292fa5b941fbaae3713d6f7d2fc71f",
+            "retain": "秋土休、坎相，原艮制水吃力；中震虽死，仍受当月有力之坎生，能克艮；首末同土只薄和。",
+            "problem": "「原本可以由你做主的事，到了申月，单是维持它就比平时费力。」",
+            "revision": "艮休制相水需力，水生死震，仍能克艮。与平日比较和未能从容应付都是臆说；日期栏「体土难以兼顾」明确成卦中两关系。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "中段水生弱木",
+                "寅、卯日参看震木得水相生、体土难以兼顾之处。",
+                "死震用互得相坎生，克休艮，取寅、卯日看中段受阻。"
+              ]
+            ]
+          },
+          {
+            "key": "15/6/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "62e4c2dfd29c0babb3dcff270ba68772b618a241deb799f6644b081711517d3b",
+            "retain": "秋土休、坎相，原艮制水吃力；中震虽死，仍受当月有力之坎生，能克艮；首末同土只薄和。",
+            "problem": "「始终是依靠你已经有的根基。」",
+            "revision": "区分羸弱秋土两端相和与中间制水、受木克。程传的治私邑可讲行己刚柔相济，勿推本人自疑。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "留意中途兼有所耗与受制",
+                "本卦以中段震木取寅、卯日，结尾虽稳，时日仍随中途的限制。",
+                "死震用互得相坎生，克休艮，取寅、卯日看中段受阻。"
+              ]
+            ]
+          },
+          {
+            "key": "15/6/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "648a3979f1a1d2f979c6e10db5f80c61bd99c6d37a04cef450707edff79e2a52",
+            "retain": "四土当令，原艮、初坤及末上艮旺而比和；坎死易制，震囚得水生、无金制而能实克。",
+            "problem": "「自己本领够实，遇到吃力的地方也担得住」",
+            "revision": "旺艮可承克，不保证有实力、已有发挥；timing 中「戌月的旺土主要保住自身实力」也需改为旺土同气只照首尾。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "中途木弱而仍得水相生",
+                "寅、卯日参看中途仍受木制的地方，戌月的旺土主要保住自身实力。",
+                "囚震用互得坎水生，克旺艮，取寅、卯日看中段受阻。"
+              ]
+            ]
+          },
+          {
+            "key": "15/6/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "815e20e980a66e24a4cafb63f43991573b11264c49aa87268cea4d2e54066c5d",
+            "retain": "冬土囚，首末同类助薄；互坎旺，弱土制它费力；中震既相又得卦内坎生，克重。",
+            "problem": "「中途的震木本已得冬水滋养，旁边的坎又给它一份接济」",
+            "revision": "冬令木相是时气，盘内只有一处互下坎能生震；另有囚艮制旺水费力。删「自己同时难以兼顾」式时点和同一份本钱的虚拟分配。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "中途旺水使木有力",
+                "寅、卯日宜参看木得水生、自己同时难以兼顾的一段。",
+                "相震用互克囚艮，取寅、卯日。"
+              ]
+            ]
+          },
+          {
+            "key": "15/6/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "b821c949572cbc5119f43a67aca914019a7983e1904ddefe2f54d7205d06e606",
+            "retain": "冬土囚，首末同类助薄；互坎旺，弱土制它费力；中震既相又得卦内坎生，克重。",
+            "problem": "「「志未得也」这几个字，落在眼前所问，很直接，这次考试过不了。」",
+            "revision": "分开经义与占断；冬艮初末均囚，木相得旺坎生，中阻重。日期栏「冬土兼受旺水与得生之木的牵制」区分艮制旺水费力与木来克艮。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "冬土兼受旺水与得生之木的牵制",
+                "寅、卯日参看中途木制艮土的一层，已能保住的部分仍由末艮来论。",
+                "相震用互克囚艮，取寅、卯日。"
+              ]
+            ]
+          },
+          {
+            "key": "15/6/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "a439109dc8fdd584ba9daf35fe6e044de76347613d34c30ebbe76f61d8c52dc9",
+            "retain": "四土当令，原艮、初坤及末上艮旺而比和；坎死易制，震囚得水生、无金制而能实克。",
+            "problem": "「卦上最容易让人高估的恰是你确实做得好的地方」",
+            "revision": "初末旺土为比和，水虽弱仍生囚震；勿作已取得好的表现。孔称可征外旁国邑，与程朱治己邑不同；时点的「原本能守」宜明确为末上艮照应。",
+            "timingToPreserve": "寅、卯日由用互上震取，只参中途木克原艮。",
+            "originalTiming": [
+              [
+                "control",
+                "use_mutual",
+                "土旺仍有中途受制",
+                "寅、卯日参看得水相生之木，收束土旺只计原本能守的分量。",
+                "囚震用互得坎水生，克旺艮，取寅、卯日看中段受阻。"
+              ]
+            ]
+          }
+        ],
+        "classicalNotes": "库经661及小象663。「鸣谦」与「志未得」各家所指不同。王弼论上处卦外、不与内政，有名而志功未得；孔颖达明说徒有声名而内功未遂，只能征外旁国邑，并解象以可易经之利。程颐论以柔处柔、谦极反居高，想谦下的心愿未遂，切至声色；过谦须用刚武自治，邑国是己之私有。朱熹爻注说谦极有闻、人所与，故可行师；质柔无位，只可治己邑。朱释象另言阴柔无位、才力不足故志未得，不能挪到考生。库内白话的邻近小国不涵盖程朱解；同卦六二的中心得也也不移作上六小象。",
+        "notes": "原上坤、下艮；上六动而上坤变上艮，静下艮始终为体，末为艮为山。互雷水解，上震制原艮；下坎由艮制，又旁生震。卦内无火生土、无金制木。一组木日跨五候全存，四土月也不用土日。切勿沿用五候底稿的题目结构、分数或旧刊的真实本领、心态和已发生表现，尤其清理土月专业栏的原有根基、日期栏的自身实力。",
+        "existingIndependentCoverage": {
+          "path": "sources/editorial/exam/second-reviews-monthly/hex-015.json",
+          "signedCount": 60,
+          "targetKeysSigned": [],
+          "retainedScope": "已刊前五爻的签核保持；此为上六旧刊预读。"
+        },
+        "evidence": [
+          {
+            "path": "sources/original/yijing64.txt",
+            "sha256": "cb3f5b347970a49a46ced459e34928797187fa23e86e42e0da80850b9caf38f6",
+            "lines": [
+              661,
+              663
+            ]
+          },
+          {
+            "path": "sources/reference/zhouyi-zhengyi-hans/02謙.txt",
+            "sha256": "a478787c42e2e26c260441ae47eed30144b844b7747a42cb5e3c75563832f583",
+            "lines": [
+              49,
+              50,
+              51,
+              52
+            ]
+          },
+          {
+            "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+            "sha256": "d36a94ba505cd18c7d2b6a3d553c4fb06c15b0fd5888544e5d413e7b14efca6b",
+            "lines": [
+              40,
+              42,
+              44
             ]
           },
           {
