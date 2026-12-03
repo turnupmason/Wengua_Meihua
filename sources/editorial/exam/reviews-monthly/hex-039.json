@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 12,
+  "wholeArticlesRead": 24,
   "authorshipScope": {
-    "currentReadback": "初六十二个月的题名、简断、正文、专业说明与应期逐篇核读。"
+    "currentReadback": "初六、六二合计24篇。六二十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 12,
+    "wholeArticlesRead": 24,
     "editor": "/root/guan_second",
-    "sourceSha256": "1517090b42782072cf793685e257b1d86f856d84b51de6a0e8552cc69a0db93e",
+    "sourceSha256": "76f1382e7aa8886be0e9087a0715c65acac7d3878fbfc6ab8081ffc452da42ff",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-039.json",
-    "scope": "水山蹇初六十二个月独立读回。"
+    "scope": "六二新增十二篇独立核读。原12篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -43,6 +43,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，间接生克只计一层"
+    },
+    {
+      "path": "sources/editorial/exam/hex-039.json",
+      "scope": "六二五候原判与两类取期"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04蹇.txt",
+      "scope": "42–45 行，居中应九五，处难行义终无尤"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "268–272 行，君臣同中正，虽未能济仍无过尤"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "62 行，九五坎险、正应，尽力与成败"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、796、798、804 行，旺衰、体生用与先克尾耗"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，旁生旁克并见按原态，只取一层"
     }
   ],
   "findings": [
@@ -64,6 +88,25 @@
         "39/1/丑"
       ],
       "finding": "初克、中和与中末体制各按卦位。两离旁生只取一层，不把水制火回推取消艮所得之生。原判不变，去除具体考试题面、解法、考生能力和假定表现。"
+    },
+    {
+      "id": "hex-039-line-2-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "39/2/寅",
+        "39/2/卯",
+        "39/2/辰",
+        "39/2/巳",
+        "39/2/午",
+        "39/2/未",
+        "39/2/申",
+        "39/2/酉",
+        "39/2/戌",
+        "39/2/亥",
+        "39/2/子",
+        "39/2/丑"
+      ],
+      "finding": "保五候原判、互卦比和与体制火、末水生木，分开初克和尾耗所取应期。删除源季稿具体题面、失分项目和临场情节。"
     }
   ],
   "lineReviews": [
@@ -72,6 +115,14 @@
       "text": "蹇初六「往蹇，来誉」，小象「宜待也」。王弼与孔疏从处难之初、居艮之始、见险而止来解，程颐以不往为来、待时可行；朱熹于卦辞注析见险能止而不可终于止，于初六注说往遇险、来得誉。",
       "image": "水山蹇初六动下艮，静上坎为原体。初艮土克原坎；用互下坎相和，原坎制体互上离与变用下离。变水火既济。两离给初艮的旁生合取一层，盘中无木制土，无金生坎。",
       "reading": "春原坎休，两相离生死艮，由有力克论，中末相火难制。夏原坎囚，相艮得旺火生，初克重且中末火难制。秋原坎相，休艮虽受囚火生仍有力克，中和实、末火可制。冬原坎旺，囚艮受死火生仍能克，中末制弱火有力。四土初旺土克死水，余两火休而难制。春秋冬亥子参中坎同和，夏与四土取本艮四土日参初克。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 2,
+      "text": "蹇六二「王臣蹇蹇，匪躬之故」，小象「终无尤也」。王孔指六二中正应处陷的九五，不以私身而远害；程颐说才未必能济，仍取其志义无尤；朱熹说六二应险中的九五，爻不言吉凶，占者尽力，成败利钝非此爻所论。",
+      "image": "水山蹇六二动下艮，静上坎为体；初下艮克原坎，用互下坎同水相和，原坎制体互上离。变水风井，原坎生下巽。互上离生艮与变下巽克艮只取一层，旁生旁克并见仍取艮原五态。无金生坎。",
+      "reading": "春死艮克休坎轻，原坎制相离费，末生旺巽耗重；夏相艮克囚坎重、中离旺难制、末巽休耗轻；秋休艮轻克，合相坎与制囚火，中间较顺，生死巽耗轻；冬囚艮轻克，旺坎相和并制死火，生相巽尾耗实；四土旺艮重克、中死坎薄和、原坎制休离难、末巽囚耗轻。春秋冬寅卯从末下巽，只参末耗；夏四土四土日由初艮，只参初克。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -96,10 +147,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写与全文核读，处理退修后对照终稿。"
+    },
+    {
+      "movingLine": 2,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T12:15:51.995Z",
-  "sourceSha256": "1517090b42782072cf793685e257b1d86f856d84b51de6a0e8552cc69a0db93e",
+  "reviewedAt": "2026-12-03T12:31:51.780Z",
+  "sourceSha256": "76f1382e7aa8886be0e9087a0715c65acac7d3878fbfc6ab8081ffc452da42ff",
   "articleReviews": [
     {
       "key": "39/1/寅",
@@ -160,18 +231,78 @@
       "key": "39/1/丑",
       "articleSha256": "97b8bdeee4b339c3117a69dcfbe374ccec20450f2aced931ebfa4092b68e665d",
       "finding": "丑旺土初克死坎，两个休火仍要原水出力；《本义》卦辞和初六各有语境。四土日只参本用下艮。"
+    },
+    {
+      "key": "39/2/寅",
+      "articleSha256": "fa1c5e3432b8c579cfe607f3d644dd4a1bc5f60291b26487b607b8d1034bafb0",
+      "finding": "寅末旺巽从休坎受生耗重，初死艮轻克，中相离难制，休坎有薄和。程说虽未成仍无尤，寅卯参尾耗。"
+    },
+    {
+      "key": "39/2/卯",
+      "articleSha256": "0b70516fd4dc34e847fc644bc33b69750dd8184ed70ff2d9ed0dd99873860fdc",
+      "finding": "卯同水中和偏薄，相火尚须休坎去制，末木旺耗重。王孔说九五处难、六二不以私避害，取末巽日。"
+    },
+    {
+      "key": "39/2/辰",
+      "articleSha256": "3e1add0fff2b9fc4b40bb626cf8300e5ab68ebc7efb70efc8cf762904e451561",
+      "finding": "辰旺艮克死坎最重，变巽囚、耗轻；朱说正应九五在上坎中，所论尽力与成败各有范围。四土日初克。"
+    },
+    {
+      "key": "39/2/巳",
+      "articleSha256": "0e7c8831b4dae8c40da2834a7a7c7434282a1297cf62650b20f9ee36afb06480",
+      "finding": "巳相艮克囚坎，互上旺离要受弱水制，末巽休受囚水生耗轻。四土日参卦初，孔疏说居中无尤。"
+    },
+    {
+      "key": "39/2/午",
+      "articleSha256": "4c88a59c4f331453766666d867c79a0303b64c69170a0bbb29f4edecae3e4a06",
+      "finding": "午囚坎难制旺火，互下同水仅薄和，相土先克，尾木休仍为体生用。朱注区分占者尽力及未定成败。"
+    },
+    {
+      "key": "39/2/未",
+      "articleSha256": "0b6f6500919c8d777229924ef76cde25f5dbfc071b20fbc3eb01bcec17bbd317",
+      "finding": "未起处艮旺、坎死，旁生克并见照本态。中和薄，休火难制，末木囚耗轻。程说阴柔未必胜仍无尤。"
+    },
+    {
+      "key": "39/2/申",
+      "articleSha256": "c53ec30afc2aadf0ae58e81a7fe149d1f72ee31f4e38b831fcd5523f591ade4d",
+      "finding": "申原坎相，休土克轻、中有实和并制囚火，末巽死的耗虽轻仍无生体。寅卯只参末耗。"
+    },
+    {
+      "key": "39/2/酉",
+      "articleSha256": "3a08e6bd533129c9cfe9a8369e655db06235f7ae465763ce27ba6ac624a7a3d2",
+      "finding": "酉初轻克、中相坎实和、相水制囚离，末下巽死受生。孔疏解释行其义所以终无尤，寅卯据尾巽。"
+    },
+    {
+      "key": "39/2/戌",
+      "articleSha256": "2119de2d0ff7815097ea9e436035a9ce8863adc5b32154724d37b9e9dd8010e0",
+      "finding": "戌旺土克死水，离火与巽木分别旁生克艮，施克原坎的只有初艮。中弱末耗，四土参初克。"
+    },
+    {
+      "key": "39/2/亥",
+      "articleSha256": "e5a84d18b43e94be560d78956d987fb3a14e46230ea1e658228b0eaf22745ca5",
+      "finding": "亥旺水能和与制中火，初艮囚克轻，末巽有相气而耗实。孔疏以六二、九五各自的爻位解释王臣。"
+    },
+    {
+      "key": "39/2/子",
+      "articleSha256": "e1389f26c1202344e61192b84d16d6145bdc2f76c59f2f49efb690472bcecdfe",
+      "finding": "子上原坎旺可制中死离，有旺中坎比和，初轻克仍在，末水生相巽耗实。程说同中正而才未必济。"
+    },
+    {
+      "key": "39/2/丑",
+      "articleSha256": "74141ab64353c240738d7af00dfcfcc3551eac24195206be2f4200a3cdb50412",
+      "finding": "丑初旺艮克死坎重；中水同死薄和、制休离乏力，末巽囚受坎生耗小。朱注九五在险，四土日参初。"
     }
   ],
   "checks": {
-    "scope": "水山蹇初六十二个月",
-    "chartComparisons": 324,
+    "scope": "水山蹇已发布24篇",
+    "chartComparisons": 648,
     "chartMismatches": 0,
-    "dateCases": 24,
+    "dateCases": 48,
     "bodyHanRange": [
-      452,
-      480
+      451,
+      482
     ],
-    "scenarioScanArticles": 12,
+    "scenarioScanArticles": 24,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
