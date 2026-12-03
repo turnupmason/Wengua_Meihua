@@ -218,3 +218,14 @@ body.paper.night .alm-cell.lv-top::before, .ww.dark .alm-cell.lv-top::before, .a
 .alm-strip i { font-style: normal; opacity: 0.7; }
 .followup-strip.alm-strip span em { font: inherit; font-size: inherit; margin: 0; opacity: 1; }
 .followup-strip.alm-strip > i { margin-left: auto; }
+
+/* 免费与会员 */
+.alm-member-tag { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; background: var(--jin); color: #fff; font: 600 11.5px/1.7 var(--sn); vertical-align: 1px; }
+.alm-events button.is-locked:not(.on) { color: var(--mo-2); }
+.alm-lock { margin-top: 10px; padding: 16px; border-radius: 14px; border: 1px dashed var(--rule-2); background: linear-gradient(180deg, rgba(160, 135, 87, 0.08), transparent); text-align: center; }
+.alm-lock-title { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font: 600 16px var(--hd); color: var(--mo); }
+.alm-lock-title span { padding: 0 8px; border-radius: 999px; background: var(--jin); color: #fff; font: 600 11.5px/1.7 var(--sn); }
+.alm-lock-text { word-break: keep-all; margin: 8px auto 0; max-width: 26em; font: 14px/1.8 var(--sn); color: var(--mo-2); text-wrap: pretty; }
+.alm-lock button { margin-top: 12px; height: 40px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--zhu); color: #fff; font: 600 15px var(--sn); cursor: pointer; }
+.alm-page p, .alm-page dd { text-wrap: pretty; }
+.alm-page .alm-label, .alm-page .alm-calnote, .alm-page .leaf-foot span { word-break: keep-all; }

@@ -161,7 +161,7 @@ function CountUp({ value }: { value: number }) {
 
 
 /** 首页与关于页的「黄历择日」：左边说清楚做什么，右边是今天这一页黄历。 */
-function TodayAlmanac({ about = false }: { about?: boolean }) {
+function TodayAlmanac({ about = false, onStart }: { about?: boolean; onStart: () => void }) {
   const [open, setOpen] = useState(false);
   const date = ymd(new Date());
   return (
@@ -169,7 +169,7 @@ function TodayAlmanac({ about = false }: { about?: boolean }) {
       <div className="hl-copy">
         <p className="kicker">{about ? '黄历择日' : '今日黄历 · 吉日查询'}</p>
         <h2 className="sec">好日子，一眼看到</h2>
-        <p className="sec-lead">依许真君《玉匣记》原文推算。选一件要办的事，整月日历上吉日标成绿色；点任何一天，说得出为什么宜、为什么忌。</p>
+        <p className="sec-lead">依许真君《玉匣记》原文推算。选一件要办的事，整月日历上的吉日标成绿色；点任何一天，都说得出为什么宜、为什么忌。</p>
       </div>
       <div className="hl-more">
         <ul className="hl-points">
@@ -180,16 +180,40 @@ function TodayAlmanac({ about = false }: { about?: boolean }) {
         </ul>
         <div className="hl-cta">
           <button type="button" className="btn gold" onClick={() => setOpen(true)}>打开吉日日历 →</button>
-          <span>免费使用，不用登录</span>
+          <span>每天的宜忌免费看；择日与依据，会员可一直使用</span>
         </div>
       </div>
       <button type="button" className="hl-leaf" onClick={() => setOpen(true)} aria-label="打开黄历">
         <AlmanacLeaf date={date} />
       </button>
-      {open && <AlmanacSheet onClose={() => setOpen(false)} />}
+      {open && (
+        <AlmanacSheet
+          onClose={() => setOpen(false)}
+          cta="登录后开通会员"
+          onUpgrade={() => {
+            setOpen(false);
+            onStart();
+          }}
+        />
+      )}
     </div>
   );
 }
+
+/** 「为什么选问卦」对比表：问卦与三类常见产品的做法。 */
+const VS_ROWS: [string, string, string, string, string][] = [
+  ['断语从哪里来', '一卦一段固定解释', '你问时临场生成', '测算师凭经验口断', '自研易学模型按古籍断法写定，再逐篇人工审定'],
+  ['同一卦，不同的事', '大多同一段话', '看提问怎么写', '看测算师', '按所问之事分开写，面试、复合、寻物各不相同'],
+  ['月份不同', '多不区分', '多不区分', '因人而异', '十二月令旺衰分开写，轻重、结论随之不同'],
+  ['同一盘问两次', '同一段通用话', '答案可能前后不一', '因人而异', '同一盘永远是同一篇，结论不变'],
+  ['什么时候应验', '很少给', '常常含糊', '有的给，少写依据', '换算成具体日期，写明何事、吉凶'],
+  ['引文可不可靠', '不一定注出处', '可能编造出处', '多凭口授', '卦辞、爻辞、古注逐字对照原典，附出处'],
+  ['能不能自己核对', '难以核对', '难以核对', '难以核对', '详断列出体用、旺衰与条文出处，可逐条核对'],
+  ['准不准，敢不敢公开', '少见公开', '少见公开', '多只展示好评', '网上公开卦例逐一对照，断错的写明原因'],
+  ['会不会越来越准', '多为固定文本', '不专为易学训练', '靠个人经验', '持续收集真实卦例，追踪准确率，继续训练模型'],
+  ['黄历择日', '一串宜忌词，少有出处', '常凭印象作答', '多另行收费', '依《玉匣记》原文，十四件事整月标出吉日'],
+  ['价格', '免费或低价', '通用服务订阅', '按次收费，价格不一', '每天一卦免费；会员年付折合每月约 $5.83'],
+];
 
 /** 常见问题，分五组。每一条都与 App、隐私政策和价格一致。 */
 const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
@@ -197,7 +221,7 @@ const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
     group: '断语',
     items: [
       { q: '断语是起卦时由 AI 临时生成的吗？', a: '不是。问卦的断语出自我们自己训练的易学大模型：二十余部易学古籍由我们逐部人工校理成训练数据，专为梅花易数的体用断法训练、微调，不是通用聊天 AI。每一种卦象情形的断语都在上线前写定，先经 AI 逐项校验，再由人工逐篇审定，有一处不合古法即退回重写；你起卦时，调取的就是为这一盘写定的那一篇，不临场生成。' },
-      { q: '准不准？', a: <><TallyText />断法严格依《梅花易数》古籍：体用生克、互变、月令旺衰，引文逐字对照原典，并用书中邵康节的古例回测。卦理之外仍有世事变数，断语供你参考。</> },
+      { q: '准不准？', a: <><TallyText />断法严格依《梅花易数》古籍：体用生克、互变、月令旺衰，引文逐字对照原典，并用书中邵康节的古例回测。我们一直在网上和身边收集新的卦例，定期更新准确率，也用这些卦例继续训练模型。卦理之外仍有世事变数，断语供你参考。</> },
       { q: '断语专业吗？', a: '每一问都按六十四卦、六爻、十二月令分为 4,608 种情形，各写一篇，同一卦在不同月份轻重各别。取象、体用、旺衰、应期逐篇核过，经传引文与古注逐字对照古籍原文；断语的依据与条文出处在详断里一并列出，可以自行核对。' },
       { q: '同一卦，为什么不同月份断语不一样？', a: '梅花易数既看体用生克，也看月令旺衰。同一个体卦，当令时有力，休囚时无力，受生受克的轻重就不同，结论也可能不同。所以每一问都按十二个月令分写，起卦时按当时所在的节气月，取对应的那一篇。' },
       { q: '断语说「不成」，就没希望了吗？', a: '断语按开局、过程、结局来写，并有「该怎么做」一段；有条件的盘会写明在什么条件下能转好、什么情况下会落空。卦理是一种参考，不是定数，请结合实际情况判断。' },
@@ -219,14 +243,14 @@ const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
       { q: '黄历的宜忌依据什么？', a: '依许真君《玉匣记》原文：建除十二神分黄道黑道、二十八宿值日吉凶歌、九星值日、彭祖百忌、天德月德，以及十恶大败、杨公忌、月忌、四离四绝等百事忌日。月份按节气月建计。每一天的宜忌都能点开，看到所依的那一句原文。' },
       { q: '和一般万年历上的黄历有什么不同？', a: '常见的万年历只列一串宜忌词，很少说出处。问卦的黄历每一天、每一件事都写明为什么宜、为什么忌，引的是哪一句原文；选一件事，整月的吉日直接标在日历上，并列出本月可选的日子；本月没有，就告诉你最近的是哪一天。' },
       { q: '婚嫁择日怎么算？', a: '要先选女方和男方的生肖。依《玉匣记》：看女命行嫁的大利月、小利月和相妨之月，避开女命当梁、勾绞日，亥日不嫁娶，日支冲、穿双方本命的不用，九星值凶星的不用，逢天德、月德为佳。当年若犯女命禁行嫁年或男命禁婚年，会另外提醒。' },
-      { q: '黄历要付费吗？', a: '不用。黄历和吉日日历免费，网站首页不登录就能打开；App 里在「黄历」一处。择日是传统民俗参考。' },
+      { q: '黄历要付费吗？', a: '每天的宜忌和月历免费看，网站首页不登录就能打开。选事择日（整月吉日标在日历上、列出可选的日子）、婚嫁合双方生肖、每一天的依据原文，是会员功能，会员期间一直可用。App 里在「黄历」一处。择日是传统民俗参考。' },
     ],
   },
   {
     group: '会员与付费',
     items: [
-      { q: '免费能用什么？', a: '每天起一卦，看简断；黄历、藏经阁、问事录都免费。想看某一卦的全文与应期，可以单篇解锁，$1.99 一篇。以前起过的卦随时打开复盘，不计次数。' },
-      { q: '会员怎么收费？', a: '月度会员 $14.99 / 月，首次订阅首月 $4.99，每天三卦；年度会员 $69.99 / 年，每天五卦，折合每月约 $5.83。会员看断语全文与应期。不想订阅，可以买「5 次香火包」$7.99，不过期。新注册的账号送 3 天会员，与月度相同。' },
+      { q: '免费能用什么？', a: '每天起一卦，看简断；每天的黄历宜忌、藏经阁、问事录都免费。想看某一卦的全文与应期，可以单篇解锁，$1.99 一篇。以前起过的卦随时打开复盘，不计次数。' },
+      { q: '会员怎么收费？', a: '月度会员 $14.99 / 月，首次订阅首月 $4.99，每天三卦；年度会员 $69.99 / 年，每天五卦，折合每月约 $5.83。会员看断语全文与应期，黄历择日与依据也一直可用。不想订阅，可以买「5 次香火包」$7.99，不过期。新注册的账号送 3 天会员，与月度相同。' },
       { q: '新账号送的 3 天会扣费吗？', a: '不会。这 3 天由我们直接送到账号上，不用绑卡，也不是订阅试用；到期自动回到免费版。' },
       { q: '怎么取消订阅？', a: '订阅由 Apple 管理：在 iPhone 的「设置」里点你的名字，进「订阅」，选问卦取消即可。取消后本期结束前仍可使用。' },
       { q: '网页上能付款吗？', a: '目前在 iPhone 的问卦 App 里购买；用同一账号登录网页，也能读全文。网页付款即将开通。' },
@@ -619,7 +643,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
 
           <section className="ww-band today-band" id="today">
             <div className="wrap">
-              <TodayAlmanac />
+              <TodayAlmanac onStart={onStart} />
             </div>
           </section>
 
@@ -627,27 +651,37 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
             <div className="wrap">
               <p className="kicker">为什么选问卦</p>
               <h2 className="sec">同样是起一卦，断语差在哪里</h2>
-              <p className="sec-lead">市面上多数算卦工具，一卦给一段通用解释；通用 AI 则是你问一句、它临场编一段。问卦把古籍的断法落到每一种情形上，提前写好、逐篇审过，对错还敢公开。</p>
+              <p className="sec-lead">市面上的起卦 App 多是一卦给一段通用解释；通用 AI 是你问一句、它临场编一段；网上真人测算全凭测算师个人经验。问卦把古籍的断法落到每一种情形上，提前写好、逐篇审过，对错公开，还在一直变准。</p>
               <div className="why-stats">
                 <div><b>20+</b><span>部易学古籍，人工校理为训练数据</span></div>
-                <div><b>4,608</b><span>篇断语，每一问都按卦、动爻、月令分写</span></div>
+                <div><b>4,608</b><span>篇断语，每一问按卦、动爻、月令分写</span></div>
                 <div><b>到日</b><span>应期从起卦日推算，写明哪天、何事、吉凶</span></div>
                 <div><b>{'≈'}85%</b><span>网上公开卦例中断对的比例，错的也公开</span></div>
               </div>
               <div className="vs-wrap">
                 <table className="vs">
                   <thead>
-                    <tr><th scope="col"></th><th scope="col">常见算卦工具</th><th scope="col">通用 AI 聊天</th><th scope="col" className="us">问卦</th></tr>
+                    <tr><th scope="col"></th><th scope="col">常见起卦 App</th><th scope="col">通用 AI 聊天</th><th scope="col">网上真人测算</th><th scope="col" className="us">问卦</th></tr>
                   </thead>
                   <tbody>
-                    <tr><th scope="row">断语从哪里来</th><td>一卦一段固定解释</td><td>你问时临场生成</td><td className="us">自研易学模型按古籍断法写定，再逐篇审定</td></tr>
-                    <tr><th scope="row">同一卦，不同的事</th><td>大多同一段话</td><td>看提问怎么写</td><td className="us">按所问之事分开写：面试、复合、寻物各不相同</td></tr>
-                    <tr><th scope="row">月份不同</th><td>多不区分</td><td>多不区分</td><td className="us">十二月令旺衰分开写，轻重、结论随之不同</td></tr>
-                    <tr><th scope="row">什么时候应验</th><td>很少给</td><td>常常含糊</td><td className="us">换算成具体日期，标明吉凶</td></tr>
-                    <tr><th scope="row">引文可不可靠</th><td>不一定注出处</td><td>可能编造出处</td><td className="us">卦辞、爻辞、古注逐字对照原典，附出处</td></tr>
-                    <tr><th scope="row">准不准，敢不敢公开</th><td>—</td><td>—</td><td className="us">网上公开卦例逐一对照，断错的写明原因</td></tr>
+                    {VS_ROWS.map(([k, ...v]) => (
+                      <tr key={k}><th scope="row">{k}</th><td data-k="常见起卦 App">{v[0]}</td><td data-k="通用 AI 聊天">{v[1]}</td><td data-k="网上真人测算">{v[2]}</td><td className="us" data-k="问卦">{v[3]}</td></tr>
+                    ))}
                   </tbody>
                 </table>
+              </div>
+              <p className="vs-note">「常见起卦 App」「通用 AI 聊天」「网上真人测算」指的是这几类产品的常见做法，不针对某一家。</p>
+              <div className="grow">
+                <div className="grow-head">
+                  <p className="kicker">越断越准</p>
+                  <h3>卦例一直在收，模型一直在练</h3>
+                  <p>断语上线不是终点。我们一直在网上和身边收集真实卦例，定期更新卦例库，追踪断语的准确率；新收的卦例再回到训练数据里，继续完善模型。</p>
+                </div>
+                <ol className="grow-steps">
+                  <li><small>一</small><b>收集卦例</b><span>从论坛、博客和身边的求测者收集卦例，起卦时间与后来的结果都要齐全</span></li>
+                  <li><small>二</small><b>对照追踪</b><span>每一例都和本馆断语逐一对照，记下对错与原因，准确率定期更新、公开</span></li>
+                  <li><small>三</small><b>继续训练</b><span>新卦例回到训练数据，继续训练、微调模型，断错的地方逐条修正</span></li>
+                </ol>
               </div>
             </div>
           </section>
@@ -656,7 +690,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
             <div className="wrap">
               <p className="kicker">真实反馈</p>
               <h2 className="sec">网上公开卦例，逐一对照</h2>
-              <p className="sec-lead">我们从论坛和博客收集了一批梅花易数卦例，每一例都能验算出本卦、动爻与月令，也都有当事人自述的结果。把同一盘交给本馆断语，对与错一并公开。</p>
+              <p className="sec-lead">我们从论坛和博客收集了一批梅花易数卦例，每一例都能验算出本卦、动爻与月令，也都有当事人自述的结果。把同一盘交给本馆断语，对与错一并公开。卦例还在一直收集，准确率定期更新。</p>
               <ProofCases onMore={go('about', 'online')} />
             </div>
           </section>
@@ -727,10 +761,10 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
               <p className="kicker">价格</p>
               <h2 className="sec">免费起卦，按需解锁</h2>
               <div className="ww-plans">
-                <div className="ww-plan"><h3>免费</h3><p className="p">$0</p><ul><li>每天一卦，看简断</li><li>想看某一卦全文可单买</li><li>问事录、卦册、藏经阁</li></ul></div>
-                <div className="ww-plan"><h3>月度会员</h3><p className="p">$14.99<small> / 月</small></p><ul><li>每天三卦，断语全文与应期</li><li>首次订阅首月 $4.99</li><li>新注册送 3 天，同月度，不用绑卡</li></ul></div>
-                <div className="ww-plan hl"><h3>年度会员</h3><p className="p">$69.99<small> / 年</small></p><ul><li>每天五卦，断语全文与应期</li><li>折合每月约 $5.83，比月付省六成</li><li>复盘以前的卦不计次数</li></ul></div>
-                <div className="ww-plan"><h3>单次</h3><p className="p">$1.99<small> / 篇</small></p><ul><li>解锁一篇断语全文</li><li>5 次香火包 $7.99（折合 $1.59/次），不过期</li><li>不用订阅</li></ul></div>
+                <div className="ww-plan"><h3>免费</h3><p className="p">$0</p><ul><li>每天一卦，看简断</li><li>每天的黄历宜忌</li><li>某一卦想看全文，可单买</li><li>问事录、卦册、藏经阁</li></ul></div>
+                <div className="ww-plan"><h3>月度会员</h3><p className="p">$14.99<small> / 月</small></p><ul><li>每天三卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>首次订阅，首月 $4.99</li><li>新注册送 3 天，不用绑卡</li></ul></div>
+                <div className="ww-plan hl"><h3>年度会员</h3><p className="p">$69.99<small> / 年</small></p><ul><li>每天五卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>折合每月 $5.83，省六成</li><li>复盘以前的卦，不计次数</li></ul></div>
+                <div className="ww-plan"><h3>单次</h3><p className="p">$1.99<small> / 篇</small></p><ul><li>解锁一篇断语全文</li><li>5 次香火包 $7.99</li><li>折合每次 $1.59，不过期</li><li>不用订阅</li></ul></div>
               </div>
               <p className="price-note">目前在 iPhone 的问卦 App 里购买；同一账号登录网页，也能读全文。网页付款即将开通。</p>
             </div>
@@ -779,11 +813,12 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
               <p className="kicker">易学模型</p>
               <h2 className="sec">自研易学大模型</h2>
               <div className="model">
-                <p className="model-lead">问卦的断语由我们自己训练的易学模型撰写。训练数据来自二十余部易学古籍，由我们逐部人工校理而成；模型在开源大模型的基础上训练、微调，专用于梅花易数的体用断法。每篇断语先经 AI 校验，再经人工逐篇审定，方才收录。</p>
+                <p className="model-lead">问卦的断语由我们自己训练的易学模型撰写。训练数据来自二十余部易学古籍，由我们逐部人工校理而成；模型在开源大模型的基础上训练、微调，专用于梅花易数的体用断法。每篇断语先经 AI 校验，再经人工逐篇审定，方才收录。上线之后，我们仍在网上和身边持续收集真实卦例，追踪准确率，并用新卦例继续训练模型。</p>
                 <div className="model-points">
                   <div><b>二十余部</b><span>易学古籍，人工校理为训练数据</span></div>
                   <div><b>自研</b><span>专为易学训练、微调的模型</span></div>
                   <div><b>两道审定</b><span>AI 校验，人工逐篇审读</span></div>
+                  <div><b>持续训练</b><span>新收的真实卦例回到训练数据</span></div>
                 </div>
               </div>
             </div>
@@ -805,7 +840,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
 
           <section className="ww-band hl-about" id="almanac">
             <div className="wrap">
-              <TodayAlmanac about />
+              <TodayAlmanac about onStart={onStart} />
             </div>
           </section>
 

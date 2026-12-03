@@ -100,9 +100,27 @@ export function AlmanacLeaf({ date, judged, event = 'all' }: { date: string; jud
   );
 }
 
+/** 免费用户看到的锁：说明会员能看什么，一键开通。 */
+function AlmanacLock({ title, text, onUpgrade, cta }: { title: string; text: string; onUpgrade?: () => void; cta: string }) {
+  return (
+    <div className="alm-lock">
+      <p className="alm-lock-title"><span>会员</span>{title}</p>
+      <p className="alm-lock-text">{text}</p>
+      {onUpgrade && <button type="button" onClick={onUpgrade}>{cta}</button>}
+    </div>
+  );
+}
+
 /** 所选那天的判语与依据。 */
-function AlmanacBasis({ date, event, judged }: { date: string; event: EventId | 'all'; judged: Judged | null }) {
+function AlmanacBasis({ date, event, judged, member, onUpgrade, cta }: { date: string; event: EventId | 'all'; judged: Judged | null; member: boolean; onUpgrade?: () => void; cta: string }) {
   const t = useMemo(() => today(date), [date]);
+  if (!member)
+    return (
+      <section className="alm-basis">
+        <h3 className="alm-basis-title">这一天的依据</h3>
+        <AlmanacLock title="为什么宜、为什么忌" text="建除、二十八宿、九星值日、彭祖百忌、吉神与百事忌日，这一天每一条宜忌所依的《玉匣记》原文，逐条列出。" onUpgrade={onUpgrade} cta={cta} />
+      </section>
+    );
   const f = t.facts;
   const rows: { k: string; v: string; tag?: [string, boolean]; q?: string; src?: string }[] = [
     { k: '建除', v: `${f.jianchu}日`, tag: [t.huangHei.label, t.huangHei.label === '黄道' || t.huangHei.label === '可用'], q: `${t.pengzu.jianchu}。`, src: t.huangHei.quote },
@@ -160,8 +178,11 @@ interface Cell {
   judged: Judged | null;
 }
 
-/** 「黄历」：所选那天一页撕页，月历一眼看出好日子，下面列出本月吉日。 */
-export function AlmanacPage({ onClose }: { onClose?: () => void }) {
+/**
+ * 「黄历」：所选那天一页撕页，月历一眼看出好日子，下面列出本月吉日。
+ * 免费：每天的宜忌（撕页）与月历；会员：选事择日、婚嫁合双方、每天的依据原文（2026-12-03 用户定）。
+ */
+export function AlmanacPage({ onClose, member = false, onUpgrade, cta = '开通会员' }: { onClose?: () => void; member?: boolean; onUpgrade?: () => void; cta?: string }) {
   const todayStr = ymd(new Date());
   const [month, setMonth] = useState(() => todayStr.slice(0, 7));
   const [selected, setSelected] = useState(todayStr);
@@ -170,6 +191,13 @@ export function AlmanacPage({ onClose }: { onClose?: () => void }) {
   const [groom, setGroom] = useState('');
   const couple: Couple | undefined = bride && groom ? { bride, groom } : undefined;
   const needCouple = event === 'jiaqu' && !couple;
+  const pick = (id: EventId | 'all') => {
+    if (!member && id !== 'all') {
+      onUpgrade?.();
+      return;
+    }
+    setEvent(id);
+  };
   const marking = event !== 'all' && !needCouple;
   const [y, m] = month.split('-').map(Number);
 
@@ -233,11 +261,11 @@ export function AlmanacPage({ onClose }: { onClose?: () => void }) {
       </header>
 
       <div className="alm-pick">
-        <p className="alm-label">要办什么事？选一件，日历上就标出好日子</p>
+        <p className="alm-label">要办什么事？选一件，日历上就标出好日子{!member && <span className="alm-member-tag">会员</span>}</p>
         <div className="alm-events" role="radiogroup" aria-label="要办的事">
-          <button type="button" role="radio" aria-checked={event === 'all'} className={event === 'all' ? 'on' : ''} onClick={() => setEvent('all')}>只看黄历</button>
+          <button type="button" role="radio" aria-checked={event === 'all'} className={event === 'all' ? 'on' : ''} onClick={() => pick('all')}>只看黄历</button>
           {EVENT_LIST.map((e) => (
-            <button key={e.id} type="button" role="radio" aria-checked={e.id === event} className={e.id === event ? 'on' : ''} onClick={() => setEvent(e.id)}>
+            <button key={e.id} type="button" role="radio" aria-checked={e.id === event} className={`${e.id === event ? 'on' : ''} ${member ? '' : 'is-locked'}`} onClick={() => pick(e.id)}>
               {e.label}
             </button>
           ))}
@@ -353,7 +381,7 @@ export function AlmanacPage({ onClose }: { onClose?: () => void }) {
 
       <div className="alm-side">
         <AlmanacLeaf date={selected} judged={selJudged} event={event} />
-        <AlmanacBasis date={selected} event={event} judged={selJudged} />
+        <AlmanacBasis date={selected} event={event} judged={selJudged} member={member} onUpgrade={onUpgrade} cta={cta} />
       </div>
 
       <p className="alm-foot">
@@ -364,13 +392,13 @@ export function AlmanacPage({ onClose }: { onClose?: () => void }) {
 }
 
 /** 同一页放在弹层里（网站首页用）。 */
-export function AlmanacSheet({ onClose }: { onClose: () => void; start?: 'today' | 'pick' }) {
+export function AlmanacSheet({ onClose, member = false, onUpgrade, cta }: { onClose: () => void; member?: boolean; onUpgrade?: () => void; cta?: string }) {
   // 网站首页的夜间模式在 .ww.dark 上；弹层挂在 body 下，另行带上。
   const dark = typeof document !== 'undefined' && !!document.querySelector('.ww.dark');
   return createPortal(
     <div className="alm-backdrop" onClick={onClose}>
       <section className={`alm alm-modal ${dark ? 'is-dark' : ''}`} role="dialog" aria-modal="true" aria-label="黄历" onClick={(e) => e.stopPropagation()}>
-        <AlmanacPage onClose={onClose} />
+        <AlmanacPage onClose={onClose} member={member} onUpgrade={onUpgrade} cta={cta} />
       </section>
     </div>,
     document.body,

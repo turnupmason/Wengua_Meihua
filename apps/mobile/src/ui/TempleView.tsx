@@ -563,7 +563,7 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
                 // top it settles again under the desk or the shelves.
                 onScroll={(e) => p !== 'almanac' && e.currentTarget.classList.toggle('is-raised', e.currentTarget.scrollTop > 8)}
               >
-                {p === 'almanac' ? <AlmanacPage /> : p === 'library' ? libraryPanel : cloneElement(recordsPanel, { active: place === 'records' })}
+                {p === 'almanac' ? <AlmanacPage member={OPEN_BETA || membership.isMember()} onUpgrade={() => onOpenMembership('almanac', null)} /> : p === 'library' ? libraryPanel : cloneElement(recordsPanel, { active: place === 'records' })}
               </div>
             ),
         )}
