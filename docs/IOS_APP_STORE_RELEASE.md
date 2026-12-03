@@ -254,7 +254,11 @@
    - 点 **+ Capability**，加 **Sign in with Apple** 和 **In-App Purchase**。
 6. **Info → URL Types → +**：URL Schemes 填 Google 给的 iOS URL scheme（`com.googleusercontent.apps.xxxx`），Google 登录回到 App 要用。
 7. 版本：General 里 Version `1.0`、Build `1`。以后每次上传，Build 要加 1。
+   - 签名提示 “Your team has no devices”：用数据线接上自己的 iPhone、点信任，顶部选这台手机，再点 **Try Again**（2026-12-03 已登记）。
+   - **In-App Purchase** 在新版 Xcode 的列表里可能没有，可跳过：App ID 默认开着内购。
 8. 顶部设备选 **Any iOS Device (arm64)** → 菜单 **Product → Archive** → 弹出窗口里 **Distribute App → App Store Connect → Upload**。
+
+   - 报错 “The iOS deployment target … is set to 14.0”：新版 Xcode 只支持 iOS 15 起。2026-12-03 已把工程与 Podfile 升到 15.0；拉最新代码后运行 `npx cap sync ios`，再 **Product → Clean Build Folder**。
 
 ## 九、TestFlight 自测（先自己试，再交审核）【你】
 
