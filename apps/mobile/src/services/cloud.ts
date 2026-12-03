@@ -15,8 +15,9 @@ export const CLOUD = {
   /** RevenueCat's App Store public key (2026-12-03). It is public by design (shipped inside every app),
    *  so it is kept here; VITE_REVENUECAT_IOS_KEY can still override it. Purchases run only in the iOS app. */
   revenueCatIosKey: env.VITE_REVENUECAT_IOS_KEY || 'appl_fEhgGZQVzMSGNyQrhBERqRdYMPC',
-  /** RevenueCat Web Billing's public key (rcb_…), for paying on the website with Stripe (services/webStore). Public by design. */
-  revenueCatWebKey: env.VITE_REVENUECAT_WEB_KEY ?? '',
+  /** RevenueCat's public key for paying on the website with Stripe (services/webStore; 2026-12-03, the
+   *  project's Stripe app, strp_…). Public by design (it ships in the web page); VITE_REVENUECAT_WEB_KEY can override it. */
+  revenueCatWebKey: env.VITE_REVENUECAT_WEB_KEY || 'strp_ALNqUaeHuLxZtkOnQWDWkpBeMis',
   googleIosClientId: env.VITE_GOOGLE_IOS_CLIENT_ID ?? '',
   googleWebClientId: env.VITE_GOOGLE_WEB_CLIENT_ID ?? '',
   /** Where the 断语 server is (default: this site on the web, https://wengualabs.com in the app). */
