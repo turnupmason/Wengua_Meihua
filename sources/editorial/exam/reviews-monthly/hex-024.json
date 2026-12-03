@@ -14,9 +14,9 @@
     "status": "ai-independent-selected-read-complete",
     "reviewerIsHuman": false,
     "scope": "已刊各篇的逐篇指纹有效，本次修订由独立读者另行回读。",
-    "sourceSha256": "e54e43cc417fb4a503103d2c93a21c4268ec8aad2f9f009e21a14d5d193df14f",
+    "sourceSha256": "88791035588e1de550218c5cc75a2639a66301f8b2ce88045df988976ed15168",
     "editor": "/root/ordinary_reader",
-    "wholeArticlesRead": 24,
+    "wholeArticlesRead": 36,
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-024.json"
   },
   "sourceEvidence": [
@@ -261,6 +261,25 @@
         "24/4/丑"
       ],
       "finding": "重读原稿与已通过项目的同卦文章，删去就近重复的结论、顺序和生硬转述，按普通读者回评再修。"
+    },
+    {
+      "id": "hex-024-reader-feedback-8879103558",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "24/3/寅",
+        "24/3/卯",
+        "24/3/辰",
+        "24/3/巳",
+        "24/3/午",
+        "24/3/未",
+        "24/3/申",
+        "24/3/酉",
+        "24/3/戌",
+        "24/3/亥",
+        "24/3/子",
+        "24/3/丑"
+      ],
+      "finding": "重读原稿与已通过项目的同卦文章，删去就近重复的结论、顺序和生硬转述，按普通读者回评再修。"
     }
   ],
   "lineReviews": [
@@ -445,8 +464,8 @@
       "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-12-03T22:19:36.945Z",
-  "sourceSha256": "e54e43cc417fb4a503103d2c93a21c4268ec8aad2f9f009e21a14d5d193df14f",
+  "reviewedAt": "2026-12-03T22:45:51.811Z",
+  "sourceSha256": "88791035588e1de550218c5cc75a2639a66301f8b2ce88045df988976ed15168",
   "checks": {
     "scope": "地雷复已写72篇",
     "chartComparisons": 1944,
@@ -591,85 +610,166 @@
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-024.json"
+    },
+    {
+      "scope": "依用户反馈回修正文语序、解释和独立起笔，参照已通过的问项同卦断语。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "e54e43cc417fb4a503103d2c93a21c4268ec8aad2f9f009e21a14d5d193df14f",
+      "previousSourceSha256": "bd696a212bc1c94bd9410212e88d61691aabcf2e7cc919665f15ff158fc77289",
+      "articleReviews": [
+        {
+          "key": "24/4/寅",
+          "articleSha256": "335856746e3bc42c121992cff58213933501e2575be9babe6144387a673f14aa",
+          "oldArticleSha256": "40b9d09b5d649e92b354e3b545fd96aa3e60d581e8b05a4760134d962f1a23f5",
+          "finding": "用变上震得令作开头，删考生已会什么；末木同气虽有力也只参末段，把初中三处弱土分开。"
+        },
+        {
+          "key": "24/4/卯",
+          "articleSha256": "6a2e818115df087c52c48812b02d316ed670df26522855b81ba341c2b3f11884",
+          "oldArticleSha256": "ca4cfa75273dacdc7513719ff45ef99b7babd9f8ce3a33422b6484a1a4086155",
+          "finding": "以中行和独复的区别落笔，保留两旺木的实际接应，去掉已有表现据以定好坏的断语。"
+        },
+        {
+          "key": "24/4/辰",
+          "articleSha256": "7937f9b65975644a27e17827dd4b80c4f8f7e7361f6f1092ee51b5eb374af770",
+          "oldArticleSha256": "69d453c82e25cb430036eb597c3fddef1b791f15a955655c9dbc8f0c126d8557",
+          "finding": "说清前中制旺土和末后相合的差别，木弱不等于考生本领薄。原八篇无单日之一照旧。"
+        },
+        {
+          "key": "24/4/巳",
+          "articleSha256": "cf6c2d51f5cf9536aec9f95a294c02080bf51684092db0599b6ec81a07a61d19",
+          "oldArticleSha256": "802ad23edbb6251b8585ca79eb51bfb133a975e17fb59d0ec32c6242b0005225",
+          "finding": "前中坤土夏月有气，末段两震俱退；不把同类说成补了实际本领，维持无单独取期。"
+        },
+        {
+          "key": "24/4/午",
+          "articleSha256": "75a228519a9590b3a3b085aa4152cda856a8539a90ba78d4db1d4410fc720e99",
+          "oldArticleSha256": "924898b73be3adfc0bb09d80af9512c3276acee7c9b8d82be9ff13d0da8aa7fd",
+          "finding": "从变后少一土待制起笔，核清午火是月令且未见火卦；前中难与末段稍缓一起断，不重演已有表现。"
+        },
+        {
+          "key": "24/4/未",
+          "articleSha256": "b1873e8253702f7d0d095f2228b95b6a0b9fb87a6f56e947349d0047f9f7ef94",
+          "oldArticleSha256": "e6c6579c581dd4a8471eba2cd6363cee2dd7dcf599bcf9952fc47a7b90bdc22c",
+          "finding": "由经义之顺道先切入，后说三坤旺、二震弱；按实际转卦看相应，删已能回到正确思路之类推断。"
+        },
+        {
+          "key": "24/4/申",
+          "articleSha256": "77bc511ba8a09c2c09e22a5dad8abb392aec92ba6ae2c10065aa50fa2b8e54b2",
+          "oldArticleSha256": "98bca3684a73acfe7b81e4793b4f8c86f381c4decac655dbcfe358c73474b82d",
+          "finding": "强调卦中土休木死，比较申与春时，勿把土弱当成前头不用出力；删具体纠正偏差之说。"
+        },
+        {
+          "key": "24/4/酉",
+          "articleSha256": "fe21d9914306eaebeb9fc2d5d66e64a8891759ca8a76d405e3f2e06816f86129",
+          "oldArticleSha256": "e61431ac2fe0bd01f53891fbaa73522ed3214ebf25269baec8e6ea7b4f9dbf73",
+          "finding": "把时令旺金和卦中未见金分开，解释初中三个坤土、末震弱同气，结论与日期范围不变。"
+        },
+        {
+          "key": "24/4/戌",
+          "articleSha256": "9af64a0ca12b7bd444bd1630a9a6a1f97c0f58d5b4cdae80956e8a4a695447f0",
+          "oldArticleSha256": "8af28694c5e7d013e159ccada6dde71480cdd1ca37d106057a028cce1c377169",
+          "finding": "末相合并未新得水生，前段弱木制旺土，末相合的好处按其分量留；无单一转折，不另取日。"
+        },
+        {
+          "key": "24/4/亥",
+          "articleSha256": "b1d5da111ae316f4e2bb0b9765262762fae09272c2aa3de5b9b7101ec52f2c5d",
+          "oldArticleSha256": "194de1955a465764bdea1307318f651d1a7ff7877b3e1e52e1ab4bbde549a86d",
+          "finding": "冬令木得气及卦中无水生木分别写，末有力相合是取寅卯参收尾的原因，删稳定发挥的假定。"
+        },
+        {
+          "key": "24/4/子",
+          "articleSha256": "c005df7c835fdce4a3caa0baa7b1caff5cd2b479e652a5eefecfe9c1dac0b6c4",
+          "oldArticleSha256": "3fed71f269e054e8894409e523cea30b528f9429e8f9e94b15e4393a8a707a22",
+          "finding": "先掂下震去制三处弱土，再看末处比和，保留成功；公布时间不从收尾参考日推。"
+        },
+        {
+          "key": "24/4/丑",
+          "articleSha256": "e33316bc2e9c923ae001087cd3b390dfe0657d1afa308be3b6c74823d6775378",
+          "oldArticleSha256": "e566e5da85580aeacd2376d287b1b24757d6339e2b12dbb1f197d31842f4a996",
+          "finding": "按上下两木俱弱判断末段相合有限，三个旺土仍待木亲自制。解释爻不许吉的用源，留无额外日期。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-024.json"
     }
   ],
   "revisionReadback": {
     "scope": "依用户反馈回修正文语序、解释和独立起笔，参照已通过的问项同卦断语。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "e54e43cc417fb4a503103d2c93a21c4268ec8aad2f9f009e21a14d5d193df14f",
-    "previousSourceSha256": "bd696a212bc1c94bd9410212e88d61691aabcf2e7cc919665f15ff158fc77289",
+    "sourceSha256": "88791035588e1de550218c5cc75a2639a66301f8b2ce88045df988976ed15168",
+    "previousSourceSha256": "e54e43cc417fb4a503103d2c93a21c4268ec8aad2f9f009e21a14d5d193df14f",
     "articleReviews": [
       {
-        "key": "24/4/寅",
-        "articleSha256": "335856746e3bc42c121992cff58213933501e2575be9babe6144387a673f14aa",
-        "oldArticleSha256": "40b9d09b5d649e92b354e3b545fd96aa3e60d581e8b05a4760134d962f1a23f5",
-        "finding": "用变上震得令作开头，删考生已会什么；末木同气虽有力也只参末段，把初中三处弱土分开。"
+        "key": "24/3/寅",
+        "articleSha256": "b90f165d8f4048d334071dce94e15f89c03ebad40a986d50b77a6124e3673b7a",
+        "oldArticleSha256": "b83ed03d7a9a0c30cd34e40b4e2776e11456c3cabcc97b0fc6ccf923ebf85de7",
+        "finding": "先说旺震克弱坤，后说末离实际生扶，去掉已经会什么和现在发挥多少。期用巳午看末助。"
       },
       {
-        "key": "24/4/卯",
-        "articleSha256": "6a2e818115df087c52c48812b02d316ed670df26522855b81ba341c2b3f11884",
-        "oldArticleSha256": "ca4cfa75273dacdc7513719ff45ef99b7babd9f8ce3a33422b6484a1a4086155",
-        "finding": "以中行和独复的区别落笔，保留两旺木的实际接应，去掉已有表现据以定好坏的断语。"
+        "key": "24/3/卯",
+        "articleSha256": "7fdef0022bfc196f449f72c6f5c5491ff15d0a21cee84e7c710f76e119038823",
+        "oldArticleSha256": "ce5f74663fb0a64f66e15a52e124ccaf98e8bb5c1d19358e9539d4e16999c12b",
+        "finding": "从频复不同注解起笔，中段同土不作生扶，末火有气才见转而生土，保留只取末助。"
       },
       {
-        "key": "24/4/辰",
-        "articleSha256": "7937f9b65975644a27e17827dd4b80c4f8f7e7361f6f1092ee51b5eb374af770",
-        "oldArticleSha256": "69d453c82e25cb430036eb597c3fddef1b791f15a955655c9dbc8f0c126d8557",
-        "finding": "说清前中制旺土和末后相合的差别，木弱不等于考生本领薄。原八篇无单日之一照旧。"
+        "key": "24/3/辰",
+        "articleSha256": "1395818077142549f9a7d17f84285531f666e7e34c28bbd744bebc9a1f571e3a",
+        "oldArticleSha256": "183c3f8a2e0ec25110c1505ea59454dc756ea7ba37de33dd5512a8c46b3951d8",
+        "finding": "旺坤先承轻克、中间同土，退势末火仍生坤。原名成期恢复获知合格用途。"
       },
       {
-        "key": "24/4/巳",
-        "articleSha256": "cf6c2d51f5cf9536aec9f95a294c02080bf51684092db0599b6ec81a07a61d19",
-        "oldArticleSha256": "802ad23edbb6251b8585ca79eb51bfb133a975e17fb59d0ec32c6242b0005225",
-        "finding": "前中坤土夏月有气，末段两震俱退；不把同类说成补了实际本领，维持无单独取期。"
+        "key": "24/3/巳",
+        "articleSha256": "38e7c8662333e3511b9543458523541939447e56615bc6c7e7d08c31a732585e",
+        "oldArticleSha256": "bee2b32a4c7aeb6e0146e8b98773be0ccaa1a7d3dbdd0d0359370415e5d9e6c3",
+        "finding": "变后旺离是最后有力的生，不用已练熟或已表现作依据；巳午日名成与复爻经义分开。"
       },
       {
-        "key": "24/4/午",
-        "articleSha256": "75a228519a9590b3a3b085aa4152cda856a8539a90ba78d4db1d4410fc720e99",
-        "oldArticleSha256": "924898b73be3adfc0bb09d80af9512c3276acee7c9b8d82be9ff13d0da8aa7fd",
-        "finding": "从变后少一土待制起笔，核清午火是月令且未见火卦；前中难与末段稍缓一起断，不重演已有表现。"
+        "key": "24/3/午",
+        "articleSha256": "4dbc7b61bb5029feef14ffe7ed9776bb81e7ea5fc8a0d56b7792f583e64282f0",
+        "oldArticleSha256": "30a0f4ddf3cf1378a3ca4ddecd7742a82445a4adfc684f423a864155aeeb323e",
+        "finding": "区分时令旺火、卦实际下离和同气坤，爻辞不挪作现场经历；巳午日为可能获知合格。"
       },
       {
-        "key": "24/4/未",
-        "articleSha256": "b1873e8253702f7d0d095f2228b95b6a0b9fb87a6f56e947349d0047f9f7ef94",
-        "oldArticleSha256": "e6c6579c581dd4a8471eba2cd6363cee2dd7dcf599bcf9952fc47a7b90bdc22c",
-        "finding": "由经义之顺道先切入，后说三坤旺、二震弱；按实际转卦看相应，删已能回到正确思路之类推断。"
+        "key": "24/3/未",
+        "articleSha256": "37c5f0e2c580c90187c25a5edd211f75d597b05e5bcabc7a91f8f7a0d94e72cc",
+        "oldArticleSha256": "c12583690aea7c7153e7c0182c4a8ea19a5dfc7f947cc98ecf9a42e431298fb5",
+        "finding": "土旺木轻克，末火虽不旺仍有助，与原坤已有力合断可成。名成日和公布安排作清楚区分。"
       },
       {
-        "key": "24/4/申",
-        "articleSha256": "77bc511ba8a09c2c09e22a5dad8abb392aec92ba6ae2c10065aa50fa2b8e54b2",
-        "oldArticleSha256": "98bca3684a73acfe7b81e4793b4f8c86f381c4decac655dbcfe358c73474b82d",
-        "finding": "强调卦中土休木死，比较申与春时，勿把土弱当成前头不用出力；删具体纠正偏差之说。"
+        "key": "24/3/申",
+        "articleSha256": "15635f879e885c0d386e3b66c5be95cad4cae7b78110163522198e37d2e90909",
+        "oldArticleSha256": "fb6c006954ad959bc3049f8216029b948eb67a550c69938a9386b8d813b6dd98",
+        "finding": "秋木少气克土很浅、末离弱只薄助，分别照实；日期只参收尾而不写通知。"
       },
       {
-        "key": "24/4/酉",
-        "articleSha256": "fe21d9914306eaebeb9fc2d5d66e64a8891759ca8a76d405e3f2e06816f86129",
-        "oldArticleSha256": "e61431ac2fe0bd01f53891fbaa73522ed3214ebf25269baec8e6ea7b4f9dbf73",
-        "finding": "把时令旺金和卦中未见金分开，解释初中三个坤土、末震弱同气，结论与日期范围不变。"
+        "key": "24/3/酉",
+        "articleSha256": "397f48e07cf6bd2ea3ccba7460efaa1a3eee939007c23264e5c5e8b9c674235a",
+        "oldArticleSha256": "06959f74365171cb0c5184166f4dd8014e1b0a274e2cf8615fb1fef8af9d2e93",
+        "finding": "以同类相合、生扶各落一段组织，删已经用过哪些本领，巳午日照末助看。"
       },
       {
-        "key": "24/4/戌",
-        "articleSha256": "9af64a0ca12b7bd444bd1630a9a6a1f97c0f58d5b4cdae80956e8a4a695447f0",
-        "oldArticleSha256": "8af28694c5e7d013e159ccada6dde71480cdd1ca37d106057a028cce1c377169",
-        "finding": "末相合并未新得水生，前段弱木制旺土，末相合的好处按其分量留；无单一转折，不另取日。"
+        "key": "24/3/戌",
+        "articleSha256": "00947c34195e901c7089688e4e1c313b01f971a825f32b1c88a7e11ccdda8f92",
+        "oldArticleSha256": "eabc20c104a45a8d59b2519e4c444aebb5e8eb5664618b24ddb43164b49865e8",
+        "finding": "原坤旺担轻克和终局有退火来生各算，原名成期恢复等合格消息，不作末助窗口。"
       },
       {
-        "key": "24/4/亥",
-        "articleSha256": "b1d5da111ae316f4e2bb0b9765262762fae09272c2aa3de5b9b7101ec52f2c5d",
-        "oldArticleSha256": "194de1955a465764bdea1307318f651d1a7ff7877b3e1e52e1ab4bbde549a86d",
-        "finding": "冬令木得气及卦中无水生木分别写，末有力相合是取寅卯参收尾的原因，删稳定发挥的假定。"
+        "key": "24/3/亥",
+        "articleSha256": "52e07522e77e1c99b1cd6be6e790703ad73477e7c7717a7d374b8fede26661a6",
+        "oldArticleSha256": "98dfec85028164df888046b9722120ce0a5466285e3b9104eeab3a86aa8c0998",
+        "finding": "初木有气克弱坤，末火极薄却由克转生。保留正式原断和解释权重分歧，无获知成绩日。"
       },
       {
-        "key": "24/4/子",
-        "articleSha256": "c005df7c835fdce4a3caa0baa7b1caff5cd2b479e652a5eefecfe9c1dac0b6c4",
-        "oldArticleSha256": "3fed71f269e054e8894409e523cea30b528f9429e8f9e94b15e4393a8a707a22",
-        "finding": "先掂下震去制三处弱土，再看末处比和，保留成功；公布时间不从收尾参考日推。"
+        "key": "24/3/子",
+        "articleSha256": "491da7c6399a2caa075accc1ea2d5fb486a87f58601aaeb908ffbad6013cad39",
+        "oldArticleSha256": "faf2887cbcb51112103a9b1a6a44ca67f8f703bdc5a55f1005f88db39cc01b24",
+        "finding": "冬土弱、中同类也弱，最末离转来生但少力；依原断取成，日期只参末助。"
       },
       {
-        "key": "24/4/丑",
-        "articleSha256": "e33316bc2e9c923ae001087cd3b390dfe0657d1afa308be3b6c74823d6775378",
-        "oldArticleSha256": "e566e5da85580aeacd2376d287b1b24757d6339e2b12dbb1f197d31842f4a996",
-        "finding": "按上下两木俱弱判断末段相合有限，三个旺土仍待木亲自制。解释爻不许吉的用源，留无额外日期。"
+        "key": "24/3/丑",
+        "articleSha256": "e1245f21c8c8443e6a692660f720f4aec745e8bd8552a2b512de31497a796bc8",
+        "oldArticleSha256": "709070942c1721d56754f91b754896f51cad62d56567942e4c645a9b879953d9",
+        "finding": "土当旺初克轻、中能相合，末火少量生土定合格。日期按原名成角色恢复为参考合格消息。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-024.json"
@@ -1895,6 +1995,1142 @@
           "体克三土说明相对费力，不可计为个人学力或已耗掉的分数；两震同气说明终段关系，两者不能变成“学会的东西保留到了最后”的真实履历。春冬专业栏亦有“稳住所学”“维持已有发挥”，秋栏也写“应有本领”，后续回修须核说明与正文口径。"
         ]
       }
+    },
+    {
+      "primaryId": 24,
+      "movingLine": 3,
+      "previousSourceSha256": "e54e43cc417fb4a503103d2c93a21c4268ec8aad2f9f009e21a14d5d193df14f",
+      "editor": "Codex",
+      "wholeArticlesRead": 12,
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 3,
+        "stage": "已刊旧稿独立预读",
+        "reviewedCommit": "3ff559cb163d75371b123dd9bdaafe1cd952e1dd",
+        "sourcePath": "sources/editorial/exam/monthly/hex-024.json",
+        "sourceSha256": "e54e43cc417fb4a503103d2c93a21c4268ec8aad2f9f009e21a14d5d193df14f",
+        "articleReviews": [
+          {
+            "key": "24/3/寅",
+            "verdict": "退修",
+            "originalTitle": "开头吃力，最后有力量帮你考过去",
+            "originalArticleSha256": "b83ed03d7a9a0c30cd34e40b4e2776e11456c3cabcc97b0fc6ccf923ebf85de7",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/spring-wood",
+            "retain": "死坤受旺震克，开局五候中最重；中两死坤仅同气，收尾相离生土可稍解。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末段实际得到扶助",
+                "传统以末离参后段得助",
+                "相离变用生死坤，取巳、午日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "末题条件倒推回来，照出第一题的错",
+              "卡住时先往后做，答案常藏在后面的题里。",
+              "相离变用生死坤，取巳、午日。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，末段实际得到扶助，属吉应。传统以末离参后段得助",
+            "timingToPreserve": "末下离取巳、午日，只参收束时略得助力。",
+            "timingFinding": "可见日期与最终规则同指末助；不推合格消息。",
+            "quotedProblems": [
+              "平时会的本领在这一段也难以顺畅用出来。",
+              "到了真正看结果的时候，末尾这股火能生扶弱土，使后面有力量把前面留下的差距补起。"
+            ],
+            "revision": "以旺震克死坤、末相离生弱土说明先重后解；“平时会的”“留下的差距”并无事实依据。"
+          },
+          {
+            "key": "24/3/卯",
+            "verdict": "退修",
+            "originalTitle": "前半程难以发挥，收尾能够见好",
+            "originalArticleSha256": "ce5f74663fb0a64f66e15a52e124ccaf98e8bb5c1d19358e9539d4e16999c12b",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/spring-wood",
+            "retain": "死坤受旺震克，开局五候中最重；中两死坤仅同气，收尾相离生土可稍解。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末段从制约转为支持",
+                "传统以末离参收尾得助",
+                "相离变用生死坤，取巳、午日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "末题条件倒推回来，照出第一题的错",
+              "卡住时先往后做，答案常藏在后面的题里。",
+              "相离变用生死坤，取巳、午日。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，末段从制约转为支持，属吉应。传统以末离参收尾得助",
+            "timingToPreserve": "末下离取巳、午日，只参收束时略得助力。",
+            "timingFinding": "可见日期与最终规则同指末助；不推合格消息。",
+            "quotedProblems": [
+              "两处坤土在中途和自己同类，能让已经会的接着用。",
+              "开头即使没把所学完整发挥出来，中间尚能留下一些正常表现，最后卦象转为有力相助。"
+            ],
+            "revision": "两互是同气，不能推出已经学会了什么、正常发挥到哪一步。末段水准好转已多次复述。"
+          },
+          {
+            "key": "24/3/辰",
+            "verdict": "退修",
+            "originalTitle": "原来有本领，收尾再得一点帮助",
+            "originalArticleSha256": "183c3f8a2e0ec25110c1505ea59454dc756ea7ba37de33dd5512a8c46b3951d8",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/seasonal-earth",
+            "retain": "坤旺，初震囚来克不重，中两旺坤同气，末休离轻生。土本来有力，名成取日不要求末火旺。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "末段以小助补足原有基础",
+                "传统以末离参求名得助",
+                "休离变用生旺坤，依求名取巳、午日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格名单公布，号码在上面",
+              "名单以主办方官网为准，号码逐位核对。",
+              "休离变用生旺坤，依求名取巳、午日。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，末段以小助补足原有基础，属吉应。传统以末离参求名得助",
+            "timingToPreserve": "末下离取巳、午日，传统参可能得知本场合格消息；实际公布照考方。",
+            "timingFinding": "期栏所给日子不缺，所指却变成末段得助；须还原结果事件。",
+            "quotedProblems": [
+              "卦中上坤代表你，在辰月正旺，本来就有能应考的本领。",
+              "《占卦诀》说既有生扶又有克制，中间仍会有阻节。"
+            ],
+            "revision": "旺坤不证明实际本领；“事有阻节”指全事有阻，不能借“中间”误置为两互受阻，本盘实阻在初震。"
+          },
+          {
+            "key": "24/3/巳",
+            "verdict": "退修",
+            "originalTitle": "火到收尾正有力，考到后面更稳",
+            "originalArticleSha256": "bee2b32a4c7aeb6e0146e8b98773be0ccaa1a7d3dbdd0d0359370415e5d9e6c3",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/summer-fire",
+            "retain": "相坤受休震之克轻，中两相坤同气，末离旺能生土，过得较顺。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "旺离在末段扶助夏土",
+                "传统以末离参求名得助",
+                "旺离变用生相坤，依求名取巳、午日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "成绩出来，这一科标着合格",
+              "查分页上看正式成绩，截图留底。",
+              "旺离变用生相坤，依求名取巳、午日。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，旺离在末段扶助夏土，属吉应。传统以末离参求名得助",
+            "timingToPreserve": "末下离取巳、午日，传统参可能得知本场合格消息；实际公布照考方。",
+            "timingFinding": "期栏所给日子不缺，所指却变成末段得助；须还原结果事件。",
+            "quotedProblems": [
+              "自己有本领应付开头，后来又有实在的助力。",
+              "末离本身也旺，足以把本来平稳的表现往上托。"
+            ],
+            "revision": "相坤能承旺离是判断依据，不能指认考生原先表现平稳，更不能把旺火日写为当天得到作答帮助。"
+          },
+          {
+            "key": "24/3/午",
+            "verdict": "退修",
+            "originalTitle": "能稳住本来的发挥，后来再得实助",
+            "originalArticleSha256": "30a0f4ddf3cf1378a3ca4ddecd7742a82445a4adfc684f423a864155aeeb323e",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/summer-fire",
+            "retain": "相坤受休震之克轻，中两相坤同气，末离旺能生土，过得较顺。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "旺离使末段发挥更稳",
+                "末段得到实际扶助",
+                "旺离变用生相坤，依求名取巳、午日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "成绩出来，这一科标着合格",
+              "查分页上看正式成绩，截图留底。",
+              "旺离变用生相坤，依求名取巳、午日。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，旺离使末段发挥更稳，属吉应。末段得到实际扶助",
+            "timingToPreserve": "末下离取巳、午日，传统参可能得知本场合格消息；实际公布照考方。",
+            "timingFinding": "期栏所给日子不缺，所指却变成末段得助；须还原结果事件。",
+            "quotedProblems": [
+              "能从容发挥平时的本领，是午月这一场的长处。",
+              "开始的好处是可以稳住，结尾这一步才能使表现更好。"
+            ],
+            "revision": "两句都把季令和阶段关系写成赛场表现；六三爻意为能复，末卦明夷守正也不能证明读者从容。"
+          },
+          {
+            "key": "24/3/未",
+            "verdict": "退修",
+            "originalTitle": "原先应付得来，最后补上的不多也够用",
+            "originalArticleSha256": "c12583690aea7c7153e7c0182c4a8ea19a5dfc7f947cc98ecf9a42e431298fb5",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/seasonal-earth",
+            "retain": "坤旺，初震囚来克不重，中两旺坤同气，末休离轻生。土本来有力，名成取日不要求末火旺。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "末离轻助补在结果",
+                "末段已有基础再得助益",
+                "休离变用生旺坤，依求名取巳、午日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格名单公布，号码在上面",
+              "名单以主办方官网为准，号码逐位核对。",
+              "休离变用生旺坤，依求名取巳、午日。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，末离轻助补在结果，属吉应。末段已有基础再得助益",
+            "timingToPreserve": "末下离取巳、午日，传统参可能得知本场合格消息；实际公布照考方。",
+            "timingFinding": "期栏所给日子不缺，所指却变成末段得助；须还原结果事件。",
+            "quotedProblems": [
+              "开头有阻碍但很轻，中间也能照平时的本领做下去。",
+              "收尾则应再看生扶有多少，得助的离火虽不旺，所生的坤土本来不弱。"
+            ],
+            "revision": "前一句虚设现有能力；后一句“得助的离火”让读者误把离当此处受助者，这一直接关系是末离生上坤。"
+          },
+          {
+            "key": "24/3/申",
+            "verdict": "退修",
+            "originalTitle": "开头留得住余力，最后一点帮助用得上",
+            "originalArticleSha256": "fb6c006954ad959bc3049f8216029b948eb67a550c69938a9386b8d813b6dd98",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/autumn-metal",
+            "retain": "坤休、震死，初克极轻；中两休坤同气，囚离末生力薄，能过而不从容。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末离助力较轻但能接上",
+                "后段得到少量补益",
+                "囚离末用生休坤，按巳、午日参弱助。"
+              ]
+            ],
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "卷尾那题的一个数核准了错的前提",
+              "打了记号的地方，到最后一题再拿来对。",
+              "囚离末用生休坤，按巳、午日参弱助。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，末离助力较轻但能接上，属吉应。后段得到少量补益",
+            "timingToPreserve": "末下离取巳、午日，只参收束时略得助力。",
+            "timingFinding": "可见日期与最终规则同指末助；不推合格消息。",
+            "quotedProblems": [
+              "中间可保住手上原有的能力，末尾的火虽也不强，给到的是原来没有的一点补益，够在最后帮上忙。",
+              "真正相合之处，正在于开头基本没把余力用尽，中间又能照以前所学来发挥，后面一点扶助于是有地方用得上。"
+            ],
+            "revision": "死震对休坤限制轻、囚离仅薄生，这些不是考生体力和以往所学的记录。"
+          },
+          {
+            "key": "24/3/酉",
+            "verdict": "退修",
+            "originalTitle": "没有把力气费在开头，末尾得到所需的帮助",
+            "originalArticleSha256": "06959f74365171cb0c5184166f4dd8014e1b0a274e2cf8615fb1fef8af9d2e93",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/autumn-metal",
+            "retain": "坤休、震死，初克极轻；中两休坤同气，囚离末生力薄，能过而不从容。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末尾的离火略能扶土",
+                "依变卦参后段所获助益",
+                "囚离末用生休坤，按巳、午日参弱助。"
+              ]
+            ],
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "卷尾那题的一个数核准了错的前提",
+              "打了记号的地方，到最后一题再拿来对。",
+              "囚离末用生休坤，按巳、午日参弱助。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，末尾的离火略能扶土，属吉应。依变卦参后段所获助益",
+            "timingToPreserve": "末下离取巳、午日，只参收束时略得助力。",
+            "timingFinding": "可见日期与最终规则同指末助；不推合格消息。",
+            "quotedProblems": [
+              "虽然木可以克土，开头这股约束实际很小，你可以保留大部分本来能用的力量，留在中间和收尾发挥。",
+              "末端少量的支持落得恰好，和前半场能留住本领合起来，才把最后的表现托到合格。"
+            ],
+            "revision": "“大部分”和“前半场能留住本领”把已经发挥的比例写实，末段薄生只支持占断，不能倒算发挥量。"
+          },
+          {
+            "key": "24/3/戌",
+            "verdict": "退修",
+            "originalTitle": "开头不妨碍发挥，后来有一点实在的补益",
+            "originalArticleSha256": "eabc20c104a45a8d59b2519e4c444aebb5e8eb5664618b24ddb43164b49865e8",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/seasonal-earth",
+            "retain": "坤旺，初震囚来克不重，中两旺坤同气，末休离轻生。土本来有力，名成取日不要求末火旺。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "末离小助见于结果",
+                "传统从变卦参末段得助",
+                "休离变用生旺坤，依求名取巳、午日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格名单公布，号码在上面",
+              "名单以主办方官网为准，号码逐位核对。",
+              "休离变用生旺坤，依求名取巳、午日。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，末离小助见于结果，属吉应。传统从变卦参末段得助",
+            "timingToPreserve": "末下离取巳、午日，传统参可能得知本场合格消息；实际公布照考方。",
+            "timingFinding": "期栏所给日子不缺，所指却变成末段得助；须还原结果事件。",
+            "quotedProblems": [
+              "等到最后，原先克你的那端转作来扶你，所给的并不厚，但正好能补上最后所差的那一点。",
+              "这些话放到考试里，说明开头有了不如平日的地方，早些回到自己的本领上，有办法把中间的表现维持住。"
+            ],
+            "revision": "未有平日表现可比，也不知道最后差多少；以土旺、震囚和离休说明有利但末助不厚。"
+          },
+          {
+            "key": "24/3/亥",
+            "verdict": "退修",
+            "originalTitle": "开头吃力，最后才有转机",
+            "originalArticleSha256": "98dfec85028164df888046b9722120ce0a5466285e3b9104eeab3a86aa8c0998",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/winter-water",
+            "retain": "坤囚、震相，初克有力；中两囚坤同气，末离死，微生仍在。按现行终应判成，作者保留权重分歧。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末离弱助，收尾转向",
+                "传统从离火参末段微助",
+                "死离变用生囚坤，取巳、午日参弱助。"
+              ]
+            ],
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "卷尾一道写熟的小题补上关键几分",
+              "同一处别改第三遍，时间留给卷尾熟题。",
+              "死离变用生囚坤，取巳、午日参弱助。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，末离弱助，收尾转向，属吉应。传统从离火参末段微助",
+            "timingToPreserve": "末下离取巳、午日，只参收束时略得助力。",
+            "timingFinding": "可见日期与最终规则同指末助；不推合格消息。",
+            "quotedProblems": [
+              "火在冬天最弱，真正扶到你的分量也小，所以这一场由难而成，能取的幅度只在合格。",
+              "遇到另有变化的事情，后面的好处却难一并保住。"
+            ],
+            "revision": "初克、尾微生有权重分歧，不可量化过线幅度。孔疏的“它来难保”限自守之外另有他事，并非预告考试会另生变故。"
+          },
+          {
+            "key": "24/3/子",
+            "verdict": "退修",
+            "originalTitle": "最难的是起步，能过要看后面的变化",
+            "originalArticleSha256": "faf2887cbcb51112103a9b1a6a44ca67f8f703bdc5a55f1005f88db39cc01b24",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/winter-water",
+            "retain": "坤囚、震相，初克有力；中两囚坤同气，末离死，微生仍在。按现行终应判成，作者保留权重分歧。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "冬令末火所助有限",
+                "依末离参收尾略有支持",
+                "死离变用生囚坤，取巳、午日参弱助。"
+              ]
+            ],
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "卷尾一道写熟的小题补上关键几分",
+              "同一处别改第三遍，时间留给卷尾熟题。",
+              "死离变用生囚坤，取巳、午日参弱助。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，冬令末火所助有限，属吉应。依末离参收尾略有支持",
+            "timingToPreserve": "末下离取巳、午日，只参收束时略得助力。",
+            "timingFinding": "可见日期与最终规则同指末助；不推合格消息。",
+            "quotedProblems": [
+              "开考时不大顺手，这场考试最后能过。",
+              "末火少力，所见的通过也只取能达到合格这一步。"
+            ],
+            "revision": "冬震相克囚土可说开始压力较大，不据此确知开考手感，也不能据死离算分。保留末微生从而能过的最终判法。"
+          },
+          {
+            "key": "24/3/丑",
+            "verdict": "退修",
+            "originalTitle": "自己能站稳，末尾再添一点支持",
+            "originalArticleSha256": "709070942c1721d56754f91b754896f51cad62d56567942e4c645a9b879953d9",
+            "originalOutcome": "favourable",
+            "formalKey": "career.exams.exam/24/3/seasonal-earth",
+            "retain": "坤旺，初震囚来克不重，中两旺坤同气，末休离轻生。土本来有力，名成取日不要求末火旺。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "收尾得到轻度补益",
+                "从变卦取末段得助之期",
+                "休离变用生旺坤，依求名取巳、午日。"
+              ]
+            ],
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格名单公布，号码在上面",
+              "名单以主办方官网为准，号码逐位核对。",
+              "休离变用生旺坤，依求名取巳、午日。"
+            ],
+            "printedTiming": "可留意本月15、16号前后，收尾得到轻度补益，属吉应。从变卦取末段得助之期",
+            "timingToPreserve": "末下离取巳、午日，传统参可能得知本场合格消息；实际公布照考方。",
+            "timingFinding": "期栏所给日子不缺，所指却变成末段得助；须还原结果事件。",
+            "quotedProblems": [
+              "丑月土旺，代表你的坤土有足够的分量，手里的本领能照常用出来。",
+              "中间的两处坤让你稳定发挥，到这一处才在原有的基础上得到补益。"
+            ],
+            "revision": "中途两互与体同土是关系，未能证明稳定发挥。区分末离轻生这一原由与土月火日用于获知合格。"
+          }
+        ],
+        "sourceSelection": "以固定提交刊本的十二条为旧刊事实。应保留的结论取 review-v2 当爻 final.to 和十二月作者逐爻读回；应保留的事件取正式 timing 决定，保留原声明时再对现行五候输入查明所指。把更早六角色 TSV 和盲审判定逐候另列，避免把作废值继承过来。",
+        "fiveSeasons": [
+          {
+            "months": "寅卯",
+            "season": "spring-wood",
+            "earlyAuditOutcome": "difficult",
+            "reviewRecordedOldOutcome": "difficult",
+            "blindVerdict": "conditional",
+            "publishedSeasonInputOutcome": "favourable",
+            "formalFinal": {
+              "from": "conditional",
+              "to": "favourable",
+              "rules": [
+                "READING_POLICY_V2 §2 R2 有生有克",
+                "§13 第 2 步：R2 变用生体 → 成；《体用互变之诀》「变生体及比和，则事事临终有吉利」（798 行）",
+                "§13 第 3 步：六三厉无咎，无凶吝之辞，结论不翻"
+              ],
+              "note": "定稿只判成与不成：有生有克而变用离火生体，按「变生体及比和，则事事临终有吉利」定为能过；正文整篇按能过写。应期不改。"
+            },
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原声明：support / changed_use，种类与该位置对原体的关系一致，吉凶与新结论相合。"
+            },
+            "formalKey": "career.exams.exam/24/3/spring-wood",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末题条件倒推回来，照出第一题的错",
+                "卡住时先往后做，答案常藏在后面的题里。",
+                "相离变用生死坤，取巳、午日。"
+              ]
+            ],
+            "stages": [
+              [
+                24,
+                "地雷复"
+              ],
+              [
+                2,
+                "坤为地"
+              ],
+              [
+                36,
+                "地火明夷"
+              ]
+            ],
+            "nodes": [
+              [
+                "use",
+                "震",
+                "木",
+                "旺"
+              ],
+              [
+                "body",
+                "坤",
+                "土",
+                "死"
+              ],
+              [
+                "use_mutual",
+                "坤",
+                "土",
+                "死"
+              ],
+              [
+                "body_mutual",
+                "坤",
+                "土",
+                "死"
+              ],
+              [
+                "changed_use",
+                "离",
+                "火",
+                "相"
+              ],
+              [
+                "body_inherited",
+                "坤",
+                "土",
+                "死"
+              ]
+            ],
+            "retain": "死坤受旺震克，开局五候中最重；中两死坤仅同气，收尾相离生土可稍解。"
+          },
+          {
+            "months": "巳午",
+            "season": "summer-fire",
+            "earlyAuditOutcome": "favourable",
+            "reviewRecordedOldOutcome": "favourable",
+            "blindVerdict": "favourable",
+            "publishedSeasonInputOutcome": "favourable",
+            "formalFinal": {
+              "from": "favourable",
+              "to": "favourable",
+              "rules": [
+                "READING_POLICY_V2 §2 R2↑ 体旺克衰为吉",
+                "§13 吉即成",
+                "§13 第 3 步：六三厉无咎，无凶吝之辞，结论不翻"
+              ],
+              "note": "结论不变，定为能过；正文、计算说明与判断依据按定稿写。"
+            },
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原声明：name-support / changed_use，种类与该位置对原体的关系一致，吉凶与新结论相合。"
+            },
+            "formalKey": "career.exams.exam/24/3/summer-fire",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "成绩出来，这一科标着合格",
+                "查分页上看正式成绩，截图留底。",
+                "旺离变用生相坤，依求名取巳、午日。"
+              ]
+            ],
+            "stages": [
+              [
+                24,
+                "地雷复"
+              ],
+              [
+                2,
+                "坤为地"
+              ],
+              [
+                36,
+                "地火明夷"
+              ]
+            ],
+            "nodes": [
+              [
+                "use",
+                "震",
+                "木",
+                "休"
+              ],
+              [
+                "body",
+                "坤",
+                "土",
+                "相"
+              ],
+              [
+                "use_mutual",
+                "坤",
+                "土",
+                "相"
+              ],
+              [
+                "body_mutual",
+                "坤",
+                "土",
+                "相"
+              ],
+              [
+                "changed_use",
+                "离",
+                "火",
+                "旺"
+              ],
+              [
+                "body_inherited",
+                "坤",
+                "土",
+                "相"
+              ]
+            ],
+            "retain": "相坤受休震之克轻，中两相坤同气，末离旺能生土，过得较顺。"
+          },
+          {
+            "months": "申酉",
+            "season": "autumn-metal",
+            "earlyAuditOutcome": "difficult",
+            "reviewRecordedOldOutcome": "difficult",
+            "blindVerdict": "conditional",
+            "publishedSeasonInputOutcome": "favourable",
+            "formalFinal": {
+              "from": "conditional",
+              "to": "favourable",
+              "rules": [
+                "READING_POLICY_V2 §2 R2 有生有克",
+                "§13 第 2 步：R2 变用生体 → 成；《体用互变之诀》「变生体及比和，则事事临终有吉利」（798 行）",
+                "§13 第 3 步：六三厉无咎，无凶吝之辞，结论不翻"
+              ],
+              "note": "定稿只判成与不成：有生有克而变用离火生体，按「变生体及比和，则事事临终有吉利」定为能过；正文整篇按能过写。应期不改。"
+            },
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原声明：support / changed_use，种类与该位置对原体的关系一致，吉凶与新结论相合。"
+            },
+            "formalKey": "career.exams.exam/24/3/autumn-metal",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "卷尾那题的一个数核准了错的前提",
+                "打了记号的地方，到最后一题再拿来对。",
+                "囚离末用生休坤，按巳、午日参弱助。"
+              ]
+            ],
+            "stages": [
+              [
+                24,
+                "地雷复"
+              ],
+              [
+                2,
+                "坤为地"
+              ],
+              [
+                36,
+                "地火明夷"
+              ]
+            ],
+            "nodes": [
+              [
+                "use",
+                "震",
+                "木",
+                "死"
+              ],
+              [
+                "body",
+                "坤",
+                "土",
+                "休"
+              ],
+              [
+                "use_mutual",
+                "坤",
+                "土",
+                "休"
+              ],
+              [
+                "body_mutual",
+                "坤",
+                "土",
+                "休"
+              ],
+              [
+                "changed_use",
+                "离",
+                "火",
+                "囚"
+              ],
+              [
+                "body_inherited",
+                "坤",
+                "土",
+                "休"
+              ]
+            ],
+            "retain": "坤休、震死，初克极轻；中两休坤同气，囚离末生力薄，能过而不从容。"
+          },
+          {
+            "months": "亥子",
+            "season": "winter-water",
+            "earlyAuditOutcome": "difficult",
+            "reviewRecordedOldOutcome": "difficult",
+            "blindVerdict": "conditional",
+            "publishedSeasonInputOutcome": "favourable",
+            "formalFinal": {
+              "from": "conditional",
+              "to": "favourable",
+              "rules": [
+                "READING_POLICY_V2 §2 R2 有生有克",
+                "§13 第 2 步：R2 变用生体 → 成；《体用互变之诀》「变生体及比和，则事事临终有吉利」（798 行）",
+                "§13 第 3 步：六三厉无咎，无凶吝之辞，结论不翻"
+              ],
+              "note": "定稿只判成与不成：有生有克而变用离火生体，按「变生体及比和，则事事临终有吉利」定为能过；正文整篇按能过写。应期不改。"
+            },
+            "formalTiming": {
+              "changed": true,
+              "reason": "原取本用克体初阻凶应；定稿判为能过，盘中另有变用生体之处，改取其弱助事件，免只写凶事件。"
+            },
+            "formalKey": "career.exams.exam/24/3/winter-water",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "卷尾一道写熟的小题补上关键几分",
+                "同一处别改第三遍，时间留给卷尾熟题。",
+                "死离变用生囚坤，取巳、午日参弱助。"
+              ]
+            ],
+            "stages": [
+              [
+                24,
+                "地雷复"
+              ],
+              [
+                2,
+                "坤为地"
+              ],
+              [
+                36,
+                "地火明夷"
+              ]
+            ],
+            "nodes": [
+              [
+                "use",
+                "震",
+                "木",
+                "相"
+              ],
+              [
+                "body",
+                "坤",
+                "土",
+                "囚"
+              ],
+              [
+                "use_mutual",
+                "坤",
+                "土",
+                "囚"
+              ],
+              [
+                "body_mutual",
+                "坤",
+                "土",
+                "囚"
+              ],
+              [
+                "changed_use",
+                "离",
+                "火",
+                "死"
+              ],
+              [
+                "body_inherited",
+                "坤",
+                "土",
+                "囚"
+              ]
+            ],
+            "retain": "坤囚、震相，初克有力；中两囚坤同气，末离死，微生仍在。按现行终应判成，作者保留权重分歧。"
+          },
+          {
+            "months": "辰戌丑未",
+            "season": "seasonal-earth",
+            "earlyAuditOutcome": "favourable",
+            "reviewRecordedOldOutcome": "favourable",
+            "blindVerdict": "favourable",
+            "publishedSeasonInputOutcome": "favourable",
+            "formalFinal": {
+              "from": "favourable",
+              "to": "favourable",
+              "rules": [
+                "READING_POLICY_V2 §2 R2 有生有克",
+                "§13 第 2 步：R2 变用生体 → 成；《体用互变之诀》「变生体及比和，则事事临终有吉利」（798 行）",
+                "§13 第 3 步：六三厉无咎，无凶吝之辞，结论不翻"
+              ],
+              "note": "结论不变，定为能过；正文、计算说明与判断依据按定稿写。"
+            },
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原声明：name-support / changed_use，种类与该位置对原体的关系一致，吉凶与新结论相合。"
+            },
+            "formalKey": "career.exams.exam/24/3/seasonal-earth",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "合格名单公布，号码在上面",
+                "名单以主办方官网为准，号码逐位核对。",
+                "休离变用生旺坤，依求名取巳、午日。"
+              ]
+            ],
+            "stages": [
+              [
+                24,
+                "地雷复"
+              ],
+              [
+                2,
+                "坤为地"
+              ],
+              [
+                36,
+                "地火明夷"
+              ]
+            ],
+            "nodes": [
+              [
+                "use",
+                "震",
+                "木",
+                "囚"
+              ],
+              [
+                "body",
+                "坤",
+                "土",
+                "旺"
+              ],
+              [
+                "use_mutual",
+                "坤",
+                "土",
+                "旺"
+              ],
+              [
+                "body_mutual",
+                "坤",
+                "土",
+                "旺"
+              ],
+              [
+                "changed_use",
+                "离",
+                "火",
+                "休"
+              ],
+              [
+                "body_inherited",
+                "坤",
+                "土",
+                "旺"
+              ]
+            ],
+            "retain": "坤旺，初震囚来克不重，中两旺坤同气，末休离轻生。土本来有力，名成取日不要求末火旺。"
+          }
+        ],
+        "sources": [
+          {
+            "path": "sources/audit/exam-six-role/article-review.tsv",
+            "sha256": "72d9ddce755455620ddd72046cbd03f6505ed03e7af6e3634adcc867453e16e6"
+          },
+          {
+            "path": "sources/editorial/exam/blind-v2/hex-024.json",
+            "sha256": "51c08ad6ac97091766939c5079584010a98d706387b1e0c73b44b3ec99c7f628"
+          },
+          {
+            "path": "sources/editorial/exam/hex-024.json",
+            "sha256": "987e1c353b3d9e78e13ad88688ddfecea91ee6ea79187e188ab02a8c4dc5a222"
+          },
+          {
+            "path": "sources/editorial/exam/review-v2/hex-024.json",
+            "sha256": "3a45994228bc9755dbf4955138af95cc2fd7ca1211762689d9dbb7aadeb55f11"
+          },
+          {
+            "path": "sources/audit/exam-six-role/blind-facts.json",
+            "sha256": "8df58fbb35bed6a543b2afa54ad80a3ca3138c64c415098b6f7dbe841e8f4f36"
+          },
+          {
+            "path": "sources/editorial/exam/reviews-monthly/hex-024.json",
+            "sha256": "a7bd74d4ccb8e5fa065d4799efd225bd74fbd199caaea185990975c259d2ebc8"
+          },
+          {
+            "path": "sources/editorial/exam/second-reviews-monthly/hex-024.json",
+            "sha256": "af37c118e7296374800e2b7a8f4b56b0d9ef73347b3614f94031a4deb4d777a7"
+          },
+          {
+            "path": "docs/exam/monthly-preview/hex-024.md",
+            "sha256": "d2da2e0c865c424511e71147de803959a3b55b2ba7fae2409f9fb9dd3ed3b031"
+          }
+        ],
+        "classicalNotes": {
+          "王弼": "频为频蹙，六三处下体之终，去复已远，困而求反尚未至迷。义虽无咎，他事到来难保。",
+          "孔颖达": "承王训，虽远于最初仍胜上六迷复，守常之义可无咎；进一步界定“它来难保”为自守之外另有他事。",
+          "程颐": "阴躁处动极，屡复又屡失而不安固，厉所戒在失；赞成迁善，回到善的行为义无咎。",
+          "朱熹": "阴居阳不中不正、处动极，释屡失屡复之象；屡失则危，能复则无咎。“频”于王孔解作蹙，于程朱解作屡。"
+        },
+        "evidence": [
+          {
+            "path": "sources/original/yijing64.txt",
+            "sha256": "cb3f5b347970a49a46ced459e34928797187fa23e86e42e0da80850b9caf38f6",
+            "lines": [
+              997,
+              999
+            ],
+            "quotes": [
+              {
+                "line": 997,
+                "text": "六三，频复，厉无咎。"
+              },
+              {
+                "line": 999,
+                "text": "《象》曰：“频复之厉”，义无咎也。"
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/zhouyi-zhengyi-hans/03復.txt",
+            "sha256": "844effc0913e09c94c562457bd92cb165a5314447a150c8a599f20a8f057c38e",
+            "lines": [
+              45,
+              46,
+              47
+            ],
+            "quotes": [
+              {
+                "line": 45,
+                "text": "六三：频复，厉无咎。〈频，频蹙之貌也。处下体之终，虽愈于上六之迷，巳失复远矣，是以蹙也。蹙而求复，未至于迷，故虽危无咎也。复道宜速，蹙而乃复，义虽无咎，它来难保。 〉"
+              },
+              {
+                "line": 46,
+                "text": "[疏]“《象》曰休复之吉”至“无咎”。○正义曰：“频复”者，频谓频蹙。六三处下体之上，去复稍远，虽胜于上六迷复，犹频蹙而复，复道宜速，谓蹙而求复也。去复犹近，虽有危厉，于义无咎。故《象》云“义无咎”也。注“频蹙之貌”至“它来难保”。○正义曰：“义虽无咎，它来难保”者，去复未甚大远，于义虽复无咎，谓以道自守，得“无咎”也。若自守之外，更有他事而来，则难可保此无咎之吉也。所以《象》云“义无咎”，守常之义得无咎也。 "
+              },
+              {
+                "line": 47,
+                "text": "《象》曰：“频复”之厉，义无咎也。 "
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+            "sha256": "d36a94ba505cd18c7d2b6a3d553c4fb06c15b0fd5888544e5d413e7b14efca6b",
+            "lines": [
+              294,
+              296
+            ],
+            "quotes": [
+              {
+                "line": 294,
+                "text": "复于仁也二比而下之所以美而吉也象曰休复之吉以下仁也为复之休美而吉者以其能下仁也仁者天下之公善之本也初复于仁二能亲而下之是以吉也六三频复厉无咎三以阴躁处动之极复之频数而不能固者也复贵安固频复频失不安于复也复善而屡失危之道也圣人开迁善之道与其复而危其屡失故云厉无咎"
+              },
+              {
+                "line": 296,
+                "text": "不可以频失而戒其复也频失则为危屡复何咎过在失而不在复也象曰频复之厉义无咎也频复频失虽为危厉然复善之义则无咎也六四中行独复此爻之义最宜详玩四行群阴之中而独能复自处于正下应于阳刚其志可谓善矣不言吉凶者盖四以柔居群阴之间初方甚微不足以相援无可济之"
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+            "sha256": "dbd6db4c6c90f8d4df1344a2d4c988ccafaabe200b40583093c541fa1c027649",
+            "lines": [
+              190,
+              192
+            ],
+            "quotes": [
+              {
+                "line": 190,
+                "text": "〈生物之心几于灭息而至此乃复可见在人则为静极而动恶极而善本心几息而复见之端也程子论之详〉〈矣而邵子之诗亦曰冬至子之半天心无改移一阳初动处万物未生时玄酒味方淡太音声正希此言如不〉〈信更请问包羲至哉言也学者宜尽心焉〉○象曰雷在地中复先王以至日闭关商旅不行后不省方〈安静以养微阳也月令是月斋戒掩身以待阴阳之所定〉○初九不远复无祗悔元吉〈祗音其○一阳复生于下复之主也祗抵也又居事〉〈初失之未远能复于善不抵于悔大善而吉之道也故其象占如此〉象曰不远之复以修身也○六二休复吉〈柔顺中正近于初九而能下之复之休美吉之道也〉象曰休复之吉以下仁也〈下遐嫁反〉○六三频复厉无咎〈以阴居阳不中不正〉"
+              },
+              {
+                "line": 192,
+                "text": "〈又处动极复而不固屡失屡复之象屡失故危复则无咎故其占又如此〉象曰频复之厉义无咎也○六四中行独复〈四处群阴之中而独与初应为与众俱行而独能从善之〉〈象当此之时阳气甚微未足以有为故不言吉然理所当然吉凶非所论也董子曰仁人者正其谊不谋其利〉〈明其道不计其功于剥之六三及此爻见之〉象曰中行独复以从道也○六五敦复无悔〈以中顺居尊而当复之时敦复之象无悔之道也〉象曰敦复无悔中以自考也〈考成也〉○上六迷复凶有灾眚用行师终有大败以其国君凶至于十年不克征〈眚生领反○以阴柔居复终终迷不〉〈复之象凶之道也故其占如此以犹及也〉象曰迷复之凶反君道也"
+              }
+            ]
+          },
+          {
+            "path": "sources/original/meihua-volumes-1-3.txt",
+            "sha256": "90a9b3592fa95b91cec39efe0afb6d4854a9c6f667e35436bfb10c474dc53c09",
+            "lines": [
+              484,
+              553,
+              688,
+              792,
+              798,
+              804
+            ],
+            "quotes": [
+              {
+                "line": 484,
+                "text": "先天卦断吉凶，止以卦论，不甚用《易》之爻辞。后天则用爻辞，兼用卦辞，何也？盖先天者未得卦、先得数，是未有《易》书，先有《易》理，辞前之《易》也。故不必用《易》书之辞，专以卦断。后天则以先得卦，必用卦画，辞后之《易》也。故用爻之辞，兼《易》卦辞以断之也。又后天起卦，与先天不同，其数不一。今人多以坎一、坤二、震三、巽四、中五、乾六、兑七、艮八、离九之数为用。盖圣人作《易》画卦，始乙太极、两仪、四象、八卦加一倍，数自成乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。故占卜起卦，合以此数为用。又今人起后天卦，多不加时，得此一卦，止此一爻动，更无移易变通之道。故后天起卦定爻必加时而后可。又先天之卦，定事应之期，则取之卦气，如乾、兑则应如庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时。如震、巽当应于甲、乙及支木之日，或震取卯，巽取辰之类。后天则以卦数加时数，总之而分行卧坐立之迟速，以为事应之期。卦数时类，应近而不能决诸远者，必合先后之卦数取诀可也。又凡占卦中决断吉凶，其理洞见，止于全卦体用生克之理，及参《易》辞，斯可矣。今日以后天卦，却于六十甲子之日取其对方之魁，破败亡灭迹等以助断决。盖历象选时，并于《周易》不相干涉，不可用也。"
+              },
+              {
+                "line": 553,
+                "text": "凡占求名，以体为主，用为名。体克用，名可成，但成迟。用克体，名不可成。体生用，名不可就，或因名有丧。用生体，名易成，或因名有得。体用比和，功名称意。欲知名成之日，生体之卦气详之。欲知职任之处，变卦之方道决之。若无克体之卦，则名易就，止看卦体时序之类，以定日期。若在任占卜，最忌见克体之卦，如卦有克体者，即居官见祸，轻则上司责罚，重则削官退居。其日期，看克体之卦气者，于八卦所属时序类中断之。"
+              },
+              {
+                "line": 688,
+                "text": "既明生克，当看衰旺。旺者，如春震、巽木，夏离火，秋乾、兑金，冬坎水，四季之月坤、艮土是也。衰者，如春坤、艮，夏乾、兑，秋震、巽，冬离，四季之月坎是也。凡占卜，体卦宜盛旺。气旺而又逢生则吉，重遇克则凶。若体衰而逢克，则其凶甚矣。体衰而有生体之卦，则衰稍解。大抵体之卦宜旺，生体之卦气亦宜旺。克体之卦气宜衰。此心易论衰旺之诀也。"
+              },
+              {
+                "line": 792,
+                "text": "又如占卦问吉事，则看卦中有生体之卦，则吉事应之必速。便看生体之卦，于八卦时序类决其日时。如生体是用卦，则事即成。生体是互卦，则渐成。生体是变卦，则稍迟耳。若有生体之卦，又有克体之卦，则事有阻节，好中不足产。便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之。如占吉事，无生体之卦，有克体之卦，则事不谐矣。无克体之卦。则吉事必可成就矣。"
+              },
+              {
+                "line": 798,
+                "text": "大凡占卦，变卦克体，事于末后，必有不吉。变生体及比和，则事事临终有吉利。此用互变之诀也。"
+              },
+              {
+                "line": 804,
+                "text": "凡体卦宜乘旺，克体之卦宜衰。盖体卦之气，如春木、夏火、秋金、冬水、四季之月土，此得令之卦，乘旺之气，虽有他卦克之，亦无大害。用互变卦，乘旺皆吉，但不要克体之卦气旺。而体卦气衰是不吉之占。占者有此，若问病必死，问讼必败。若非问讼与病而常占，则防有官病之事。末临其期，在于克体卦气之月日也。若卦体旺而复有生体之卦，吉事之来，可刻期而至矣。若内卦外卦有生体者，体卦虽衰，亦无大害也。内外并也生体，虽体之卦党多，皆是衰卦，终不吉也。故体用之卦，必须详其盛衰也。"
+              }
+            ]
+          }
+        ],
+        "existingIndependentCoverage": {
+          "path": "sources/editorial/exam/second-reviews-monthly/hex-024.json",
+          "coveredLines": [
+            "6",
+            "4"
+          ],
+          "coverageForLine3": 0,
+          "authorLineReview": {
+            "movingLine": 3,
+            "text": "频复，厉无咎。",
+            "image": "“频复之厉”，义无咎也。",
+            "reading": "初震木克上坤；两互坤保持所能；末离火生坤。春令开始最重但末火相，夏令末火旺，土月体旺且末火休，秋初克轻而末火少力。亥子按考试二分以末生方向取成，未将冬火作旺援。王孔以频蹙、困而求复解六三，程朱以屡失屡复说明厉。爻意落在回正仍可为；考试能过另由末生取，变明夷「利艰贞」说明阻中守正。",
+            "status": "author-readback-complete",
+            "openFindingIds": [
+              "hex-024-line-3"
+            ]
+          },
+          "authorOpenFinding": {
+            "id": "hex-024-line-3",
+            "status": "open-interpretation",
+            "keys": [
+              "24/3/亥",
+              "24/3/子"
+            ],
+            "finding": "亥、子：原体坤囚，初震相，末离死。本项目 §13 仍照有生有克且变用生体取成；若提高初克与衰旺的权重，末边只有极轻实际扶助，是否足以抵前克有分歧。寅、卯另有旺克死土的困难，但末生相，符合第十三节未触发全无气援的底线。末离受生关系不被用来调高离的五态或放大好处。王孔无咎有守义范围，古注没有替这场考试单独给出结论。"
+          }
+        },
+        "priorTriage": {
+          "path": "exam-name-support-independent-triage.json",
+          "reviewedCommit": "980aa2893e23642d02e320ce7ce8db6d02ebf767",
+          "matchedNameSupportKeys": [
+            "24/3/辰",
+            "24/3/巳",
+            "24/3/午",
+            "24/3/未",
+            "24/3/戌",
+            "24/3/丑"
+          ]
+        },
+        "notes": [
+          "本爻六三是地雷复，下震变离、上坤不动，互坤为地、变地火明夷。初下震克上坤，中上坤和下坤各与原体比和，末下离生上坤。原震可生变离，不使离本来的季气变旺；不可拿爻辞的无咎直接判合格。",
+          "五候最终均能过，12/12均有日期，6条名成、6条末助、0条无独立日期。本爻没有后改难或撤日。旧春秋冬曾为难，正式稿由有条件取成；冬并将曾取初震初阻改为末离微助。作者仅留权重疑义，未推翻定稿。复上六另爻的改难/撤日期不得套用。",
+          "现刊夏及四土6条把结果事件写成帮助或发挥；前轮盘点对应的6篇指纹与本提交逐条相同。春秋冬6条日期用途照旧，早期卷尾题、反查前题、熟题补几分都是故事，不做实际预告。",
+          "横读十二段落都循起处受阻、中途保持本领、末段及时得助，随后再讲古注和重复成败。卦上相旺休囚死说明季令分量，不能倒推出考生平日所学、完成比例、欠几分或确曾改答案。"
+        ]
+      }
+    }
+  ],
+  "timingReaderCorrections": [
+    {
+      "sourceSha256": "88791035588e1de550218c5cc75a2639a66301f8b2ce88045df988976ed15168",
+      "previousSourceSha256": "e54e43cc417fb4a503103d2c93a21c4268ec8aad2f9f009e21a14d5d193df14f",
+      "sourceEvidence": [
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《求名占》553 行，名成之日按生体的卦气。"
+        }
+      ],
+      "reason": "恢复合格消息窗口的原用途，保留日期推算方法和取用卦位；注明正式发布日期依考试方安排。",
+      "changes": [
+        {
+          "key": "24/3/辰",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "末段以小助补足原有基础",
+            "传统以末离参求名得助"
+          ],
+          "newWording": [
+            "参看可能获知合格的时候",
+            "巳、午日可留意合格消息，实际公布成绩以考方安排为准。"
+          ]
+        },
+        {
+          "key": "24/3/巳",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "旺离在末段扶助夏土",
+            "传统以末离参求名得助"
+          ],
+          "newWording": [
+            "参可能得知合格的时间",
+            "巳、午日参考合格消息。正式公布由考方安排。"
+          ]
+        },
+        {
+          "key": "24/3/午",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "旺离使末段发挥更稳",
+            "末段得到实际扶助"
+          ],
+          "newWording": [
+            "留意何时可能获知合格",
+            "巳、午日可参可能知道合格的时点，正式成绩照考方发布。"
+          ]
+        },
+        {
+          "key": "24/3/未",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "末离轻助补在结果",
+            "末段已有基础再得助益"
+          ],
+          "newWording": [
+            "参看合格消息何时可能到",
+            "巳、午日留意合格消息，实际成绩按考方公布。"
+          ]
+        },
+        {
+          "key": "24/3/戌",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "末离小助见于结果",
+            "传统从变卦参末段得助"
+          ],
+          "newWording": [
+            "参何时可能有合格消息",
+            "巳、午日留意可能获知合格的时点；实际发布仍按考方安排。"
+          ]
+        },
+        {
+          "key": "24/3/丑",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "收尾得到轻度补益",
+            "从变卦取末段得助之期"
+          ],
+          "newWording": [
+            "留意合格消息",
+            "巳、午日可参何时可能知道结果合格，正式公布由考方安排。"
+          ]
+        }
+      ]
     }
   ]
 }
