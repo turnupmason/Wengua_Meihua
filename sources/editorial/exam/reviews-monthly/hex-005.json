@@ -143,6 +143,26 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "553、682、792、798 行，体生用、克体受制、有克无生与末应"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02需.txt",
+      "scope": "47–50 行，九五得天位、畅其中正、需道亨而安待"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "186–188 行，克尽其道，宴安酒食以俟所须"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "80 行，以中正居尊、安以待，占者如是而贞固则吉"
+    },
+    {
+      "path": "sources/editorial/exam/hex-005.json",
+      "scope": "九五五候原判与四类日候"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、688、792、798、804 行，求名、体衰得生、互变生体终应"
     }
   ],
   "findings": [
@@ -382,6 +402,25 @@
         "5/4/丑"
       ],
       "finding": "水天需六四动上坎，下乾为原体，本用上坎受原乾生，初段为体生用。原卦二三四爻成下互兑，三四五爻成上互离。体互下兑同气，用互上离克下乾；六四变泽天夬，上兑才是末变用，和原乾比和。春乾兑囚、坎休初耗，相上离受坎所制中克转轻。夏乾兑死、坎囚耗轻，旺上离受坎所制而克减仍在。秋乾兑旺、坎相初耗有实，囚上离克旺乾轻，离合格近仍不成。冬乾兑休，初生旺坎耗重，死上离克轻。四土月乾兑相、死坎受生耗轻，休上离受坎所制中克轻，离合格近仍不成。各月无生体之卦，十二篇都过不了。亥子月依本用上坎取亥、子日参初耗，其余十月用互上离取巳、午日参中克。实际考期及成绩日期照考方。"
+    },
+    {
+      "id": "hex-005-line-5-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "5/5/寅",
+        "5/5/卯",
+        "5/5/辰",
+        "5/5/巳",
+        "5/5/午",
+        "5/5/未",
+        "5/5/申",
+        "5/5/酉",
+        "5/5/戌",
+        "5/5/亥",
+        "5/5/子",
+        "5/5/丑"
+      ],
+      "finding": "水天需九五动上坎，原体在下乾，本用上坎受乾生，初体生用；原盘二三四下兑为体互同气，三四五上离为用互克原乾。变地天泰，末上坤土生原乾。春乾兑囚、坎休初耗，末坤死生薄，离相受水制中克轻，虽费力能过。夏乾兑死、上坎囚，旺上离受本用水制，末上坤相生有实。秋乾兑旺，初坎相仍耗，中囚上离轻克，末休坤薄生，较从容。冬乾兑休，乾生旺坎初耗重，中离死而克轻，末囚坤仍薄生。四季土月乾兑相，死坎初耗轻、休离受制中克轻，旺末坤生，所求能成。原判十二篇能过；春巳午日由中上离参中克，夏辰戌丑未日由末坤参后援，秋及四土月同末坤四土日参合格结果，冬亥子日依上坎参初耗。实际考试与成绩日期依考方。"
     }
   ],
   "lineReviews": [
@@ -431,7 +470,7 @@
       "movingLine": 5,
       "text": "需于酒食，贞吉。",
       "image": "酒食贞吉，以中正也。",
-      "reading": "九五逐月读回题名、简断、正文与取期。上坎为本用由下乾所生，体互兑与乾比和，中间用互离克乾，地天泰末坤土生乾。春夏土令按源断计坎制离，冬初耗重。末坤春死、夏相、秋休、冬囚、土旺，生扶各有分量，均取能过。春参火克巳午，夏参坤后援，秋土令参坤生的结果窗口，冬参旺坎初耗。古注所据为居中得正、需道畅，移用于确实应题及从容取舍。",
+      "reading": "王弼以九五得天位、畅其中正、无所复须释酒食。孔颖达说九五为需之主，处中得正，需道亨通，上下无事，安待酒食。程颐从阳刚中正居尊位、克尽其道，宴安以待所需。朱熹以九五刚健中正处尊、安以待，说明占者能如此而贞固吉。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "xu-fifth-late-aid-strength"
@@ -572,15 +611,15 @@
   ],
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-selected-articles",
-    "wholeArticlesRead": 48,
+    "wholeArticlesRead": 60,
     "editor": "/root/guan_second",
-    "sourceSha256": "1e431e466542869275b80413b7187e953dd19bde6934b2c6071391bc74e872cd",
+    "sourceSha256": "93afbf16479216ee90cd3949428a71490c48dd7b405b4bd5b4009ef8e4c9b914",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-005.json",
-    "scope": "水天需初九、九二、九三、六四共48篇回修后独立核读。其余爻的新版回修及独立核读待续。"
+    "scope": "水天需初九、九二、九三、六四、九五共60篇回修后独立核读。其余爻的新版回修及独立核读待续。"
   },
   "realWorldPredictionAccuracy": "not-validated",
-  "reviewedAt": "2026-12-03T00:17:29.275Z",
-  "sourceSha256": "1e431e466542869275b80413b7187e953dd19bde6934b2c6071391bc74e872cd",
+  "reviewedAt": "2026-12-03T00:31:35.923Z",
+  "sourceSha256": "93afbf16479216ee90cd3949428a71490c48dd7b405b4bd5b4009ef8e4c9b914",
   "checks": {
     "scope": "水天需已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
@@ -794,73 +833,142 @@
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-005.json"
+    },
+    {
+      "scope": "水天需六四十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "1e431e466542869275b80413b7187e953dd19bde6934b2c6071391bc74e872cd",
+      "previousSourceSha256": "aee6b66cb9633ba7646c2244dd5b47be18b10dd186254a2ed90a8b1b00e3c9f7",
+      "articleReviews": [
+        {
+          "key": "5/4/寅",
+          "articleSha256": "e4c0cb331a6dc424bc28298b6c1cd850c2bab9a0687f662254d1b2c9432482a9",
+          "finding": "原乾囚、生休上坎有耗；中上离相、受坎水制而转轻，中下兑和末上兑分列。王弼九三进六四当其路而退。"
+        },
+        {
+          "key": "5/4/卯",
+          "articleSha256": "23c5a97619fcb094460d2796b37f118d5485638630d58b56baa84b8de86d6ecc",
+          "finding": "占问限定本盘初耗、中克、末同气无生。孔疏六四居穴受九三之逼而避开。巳午日按上离参中克。"
+        },
+        {
+          "key": "5/4/辰",
+          "articleSha256": "842988929490441672f3458097e7fdb4949ee66a0c3cac67a9413e50863ace55",
+          "finding": "相乾生死地上坎耗轻，中上离休且受坎制，距合格近仍不过。程颐顺时退；体互是下兑，变用才上兑。"
+        },
+        {
+          "key": "5/4/巳",
+          "articleSha256": "c557554ab10b8c879d28a9d1fd9a4dd37ac5e9a9220640e4af9a7dd5ef18e1b5",
+          "finding": "巳乾兑俱死，火旺而受原用上坎制，实际受克偏轻仍有。孔疏六四处坎内，不借九三‘水外’。"
+        },
+        {
+          "key": "5/4/午",
+          "articleSha256": "061661f545aa3089bab940d8e141ec275f06440f47788005b99ecf5ea157f125",
+          "finding": "午月死乾出初耗，旺上离受坎水所制仍来克，末上兑死比和无力。《本义》柔得正、能需而不进，出穴免害。"
+        },
+        {
+          "key": "5/4/未",
+          "articleSha256": "c0acbb082c977c9c5e4fc6848bc3683dddbe7dcdb433105d657e835d0567ceb6",
+          "finding": "未相乾能承担初耗中克，两相兑下中上末分清。程传顺时退，仍按近合格但不过，火日只参中段。"
+        },
+        {
+          "key": "5/4/申",
+          "articleSha256": "cae02c993493645d8ba7e18102a4c5b4d496d1f9a177e7fe36abf1bd98860743",
+          "finding": "申体旺而须生相水，实耗；囚上离来克旺乾较轻，末上兑旺比和不作生。稿中无已出成绩假设。"
+        },
+        {
+          "key": "5/4/酉",
+          "articleSha256": "dbe9f34b7f2ac4b8001d0568cd0b78e553b7c66f6de09f64b44e0a45c92433ba",
+          "finding": "酉旺金初生相坎耗，中下兑和末上兑各比和，囚中上离克轻。所问较近仍未过，日期阴阳取用互上离。"
+        },
+        {
+          "key": "5/4/戌",
+          "articleSha256": "ef6d21ed4e7599533a2648deba723be5a29b51da2289cbb29abce440e1ad95d4",
+          "finding": "戌相金、死水初耗轻，休中上离受本用水制，中克轻，末仅相上兑比和。程传顺以听于时，撤推断题。"
+        },
+        {
+          "key": "5/4/亥",
+          "articleSha256": "9d0f476149b6dd290a304171154b17d79083897f308f133d47b93c3fafffdfa3",
+          "finding": "亥休乾生旺上坎，初耗最重；中上离死而克轻、下兑末上兑俱休；本用亥子日参初耗，王弼相伤与居处分明。"
+        },
+        {
+          "key": "5/4/子",
+          "articleSha256": "00fb0e60e71016ab6539b6f23d104e9caa844a2ee81ca7459c1b78eb386a8a28",
+          "finding": "子同样初耗最重，中上离死仅轻克。朱熹柔得正与能需说明出穴，按本用上坎取水日参最初耗力。"
+        },
+        {
+          "key": "5/4/丑",
+          "articleSha256": "b0c160c943548870d37a4eaacfeee62e61416bc0206242cb226305fd9831ae6b",
+          "finding": "丑相乾初耗、中克都轻，末上兑同气但没有土生乾。孔疏穴为阴路且六四居穴，近合格仍过不了。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-005.json"
     }
   ],
   "revisionReadback": {
-    "scope": "水天需六四十二个月，较早稿复查及全文改写。",
+    "scope": "水天需九五十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "1e431e466542869275b80413b7187e953dd19bde6934b2c6071391bc74e872cd",
-    "previousSourceSha256": "aee6b66cb9633ba7646c2244dd5b47be18b10dd186254a2ed90a8b1b00e3c9f7",
+    "sourceSha256": "93afbf16479216ee90cd3949428a71490c48dd7b405b4bd5b4009ef8e4c9b914",
+    "previousSourceSha256": "1e431e466542869275b80413b7187e953dd19bde6934b2c6071391bc74e872cd",
     "articleReviews": [
       {
-        "key": "5/4/寅",
-        "articleSha256": "e4c0cb331a6dc424bc28298b6c1cd850c2bab9a0687f662254d1b2c9432482a9",
-        "finding": "原乾囚、生休上坎有耗；中上离相、受坎水制而转轻，中下兑和末上兑分列。王弼九三进六四当其路而退。"
+        "key": "5/5/寅",
+        "articleSha256": "f085c68ab8f5acc1f7a5c22e860910fb147de1de1b6238c0ac6974f658108045",
+        "finding": "初原乾生休上坎稍耗，囚下兑比和薄，中相上离受坎制仍克，末死坤土薄生。王注畅其中正而安待；火日只参中克。"
       },
       {
-        "key": "5/4/卯",
-        "articleSha256": "23c5a97619fcb094460d2796b37f118d5485638630d58b56baa84b8de86d6ecc",
-        "finding": "占问限定本盘初耗、中克、末同气无生。孔疏六四居穴受九三之逼而避开。巳午日按上离参中克。"
+        "key": "5/5/卯",
+        "articleSha256": "c4eabc9a9722d672a1b1705693243e6741e5b7186af77142d1d005af9cae04d9",
+        "finding": "孔疏中正需道亨通，上下无事，可待酒食。春原乾受耗、中克轻，尾上坤生体仍慢成，巳午日不指成绩。"
       },
       {
-        "key": "5/4/辰",
-        "articleSha256": "842988929490441672f3458097e7fdb4949ee66a0c3cac67a9413e50863ace55",
-        "finding": "相乾生死地上坎耗轻，中上离休且受坎制，距合格近仍不过。程颐顺时退；体互是下兑，变用才上兑。"
+        "key": "5/5/辰",
+        "articleSha256": "11c64eeb87f33620900e903704ff6fa4a11cfefc09964ac92dd937d9bc48b11c",
+        "finding": "相乾、相中下兑同气，死坎受生耗轻，休离受坎制。旺上坤在末生乾稳，四土日仅参结果。"
       },
       {
-        "key": "5/4/巳",
-        "articleSha256": "c557554ab10b8c879d28a9d1fd9a4dd37ac5e9a9220640e4af9a7dd5ef18e1b5",
-        "finding": "巳乾兑俱死，火旺而受原用上坎制，实际受克偏轻仍有。孔疏六四处坎内，不借九三‘水外’。"
+        "key": "5/5/巳",
+        "articleSha256": "9f4728c792dd6c891be4c5962b5e15e56ff7be07ad01606491ee85fbdf3ed971",
+        "finding": "原乾死而先出力，坎制旺上离使中克减但还在，末相上坤给真生扶。四土日参尾助，不解释成读到材料。"
       },
       {
-        "key": "5/4/午",
-        "articleSha256": "061661f545aa3089bab940d8e141ec275f06440f47788005b99ecf5ea157f125",
-        "finding": "午月死乾出初耗，旺上离受坎水所制仍来克，末上兑死比和无力。《本义》柔得正、能需而不进，出穴免害。"
+        "key": "5/5/午",
+        "articleSha256": "5d5b6ca3b77b136408ddec615e7c0655193a551b6b96c16ced66b01d2fff9ffa",
+        "finding": "午令原乾死、初坎囚，旺中离来克受制，末相土生效。程传阳刚中正尽其道，不等同现实马上顺利。"
       },
       {
-        "key": "5/4/未",
-        "articleSha256": "c0acbb082c977c9c5e4fc6848bc3683dddbe7dcdb433105d657e835d0567ceb6",
-        "finding": "未相乾能承担初耗中克，两相兑下中上末分清。程传顺时退，仍按近合格但不过，火日只参中段。"
+        "key": "5/5/未",
+        "articleSha256": "b6a5394ec577b77b658d23b64ce5292c5ff768883124df23ddd182d0184bef99",
+        "finding": "未土使末坤旺生相乾，初耗、中休火受坎制之轻克均计，依据朱熹安待而贞固为吉，日候参合格结果。"
       },
       {
-        "key": "5/4/申",
-        "articleSha256": "cae02c993493645d8ba7e18102a4c5b4d496d1f9a177e7fe36abf1bd98860743",
-        "finding": "申体旺而须生相水，实耗；囚上离来克旺乾较轻，末上兑旺比和不作生。稿中无已出成绩假设。"
+        "key": "5/5/申",
+        "articleSha256": "c8e2914d185f4c87dcc7ee4bf1fff29fb6aa2a88911596fd4192971a58237197",
+        "finding": "秋旺乾生相坎有实耗，与旺下兑比和，中囚上离轻克，末休坤仍生。王注九五需道通，结果日起末上坤。"
       },
       {
-        "key": "5/4/酉",
-        "articleSha256": "dbe9f34b7f2ac4b8001d0568cd0b78e553b7c66f6de09f64b44e0a45c92433ba",
-        "finding": "酉旺金初生相坎耗，中下兑和末上兑各比和，囚中上离克轻。所问较近仍未过，日期阴阳取用互上离。"
+        "key": "5/5/酉",
+        "articleSha256": "3b1cb07dec556fe6c9f50188f4a19909bb01c3c953fcfe1a304046bb408b5fbf",
+        "finding": "酉金旺，囚离来克轻，坤土休也来生旺乾。孔疏需之主上下无事，撤交卷后题面添条件。"
       },
       {
-        "key": "5/4/戌",
-        "articleSha256": "ef6d21ed4e7599533a2648deba723be5a29b51da2289cbb29abce440e1ad95d4",
-        "finding": "戌相金、死水初耗轻，休中上离受本用水制，中克轻，末仅相上兑比和。程传顺以听于时，撤推断题。"
+        "key": "5/5/戌",
+        "articleSha256": "39ea310cf3382fdc9bdde6007b8e25c940627fccf9472927d63c973d120a167a",
+        "finding": "戌相乾能承，先耗中克都偏轻，旺变上坤土在末来生，四土日参结果。程颐释克尽其道而娱养以待。"
       },
       {
-        "key": "5/4/亥",
-        "articleSha256": "9d0f476149b6dd290a304171154b17d79083897f308f133d47b93c3fafffdfa3",
-        "finding": "亥休乾生旺上坎，初耗最重；中上离死而克轻、下兑末上兑俱休；本用亥子日参初耗，王弼相伤与居处分明。"
+        "key": "5/5/亥",
+        "articleSha256": "9bb08bbb16696b4038fd662b645ca3a324f7e9290f8e4f3cfe0db142cf52cc96",
+        "finding": "亥冬原乾休，生旺坎初耗最为实，中死上离轻克，末囚坤薄生，取本用坎水亥子日只参初耗。"
       },
       {
-        "key": "5/4/子",
-        "articleSha256": "00fb0e60e71016ab6539b6f23d104e9caa844a2ee81ca7459c1b78eb386a8a28",
-        "finding": "子同样初耗最重，中上离死仅轻克。朱熹柔得正与能需说明出穴，按本用上坎取水日参最初耗力。"
+        "key": "5/5/子",
+        "articleSha256": "5b3806334937b23fa7c7f96d973ff4f4ef97a22b761305ac507529f295886efa",
+        "finding": "子月前、中、后轻重分清，原乾生旺上坎耗重，尾上坤土囚仍入生体，末应可成；朱熹以贞固为吉条件。"
       },
       {
-        "key": "5/4/丑",
-        "articleSha256": "b0c160c943548870d37a4eaacfeee62e61416bc0206242cb226305fd9831ae6b",
-        "finding": "丑相乾初耗、中克都轻，末上兑同气但没有土生乾。孔疏穴为阴路且六四居穴，近合格仍过不了。"
+        "key": "5/5/丑",
+        "articleSha256": "e163d67c59985ac0e340c4a832472853c275760bb4c6c0f559f2ead97f22c277",
+        "finding": "丑月相金受轻耗及休上离受制之克，旺坤末生能成。孔疏从容待时，四土日参结果，撤假想书面要求。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-005.json"
@@ -1650,6 +1758,203 @@
             "problem": "“可用一题起头答案颇长却少了一项说明的练习”并设两种情形、结论和原因；短断直接预设已写出及欠一项，标题“欠缺”容易坐实丢分。 共用判断“伤而能出，是减损之辞，结论不翻”须去编稿口吻，不宜从出穴推出能挽回考分。",
             "revision": "王注“顺以听命”是四不拒而避迫，不能释为听准题意。原判差距较小仍未合格；末上兑相与体比和，取期仍用中上离。",
             "timingToPreserve": "原判过不了。control / use_mutual，用互上离巳、午日只参中段乾金受克。"
+          }
+        ]
+      }
+    },
+    {
+      "primaryId": 5,
+      "movingLine": 5,
+      "previousSourceSha256": "1e431e466542869275b80413b7187e953dd19bde6934b2c6071391bc74e872cd",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "5/5/寅",
+          "articleSha256": "b0101570801f10fca7826f6fe7107a1efbae678350d07034fd15f2fe69ae0810",
+          "finding": "删一整句两限定、第一次读偏的题、旧判断作实际经过。囚乾生休坎耗，相上离受坎制仍克，死末坤薄扶终成。火日只参中克。"
+        },
+        {
+          "key": "5/5/卯",
+          "articleSha256": "bc44a7e75ccec0e5ac4f627f707714b63556163f8ef017c80896c4dc57fb03ae",
+          "finding": "删练习外形相似、原因解释、缺证补写。孔疏言需道亨通、上下无事，不能读成使每一所需各适其位。末上坤微生，巳午参中克。"
+        },
+        {
+          "key": "5/5/辰",
+          "articleSha256": "f595d62a93cdbaa0eb8795140273e5b53ba4f7e13e380549be4b39068b6967ad",
+          "finding": "删题干数字对象、共同前提引用、新增条件。旺末上坤直接生相下乾，初耗与中克皆轻，四土日参合格结果。"
+        },
+        {
+          "key": "5/5/巳",
+          "articleSha256": "72d9526366ee8001e5fa96c1bd5fe708e679ff0190dcaf297283e9c901e46439",
+          "finding": "删分段给条件及最后材料再添一项，把末坤扶乾写卦内生扶。死乾衰，中旺离受坎水制仍有克；末相坤实助，四土日仅参后援。"
+        },
+        {
+          "key": "5/5/午",
+          "articleSha256": "589b9049d66eb58d5833f0e102c692cdd7a0887e0a9e5235384eacce25d9a102",
+          "finding": "删后段有追加材料或换判断对象、模拟答题。原乾死，生囚水且中有旺离之克受制；末相坤能生体，四土日参尾助。"
+        },
+        {
+          "key": "5/5/未",
+          "articleSha256": "4ba10b676979a02d9dbfc3c2c2a5d1c22afa4ff1869ec969b16ba0b66dfb4578",
+          "finding": "删末题有新事实及各条件证法。中下兑与原乾相，初耗轻，中休上离克受坎制；末旺上坤生，四土日参结果。"
+        },
+        {
+          "key": "5/5/申",
+          "articleSha256": "4630dee5701337eddc595def03b099b450d1fc3a83068f6f50d9427b4e04457f",
+          "finding": "删写题前提、同批联问、最后实际证据。乾兑皆旺，初生相上坎有实耗、囚上离轻克，休上坤薄生。四土日参结果。"
+        },
+        {
+          "key": "5/5/酉",
+          "articleSha256": "cfaf3df1ba543a410167634248108316d5618472b5e6ef74720fe259c5a1ec37",
+          "finding": "删前后如何援用旧答、新条件作证。旺乾能承初耗与囚火轻克，休坤末生虽小，四土日依原参合格结果。"
+        },
+        {
+          "key": "5/5/戌",
+          "articleSha256": "1fa4a36da45ca55ff55d341872919f453138d760960ca0312f943cc9993584fb",
+          "finding": "删讲新题料、改适用范围和分别证明。相乾有力，初耗中克轻，旺上坤末生有力。四土日参结果。"
+        },
+        {
+          "key": "5/5/亥",
+          "articleSha256": "c308d5f09502f8319de373bf24be36b2b82db608188e5d7710eb31a74b464366",
+          "finding": "删旧题资料整理与规格统一。休乾首先生旺上坎、初耗最重，中上离死轻克，囚坤末来薄生，水日只参初耗。"
+        },
+        {
+          "key": "5/5/子",
+          "articleSha256": "c4815583ba61cfb97382cf6e0ce329256f3e25dbb4447e88bae0cf4d8805257d",
+          "finding": "删先定对象范围后比较、后来证明另加材料。原乾休、初生旺坎所费重、死离轻克，末囚上坤仍有生，水日参初耗。"
+        },
+        {
+          "key": "5/5/丑",
+          "articleSha256": "3caa5081cad95153ff65ca319b2f63de3db28e6792581289b791acda1f4bfc6c",
+          "finding": "删旧题新增条件、缺一层理由和逐项补写。相乾、相下兑同气，死初坎受生耗轻，中上离休且受制，旺末坤生，四土日参结果。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 5,
+        "stage": "旧稿独立初读，待回修",
+        "reviewedCommit": "0339d02dc61640201c5c2007594907db3196b05f",
+        "articleReviews": [
+          {
+            "key": "5/5/寅",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "b0101570801f10fca7826f6fe7107a1efbae678350d07034fd15f2fe69ae0810",
+            "retain": "原体下乾囚、本用上坎休，初乾生坎有耗；体互下兑同比弱，用互上离相受本坎制而克轻。末变上坤死仍薄生乾，能过而费力。",
+            "problem": "“取一道第一次读时把设问看成另一回事的练习”假定曾经误读；短断预设中间看偏，日期提示也规定重述题目。",
+            "revision": "王弼说九五已得天位、畅其中正；孔疏说上下无事、需道亨通。分开原义和备考借义，末变上坤非春月取日的卦。",
+            "timingToPreserve": "原判能过。control / use_mutual：用互上离巳、午日参中段受克。"
+          },
+          {
+            "key": "5/5/卯",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "bc44a7e75ccec0e5ac4f627f707714b63556163f8ef017c80896c4dc57fb03ae",
+            "retain": "原体下乾囚、本用上坎休，初乾生坎有耗；体互下兑同比弱，用互上离相受本坎制而克轻。末变上坤死仍薄生乾，能过而费力。",
+            "problem": "“知道大意但答非所问”“前半说明了如何做，题目却问为什么可行”设定错题及补答案程序。题名“微实”不自然。",
+            "revision": "孔疏说需之主已得位，无所复需，借酒食递相宴乐之象；“使所需各得其所”易移成帮助他人，各说所据。",
+            "timingToPreserve": "原判能过。control / use_mutual：用互上离巳、午日参中段受克。"
+          },
+          {
+            "key": "5/5/辰",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "f595d62a93cdbaa0eb8795140273e5b53ba4f7e13e380549be4b39068b6967ad",
+            "retain": "下乾与体互下兑皆相，生死上坎初耗轻。用互上离休并受本坎制，克乾轻。变地天泰，末上坤旺生乾，能过。",
+            "problem": "“一道几段都要用到同一项前提的题”，还指定数字和后文引用，默认书面推论；把旺坤直接落实成补足一项论据。",
+            "revision": "王注天位、中正、无所复须可照原意说。末坤旺生相乾，足以断有成，土日参合格结果。",
+            "timingToPreserve": "原判能过。name-support / changed_use：变用上坤辰、戌、丑、未日参合格结果。"
+          },
+          {
+            "key": "5/5/巳",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "72d9526366ee8001e5fa96c1bd5fe708e679ff0190dcaf297283e9c901e46439",
+            "retain": "乾、体互下兑皆死，本用上坎囚受乾生；中上离旺受坎制仍来克。末上坤相，实生下乾，前半费力，能过。",
+            "problem": "“一题分段给条件的练习”“前半未得结论，题面后部提供原先没有的事实”前后重复，日期也直接要求核新增条件。",
+            "revision": "用互上离旺来克死地乾，本用上坎制火；末相坤生乾是实助，不能预告后来一定收到材料。",
+            "timingToPreserve": "原判能过。support / changed_use：变用上坤辰、戌、丑、未日仅参收尾助力。"
+          },
+          {
+            "key": "5/5/午",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "589b9049d66eb58d5833f0e102c692cdd7a0887e0a9e5235384eacce25d9a102",
+            "retain": "乾、体互下兑皆死，本用上坎囚受乾生；中上离旺受坎制仍来克。末上坤相，实生下乾，前半费力，能过。",
+            "problem": "“一份前面暂缺条件、后面有补充材料的旧题”设定补证故事；“按源断”是编稿语，“前段有耗有克”又把中克并进起头。",
+            "revision": "以中正也为小象，王孔解释得位而无需复求；分明初乾生坎之耗、中上离之克和末相坤生乾。",
+            "timingToPreserve": "原判能过。support / changed_use：变用上坤辰、戌、丑、未日仅参收尾助力。"
+          },
+          {
+            "key": "5/5/未",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "4ba10b676979a02d9dbfc3c2c2a5d1c22afa4ff1869ec969b16ba0b66dfb4578",
+            "retain": "下乾与体互下兑皆相，生死上坎初耗轻。用互上离休并受本坎制，克乾轻。变地天泰，末上坤旺生乾，能过。",
+            "problem": "题名“本领有实处可用”无从核实个人学力；“几项事实共同支持最后结论”及所给对象、功能都是虚设。",
+            "revision": "孔疏“需道亨通，上下无事”说九五爻义；本占的金相土旺须从盘说，不能由中正或土旺推出已答妥哪一项。",
+            "timingToPreserve": "原判能过。name-support / changed_use：变用上坤辰、戌、丑、未日参合格结果。"
+          },
+          {
+            "key": "5/5/申",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "4630dee5701337eddc595def03b099b450d1fc3a83068f6f50d9427b4e04457f",
+            "retain": "下乾与体互下兑旺，本用上坎相，初乾生坎须出力而能担。用互上离囚，克轻。末上坤休仍生旺乾，能过较从容。",
+            "problem": "“原体有力量，末坤可用是结尾得到切实依据”“几个互相联系的所问”硬把旺体及薄生等同个人作答或新证据。",
+            "revision": "辨王注畅其中正与孔疏需道亨通。原乾旺本能承，末休坤仍生；不能据专业共用句另加秋坎制离的强弱修正。",
+            "timingToPreserve": "原判能过。name-support / changed_use：变用上坤辰、戌、丑、未日参合格结果。"
+          },
+          {
+            "key": "5/5/酉",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "cfaf3df1ba543a410167634248108316d5618472b5e6ef74720fe259c5a1ec37",
+            "retain": "下乾与体互下兑旺，本用上坎相，初乾生坎须出力而能担。用互上离囚，克轻。末上坤休仍生旺乾，能过较从容。",
+            "problem": "“先前已有一处正确的中间结果”“一题有先后数步的练习”“末处多出来的要求”均无据，三四段重复保留前一判断。",
+            "revision": "孔疏取居中得正；旺乾承囚离轻克与休坤生乾是两层，合格日据变用，不当作考方发布日期。",
+            "timingToPreserve": "原判能过。name-support / changed_use：变用上坤辰、戌、丑、未日参合格结果。"
+          },
+          {
+            "key": "5/5/戌",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "1fa4a36da45ca55ff55d341872919f453138d760960ca0312f943cc9993584fb",
+            "retain": "下乾与体互下兑皆相，生死上坎初耗轻。用互上离休并受本坎制，克乾轻。变地天泰，末上坤旺生乾，能过。",
+            "problem": "“先交代对象、后面另给事实的练习”固定先后，前后二段与结尾均写新增证据补现象来由；“依原断”应退出正文。",
+            "revision": "孔疏说需道亨通，与后问内容无关。休离受坎制，旺土生相乾，保留过程的轻克和末应的实生。",
+            "timingToPreserve": "原判能过。name-support / changed_use：变用上坤辰、戌、丑、未日参合格结果。"
+          },
+          {
+            "key": "5/5/亥",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "c308d5f09502f8319de373bf24be36b2b82db608188e5d7710eb31a74b464366",
+            "retain": "休乾先去生旺上坎，初耗重；体互下兑休而同比弱，中上离死而来克轻。末上坤囚，仍薄生原乾，能过。",
+            "problem": "“开头整理了很多材料才下笔”“若单位、范围或对象先要统一”凭空添流程。短断与日期说明也规定整理题料。",
+            "revision": "王注畅其中正，非指能筛出恰当材料。冬旺本坎受休乾所生，先耗逾中克；末囚坤虽小仍生。",
+            "timingToPreserve": "原判能过。drain / use：本用上坎亥、子日参初耗。"
+          },
+          {
+            "key": "5/5/子",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "c4815583ba61cfb97382cf6e0ce329256f3e25dbb4447e88bae0cf4d8805257d",
+            "retain": "休乾先去生旺上坎，初耗重；体互下兑休而同比弱，中上离死而来克轻。末上坤囚，仍薄生原乾，能过。",
+            "problem": "“先确定对象范围而后比较两种结果”“找一题材料之间有前后关系的练习”限定为多步推论；日期提示也编整理过程。",
+            "revision": "正义的中正、需道已畅属爻义，不能从从容推出考生动笔节奏。秋冬专业说明不可一概沿同句加坎制离，冬中克轻依原月火死。",
+            "timingToPreserve": "原判能过。drain / use：本用上坎亥、子日参初耗。"
+          },
+          {
+            "key": "5/5/丑",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "3caa5081cad95153ff65ca319b2f63de3db28e6792581289b791acda1f4bfc6c",
+            "retain": "下乾与体互下兑皆相，生死上坎初耗轻。用互上离休并受本坎制，克乾轻。变地天泰，末上坤旺生乾，能过。",
+            "problem": "“可拿一题后来给了补充条件的练习”并假设“只有结论而没有充分说明”，四段再次重复末段补依据。",
+            "revision": "王孔、程传、朱本义的相同点在得中正，朱还明言占者如是而贞固得吉。末旺坤生相乾为实盘取期。",
+            "timingToPreserve": "原判能过。name-support / changed_use：变用上坤辰、戌、丑、未日参合格结果。"
           }
         ]
       }
