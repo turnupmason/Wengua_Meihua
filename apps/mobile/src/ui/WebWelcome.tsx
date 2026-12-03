@@ -7,14 +7,14 @@
  * as slots). Readings are described as written in advance and reviewed by hand (the user, 2026-12-01);
  * the about page also names the model and the AI check, as on wengualabs.com.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { BrandMark } from './BrandMark';
 import { DOMAINS, enabledQuestions, questionById, readinessOf } from '../domain/questionCatalog';
 import type { Profile } from '../domain/profile';
 import '../web-welcome.css';
-import { AlmanacSheet } from './AlmanacSheet';
-import { today as almanacToday, ymd } from '../domain/yuxiaji';
+import { AlmanacLeaf, AlmanacSheet } from './AlmanacSheet';
+import { ymd } from '../domain/yuxiaji';
 import sample from '../data/webSample.json';
 
 export type WelcomePage = 'welcome' | 'about';
@@ -160,28 +160,110 @@ function CountUp({ value }: { value: number }) {
 }
 
 
-/** 首页「今日宜忌」：按玉匣记推算今天，点开看全部依据或选吉日。 */
-function TodayAlmanac() {
-  const t = useMemo(() => almanacToday(ymd(new Date())), []);
-  const [open, setOpen] = useState<null | 'today' | 'pick'>(null);
-  const f = t.facts;
-  const d = new Date();
+/** 首页与关于页的「黄历择日」：左边说清楚做什么，右边是今天这一页黄历。 */
+function TodayAlmanac({ about = false }: { about?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const date = ymd(new Date());
   return (
-    <div className="today-alm">
-      <div className="ta-date">
-        <p className="kicker">今日宜忌 · 玉匣记</p>
-        <b>{d.getMonth() + 1}月{d.getDate()}日</b>
-        <span>农历{f.lunarLabel} · {f.ganzhi}日 · {f.jianchu}日 · {t.xiu?.name}</span>
+    <div className={`hl-promo ${about ? 'is-about' : ''}`}>
+      <div className="hl-copy">
+        <p className="kicker">{about ? '黄历择日' : '今日黄历 · 吉日查询'}</p>
+        <h2 className="sec">好日子，一眼看到</h2>
+        <p className="sec-lead">依许真君《玉匣记》原文推算。选一件要办的事，整月日历上吉日标成绿色；点任何一天，说得出为什么宜、为什么忌。</p>
       </div>
-      <div className="ta-yiji">
-        <div><i className="yi">宜</i>{t.yi.length ? t.yi.map((r) => <em key={r.id} className="yi">{r.label}</em>) : <em className="none">诸事平平</em>}</div>
-        <div><i className="ji">忌</i>{[...t.warnings.map((w) => w.name), ...t.ji.map((r) => r.label)].slice(0, 6).map((x) => <em key={x} className="ji">{x}</em>)}{!t.warnings.length && !t.ji.length && <em className="none">无特别所忌</em>}</div>
+      <div className="hl-more">
+        <ul className="hl-points">
+          <li><b>14 件事</b><span>婚嫁、出行、开业、签约、搬家、买房、动土、上任、入学、应试等，一件一件分开算</span></li>
+          <li><b>婚嫁合双方</b><span>按双方生肖算行嫁大利月、当梁勾绞与本命冲穿</span></li>
+          <li><b>每天有依据</b><span>建除、二十八宿、九星、彭祖百忌，原文照录</span></li>
+          <li><b>避开凶日</b><span>十恶大败、杨公忌、月忌、四离四绝，直接标出</span></li>
+        </ul>
+        <div className="hl-cta">
+          <button type="button" className="btn gold" onClick={() => setOpen(true)}>打开吉日日历 →</button>
+          <span>免费使用，不用登录</span>
+        </div>
       </div>
-      <div className="ta-cta">
-        <button type="button" className="btn line-dark" onClick={() => setOpen('today')}>看今日详解</button>
-        <button type="button" className="btn gold" onClick={() => setOpen('pick')}>打开吉日日历 →</button>
+      <button type="button" className="hl-leaf" onClick={() => setOpen(true)} aria-label="打开黄历">
+        <AlmanacLeaf date={date} />
+      </button>
+      {open && <AlmanacSheet onClose={() => setOpen(false)} />}
+    </div>
+  );
+}
+
+/** 常见问题，分五组。每一条都与 App、隐私政策和价格一致。 */
+const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
+  {
+    group: '断语',
+    items: [
+      { q: '断语是起卦时由 AI 临时生成的吗？', a: '不是。问卦的断语出自我们自己训练的易学大模型：二十余部易学古籍由我们逐部人工校理成训练数据，专为梅花易数的体用断法训练、微调，不是通用聊天 AI。每一种卦象情形的断语都在上线前写定，先经 AI 逐项校验，再由人工逐篇审定，有一处不合古法即退回重写；你起卦时，调取的就是为这一盘写定的那一篇，不临场生成。' },
+      { q: '准不准？', a: <><TallyText />断法严格依《梅花易数》古籍：体用生克、互变、月令旺衰，引文逐字对照原典，并用书中邵康节的古例回测。卦理之外仍有世事变数，断语供你参考。</> },
+      { q: '断语专业吗？', a: '每一问都按六十四卦、六爻、十二月令分为 4,608 种情形，各写一篇，同一卦在不同月份轻重各别。取象、体用、旺衰、应期逐篇核过，经传引文与古注逐字对照古籍原文；断语的依据与条文出处在详断里一并列出，可以自行核对。' },
+      { q: '同一卦，为什么不同月份断语不一样？', a: '梅花易数既看体用生克，也看月令旺衰。同一个体卦，当令时有力，休囚时无力，受生受克的轻重就不同，结论也可能不同。所以每一问都按十二个月令分写，起卦时按当时所在的节气月，取对应的那一篇。' },
+      { q: '断语说「不成」，就没希望了吗？', a: '断语按开局、过程、结局来写，并有「该怎么做」一段；有条件的盘会写明在什么条件下能转好、什么情况下会落空。卦理是一种参考，不是定数，请结合实际情况判断。' },
+      { q: '应期是什么？', a: '卦中所示事情应验的时间。断语依卦理推出应期，从起卦那天往后换算成具体日期，并写明那天应的是什么事、是吉是凶；过程中的波折与最终结果分开写。以后打开旧卦，日期仍按当初起卦的日子算，不随查看日期改变。' },
+    ],
+  },
+  {
+    group: '起卦',
+    items: [
+      { q: '梅花易数是什么？', a: '相传为北宋邵雍（康节）所传的占法，收在《梅花易数》一书中。以数起卦，看本卦、互卦、变卦，以动爻分体用，凭五行生克与月令旺衰断吉凶。书里的观梅、牡丹等古例，本馆都拿来回测过断法。' },
+      { q: '怎么起卦？', a: '默认用「年月日时」：按你点下起卦那一刻的年、月、日、时辰起卦，什么都不用填。也可以点「更多起卦方式」，用报数、字数、声音、物象方位、尺寸等梅花古法，心里先浮现一个数或一个字时可以用。第一反应选哪种就用哪种。' },
+      { q: '现在可以问哪些事？', a: '目前开放四个领域、十六问：事业工作（面试、晋升加薪、跳槽去留、职场稳定、考试、试用期转正）；财富财运（近期财运、进账机会）；感情姻缘（新感情、对方心意、确定关系、复合、婚姻）；寻人失物（失物、走失的宠物、失联的人）。健康、家宅两个领域正在写，写好再开放。' },
+      { q: '同一件事能反复问吗？', a: '古人讲「一事不二占，无事不乱占」：为一件具体的事、心有所动时起一卦，第一卦为准；对结果不满意再起，卦就不足为凭了。想再看，可以在问事录里打开原来那一卦，复盘不计次数。事情有了新的变化，可以另起一卦。' },
+    ],
+  },
+  {
+    group: '黄历',
+    items: [
+      { q: '黄历的宜忌依据什么？', a: '依许真君《玉匣记》原文：建除十二神分黄道黑道、二十八宿值日吉凶歌、九星值日、彭祖百忌、天德月德，以及十恶大败、杨公忌、月忌、四离四绝等百事忌日。月份按节气月建计。每一天的宜忌都能点开，看到所依的那一句原文。' },
+      { q: '和一般万年历上的黄历有什么不同？', a: '常见的万年历只列一串宜忌词，很少说出处。问卦的黄历每一天、每一件事都写明为什么宜、为什么忌，引的是哪一句原文；选一件事，整月的吉日直接标在日历上，并列出本月可选的日子；本月没有，就告诉你最近的是哪一天。' },
+      { q: '婚嫁择日怎么算？', a: '要先选女方和男方的生肖。依《玉匣记》：看女命行嫁的大利月、小利月和相妨之月，避开女命当梁、勾绞日，亥日不嫁娶，日支冲、穿双方本命的不用，九星值凶星的不用，逢天德、月德为佳。当年若犯女命禁行嫁年或男命禁婚年，会另外提醒。' },
+      { q: '黄历要付费吗？', a: '不用。黄历和吉日日历免费，网站首页不登录就能打开；App 里在「黄历」一处。择日是传统民俗参考。' },
+    ],
+  },
+  {
+    group: '会员与付费',
+    items: [
+      { q: '免费能用什么？', a: '每天起一卦，看简断；黄历、藏经阁、问事录都免费。想看某一卦的全文与应期，可以单篇解锁，$1.99 一篇。以前起过的卦随时打开复盘，不计次数。' },
+      { q: '会员怎么收费？', a: '月度会员 $14.99 / 月，首次订阅首月 $4.99，每天三卦；年度会员 $69.99 / 年，每天五卦，折合每月约 $5.83。会员看断语全文与应期。不想订阅，可以买「5 次香火包」$7.99，不过期。新注册的账号送 3 天会员，与月度相同。' },
+      { q: '新账号送的 3 天会扣费吗？', a: '不会。这 3 天由我们直接送到账号上，不用绑卡，也不是订阅试用；到期自动回到免费版。' },
+      { q: '怎么取消订阅？', a: '订阅由 Apple 管理：在 iPhone 的「设置」里点你的名字，进「订阅」，选问卦取消即可。取消后本期结束前仍可使用。' },
+      { q: '网页上能付款吗？', a: '目前在 iPhone 的问卦 App 里购买；用同一账号登录网页，也能读全文。网页付款即将开通。' },
+    ],
+  },
+  {
+    group: '账号与隐私',
+    items: [
+      { q: '要注册吗？', a: '需要登录才能起卦，用 Apple、Google 或邮箱验证码都可以，不用另设密码。网页和 App 用同一个账号，起过的卦随账号保存，换手机或换到网页登录，问事录会自动取回。' },
+      { q: '我问的事别人看得到吗？', a: '服务器上的起卦记录只有你本人的账号能读取。你在问题框里自己输入的文字、写的笔记和收藏只存在你的设备上，不上传。我们不投放广告，不追踪你在别处的行为，也不出售任何个人信息。详见隐私政策。' },
+      { q: '怎么删除账号？', a: '在「我的」页面点「删除账号」，账号以及服务器上的起卦、购买与解锁记录会一并删除，无法恢复。若开着会员订阅，请另到 Apple 账户的「订阅」里取消。' },
+      { q: '健康、法律、钱财的大事能只看卦吗？', a: '不能。问卦给的是依循传统易学的解读，供你参考，不是对未来的保证。涉及健康、法律、钱财的事，请以实际情况和专业意见为准；遇到紧急情况，请拨打 911。' },
+    ],
+  },
+];
+
+function Faq() {
+  const [group, setGroup] = useState(FAQ[0].group);
+  const current = FAQ.find((g) => g.group === group) ?? FAQ[0];
+  return (
+    <div className="faq2">
+      <div className="faq2-tabs" role="tablist" aria-label="问题分类">
+        {FAQ.map((g) => (
+          <button key={g.group} type="button" role="tab" aria-selected={g.group === current.group} className={g.group === current.group ? 'on' : ''} onClick={() => setGroup(g.group)}>
+            {g.group}
+            <small>{g.items.length}</small>
+          </button>
+        ))}
       </div>
-      {open && <AlmanacSheet start={open} onClose={() => setOpen(null)} />}
+      <div className="faq" role="tabpanel">
+        {current.items.map((it, i) => (
+          <details key={it.q} open={i === 0}>
+            <summary>{it.q}</summary>
+            <p>{it.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   );
 }
@@ -460,10 +542,11 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
         <b>WENGUA</b>
       </a>
       <nav className="links" aria-label="网页导航">
-        <a href="/#today" onClick={go('welcome', 'today')}>今日宜忌</a>
+        <a href="/#today" onClick={go('welcome', 'today')}>黄历择日</a>
         <a href="/#why" onClick={go('welcome', 'why')}>为什么选问卦</a>
         <a href="/#proof" onClick={go('welcome', 'proof')}>真实反馈</a>
         <a href="/#price" onClick={go('welcome', 'price')}>价格</a>
+        <a href="/#faq" onClick={go('welcome', 'faq')}>常见问题</a>
         <a href="/about" className={page === 'about' ? 'on' : ''} onClick={go('about')}>关于我们</a>
         <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={dark ? '切换到日间模式' : '切换到夜间模式'} title={dark ? '日间模式' : '夜间模式'}>
           {dark ? (
@@ -650,13 +733,14 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
                 <div className="ww-plan"><h3>单次</h3><p className="p">$1.99<small> / 篇</small></p><ul><li>解锁一篇断语全文</li><li>5 次香火包 $7.99（折合 $1.59/次），不过期</li><li>不用订阅</li></ul></div>
               </div>
               <p className="price-note">目前在 iPhone 的问卦 App 里购买；同一账号登录网页，也能读全文。网页付款即将开通。</p>
-              <div className="faq">
-                <details><summary>断语是起卦时由 AI 临时生成的吗？</summary><p>不是。问卦的断语出自我们自己训练的易学大模型：二十余部易学古籍由我们逐部人工校理成训练数据，专为梅花易数的体用断法训练、微调，不是通用聊天 AI。每一种卦象情形的断语都在上线前写定，先经 AI 逐项校验，再由人工逐篇审定，有一处不合古法即退回重写；你起卦时，调取的就是为这一盘写定的那一篇，不临场生成。</p></details>
-                <details><summary>准不准？</summary><p><TallyText />断法严格依《梅花易数》古籍：体用生克、互变、月令旺衰，引文逐字对照原典，并用书中邵康节的古例回测。卦理之外仍有世事变数，断语供你参考。</p></details>
-                <details><summary>断语专业吗？</summary><p>每一问都按六十四卦、六爻、十二月令分为 4,608 种情形，各写一篇，同一卦在不同月份轻重各别。取象、体用、旺衰、应期逐篇核过，经传引文与古注逐字对照古籍原文；断语的依据与条文出处在详断里一并列出，可以自行核对。</p></details>
-                <details><summary>要注册吗？</summary><p>需要登录才能起卦，用 Apple、Google 或邮箱验证码都可以，不用另设密码。新注册的账号送 3 天会员（每天三卦、看全文，不用绑卡、不会自动扣费），之后免费版每天一卦、看简断；以前起过的卦随时打开复盘，不计次数；起过的卦随账号保存，换手机或在网页上用同一账号登录，问事录会自动取回。</p></details>
-                <details><summary>应期是什么？</summary><p>卦中所示事情应验的时间。断语自起卦之日推算到具体日期，并注明所应何事、或吉或凶。</p></details>
-              </div>
+            </div>
+          </section>
+
+          <section className="ww-band alt faq-band" id="faq">
+            <div className="wrap">
+              <p className="kicker">常见问题</p>
+              <h2 className="sec">问之前，你可能想知道</h2>
+              <Faq />
             </div>
           </section>
         </>
@@ -677,7 +761,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
               <div className="company">
                 <BrandMark />
                 <h3>Wengua Labs LLC</h3>
-                <p>易学 · 术数。第一款是梅花易数「问卦」，大六壬、奇门、紫微等门类陆续推出。</p>
+                <p>易学 · 术数。第一款是梅花易数「问卦」，附《玉匣记》黄历择日；大六壬、奇门、紫微等门类陆续推出。</p>
                 <p><a href={COMPANY}>公司介绍 · About Wengua Labs ›</a></p>
                 <p><a href={MAIL}>support@wengualabs.com</a></p>
               </div>
@@ -686,6 +770,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
               <div><b>6</b><span>大领域，三十类具体的事</span></div>
               <div><b>4,608</b><span>种卦象情形，每一问都逐一写到</span></div>
               <div><b>20+</b><span>部易学古籍，人工校勘</span></div>
+              <div><b>14</b><span>件事的黄历择日，依《玉匣记》原文</span></div>
             </div>
           </section>
 
@@ -715,6 +800,12 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
                 <div><small>四</small><h3>AI 校验</h3><p>逐项核对取象、体用、旺衰与应期，引文与古籍原文逐字比对。</p></div>
                 <div><small>五</small><h3>人工审定</h3><p>逐篇审读，确认无误方才收录；有一处不合即退回重写。</p></div>
               </div>
+            </div>
+          </section>
+
+          <section className="ww-band hl-about" id="almanac">
+            <div className="wrap">
+              <TodayAlmanac about />
             </div>
           </section>
 

@@ -42,7 +42,7 @@
 .ww .gnav .brand { display: flex; align-items: center; gap: 12px; }
 .ww .gnav .brand svg { width: 22px; height: auto; color: var(--jin); }
 .ww .gnav .brand b { font: 400 15px var(--song); letter-spacing: .4em; color: var(--jin); }
-.ww .gnav .links { display: flex; align-items: center; gap: 32px; font-size: 16.5px; color: var(--ya-2); }
+.ww .gnav .links { display: flex; align-items: center; gap: 26px; font-size: 16.5px; color: var(--ya-2); }
 .ww .gnav .links a:hover, .ww .gnav .links .login:hover, .ww .gnav .links .on { color: var(--jin); }
 .ww .gnav .links .login { background: none; border: 0; padding: 0; color: inherit; font-size: 16.5px; }
 .ww .gnav .links .btn { height: 40px; padding: 0 20px; font-size: 16px; }
@@ -71,7 +71,7 @@
 .ww .card-jian .rows { margin-top: 16px; border-top: 1px solid var(--rule); }
 .ww .card-jian .rows div { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; color: var(--mo-2); }
 .ww .card-jian .rows b { color: var(--zhu); font: 400 16px var(--song); }
-.ww .strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--gold-rule); max-width: 1440px; margin: 0 auto; }
+.ww .strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--gold-rule); max-width: 1440px; margin: 0 auto; }
 .ww .strip div { padding: 28px 24px 32px 40px; }
 .ww .strip div + div { border-left: 1px solid var(--gold-rule); }
 .ww .strip b { display: block; font: 400 34px/1.2 var(--song); color: var(--jin); }
@@ -585,19 +585,53 @@
 
 /* 今日宜忌（玉匣记） */
 .ww .today-band { padding: 40px 0; }
-.ww .today-alm { display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; padding: 26px 30px; border-radius: 18px; background: var(--card); border: 1px solid var(--rule); box-shadow: 0 14px 40px -28px rgba(23, 37, 42, .45); }
-.ww .ta-date b { display: block; margin-top: 6px; font: 400 32px var(--song); color: var(--mo); }
-.ww .ta-date span { display: block; margin-top: 4px; font-size: 14.5px; color: var(--mo-2); }
-.ww .ta-yiji { display: grid; gap: 10px; }
-.ww .ta-yiji > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.ww .ta-yiji i { display: grid; place-items: center; width: 30px; height: 30px; margin-right: 6px; border-radius: 8px; font: 600 16px var(--song); font-style: normal; color: #fff; }
-.ww .ta-yiji i.yi { background: var(--ji); }
-.ww .ta-yiji i.ji { background: var(--xiong); }
-.ww .ta-yiji em { padding: 3px 12px; border-radius: 999px; font-style: normal; font-size: 14.5px; }
-.ww .ta-yiji em.yi { background: rgba(47, 122, 74, .12); color: var(--ji); }
-.ww .ta-yiji em.ji { background: rgba(184, 50, 42, .1); color: var(--xiong); }
-.ww .ta-yiji em.none { color: var(--mo-3); }
-.ww .ta-cta { display: grid; gap: 10px; }
-.ww .ta-cta .btn { height: 44px; font-size: 15px; }
 .ww .btn.line-dark { border: 1px solid var(--rule); color: var(--mo); background: none; }
-@media (max-width: 900px) { .ww .today-alm { grid-template-columns: 1fr; gap: 18px; padding: 20px; } .ww .ta-cta { grid-template-columns: 1fr 1fr; } }
+
+/* 黄历择日（首页 #today、关于页 #almanac）：左边介绍，右边今天这一页 */
+.ww .today-band { padding: 72px 0; }
+.ww .hl-promo { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: 'copy leaf' 'more leaf'; column-gap: 56px; align-items: center; }
+.ww .hl-copy { grid-area: copy; align-self: end; }
+.ww .hl-more { grid-area: more; align-self: start; }
+.ww .hl-leaf { grid-area: leaf; }
+.ww .hl-points span { text-wrap: balance; }
+.ww .hl-copy .sec-lead, .ww .faq details p { text-wrap: pretty; }
+.ww .hl-copy .sec-lead { max-width: 34em; }
+.ww .hl-points { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin: 28px 0 0; padding: 0; }
+.ww .hl-points li { padding: 14px 0 0; border-top: 1px solid var(--rule); }
+.ww .hl-points b { display: block; font: 400 19px var(--song); letter-spacing: .06em; color: var(--mo); }
+.ww .hl-points span { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.75; color: var(--mo-2); }
+.ww .hl-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 30px; }
+.ww .hl-cta .btn { height: 48px; padding: 0 26px; font-size: 16px; }
+.ww .hl-cta span { font-size: 14px; color: var(--mo-3); }
+.ww .hl-leaf { display: block; padding: 0; border: 0; background: none; text-align: inherit; cursor: pointer; transform: rotate(1.5deg); transition: transform .25s ease; }
+.ww .hl-leaf:hover { transform: rotate(0) translateY(-4px); }
+.ww .hl-leaf .alm-leaf-wrap, .ww .hl-leaf .leaf { pointer-events: none; }
+.ww .hl-leaf .leaf { --xuan: var(--xuan-ww, #f3eedf); --card: #f7f2e6; --leaf: #fffdf8; --mo: #17252a; --mo-2: #3d4a4e; --mo-3: #6b7577; --rule: rgba(23, 37, 42, .1); --rule-2: rgba(23, 37, 42, .16);
+  --ji: #2f7a4a; --ji-bg: rgba(47, 122, 74, .1); --xiong: #b8322a; --xiong-bg: rgba(184, 50, 42, .08); --jin: #a08757; --zhu: #ac5145; --zhu-2: #93372d;
+  --hd: 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif; --bd: 'WenguaSerif', 'Noto Serif SC', 'Songti SC', serif; --sn: var(--sans); color: var(--mo); }
+.ww.dark .hl-leaf .leaf { --card: #1c2421; --leaf: #1f2825; --xuan: #151b19; --mo: #ece6d6; --mo-2: rgba(236, 230, 214, .8); --mo-3: rgba(236, 230, 214, .55); --rule: rgba(198, 177, 139, .14); --rule-2: rgba(198, 177, 139, .24); --ji: #63c487; --ji-bg: rgba(99, 196, 135, .13); --xiong: #e8735f; --xiong-bg: rgba(232, 115, 95, .12); --jin: #c6b18b; --zhu: #c8604f; --zhu-2: #a8483a; }
+.ww .hl-about { padding: 88px 0; }
+@media (max-width: 900px) {
+  .ww .hl-promo { grid-template-columns: 1fr; grid-template-areas: 'copy' 'leaf' 'more'; row-gap: 28px; }
+  .ww .hl-points { grid-template-columns: 1fr; }
+  .ww .hl-leaf { max-width: 400px; margin: 0 auto; transform: none; }
+  .ww .today-band { padding: 52px 0; }
+}
+
+/* 常见问题：左边分类，右边问答 */
+.ww .faq-band { padding: 88px 0; }
+.ww .faq2 { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; margin-top: 36px; align-items: start; }
+.ww .faq2-tabs { display: grid; gap: 6px; position: sticky; top: 96px; }
+.ww .faq2-tabs button { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 16px; border: 1px solid transparent; border-radius: 12px; background: none; color: var(--mo-2); font: 400 17px var(--song); letter-spacing: .06em; text-align: left; cursor: pointer; }
+.ww .faq2-tabs button small { font: 13px var(--sans); color: var(--mo-3); }
+.ww .faq2-tabs button:hover { color: var(--mo); background: var(--card); }
+.ww .faq2-tabs button.on { background: var(--card); border-color: var(--rule); color: var(--mo); box-shadow: inset 3px 0 0 var(--zhu, #ac5145); }
+.ww .faq2 .faq { margin-top: 0; }
+@media (max-width: 900px) {
+  .ww .faq2 { grid-template-columns: 1fr; gap: 20px; }
+  .ww .faq2-tabs { position: static; display: flex; overflow-x: auto; gap: 8px; scrollbar-width: none; }
+  .ww .faq2-tabs button { flex: none; height: 38px; border-radius: 999px; border-color: var(--rule); font-size: 15px; gap: 6px; }
+  .ww .faq2-tabs button.on { box-shadow: none; background: var(--mo); color: var(--xuan, #f3eedf); }
+  .ww .faq2-tabs button.on small { color: inherit; opacity: .7; }
+  .ww .faq-band { padding: 56px 0; }
+}
