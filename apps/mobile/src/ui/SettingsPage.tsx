@@ -80,7 +80,14 @@ export function SettingsPage({ t, settings, onSettings, onClose, account, member
                 <span>{t.setLoginBy}</span>
                 <small>{t.setLoginNames[account.method] ?? account.method}</small>
               </div>
-              {member && <Row label={t.memberTitle} note={member.line} onClick={member.onOpen} />}
+              {/* 问事录、收藏、笔记都随账号存在服务器上（services/vault）。 */}
+              {account.id && (
+                <div className="mx-row is-static">
+                  <span>{t.setData}</span>
+                  <small>{t.setDataLine}</small>
+                </div>
+              )}
+              {member && <Row label={t.memberTitle} note={member.line.split(' · ')[0]} onClick={member.onOpen} />}
               {onDeleteAccount && <Row label={t.accountDelete} onClick={() => setAsking('delete')} />}
             </section>
           </>

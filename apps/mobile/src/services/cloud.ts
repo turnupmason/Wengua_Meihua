@@ -15,6 +15,8 @@ export const CLOUD = {
   /** RevenueCat's App Store public key (2026-12-03). It is public by design (shipped inside every app),
    *  so it is kept here; VITE_REVENUECAT_IOS_KEY can still override it. Purchases run only in the iOS app. */
   revenueCatIosKey: env.VITE_REVENUECAT_IOS_KEY || 'appl_fEhgGZQVzMSGNyQrhBERqRdYMPC',
+  /** RevenueCat Web Billing's public key (rcb_…), for paying on the website with Stripe (services/webStore). Public by design. */
+  revenueCatWebKey: env.VITE_REVENUECAT_WEB_KEY ?? '',
   googleIosClientId: env.VITE_GOOGLE_IOS_CLIENT_ID ?? '',
   googleWebClientId: env.VITE_GOOGLE_WEB_CLIENT_ID ?? '',
   /** Where the 断语 server is (default: this site on the web, https://wengualabs.com in the app). */
@@ -49,6 +51,8 @@ export const isIos = () => native() && Capacitor.getPlatform() === 'ios';
 export const accountsReady = () => !!(CLOUD.supabaseUrl && CLOUD.supabaseAnonKey);
 /** Purchases can be made: the iOS app with RevenueCat and accounts configured. */
 export const storeReady = () => isIos() && !!CLOUD.revenueCatIosKey && accountsReady();
+/** Purchases on the website: Stripe through RevenueCat Web Billing (never inside the iOS app). */
+export const webStoreReady = () => !native() && !!CLOUD.revenueCatWebKey && accountsReady();
 /** Native Apple / Google sign-in (the iOS app). */
 export const nativeSignIn = () => isIos();
 
