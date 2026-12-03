@@ -11,9 +11,13 @@
     "currentReadback": "雷地豫已写72篇，按篇从作者源读回标题、简断、正文、取期，修订处再读。"
   },
   "independentReview": {
-    "status": "pending",
+    "status": "ai-independent-selected-read-complete",
     "reviewerIsHuman": false,
-    "scope": "逐篇作者读回与机器排盘已另记。独立全文复核待定。"
+    "scope": "已刊各篇的逐篇指纹有效，本次修订由独立读者另行回读。",
+    "sourceSha256": "49655f70f465a8e9d3c4376d8d77e2fc06470a408aaab14cbd671725f53221bf",
+    "editor": "/root/ordinary_reader",
+    "wholeArticlesRead": 12,
+    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-016.json"
   },
   "sourceEvidence": [
     {
@@ -183,6 +187,25 @@
         "16/6/丑"
       ],
       "finding": "春、夏及四土月八篇修正本用等于卷首的失据说法。核对秋火受生受克兼具按月令原气，冬囚土受极弱离火之生，以过得紧解释，未把冬火写成旺助。"
+    },
+    {
+      "id": "hex-016-reader-feedback-49655f70f4",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "16/1/寅",
+        "16/1/卯",
+        "16/1/辰",
+        "16/1/巳",
+        "16/1/午",
+        "16/1/未",
+        "16/1/申",
+        "16/1/酉",
+        "16/1/戌",
+        "16/1/亥",
+        "16/1/子",
+        "16/1/丑"
+      ],
+      "finding": "重读原稿与已通过项目的同卦文章，删去就近重复的结论、顺序和生硬转述，按普通读者回评再修。"
     }
   ],
   "lineReviews": [
@@ -357,8 +380,8 @@
       "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-11-21T17:54:41.307Z",
-  "sourceSha256": "060e96602ffc371ac35e5cced87dd292bf5668a82008355b1cd1d0cddd2a35f1",
+  "reviewedAt": "2026-12-03T22:26:33.302Z",
+  "sourceSha256": "49655f70f465a8e9d3c4376d8d77e2fc06470a408aaab14cbd671725f53221bf",
   "checks": {
     "scope": "雷地豫已写72篇",
     "chartComparisons": 1944,
@@ -368,5 +391,784 @@
       474,
       537
     ]
-  }
+  },
+  "revisionReadbackHistory": [],
+  "revisionReadback": {
+    "scope": "依用户反馈回修正文语序、解释和独立起笔，参照已通过的问项同卦断语。",
+    "wholeArticlesRead": 12,
+    "sourceSha256": "49655f70f465a8e9d3c4376d8d77e2fc06470a408aaab14cbd671725f53221bf",
+    "previousSourceSha256": "060e96602ffc371ac35e5cced87dd292bf5668a82008355b1cd1d0cddd2a35f1",
+    "articleReviews": [
+      {
+        "key": "16/1/寅",
+        "articleSha256": "e6e7473729ef11a0bc7bdc40506d3d4cac91c47f384f20c0e4650669226eb62f",
+        "oldArticleSha256": "294aeb0c92dd6d0258fcab989433490564f1f54ae52ac571d9c64bcec336d74f",
+        "finding": "从变后旺震照应起笔；春旺木制弱土的卦理留足，删去肯定考生已有实力，寅卯日只参收尾。"
+      },
+      {
+        "key": "16/1/卯",
+        "articleSha256": "a4e47af3c8a05493150afe4eb7ea38b4fee5d1334d99796e37e7504200566dfe",
+        "oldArticleSha256": "dad80319ef69d3e6f2d4530a6ab0cc57c98b4ff2255527ceb1e56e32d5582afe",
+        "finding": "从鸣字释爻，区分归于自满的凶戒与原卦无克可成；末后相合用于收尾，保留旺木制两弱土。"
+      },
+      {
+        "key": "16/1/辰",
+        "articleSha256": "1f7013ecfcd4e3fb9607438506ea03ffcd29bb81fc56e5d3e8e5af328f4201c4",
+        "oldArticleSha256": "12888ec3991769d2c37a323f1b5833722806477e83dbc76e95b9948a9e35d7e5",
+        "finding": "把原判可成而迟拆成两处旺土制之较难与弱水生扶薄、末木相合，删对原有能力的背书。"
+      },
+      {
+        "key": "16/1/巳",
+        "articleSha256": "0654c8ec5c0e1aa8f22add7a60025353efe7c2fab4738f13986eae336c99e4b6",
+        "oldArticleSha256": "558019ff8b7d5ee69686277d6fbd0e275a50ea5d755cbb67cdc8fbd6656da74f",
+        "finding": "夏火只论时令，土有气，木退势；删掉对临考预期揣测，木日只参末段。"
+      },
+      {
+        "key": "16/1/午",
+        "articleSha256": "5a7833bdfcf43519cc6fd59f261b9f9161f2dd61737334cfc67b4dbe05cce515",
+        "oldArticleSha256": "50e84d39bbf05674cb45d6cebff7dc1572de00e4b68e6470371030c19a13e725",
+        "finding": "把弱木制土、中坎受制、末同气三个位置分清，删临场底子、放心、余裕；应期为收尾。"
+      },
+      {
+        "key": "16/1/未",
+        "articleSha256": "0ceca91ebfeea4d2a78e9db3122049c231d9e40dc2c4bd71010dcdee715fdf6e",
+        "oldArticleSha256": "3d880c232b9cb81623bc7f309a3315915cbd97f7ad4aa4e5faf1d7f5f95b567d",
+        "finding": "落脚原上震应付当令二土，不替考生写已掌握主动；能成但费力贯穿全程，不添日期。"
+      },
+      {
+        "key": "16/1/申",
+        "articleSha256": "ec91604243081c8168e97473122c80636341e941c51364458f1eb6e695c31cc0",
+        "oldArticleSha256": "a1dd32f631639b750709b6a3d6a688d40a9e59f188e98a2e1c8e6293b2b06aea",
+        "finding": "中坎相水受制仍生弱震，时令秋金与盘内没有金各论；水日只参中途的有限接应。"
+      },
+      {
+        "key": "16/1/酉",
+        "articleSha256": "0c9531bc4ac8031662d84055bd15367bb1bee9508b0a7d6f0f5808692f464f4a",
+        "oldArticleSha256": "9fdebb15493bfc663e792bb2c6d87b769def3f769cbe7b01b0b50194b4e44d24",
+        "finding": "删去推定已得到帮助，说明坤艮各制水又均由木去制；亥子日只参互坎的一处。"
+      },
+      {
+        "key": "16/1/戌",
+        "articleSha256": "09b2accd4dbe434c0ec0997959744f08fd4bca32073e9ae718140b1a6b75c48b",
+        "oldArticleSha256": "3638aaf7a6f59b9bc51be29da5aa1e1a0871398f6fa25a21d6c6179ee4bf24a0",
+        "finding": "解释旺土难制但未成克木，初六凶作为应自戒的用意，保持可成偏慢和无单日。"
+      },
+      {
+        "key": "16/1/亥",
+        "articleSha256": "130cf966c62c14f79dff16487e379c807eb04e6cbb6db4c2fa92b76d3ad5be43",
+        "oldArticleSha256": "9cfdfbbd5dee2c5d5c49a9c73bc529d7ce9266dbe46c66b9aa7a3b6eba3029de",
+        "finding": "冬水时令与中坎直接生木分开；寅卯日期从末下震相合取，删现实已经发挥的说法。"
+      },
+      {
+        "key": "16/1/子",
+        "articleSha256": "859c3745b7e1b591b7295c1dbe73514e4db312edeff8446e2c21cd5aa644589b",
+        "oldArticleSha256": "2bdf536da09fcae2a93caff70e03f6db5ff56b8edf47908895533d5f69f74440",
+        "finding": "用坎生与震合的不同切入，写中坎虽旺受土克，末震同气是应期所指，不定公布日期。"
+      },
+      {
+        "key": "16/1/丑",
+        "articleSha256": "a6811cbf406975cf51aed983c94b8379d4a2b4e627815299a954aa1e5cf2b6c5",
+        "oldArticleSha256": "c4d2c8aca73fecb97f44bc6efb0a4f4d35d49bc9aa2bbbd4bbf688104b7afb8c",
+        "finding": "原木制两处旺土须费力、末同类可接应，以爻辞解释不要得意自鸣；删平时能力与从容的臆断。"
+      }
+    ],
+    "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-016.json"
+  },
+  "legacyStyleReadbacks": [
+    {
+      "primaryId": 16,
+      "movingLine": 1,
+      "previousSourceSha256": "060e96602ffc371ac35e5cced87dd292bf5668a82008355b1cd1d0cddd2a35f1",
+      "editor": "Codex",
+      "wholeArticlesRead": 12,
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 1,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "5a0849ea0a7d18b8a0a431226d4a1cb02931d1e8",
+        "sourcePath": "sources/editorial/exam/monthly/hex-016.json",
+        "sourceSha256": "060e96602ffc371ac35e5cced87dd292bf5668a82008355b1cd1d0cddd2a35f1",
+        "articleReviews": [
+          {
+            "key": "16/1/寅",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "294aeb0c92dd6d0258fcab989433490564f1f54ae52ac571d9c64bcec336d74f",
+            "retain": "旺木制两处死土不费力，中坎休且受土制只小助，末两旺震同气。",
+            "problem": "「你手里确有能够把这场考试办成的本领」",
+            "revision": "短断和末段把春木旺写成实有本领、信心及发挥。用旺木易制两弱土和末见旺木解释原判。",
+            "timingToPreserve": "寅、卯日由变用下震取，只参收尾同气。",
+            "originalTiming": [
+              [
+                "equal",
+                "changed_use",
+                "收束旺木同气",
+                "参寅、卯日，所据是末段震木与体同旺。",
+                "旺震变用比和原体，取寅、卯日。"
+              ]
+            ]
+          },
+          {
+            "key": "16/1/卯",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "dad80319ef69d3e6f2d4530a6ab0cc57c98b4ff2255527ceb1e56e32d5582afe",
+            "retain": "春震自身旺，初坤中艮易制，休坎少助，末变旺震。",
+            "problem": "「说明你承担眼前的事有实力作主」",
+            "revision": "删承担眼前事的实力判断和“后来的实际发挥”；爻上独得九四相应与变卦两震同木各有出处。",
+            "timingToPreserve": "寅、卯日由变用下震取，只参收尾同气。",
+            "originalTiming": [
+              [
+                "equal",
+                "changed_use",
+                "变震与体同在旺处",
+                "寅、卯日参末后同气，中途坎水受土制只能算小助。",
+                "旺震变用比和原体，取寅、卯日。"
+              ]
+            ]
+          },
+          {
+            "key": "16/1/辰",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "12888ec3991769d2c37a323f1b5833722806477e83dbc76e95b9948a9e35d7e5",
+            "retain": "辰土旺，震囚制旺坤、艮费力；中坎死，末震薄和，可成但迟。",
+            "problem": "「原有的能力到这里还能继续发挥」",
+            "revision": "首段“自己做得到的事”与末段给现实能力背书；抓住囚木制旺土仍是木出力，迟在全程，不能择日。",
+            "timingToPreserve": "原刊不单取日，慢或费力贯穿过程。",
+            "originalTiming": "土旺而木弱，费力贯穿全程，难指某一日。"
+          },
+          {
+            "key": "16/1/巳",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "558019ff8b7d5ee69686277d6fbd0e275a50ea5d755cbb67cdc8fbd6656da74f",
+            "retain": "夏木休制相土较难，囚坎助薄，末两休震相和，能过偏慢。",
+            "problem": "「要将它真正担下来，比刚看出自己有办法时所想的更费工夫」",
+            "revision": "未问过读者原来的预期。夏火是时令，坤艮为相，不另添盘中火；把时令与取末震分开。日期栏“原有实力”也需换。",
+            "timingToPreserve": "寅、卯日由变用下震取，只参收尾同气。",
+            "originalTiming": [
+              [
+                "equal",
+                "changed_use",
+                "末震同气，收束需凭原有实力",
+                "取寅、卯日参看夏木虽退而末后仍同气。",
+                "休震变用同气，参寅、卯日。"
+              ]
+            ]
+          },
+          {
+            "key": "16/1/午",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "50e84d39bbf05674cb45d6cebff7dc1572de00e4b68e6470371030c19a13e725",
+            "retain": "夏火为月令，坤艮土相，震休制之费力；同气在末，水助在中。",
+            "problem": "「这次考试能过，主要靠你已有的本领能够把事情担起来」",
+            "revision": "“值得放心”“该有多少余裕”替人定心。分别说原震休、两土相，中坎囚，末震同木。日期栏“根基”宜具体到末和。",
+            "timingToPreserve": "寅、卯日由变用下震取，只参收尾同气。",
+            "originalTiming": [
+              [
+                "equal",
+                "changed_use",
+                "看收束同气所能保有的根基",
+                "寅、卯日从变震取，旺衰仍照夏令衡量。",
+                "休震变用同气，参寅、卯日。"
+              ]
+            ]
+          },
+          {
+            "key": "16/1/未",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "3d880c232b9cb81623bc7f309a3315915cbd97f7ad4aa4e5faf1d7f5f95b567d",
+            "retain": "木囚制旺土费力，死水接济有限；末变下震同木，能成但迟。",
+            "problem": "「使全局从掌握较重的土转回到自己原有的本领」",
+            "revision": "由制土转为同木，改变的是卦中关系，不能推成有人分担或考生始终掌握主动。此月不立期。",
+            "timingToPreserve": "原刊不单取日，慢或费力贯穿过程。",
+            "originalTiming": "木弱制旺土，费力贯穿前后，难指单日。"
+          },
+          {
+            "key": "16/1/申",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "a1dd32f631639b750709b6a3d6a688d40a9e59f188e98a2e1c8e6293b2b06aea",
+            "retain": "震死、两土休，中上相坎受两土制且无金生，缓解原震不足；末弱震比和，能成偏慢。",
+            "problem": "「到了最后仍能凭原有的本领收住」",
+            "revision": "首尾均替考生估实力，第三段又假设刚得到帮助。保留秋金为时令而盘内没有金生水、克木；亥子日专看体互坎的小助。",
+            "timingToPreserve": "亥、子日由中间体互上坎取，只参中途水生原震的有限助益。",
+            "originalTiming": [
+              [
+                "support",
+                "body_mutual",
+                "看中途一份有限而实有的助益",
+                "依坎水取亥、子日，参弱木得养的一段。",
+                "相坎体互生死震，取亥、子日参过程助益。"
+              ]
+            ]
+          },
+          {
+            "key": "16/1/酉",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "9fdebb15493bfc663e792bb2c6d87b769def3f769cbe7b01b0b50194b4e44d24",
+            "retain": "秋木衰，相坎实际生木但受制；中助有用且有限。原震制休土仍由木施力。",
+            "problem": "「在自身较弱的时候，这一点滋养实足以让你承担下去」",
+            "revision": "正文把有气但受制的坎说成人能接续努力，标题“不能高估／不能少算”又在中段巡回。点出相水扶死木仍有限。",
+            "timingToPreserve": "亥、子日由中间体互上坎取，只参中途水生原震的有限助益。",
+            "originalTiming": [
+              [
+                "support",
+                "body_mutual",
+                "中间坎水稍解秋木之衰",
+                "取亥、子日参看途中生木的支持，末段比和另论。",
+                "相坎体互生死震，取亥、子日参过程助益。"
+              ]
+            ]
+          },
+          {
+            "key": "16/1/戌",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "3638aaf7a6f59b9bc51be29da5aa1e1a0871398f6fa25a21d6c6179ee4bf24a0",
+            "retain": "戌月两土旺、木囚、水死，卦无金克木，易慢不变能过。",
+            "problem": "「就须把平时也许可从容办到的事情认真承担到底」",
+            "revision": "缺平时情况；“原以为可以派上用场”还替人预设想法。旺土只是难制，原震仍是制土一方。",
+            "timingToPreserve": "原刊不单取日，慢或费力贯穿过程。",
+            "originalTiming": "过程中土旺木弱，费力与迟缓贯穿始终，难指单日。"
+          },
+          {
+            "key": "16/1/亥",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "9cfdfbbd5dee2c5d5c49a9c73bc529d7ce9266dbe46c66b9aa7a3b6eba3029de",
+            "retain": "冬震相，坤艮囚易制。互上坎旺但受两土制，盘无金生水；末相震同气。",
+            "problem": "「有些顺意只在起头，这次却连收束也有根据，所以考试能过。」",
+            "revision": "紧接“你所凭的本领在冬月已有力量”，把冬月木相说成能力变化。冬时木相、上坎旺而被两土制、末相震同气三层区分。",
+            "timingToPreserve": "寅、卯日由变用下震取，只参收尾同气。",
+            "originalTiming": [
+              [
+                "equal",
+                "changed_use",
+                "末段有力之木相合",
+                "按末震参寅、卯日，中途水旺受土所制，助益酌减。",
+                "相震变用比和相震，取寅、卯日。"
+              ]
+            ]
+          },
+          {
+            "key": "16/1/子",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "2bdf536da09fcae2a93caff70e03f6db5ff56b8edf47908895533d5f69f74440",
+            "retain": "月令木相是原震有气的根据；中坎旺生木受两土限制。末两震相合，此月取期在末。",
+            "problem": "「从头到中途，需要由木掌握的事在你实力所及的范围内」",
+            "revision": "删现实把握和“让自己放心”。冬水当令与互上坎实际生木只一处；末震同气才是木日根据。",
+            "timingToPreserve": "寅、卯日由变用下震取，只参收尾同气。",
+            "originalTiming": [
+              [
+                "equal",
+                "changed_use",
+                "两震同气，收束能凭自身",
+                "寅、卯日参末震，过程之水虽旺亦受土制。",
+                "相震变用比和相震，取寅、卯日。"
+              ]
+            ]
+          },
+          {
+            "key": "16/1/丑",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "c4d2c8aca73fecb97f44bc6efb0a4f4d35d49bc9aa2bbbd4bbf688104b7afb8c",
+            "retain": "丑月木囚制旺坤艮，水死助薄。末两处木同弱，按体克用仍可成而迟。",
+            "problem": "「原有的本领还有稳稳发挥的余地」",
+            "revision": "“比平常更多的工夫”“自己能够安处”均无实据。末下震与原震同气而木囚，保留成迟、全程费力不定日。",
+            "timingToPreserve": "原刊不单取日，慢或费力贯穿过程。",
+            "originalTiming": "体木制旺土费力，耗在全程，难落实于单一日支。"
+          }
+        ],
+        "classicalNotes": {
+          "经象": "初六“鸣豫，凶”；小象“志穷凶也”。爻辞本身为凶。五候皆能过是本库考试占原判，凶戒落在乐过自满之行。",
+          "王弼": "处豫之初而特得志于上，乐过则淫，志穷则凶，反问豫何可鸣。",
+          "孔颖达": "爻疏明言独得应于四，逸豫太甚而声鸣，过则淫荒；象疏分初时鸣豫、后来乐志穷尽。",
+          "程颐": "初六阴柔居下、不中正，应主豫之九四，为上所宠，志意满极，不能自胜而发于声音；小象归于骄肆致凶。",
+          "朱熹": "初六阴柔、上有强援得时主事，不胜其豫而自鸣，故占如此；卦辞说众乐，诸爻除九四外皆为自乐，故吉凶不同。小象训“穷谓满极”。勿将初六写成主豫者或考生有强援。"
+        },
+        "notes": [
+          "原上震静，初下坤受原木制。互水山蹇，下艮为用互受原震制，上坎为体互生原震。坤、艮分别制坎各一层，不能从原震制土再连算土已不能制水。末初六动下坤成下震，变震为雷。无金制木，也无金生水。",
+          "每月原标题、短断和段尾常反复说考生有本领、能做主、会发挥；源五候里的题型、交卷、重想、扣分等不应移入。四土不取单日；另八篇日期全部只参局部，不推得知成绩。"
+        ],
+        "existingIndependentCoverage": {
+          "path": "sources/editorial/exam/second-reviews-monthly/hex-016.json",
+          "trackedAtFixedCommit": false
+        },
+        "evidence": [
+          {
+            "path": "sources/original/yijing64.txt",
+            "sha256": "cb3f5b347970a49a46ced459e34928797187fa23e86e42e0da80850b9caf38f6",
+            "lines": [
+              675,
+              677
+            ],
+            "original": [
+              {
+                "line": 675,
+                "text": "初六，鸣豫，凶。"
+              },
+              {
+                "line": 677,
+                "text": "《象》曰：初六，“鸣豫”，志穷凶也。"
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/zhouyi-zhengyi-hans/02豫.txt",
+            "sha256": "fc093089bb12043fd96791547ac168e8771f8b5ebb6b118440fafe7484cf212c",
+            "lines": [
+              30,
+              31,
+              32,
+              33
+            ],
+            "original": [
+              {
+                "line": 30,
+                "text": "初六：鸣豫，凶。〈处豫之初，而特得志于上，乐过则淫，志穷则凶，豫何可鸣？〉 "
+              },
+              {
+                "line": 31,
+                "text": "[疏]正义曰：“鸣豫”者，处豫之初，而独得应于四，逸豫之甚，是声鸣于豫。但逸乐之极，过则淫荒。独得于乐，所以“凶”也。 "
+              },
+              {
+                "line": 32,
+                "text": "《象》曰：“初六鸣豫”，志穷凶也。 "
+              },
+              {
+                "line": 33,
+                "text": "[疏]正义曰：释“鸣豫”之义。而初时鸣豫，后则乐志穷尽，故为“凶”也。 "
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+            "sha256": "d36a94ba505cd18c7d2b6a3d553c4fb06c15b0fd5888544e5d413e7b14efca6b",
+            "lines": [
+              54,
+              56
+            ],
+            "original": [
+              {
+                "line": 54,
+                "text": "先王观雷出地而奋和畅发于声之象作乐乐以褒崇功徳其殷盛至于荐之上帝推配之以祖考殷盛也礼有殷奠谓盛也荐上帝配祖考盛之至也初六鸣豫凶初六以阴柔居下四豫之主也而应之是不中正之小人处豫而为上所宠其志意满极不胜其豫至发于声音轻浅如是必至于凶也鸣发于声也象曰初六鸣豫志穷凶也"
+              },
+              {
+                "line": 56,
+                "text": "云初六谓其以阴柔处下而志意穷极不胜其豫至于鸣也必骄肆而致凶矣六二介于石不终日贞吉逸豫之道放则失正故豫之诸爻多不得正才与时合也唯六二一爻处中正又无应为自守之象当豫之时独能以中正自守可谓特立之操是其节介如石之坚也介于石其介如石也人之于豫乐心恱之故迟迟遂至于耽恋不能已也二以中正自守其介"
+              }
+            ]
+          },
+          {
+            "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+            "sha256": "dbd6db4c6c90f8d4df1344a2d4c988ccafaabe200b40583093c541fa1c027649",
+            "lines": [
+              144,
+              146
+            ],
+            "original": [
+              {
+                "line": 144,
+                "text": "〈为顺以动故其卦为豫而其占利以立君用师也〉○彖曰豫刚应而志行顺以动豫〈以卦体卦徳释卦名义〉豫顺以动故天地如之而况建侯行师乎〈以卦德释卦辞〉天地以顺动故日月不过而四时不忒圣人以顺动则刑罚清而民服豫之时义大矣哉〈极言之而赞其〉〈大也〉○象曰雷出地奋豫先王以作乐崇德殷荐之上帝以配祖考〈雷出地奋和之至也先王作乐既象其声又取其义殷盛也〉○初六鸣豫凶〈阴柔小人上有强援得时主事故不胜其豫而以自鸣凶之道也故其占如此卦之得名本为和乐然卦〉〈辞为众乐之义爻辞除九四与卦同外皆为自乐所以有吉凶之异〉象曰初六鸣豫志穷"
+              },
+              {
+                "line": 146,
+                "text": "凶也〈穷谓满极〉○六二介于石不终日贞吉〈豫虽主乐然易以溺人溺则反〉〈而忧矣卦独此爻中而得正是上下皆溺于豫而独能以中正自守其介如石也其徳安静而坚确故其思虑〉〈明审不俟终日而见凡事之几微也大学曰安而后能虑虑而后能得意正如此占者如是则正而吉矣〉象曰不终日贞吉以中正也○六三盱豫悔迟有悔〈盱况于反〉〈○盱上视也阴不中正而近于四四为卦主故六三上视于四而下溺于豫宜有悔者也故其象如此而其占〉〈为事当速悔若悔之迟则必有悔也〉象曰盱豫有悔位不当也○九四由豫大有得勿疑朋盍簪〈簪侧林反○九四卦之所由以为豫者也故其象如此而其占〉〈为大有得然又当至诚不疑则朋类合而从之矣故又因而戒之簪聚也又速也〉象曰由豫大"
+              }
+            ]
+          }
+        ],
+        "seasonRuleSource": "sources/editorial/exam/hex-016.json",
+        "seasonRuleSourceSha256": "7c9193fb82d7168d7ccd95f564149fa3714ffb87c5631b5792b973d10faa747a",
+        "fiveSeasons": [
+          {
+            "season": "spring-wood",
+            "outcome": "favourable",
+            "nodes": [
+              [
+                "use",
+                "坤",
+                "土",
+                "死"
+              ],
+              [
+                "body",
+                "震",
+                "木",
+                "旺"
+              ],
+              [
+                "use_mutual",
+                "艮",
+                "土",
+                "死"
+              ],
+              [
+                "body_mutual",
+                "坎",
+                "水",
+                "休"
+              ],
+              [
+                "changed_use",
+                "震",
+                "木",
+                "旺"
+              ],
+              [
+                "body_inherited",
+                "震",
+                "木",
+                "旺"
+              ]
+            ],
+            "relations": [
+              [
+                "use",
+                "body_controls_use"
+              ],
+              [
+                "use_mutual",
+                "body_controls_use"
+              ],
+              [
+                "body_mutual",
+                "use_generates_body"
+              ],
+              [
+                "changed_use",
+                "equal"
+              ]
+            ],
+            "stages": [
+              [
+                16,
+                "雷地豫"
+              ],
+              [
+                39,
+                "水山蹇"
+              ],
+              [
+                51,
+                "震为雷"
+              ]
+            ],
+            "baselineJudgment": "上震为体，下坤为用，体克用。寅卯月震木旺，坤、艮土皆死，体制之不费力；互卦坎水休，生体而受坤、艮所克，《体用》「此卦生体，诸卦有克此卦者，彼灭其吉」（682 行），只是小助；变卦震为雷，旺木比和。全盘无克体之卦，《求名占》「若无克体之卦，则名易就」（553 行），定为能过。初六「鸣豫，凶」，小象「志穷凶也」，王弼注「乐过则淫，志穷则凶」，凶出自得意张扬的做法，可改，不落在结果上，不翻。"
+          },
+          {
+            "season": "summer-fire",
+            "outcome": "favourable",
+            "nodes": [
+              [
+                "use",
+                "坤",
+                "土",
+                "相"
+              ],
+              [
+                "body",
+                "震",
+                "木",
+                "休"
+              ],
+              [
+                "use_mutual",
+                "艮",
+                "土",
+                "相"
+              ],
+              [
+                "body_mutual",
+                "坎",
+                "水",
+                "囚"
+              ],
+              [
+                "changed_use",
+                "震",
+                "木",
+                "休"
+              ],
+              [
+                "body_inherited",
+                "震",
+                "木",
+                "休"
+              ]
+            ],
+            "relations": [
+              [
+                "use",
+                "body_controls_use"
+              ],
+              [
+                "use_mutual",
+                "body_controls_use"
+              ],
+              [
+                "body_mutual",
+                "use_generates_body"
+              ],
+              [
+                "changed_use",
+                "equal"
+              ]
+            ],
+            "stages": [
+              [
+                16,
+                "雷地豫"
+              ],
+              [
+                39,
+                "水山蹇"
+              ],
+              [
+                51,
+                "震为雷"
+              ]
+            ],
+            "baselineJudgment": "上震为体，下坤为用，体克用。巳午月震木休，坤、艮土相，体制之费力；互卦坎水囚，生体力薄；变卦震为雷，比和。全盘无克体之卦，《求名占》「若无克体之卦，则名易就」（553 行），定为能过；体休只主吃力、偏慢。初六凶在「志穷」，出自自满之行，可改，作提醒，不翻。"
+          },
+          {
+            "season": "autumn-metal",
+            "outcome": "favourable",
+            "nodes": [
+              [
+                "use",
+                "坤",
+                "土",
+                "休"
+              ],
+              [
+                "body",
+                "震",
+                "木",
+                "死"
+              ],
+              [
+                "use_mutual",
+                "艮",
+                "土",
+                "休"
+              ],
+              [
+                "body_mutual",
+                "坎",
+                "水",
+                "相"
+              ],
+              [
+                "changed_use",
+                "震",
+                "木",
+                "死"
+              ],
+              [
+                "body_inherited",
+                "震",
+                "木",
+                "死"
+              ]
+            ],
+            "relations": [
+              [
+                "use",
+                "body_controls_use"
+              ],
+              [
+                "use_mutual",
+                "body_controls_use"
+              ],
+              [
+                "body_mutual",
+                "use_generates_body"
+              ],
+              [
+                "changed_use",
+                "equal"
+              ]
+            ],
+            "stages": [
+              [
+                16,
+                "雷地豫"
+              ],
+              [
+                39,
+                "水山蹇"
+              ],
+              [
+                51,
+                "震为雷"
+              ]
+            ],
+            "baselineJudgment": "上震为体，下坤为用，体克用。申酉月震木死，《衰旺论》以「秋震、巽」为衰；坤、艮土休，体制之尚可；互卦坎水相，生体而受坤、艮所克，又无金生之，按《体用》「彼灭其吉」（682 行）论气弱；变卦震为雷，比和。全盘无克体之卦，「体衰而有生体之卦，则衰稍解」（688 行），定为能过，成得慢。初六之凶出自自满之行，可改，作提醒，不翻。"
+          },
+          {
+            "season": "winter-water",
+            "outcome": "favourable",
+            "nodes": [
+              [
+                "use",
+                "坤",
+                "土",
+                "囚"
+              ],
+              [
+                "body",
+                "震",
+                "木",
+                "相"
+              ],
+              [
+                "use_mutual",
+                "艮",
+                "土",
+                "囚"
+              ],
+              [
+                "body_mutual",
+                "坎",
+                "水",
+                "旺"
+              ],
+              [
+                "changed_use",
+                "震",
+                "木",
+                "相"
+              ],
+              [
+                "body_inherited",
+                "震",
+                "木",
+                "相"
+              ]
+            ],
+            "relations": [
+              [
+                "use",
+                "body_controls_use"
+              ],
+              [
+                "use_mutual",
+                "body_controls_use"
+              ],
+              [
+                "body_mutual",
+                "use_generates_body"
+              ],
+              [
+                "changed_use",
+                "equal"
+              ]
+            ],
+            "stages": [
+              [
+                16,
+                "雷地豫"
+              ],
+              [
+                39,
+                "水山蹇"
+              ],
+              [
+                51,
+                "震为雷"
+              ]
+            ],
+            "baselineJudgment": "上震为体，下坤为用，体克用。亥子月震木相，体有气；坤、艮土囚，易制；互卦坎水旺而受两土所克，又无金生之，《体用》「此卦生体，诸卦有克此卦者，彼灭其吉」（682 行），中段之助打折；变卦震为雷，比和。无克体之卦，《求名占》「若无克体之卦，则名易就」（553 行），定为能过。初六凶在「志穷」，可改，作提醒，不翻。"
+          },
+          {
+            "season": "seasonal-earth",
+            "outcome": "favourable",
+            "nodes": [
+              [
+                "use",
+                "坤",
+                "土",
+                "旺"
+              ],
+              [
+                "body",
+                "震",
+                "木",
+                "囚"
+              ],
+              [
+                "use_mutual",
+                "艮",
+                "土",
+                "旺"
+              ],
+              [
+                "body_mutual",
+                "坎",
+                "水",
+                "死"
+              ],
+              [
+                "changed_use",
+                "震",
+                "木",
+                "囚"
+              ],
+              [
+                "body_inherited",
+                "震",
+                "木",
+                "囚"
+              ]
+            ],
+            "relations": [
+              [
+                "use",
+                "body_controls_use"
+              ],
+              [
+                "use_mutual",
+                "body_controls_use"
+              ],
+              [
+                "body_mutual",
+                "use_generates_body"
+              ],
+              [
+                "changed_use",
+                "equal"
+              ]
+            ],
+            "stages": [
+              [
+                16,
+                "雷地豫"
+              ],
+              [
+                39,
+                "水山蹇"
+              ],
+              [
+                51,
+                "震为雷"
+              ]
+            ],
+            "baselineJudgment": "上震为体，下坤为用，体克用。辰戌丑未月震木囚，坤、艮土旺，体制之吃力；互卦坎水死，生体力薄；变卦震为雷，比和。无克体之卦，定为能过；《求名占》「体克用，名可成，但成迟」（553 行），主慢。初六之凶，小象归于「志穷」，出自自满之行，可改，作提醒，不翻；体弱、生弱与凶辞同向，只加重慢与累，不改能过。"
+          }
+        ],
+        "recalculationSource": {
+          "path": "sources/audit/exam-six-role/blind-facts.json",
+          "sha256": "8df58fbb35bed6a543b2afa54ad80a3ca3138c64c415098b6f7dbe841e8f4f36"
+        }
+      }
+    }
+  ]
 }
