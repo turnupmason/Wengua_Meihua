@@ -1,6 +1,6 @@
-# 考试逐月长稿：2388 篇预览
+# 考试逐月长稿：2400 篇预览
 
-更新日期为 2026-12-02（America/New_York）。本批回修地水师九二 12 篇。累计 2,388 篇，目标 4,608 篇，尚余 2,220 篇。新稿下一篇为雷天大壮九二寅月。
+更新日期为 2026-12-02（America/New_York）。雷天大壮九二新增 12 篇，累计 2,400 篇，目标 4,608 篇，尚余 2,208 篇。下一篇为雷天大壮九三寅月。
 
 | 卦 | 已上传篇数 | 正文 | 核读与规则审计 |
 |---|---:|---|---|
@@ -37,7 +37,7 @@
 | 泽山咸 | 72 | [打开全文](hex-031.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-031.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-031.json) |
 | 雷风恒 | 72 | [打开全文](hex-032.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-032.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-032.json) |
 | 天山遁 | 72 | [打开全文](hex-033.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-033.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-033.json) |
-| 雷天大壮 · 初九 | 12 | [打开全文](hex-034.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-034.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-034.json) |
+| 雷天大壮 · 初九、九二 | 24 | [打开全文](hex-034.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-034.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-034.json) |
 
 
 
@@ -45,7 +45,7 @@
 
 ## 本批阅读入口
 
-- [雷天大壮初九全文](hex-034.md)
+- [雷天大壮初九、九二全文](hex-034.md)
 - [天山遁六爻全文](hex-033.md)
 - [雷风恒六爻全文](hex-032.md)
 - [泽山咸六爻全文](hex-031.md)
@@ -59,7 +59,7 @@
 
 ## 检查与阅读状态
 
-2,388 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、水天需 72 篇、天水讼 72 篇、地水师 24 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇、雷风恒 72 篇、天山遁 72 篇、雷天大壮 12 篇有逐篇独立 AI 二读。已发布文稿共 64,476 项独立排盘比较、4,776 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
+2,400 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、水天需 72 篇、天水讼 72 篇、地水师 24 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇、雷风恒 72 篇、天山遁 72 篇、雷天大壮 24 篇有逐篇独立 AI 二读。已发布文稿共 64,800 项独立排盘比较、4,800 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
 
 [逐月核查方法](../../review/MONTHLY_AUDIT_METHOD.md) · [机器核查记录](../../review/EXAM_MONTHLY_CHECKS.json) · [交付清单](manifest.json)
 
