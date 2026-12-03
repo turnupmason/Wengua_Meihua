@@ -23,12 +23,16 @@ import { AlmanacStrip } from './AlmanacSheet';
 import { askMotion } from './ShakeCast';
 import { MeScreen, type MeData } from './MeScreen';
 import { SettingsPage } from './SettingsPage';
+import { ProfileSheet } from './ProfileSheet';
 import type { Settings } from '../domain/settings';
 import type { Strings } from '../domain/i18n';
 import { createCalendarProvider } from '../domain/calendar';
 import { DIRECTIONS, METHODS, TRIGRAM_EXAMPLES, TRIGRAMS, type ClassicalMethod, type TrigramId } from '../domain/methods';
 import { castTimeText, deviceTimeZone } from './timeText';
 import { DOMAINS, SAFETY, enabledQuestions, questionById, questionWording, readinessOf, subtypeById, type CatalogDomain, type CatalogQuestion, type CatalogSubtype, type DomainId, type Readiness } from '../domain/questionCatalog';
+
+/** 立问 and 确认 move as pages (motion.css): long enough to see, short enough not to wait on. */
+const FLOW_MS = 320;
 
 export interface EntryForm {
   /** The fixed question chosen by tapping (null until one is chosen). */
@@ -366,6 +370,8 @@ const takeArrivalAsk = () => {
 
 export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error, onForm, onSettings, onEnter, onLibrary, onHistory, onTitle, onDebug, onSignOut, onMembership, memberLine, busy = false, followup = null, daily = null, me }: Props) {
   const [showSettings, setShowSettings] = useState(false);
+  // 个人资料 (头像与名字), over 我的 or 设置.
+  const [showProfile, setShowProfile] = useState(false);
   // 今日宜忌与选吉日（玉匣记）
   const [showMe, setShowMe] = useState(false);
   // The bottom tab bar's 我的 (TempleView) asks for the user centre through this event.
@@ -430,6 +436,13 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
     if (!PAPER) return;
     document.body.classList.toggle('in-flow', step !== 'home');
     return () => document.body.classList.remove('in-flow');
+  }, [step]);
+  // Which way the pages move (motion.css): forward pushes in from the right, back slides away to it.
+  const lastStep = useRef(step);
+  useLayoutEffect(() => {
+    const order = { home: 0, ask: 1, confirm: 2 } as const;
+    if (lastStep.current !== step) document.body.dataset.nav = order[step] > order[lastStep.current] ? 'fwd' : 'back';
+    lastStep.current = step;
   }, [step]);
   // Which number the in-app pad is editing.
   const [pad, setPad] = useState<{ key: 'surname' | 'count' | 'major' | 'minor'; max: number } | null>(null);
@@ -766,6 +779,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
             )}
 
             {/* 立问 · 01 / 03: the six fields as one quiet list; one opens at a time, showing its entries. */}
+            <Exit show={!desk && step === 'ask'} ms={FLOW_MS}>
             {!desk && step === 'ask' && (
               <section className="flow-page" aria-label={t.askTitle}>
                 <header className="flow-bar">
@@ -827,8 +841,10 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
                 </div>
               </section>
             )}
+            </Exit>
 
             {/* 确认 · 02 / 03: what is asked, how and when, then 诚心起卦. */}
+            <Exit show={!desk && step === 'confirm' && !!chosen} ms={FLOW_MS}>
             {!desk && step === 'confirm' && chosen && (
               <section className="flow-page" aria-label={t.confirmTitle}>
                 <header className="flow-bar">
@@ -844,6 +860,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
                 </div>
               </section>
             )}
+            </Exit>
           </>
         ) : (
           <>
@@ -1072,6 +1089,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
           data={{ ...me, onOpenRecord: (r) => { setShowMe(false); me.onOpenRecord(r); }, onRecords: () => { setShowMe(false); me.onRecords(); }, onSaved: () => { setShowMe(false); me.onSaved(); }, onLibrary: () => { setShowMe(false); me.onLibrary(); }, onStudy: me.onStudy && (() => { setShowMe(false); me.onStudy?.(); }) }}
           onClose={() => setShowMe(false)}
           onSettings={() => setShowSettings(true)}
+          onProfile={me.onSaveProfile && (() => setShowProfile(true))}
         />
       )}
         </Exit>,
@@ -1085,7 +1103,8 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               settings={settings}
               onSettings={onSettings}
               onClose={() => setShowSettings(false)}
-              account={me && !me.guest ? { name: me.name, id: me.id, method: me.method ?? '' } : null}
+              account={me && !me.guest ? { name: me.name, id: me.id, method: me.method ?? '', avatar: me.avatar } : null}
+              onProfile={me?.onSaveProfile && (() => setShowProfile(true))}
               member={onMembership ? { line: memberLine ?? '', onOpen: () => { setShowSettings(false); onMembership?.(); } } : null}
               onReplayTour={() => {
                 // 只重走例子引导；旧的零散提示已停用（App.tsx）。The walk starts from 首页: clear what was chosen.
@@ -1114,6 +1133,14 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               }
               onDebug={import.meta.env.DEV ? onDebug : undefined}
             />
+          )}
+        </Exit>,
+        document.body,
+      )}
+      {createPortal(
+        <Exit show={showProfile && !!me?.onSaveProfile}>
+          {showProfile && me?.onSaveProfile && (
+            <ProfileSheet t={t} name={me.name} avatar={me.avatar ?? null} onSave={me.onSaveProfile} onClose={() => setShowProfile(false)} />
           )}
         </Exit>,
         document.body,

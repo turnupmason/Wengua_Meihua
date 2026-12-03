@@ -121,3 +121,43 @@ body.paper.night .mx-seg button.is-on { background: #36413b; }
 .mx-alert-btns button + button { border-left: 1px solid var(--mx-line); }
 .mx-alert-btns button.is-danger { color: var(--mx-zhu); font-weight: 600; }
 .exit-wrap.is-closing .mx { animation: fadeOut 0.26s ease forwards; }
+
+/* 个人资料（ProfileSheet.tsx，2026-12-03）：头像与名字。 */
+.mx.mx-profile-edit { z-index: 74; }
+.mx-avatar.has-photo { overflow: hidden; background: #202724; }
+.mx-avatar.has-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mx-avatar.is-big { width: 104px; height: 104px; font-size: 44px; }
+.mx-avatar.is-small { width: 40px; height: 40px; font-size: 18px; }
+.mx-profile-btn { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 0; border: 0; background: none; text-align: left; color: inherit; font: inherit; }
+.mx-profile-btn > div { flex: 1; min-width: 0; }
+.mx-profile-btn:active .mx-avatar { transform: scale(0.96); }
+.mx-profile-btn .mx-avatar { transition: transform 0.15s ease; }
+.mx-sub-edit { color: var(--mx-accent); }
+.mx-bar-text { justify-self: end; min-width: 44px; height: 44px; padding: 0 8px; border: 0; background: none; color: var(--mx-accent); font: 600 16px var(--mx-sans); }
+.mx-bar-text:disabled { opacity: 0.4; }
+.mx-photo { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 0 22px; }
+.mx-photo-btn { position: relative; padding: 0; border: 0; background: none; border-radius: 50%; }
+.mx-photo-btn:active { transform: scale(0.97); }
+.mx-photo-cam {
+  position: absolute; right: -2px; bottom: -2px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--mx-accent); color: #fff; box-shadow: 0 0 0 3px var(--mx-bg);
+}
+.mx-photo-cam svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.mx-photo-links { display: flex; gap: 20px; }
+.mx-photo-links button { border: 0; background: none; padding: 6px 2px; font: 500 15px var(--mx-sans); color: var(--mx-accent); }
+.mx-photo-links button.is-quiet { color: var(--mx-ink-3); font-weight: 400; }
+.mx-photo-links button:disabled { opacity: 0.5; }
+.mx-field { cursor: text; }
+.mx-field > span { flex: none; }
+.mx-field input {
+  flex: 1; min-width: 0; border: 0; background: none; padding: 14px 0; text-align: right; color: var(--mx-ink);
+  font: 16px var(--mx-sans); outline: none; -webkit-appearance: none; appearance: none;
+}
+.mx-field input::placeholder { color: var(--mx-ink-3); }
+.mx-note-strong { margin-top: 10px; color: var(--mx-accent); }
+.mx-row-profile { min-height: 64px; }
+.mx-row-profile > span { display: flex; flex-direction: column; gap: 2px; }
+.mx-row-profile > span small { font: 12px var(--mx-sans); color: var(--mx-ink-3); }
+.mx-profile-edit .mx-bar { grid-template-columns: 72px 1fr 72px; }
+.mx-bar-text { white-space: nowrap; }
+.mx-row > .mx-avatar { flex: none; }

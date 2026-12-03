@@ -43,10 +43,10 @@ if (!PAPER) void preloadWalkInArt();
 import { hasWebGL } from './domain/quality';
 import { MembershipSheet, type MembershipReason } from './ui/MembershipSheet';
 import { OPEN_BETA, createMembership, purchaseProvider } from './domain/membership';
-import { clearProfile, loadProfile, type Profile, type SignInMethod } from './domain/profile';
+import { clearProfile, loadProfile, mergeProfile, saveProfile, type Profile, type SignInMethod } from './domain/profile';
 import { createAppAuth, profileFromSession } from './services/appAuth';
 import { useDesktop } from './ui/desktop';
-import { deleteAccount, signOutAccount } from './services/accounts';
+import { deleteAccount, pullAccountProfile, pushAccountProfile, signOutAccount } from './services/accounts';
 import { castRequest, entryProblem } from './ui/entry';
 import { TempleView } from './ui/TempleView';
 import { LibraryScreen } from './ui/LibraryScreen';
@@ -244,6 +244,10 @@ export function App() {
     return () => document.body.classList.remove('desktop');
   }, [desk]);
   // 夜间模式: the whole app in 玄墨绿 (body.paper.night, styles in paper-night.generated.css).
+  // 减少动效 (设置): pages fade instead of sliding (motion.css).
+  useEffect(() => {
+    document.body.classList.toggle('calm', settings.reducedMotion);
+  }, [settings.reducedMotion]);
   useEffect(() => {
     const apply = () => document.body.classList.toggle('night', PAPER && isNight(settings.theme));
     apply();
@@ -348,6 +352,44 @@ export function App() {
     }
     bumpFollow();
   }, [history, bumpFollow, productFor]);
+
+  // 头像与名字 with the account (2026-12-03): after signing in, or here on another device, the newer copy
+  // wins; one changed here while offline goes up now.
+  useEffect(() => {
+    if (!profile?.userId || !accountsReady()) return;
+    let live = true;
+    void pullAccountProfile()
+      .then((remote) => {
+        if (!live) return;
+        const cur = loadProfile();
+        if (!cur || cur.userId !== profile.userId) return;
+        const { profile: next, push } = mergeProfile(cur, remote);
+        if (next !== cur) {
+          saveProfile(next);
+          setProfile(next);
+        }
+        if (push && next.editedAt) void pushAccountProfile({ name: next.name, avatar: next.avatar ?? null, at: next.editedAt }).catch(() => undefined);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [profile?.userId]);
+  /** 个人资料 saved: on this device at once, then with the account ('local' when that has to wait). */
+  const saveOwnProfile = async ({ name, avatar }: { name: string; avatar: string | null }): Promise<'synced' | 'local'> => {
+    const cur = loadProfile() ?? profile;
+    if (!cur) throw new Error('no profile');
+    const next: Profile = { ...cur, name, avatar, editedAt: new Date().toISOString() };
+    saveProfile(next);
+    setProfile(next);
+    if (!next.userId || !accountsReady()) return 'synced';
+    try {
+      await pushAccountProfile({ name, avatar, at: next.editedAt! });
+      return 'synced';
+    } catch {
+      return 'local';
+    }
+  };
 
   // 问事录 from the account: after signing in (here or on another device), the casts kept under the
   // account that this device does not have are brought back (services/historySync).
@@ -944,6 +986,9 @@ export function App() {
               const book = journal.all();
               return {
                 name: profile?.name ?? '',
+                avatar: profile?.avatar ?? null,
+                // 个人资料: 头像与名字 (an account or a 道号; a guest has neither).
+                ...(profile && profile.method !== 'guest' ? { onSaveProfile: saveOwnProfile } : {}),
                 id: profile && profile.method !== 'guest' ? profile.id.replace(/[^a-z0-9]/gi, '').slice(-8).toUpperCase() : '',
                 guest: !profile || profile.method === 'guest',
                 method: profile?.method,

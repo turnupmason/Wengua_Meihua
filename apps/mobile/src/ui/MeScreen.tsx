@@ -9,10 +9,15 @@ import type { Strings } from '../domain/i18n';
 import type { CastRecord } from '../domain/cast';
 import { BrandMark } from './BrandMark';
 import { useEdgeSwipeBack } from './edgeSwipe';
+import { Avatar, type ProfileDraft } from './ProfileSheet';
 import '../me.css';
 
 export interface MeData {
   name: string;
+  /** 头像 (a data URL), or none: the name's first character. */
+  avatar?: string | null;
+  /** 个人资料: change the 头像 and the name (an account or a 道号; not a guest). */
+  onSaveProfile?: (p: ProfileDraft) => Promise<'synced' | 'local'>;
   /** Short account id shown under the name (a guest has none). */
   id: string;
   guest: boolean;
@@ -84,7 +89,7 @@ export function Row({ icon, label, note, onClick, tone }: { icon?: string; label
  */
 let keptScroll: number | null = null;
 
-export function MeScreen({ t, lang, data, onClose, onSettings }: { t: Strings; lang: 'zh' | 'en'; data: MeData; onClose: () => void; onSettings: () => void }) {
+export function MeScreen({ t, lang, data, onClose, onSettings, onProfile }: { t: Strings; lang: 'zh' | 'en'; data: MeData; onClose: () => void; onSettings: () => void; onProfile?: () => void }) {
   const { records, tally } = data;
   // How many 应期 the visitor has come back to answer. No 应验率: a rate from a handful of answers
   // reads like a verified accuracy, which it is not (2026-11-14 review).
@@ -120,6 +125,7 @@ export function MeScreen({ t, lang, data, onClose, onSettings }: { t: Strings; l
     member: data.member && { ...data.member, onOpen: go(data.member.onOpen) },
   };
   onSettings = go(onSettings);
+  onProfile = onProfile && go(onProfile);
   return (
     <div ref={box} className="mx mx-me" role="dialog" aria-modal="true" aria-label={t.meTitle} {...swipe}>
       <header className="mx-bar">
@@ -135,12 +141,28 @@ export function MeScreen({ t, lang, data, onClose, onSettings }: { t: Strings; l
       </header>
 
       <main className="mx-body">
+        {/* 头像和名字：点一下改（ui/ProfileSheet）。 */}
         <section className="mx-profile">
-          <span className="mx-avatar" aria-hidden="true">{[...name][0]}</span>
-          <div>
-            <p className="mx-name">{name}</p>
-            <p className="mx-sub">{!data.guest && data.id ? `ID ${data.id}` : t.meMotto}</p>
-          </div>
+          {onProfile ? (
+            <button type="button" className="mx-profile-btn" onClick={onProfile} aria-label={t.profileEdit}>
+              <Avatar name={name} avatar={data.avatar} />
+              <div>
+                <p className="mx-name">{name}</p>
+                <p className="mx-sub">
+                  {data.id ? `ID ${data.id} · ` : ''}
+                  <span className="mx-sub-edit">{t.profileEdit} ›</span>
+                </p>
+              </div>
+            </button>
+          ) : (
+            <>
+              <Avatar name={name} avatar={data.avatar} />
+              <div>
+                <p className="mx-name">{name}</p>
+                <p className="mx-sub">{!data.guest && data.id ? `ID ${data.id}` : t.meMotto}</p>
+              </div>
+            </>
+          )}
           {data.guest && (
             <button type="button" className="mx-pill" onClick={data.onSignIn}>
               {t.meSignIn}

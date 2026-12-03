@@ -9,6 +9,7 @@ import type { Settings } from '../domain/settings';
 import { askReminderPermission, canRemind } from '../domain/reminders';
 import { ICONS, Row } from './MeScreen';
 import { useEdgeSwipeBack } from './edgeSwipe';
+import { Avatar } from './ProfileSheet';
 import '../me.css';
 
 interface Props {
@@ -16,7 +17,9 @@ interface Props {
   settings: Settings;
   onSettings: (s: Settings) => void;
   onClose: () => void;
-  account?: { name: string; id: string; method: string } | null;
+  account?: { name: string; id: string; method: string; avatar?: string | null } | null;
+  /** 个人资料 (头像与名字). */
+  onProfile?: () => void;
   member?: { line: string; onOpen: () => void } | null;
   onReplayTour: () => void;
   onIntro?: () => void;
@@ -48,7 +51,7 @@ function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange:
   );
 }
 
-export function SettingsPage({ t, settings, onSettings, onClose, account, member, onReplayTour, onIntro, onSite, onSignOut, onDeleteAccount, onDebug }: Props) {
+export function SettingsPage({ t, settings, onSettings, onClose, account, onProfile, member, onReplayTour, onIntro, onSite, onSignOut, onDeleteAccount, onDebug }: Props) {
   const swipe = useEdgeSwipeBack(onClose);
   const [remindDenied, setRemindDenied] = useState(false);
   const [asking, setAsking] = useState<'delete' | 'signout' | null>(null);
@@ -72,10 +75,22 @@ export function SettingsPage({ t, settings, onSettings, onClose, account, member
           <>
             <h3 className="mx-group-title">{t.setAccount}</h3>
             <section className="mx-group">
-              <div className="mx-row is-static">
-                <span>{account.name}</span>
-                {account.id && <small>ID {account.id}</small>}
-              </div>
+              {onProfile ? (
+                <button type="button" className="mx-row mx-row-profile" onClick={onProfile}>
+                  <Avatar name={account.name} avatar={account.avatar} className="mx-avatar is-small" />
+                  <span>
+                    {account.name}
+                    {account.id && <small>ID {account.id}</small>}
+                  </span>
+                  <small>{t.profileRow}</small>
+                  <i aria-hidden="true">›</i>
+                </button>
+              ) : (
+                <div className="mx-row is-static">
+                  <span>{account.name}</span>
+                  {account.id && <small>ID {account.id}</small>}
+                </div>
+              )}
               <div className="mx-row is-static">
                 <span>{t.setLoginBy}</span>
                 <small>{t.setLoginNames[account.method] ?? account.method}</small>

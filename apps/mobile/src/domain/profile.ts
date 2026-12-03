@@ -18,6 +18,34 @@ export interface Profile {
   userId?: string;
   email?: string | null;
   phone?: string | null;
+  /** 头像: a small square JPEG as a data URL (ui/avatar), or none (the name's first character). */
+  avatar?: string | null;
+  /** When the name or 头像 was last changed here (ISO): the newer of this device and the account wins. */
+  editedAt?: string;
+}
+
+/** 名字 at most 16 characters (as a 道号). */
+export const NAME_MAX = 16;
+export const cleanName = (name: string) => [...name.replace(/\s+/g, ' ').trim()].slice(0, NAME_MAX).join('');
+
+/** What the account keeps of the profile (public.user_kv, key 'profile'). */
+export interface AccountProfile {
+  name: string;
+  avatar: string | null;
+  at: string;
+}
+
+/**
+ * The account's copy and this device's, put together (2026-12-03): whichever was changed last wins,
+ * so a 头像 set on one phone shows on the other. `push` says this device's copy is the newer one and
+ * should go up.
+ */
+export function mergeProfile(local: Profile, remote: AccountProfile | null): { profile: Profile; push: boolean } {
+  const mine = local.editedAt ?? '';
+  if (remote && remote.at > mine) {
+    return { profile: { ...local, name: cleanName(remote.name) || local.name, avatar: remote.avatar ?? null, editedAt: remote.at }, push: false };
+  }
+  return { profile: local, push: !!mine && (!remote || mine > remote.at) };
 }
 
 export interface AuthProvider {

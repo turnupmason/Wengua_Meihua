@@ -28,6 +28,7 @@ interface Props {
 export const LibraryScreen = memo(function LibraryScreen({ knowledge, t, lang, onBack, collection, metRev = 0, openRequest = null }: Props) {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState<BookTarget | null>(null);
+  const [returning, setReturning] = useState(false);
   useEffect(() => {
     if (openRequest) setPage({ hexagramId: openRequest.hexagramId, line: null });
   }, [openRequest]);
@@ -50,10 +51,24 @@ export const LibraryScreen = memo(function LibraryScreen({ knowledge, t, lang, o
     );
   }, [all, query]);
 
-  if (page) return <HexagramPage knowledge={knowledge} target={page} t={t} lang={lang} onNavigate={setPage} onBack={() => setPage(null)} />;
+  if (page)
+    return (
+      <HexagramPage
+        knowledge={knowledge}
+        target={page}
+        t={t}
+        lang={lang}
+        onNavigate={setPage}
+        onBack={() => {
+          setReturning(true);
+          setPage(null);
+        }}
+      />
+    );
 
   return (
-    <main className="screen">
+    // Back from a hexagram's page, the list slides back in from the left (motion.css).
+    <main className={`screen${returning ? ' is-returning' : ''}`}>
       <header className="screen-head">
         <button className="icon-btn top-back" onClick={onBack} aria-label={t.back}>
           ←

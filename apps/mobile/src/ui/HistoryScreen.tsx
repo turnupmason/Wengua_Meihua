@@ -13,6 +13,9 @@ import { placeStore } from './placeStore';
 import { recordsHtml, recordsText } from '../domain/exportRecords';
 import { downloadText, nativeExport, printHtml, shareText } from './exportRecords';
 import type { Strings } from '../domain/i18n';
+import { hexBits, shortName } from '../domain/hexBits';
+import { MiniGua } from './MiniGua';
+import { BrandMark } from './BrandMark';
 
 interface Props {
   history: History;
@@ -41,6 +44,37 @@ function followBadge(r: CastRecord, followups: Followups, today: string): 'happe
   const got = ws.map((w) => answers[String(w.index)]?.outcome).filter(Boolean);
   if (!got.length) return null;
   return got.includes('happened') ? 'happened' : got.every((o) => o === 'not') ? 'not' : 'unsure';
+}
+
+const wallOf = (r: CastRecord) => r.localWallClock ?? r.createdAt.slice(0, 16);
+
+/** The records by month, newest first (the list is already newest first). */
+function months(items: readonly CastRecord[], lang: 'zh' | 'en') {
+  const out: { key: string; label: string; items: CastRecord[] }[] = [];
+  const thisYear = new Date().getFullYear();
+  for (const r of items) {
+    const key = wallOf(r).slice(0, 7);
+    let g = out.find((x) => x.key === key);
+    if (!g) {
+      const [y, m] = key.split('-').map(Number);
+      const label =
+        lang === 'en'
+          ? new Date(y, m - 1, 1).toLocaleString('en-US', { month: 'long', ...(y === thisYear ? {} : { year: 'numeric' }) })
+          : `${y === thisYear ? '' : `${y}年`}${m}月`;
+      g = { key, label, items: [] };
+      out.push(g);
+    }
+    g.items.push(r);
+  }
+  return out;
+}
+
+/** The day of the first cast kept (2026年11月23日). */
+function sinceText(all: readonly CastRecord[], lang: 'zh' | 'en') {
+  const first = all.map(wallOf).sort()[0] ?? '';
+  const [y, m, d] = first.slice(0, 10).split('-').map(Number);
+  if (!y) return '';
+  return lang === 'en' ? new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : `${y}年${m}月${d}日`;
 }
 
 export function HistoryScreen({ history, journal, followups, canRead, remindOn = false, onFollowup, openDetail = null, t, onOpen, onBack, active = true }: Props) {
@@ -73,6 +107,7 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
   const items = onlySaved ? all.filter((r) => book[r.castId]) : all;
+  const savedCount = all.filter((r) => book[r.castId]).length;
   const lang = t === STRINGS.en ? 'en' : 'zh';
   /** Every cast, newest first, with its question as shown here and its notes. */
   const exportItems = () => {
@@ -86,6 +121,8 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
     if (!active) setDetail(null);
   }, [active]);
   const direct = useRef(false);
+  // Back from a record's page, the list slides back in from the left (motion.css).
+  const [returning, setReturning] = useState(false);
   // Asked to open one record (回访 card, reminder): straight to its page.
   useEffect(() => {
     if (!openDetail) return;
@@ -109,6 +146,7 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
         t={t}
         onOpen={(read) => onOpen(detail, read)}
         onBack={() => {
+          setReturning(true);
           setDetail(null);
           // Opened straight from elsewhere (我的 · 最近问卦, a reminder): ← goes back there.
           if (direct.current) {
@@ -123,7 +161,7 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
       />
     );
   return (
-    <main className="screen history-screen">
+    <main className={`screen history-screen${returning ? ' is-returning' : ''}`}>
       {/* ← and the two lists on one row (the place tab above already says 问事录), so the first record
           comes up sooner under the desk. */}
       <header className="screen-head history-head">
@@ -136,12 +174,41 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
             {t.bookAll} {all.length}
           </button>
           <button role="tab" aria-selected={onlySaved} onClick={() => setOnlySaved(true)}>
-            {t.bookSaved} {Object.keys(book).filter((id) => all.some((r) => r.castId === id)).length}
+            {t.bookSaved} {savedCount}
           </button>
         </div>
         <span className="history-head-pad" />
       </header>
       {/* One line on top, so the first record shows early; storage and export are with 记录管理 below. */}
+      {/* 一张概览：记了几卦、从哪天起、收藏与回访；底下一句说明。 */}
+      {all.length > 0 && (
+        <section className="hs-summary">
+          <span className="hs-summary-mark" aria-hidden="true">
+            <BrandMark />
+          </span>
+          <div className="hs-summary-main">
+            <p className="hs-summary-big">
+              <b>{onlySaved ? savedCount : all.length}</b>
+              <span>{onlySaved ? t.historySumSaved : t.historySumAll}</span>
+            </p>
+            <p className="hs-summary-since">{t.historySince(sinceText(all, lang))}</p>
+          </div>
+          <dl className="hs-summary-stats">
+            <div>
+              <dt>{t.bookSaved}</dt>
+              <dd>{savedCount}</dd>
+            </div>
+            <div>
+              <dt>{t.historySumNotes}</dt>
+              <dd>{all.filter((r) => (book[r.castId]?.notes.length ?? 0) > 0).length}</dd>
+            </div>
+            <div>
+              <dt>{t.historySumAnswered}</dt>
+              <dd>{tally.happened + tally.not + tally.unsure}</dd>
+            </div>
+          </dl>
+        </section>
+      )}
       <p className="history-explain">{onlySaved ? t.historyExplainSaved : t.historyLead}</p>
       {tally.happened + tally.not + tally.unsure > 0 && <p className="history-tally">{t.fuTally(tally.happened, tally.not, tally.unsure)}</p>}
       {active && all.length > 0 && <CoachTip id="records" t={t} text={t.coachRecords} anchor=".place-panel.is-on .history-main" below />}
@@ -162,82 +229,94 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
         </div>
       ) : (
         <>
-          <ul className="history-list">
-            {items.map((r) => (
-              <li key={r.castId}>
-                {/* What was asked and when (two casts of the same matter tell apart at a glance), what the
-                    断语 said, and the hexagrams small. */}
-                <button
-                  className="history-main"
-                  onClick={() => {
-                    coach.done('records');
-                    setMenu(null);
-                    direct.current = false;
-                    setDetail(r);
-                  }}
-                >
-                  <span className="history-hex" aria-hidden="true">
-                    {String.fromCodePoint(0x4dc0 + r.stages.primary.id - 1)}
-                  </span>
-                  <span className="history-body">
-                  <span className="history-top">
-                    <span className="history-q">{r.question ? shownQuestion(r.questionId, r.question, lang) : r.stages.primary.name}</span>
-                    <time className="history-when" dateTime={r.localWallClock ?? r.createdAt}>
-                      {recordWhen(r.localWallClock ?? r.createdAt.slice(0, 16), lang)}
-                    </time>
-                  </span>
-                  {r.judgment?.state === 'ready' && r.judgment.title && <span className="history-verdict">{r.judgment.title}</span>}
-                  {(() => {
-                    const b = canRead(r.castId) ? followBadge(r, followups, today) : null;
-                    return b && <span className={`history-follow is-${b}`}>{t.fuBadge[b]}</span>;
-                  })()}
-                  <span className="history-meta">
-                    {r.stages.primary.name} → {r.stages.mutual.name} → {r.stages.changed.name}
-                    {otherTimeZone(r.timeZone) && ` · ${r.timeZone}`}
-                  </span>
-                  {book[r.castId] && (
-                    <span className="history-book">
-                      <b>{t.savedToBook}</b>
-                      {book[r.castId].notes.length > 0 && <span> · {book[r.castId].notes[book[r.castId].notes.length - 1].text}</span>}
-                    </span>
-                  )}
-                  </span>
-                </button>
-                {/* 删除 is in the card's menu (it still asks first). */}
-                <button
-                  type="button"
-                  className="history-more"
-                  aria-label={t.moreActions}
-                  aria-expanded={menu === r.castId}
-                  onClick={() => setMenu((m) => (m === r.castId ? null : r.castId))}
-                >
-                  ⋯
-                </button>
-                {menu === r.castId && (
-                  <div className="history-menu" role="menu">
-                    <button
-                      type="button"
-                      role="menuitem"
-                      className="history-delete"
-                      onClick={() => {
-                        setMenu(null);
-                        if (confirm(t.confirmDelete)) {
-                          changeRecords(() => {
-                            history.remove(r.castId);
-                            journal.remove(r.castId);
-                            followups.remove(r.castId);
-                          });
-                          onFollowup();
-                        }
-                      }}
-                    >
-                      {t.delete}
-                    </button>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+          {/* 2026-12-03 第三版（用户：太素了）：按月分组；每卦左边是画出来的本卦（动爻朱红）和卦名，右边是所问、断语、
+              三卦与收藏、回访、笔记。 */}
+          {months(items, lang).map((g) => (
+            <section key={g.key} className="hs-month">
+              <h3 className="hs-month-head">
+                <span>{g.label}</span>
+                <small>{t.historyMonthCount(g.items.length)}</small>
+              </h3>
+              <ul className="history-list">
+                {g.items.map((r) => {
+                  const b = canRead(r.castId) ? followBadge(r, followups, today) : null;
+                  const notes = book[r.castId]?.notes ?? [];
+                  const note = notes[notes.length - 1]?.text;
+                  return (
+                    <li key={r.castId}>
+                      <button
+                        className="history-main"
+                        onClick={() => {
+                          coach.done('records');
+                          setMenu(null);
+                          direct.current = false;
+                          setReturning(false);
+                          setDetail(r);
+                        }}
+                      >
+                        <span className="hs-gua" aria-hidden="true">
+                          <MiniGua bits={hexBits(r.stages.primary.id)} moving={r.movingLine} />
+                          <small>{shortName(r.stages.primary.name)}</small>
+                        </span>
+                        <span className="history-body">
+                          <span className="history-top">
+                            <span className="history-q">{r.question ? shownQuestion(r.questionId, r.question, lang) : r.stages.primary.name}</span>
+                            <time className="history-when" dateTime={r.localWallClock ?? r.createdAt}>
+                              {recordWhen(r.localWallClock ?? r.createdAt.slice(0, 16), lang)}
+                            </time>
+                          </span>
+                          {r.judgment?.state === 'ready' && r.judgment.title && <span className="history-verdict">{r.judgment.title}</span>}
+                          <span className="history-meta">
+                            {r.stages.primary.name} → {r.stages.mutual.name} → {r.stages.changed.name}
+                            {otherTimeZone(r.timeZone) && ` · ${r.timeZone}`}
+                          </span>
+                          {(book[r.castId] || b) && (
+                            <span className="hs-tags">
+                              {book[r.castId] && <span className="hs-tag is-saved">{t.savedToBook}</span>}
+                              {b && <span className={`history-follow is-${b}`}>{t.fuBadge[b]}</span>}
+                            </span>
+                          )}
+                          {note && <span className="hs-note">{note}</span>}
+                        </span>
+                      </button>
+                      {/* 删除 is in the card's menu (it still asks first). */}
+                      <button
+                        type="button"
+                        className="history-more"
+                        aria-label={t.moreActions}
+                        aria-expanded={menu === r.castId}
+                        onClick={() => setMenu((m) => (m === r.castId ? null : r.castId))}
+                      >
+                        ⋯
+                      </button>
+                      {menu === r.castId && (
+                        <div className="history-menu" role="menu">
+                          <button
+                            type="button"
+                            role="menuitem"
+                            className="history-delete"
+                            onClick={() => {
+                              setMenu(null);
+                              if (confirm(t.confirmDelete)) {
+                                changeRecords(() => {
+                                  history.remove(r.castId);
+                                  journal.remove(r.castId);
+                                  followups.remove(r.castId);
+                                });
+                                onFollowup();
+                              }
+                            }}
+                          >
+                            {t.delete}
+                          </button>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
           <section className="history-manage-box">
           <h3 className="history-manage">{t.historyManage}</h3>
           <p className="privacy">{t.privacy} {t.localHistoryRisk}</p>
