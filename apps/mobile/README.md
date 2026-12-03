@@ -18,7 +18,7 @@ npm run build      # 类型检查 + 生产构建到 dist/
 
 在仓库根目录也可用 `npm run app:dev`、`npm run app:test`、`npm run app:build`。
 
-## 原生壳（Capacitor 7）
+## 原生壳（Capacitor 8，需 Node 22）
 
 ```bash
 npm run cap:sync      # 构建并把 dist/ 同步进 android/ 与 ios/
@@ -28,7 +28,8 @@ npm run cap:ios       # 仅 macOS：先 `cd ios/App && pod install`，再用 Xco
 
 - `appId` 于 2026-11-28 定为 `com.wengualabs.wengua`（与公司域名 wengualabs.com 对应），第一次上传后不可再改。
 - 未签名、未上架。iOS 需要 Apple 开发者账号与 Mac/Xcode；Android 发布需要签名密钥。
-- Android 当前 target SDK 35。Google Play 对新 target SDK 的要求每年提高；升级到 Capacitor 8（需 Node 22）即可跟进，命令 `npx cap migrate`。
+- 2026-12-03 为了能用 Xcode 27 打包，升到 Capacitor 8.6（iOS 最低 15.0，改用 UIScene：`ios/App/App/SceneDelegate.swift`）、RevenueCat 插件 14.2（原生 RevenueCat 5.103.2；15.x 不再支持 CocoaPods，暂不升）、本地提醒 8.3、社交登录 8.7（Google 登录回跳由插件自己交给 GoogleSignIn，AppDelegate 里不再手动处理）。旧版 RevenueCat 5.67 在 Xcode 27 下报 `PaywallColor` 重复声明，编不过。
+- Android 工程还没跟着迁移（仍是 target SDK 35 的旧模板）：发 Android 前在 `apps/mobile` 运行 `npx cap migrate`（只改 android 部分，iOS 已迁好）。
 - 应期提醒用 `@capacitor/local-notifications`：装好后需 `npm run cap:sync` 把插件同步进原生工程。Android 13+ 与 iOS 第一次打开提醒时由系统询问通知权限；提醒在应期最后一天晚上 8 点、不需精确闹钟权限，文字不写所问之事（锁屏可见）。真机尚未验证。
 - 图标/启动屏（2026-12-01）：用 Wengua Labs 标志（门中兑卦，见仓库根目录 `brand/README.md`）。`python scripts/build-app-icon.py` 一次写出 iOS 图标与启动图、Android 启动器图标、网页 `public/icon.png`/`icon.svg` 和官网 `site/public/icon.png`；启动页上的同一标志是 `src/ui/BrandMark.tsx`。
 
