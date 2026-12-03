@@ -301,6 +301,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，旁制只取一层"
+    },
+    {
+      "path": "sources/editorial/exam/hex-012.json",
+      "scope": "上九五候原判、冬中克与其余末耗取期"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02否.txt",
+      "scope": "49–52 行，先倾后通，否未倾与事既通"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "394、396 行，上九否终，有刚阳可转危为安"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "124 行，阳刚居否极能倾时之否"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "495、553、682、688、792、796、798、804 行，耗、体生用与旁制"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "55、134–139、255、261 行，旁制只取一层、吉辞升档条件"
     }
   ],
   "lineReviews": [
@@ -358,7 +382,7 @@
       "movingLine": 6,
       "text": "倾否，先否后喜。",
       "image": "否终则倾，何可长也？",
-      "reading": "王注先倾后通，孔疏辨否未倾与否倾后的先后。各月按五气源断落实局部转顺的位置与所耗。四土取萃之聚写汇总，秋借《说卦》兑为毁折写划掉已有答案，均是考试场景借象。",
+      "reading": "春坤艮死，囚乾兑耗轻，旺巽制后仍实克；夏坤艮相，死乾兑耗轻，休巽制后轻克；秋坤艮休，旺乾兑两耗重，死巽克极轻；冬坤艮囚，休乾兑耗轻，相巽受制仍克；四土坤艮旺，相乾兑有实耗，囚巽受制克轻。五候原判过不了，喜辞不作直接许成。亥子寅卯日从中巽只参中克，余十月上兑申酉日只参末耗。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "exam-012-line-6-restrained-wood-two-drains"
@@ -808,18 +832,37 @@
         "12/5/丑"
       ],
       "finding": "旧稿逐月去掉关于实际能力、经历、心理的虚拟细节。保留原判、原图与各季取期功能，纠正把中互巽写成变卦与把后卦略作离火的说法。"
+    },
+    {
+      "id": "hex-012-line-6-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "12/6/寅",
+        "12/6/卯",
+        "12/6/辰",
+        "12/6/巳",
+        "12/6/午",
+        "12/6/未",
+        "12/6/申",
+        "12/6/酉",
+        "12/6/戌",
+        "12/6/亥",
+        "12/6/子",
+        "12/6/丑"
+      ],
+      "finding": "旧稿撤去个人本领、考试经过与试题的设定。按不同位置分别记原坤生乾、艮比和、巽克、原坤生兑，两金减克不写成原体获生。"
     }
   ],
   "independentReview": {
-    "status": "ai-independent-second-read-complete-for-selected-articles",
-    "wholeArticlesRead": 60,
+    "status": "ai-independent-second-read-complete",
+    "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "07fc2fb37b885a492e496a3fe08ae0cdbe85a215cfbb1674216a29d5d95e9103",
+    "sourceSha256": "825084af332fbf0d8316abec17663c25b8a69c0e337866b253ed0a4c692a4c6c",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json",
-    "scope": "天地否初六、六二、六三、九四、九五共60篇回修后独立核读。其余爻的新版回修及独立核读待续。"
+    "scope": "天地否初六、六二、六三、九四、九五、上九共72篇回修后独立核读。"
   },
-  "reviewedAt": "2026-12-03T13:57:50.680Z",
-  "sourceSha256": "07fc2fb37b885a492e496a3fe08ae0cdbe85a215cfbb1674216a29d5d95e9103",
+  "reviewedAt": "2026-12-03T14:20:05.913Z",
+  "sourceSha256": "825084af332fbf0d8316abec17663c25b8a69c0e337866b253ed0a4c692a4c6c",
   "checks": {
     "scope": "天地否已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
@@ -1991,73 +2034,142 @@
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json"
+    },
+    {
+      "scope": "天地否九五十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "07fc2fb37b885a492e496a3fe08ae0cdbe85a215cfbb1674216a29d5d95e9103",
+      "previousSourceSha256": "07eaaa84d0739698782ee149b95e092692aab34f7acb09f3e7b635224da82c69",
+      "articleReviews": [
+        {
+          "key": "12/5/寅",
+          "articleSha256": "dd9c600f83178ea152acc2917a781fe500eb4d774ec640e930c11b650040bcc1",
+          "finding": "寅春死坤初耗轻、中受旺木克仍实、末相离直接生，火日照末助。"
+        },
+        {
+          "key": "12/5/卯",
+          "articleSha256": "30089f045a45ca13e5f31c495b57195eb6dffc774a941bf7e41589036cc1e9f7",
+          "finding": "卯从中巽说起，金囚制旺木分量有限，春成慢，末火日不参报榜。"
+        },
+        {
+          "key": "12/5/辰",
+          "articleSha256": "bd4792ccbe5f71a0d1cb98533dbb147ee36086d67877906c4dd7e04db6ff3196",
+          "finding": "辰以合格消息日期起笔，旺坤与同旺艮等各自为据，保相乾初耗。"
+        },
+        {
+          "key": "12/5/巳",
+          "articleSha256": "1cbfb2bb051f23f2263f8fe00888fc78d020e57c481360f188b5a8aabd6006d4",
+          "finding": "巳相坤制约轻、末离真生，孔释休美与苞桑常危，火日参合格消息。"
+        },
+        {
+          "key": "12/5/午",
+          "articleSha256": "b7b90f6cac168cbc1670a0720dfbbf58096cb1f9b39cac1c34afc019901a003a",
+          "finding": "午先引危戒，冬火说法不误入；午旺火在末，巳午只参获知合格消息。"
+        },
+        {
+          "key": "12/5/未",
+          "articleSha256": "b9e6b1b7708efea89d9c940e7714f060b83685d9fe9e07a5cc12335a545564d4",
+          "finding": "未四土旺坤、休离薄生、中囚巽减克，旺土无须推知当事人底子。"
+        },
+        {
+          "key": "12/5/申",
+          "articleSha256": "f332801f200a662c25fe27bb2713f47e2925a67123727f9f7ff500e0b09c475e",
+          "finding": "申强金虽制弱巽不能填初耗，秋末囚离直生但薄，火日只参助。"
+        },
+        {
+          "key": "12/5/酉",
+          "articleSha256": "58b6a65f4dd90402d435041616fea9819720651adb75dfb9b34c564835c1cc68",
+          "finding": "酉分别说艮休薄和与相隔一段的末离薄生，核王说施否于小人。"
+        },
+        {
+          "key": "12/5/戌",
+          "articleSha256": "261174a66b4eba38d8705d6f97b69cafacd596297181edf15a0ffef8fa2c30a8",
+          "finding": "戌中段比和及末处得生分别成立，巳午依实际施生的离参合格消息。"
+        },
+        {
+          "key": "12/5/亥",
+          "articleSha256": "61d9c399b56a4e56f7d751fd738fc92a2b8004665a16ce3c64f96c3fbf0ef9bf",
+          "finding": "亥先交代木日只参中阻，冬休乾只减中巽克，冬火薄生仍成。"
+        },
+        {
+          "key": "12/5/子",
+          "articleSha256": "951985e68251b9ab62307e1a6d266782399f5926de8959f4a4842402eb1b33a2",
+          "finding": "子由结果追回中段，辨中巽有相气、乾休制木，末死离薄生，木日不参放榜。"
+        },
+        {
+          "key": "12/5/丑",
+          "articleSha256": "bc478e02385ee93da2a9d3389fb9ea0af308659989b48a05df38bd11dc668a5e",
+          "finding": "丑整卦火地晋、变用上离，旺坤生相乾初耗有实，火日只参结果消息。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json"
     }
   ],
   "revisionReadback": {
-    "scope": "天地否九五十二个月，较早稿复查及全文改写。",
+    "scope": "天地否上九十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "07fc2fb37b885a492e496a3fe08ae0cdbe85a215cfbb1674216a29d5d95e9103",
-    "previousSourceSha256": "07eaaa84d0739698782ee149b95e092692aab34f7acb09f3e7b635224da82c69",
+    "sourceSha256": "825084af332fbf0d8316abec17663c25b8a69c0e337866b253ed0a4c692a4c6c",
+    "previousSourceSha256": "07fc2fb37b885a492e496a3fe08ae0cdbe85a215cfbb1674216a29d5d95e9103",
     "articleReviews": [
       {
-        "key": "12/5/寅",
-        "articleSha256": "dd9c600f83178ea152acc2917a781fe500eb4d774ec640e930c11b650040bcc1",
-        "finding": "寅春死坤初耗轻、中受旺木克仍实、末相离直接生，火日照末助。"
+        "key": "12/6/寅",
+        "articleSha256": "3b6eec9833ef865d8ab46e9e373b34d4a8ffd9337225145cbf2e55afd3a58933",
+        "finding": "寅王孔分否未倾与事既通，初末各轻耗、中旺巽制后仍克、尾兑金日参耗。"
       },
       {
-        "key": "12/5/卯",
-        "articleSha256": "30089f045a45ca13e5f31c495b57195eb6dffc774a941bf7e41589036cc1e9f7",
-        "finding": "卯从中巽说起，金囚制旺木分量有限，春成慢，末火日不参报榜。"
+        "key": "12/6/卯",
+        "articleSha256": "654b97b1d3d0b3261ac97291ab96a0ebede1d85c9b8ba89faf6c0d71565ecc1a",
+        "finding": "卯朱释阳刚居否极，死坤受有减的旺木克，中土薄和，无外火生。"
       },
       {
-        "key": "12/5/辰",
-        "articleSha256": "bd4792ccbe5f71a0d1cb98533dbb147ee36086d67877906c4dd7e04db6ff3196",
-        "finding": "辰以合格消息日期起笔，旺坤与同旺艮等各自为据，保相乾初耗。"
+        "key": "12/6/辰",
+        "articleSha256": "e21d714074cf8e3c80e5d38775ec0c46a081a3a290ff46d3bf849be651c63c3e",
+        "finding": "辰旺坤实和而受相金两耗，程说时极且有刚阳才得转危，不推当事人能力。"
       },
       {
-        "key": "12/5/巳",
-        "articleSha256": "1cbfb2bb051f23f2263f8fe00888fc78d020e57c481360f188b5a8aabd6006d4",
-        "finding": "巳相坤制约轻、末离真生，孔释休美与苞桑常危，火日参合格消息。"
+        "key": "12/6/巳",
+        "articleSha256": "5ab7f9c625a8d68fb33d78da148b1c5ecdba555df1782d46a877d12101f8fe6b",
+        "finding": "巳两死金耗轻，巽休受制后轻克，相艮同土相和，见孔先否后喜。"
       },
       {
-        "key": "12/5/午",
-        "articleSha256": "b7b90f6cac168cbc1670a0720dfbbf58096cb1f9b39cac1c34afc019901a003a",
-        "finding": "午先引危戒，冬火说法不误入；午旺火在末，巳午只参获知合格消息。"
+        "key": "12/6/午",
+        "articleSha256": "edcdb9672dd69a118ba20ba337635ba90bfed6d8726628c8686f3978c175027f",
+        "finding": "午相土能承低耗，艮和与火生分开，王注先倾后通，原判保过不了。"
       },
       {
-        "key": "12/5/未",
-        "articleSha256": "b9e6b1b7708efea89d9c940e7714f060b83685d9fe9e07a5cc12335a545564d4",
-        "finding": "未四土旺坤、休离薄生、中囚巽减克，旺土无须推知当事人底子。"
+        "key": "12/6/未",
+        "articleSha256": "3b7535d52c2afb99902bc7803389645106b4fe11c94fd39d8e8e299b4a675ac3",
+        "finding": "未相乾相兑两耗实，巽囚受制后轻克，朱注取上九阳刚居否极。"
       },
       {
-        "key": "12/5/申",
-        "articleSha256": "f332801f200a662c25fe27bb2713f47e2925a67123727f9f7ff500e0b09c475e",
-        "finding": "申强金虽制弱巽不能填初耗，秋末囚离直生但薄，火日只参助。"
+        "key": "12/6/申",
+        "articleSha256": "b41fd3093836788a2cb5c4ce0986e037b3f1b492ded368b88d9293aa8b5028a9",
+        "finding": "申原坤休、两金旺两次重耗，中死巽受制克很轻，金日只参尾耗。"
       },
       {
-        "key": "12/5/酉",
-        "articleSha256": "58b6a65f4dd90402d435041616fea9819720651adb75dfb9b34c564835c1cc68",
-        "finding": "酉分别说艮休薄和与相隔一段的末离薄生，核王说施否于小人。"
+        "key": "12/6/酉",
+        "articleSha256": "ed3a96a29153cdb8f4102afada582514cdde1f7abeaef5418ed8201651ffd799",
+        "finding": "酉初末旺金分别受坤生，王孔分前后否通，互艮同休只薄和。"
       },
       {
-        "key": "12/5/戌",
-        "articleSha256": "261174a66b4eba38d8705d6f97b69cafacd596297181edf15a0ffef8fa2c30a8",
-        "finding": "戌中段比和及末处得生分别成立，巳午依实际施生的离参合格消息。"
+        "key": "12/6/戌",
+        "articleSha256": "d2dca1262b330437c1f398c19aa376785b68a2117db85d2ab23e9b174d1408cc",
+        "finding": "戌从末耗日入笔，中艮同旺有和与相乾兑实耗分别，程说刚阳才能倾否。"
       },
       {
-        "key": "12/5/亥",
-        "articleSha256": "61d9c399b56a4e56f7d751fd738fc92a2b8004665a16ce3c64f96c3fbf0ef9bf",
-        "finding": "亥先交代木日只参中阻，冬休乾只减中巽克，冬火薄生仍成。"
+        "key": "12/6/亥",
+        "articleSha256": "ec93340fdfd7de165e316fadc7a5f8639995db030855f63dd851b11a8699b584",
+        "finding": "亥中相巽克囚坤，休金可制但不能全解，初末轻耗，选木日只中阻。"
       },
       {
-        "key": "12/5/子",
-        "articleSha256": "951985e68251b9ab62307e1a6d266782399f5926de8959f4a4842402eb1b33a2",
-        "finding": "子由结果追回中段，辨中巽有相气、乾休制木，末死离薄生，木日不参放榜。"
+        "key": "12/6/子",
+        "articleSha256": "180f5ff30b8908fa7afc36e79f2a47678c125824f8fa78bc230004f264cbdab9",
+        "finding": "子核否终则倾不作考试期限，冬休乾兑轻耗，中相巽余克，日据中巽。"
       },
       {
-        "key": "12/5/丑",
-        "articleSha256": "bc478e02385ee93da2a9d3389fb9ea0af308659989b48a05df38bd11dc668a5e",
-        "finding": "丑整卦火地晋、变用上离，旺坤生相乾初耗有实，火日只参结果消息。"
+        "key": "12/6/丑",
+        "articleSha256": "fafe85a0177082f4a8e593648c72d848f9b64248e2c2d788f54a06d0da37a14f",
+        "finding": "丑旺坤的受耗分量与原土是否有生各分，尾相兑申酉只参所耗。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json"
@@ -3100,6 +3212,214 @@
           "下坤静为原体，上乾九五动成上离，变火地晋。初坤生乾耗；体互下艮同土比和；用互上巽克坤，受本乾制、盘里无水生木，按一层计，中阻仍在；变用上离生坤在末。",
           "十二原判均能过。春秋四篇巳午日参末生，夏与四土六篇巳午日参合格消息，冬两篇寅卯日参中巽之克。",
           "五候底稿曾预设卷尾条件提示、抄错数字、首页占时、同一知识点连考、交卷前改对为错。已刊月稿多不直指考题，仍多把旺衰、比和写成现实能力和已发生付出。共同专业栏的初判R2、依源断、保留解释空间等为编辑术语。"
+        ]
+      }
+    },
+    {
+      "primaryId": 12,
+      "movingLine": 6,
+      "previousSourceSha256": "07fc2fb37b885a492e496a3fe08ae0cdbe85a215cfbb1674216a29d5d95e9103",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "12/6/寅",
+          "articleSha256": "26ef07a6298a024952444a030d09f8339b08a8eff65a2f1f06f3bcd8dd12eec7",
+          "finding": "旧把艮土同和写成可守实际本事，也把两金制巽直接落实成爻辞转通。保原坤初末只耗较轻、中旺巽仍克。"
+        },
+        {
+          "key": "12/6/卯",
+          "articleSha256": "6106771afee5425b7cb51786f6aa4caa48e13dfbecb74031179a1548330c0a7a",
+          "finding": "旧文说「你能凭原有的本领做到一部分」并称先否后喜照见中间约束较少，前者无实据，后者偷换爻义。"
+        },
+        {
+          "key": "12/6/辰",
+          "articleSha256": "856d547e29cc9f5605ae64c267b98400259b8bed5adec68eefa88d09757733c5",
+          "finding": "标题和正文从旺坤写成考生「底子虽厚」「自己有本领」，也设定可过中段，改按两处相金耗实、中艮实和、中巽克轻。"
+        },
+        {
+          "key": "12/6/巳",
+          "articleSha256": "fc1c8a3ed894ec7791245a62cbb7fafaf99f913765beb462659b7b7a4d7f4ec9",
+          "finding": "旧「你原先又有本领」并将爻辞说为直接支持考试能成，没有图局依据。夏坤艮相、首末死金耗轻、中休巽制后克轻。"
+        },
+        {
+          "key": "12/6/午",
+          "articleSha256": "54ac5dde5a0d0c9fd8f9849ed9eb5258ee0760fb5480c6ce6d48257ac25c6ca8",
+          "finding": "反复先预许考生能承受，又把同艮变成「帮你把已有的守稳」。旺衰映射只限卦内力量。王注先倾后通另按爻义。"
+        },
+        {
+          "key": "12/6/未",
+          "articleSha256": "155ca2f2d23964ec68f92c8111e4592b15576886b065a52fe20905f1dcacb84c",
+          "finding": "多次「原有本领」「还能凭这些应付一些」无据。原坤在未令旺、同艮旺、中巽囚受制，前后两处相金耗实。"
+        },
+        {
+          "key": "12/6/申",
+          "articleSha256": "65f390cb4dcdc5da2459a953d147dbf6a90d4002e7b495bad74bc48b9359af38",
+          "finding": "旧文两次说「原有的本领」并预言会走过中途。申休土生初末旺金重耗，死巽受两旺金制的克很轻。"
+        },
+        {
+          "key": "12/6/酉",
+          "articleSha256": "5005696ea5a774307169b1f11ceaf46e8af1f2d75f90ddc851266f27527d3106",
+          "finding": "「还能守住一些原有把握」「让一部分所长仍可用」越出卦意，首末两次旺金之耗多次复述。"
+        },
+        {
+          "key": "12/6/戌",
+          "articleSha256": "a8b1daa14c423de379c6690145bda0729522ed9d950c7a66e8a53a056c61d5e9",
+          "finding": "「保住原先的优势」「自己也有把握应付」推实情。土旺同和、相金两耗实与轻克分开，取申酉参末耗。"
+        },
+        {
+          "key": "12/6/亥",
+          "articleSha256": "267242981af5667371f2a1deae2a1e77705ad8366c5e6c1abb418824e9dbe74f",
+          "finding": "旧「先前已有力量可以守住」意与实情混，爻辞转通与两金制巽直接合置。冬相木仍克囚坤，日参中阻。"
+        },
+        {
+          "key": "12/6/子",
+          "articleSha256": "ca04629743196d677115f7f032f570a43195b59fef3ce3a4ca52d5b8436bbaf0",
+          "finding": "「费力后照样可用所长」推考试已有表现；初末休金耗轻，中相巽受制克仍实，冬季只取互巽寅卯。"
+        },
+        {
+          "key": "12/6/丑",
+          "articleSha256": "7fcaa63b9a1cd220dae97c97756907944fa55b95dc2420dbe9a225aa43407784",
+          "finding": "旧「根基相当稳」「你的本领可以守」把旺土喻实。原坤承担得住与两次施生所耗有实分开，末耗取上兑。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 6,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "67722a96af72cdd30d1f32fa70c8fd39b466b6b0",
+        "sourceSha256": "07fc2fb37b885a492e496a3fe08ae0cdbe85a215cfbb1674216a29d5d95e9103",
+        "articleReviews": [
+          {
+            "key": "12/6/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "26ef07a6298a024952444a030d09f8339b08a8eff65a2f1f06f3bcd8dd12eec7",
+            "retain": "春坤艮死、乾兑囚，初末耗轻；旺巽虽受制仍克弱坤。",
+            "problem": "原句「只能帮你守原有的本事」。把艮土比和说成已知考生原有本事，后段又把金制木当成爻辞转喜已经应验。",
+            "revision": "分别说明春木虽受制而仍能克死坤，以及王、孔释爻的对象。",
+            "timingToPreserve": "申、酉日参归处生兑之耗。 末兑囚，仍受死坤所生。"
+          },
+          {
+            "key": "12/6/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "6106771afee5425b7cb51786f6aa4caa48e13dfbecb74031179a1548330c0a7a",
+            "retain": "春坤艮死、乾兑囚，初末耗轻；旺巽虽受制仍克弱坤。",
+            "problem": "原句「你能凭原有的本领做到一部分」。直接替应考者判定已能做到多少，中途、收尾反复用手里余力作比。",
+            "revision": "保留旺巽受囚金制和末兑仍耗的顺序，借义可用条件句。",
+            "timingToPreserve": "申、酉日参最后一层耗用。 末兑囚，仍受死坤所生。"
+          },
+          {
+            "key": "12/6/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "856d547e29cc9f5605ae64c267b98400259b8bed5adec68eefa88d09757733c5",
+            "retain": "坤艮旺，乾兑相而初末有实耗；囚巽受制轻克，旺坤能承。",
+            "problem": "原句「自己有本领，所以这两次付出尚能承担」。从旺土直接推出实际能力。短断又把能承受压力与减轻木克混说。",
+            "revision": "分清旺坤可承与乾兑制巽两件事。",
+            "timingToPreserve": "末兑取申、酉日参收尾的耗力。 末兑相而受旺坤所生，收尾仍有外耗。"
+          },
+          {
+            "key": "12/6/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "fc1c8a3ed894ec7791245a62cbb7fafaf99f913765beb462659b7b7a4d7f4ec9",
+            "retain": "夏坤艮相，乾兑死而初末耗轻，休巽受制轻克；盘无火生坤。",
+            "problem": "原句「你原先又有本领，经过当中也能借同类的相合站稳一点」。相坤和同土不能证明既有本领。正文将倾否说成此前已发生的转机。",
+            "revision": "先解释爻上的先后，再说明死金所耗虽轻而始终无火来生。",
+            "timingToPreserve": "申、酉日参末兑受生之轻耗。 末兑死，仍受有气的坤土所生，耗轻而方向不改。"
+          },
+          {
+            "key": "12/6/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "54ac5dde5a0d0c9fd8f9849ed9eb5258ee0760fb5480c6ce6d48257ac25c6ca8",
+            "retain": "夏坤艮相，乾兑死而初末耗轻，休巽受制轻克；盘无火生坤。",
+            "problem": "原句「不能截去后半句只讲困难」。向编辑交代如何写，前文又把夏土有气直说成当事人能承当。",
+            "revision": "可从先否后喜全句解释上九，再回到本占初末均耗的取舍。",
+            "timingToPreserve": "参申、酉金日看归处耗力。 末兑死，仍受有气的坤土所生，耗轻而方向不改。"
+          },
+          {
+            "key": "12/6/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "155ca2f2d23964ec68f92c8111e4592b15576886b065a52fe20905f1dcacb84c",
+            "retain": "坤艮旺，乾兑相而初末有实耗；囚巽受制轻克，旺坤能承。",
+            "problem": "原句「未月自己站得住，能减轻中间的压力」。强旺原体与两金制巽混为一项，后段又假定已有能力。",
+            "revision": "旺坤承克、中巽受相金制、末兑为取日处分别着落。",
+            "timingToPreserve": "申、酉日参变兑所见的末耗。 末兑相而受旺坤所生，收尾仍有外耗。"
+          },
+          {
+            "key": "12/6/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "65f390cb4dcdc5da2459a953d147dbf6a90d4002e7b495bad74bc48b9359af38",
+            "retain": "秋坤艮休，乾兑旺，首末实耗而末应重；死巽受两金制，中克甚轻。",
+            "problem": "原句「中间原有的本领尽可用」。互艮比和被改写成人的现有能力；中间可用、末段仍耗来回重述。",
+            "revision": "说明两旺金既受坤生又制巽，分别落到原体受耗与中克减轻。",
+            "timingToPreserve": "取申、酉日参收尾生旺金之耗。 旺兑受休坤所生，首尾泄重。"
+          },
+          {
+            "key": "12/6/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "5005696ea5a774307169b1f11ceaf46e8af1f2d75f90ddc851266f27527d3106",
+            "retain": "秋坤艮休，乾兑旺，首末实耗而末应重；死巽受两金制，中克甚轻。",
+            "problem": "原句「艮土能同你相合，让一部分所长仍可用」。由两个土卦的关系推出个人有所长。",
+            "revision": "以休艮和休坤同气解释中间的局部照应，末旺兑仍受坤生。",
+            "timingToPreserve": "申、酉日参末段较重的付出。 旺兑受休坤所生，首尾泄重。"
+          },
+          {
+            "key": "12/6/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "a8b1daa14c423de379c6690145bda0729522ed9d950c7a66e8a53a056c61d5e9",
+            "retain": "坤艮旺，乾兑相而初末有实耗；囚巽受制轻克，旺坤能承。",
+            "problem": "原句「戌月自己也有把握应付」。擅定应考者心理，邻段以结果仍差一点估计差距。",
+            "revision": "只保留土旺能承轻克、两处相金有耗的定性结论。",
+            "timingToPreserve": "申、酉日参归处耗力。 末兑相而受旺坤所生，收尾仍有外耗。"
+          },
+          {
+            "key": "12/6/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "267242981af5667371f2a1deae2a1e77705ad8366c5e6c1abb418824e9dbe74f",
+            "retain": "冬坤艮囚、乾兑休仍耗，相巽受制仍克，重处在中。",
+            "problem": "原句「费去的力气仍要你亲自担着」。实际损耗和已花气力混说，多段用「本来的力量」复述。",
+            "revision": "先说相巽受制仍克囚坤，继说休兑在末仍耗；木日落在中段。",
+            "timingToPreserve": "寅、卯日参过程中所遇的木克。 巽相制坤，两金制巽使其克稍解，原坤囚。"
+          },
+          {
+            "key": "12/6/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "ca04629743196d677115f7f032f570a43195b59fef3ce3a4ca52d5b8436bbaf0",
+            "retain": "冬坤艮囚、乾兑休仍耗，相巽受制仍克，重处在中。",
+            "problem": "原句「最初肯付出的，到了最后仍然轮到你付出」。用「肯」替应考者预设主观意愿。应期的「保留两金减克之意」是编稿口吻。",
+            "revision": "直接说同一原坤先后生两金，取中巽寅卯日。",
+            "timingToPreserve": "取寅、卯日参制约，保留两金减克之意。 巽相制坤，两金制巽使其克稍解，原坤囚。"
+          },
+          {
+            "key": "12/6/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "7fcaa63b9a1cd220dae97c97756907944fa55b95dc2420dbe9a225aa43407784",
+            "retain": "坤艮旺，乾兑相而初末有实耗；囚巽受制轻克，旺坤能承。",
+            "problem": "原句「你的本领可以守，所以整场谈不上处处为难」。由土旺编出既有本领，与开头谈根基稳相重。",
+            "revision": "中途两土旺而比和、囚巽受制，与末相兑受生分开写。",
+            "timingToPreserve": "申、酉日参末耗，正式结果另依安排。 末兑相而受旺坤所生，收尾仍有外耗。"
+          }
+        ],
+        "classicalNotes": [
+          "《周易正义·否》上九。王注先倾后通，后得通乃喜。孔疏以否道未倾时为先否，已倾而事通为后喜。《象》曰「否终则倾，何可长也」，疏以通道将至释不能长久。",
+          "《伊川易传》卷一。否终则倾是极而必反之理；就反危为安、易乱为治，又须刚阳之才。程传以否上九与屯上六相较。",
+          "《周易本义》卷一。朱熹从阳刚居否极释上九能倾时之否，占辞先否后喜。勿将否极则泰误作本盘变泰。上乾变上兑，变卦泽地萃。"
+        ],
+        "notes": [
+          "旧刊十二篇一律 difficult。下坤先后生本用上乾及变用上兑；中段体互下艮比和、用互上巽克坤。初末两金制木只计一层，无盘水生巽，亦无盘火生坤。",
+          "寅卯巳午申酉辰未戌丑随变用上兑申酉日只参末耗。亥子随用互上巽寅卯日只参中克。全部未取合格消息。",
+          "共用专业栏「依本库现行权重沿用不成，留待复核」属于内部编辑话；旧五候底稿中的卡题、跳过数题、推倒重来、旧办法用不上、最后一问汇总也都不宜移回月文。"
         ]
       }
     }
