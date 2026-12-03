@@ -229,6 +229,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，旁卦只取一层，末耗不连算"
+    },
+    {
+      "path": "sources/editorial/exam/hex-012.json",
+      "scope": "六三原判与变用下艮四土日"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02否.txt",
+      "scope": "38–40 行，群阴以小道承上而六三失位"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "386–388 行，谋虑邪滥、位不当所以所为可羞"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "124 行，阴居阳不中正、志伤善未发而无明言凶咎"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、796、798、804 行，生体卦受旁克、旺衰与变用生体"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，互上巽制三土只各取一层、不逆推解土"
     }
   ],
   "lineReviews": [
@@ -256,7 +280,7 @@
       "movingLine": 3,
       "text": "包羞。",
       "image": "包羞，位不当也。",
-      "reading": "王孔以六三失位、循小道承上而致羞释经，朱熹另取阴居阳而不中正、欲伤善未发，故经未著凶咎。卷面只借为没有证据的句子不应藏入已证过程。天山遁借取退义，巳午先回题干、图表核给定。",
+      "reading": "春乾囚，三死土受旺巽制仍薄生，制旺木费；夏乾死，三相土受休木制仍薄生，制用负担较轻；秋乾旺制死巽，三休土薄生；冬乾休制相巽费力，三囚土受制后薄生；四土旺坤艮受囚巽制后仍生相乾。原判五候皆能过，四土日均取变用下艮、只参尾生。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "exam-012-line-3-three-soils-under-control"
@@ -679,18 +703,37 @@
         "12/2/丑"
       ],
       "finding": "保留原判与原取期角色，爻辞中亨为大人所守之道，不能径依古辞的亨换考试原判。校初、中所受生与末处施生的方向；去掉实际成绩、能力、外援等预设。"
+    },
+    {
+      "id": "hex-012-line-3-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "12/3/寅",
+        "12/3/卯",
+        "12/3/辰",
+        "12/3/巳",
+        "12/3/午",
+        "12/3/未",
+        "12/3/申",
+        "12/3/酉",
+        "12/3/戌",
+        "12/3/亥",
+        "12/3/子",
+        "12/3/丑"
+      ],
+      "finding": "把相同名的中、末两个下艮按卦位分别写，受制后仍有生。删去早期拿乾气推测既有能力或实际援助的句子，保五候原判与尾助应期。王孔、程、朱不混写成考生掩短。"
     }
   ],
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-selected-articles",
-    "wholeArticlesRead": 24,
+    "wholeArticlesRead": 36,
     "editor": "/root/guan_second",
-    "sourceSha256": "99391039732f52fc61033a81f24a9789060bb43c7d01bbd9d97e4226335edd39",
+    "sourceSha256": "8262a4a10704205b0d6eb3d4a50a5477b0cabff5b7d908f7e84be983555dd763",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json",
-    "scope": "天地否初六、六二共24篇回修后独立核读。其余爻的新版回修及独立核读待续。"
+    "scope": "天地否初六、六二、六三共36篇回修后独立核读。其余爻的新版回修及独立核读待续。"
   },
-  "reviewedAt": "2026-12-03T12:42:23.479Z",
-  "sourceSha256": "99391039732f52fc61033a81f24a9789060bb43c7d01bbd9d97e4226335edd39",
+  "reviewedAt": "2026-12-03T13:07:45.654Z",
+  "sourceSha256": "8262a4a10704205b0d6eb3d4a50a5477b0cabff5b7d908f7e84be983555dd763",
   "checks": {
     "scope": "天地否已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
@@ -1655,73 +1698,142 @@
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json"
+    },
+    {
+      "scope": "天地否六二十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "99391039732f52fc61033a81f24a9789060bb43c7d01bbd9d97e4226335edd39",
+      "previousSourceSha256": "dbef179b0dd9b8f751b7f75daf6579d1f27fcbc004c3f69019911502bd5e82d8",
+      "articleReviews": [
+        {
+          "key": "12/2/寅",
+          "articleSha256": "41b07da5907f01bf920e485477c2bf9cd8cc18a411d379f42917f526cd80d5de",
+          "finding": "寅从孔疏大人闭小人之吉与象防乱起笔。春死土受旺巽制、囚乾制木费力、生末休水则轻耗，亥子参尾应。"
+        },
+        {
+          "key": "12/2/卯",
+          "articleSha256": "189825aec92840cb7efac75a01dc7874b84d5cea1c03a8d7531f12454c58fdbf",
+          "finding": "卯互巽旺、原乾囚制木费力，初中有薄生却未接到末段。朱释小人包承和大人守否，亥子日只参坎耗。"
+        },
+        {
+          "key": "12/2/辰",
+          "articleSha256": "afe03d3cc6f7248fa9f7503ed8c1aa4b2635c658be21fb579726f1f9cdabde71",
+          "finding": "辰从中艮四土日切入。旺坤艮受囚巽制后仍生相乾，末坎死，金生水仍耗；程颐身否道亨明确。"
+        },
+        {
+          "key": "12/2/巳",
+          "articleSha256": "358d0629e5481b5ea9ba51e079f2c4d02f10718ab6c004cc3ce00a3882ff8660",
+          "finding": "巳乾死，初中相土受巽制薄生，休木制得较轻，坎囚生水轻耗而原体乏气。用互下艮日期参中助。"
+        },
+        {
+          "key": "12/2/午",
+          "articleSha256": "0fa51bdc673ca96108652bdbc8dedf0d6e13d0ca742710c0317ca20aa5c8ab1f",
+          "finding": "午从末乾生坎看起，初中相土薄生、休木可制；朱氏安守不因包承失其守，中艮日不参末耗。"
+        },
+        {
+          "key": "12/2/未",
+          "articleSha256": "08be894b92e19ef7c5d3c92d72977e0775eb1f365663698c316873f8c7ba9018",
+          "finding": "未开头以程释‘不乱群也’，中旺艮有制，原乾仍得中助，末死坎无生原乾的一层，四土日期依中艮。"
+        },
+        {
+          "key": "12/2/申",
+          "articleSha256": "509aa6b8cfb91521ee72f8d0c65f19cadaa20d84363000c03750522c7e7ae56d",
+          "finding": "申原乾旺，休坤休艮受弱木制，初中薄生；能制死巽，末相水受原乾生而实耗。四土日本用下坤。"
+        },
+        {
+          "key": "12/2/酉",
+          "articleSha256": "4880806e5a93ebb3d4294f61cfdbfc7bd18fe38795c7aedc024a66760fe7cdd4",
+          "finding": "酉旺乾制死巽容易，休坤、休艮薄生已过，末相坎受生是终耗。朱注大人守否，四土日只参本坤初助。"
+        },
+        {
+          "key": "12/2/戌",
+          "articleSha256": "d570d18175833061acce781d90bbede8f4eb18a8fa099ab1732d52bced4b616d",
+          "finding": "戌相乾能制囚木，初中旺土有制，死坎末耗轻但在末位，程说不杂小人之群，四土日看互艮。"
+        },
+        {
+          "key": "12/2/亥",
+          "articleSha256": "9efca903d566fed2c8fba16534272f5b8154f9b77cd91194a64ee51e177d03ce",
+          "finding": "亥孔疏防小人得其道，休金初中得两囚土薄生，制相巽费力；冬旺水从休乾受生，亥子参末耗。"
+        },
+        {
+          "key": "12/2/子",
+          "articleSha256": "5675d3b7d9f39b5bb8bc36909265f7a2c22ce5f4388f09bbb8b86a61c07260c2",
+          "finding": "子休金制相巽与生旺坎两事分开，冬水本旺又承末生，囚坤艮均给薄生。程说道可亨，亥子末耗。"
+        },
+        {
+          "key": "12/2/丑",
+          "articleSha256": "fee9cea1ea8308e4f60d356a8cc2958226233ba0768fec5fcd243cbdbcc8fd93",
+          "finding": "丑相乾受两旺土生，中巽制土生有减，末死坎受生而耗轻，朱氏守节不失其守。四土日参中艮。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json"
     }
   ],
   "revisionReadback": {
-    "scope": "天地否六二十二个月，较早稿复查及全文改写。",
+    "scope": "天地否六三十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "99391039732f52fc61033a81f24a9789060bb43c7d01bbd9d97e4226335edd39",
-    "previousSourceSha256": "dbef179b0dd9b8f751b7f75daf6579d1f27fcbc004c3f69019911502bd5e82d8",
+    "sourceSha256": "8262a4a10704205b0d6eb3d4a50a5477b0cabff5b7d908f7e84be983555dd763",
+    "previousSourceSha256": "99391039732f52fc61033a81f24a9789060bb43c7d01bbd9d97e4226335edd39",
     "articleReviews": [
       {
-        "key": "12/2/寅",
-        "articleSha256": "41b07da5907f01bf920e485477c2bf9cd8cc18a411d379f42917f526cd80d5de",
-        "finding": "寅从孔疏大人闭小人之吉与象防乱起笔。春死土受旺巽制、囚乾制木费力、生末休水则轻耗，亥子参尾应。"
+        "key": "12/3/寅",
+        "articleSha256": "fa89632351b005298e06c573b97d94a874661372d46b1090b37a02d8f1b46811",
+        "finding": "寅原乾囚制旺巽费力，初坤、中艮、末艮受旺木制均薄生，王孔失位承上不作考生过错。四土末艮参助。"
       },
       {
-        "key": "12/2/卯",
-        "articleSha256": "189825aec92840cb7efac75a01dc7874b84d5cea1c03a8d7531f12454c58fdbf",
-        "finding": "卯互巽旺、原乾囚制木费力，初中有薄生却未接到末段。朱释小人包承和大人守否，亥子日只参坎耗。"
+        "key": "12/3/卯",
+        "articleSha256": "1fbc4a76e9fab2fdc459261f47fedbf6440cfe8320981ee9a69567faea77b3e7",
+        "finding": "卯朱以阴居阳、伤善未发释包羞，小象指位。两处同名艮在中与末，囚乾受末薄生仍能成。"
       },
       {
-        "key": "12/2/辰",
-        "articleSha256": "afe03d3cc6f7248fa9f7503ed8c1aa4b2635c658be21fb579726f1f9cdabde71",
-        "finding": "辰从中艮四土日切入。旺坤艮受囚巽制后仍生相乾，末坎死，金生水仍耗；程颐身否道亨明确。"
+        "key": "12/3/辰",
+        "articleSha256": "e2398b470084af88920f1ecfae30f22aa5ca3ebd9de82fbfc33c206adc17b9a3",
+        "finding": "辰从四土日参末助起，旺土三处受弱巽制，乾相。程说所包邪滥，卦应则末有生可成。"
       },
       {
-        "key": "12/2/巳",
-        "articleSha256": "358d0629e5481b5ea9ba51e079f2c4d02f10718ab6c004cc3ce00a3882ff8660",
-        "finding": "巳乾死，初中相土受巽制薄生，休木制得较轻，坎囚生水轻耗而原体乏气。用互下艮日期参中助。"
+        "key": "12/3/巳",
+        "articleSha256": "98c28284cd64de4d7dc7d842efaacab36e7800bc15ff918986102be7682ef5ea",
+        "finding": "巳夏乾死，三相土受休巽制仍给薄生，巳令火旺并非卦中有火。末下艮之生给失时的乾。"
       },
       {
-        "key": "12/2/午",
-        "articleSha256": "0fa51bdc673ca96108652bdbc8dedf0d6e13d0ca742710c0317ca20aa5c8ab1f",
-        "finding": "午从末乾生坎看起，初中相土薄生、休木可制；朱氏安守不因包承失其守，中艮日不参末耗。"
+        "key": "12/3/午",
+        "articleSha256": "9497570165ec51167d55ab2ff150051e5e992f9173e91428793c26b264d70552",
+        "finding": "午朱说伤善之事未发，程说处否包畜邪滥，分别署注。三相土受制仍施生，尾艮日期只参末助。"
       },
       {
-        "key": "12/2/未",
-        "articleSha256": "08be894b92e19ef7c5d3c92d72977e0775eb1f365663698c316873f8c7ba9018",
-        "finding": "未开头以程释‘不乱群也’，中旺艮有制，原乾仍得中助，末死坎无生原乾的一层，四土日期依中艮。"
+        "key": "12/3/未",
+        "articleSha256": "7d6cd9fe84d7f920d734ccaf81474cfa289abea1844928bf33e22a1d9d086f75",
+        "finding": "未原乾相，初中末皆旺土受囚巽制，得生有减，仍无一处直接克体。程释象归处位不当。"
       },
       {
-        "key": "12/2/申",
-        "articleSha256": "509aa6b8cfb91521ee72f8d0c65f19cadaa20d84363000c03750522c7e7ae56d",
-        "finding": "申原乾旺，休坤休艮受弱木制，初中薄生；能制死巽，末相水受原乾生而实耗。四土日本用下坤。"
+        "key": "12/3/申",
+        "articleSha256": "cc60ac1e66f67666887d9c9662e40035ee2902c1fcb296200927114d34fa95a8",
+        "finding": "申先见旺乾制死巽，再看受休土之生，中下艮、变下艮不同一卦位。末艮四土日参尾助。"
       },
       {
-        "key": "12/2/酉",
-        "articleSha256": "4880806e5a93ebb3d4294f61cfdbfc7bd18fe38795c7aedc024a66760fe7cdd4",
-        "finding": "酉旺乾制死巽容易，休坤、休艮薄生已过，末相坎受生是终耗。朱注大人守否，四土日只参本坤初助。"
+        "key": "12/3/酉",
+        "articleSha256": "43d4bc440c40f332ea116fd74ec741aabf74a5da06aa300328cee2cd293c19ca",
+        "finding": "酉旺乾制死巽轻，休末艮受制仍薄生。朱所说伤善已有其志而未发，王说群阴小道承上。"
       },
       {
-        "key": "12/2/戌",
-        "articleSha256": "d570d18175833061acce781d90bbede8f4eb18a8fa099ab1732d52bced4b616d",
-        "finding": "戌相乾能制囚木，初中旺土有制，死坎末耗轻但在末位，程说不杂小人之群，四土日看互艮。"
+        "key": "12/3/戌",
+        "articleSha256": "f279a6e401a661cf00d00d7a365ee2018b74f053b9362d0b7462b8b3f2017f44",
+        "finding": "戌起王孔解包羞，三旺土有制，原乾相，制囚巽所费轻，末艮施生实际落在结果。四土参末。"
       },
       {
-        "key": "12/2/亥",
-        "articleSha256": "9efca903d566fed2c8fba16534272f5b8154f9b77cd91194a64ee51e177d03ce",
-        "finding": "亥孔疏防小人得其道，休金初中得两囚土薄生，制相巽费力；冬旺水从休乾受生，亥子参末耗。"
+        "key": "12/3/亥",
+        "articleSha256": "d07dc4cbfee47ecf423b253b5d0c6b27743a57bf53d4eb278b95f7ee66ce6de5",
+        "finding": "亥同在囚地的三土受相巽制而薄生，休乾制相木费力，末仍有生无直接克。孔朱注分别引。"
       },
       {
-        "key": "12/2/子",
-        "articleSha256": "5675d3b7d9f39b5bb8bc36909265f7a2c22ce5f4388f09bbb8b86a61c07260c2",
-        "finding": "子休金制相巽与生旺坎两事分开，冬水本旺又承末生，囚坤艮均给薄生。程说道可亨，亥子末耗。"
+        "key": "12/3/子",
+        "articleSha256": "29fb564f7d5cc6726549aad7a15abb7ddf11ad3f055a55d80e623511d6c96d81",
+        "finding": "子处冬休乾，中间制相巽费力，前二土与末变下艮各施薄生，按终应能缓成。程说包畜谋虑。"
       },
       {
-        "key": "12/2/丑",
-        "articleSha256": "fee9cea1ea8308e4f60d356a8cc2958226233ba0768fec5fcd243cbdbcc8fd93",
-        "finding": "丑相乾受两旺土生，中巽制土生有减，末死坎受生而耗轻，朱氏守节不失其守。四土日参中艮。"
+        "key": "12/3/丑",
+        "articleSha256": "2b066013375d2b68f5ca81d29b4210cec10dd18dd0fc248e61828716eb12f867",
+        "finding": "丑三土旺受弱巽制，各自施生有减。相乾制弱木，末非比和而是变艮来生乾，按本用互变分别计。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-012.json"
@@ -2140,6 +2252,214 @@
           "六二动原下坤为下坎，静上乾与变下坎成天水讼。初坤、用互下艮生原乾；体互上巽由乾制，又克坤艮。卦内无火生土、无卦直接克乾。变用下坎由原乾生，依末应体生用、求名难就，五候均不过。可列坎生巽、两土制坎，勿连环计重或由制水推为无末耗。",
           "十二月三种取时：春冬四篇亥子参变下坎末耗；巳午与四季土共六篇四土日参用互下艮中助；申酉两篇同取四土日，参本用下坤初助。均无一支用于定合格消息。",
           "季底稿曾写套题返工、答案算出却说不出理由、越写越偏题、最后一题深坑、卷尾查单位符号。刊稿大体去掉特定卷面，却常由乾气推定已有实力、已获外援和余裕不足。专业栏也须去除「定稿不连算」「无制泄调档条款」「保留差异复核」等编辑语。"
+        ]
+      }
+    },
+    {
+      "primaryId": 12,
+      "movingLine": 3,
+      "previousSourceSha256": "99391039732f52fc61033a81f24a9789060bb43c7d01bbd9d97e4226335edd39",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "12/3/寅",
+          "articleSha256": "987ec1fdb8d90172f628c0a30044dbe6e1d0b5499948123f831255a445a4c9c8",
+          "finding": "以囚乾写手里力量多寡，末许本领可用；旧段说中途所得够走下一程。只取三死土受旺巽制后的薄生，囚乾制旺木，末艮四土日。"
+        },
+        {
+          "key": "12/3/卯",
+          "articleSha256": "c8bfca67b473f360b800bf84ea1e340eab800754a612e66285fb8b83c731b99a",
+          "finding": "先替读者担心，再断能办的本领；初中末土生分位，删考试难堪的想象与有余力。朱氏伤善未发据爻辞释。"
+        },
+        {
+          "key": "12/3/辰",
+          "articleSha256": "f2526e467f38d71d8a3f62e20f4fcb0ac33852d3b1c18096af91b2124ecf7603",
+          "finding": "称自己能接得住、原有长处仍可运用，中巽制土与实际发挥分开。三旺土受囚木制，末艮定位。"
+        },
+        {
+          "key": "12/3/巳",
+          "articleSha256": "c5d2a28b76a9031a46e8f237f0dd6f9c7c70a867249e42e179cd4c416fba7888",
+          "finding": "设想独自应付一切和已获得外来支持，旧段中末重复。净写死乾、相土受休木制后薄生、巳令无卦内火。"
+        },
+        {
+          "key": "12/3/午",
+          "articleSha256": "ba6150da44014266422ced65b386eef66f8ed1e7493cb7d80da49fa9722248df",
+          "finding": "声称眼前实际要求不重、仍能用本领；三处土各有时，夏令与卦内火分别，变下艮仍生原乾。"
+        },
+        {
+          "key": "12/3/未",
+          "articleSha256": "a0569020814e2cbaa37163b27630bdb7357b482b581ab18c7301ce4c4b7d859e",
+          "finding": "‘自己又有真实的本领’是错把相乾当成事实，初段预测主观顺感。只说三旺土受囚巽制后生、末归变艮。"
+        },
+        {
+          "key": "12/3/申",
+          "articleSha256": "d691ccd24fa8f3e41577632768407b6a57c0652c00d82119e049ea051f973045",
+          "finding": "‘前头坤土与中间的艮土都曾让你少费一点力’预设获得外援，以旺乾断有本领及有余气。校休土三处附于各阶段、死巽较易制。"
+        },
+        {
+          "key": "12/3/酉",
+          "articleSha256": "862d836b422daf14190d25f4317ac5b40361a7efa2e4b1c0cd25db6e93378c04",
+          "finding": "‘能够留有余力’‘把已经会的用出来’超出旺衰，从同休土受死巽制三处施生取准。"
+        },
+        {
+          "key": "12/3/戌",
+          "articleSha256": "22e8e6967fcfbcba393a89887a7ca38cf4eff8b62dfe9a70d37e4eee01a5aa3e",
+          "finding": "‘凭自己能办得妥’，将相乾与囚木改说实际任务掌握；三旺土接受一层巽制，末助实由变下艮。"
+        },
+        {
+          "key": "12/3/亥",
+          "articleSha256": "48cb895ea1bea9226c8723c9131e165076d754c5c5088fad149c60c2a639a8a0",
+          "finding": "多次说本人原有本领、关键段能做；改休乾制相巽较费力，三囚土受制而各施薄生，尾应未受克。"
+        },
+        {
+          "key": "12/3/子",
+          "articleSha256": "723449561846c6412cfd1483b4be31d0936184dbe8c6b48e4ca532f4827fdaab",
+          "finding": "‘在你能力范围之内’‘先前所能便不会因缺力而使不出来’预设实际表现。看卦各处不能承认实际成绩。"
+        },
+        {
+          "key": "12/3/丑",
+          "articleSha256": "876754f9f34df3c0fdda058d9c36bba8084fe05982778720672ce9049a868f8a",
+          "finding": "把‘护持’从旺土施生落实为必然接得住和具体办事要求；末艮日期只参末助，两艮中末不得混写。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 3,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "762044490995dd3f1c18ad4c47a6c3302b3ca227",
+        "sourceSha256": "99391039732f52fc61033a81f24a9789060bb43c7d01bbd9d97e4226335edd39",
+        "articleReviews": [
+          {
+            "key": "12/3/寅",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "987ec1fdb8d90172f628c0a30044dbe6e1d0b5499948123f831255a445a4c9c8",
+            "retain": "保留春金囚制旺巽、三死土受制仍薄生，难处在中，成而迟。",
+            "problem": "原句「手里的本领也还有余地接着用」。尾段先肯定考生有余力，随后又把初、中、末三助逐项重说。",
+            "revision": "可据王注解释群阴承上，收尾用变艮所生交代结果。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。末艮死，受巽制仍生囚乾，尾段弱助。"
+          },
+          {
+            "key": "12/3/卯",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "c8bfca67b473f360b800bf84ea1e340eab800754a612e66285fb8b83c731b99a",
+            "retain": "原乾能制巽，但两者在春令强弱悬殊；末死艮受制依然能生乾。",
+            "problem": "原句「它们所补的正是你那份力弱的根底」。把乾囚落实成考生个人根底弱；第二段说三次帮多少，第四段又从头铺陈。",
+            "revision": "朱说志于伤善而未能，应就爻位和未发讲清，撤去假设考场难堪。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。末艮死，受巽制仍生囚乾，尾段弱助。"
+          },
+          {
+            "key": "12/3/辰",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "f2526e467f38d71d8a3f62e20f4fcb0ac33852d3b1c18096af91b2124ecf7603",
+            "retain": "旺土受囚巽牵制，原乾相，金制弱木较轻；中、末各有一艮。",
+            "problem": "原句「你有实力承接最初的帮助」。简断预断实力，也把前中末出现土写成已经获得帮助。",
+            "revision": "以中艮和变艮的来源解释阶段即可；四土日只取变艮。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。旺艮受巽制，按一层参其生助薄，仍生相乾。"
+          },
+          {
+            "key": "12/3/巳",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "c5d2a28b76a9031a46e8f237f0dd6f9c7c70a867249e42e179cd4c416fba7888",
+            "retain": "夏金死，三土相而受休巽制，盘内无火增生，衰体因有生而稍解。",
+            "problem": "原句「事情刚开始，你已经有可倚靠之处」。已字把生乾写成实际获助，标题又以乾死判断人的力气。",
+            "revision": "分清时令火旺和盘中无火卦。经义应用别借位不当推定能力不称。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。相艮末用受巽制，仍生死乾。"
+          },
+          {
+            "key": "12/3/午",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "ba6150da44014266422ced65b386eef66f8ed1e7493cb7d80da49fa9722248df",
+            "retain": "午月原乾弱，休巽较易制；初坤、中艮、末艮同属相土，受制后仍生。",
+            "problem": "原句「你中间须凭自己料理的地方，要求原不太重」。替考试设定要求轻，结尾又保证有本领应付，和简断互相重复。",
+            "revision": "保留金制木、木制土两种具体作用，可删「有意将这两个意思分开」等编稿口吻。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。相艮末用受巽制，仍生死乾。"
+          },
+          {
+            "key": "12/3/未",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "a0569020814e2cbaa37163b27630bdb7357b482b581ab18c7301ce4c4b7d859e",
+            "retain": "旺坤旺艮虽受囚木所制仍生相乾，弱木对三土的牵制只算一层。",
+            "problem": "原句「自己又有真实的本领」。从相乾推到真实能力，题名、简断和末段又都保证接得住。",
+            "revision": "王孔说六三承上失位，别引为外界会迁就应考者。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。旺艮受巽制，按一层参其生助薄，仍生相乾。"
+          },
+          {
+            "key": "12/3/申",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "d691ccd24fa8f3e41577632768407b6a57c0652c00d82119e049ea051f973045",
+            "retain": "申乾旺，死巽易制，休土受制而助轻，末艮仍生。",
+            "problem": "原句「前头坤土与中间的艮土都曾让你少费一点力」。曾字断言外援已经发生，首句还把月令换算成人有几分本领。",
+            "revision": "将自身旺与受土生分开论证；删除「应付完」之类过程实录。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。末艮休，受巽木制，仍生旺乾，末助虽轻可受。"
+          },
+          {
+            "key": "12/3/酉",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "862d836b422daf14190d25f4317ac5b40361a7efa2e4b1c0cd25db6e93378c04",
+            "retain": "金旺制死木，三处休土均受制而薄生，变艮为末应。",
+            "problem": "原句「到末了仍足以把已经会的用出来」。由旺乾保证能发挥已学知识，「前段得过坤与艮」又把中艮并作前段。",
+            "revision": "分写初下坤与中下艮，秋土日不用于定成绩。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。末艮休，受巽木制，仍生旺乾，末助虽轻可受。"
+          },
+          {
+            "key": "12/3/戌",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "22e8e6967fcfbcba393a89887a7ca38cf4eff8b62dfe9a70d37e4eee01a5aa3e",
+            "retain": "原乾相，三旺土皆受囚巽牵制；土的月态保留，实际生力有减。",
+            "problem": "原句「所以外面给予的帮助能留下来用」。臆定已经收到外援且能用，第二段与最后一段反复解释受制而仍生。",
+            "revision": "王、孔的承上与朱熹的未发可分署，移除读者「眼下有实力」的前提。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。旺艮受巽制，按一层参其生助薄，仍生相乾。"
+          },
+          {
+            "key": "12/3/亥",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "48cb895ea1bea9226c8723c9131e165076d754c5c5088fad149c60c2a639a8a0",
+            "retain": "亥休乾制相巽费力，囚土受木制且无火生土；末段仍薄生，成而迟。",
+            "problem": "原句「自己的本领在这场用得上」。起笔便断考生有相应本领，第三段再次解释慢，末段又把三处扶持当作现实先后到手。",
+            "revision": "将王注承上与朱注未发分别落笔；留一处论中难、一处论末扶。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。囚艮受巽制，仍生休乾，末助薄。"
+          },
+          {
+            "key": "12/3/子",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "723449561846c6412cfd1483b4be31d0936184dbe8c6b48e4ca532f4827fdaab",
+            "retain": "休乾制相巽较吃力，三囚土受制后仍有薄生，末艮继续施生，成而迟。",
+            "problem": "原句「所以事情还是在你的能力范围之内」。把乾制巽等同于个人已经胜任；尾句还替读者保证所能必能发挥。",
+            "revision": "用金木强弱交代慢在哪里，避免给一个人的本领下定义。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。囚艮受巽制，仍生休乾，末助薄。"
+          },
+          {
+            "key": "12/3/丑",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "876754f9f34df3c0fdda058d9c36bba8084fe05982778720672ce9049a868f8a",
+            "retain": "季土当旺、乾相、巽囚，三土各在相应阶段生乾；全盘无克体。",
+            "problem": "原句「前段的顺利不是只能从爻辞里猜测的事情」。把开局顺利当成事实，简断声称「充分的把握」也超过受制后扶助的分量。",
+            "revision": "用变下艮区别用互下艮，保留土日参末助；删去「其他几处」之类失指。",
+            "timingToPreserve": "辰、戌、丑、未日皆从变用下艮，只参末段生扶。旺艮受巽制，按一层参其生助薄，仍生相乾。"
+          }
+        ],
+        "classicalNotes": [
+          "《周易正义·否》38–40行。六三「包羞」，小象「位不当也」。王注说俱用小道以承其上而位不当；孔疏明言群阴用小人之道包承于上，六三所包承之事因失位而羞辱己。",
+          "《伊川易传》卷一386、388行。六三阴柔、不中不正，处否而切近于上，不能守道安命，所包畜谋虑邪滥可羞。解象重所为不以道，与小人志于伤善未发的朱说分署。",
+          "《周易本义》卷一124行。朱熹以阴居阳、不中正，小人志于伤善而未能，故有包羞之象；因尚未发，爻辞未另加凶咎之戒。不要读为掩盖不会之处或考试必有羞辱。"
+        ],
+        "notes": [
+          "天地否六三动，下坤变下艮，上乾仍为体，成天山遁。初本用下坤、中用互下艮、末变用下艮三处生乾。体互上巽为乾所制，又制三土，各按一层参生力减弱。盘中无火生土，也无卦直接克乾。",
+          "原五候均能过，十二月同一取期角色 support/changed_use，四土日只参尾助。三处土分阶段，不能当作三次实际获助。春冬成迟；季土保留旺态，生力因受制有减。",
+          "五候底稿有材料题、题干图表、公式化简、逐句找依据及卷面熟题等设定。月稿多已撤具体题目，仍普遍拿体卦旺衰实断已学本领或能发挥。爻义宜独立于全盘结论，去掉专业栏面向编辑的「依源断」等语。"
         ]
       }
     }
