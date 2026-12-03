@@ -12,11 +12,11 @@
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-selected-articles",
-    "wholeArticlesRead": 24,
+    "wholeArticlesRead": 36,
     "editor": "/root/guan_second",
-    "sourceSha256": "4c62d3eea28b79f6da3447da87bd5fea9c609e3b483d398d568ab4916b616647",
+    "sourceSha256": "fe5b272d699ac911d07e125e65f25a03a87a9aa3b1077434278be9ff25744d1d",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-014.json",
-    "scope": "火天大有初九、九二共24篇回修后独立核读。其余爻的新版回修及独立核读待续。"
+    "scope": "火天大有初九、九二、九三共36篇回修后独立核读。其余爻的新版回修及独立核读待续。"
   },
   "sourceEvidence": [
     {
@@ -162,6 +162,26 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，原体同初中诸卦分别施受。"
+    },
+    {
+      "path": "sources/editorial/exam/hex-014.json",
+      "scope": "九三原判与无单独日期。"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02大有.txt",
+      "scope": "41–43 行，王注通于天子、孔疏三五同功与小人不能胜位。"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "440、442 行，居诸侯之位，有而不自私奉上。"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "134 行，亨读享，朝献，公侯之象，刚正与六五虚中。"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "494、553、682、688、796 行，体用势、用党多、求名、时令旺衰、本互变先后。"
     }
   ],
   "findings": [
@@ -316,6 +336,25 @@
         "14/2/丑"
       ],
       "finding": "王注「任重而不危」属大车以载，健不违中、为五所任与致远不泥属有攸往。孔疏牛车材强可承积载，小象还着眼九二身有中和。程以刚健、居柔、得中而能任，丰未极才可往。朱取刚中居下、与上相应，并明占者须有其德。移除旧稿现实能力及虚构考情，保留五候方向和原期。"
+    },
+    {
+      "id": "hex-014-line-3-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "14/3/寅",
+        "14/3/卯",
+        "14/3/辰",
+        "14/3/巳",
+        "14/3/午",
+        "14/3/未",
+        "14/3/申",
+        "14/3/酉",
+        "14/3/戌",
+        "14/3/亥",
+        "14/3/子",
+        "14/3/丑"
+      ],
+      "finding": "王弼以九三得位与五同功读通乎天子；孔颖达引《系辞》释三五同功，又以不胜位为害；程颐以公侯富有归以奉上、不自家有之立说；朱据《春秋传》训亨为享、朝献，九三刚正、六五虚中下贤且具德应占。正文只用所需与卦气说明考试，不给问考人评品德或本领。"
     }
   ],
   "lineReviews": [
@@ -339,7 +378,7 @@
       "movingLine": 3,
       "text": "公用亨于天子，小人弗克。",
       "image": "“公用亨于天子”，小人害也。",
-      "reading": "王孔释亨为通、释弗克为不能胜任，朱熹以享献释亨。借此说明所任与己力是否相称。",
+      "reading": "春火相、金囚，夏火旺、金死，各处所制较轻，仍按用的一方同类多，不照火的月态径许成。秋火囚、四金旺，制旺较重；冬火死、四金休，原火极弱仍须一一出力。四土火休、金相，前中末皆费。五候均过不了、无单独取日。",
       "status": "author-readback-complete",
       "openFindingIds": []
     },
@@ -496,8 +535,8 @@
       "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-12-03T17:14:14.037Z",
-  "sourceSha256": "4c62d3eea28b79f6da3447da87bd5fea9c609e3b483d398d568ab4916b616647",
+  "reviewedAt": "2026-12-03T17:55:43.465Z",
+  "sourceSha256": "fe5b272d699ac911d07e125e65f25a03a87a9aa3b1077434278be9ff25744d1d",
   "checks": {
     "scope": "火天大有已写72篇",
     "chartComparisons": 1944,
@@ -1059,73 +1098,142 @@
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-014.json"
+    },
+    {
+      "scope": "火天大有九二十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "4c62d3eea28b79f6da3447da87bd5fea9c609e3b483d398d568ab4916b616647",
+      "previousSourceSha256": "3fd21f4e6099d66c91f3611a015fc27b1f68c3789d1d2da1ee57b336a74b561f",
+      "articleReviews": [
+        {
+          "key": "14/2/寅",
+          "articleSha256": "8d1350cfda0381332561167152d05da5058bd7ec0558cf76db61f61d559e3d05",
+          "finding": "寅以春火有气兼三囚金制轻为据，末两离相和可助，巳午只参末和。"
+        },
+        {
+          "key": "14/2/卯",
+          "articleSha256": "7b0549f6f7f1a3487fe55d628729983471ff23ba902f8790e34bdc132a21ec34",
+          "finding": "卯由小象承载谈开头和收尾分量，互下乾、互上兑的所费不足以耗尽原离，尾上实和。"
+        },
+        {
+          "key": "14/2/辰",
+          "articleSha256": "06e8bcc06ce382699377bfb7b427b89d11f687bfae16b2061ff0b56b08a2d29f",
+          "finding": "辰先讲大车能载的条件，再照休火与三相金来断，末不见木养火，不另取日。"
+        },
+        {
+          "key": "14/2/巳",
+          "articleSha256": "d31a3bca5858a586800792f93e5fa05e0102459b37e94374dfda0c12d549a555",
+          "finding": "巳由大车承重到致远辨王孔解释，初中制金轻、末端同火俱旺，巳午只参末和。"
+        },
+        {
+          "key": "14/2/午",
+          "articleSha256": "de24f7bd6c62576f8fcb527f7b25cd5e79d0692f634fbadff5ff23368e6b3730",
+          "finding": "午两离皆旺，前中三金死，求名比和与体用互变各引其所管，巳午只参结果一段相和。"
+        },
+        {
+          "key": "14/2/未",
+          "articleSha256": "614b6aadb74a0bdff3418086c53f35a120c4c7f9a8e197d6b177d255e13cb675",
+          "finding": "未试断负，从三相金须休离出力和末同休分看，无木来生，知原离不足以承前。"
+        },
+        {
+          "key": "14/2/申",
+          "articleSha256": "e77aad357fc62e20d0bfa7561c31bad13a28eb07edb9d1259e2a2880e3a574b9",
+          "finding": "申明辨王注任重不危归载，刚健受任归往，囚离所遇三旺金不轻，后得和薄。"
+        },
+        {
+          "key": "14/2/酉",
+          "articleSha256": "fe7d90aec3967e8c62efc5028a6d94881d590b565945d7602a43c50f6a4e58fd",
+          "finding": "酉末有薄和不能抵前费，三旺金仍从原火去制，不倒置为金来克火。"
+        },
+        {
+          "key": "14/2/戌",
+          "articleSha256": "980d39ccca91bd575f1bb2e63314bd1a40913cfbf956ee179d8df7d48ce897e7",
+          "finding": "戌分小象原句、伊川释所载不败及考卦，从三相金与末休火无生定过不了。"
+        },
+        {
+          "key": "14/2/亥",
+          "articleSha256": "bca57c0a0a31b01440a2efb9aa1c7d4d1cc5a5460dcdb99aa7c356dce316b915",
+          "finding": "亥前三休金本不旺而冬火过弱，程说丰有未极可往，冬水当令不等于坎来克离。"
+        },
+        {
+          "key": "14/2/子",
+          "articleSha256": "063630a9cd353e0e2bc79f1612b5524d10ff26393f48c236db4255cfce5ca34a",
+          "finding": "子原火死而三金休，末火死仍少照应，王、孔、朱解承重后按同类俱衰无生。"
+        },
+        {
+          "key": "14/2/丑",
+          "articleSha256": "f5c483eda94920877d2b2fd22089aeebb62662a01699a159f1017872a9032775",
+          "finding": "丑先分牛车承载与王注意的远行，接着按三相金所费与末同休薄和论考试。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-014.json"
     }
   ],
   "revisionReadback": {
-    "scope": "火天大有九二十二个月，较早稿复查及全文改写。",
+    "scope": "火天大有九三十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "4c62d3eea28b79f6da3447da87bd5fea9c609e3b483d398d568ab4916b616647",
-    "previousSourceSha256": "3fd21f4e6099d66c91f3611a015fc27b1f68c3789d1d2da1ee57b336a74b561f",
+    "sourceSha256": "fe5b272d699ac911d07e125e65f25a03a87a9aa3b1077434278be9ff25744d1d",
+    "previousSourceSha256": "4c62d3eea28b79f6da3447da87bd5fea9c609e3b483d398d568ab4916b616647",
     "articleReviews": [
       {
-        "key": "14/2/寅",
-        "articleSha256": "8d1350cfda0381332561167152d05da5058bd7ec0558cf76db61f61d559e3d05",
-        "finding": "寅以春火有气兼三囚金制轻为据，末两离相和可助，巳午只参末和。"
+        "key": "14/3/寅",
+        "articleSha256": "f8ac4ce6292f77d3ab2c2553f77d3ee3aac4c4ccc41e290bfa048f3fe1857e12",
+        "finding": "寅春相离施制四囚金，单初费轻，全局四处且无木火扶故困难，无专日。"
       },
       {
-        "key": "14/2/卯",
-        "articleSha256": "7b0549f6f7f1a3487fe55d628729983471ff23ba902f8790e34bdc132a21ec34",
-        "finding": "卯由小象承载谈开头和收尾分量，互下乾、互上兑的所费不足以耗尽原离，尾上实和。"
+        "key": "14/3/卯",
+        "articleSha256": "93b2e3d863a277d6f8755fabffc16c7e717d6bae6babf1e8066bcd245db30ba8",
+        "finding": "卯由朱以九三居下之上取公侯、孔以不能胜位入手，末下兑仍是同样须离火施制的金。"
       },
       {
-        "key": "14/2/辰",
-        "articleSha256": "06e8bcc06ce382699377bfb7b427b89d11f687bfae16b2061ff0b56b08a2d29f",
-        "finding": "辰先讲大车能载的条件，再照休火与三相金来断，末不见木养火，不另取日。"
+        "key": "14/3/辰",
+        "articleSha256": "0f6d01b51d862a51828632fc705bdce37e0727293d4c598b2359aa2c4ca61abc",
+        "finding": "辰火休金相，时令与卦内生扶分开，早中所费沿到末尾仍无木来添火。"
       },
       {
-        "key": "14/2/巳",
-        "articleSha256": "d31a3bca5858a586800792f93e5fa05e0102459b37e94374dfda0c12d549a555",
-        "finding": "巳由大车承重到致远辨王孔解释，初中制金轻、末端同火俱旺，巳午只参末和。"
+        "key": "14/3/巳",
+        "articleSha256": "0b3a11fecd2e20ac6b57b8b80d64aa0ec8767ddc7a6a2c69457118121985ae83",
+        "finding": "巳夏离旺并未否认，四死金各自所制虽轻，整卦共一处离，无末生或比和。"
       },
       {
-        "key": "14/2/午",
-        "articleSha256": "de24f7bd6c62576f8fcb527f7b25cd5e79d0692f634fbadff5ff23368e6b3730",
-        "finding": "午两离皆旺，前中三金死，求名比和与体用互变各引其所管，巳午只参结果一段相和。"
+        "key": "14/3/午",
+        "articleSha256": "88b1fa392965287a8abeadec0cfdd6f7fbe06823003ae7e149dfb2ab971957a4",
+        "finding": "午起头下乾后变下兑，互中乾兑是同时的两处；全四金由一火出，能力无现实臆断。"
       },
       {
-        "key": "14/2/未",
-        "articleSha256": "614b6aadb74a0bdff3418086c53f35a120c4c7f9a8e197d6b177d255e13cb675",
-        "finding": "未试断负，从三相金须休离出力和末同休分看，无木来生，知原离不足以承前。"
+        "key": "14/3/未",
+        "articleSha256": "de216bc2cfed89beaca1b3f026f0a6ee55ecb016cbcfac6a0aadd6386d8aff10",
+        "finding": "未从整场无专日先说，原离休，四相金所需均出原离，无生，程说专富为害。"
       },
       {
-        "key": "14/2/申",
-        "articleSha256": "e77aad357fc62e20d0bfa7561c31bad13a28eb07edb9d1259e2a2880e3a574b9",
-        "finding": "申明辨王注任重不危归载，刚健受任归往，囚离所遇三旺金不轻，后得和薄。"
+        "key": "14/3/申",
+        "articleSha256": "94a834a900f6fdfbb08d800490670012af4d2947d086b12ee1e83bedb94899aa",
+        "finding": "申囚离制四旺金，每处都耗，孔疏引三五同功与小人不能胜位分别解释。"
       },
       {
-        "key": "14/2/酉",
-        "articleSha256": "fe7d90aec3967e8c62efc5028a6d94881d590b565945d7602a43c50f6a4e58fd",
-        "finding": "酉末有薄和不能抵前费，三旺金仍从原火去制，不倒置为金来克火。"
+        "key": "14/3/酉",
+        "articleSha256": "17d16cb97f7705efaff40ba351029c1d3b5ba00b022976c65ab4f4e8d42b565a",
+        "finding": "酉从末卦入手，兑旺非来克火，处囚的原离继续制末兑，前中三旺金仍须分别算。"
       },
       {
-        "key": "14/2/戌",
-        "articleSha256": "980d39ccca91bd575f1bb2e63314bd1a40913cfbf956ee179d8df7d48ce897e7",
-        "finding": "戌分小象原句、伊川释所载不败及考卦，从三相金与末休火无生定过不了。"
+        "key": "14/3/戌",
+        "articleSha256": "18fdc583c00d03627c1240a04ca732d57edbd13125ec61a02ef8bcda993c4afd",
+        "finding": "戌讲弗克为不能胜任，初中末都是相金，戌为时令而卦内无土生金、无木火扶。"
       },
       {
-        "key": "14/2/亥",
-        "articleSha256": "bca57c0a0a31b01440a2efb9aa1c7d4d1cc5a5460dcdb99aa7c356dce316b915",
-        "finding": "亥前三休金本不旺而冬火过弱，程说丰有未极可往，冬水当令不等于坎来克离。"
+        "key": "14/3/亥",
+        "articleSha256": "8d9e29ae29b400bedf27fffcc334a3af7424c106b25fc1e5fc9c855be040e0b4",
+        "finding": "亥金休火死各有轻重，朱熹朝献与程以所有奉上具分，冬水旺非盘内另有水克。"
       },
       {
-        "key": "14/2/子",
-        "articleSha256": "063630a9cd353e0e2bc79f1612b5524d10ff26393f48c236db4255cfce5ca34a",
-        "finding": "子原火死而三金休，末火死仍少照应，王、孔、朱解承重后按同类俱衰无生。"
+        "key": "14/3/子",
+        "articleSha256": "3617524fb053b76090cd9b16c77fc88e7f66d28311937dbab1cdc87c3d47beef",
+        "finding": "子从末处仍见休兑回看原离的制，冬火本少气，全局无新生与相和，不另取日。"
       },
       {
-        "key": "14/2/丑",
-        "articleSha256": "f5c483eda94920877d2b2fd22089aeebb62662a01699a159f1017872a9032775",
-        "finding": "丑先分牛车承载与王注意的远行，接着按三相金所费与末同休薄和论考试。"
+        "key": "14/3/丑",
+        "articleSha256": "5f6ae2652c4bd312126d23a5d8a8423695c74b9c10b7ecd57077d612dbf2c127",
+        "finding": "丑原离休而四相金均要它制，程朱的公奉与朝献各释，小象害不评问考人。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-014.json"
@@ -1544,6 +1652,214 @@
           "固定提交原刊第13至24篇，逐篇核对简断、正文、专业及日期。",
           "静上离为体，初下乾、用互下乾、体互上兑皆受原离所克，变下离与原离比和。互为泽天夬，变为离为火。盘无木来生体，也无水直接克体。",
           "原五候保留春夏可过、秋冬及四季土难成。日期四篇参末和、八篇无单日。"
+        ]
+      }
+    },
+    {
+      "primaryId": 14,
+      "movingLine": 3,
+      "previousSourceSha256": "4c62d3eea28b79f6da3447da87bd5fea9c609e3b483d398d568ab4916b616647",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "14/3/寅",
+          "articleSha256": "e75ea6a5c7af0d37d48ef31089d80d5d6e61960ad24fc56b828390d83d838198",
+          "finding": "旧写考生第一步能掌握、起头有把握，改为春火制一处弱金省力、四处同归火而难合格。"
+        },
+        {
+          "key": "14/3/卯",
+          "articleSha256": "639f122e2d6ed5713dc3305c7dcccde152bcdbc13ce6903d49748b4bf0742fd8",
+          "finding": "旧短称原有主动，正文又说做得开与做不到头，改从朱取下体之上的公侯象和工夫全需火讲。"
+        },
+        {
+          "key": "14/3/辰",
+          "articleSha256": "780b6aa203f4de9b4689deee2d1dacbd2da75a0f226d0063acdced864b89afd7",
+          "finding": "旧把火金轻重变为事情比考生得时、肯担多少，改辰火休四金相，前中末各处离所费。"
+        },
+        {
+          "key": "14/3/巳",
+          "articleSha256": "cdbcefd49fdc7c34bc871f03a30e616d62554cb6724bf4980083e06fdb212476",
+          "finding": "旧说最有力在你、手里的本领够，改夏离旺但仍独自制四死金，与事党多两层不混。"
+        },
+        {
+          "key": "14/3/午",
+          "articleSha256": "e2ccc111d0cee418126a4dd4676792696b1e8a3127a11edeefd66854a77eb7b6",
+          "finding": "旧写你当时有力、有原本本领，改下乾变下兑仍同金、中途两处同时由原离制。"
+        },
+        {
+          "key": "14/3/未",
+          "articleSha256": "4c63e9063c44681a5490772d9a8be0d25b92c68b85f027aad306d7748c8cb92c",
+          "finding": "旧说所任金从未土得气、自己原有主动，厘清月令土旺非有卦生金，无木生火。"
+        },
+        {
+          "key": "14/3/申",
+          "articleSha256": "6f3931d30370743fb735a819d163160f83b14f108d5d1ac3bea9bdb3859d2779",
+          "finding": "旧设考生从前有余裕与现在的力不同，改先点秋旺金对弱火，后说明四处与全局无生。"
+        },
+        {
+          "key": "14/3/酉",
+          "articleSha256": "71c1aaecca6889639fdb33f612f7af691be0d8101a6dabc817a866cd6b0061c8",
+          "finding": "旧在段中写你能主动应对，末又三次无助，改由末弱火制旺兑带出前中旺金所费。"
+        },
+        {
+          "key": "14/3/戌",
+          "articleSha256": "4df88b40ea4c9968fa4b587f6ccf6ea71c08b09503914934e2f966f49d012947",
+          "finding": "旧说两互金在中途相继出现、事情仍在掌握，改泽天夬双金都属同一中段。"
+        },
+        {
+          "key": "14/3/亥",
+          "articleSha256": "b77d2d4c415f3d338fbad18650f486a114f1c556615f5dc441a3074f1cb25482",
+          "finding": "旧以人少力解释冬火弱，摘要还有账上之少，改冬令火已最弱、金虽退仍有四处去制。"
+        },
+        {
+          "key": "14/3/子",
+          "articleSha256": "3bebe5d7d116ebb8bf6582a2e5eddcb1046fcacc54e4aa482e71d84063352a63",
+          "finding": "旧将无相扶写成当事人求助不得，改最末仍是休兑，不增冬火所缺。"
+        },
+        {
+          "key": "14/3/丑",
+          "articleSha256": "7dd5ec291f36b504b39277756df0a3a044adde32c6ccca985139c25d103feca4",
+          "finding": "旧先断有可以掌握的本领、又说最省力的变化没有发生，改丑金有气、离休及末兑实象。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 3,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "5709efcb835ba9addaf2441d14ccdab45e370b1c",
+        "sourceSha256": "3fd21f4e6099d66c91f3611a015fc27b1f68c3789d1d2da1ee57b336a74b561f",
+        "articleReviews": [
+          {
+            "key": "14/3/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "e75ea6a5c7af0d37d48ef31089d80d5d6e61960ad24fc56b828390d83d838198",
+            "retain": "春离相，四金囚，制单金较轻，无卦扶原离。 原判过不了。",
+            "problem": "短断「起头确有把握」及正文「事情还在你能够掌握的范围之内」认定了把握和能力；末段反复说从头到尾靠自己。",
+            "revision": "先辨春离有相气和用侧四金同类的两层取法。",
+            "timingToPreserve": "前中末皆由体制金，无独立的生克应日。"
+          },
+          {
+            "key": "14/3/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "639f122e2d6ed5713dc3305c7dcccde152bcdbc13ce6903d49748b4bf0742fd8",
+            "retain": "春火有气，金囚，末下兑仍由原上离制。 原判过不了。",
+            "problem": "「你原有主动在手」「事情做得开，却做不到最后」把体克用写成当事人能做什么；「这里无需替考生评品行」像写给编辑的说明。",
+            "revision": "由九三所在的位置或末下兑入手，再讲全盘四金，直接说占断。",
+            "timingToPreserve": "金在所任一边前后相连，单一位置不能独断应日。"
+          },
+          {
+            "key": "14/3/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "780b6aa203f4de9b4689deee2d1dacbd2da75a0f226d0063acdced864b89afd7",
+            "retain": "辰月离休，四金相，原离须制有气的金。 原判过不了。",
+            "problem": "「轮到真要你承担时，事情比你更得时」比较人与事而非火与金；短断以「小人弗克」紧接「你仍能着手」，易让读者把人物相套。",
+            "revision": "王注通乎天子与孔疏不能胜位只解爻；另以休火制相金交代结果。",
+            "timingToPreserve": "土月金相火休，前中末同须体制，无专日可指。"
+          },
+          {
+            "key": "14/3/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "cdbcefd49fdc7c34bc871f03a30e616d62554cb6724bf4980083e06fdb212476",
+            "retain": "夏离旺，四金死，制各处金轻。 原判过不了。",
+            "problem": "「手里的本领能够做事」「最有力的一端原本在你这里」凭月气断实际水平，末段又连问两次有人接应否。",
+            "revision": "指出旺的是火；制四处死金虽轻，互变仍没有同火或木相扶，不添考试具体疏漏。",
+            "timingToPreserve": "夏火虽旺，前中末皆为体制金，各处同向，无单独应日。"
+          },
+          {
+            "key": "14/3/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "e2ccc111d0cee418126a4dd4676792696b1e8a3127a11edeefd66854a77eb7b6",
+            "retain": "午令火旺金死，全程均为体制金。 原判过不了。",
+            "problem": "「先把你当时有力说清楚」「起手的主动确实在你」写成考后回顾；「所遇到了最后换了样子」未说明变的是下乾。",
+            "revision": "依下乾变下兑而五行仍是金来讲，原体有月气与全局用党多同时成立。",
+            "timingToPreserve": "下卦由乾变兑仍属金，同一取断贯穿前后，无专日。"
+          },
+          {
+            "key": "14/3/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "4c63e9063c44681a5490772d9a8be0d25b92c68b85f027aad306d7748c8cb92c",
+            "retain": "未令离休四金相，开、中、末都需出力。 原判过不了。",
+            "problem": "「你原有的主动还在」「自己能用的气力却少了」断能力变化；「几处金都从未土得气」容易误读为卦内另有土来生金。",
+            "revision": "把金相限定为土月时令，两个互卦同时在中段。",
+            "timingToPreserve": "土月相金贯穿前中末，休火独任，无专日。"
+          },
+          {
+            "key": "14/3/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "6f3931d30370743fb735a819d163160f83b14f108d5d1ac3bea9bdb3859d2779",
+            "retain": "申旺金、囚火，原离制一处旺金也有耗。 原判过不了。",
+            "problem": "「自己原来的力量已弱」「所费比自己原来有余裕时重得多」虚设考生从前有余裕；假想后段得到帮衬又回到没人接。",
+            "revision": "可先说离火入囚，四金旺而无生火的木，避免将全盘之势写成个人生活史。",
+            "timingToPreserve": "秋金得时，所任偏重且前后同向，无独立日应。"
+          },
+          {
+            "key": "14/3/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "71c1aaecca6889639fdb33f612f7af691be0d8101a6dabc817a866cd6b0061c8",
+            "retain": "酉月四金旺，末下兑与初下乾同属金，均受囚离制。 原判过不了。",
+            "problem": "「本来就少力的你这里」「正可说明你能够主动应对」均越过卦象；「起头无助力，中间无助力，末后也没有」同意连说。",
+            "revision": "由变火泽睽的下兑切入，补本乾与互卦各自位置后一次合断。",
+            "timingToPreserve": "末兑与前中同属旺金，整体取断，无单独应日。"
+          },
+          {
+            "key": "14/3/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "4df88b40ea4c9968fa4b587f6ccf6ea71c08b09503914934e2f966f49d012947",
+            "retain": "戌令离休，初乾、互乾兑与末兑均相。 原判过不了。",
+            "problem": "「事情仍在自己手上」「你能用的力量从一开始便不宽裕」虚设处境；「中间的乾金与兑金相继出现」容易把同一互卦分成两个时段。",
+            "revision": "将上兑下乾写作同一中段，四金都相属时令。",
+            "timingToPreserve": "土令金相，离休而全程独任，不另指日。"
+          },
+          {
+            "key": "14/3/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "b77d2d4c415f3d338fbad18650f486a114f1c556615f5dc441a3074f1cb25482",
+            "retain": "冬离死四金休，制金比秋轻，原体也处最弱。 原判过不了。",
+            "problem": "题称「人也到了最少力的时候」，正文「自身弱到这个地步」把火弱说成人弱；短断「账上少的」借账本却无对应事项。",
+            "revision": "从死火与休金的相对轻重说明，冬月旺水不当作盘里有水来克离。",
+            "timingToPreserve": "冬火少力，金虽退而前中末仍须体制，无单独日应。"
+          },
+          {
+            "key": "14/3/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "3bebe5d7d116ebb8bf6582a2e5eddcb1046fcacc54e4aa482e71d84063352a63",
+            "retain": "子月火死、金休，单处所制虽较轻，通局无木火扶体。 原判过不了。",
+            "problem": "「你却不能从任何一处再得足够的力」「根本没有换成一处可以帮你接下先前所任的力量」把无卦相扶混成个人求助，句子也难读。",
+            "revision": "保留本用与变用皆金，全程施克者不变，区分火的月态与无生无和。",
+            "timingToPreserve": "冬离弱且无助，金在经过与结果处都仍归体制，不专指一日。"
+          },
+          {
+            "key": "14/3/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "7dd5ec291f36b504b39277756df0a3a044adde32c6ccca985139c25d103feca4",
+            "retain": "丑令火休金相，首末所制同金。 原判过不了。",
+            "problem": "「仅据自己有能力制金」「最省力的那种变化没有发生」把火克金和虚拟好转说成现实经历；标题「归处仍是原来那一边」无明指。",
+            "revision": "交代末是下兑，借实际初中末和当月气势落断，不给任何一处另立应日。",
+            "timingToPreserve": "丑月金相火休，各处同向，取全程之势，无独立日应。"
+          }
+        ],
+        "classicalNotes": [
+          "王注九三处下体之极、乘刚得位，与五同功，公用其位可通于天子之道；孔疏引《系辞》解释三五同功，另说小人德劣不能胜位，必致祸害。小象原文「小人害也」。",
+          "程传取九三为诸侯之象，公以所有奉上而不专为私。释象说诸侯守臣节可以屏翰王室，小人专其富强可为害，大有亦可为小人之害。",
+          "朱熹据《春秋传》读亨为享、训朝献，九三刚而得正，上有六五虚中下贤，具其德方应其占。勿并入王注训通，亦勿将小人所指引向考生品行。"
+        ],
+        "notes": [
+          "静上离为原体，初下乾为本用，互泽天夬上兑为体互、下乾为用互；下乾九三动成下兑，变火泽睽。四处金都受上离制，卦中无水直接克火，无木生火，也没有第二火与之比和。",
+          "五候均难，全十二篇无单独应日。春火相、夏火旺仍须保留，不把用党多的通局轻重误写成月令火衰。",
+          "十二篇专业栏共用「依审读规则第十四节」「R1b」等内部工作语，需换可读占据。旧底稿具体的四道题、连失分、超时等情节不能带入；已刊旧稿主要问题是不断预设考生的把握与本领。"
         ]
       }
     }
