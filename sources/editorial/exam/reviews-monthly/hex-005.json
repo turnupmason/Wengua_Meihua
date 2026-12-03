@@ -103,6 +103,26 @@
     {
       "path": "sources/original/meihua-volumes-1-3.txt",
       "scope": "553、688、792 行，体克用、有生解衰、无克体可成"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02需.txt",
+      "scope": "40–43 行，刚逼近险，泥在水外，需待可免"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "180–182 行，刚不中、敬慎量宜而进、相时而动"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "78 行，逼近陷险、过刚不中、能敬慎可免"
+    },
+    {
+      "path": "sources/editorial/exam/hex-005.json",
+      "scope": "九三能过、末兑金日及两种参看"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、792、798 行，用生体，无克体可成，变为终应"
     }
   ],
   "findings": [
@@ -304,6 +324,25 @@
         "5/2/丑"
       ],
       "finding": "水天需九二动下乾，原体上坎，初本用下乾、中用互下兑生原坎；体互上离由原坎克，变水火既济，下离也是原坎去克。春水休、乾兑囚薄生，制两相离费力；夏水囚、乾兑死微生，两旺离制之尤费工。两季按原断不增加火制金。秋水相、乾兑旺受囚离制仍可生，两离囚容易制；冬水旺、乾兑休有薄生，两死离易制。四土月体死、乾兑相受休火牵制，原坎仍得薄生并克中、末两休火，成而迟。整个盘没有克体的卦，十二篇均能过。申、酉日依三类原取：寅卯辰巳午未戌丑取用互下兑参中助，申酉取用互下兑参合格结果，亥子取本用下乾参合格结果。实际日期照考方。"
+    },
+    {
+      "id": "hex-005-line-3-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "5/3/寅",
+        "5/3/卯",
+        "5/3/辰",
+        "5/3/巳",
+        "5/3/午",
+        "5/3/未",
+        "5/3/申",
+        "5/3/酉",
+        "5/3/戌",
+        "5/3/亥",
+        "5/3/子",
+        "5/3/丑"
+      ],
+      "finding": "水天需九三动下乾，上坎为原体；本用下乾、用互下兑生原坎，体互上离由原坎克。变水泽节，末下兑亦生原坎。春水休，三金囚，各生薄，制相离费力；夏坎囚、三金死生微，中由原坎去制旺离而耗力；秋水相，三旺金受囚离制而生转薄，原坎制囚离较易；冬水旺，三休金生薄，死离容易制；四土月水死，三相金受休离牵制而生薄，弱水制休离费工。各候无直接克体、末用生体，定为能过。统一取末下兑申、酉日；秋冬四个月参合格结果，其他八个月只参末助。实际考试与成绩日期照考方。"
     }
   ],
   "lineReviews": [
@@ -333,7 +372,7 @@
       "movingLine": 3,
       "text": "需于泥，致寇至。",
       "image": "需于泥，灾在外也。自我致寇，敬慎不败也。",
-      "reading": "九三十二月题名、快读、正文与取期逐篇读回。上坎作原体，分别得本用下乾、用互兑、水泽节变用兑三处金生。体互离由原体水克，夏力量最难办，中段费力清楚注明。秋土令按原断计离火制三金，仍有生扶。各月取末兑的申酉日，秋冬参名成，春夏土令参末助。注疏释泥为已近险、自招困处而仍可敬慎，应用为临考试时核实改动的前提，不猜实际题量和扣分。",
+      "reading": "王弼说逼近险而恃刚欲进，故招来难处，仍可敬慎防备。孔颖达说泥仍居水外，已近而未陷，可以需待免败。程颐说九三刚不中、处乾健之上，若能敬慎，量宜而进，可无丧败。需而后进，重在相时而动。朱熹以去险愈近、过刚不中为戒，看得准、能且守待则可以免。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "xu-third-three-gold-supporting-water"
@@ -494,15 +533,15 @@
   ],
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-selected-articles",
-    "wholeArticlesRead": 24,
+    "wholeArticlesRead": 36,
     "editor": "/root/guan_second",
-    "sourceSha256": "d611cb7ff5e7bb1eb472187dd340d88b6f521f2efa98697bf3c4753e146f7a86",
+    "sourceSha256": "aee6b66cb9633ba7646c2244dd5b47be18b10dd186254a2ed90a8b1b00e3c9f7",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-005.json",
-    "scope": "水天需初九、九二共24篇回修后独立核读。其余爻的新版回修及独立核读待续。"
+    "scope": "水天需初九、九二、九三共36篇回修后独立核读。其余爻的新版回修及独立核读待续。"
   },
   "realWorldPredictionAccuracy": "not-validated",
-  "reviewedAt": "2026-12-02T23:51:40.711Z",
-  "sourceSha256": "d611cb7ff5e7bb1eb472187dd340d88b6f521f2efa98697bf3c4753e146f7a86",
+  "reviewedAt": "2026-12-03T00:04:04.452Z",
+  "sourceSha256": "aee6b66cb9633ba7646c2244dd5b47be18b10dd186254a2ed90a8b1b00e3c9f7",
   "checks": {
     "scope": "水天需已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
@@ -578,73 +617,142 @@
         }
       ],
       "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-005.json"
+    },
+    {
+      "scope": "水天需九二十二个月，较早稿复查及全文改写。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "d611cb7ff5e7bb1eb472187dd340d88b6f521f2efa98697bf3c4753e146f7a86",
+      "previousSourceSha256": "f2644b6f2f3c617a13e6e69b234d97c7a9c91c757916c94e406c0dc05b1494d8",
+      "articleReviews": [
+        {
+          "key": "5/2/寅",
+          "articleSha256": "6214333f7d86d9545a25ae51f6e369582e762e76fc5fa55ace9a6a6a4d4d05d5",
+          "finding": "休坎薄受囚乾囚兑两生，中上离末下离相，水先后去克，成迟。按孔疏小责让解释，申酉日参中助。"
+        },
+        {
+          "key": "5/2/卯",
+          "articleSha256": "cf6431435f51a36e43bcd7f4175116a1b6a94660c402557232776aaa4bd91621",
+          "finding": "王注近不逼难、远不后时、且待其会，爻保终吉。休坎制相火两处，经耗力仍可成。撤图解与前后引证。"
+        },
+        {
+          "key": "5/2/辰",
+          "articleSha256": "c1bc4843fe5b3d1589e0d6a1dceba1a54ca1c99f4141dc11cab236fcf00915b4",
+          "finding": "死坎先中受相乾、相兑薄助，受休上离制金；水制两休火费力。朱熹近险较浅、刚中能需，金日只参中助。"
+        },
+        {
+          "key": "5/2/巳",
+          "articleSha256": "806ded19beae2e66db913f988f77e3eec90580f98a2d5c796d42bf84dd02fa44",
+          "finding": "囚水受死金微生，两次制当旺离火都慢。气衰略解，末还是体克用。撤指定连续题和扣分，按用互取金日。"
+        },
+        {
+          "key": "5/2/午",
+          "articleSha256": "397d53124e142fb5815bbac40a5eb9491049e6778b0f11495b03859ea0952742",
+          "finding": "微生与原坎制旺火的所费分开，解释成得慢的缘故。王注守中待时，不把小有言当失分。末用下离仍被水制。"
+        },
+        {
+          "key": "5/2/未",
+          "articleSha256": "098ccc3f5ef6a65f937dc1650b92241043c24476ace2e8089f967905a10a520f",
+          "finding": "未土死坎虽得两相金薄生，中与末均要亲制休离；过程费工仍成。程颐宽绰居中，金日按中兑，不指成绩。"
+        },
+        {
+          "key": "5/2/申",
+          "articleSha256": "e31cbea8cd1b1708afe6bffbdc42b612958424ff6fc15ecde04c9c7c377c923b",
+          "finding": "秋相坎与两旺金的生扶皆可用，金受囚离制而减；中末囚离易制，较从容。结果日候从下兑，不虚设漏读。"
+        },
+        {
+          "key": "5/2/酉",
+          "articleSha256": "bccbaef514db7c2d1a7b376977f32f83381e94549d527bad493bc87ae78108e5",
+          "finding": "中兑旺金受囚火牵制后仍助原坎，末处水能制囚火，故定能过。宽衍仍余地，无分差或特定作答制度。"
+        },
+        {
+          "key": "5/2/戌",
+          "articleSha256": "764cc5677438d4ef25751c2badfe6f0c1b3df6ecfb2bf3762ad4c61c345731f1",
+          "finding": "分开相乾、相兑薄生和同一个死地坎制中末休火，原水有力慢慢办成。取用互中助，删旧练习中限度条件。"
+        },
+        {
+          "key": "5/2/亥",
+          "articleSha256": "94aeb65424a5d1a94b30d3448fb00c2dc715074df970cdaa1daa6ec11a503264",
+          "finding": "旺水有自己的力量，休乾与休兑薄生，原坎去制两死离。取本用下乾的申酉日参合格结果，朱熹小害与能需分开。"
+        },
+        {
+          "key": "5/2/子",
+          "articleSha256": "2bc25be71b72dc32297e03a72285b910a31d9ce6b79d7227dcadad6aa7a97d65",
+          "finding": "子令旺坎，中末两处离死而易制。有微生，无克体；从本用金气参结果，删复述和虚设考生已经准备的前提。"
+        },
+        {
+          "key": "5/2/丑",
+          "articleSha256": "9cdebf55ba620e230bb806337169629c74cbc9bd6ea3a1de6563217ed5f2b6dc",
+          "finding": "弱坎受相乾相兑薄生，中末两休火都由体克，成迟。程颐九二刚阳居柔得中，六爻中此篇取中兑金日参助。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-005.json"
     }
   ],
   "revisionReadback": {
-    "scope": "水天需九二十二个月，较早稿复查及全文改写。",
+    "scope": "水天需九三十二个月，较早稿复查及全文改写。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "d611cb7ff5e7bb1eb472187dd340d88b6f521f2efa98697bf3c4753e146f7a86",
-    "previousSourceSha256": "f2644b6f2f3c617a13e6e69b234d97c7a9c91c757916c94e406c0dc05b1494d8",
+    "sourceSha256": "aee6b66cb9633ba7646c2244dd5b47be18b10dd186254a2ed90a8b1b00e3c9f7",
+    "previousSourceSha256": "d611cb7ff5e7bb1eb472187dd340d88b6f521f2efa98697bf3c4753e146f7a86",
     "articleReviews": [
       {
-        "key": "5/2/寅",
-        "articleSha256": "6214333f7d86d9545a25ae51f6e369582e762e76fc5fa55ace9a6a6a4d4d05d5",
-        "finding": "休坎薄受囚乾囚兑两生，中上离末下离相，水先后去克，成迟。按孔疏小责让解释，申酉日参中助。"
+        "key": "5/3/寅",
+        "articleSha256": "b45c155f085680fd3755f28e484e551445b6ada35d5a8e2004abd54137780a78",
+        "finding": "休坎制相上离要自家用力，初乾、互兑、末兑三囚金薄生，末兑金日参尾助。王注近险有待，清去两题比较。"
       },
       {
-        "key": "5/2/卯",
-        "articleSha256": "cf6431435f51a36e43bcd7f4175116a1b6a94660c402557232776aaa4bd91621",
-        "finding": "王注近不逼难、远不后时、且待其会，爻保终吉。休坎制相火两处，经耗力仍可成。撤图解与前后引证。"
+        "key": "5/3/卯",
+        "articleSha256": "4b2a488422868fd91e50bc1fbb8f8f68a12148e9f728a889003e2807f1e1b0c3",
+        "finding": "孔疏辨泥在水外，仍可敬慎待时。三囚金生扶各有阶段，休坎克相离中段费力，末变兑生体作成而迟。"
       },
       {
-        "key": "5/2/辰",
-        "articleSha256": "c1bc4843fe5b3d1589e0d6a1dceba1a54ca1c99f4141dc11cab236fcf00915b4",
-        "finding": "死坎先中受相乾、相兑薄助，受休上离制金；水制两休火费力。朱熹近险较浅、刚中能需，金日只参中助。"
+        "key": "5/3/辰",
+        "articleSha256": "8e73a2eb5d36cddcadbbf8d68cf1b1aeea11c1f3f4c571bba4c0dcf3157b75cd",
+        "finding": "死地原坎受三相金薄生，离制金须减看，仍由原坎去克休离。程颐相时量宜后可进，变兑日看末助。"
       },
       {
-        "key": "5/2/巳",
-        "articleSha256": "806ded19beae2e66db913f988f77e3eec90580f98a2d5c796d42bf84dd02fa44",
-        "finding": "囚水受死金微生，两次制当旺离火都慢。气衰略解，末还是体克用。撤指定连续题和扣分，按用互取金日。"
+        "key": "5/3/巳",
+        "articleSha256": "2a8b52ae852b883f517d83bc40e24b43cbc933855cceda13474037201b1e2b36",
+        "finding": "三处死金微生，囚水制旺离最费心力；变用下兑生体应末。依孔疏近险未入水、可以谨慎待时。金日只参尾助。"
       },
       {
-        "key": "5/2/午",
-        "articleSha256": "397d53124e142fb5815bbac40a5eb9491049e6778b0f11495b03859ea0952742",
-        "finding": "微生与原坎制旺火的所费分开，解释成得慢的缘故。王注守中待时，不把小有言当失分。末用下离仍被水制。"
+        "key": "5/3/午",
+        "articleSha256": "f258b715519613428f1e011428016952e98ebc407343c831a3bea1049b196c6e",
+        "finding": "午令火旺、水囚，两者施受仍是水制火，盘无卦直接克水。王弼说犹可需而未陷，末下兑微生能过。"
       },
       {
-        "key": "5/2/未",
-        "articleSha256": "098ccc3f5ef6a65f937dc1650b92241043c24476ace2e8089f967905a10a520f",
-        "finding": "未土死坎虽得两相金薄生，中与末均要亲制休离；过程费工仍成。程颐宽绰居中，金日按中兑，不指成绩。"
+        "key": "5/3/未",
+        "articleSha256": "deb519bfe8aabcaeceb78b272052d92a88cdbfd353bfe1ace4c4fb4e162e1447",
+        "finding": "未土死坎制休离仍费力，三处相金受离制生薄，最后还有下兑。程颐敬慎量宜而进，未虚设应考题面。"
       },
       {
-        "key": "5/2/申",
-        "articleSha256": "e31cbea8cd1b1708afe6bffbdc42b612958424ff6fc15ecde04c9c7c377c923b",
-        "finding": "秋相坎与两旺金的生扶皆可用，金受囚离制而减；中末囚离易制，较从容。结果日候从下兑，不虚设漏读。"
+        "key": "5/3/申",
+        "articleSha256": "a1030ce54de8d26ba85326869271bd3a4f85ec0543fe19b81b4a11f40efc253b",
+        "finding": "申令金旺受囚火制而减生，原坎相可制休弱之火，末旺兑来生。金日照末兑参结果，王注戒刚进近难。"
       },
       {
-        "key": "5/2/酉",
-        "articleSha256": "bccbaef514db7c2d1a7b376977f32f83381e94549d527bad493bc87ae78108e5",
-        "finding": "中兑旺金受囚火牵制后仍助原坎，末处水能制囚火，故定能过。宽衍仍余地，无分差或特定作答制度。"
+        "key": "5/3/酉",
+        "articleSha256": "e4cc0586c7310f7d03166d7d2c2d56562805e2efa231b0ab1760231886daaa5d",
+        "finding": "酉相坎得旺乾与两旺兑生，按囚离牵制减生，仍能轻制囚火。孔疏泥外未陷可待。末坎接到兑生。"
       },
       {
-        "key": "5/2/戌",
-        "articleSha256": "764cc5677438d4ef25751c2badfe6f0c1b3df6ecfb2bf3762ad4c61c345731f1",
-        "finding": "分开相乾、相兑薄生和同一个死地坎制中末休火，原水有力慢慢办成。取用互中助，删旧练习中限度条件。"
+        "key": "5/3/戌",
+        "articleSha256": "bf085392cb801a9c7ab1bde09a03451dd40a792dad83060e6685d85d8575c2de",
+        "finding": "戌死坎得三相金薄生，水中制休离费事，末变下兑接力。程颐察时而进，不从末助虚构一项考试要求。"
       },
       {
-        "key": "5/2/亥",
-        "articleSha256": "94aeb65424a5d1a94b30d3448fb00c2dc715074df970cdaa1daa6ec11a503264",
-        "finding": "旺水有自己的力量，休乾与休兑薄生，原坎去制两死离。取本用下乾的申酉日参合格结果，朱熹小害与能需分开。"
+        "key": "5/3/亥",
+        "articleSha256": "d6a6596d798cd2e1533dffc61717d3b81e634374d8d3587c20d1a886a7b4c95e",
+        "finding": "亥水旺，三休金生薄，体互离火死、易制，末后又获下兑生。末下兑参结果，王注仍可以敬慎防备。"
       },
       {
-        "key": "5/2/子",
-        "articleSha256": "2bc25be71b72dc32297e03a72285b910a31d9ce6b79d7227dcadad6aa7a97d65",
-        "finding": "子令旺坎，中末两处离死而易制。有微生，无克体；从本用金气参结果，删复述和虚设考生已经准备的前提。"
+        "key": "5/3/子",
+        "articleSha256": "e628c23fbb80d3642fefc73abfb32e4a7b81e9ce486381fdebd2372cde9cd039",
+        "finding": "子令自旺，原坎易制死上离，三休金各有微生。依程传须后进、得时可动，结局由兑生体看可合格。"
       },
       {
-        "key": "5/2/丑",
-        "articleSha256": "9cdebf55ba620e230bb806337169629c74cbc9bd6ea3a1de6563217ed5f2b6dc",
-        "finding": "弱坎受相乾相兑薄生，中末两休火都由体克，成迟。程颐九二刚阳居柔得中，六爻中此篇取中兑金日参助。"
+        "key": "5/3/丑",
+        "articleSha256": "cfeb72607eb2b7ff2b4a9d7e10bdf027408c78cf8424fff379d431b8d5889346",
+        "finding": "丑土旺使原水死，三相金受休离牵制仍给薄生，原体中劳而末生，靠此可成。孔疏待时敬慎作提醒。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-005.json"
@@ -1040,6 +1148,203 @@
             "problem": "“宜找一道题面较长、后来才发现前提的练习”假定题长及漏读，又说后问限定了新对象；简断“宜看见完成所求需要的工夫”生硬。 五候专业说明共用“小扣分而终吉”，须撤具体扣分推测。",
             "revision": "改以原坎当前能承多少说明两处休离须自行制、成而迟。孔疏说沙近水与未逼皆有据，不能弥补成补限定词。",
             "timingToPreserve": "原判能过。support / use_mutual。申酉金日依用互下兑，只参中途所得之助。"
+          }
+        ]
+      }
+    },
+    {
+      "primaryId": 5,
+      "movingLine": 3,
+      "previousSourceSha256": "d611cb7ff5e7bb1eb472187dd340d88b6f521f2efa98697bf3c4753e146f7a86",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "5/3/寅",
+          "articleSha256": "9b0e004667962119cb53ffce4d41f60dfc7fbe7ac45d91078ac8e6917c61a29b",
+          "finding": "删后问新对象、两道不同答法验证和前件证明。三囚金薄生、相离由休坎去克，慢而能过。金日看末下兑薄助，九三的警意不编考生弄错题。"
+        },
+        {
+          "key": "5/3/卯",
+          "articleSha256": "cff40b34f6238512e8b95b1c92d78324117af9c89506baea8de2bc95d2aa69b1",
+          "finding": "删题面改一事实、旧解抄熟与修改步骤。寅卯格局相同仍独立解卦；相火原体制而费工，末兑可助。"
+        },
+        {
+          "key": "5/3/辰",
+          "articleSha256": "21fd82bff1b1786722d77b877b5fc7f15be30c1db392880796818c12bfbc86e1",
+          "finding": "删多必要条件同证、先收条件再推，以及报结尾範围。死坎制休离有实耗，三相金受离制，末兑薄生。"
+        },
+        {
+          "key": "5/3/巳",
+          "articleSha256": "1e41d382ae4d52f323ec5794493c16de27da8a99d4952bae596f65a9b65d1d83",
+          "finding": "删长推理、前后验结果与补条件；旧判‘中段受制’是原坎去制旺离而费力，枝节不能倒成火克水。"
+        },
+        {
+          "key": "5/3/午",
+          "articleSha256": "22535d8a4c4f109807a1a3409413270a710e87ccdd8df34d06a3ec8715f2c1ba",
+          "finding": "删前段已给范围、逐条列证，停笔旧题和漏项。囚坎制旺离费力，三死金薄生，金日只参尾助。"
+        },
+        {
+          "key": "5/3/未",
+          "articleSha256": "3e769dda9a79139c6f279a126bef2e1a1d8128433054dbf0d090f1b9f84c3237",
+          "finding": "删相连设问、用条件扩展情形和引旧话；金生受离克需减，弱坎仍能制休中离，变下兑来生，迟成。"
+        },
+        {
+          "key": "5/3/申",
+          "articleSha256": "2b8144592f1db187b9cb6f267e92e83300fff540bc27fcb6658fe72ef2a6cd98",
+          "finding": "删考题大半看懂、遗漏条件和回改受影响部分。旺金所生有折，囚火可制，结尾变兑金日依原参结果。"
+        },
+        {
+          "key": "5/3/酉",
+          "articleSha256": "5ac81de504af6fbb6066c44921e3bf6b561346ebda9313f996a282d858ec5477",
+          "finding": "删后问改对象、抄常用法、将题文的末段事实当末助。旺兑生与相坎自力要分，囚离受坎克。"
+        },
+        {
+          "key": "5/3/戌",
+          "articleSha256": "bffeceb8fdefc2e04192d36edd19a0feb7c5982d88d8a43aebf888d1f46eb8d1",
+          "finding": "删似熟后答偏、核新旧对象、条件如何证明。死坎制休离耗，初乾、中兑、变兑三相金受离制仍薄生。"
+        },
+        {
+          "key": "5/3/亥",
+          "articleSha256": "11ce4483b3400f3ab08a4f9dbb9e34f586473fe1e6091b86a171be407915e131",
+          "finding": "删从容旧答、最容易漏的末句、例外条件。旺坎易制死离，休金三助，末下兑金日参结果。"
+        },
+        {
+          "key": "5/3/子",
+          "articleSha256": "1447f89249c7a1f0b95e73fce763477b6c3bbbd8f7ae7470421e6aacc02e809b",
+          "finding": "删两处相似条件、旧结果能否接最后、先后限度。旺水有力，中体互离死，末下兑来生不是某项依据。"
+        },
+        {
+          "key": "5/3/丑",
+          "articleSha256": "842e8b2c65bb0a3129806106888ea03071455291ec3ed37173447db98741c609",
+          "finding": "删改方法、漏看一项、原句还可用及实际写法。死水受三相金助，火制金薄生，中途制休离费力，末有助终成。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 3,
+        "stage": "旧稿独立初读，待回修",
+        "reviewedCommit": "eade4f3c444fc4df950abafef2937ac5c5b8fef5",
+        "articleReviews": [
+          {
+            "key": "5/3/寅",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "9b0e004667962119cb53ffce4d41f60dfc7fbe7ac45d91078ac8e6917c61a29b",
+            "retain": "原上坎休，本下乾、用互下兑和末下兑皆囚，薄生先后相接；原水制中上相离费力，无克体，能过而迟。",
+            "problem": "“练习时宜找两道题意相近的题，将两个答案里共同用到的事实对在一起”规定了题型与练习方式，短断与日期亦假定后问需要前证。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "据王注近难欲进与尚能需待分说，保留孔疏泥犹在水外的解释。不要把敬慎解释为某种证明步骤。",
+            "timingToPreserve": "原判能过。support / changed_use。申酉日均依变用下兑。只参收尾得助。"
+          },
+          {
+            "key": "5/3/卯",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "cff40b34f6238512e8b95b1c92d78324117af9c89506baea8de2bc95d2aa69b1",
+            "retain": "原上坎休，本下乾、用互下兑和末下兑皆囚，薄生先后相接；原水制中上相离费力，无克体，能过而迟。",
+            "problem": "“宜用一份旧解抄熟却在新题上答偏的练习做比较”虚设过往抄解及失误。“利于临终”未交代是事情的收束，容易被读作人临终。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "分清互下兑与变下兑，后者才是此月取期的依据。爻辞的致寇是近险欲进之戒，不能落实成旧解套错。",
+            "timingToPreserve": "原判能过。support / changed_use。申酉日均依变用下兑。只参收尾得助。"
+          },
+          {
+            "key": "5/3/辰",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "21fd82bff1b1786722d77b877b5fc7f15be30c1db392880796818c12bfbc86e1",
+            "retain": "原坎死，初乾及中末两兑均相，三金受休离牵制而生力减；弱水制休离费力，无直接克体，成迟。",
+            "problem": "“中途只证出了一个必要条件”“要先收集条件、再独自作判断的练习”把卦断全写成形式推理。判断中“原断又计”当删。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "原水制休离虽费力但没有受到其他卦直接克制。王注、孔疏分别有欲进致寇和敬慎可免败之义，末兑参后助。",
+            "timingToPreserve": "原判能过。support / changed_use。申酉日均依变用下兑。只参收尾得助。"
+          },
+          {
+            "key": "5/3/巳",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "1e41d382ae4d52f323ec5794493c16de27da8a99d4952bae596f65a9b65d1d83",
+            "retain": "囚坎受死金三处微生，中上离旺，原坎去制旺离吃力；盘无直接克体，能过而迟。",
+            "problem": "“练习宜选一道长推理”“若那一步错在条件没写清”假定题型、失误和改题顺序。专业说明“离火旺，中段受制吃重”省略主语，可能读成火克水。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "写明囚水主动克旺离，吃力的是原水；末下兑给水微助。孔疏的迟疑需待仍有不败的条件。",
+            "timingToPreserve": "原判能过。support / changed_use。申酉日均依变用下兑。只参收尾得助。"
+          },
+          {
+            "key": "5/3/午",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "22535d8a4c4f109807a1a3409413270a710e87ccdd8df34d06a3ec8715f2c1ba",
+            "retain": "囚坎受死金三处微生，中上离旺，原坎去制旺离吃力；盘无直接克体，能过而迟。",
+            "problem": "“复习宜取一份中段几次停笔的练习”无据指定考试过程；最后两段轮流提醒验证前提，短断和日期栏仍设作答步骤。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "明确中段由囚水去制旺火，勿说原坎受制。可以依据程传相时而动讲敬慎，保留末兑日仅参微助。",
+            "timingToPreserve": "原判能过。support / changed_use。申酉日均依变用下兑。只参收尾得助。"
+          },
+          {
+            "key": "5/3/未",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "3e769dda9a79139c6f279a126bef2e1a1d8128433054dbf0d090f1b9f84c3237",
+            "retain": "原坎死，初乾及中末两兑均相，三金受休离牵制而生力减；弱水制休离费力，无直接克体，成迟。",
+            "problem": "“宜从一道相连的设问练习，将每步用到的事实压实”语序欠完整，也把考试限定为多个相连的设问。文中“源断也计”属编辑口吻。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "两处兑同名，分别在过程与收尾，受金生的是原坎；孔疏“灾在外”指尚未陷于险，不等于后题改了范围。",
+            "timingToPreserve": "原判能过。support / changed_use。申酉日均依变用下兑。只参收尾得助。"
+          },
+          {
+            "key": "5/3/申",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "2b8144592f1db187b9cb6f267e92e83300fff540bc27fcb6658fe72ef2a6cd98",
+            "retain": "上坎相，三旺金受囚离牵制，所生减而仍实；原水克弱离较易，成较从容。",
+            "problem": "短断“宜核确新要求”生硬；“题目大半能够理解”“拿一份后来查出遗漏条件的练习”把真实学力及既往遗漏先指定了。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "取末兑来生参合格结果，不作漏项或官方日期。王弼“以刚逼难，欲进其道”与敬慎防备的条件宜保留。",
+            "timingToPreserve": "原判能过。name-support / changed_use。申酉日均依变用下兑。只参合格结果可确认。"
+          },
+          {
+            "key": "5/3/酉",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "5ac81de504af6fbb6066c44921e3bf6b561346ebda9313f996a282d858ec5477",
+            "retain": "上坎相，三旺金受囚离牵制，所生减而仍实；原水克弱离较易，成较从容。",
+            "problem": "“特别是后问已明改了适用范围处”“一份前后条件有变化、原答案却照常套用的题”设定试题细节并预设旧答套错。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "三旺金受囚离牵制后仍生相坎，勿进而预设考生手顺。辩明敬慎不败的条件与合盘所得能过，各自立说。",
+            "timingToPreserve": "原判能过。name-support / changed_use。申酉日均依变用下兑。只参合格结果可确认。"
+          },
+          {
+            "key": "5/3/戌",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "bffeceb8fdefc2e04192d36edd19a0feb7c5982d88d8a43aebf888d1f46eb8d1",
+            "retain": "原坎死，初乾及中末两兑均相，三金受休离牵制而生力减；弱水制休离费力，无直接克体，成迟。",
+            "problem": "“宜取一题表面很熟却在中间容易答偏的练习”，末段首尾又反复写前后问题条件变化；“人与近险之进有关”语意不清。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "说明《象》“灾在外”与“自我致寇”各指什么。未入坎险仍可敬慎，不是说考试有已知错题可补。",
+            "timingToPreserve": "原判能过。support / changed_use。申酉日均依变用下兑。只参收尾得助。"
+          },
+          {
+            "key": "5/3/亥",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "11ce4483b3400f3ab08a4f9dbb9e34f586473fe1e6091b86a171be407915e131",
+            "retain": "原坎旺，初乾、中下兑、末下兑俱休，仍薄生。死离受旺坎克，制之较易，成较从容。",
+            "problem": "“宜拿一份本来作得从容的答复，挑出结尾最容易凭印象带过的那一句”无据预设旧作；题中例外、独自证明也是另设题情。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "旺坎本身有力、三处休金的扶助较薄，分清两层。末下兑金日参合格结果，不从旺水反推出答题速度。",
+            "timingToPreserve": "原判能过。name-support / changed_use。申酉日均依变用下兑。只参合格结果可确认。"
+          },
+          {
+            "key": "5/3/子",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "1447f89249c7a1f0b95e73fce763477b6c3bbbd8f7ae7470421e6aacc02e809b",
+            "retain": "原坎旺，初乾、中下兑、末下兑俱休，仍薄生。死离受旺坎克，制之较易，成较从容。",
+            "problem": "“可取一道两处条件写得很像的练习”“后问如果明言改变一个前提”把普遍判断变成了论证题；初末反复说将证据接到后问。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "原体旺，弱离由原坎制，变兑在末仍来生。孔疏的敬慎宜接欲进招寇来解释，避免指定现实考生已经有实据。",
+            "timingToPreserve": "原判能过。name-support / changed_use。申酉日均依变用下兑。只参合格结果可确认。"
+          },
+          {
+            "key": "5/3/丑",
+            "verdict": "退修",
+            "originalOutcome": "favourable",
+            "originalArticleSha256": "842e8b2c65bb0a3129806106888ea03071455291ec3ed37173447db98741c609",
+            "retain": "原坎死，初乾及中末两兑均相，三金受休离牵制而生力减；弱水制休离费力，无直接克体，成迟。",
+            "problem": "“可找一份在中途想改方法的练习”“后来困难只因漏看一项条件”编出改法、漏读及转入新解，并在末段重复催补条件。 五候专业说明的“凶由自招，落在做法上，结论不翻”混用爻义和编稿语，现实失误也不宜预设。",
+            "revision": "宜区分自己急进可能致险和谨慎可免败，熟悉的做法本身并非爻辞所指。保留三相金得生有折、末兑仍助。",
+            "timingToPreserve": "原判能过。support / changed_use。申酉日均依变用下兑。只参收尾得助。"
           }
         ]
       }
