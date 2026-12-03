@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 12,
+  "wholeArticlesRead": 24,
   "authorshipScope": {
-    "currentReadback": "初六十二个月的题名、简断、正文、专业说明与应期逐篇核读。"
+    "currentReadback": "初六、九二合计24篇。九二十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 12,
+    "wholeArticlesRead": 24,
     "editor": "/root/guan_second",
-    "sourceSha256": "7ec6eecc26694a96aa2973015bd49e2b0dd51209afc9e85272e20257c1849b00",
+    "sourceSha256": "4c54d0b05220eda341756f39e73f1e0a3e36bcaac3150cf230c0dbf831757aca",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-040.json",
-    "scope": "雷水解初六十二个月独立读回。"
+    "scope": "九二新增十二篇独立核读。原12篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -43,6 +43,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，离旁制兑而无土生，按气弱且不接层"
+    },
+    {
+      "path": "sources/editorial/exam/hex-040.json",
+      "scope": "九二原断及春冬消息、夏耗、秋助、四土无期"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04解.txt",
+      "scope": "40–43 行，九二刚中应五、隐伏、黄中矢直与得中"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "302、304、306 行，去邪媚而得中直"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "68 行，狐象未详及余三阴所释"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、796、798 行，成迟、受旁制与终应"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，只取末坤对两坎等各自一层关系"
     }
   ],
   "findings": [
@@ -64,6 +88,25 @@
         "40/1/丑"
       ],
       "finding": "分前中生、过程泄、末克，剔除具体试题、过程分、交卷及限解法的想象。春秋冬与四土同为亥子，所取之坎位置不同，夏火日只参中耗。"
+    },
+    {
+      "id": "hex-040-line-2-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "40/2/寅",
+        "40/2/卯",
+        "40/2/辰",
+        "40/2/巳",
+        "40/2/午",
+        "40/2/未",
+        "40/2/申",
+        "40/2/酉",
+        "40/2/戌",
+        "40/2/亥",
+        "40/2/子",
+        "40/2/丑"
+      ],
+      "finding": "末坤对两坎是旁克，末处由原震施制，不把弱助写成无生，也不借体克用回算中水无制。原题面、查成绩的具体媒介等删去。"
     }
   ],
   "lineReviews": [
@@ -72,6 +115,14 @@
       "text": "解初六「无咎」，小象「刚柔之际，义无咎也」。王弼以蹇难始解刚柔始散释无咎，孔疏补柔弱居无位，时已解则刚不陵柔。程颐释初柔居刚且应阳四、刚柔得宜，解初宜静；《本义》取难已解、柔处下有正应。",
       "image": "雷水解初六动下坎，上震静为原体。初下与互上两坎各生震，中下离由震生而耗。变雷泽归妹，末下兑克震，受中下离旁制且无土生。两坎各能对离施制，兑能生坎，均各看一层，不能从水克火回算离已失制金作用。",
       "reading": "春震旺，两休坎薄生，相火中耗，囚兑受制轻克。夏震休，两囚坎薄生，旺离中耗重，死兑受制轻克。秋震死，两相坎实生，囚离轻耗，旺兑受制按气弱但仍克。冬震相，两旺坎实生，死离轻耗，休兑受制后仍有轻克。四土震囚，两死坎薄生，休离中耗轻，相兑受制减克。原判统一过不了。春秋冬本用下坎取亥子只参初助，夏用互下离取巳午只参中耗，四土体互上坎取亥子只参中助。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 2,
+      "text": "解九二「田获三狐，得黄矢，贞吉」，小象「得中道也」。王注刚中应五，居险知险能获隐伏，黄中矢直。孔疏以三为成数，九二虽位不当而得中。程以田去害、狐取邪媚，由去邪得中直。朱明言取三狐之象未详，记四阴除六五馀三的说法，大意能守中直则贞吉。",
+      "image": "雷水解九二动下坎，静上震为原体。初下坎与体互上坎皆来生震，用互下离由震施生，原体中耗。变雷地豫，末下坤由原震去克，另旁制两坎且无金生水。两坎制离、离生末坤各是一层，不回算冲销。无直接朝原体施克的卦。",
+      "reading": "春旺震、两休坎受制薄生、中下相离有耗、末死坤可轻制；夏休震、两囚坎受制薄生、中旺离耗重、末相坤制之较费力；秋死震、两相坎受制薄生、中囚离耗轻、末制休坤慢；冬相震、两旺坎受制仍生、中死离耗轻、末制囚坤收尾稍迟；四土囚震、两死水受制薄生、休离中耗轻、末制旺坤费力。五候能过。春冬体互坎亥子得知合格，夏互离巳午参中耗，秋体互坎亥子参中助，四土无应日。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -96,10 +147,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写与全文核读，处理退修后对照终稿。"
+    },
+    {
+      "movingLine": 2,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T14:11:33.151Z",
-  "sourceSha256": "7ec6eecc26694a96aa2973015bd49e2b0dd51209afc9e85272e20257c1849b00",
+  "reviewedAt": "2026-12-03T14:30:31.563Z",
+  "sourceSha256": "4c54d0b05220eda341756f39e73f1e0a3e36bcaac3150cf230c0dbf831757aca",
   "articleReviews": [
     {
       "key": "40/1/寅",
@@ -160,18 +231,78 @@
       "key": "40/1/丑",
       "articleSha256": "8c39e0d17b5ba2cfdf8f7eb9a11aa70dd22e9c804ee3a6ecff5b842a83dd5c5c",
       "finding": "丑原震囚、两死坎薄生，中休火耗轻，终兑有制仍来克，期只中助。"
+    },
+    {
+      "key": "40/2/寅",
+      "articleSha256": "11c381e56150b8641f8eb155eb04fc29c076b5b63f0b5636bc55d32c60ce3e4f",
+      "finding": "寅王孔中直及成数分开，原震旺制死坤较轻，坎受土制薄，水日参获合格消息。"
+    },
+    {
+      "key": "40/2/卯",
+      "articleSha256": "35f93113628ac3e39243775311e2a4e376c73bb3a22fa2d79460253ccf743e54",
+      "finding": "卯程以狐邪媚和中直相连，春中离相耗，旺木制弱土，取互坎生体日。"
+    },
+    {
+      "key": "40/2/辰",
+      "articleSha256": "cafa3e7f41d69d22a8ed5d48291f672004881910cb44d84e86756aeab0dc96cf",
+      "finding": "辰囚木制旺坤虽费力仍成，水薄休火耗轻，无固定应期，朱明言狐象未详。"
+    },
+    {
+      "key": "40/2/巳",
+      "articleSha256": "60af13ec4b344dccd809e55ba5879bb54415c25144760f9596ec05be97f77ddb",
+      "finding": "巳火日只参中耗，休木生旺离耗大，末制相坤仍可成，程说去害之义有本。"
+    },
+    {
+      "key": "40/2/午",
+      "articleSha256": "53d3e8149ffd11b69720c5ddf1ca56c5b15e0411936bf4a8978f90b42ea19d1a",
+      "finding": "午按孔疏九二刚中而位未当取吉，互下旺火耗重，巳午不参成绩。"
+    },
+    {
+      "key": "40/2/未",
+      "articleSha256": "13b7449f2907944fea2f184fec79495a93456c6a7ffbd29c46b7938123d257d2",
+      "finding": "未四土刻画木囚末坤旺，受制两死坎仍薄生，取成迟、不另取日期。"
+    },
+    {
+      "key": "40/2/申",
+      "articleSha256": "1aee62634a77bcae723a71c66427728dca100ec0871c6c6fcf3f792c9e06bd47",
+      "finding": "申原震死而两相水受坤制后薄助，终制休坤迟，亥子只参中水所给。"
+    },
+    {
+      "key": "40/2/酉",
+      "articleSha256": "51421e35622f28c186301480e8d98ccf00b0c343accdcd3bcb8348257834ffdd",
+      "finding": "酉先引爻辞和象辞，核孔九二处中不当位，秋相水变薄、末制休坤，取中助。"
+    },
+    {
+      "key": "40/2/戌",
+      "articleSha256": "2cfa7caa9f0118e832912504bb0fa736c64288b8085a58db8b51cbb64618e23c",
+      "finding": "戌末坤旺是重处，过程休火轻耗，原体无直接受克，原取期为空。"
+    },
+    {
+      "key": "40/2/亥",
+      "articleSha256": "2261fc65d15363fcaf53b2968e53609958e7d9526f97789763512b022dcb0c28",
+      "finding": "亥两旺水受坤制仍生，相震能制囚坤，冬离轻耗，互坎日期参获消息。"
+    },
+    {
+      "key": "40/2/子",
+      "articleSha256": "dabc1527657a769fca891caa8721f521445bc5d2260cdb0948be19dae849f6fd",
+      "finding": "子程释中直、孔释处中有别，初中水受制仍实见来生，末相震制囚土。"
+    },
+    {
+      "key": "40/2/丑",
+      "articleSha256": "5fd36c85a7b37c6920ce0e709eb803952e38bbe866a634bf6ff44011f4ab4bc2",
+      "finding": "丑末囚木制旺坤为慢成，王孔解释居险能获隐伏，无另取日。"
     }
   ],
   "checks": {
-    "scope": "雷水解初六十二个月",
-    "chartComparisons": 324,
+    "scope": "雷水解已发布24篇",
+    "chartComparisons": 648,
     "chartMismatches": 0,
-    "dateCases": 24,
+    "dateCases": 48,
     "bodyHanRange": [
       451,
       506
     ],
-    "scenarioScanArticles": 12,
+    "scenarioScanArticles": 24,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
