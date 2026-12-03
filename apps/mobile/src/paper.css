@@ -336,7 +336,16 @@ body.paper .cast-facts em { align-self: flex-end; font: 13px var(--sans); font-s
 /* 夜间模式 by hand (the rest is paper-night.generated.css): a seal keeps its pale letters. */
 body.paper.night .home-hero-seal,
 body.paper.night .paper-mast-seal,
-body.paper.night .jian-stamp { color: #f3eee4; }
+/* 卦笺页脚的落款（2026-12-03 用户）：Wengua Labs 标志加小字，不用红色「问卦」印。 */
+.jian-foot { padding-right: 84px; }
+.jian-stamp, body.paper .jian-stamp, body.paper.night .jian-stamp {
+  top: 16px; width: auto; height: auto; display: grid; justify-items: center; gap: 6px; padding: 0;
+  background: none; box-shadow: none; border-radius: 0; writing-mode: horizontal-tb; transform: none;
+  color: #202724; animation: fadeIn 0.6s ease 0.4s both;
+}
+.jian-stamp svg { width: 26px; height: 29px; }
+.jian-stamp small { font: 600 9px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; color: currentColor; opacity: 0.7; }
+body.paper.night .jian-stamp { color: #c6b18b; }
 body.paper.night .home-hero::after { color: rgba(198, 177, 139, 0.08); }
 
 /* ---------- The opening screen, in a Chinese manner (2026-11-15) ----------

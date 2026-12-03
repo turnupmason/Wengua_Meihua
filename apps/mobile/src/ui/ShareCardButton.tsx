@@ -79,6 +79,7 @@ export function ShareCardButton({ reading, judgment: j, field, castTime, t, clas
                 </header>
                 <img className="share-image" src={preview.url} alt={t.sharePreviewAlt} />
                 <p className="share-hint">{t.shareHoldHint}</p>
+                {note && <p className="share-hint share-error" role="status">{note}</p>}
                 <div className="share-actions">
                   {canShareImage(preview.blob, preview.name) && (
                     <button
@@ -96,10 +97,11 @@ export function ShareCardButton({ reading, judgment: j, field, castTime, t, clas
                   <button
                     type="button"
                     className="share-save"
-                    onClick={() => {
-                      saveImage(preview.blob, preview.name);
-                      setNote(t.shareSaved);
-                      setPreview(null);
+                    onClick={async () => {
+                      const r = await saveImage(preview.blob, preview.name);
+                      // Said only when it is true: in the app, once 照片 has it.
+                      setNote(r === 'photos' ? t.shareSavedPhotos : r === 'downloaded' ? t.shareSaved : r === 'denied' ? t.shareSaveDenied : t.shareSaveFailed);
+                      if (r === 'photos' || r === 'downloaded') setPreview(null);
                     }}
                   >
                     {t.shareSaveImage}

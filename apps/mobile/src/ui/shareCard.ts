@@ -6,6 +6,7 @@
  * own fonts. It is shown first (the preview in ReadingView), then shared through the system sheet or
  * saved as a PNG; the field asked about (事业工作 · 能否转正) is on it, never the visitor’s own words.
  */
+import { Capacitor } from '@capacitor/core';
 
 export interface CardStage {
   caption: string;
@@ -74,6 +75,25 @@ function wrap(ctx: CanvasRenderingContext2D, raw: string, width: number, max: nu
     lines[lines.length - 1] = last.replace(/[，。；、]$/, '') + '…';
   }
   return lines;
+}
+
+const BRAND_INK = '#202724'; // 玄墨绿, brand/README.md
+const BRAND_LINE = '问卦 · Wengua Labs';
+const SITE = 'wengualabs.com';
+
+/**
+ * The Wengua Labs mark (brand/README.md, ui/BrandMark): 「问」 as 门 around 兑 ☱, on its 60 × 66 grid,
+ * centred on cx with its top at y and the given height.
+ */
+export function drawMark(ctx: CanvasRenderingContext2D, cx: number, y: number, height: number, color: string) {
+  const k = height / 66;
+  const x0 = cx - 30 * k;
+  const RECTS = [
+    [0, 0, 7, 66], [0, 0, 13, 7], [19, 0, 41, 7], [53, 0, 7, 66],
+    [15, 20, 12, 6], [33, 20, 12, 6], [15, 33, 30, 6], [15, 46, 30, 6],
+  ];
+  ctx.fillStyle = color;
+  for (const [x, yy, w, h] of RECTS) ctx.fillRect(x0 + x * k, y + yy * k, w * k, h * k);
 }
 
 function drawHexagram(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, stage: CardStage) {
@@ -179,24 +199,25 @@ export async function drawCard(c: CardContent): Promise<Blob> {
   y += 22;
   ctx.fillStyle = MO2;
   ctx.font = font(BODY, 38);
-  for (const l of wrap(ctx, c.short, W - 260, 4)) {
+  // As many lines as fit above the brand at the foot (at most four).
+  const room = Math.max(1, Math.min(4, Math.floor((H - 330 - y) / 60)));
+  for (const l of wrap(ctx, c.short, W - 260, room)) {
     y += 60;
     ctx.fillText(l, W / 2, y);
   }
 
-  // The cinnabar seal 「问卦」 (read top to bottom) and the foot line.
-  ctx.fillStyle = CINNABAR;
-  ctx.fillRect(W / 2 - 36, H - 244, 72, 100);
-  ctx.strokeStyle = 'rgba(248, 236, 216, 0.6)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(W / 2 - 31, H - 239, 62, 90);
-  ctx.fillStyle = '#f8ecd8';
-  ctx.font = font(HEAD, 36);
-  ctx.fillText('问', W / 2, H - 202);
-  ctx.fillText('卦', W / 2, H - 160);
+  // The foot (2026-12-03, the user: whoever receives the picture should see whose it is): the Wengua Labs
+  // mark, 问卦 · Wengua Labs, what the reading is, and where to find it.
+  drawMark(ctx, W / 2, H - 300, 76, BRAND_INK);
+  ctx.fillStyle = BRAND_INK;
+  ctx.font = font(HEAD, 32);
+  ctx.fillText(BRAND_LINE, W / 2, H - 176);
   ctx.fillStyle = SHIQING;
-  ctx.font = font(BODY, 26);
-  ctx.fillText(c.foot, W / 2, H - 104);
+  ctx.font = font(BODY, 25);
+  ctx.fillText(c.foot, W / 2, H - 132);
+  ctx.fillStyle = TONG;
+  ctx.font = font(BODY, 25);
+  ctx.fillText(SITE, W / 2, H - 96);
 
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not draw the card'))), 'image/png'));
 }
@@ -221,8 +242,35 @@ export async function shareImage(blob: Blob, name: string): Promise<'shared' | '
   }
 }
 
-/** Saves the card as a PNG (a download in the browser). */
-export function saveImage(blob: Blob, name: string) {
+/**
+ * Saves the card. In the iPhone app straight into 照片 (Photos), through @capacitor-community/media; a
+ * download link does nothing there, which once showed 「已保存」 with nothing saved (2026-12-03, the
+ * user's report). In the browser, a download.
+ */
+export async function saveImage(blob: Blob, name: string): Promise<'photos' | 'downloaded' | 'denied' | 'failed'> {
+  if (Capacitor.isNativePlatform()) {
+    try {
+      const { Media } = await import('@capacitor-community/media');
+      await Media.savePhoto({ path: await dataUrl(blob), fileName: name.replace(/\.png$/, '') });
+      return 'photos';
+    } catch (e) {
+      return /denied|permission|authoriz/i.test(String((e as Error)?.message ?? e)) ? 'denied' : 'failed';
+    }
+  }
+  download(blob, name);
+  return 'downloaded';
+}
+
+function dataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result));
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+}
+
+function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

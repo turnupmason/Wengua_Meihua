@@ -19,6 +19,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { canRemind } from '../domain/reminders';
 import { ShareCardButton } from './ShareCardButton';
+import { BrandMark } from './BrandMark';
 import type { SynthStage } from './Verdict';
 import type { Reading } from '../knowledge/knowledge';
 import type { Strings } from '../domain/i18n';
@@ -314,7 +315,11 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
               {t.jianWhy}
             </button>
           )}
-          <span className="jian-stamp" aria-hidden="true">问卦</span>
+          {/* Whose 卦笺 this is (2026-12-03, the user): the Wengua Labs mark, not a red 问卦 seal. */}
+          <span className="jian-stamp" aria-hidden="true">
+            <BrandMark />
+            <small>Wengua Labs</small>
+          </span>
         </footer>
       </article>
 
