@@ -2,16 +2,18 @@
   "schemaVersion": "1.0.0",
   "item": "exam",
   "questionId": "career.exams.exam",
-  "batch": "exam-monthly-song-line1-old-copy-rewrite-20261202",
+  "batch": "exam-monthly-preview-2316-20261202",
   "publicationDate": "2026-12-02",
   "publicationTimeZone": "America/New_York",
   "scope": "copy-preview-only",
-  "uploadedArticles": 2304,
-  "newArticlesSincePrevious": 0,
-  "newHexagrams": [],
+  "uploadedArticles": 2316,
+  "newArticlesSincePrevious": 12,
+  "newHexagrams": [
+    33
+  ],
   "fullTarget": 4608,
-  "remainingArticles": 2304,
-  "authorWholeArticleReadback": 2304,
+  "remainingArticles": 2292,
+  "authorWholeArticleReadback": 2316,
   "hexagrams": [
     {
       "primaryId": 1,
@@ -490,6 +492,22 @@
         "favourable": 12,
         "difficult": 60
       }
+    },
+    {
+      "primaryId": 33,
+      "name": "天山遁",
+      "articles": 12,
+      "fullArticleReadback": 12,
+      "sourcePath": "sources/editorial/exam/monthly/hex-033.json",
+      "sourceSha256": "cf113325edaa33a1440426bb403a9522a1e868f88a9828d1c3443d85c4d8395c",
+      "receiptPath": "sources/editorial/exam/reviews-monthly/hex-033.json",
+      "secondReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-033.json",
+      "independentFullArticleReadback": 12,
+      "readingPath": "docs/exam/monthly-preview/hex-033.md",
+      "outcomes": {
+        "favourable": 0,
+        "difficult": 12
+      }
     }
   ],
   "checks": {
@@ -504,16 +522,16 @@
       60,
       112
     ],
-    "independentChartComparisons": 62208,
+    "independentChartComparisons": 62532,
     "independentChartMismatches": 0,
-    "dateCases": 4608,
-    "judgmentCorrectionArticles": 1904,
+    "dateCases": 4632,
+    "judgmentCorrectionArticles": 1916,
     "machineReport": "docs/review/EXAM_MONTHLY_CHECKS.json"
   },
   "ruleFindingStatuses": {
     "open-priority": 75,
     "corrected-unsupported-scenes": 4,
-    "interpreted-with-limits": 148,
+    "interpreted-with-limits": 149,
     "open-interpretation": 29,
     "open": 1,
     "corrected-editorial-language": 37
@@ -1240,24 +1258,31 @@
   },
   "nextExpectedKey": {
     "primaryId": 33,
-    "movingLine": 1,
+    "movingLine": 2,
     "monthBranch": "寅"
   },
-  "partiallyPublishedHexagrams": [],
-  "independentWholeArticleReadback": 879,
-  "revisedArticlesSincePrevious": 12,
-  "recentRevisedKeys": [
-    "6/1/寅",
-    "6/1/卯",
-    "6/1/辰",
-    "6/1/巳",
-    "6/1/午",
-    "6/1/未",
-    "6/1/申",
-    "6/1/酉",
-    "6/1/戌",
-    "6/1/亥",
-    "6/1/子",
-    "6/1/丑"
-  ]
+  "partiallyPublishedHexagrams": [
+    {
+      "primaryId": 33,
+      "name": "天山遁",
+      "articles": 12,
+      "fullArticleReadback": 12,
+      "sourcePath": "sources/editorial/exam/monthly/hex-033.json",
+      "sourceSha256": "cf113325edaa33a1440426bb403a9522a1e868f88a9828d1c3443d85c4d8395c",
+      "receiptPath": "sources/editorial/exam/reviews-monthly/hex-033.json",
+      "secondReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-033.json",
+      "independentFullArticleReadback": 12,
+      "readingPath": "docs/exam/monthly-preview/hex-033.md",
+      "outcomes": {
+        "favourable": 0,
+        "difficult": 12
+      },
+      "completedMovingLines": [
+        1
+      ]
+    }
+  ],
+  "independentWholeArticleReadback": 891,
+  "revisedArticlesSincePrevious": 0,
+  "recentRevisedKeys": []
 }

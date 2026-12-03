@@ -1,6 +1,6 @@
-# 考试逐月长稿：2304 篇预览
+# 考试逐月长稿：2316 篇预览
 
-更新日期为 2026-12-02（America/New_York）。本批回修天水讼初六 12 篇。累计 2,304 篇，目标 4,608 篇，尚余 2,304 篇。新稿下一篇为天山遁初六寅月。
+更新日期为 2026-12-02（America/New_York）。天山遁初六新增 12 篇，累计 2,316 篇，目标 4,608 篇，尚余 2,292 篇。下一篇为天山遁六二寅月。
 
 | 卦 | 已上传篇数 | 正文 | 核读与规则审计 |
 |---|---:|---|---|
@@ -36,6 +36,7 @@
 | 离为火 | 72 | [打开全文](hex-030.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-030.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-030.json) |
 | 泽山咸 | 72 | [打开全文](hex-031.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-031.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-031.json) |
 | 雷风恒 | 72 | [打开全文](hex-032.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-032.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-032.json) |
+| 天山遁 · 初六 | 12 | [打开全文](hex-033.md) | [作者核读与规则审计](../../../sources/editorial/exam/reviews-monthly/hex-033.json) · [独立二读](../../../sources/editorial/exam/second-reviews-monthly/hex-033.json) |
 
 
 
@@ -43,6 +44,7 @@
 
 ## 本批阅读入口
 
+- [天山遁初六全文](hex-033.md)
 - [雷风恒六爻全文](hex-032.md)
 - [泽山咸六爻全文](hex-031.md)
 - [离为火六爻全文](hex-030.md)
@@ -55,7 +57,7 @@
 
 ## 检查与阅读状态
 
-2,304 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、水天需 72 篇、天水讼 12 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇、雷风恒 72 篇有逐篇独立 AI 二读。已发布文稿共 62,208 项独立排盘比较、4,608 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
+2,316 篇有作者全文核读记录。乾为天 72 篇、坤为地 72 篇、水雷屯 72 篇、山水蒙 72 篇、水天需 72 篇、天水讼 12 篇、天泽履 1 篇、地山谦 2 篇、山天大畜 72 篇、山雷颐 72 篇、泽风大过 72 篇、坎为水 72 篇、离为火 72 篇、泽山咸 72 篇、雷风恒 72 篇、天山遁 12 篇有逐篇独立 AI 二读。已发布文稿共 62,532 项独立排盘比较、4,632 组动态日期用例。正文、整段与去除引文后的长句查重均为零。
 
 [逐月核查方法](../../review/MONTHLY_AUDIT_METHOD.md) · [机器核查记录](../../review/EXAM_MONTHLY_CHECKS.json) · [交付清单](manifest.json)
 
