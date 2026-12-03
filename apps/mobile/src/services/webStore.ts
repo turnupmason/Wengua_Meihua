@@ -6,12 +6,14 @@
  *
  * 只在浏览器里启用。公开 key 是 RevenueCat 里 Stripe 应用的 strp_…（内置在 services/cloud.ts，可用
  * VITE_REVENUECAT_WEB_KEY 换成别的，Web Billing 的 rcb_… 也能用）。
- * Web Billing 里的商品 ID 要与 App Store 的相同（wengua.member.monthly 等，见 domain/membership PRODUCTS）。
+ * Stripe 导入的商品 ID 是 Stripe 自己的 prod_…，与 App Store 的不同，所以按 Offering 里的套餐认商品：
+ * default 的 $rc_monthly、$rc_annual 与自定义的 single、pack5 各放一个 App Store 商品和一个 Stripe 商品
+ * （PACKAGE_PRODUCT）。商品 ID 与 App Store 相同时（Web Billing 的 rcb_）也认。
  * iOS App 里不出现，App 内仍按 Apple 规定走 App 内购买。
  */
 import { ErrorCode, Purchases, type CustomerInfo, type Package } from '@revenuecat/purchases-js';
 import { CLOUD, supabase } from './cloud';
-import { MEMBER_ENTITLEMENT, PRODUCTS, type PlanId, type ProductId, type PurchaseProvider, type ServerState } from '../domain/membership';
+import { isYearly, MEMBER_ENTITLEMENT, PRODUCTS, type PlanId, type ProductId, type PurchaseProvider, type ServerState } from '../domain/membership';
 
 let rc: Purchases | null = null;
 
@@ -26,10 +28,18 @@ async function ready(): Promise<{ purchases: Purchases; email: string | null }> 
   return { purchases: rc, email: u.email ?? null };
 }
 
+/** Offering package → our product (the packages hold the App Store and the Stripe product side by side). */
+export const PACKAGE_PRODUCT: Record<string, ProductId> = {
+  $rc_monthly: 'wengua.member.monthly',
+  $rc_annual: 'wengua.member.yearly',
+  single: 'wengua.reading.single',
+  pack5: 'wengua.reading.pack5',
+};
+
 function subscriptionOf(info: CustomerInfo): { plan: PlanId; expiresAt: string | null } {
   const e = info.entitlements.active[MEMBER_ENTITLEMENT];
   if (!e) return { plan: 'free', expiresAt: null };
-  return { plan: e.productIdentifier === 'wengua.member.yearly' ? 'yearly' : 'monthly', expiresAt: e.expirationDate ? e.expirationDate.toISOString() : null };
+  return { plan: isYearly(e.productIdentifier, e.latestPurchaseDate, e.expirationDate) ? 'yearly' : 'monthly', expiresAt: e.expirationDate ? e.expirationDate.toISOString() : null };
 }
 
 async function state(): Promise<ServerState> {
@@ -42,12 +52,21 @@ async function state(): Promise<ServerState> {
 /** A package's product (Stripe apps and Web Billing name the field differently across SDK versions). */
 const productOf = (p: Package) => p.webBillingProduct ?? p.rcBillingProduct;
 
-/** Every package on sale, by product id. */
+/** Every package on sale, by our product id: the package's place in the offering, else its product's id. */
+export function byProduct(all: Package[]): Map<string, Package> {
+  const out = new Map<string, Package>();
+  for (const p of all) {
+    if (!productOf(p)) continue;
+    const id = PACKAGE_PRODUCT[p.identifier] ?? productOf(p).identifier;
+    if (!out.has(id)) out.set(id, p);
+  }
+  return out;
+}
+
 async function packages(purchases: Purchases): Promise<Map<string, Package>> {
   const offerings = await purchases.getOfferings();
-  const out = new Map<string, Package>();
-  for (const o of Object.values(offerings.all)) for (const p of o.availablePackages) if (productOf(p) && !out.has(productOf(p).identifier)) out.set(productOf(p).identifier, p);
-  return out;
+  const current = offerings.current ? [offerings.current] : [];
+  return byProduct([...current, ...Object.values(offerings.all)].flatMap((o) => o.availablePackages));
 }
 
 export const webStore: PurchaseProvider = {

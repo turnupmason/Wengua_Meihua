@@ -11,7 +11,7 @@
 import { Purchases, type CustomerInfo } from '@revenuecat/purchases-capacitor';
 import { CLOUD, supabase } from './cloud';
 import { ensureGuestAccount } from './accounts';
-import { MEMBER_ENTITLEMENT, PRODUCTS, type PlanId, type ProductId, type PurchaseProvider, type ServerState } from '../domain/membership';
+import { isYearly, MEMBER_ENTITLEMENT, PRODUCTS, type PlanId, type ProductId, type PurchaseProvider, type ServerState } from '../domain/membership';
 
 let configured: Promise<string> | null = null;
 
@@ -34,7 +34,7 @@ async function ready(): Promise<string> {
 function subscriptionOf(info: CustomerInfo): { plan: PlanId; expiresAt: string | null } {
   const e = info.entitlements.active[MEMBER_ENTITLEMENT];
   if (!e) return { plan: 'free', expiresAt: null };
-  return { plan: e.productIdentifier === 'wengua.member.yearly' ? 'yearly' : 'monthly', expiresAt: e.expirationDate ?? null };
+  return { plan: isYearly(e.productIdentifier, e.latestPurchaseDate, e.expirationDate) ? 'yearly' : 'monthly', expiresAt: e.expirationDate ?? null };
 }
 
 /** Credits and unlocks from the server, after it has counted any new purchase. */

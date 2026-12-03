@@ -38,6 +38,13 @@ export const PRODUCTS: Record<ProductId, Product> = {
 export const MEMBER_ENTITLEMENT = 'member';
 
 /**
+ * Whether the `member` entitlement comes from the yearly plan. A membership bought on the web carries
+ * Stripe's own product id (prod_…), so besides our id the length decides: past two months is yearly.
+ */
+export const isYearly = (productId: string, from: Date | string | null | undefined, to: Date | string | null | undefined) =>
+  productId === 'wengua.member.yearly' || (!!from && !!to && new Date(to).getTime() - new Date(from).getTime() > 62 * 86400_000);
+
+/**
  * New casts a day (2026-12-02, the user's direction, 「一事不二占，无事不乱占」): free 1 (the 简断),
  * monthly 3, yearly 5 (in full). A new account's 3 days count as monthly (the server's). Opening a
  * cast already made never counts.

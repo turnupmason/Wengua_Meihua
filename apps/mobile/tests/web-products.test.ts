@@ -1,0 +1,22 @@
+import { describe, expect, it, vi } from 'vitest';
+vi.mock('@revenuecat/purchases-js', () => ({ ErrorCode: {}, Purchases: {} }));
+import { byProduct } from '../src/services/webStore';
+import { isYearly } from '../src/domain/membership';
+
+const pkg = (identifier: string, product: string) => ({ identifier, webBillingProduct: { identifier: product } }) as never;
+
+describe('网页付款：Stripe 商品按 Offering 套餐认', () => {
+  it('Stripe prod_ ids are found by their package; our own ids still work', () => {
+    const m = byProduct([pkg('$rc_monthly', 'prod_M'), pkg('$rc_annual', 'prod_Y'), pkg('single', 'prod_S'), pkg('pack5', 'prod_P'), pkg('other', 'wengua.reading.single')]);
+    expect(m.get('wengua.member.monthly')?.identifier).toBe('$rc_monthly');
+    expect(m.get('wengua.member.yearly')?.identifier).toBe('$rc_annual');
+    expect(m.get('wengua.reading.single')?.identifier).toBe('single');
+    expect(m.get('wengua.reading.pack5')?.identifier).toBe('pack5');
+  });
+  it('yearly by id, or by a run past two months', () => {
+    expect(isYearly('wengua.member.yearly', null, null)).toBe(true);
+    expect(isYearly('prod_Y', '2026-12-03T00:00:00Z', '2027-12-03T00:00:00Z')).toBe(true);
+    expect(isYearly('prod_M', new Date('2026-12-03'), new Date('2027-01-03'))).toBe(false);
+    expect(isYearly('prod_M', null, '2027-01-03')).toBe(false);
+  });
+});

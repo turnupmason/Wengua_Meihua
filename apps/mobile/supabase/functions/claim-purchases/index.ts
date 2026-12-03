@@ -2,10 +2,23 @@
 // copies their membership (the `member` entitlement's end) for reading_access(). Each store
 // transaction is granted once (its id is the key); a transaction RevenueCat now reports for this
 // account is moved here. Returns { plan, expiresAt, credits, unlocked }.
-// Secret: REVENUECAT_SECRET_KEY (RevenueCat → API keys → secret key, v1).
+// Secrets: REVENUECAT_SECRET_KEY (RevenueCat → API keys → secret key, v1); STRIPE_PRODUCTS (web one-time
+// products, see stripeUnits).
 import { admin, balance, cors, json, userOf } from '../_shared/common.ts';
 
-const UNITS: Record<string, number> = { 'wengua.reading.single': 1, 'wengua.reading.pack5': 5 };
+// Units per product. Purchases on the web (Stripe, through RevenueCat) carry Stripe's own product ids:
+// list them here as prod_… → units once they are created (RevenueCat → Products → Wengua (Stripe)).
+const UNITS: Record<string, number> = { 'wengua.reading.single': 1, 'wengua.reading.pack5': 5, ...stripeUnits() };
+
+/** STRIPE_PRODUCTS secret, e.g. "prod_AAA=1,prod_BBB=5" (Supabase → Edge Functions → Secrets). */
+function stripeUnits(): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const pair of (Deno.env.get('STRIPE_PRODUCTS') ?? '').split(',')) {
+    const [id, n] = pair.split('=').map((x) => x.trim());
+    if (/^prod_\w+$/.test(id ?? '') && Number(n) > 0) out[id] = Number(n);
+  }
+  return out;
+}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
@@ -26,12 +39,14 @@ Deno.serve(async (req) => {
   );
   const db = admin();
   // Membership: when the `member` entitlement runs until (null: never had it).
-  const ent = body?.subscriber?.entitlements?.member as { expires_date?: string | null; product_identifier?: string } | undefined;
+  const ent = body?.subscriber?.entitlements?.member as { expires_date?: string | null; purchase_date?: string | null; product_identifier?: string } | undefined;
   const expiresAt = ent?.expires_date ?? null;
   const { error: memberError } = await db.from('memberships').upsert({ user_id: user.id, expires_at: expiresAt, product_id: ent?.product_identifier ?? null, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
   if (memberError) return json({ error: memberError.message }, 500);
   const active = !!expiresAt && new Date(expiresAt).getTime() > Date.now();
-  const plan = !active ? 'free' : ent?.product_identifier === 'wengua.member.yearly' ? 'yearly' : 'monthly';
+  // Yearly by our id, or (a web purchase, Stripe's prod_… id) by running past two months.
+  const span = ent?.purchase_date && expiresAt ? new Date(expiresAt).getTime() - new Date(ent.purchase_date).getTime() : 0;
+  const plan = !active ? 'free' : ent?.product_identifier === 'wengua.member.yearly' || span > 62 * 86400_000 ? 'yearly' : 'monthly';
   if (rows.length) {
     const { error } = await db.from('credit_grants').upsert(rows, { onConflict: 'transaction_id' });
     if (error) return json({ error: error.message }, 500);
