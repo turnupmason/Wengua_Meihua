@@ -13,6 +13,7 @@ import type { Strings } from '../domain/i18n';
 import { WALK_IN_FILES, walkInUrl } from './walkInArt';
 import { PAPER } from './paper';
 import type { AuthProvider, Profile, SignInMethod } from '../domain/profile';
+import { COUNTRIES, codeOf, defaultCountry, e164 } from '../domain/phone';
 
 interface Props {
   t: Strings;
@@ -20,7 +21,7 @@ interface Props {
   mode?: 'title' | 'login';
   profile?: Profile | null;
   auth?: AuthProvider;
-  onSignIn?: (method: SignInMethod, name: string, email?: { email: string; code: string }) => void;
+  onSignIn?: (method: SignInMethod, name: string, email?: { email?: string; phone?: string; code: string }) => void;
   /** 登录卡片「断语何以可信」：App 里重开登录前的介绍页（ui/FirstRun）。 */
   onAbout?: () => void;
   /** The 3D courtyard is rendering behind: drop the painted backdrop and show it. */
@@ -64,40 +65,59 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
-  const [showEmail, setShowEmail] = useState(false);
+  // Which code form is open: 邮箱 or 手机号 (one at a time).
+  const [open, setOpen] = useState<'email' | 'phone' | null>(null);
   const [codeSent, setCodeSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const can = (m: SignInMethod) => !!auth?.methods.includes(m);
-  // The three ways in (2026-11-17, the US App Store first: Apple, Google, an email code), always
-  // shown as one set. One not connected yet says so when tapped and opens nothing to fill in.
+  const [country, setCountry] = useState(() => defaultCountry());
+  const [phone, setPhone] = useState('');
+  // 手机号登录只在账号服务接好短信后出现（services/accounts phoneLoginReady）。
+  const [phoneOn, setPhoneOn] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    void auth?.phoneReady?.().then((on) => alive && setPhoneOn(on));
+    return () => {
+      alive = false;
+    };
+  }, [auth]);
+  const can = (m: SignInMethod) => !!auth?.methods.includes(m) && (m !== 'phone' || phoneOn);
+  // The ways in (2026-11-17, the US App Store first: Apple, Google, an email code; 2026-12-03 a phone
+  // code once the SMS provider is on). One not connected yet says so when tapped.
   const providers = [
     { method: 'apple', label: t.loginApple },
     { method: 'google', label: t.loginGoogle },
     { method: 'email', label: t.loginEmail },
+    ...(phoneOn ? [{ method: 'phone', label: t.loginPhone } as const] : []),
   ] as const;
   const provider = (method: (typeof providers)[number]['method']) => {
     if (!can(method)) return setNotice(t.loginPending);
     setNotice(null);
-    if (method === 'email') setShowEmail((shown) => !shown);
-    else onSignIn?.(method, '');
+    if (method === 'email' || method === 'phone') {
+      setOpen((was) => (was === method ? null : method));
+      setCodeSent(false);
+      setCode('');
+    } else onSignIn?.(method, '');
   };
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+  const fullPhone = e164(codeOf(country), phone);
   const sendCode = async () => {
-    if (!validEmail) return setNotice(t.loginEmailBad);
-    if (!auth?.sendCode || sending) return;
+    if (open === 'phone' ? !fullPhone : !validEmail) return setNotice(open === 'phone' ? t.loginPhoneBad : t.loginEmailBad);
+    const send = open === 'phone' ? auth?.sendPhoneCode && (() => auth.sendPhoneCode!(fullPhone!)) : auth?.sendCode && (() => auth.sendCode!(email));
+    if (!send || sending) return;
     setSending(true);
     setNotice(null);
     try {
-      await auth.sendCode(email);
+      await send();
       setCodeSent(true);
-      setNotice(t.loginCodeSent);
+      setNotice(open === 'phone' ? t.loginPhoneCodeSent : t.loginCodeSent);
     } catch {
       setNotice(t.loginFailed);
     } finally {
       setSending(false);
     }
   };
+  const verify = () => onSignIn?.(open === 'phone' ? 'phone' : 'email', '', open === 'phone' ? { phone: fullPhone ?? '', code } : { email, code });
   // Until an account service is connected, the ways in that work now (guest, a name kept on this
   // device) come first and plainest; the four account buttons stay, smaller, below them.
   const anyProvider = providers.some((p) => can(p.method));
@@ -175,30 +195,43 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
           >
             <div className="login-head">
               <h2>登录问卦</h2>
-              <p>用 Apple、Google 或邮箱验证码登录，不用另设密码。</p>
+              <p>{phoneOn ? '用 Apple、Google、邮箱或手机号验证码登录，不用另设密码。' : '用 Apple、Google 或邮箱验证码登录，不用另设密码。'}</p>
             </div>
             {!anyProvider && guest}
             {!anyProvider && nameLine}
             {!anyProvider && <p className="login-or">{t.loginOr}</p>}
-            <div className={`login-providers v2 ${anyProvider ? '' : 'is-compact'}`}>
+            <div className={`login-providers v2 ${anyProvider ? '' : 'is-compact'} ${phoneOn ? 'is-four' : ''}`}>
               {providers.map(({ method, label }) => (
-                <button type="button" className={`provider-btn ${method === 'email' && showEmail ? 'is-on' : ''}`} key={method} onClick={() => provider(method)}>
+                <button type="button" className={`provider-btn is-${method} ${open === method ? 'is-on' : ''}`} key={method} onClick={() => provider(method)}>
                   {label}
                 </button>
               ))}
             </div>
-            {showEmail && can('email') && (
-              <div className="phone-row email-row">
-                <input type="email" inputMode="email" autoComplete="email" autoCapitalize="none" aria-label={t.loginEmailPlaceholder} placeholder={t.loginEmailPlaceholder} value={email} maxLength={120} onChange={(e) => setEmail(e.target.value)} />
+            {open && can(open) && (
+              <div className={`phone-row ${open === 'email' ? 'email-row' : 'is-phone'}`}>
+                {open === 'email' ? (
+                  <input type="email" inputMode="email" autoComplete="email" autoCapitalize="none" aria-label={t.loginEmailPlaceholder} placeholder={t.loginEmailPlaceholder} value={email} maxLength={120} onChange={(e) => setEmail(e.target.value)} />
+                ) : (
+                  <div className="tel-row">
+                    <select aria-label={t.loginCountry} value={country} onChange={(e) => setCountry(e.target.value)}>
+                      {COUNTRIES.map((c) => (
+                        <option key={c.region} value={c.region}>
+                          {t.loginCountryEn ? c.region : c.name} +{c.code}
+                        </option>
+                      ))}
+                    </select>
+                    <input type="tel" inputMode="tel" autoComplete="tel-national" aria-label={t.loginPhonePlaceholder} placeholder={t.loginPhonePlaceholder} value={phone} maxLength={20} onChange={(e) => setPhone(e.target.value.replace(/[^\d\s-]/g, ''))} />
+                  </div>
+                )}
                 <div className="code-row">
                   <input inputMode="numeric" autoComplete="one-time-code" aria-label={t.loginCodePlaceholder} placeholder={t.loginCodePlaceholder} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} />
                   {codeSent && code.length === 6 ? (
-                    <button type="button" className="ghost-btn" onClick={() => onSignIn?.('email', '', { email, code })}>
+                    <button type="button" className="ghost-btn" onClick={verify}>
                       {t.loginVerify}
                     </button>
                   ) : (
-                    <button type="button" className="ghost-btn" disabled={!email.trim() || sending} onClick={() => void sendCode()}>
-                      {t.loginSendCode}
+                    <button type="button" className="ghost-btn" disabled={(open === 'phone' ? !phone.trim() : !email.trim()) || sending} onClick={() => void sendCode()}>
+                      {codeSent ? t.loginResend : t.loginSendCode}
                     </button>
                   )}
                 </div>

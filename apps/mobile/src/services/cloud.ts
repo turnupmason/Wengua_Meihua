@@ -21,6 +21,8 @@ export const CLOUD = {
   apiBase: env.VITE_API_BASE ?? '',
   /** 问卦在 App Store 的页面（上架后填 VITE_APP_STORE_URL；没填时手机网页只提示「即将上架」）。 */
   appStoreUrl: env.VITE_APP_STORE_URL ?? '',
+  /** Show 手机号登录 even before Supabase reports the phone provider on (normally it is read from the server). */
+  phoneLogin: env.VITE_PHONE_LOGIN === '1',
 };
 
 /**

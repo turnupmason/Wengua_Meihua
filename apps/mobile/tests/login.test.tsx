@@ -80,6 +80,31 @@ describe('Sign-in screen', () => {
     expect(signed).toEqual([['email', { email: 'reader@example.com', code: '123456' }]]);
   });
 
+  it('shows 手机号登录 only once the SMS provider is on, and signs in with a texted code', async () => {
+    const sent: string[] = [];
+    const signed: unknown[] = [];
+    const base = { ...localAuth, methods: [...localAuth.methods, 'apple', 'google', 'email', 'phone'] as typeof localAuth.methods, sendPhoneCode: async (p: string) => void sent.push(p) };
+    const off = render(<Splash t={t} progress={null} leaving={false} onEnter={() => {}} mode="login" auth={{ ...base, phoneReady: async () => false }} onSignIn={() => {}} />);
+    await Promise.resolve();
+    expect(screen.queryByRole('button', { name: t.loginPhone })).toBeNull();
+    off.unmount();
+    const { container } = render(<Splash t={t} progress={null} leaving={false} onEnter={() => {}} mode="login" auth={{ ...base, phoneReady: async () => true }} onSignIn={(m, _n, e) => signed.push([m, e])} />);
+    fireEvent.click(await screen.findByRole('button', { name: t.loginPhone }));
+    expect(container.querySelector('.login-providers.is-four')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(t.loginCountry), { target: { value: 'CN' } });
+    const number = screen.getByLabelText(t.loginPhonePlaceholder);
+    fireEvent.change(number, { target: { value: '1381234' } });
+    fireEvent.click(screen.getByRole('button', { name: t.loginSendCode }));
+    expect(screen.getByText(t.loginPhoneBad)).toBeTruthy();
+    fireEvent.change(number, { target: { value: '138 1234 5678' } });
+    fireEvent.click(screen.getByRole('button', { name: t.loginSendCode }));
+    expect(await screen.findByText(t.loginPhoneCodeSent)).toBeTruthy();
+    expect(sent).toEqual(['+8613812345678']);
+    fireEvent.change(screen.getByLabelText(t.loginCodePlaceholder), { target: { value: '654321' } });
+    fireEvent.click(screen.getByRole('button', { name: t.loginVerify }));
+    expect(signed).toEqual([['phone', { phone: '+8613812345678', code: '654321' }]]);
+  });
+
   it('enters from the title by a tap anywhere or by the 「轻触 · 入殿」 button, once each', () => {
     let entered = 0;
     const { container } = render(<Splash t={t} progress={null} leaving={false} onEnter={() => (entered += 1)} />);

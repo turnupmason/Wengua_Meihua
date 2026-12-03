@@ -650,3 +650,21 @@ body.paper.night .member-story p { color: rgba(239, 230, 210, 0.78); }
 
 /* 研习第三章：每个例子下面写出简断原文（2026-12-03）。 */
 .study-case-short { margin: 0 0 10px; font: 14.5px/1.85 var(--song, serif); color: var(--mo); text-align: justify; }
+
+/* 手机号登录（2026-12-03）：四种方式时 Apple、Google 各占一行，邮箱与手机号并排；手机号一行是区号加号码。 */
+.login-providers.v2.is-four { display: grid; grid-template-columns: 1fr 1fr; }
+.login-providers.v2.is-four .provider-btn.is-apple, .login-providers.v2.is-four .provider-btn.is-google { grid-column: 1 / -1; }
+.login-providers.v2.is-four .provider-btn.is-email, .login-providers.v2.is-four .provider-btn.is-phone { letter-spacing: 0.08em; padding: 0 8px; }
+.phone-row .tel-row { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 8px; }
+.phone-row .tel-row select {
+  min-height: 42px; padding: 0 28px 0 12px; border-radius: 10px; border: 1px solid rgba(173, 147, 107, 0.3);
+  background: rgba(255, 240, 210, 0.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c6b18b' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: #f6e7c6; font: 15px var(--sans); appearance: none; -webkit-appearance: none; text-overflow: ellipsis;
+}
+.phone-row .tel-row select option { color: #202724; background: #f3eee4; }
+.phone-row .tel-row input { min-width: 0; }
+body.paper .phone-row input, body.paper .phone-row .tel-row select { border-color: rgba(198, 177, 139, 0.32); background-color: rgba(243, 238, 228, 0.05); color: var(--ya); border-radius: 3px; }
+body.paper .phone-row input::placeholder { color: rgba(243, 238, 228, 0.45); }
+body.paper.desktop .splash.is-login .phone-row.is-phone { display: grid; gap: 10px; width: 100%; margin-top: 12px; }
+body.paper.desktop .splash.is-login .phone-row.is-phone input, body.paper.desktop .splash.is-login .phone-row .tel-row select { height: 48px; background-color: #fff; border: 1px solid rgba(23, 37, 42, 0.18); color: #17252a; border-radius: 10px; font: 16px var(--sans); box-sizing: border-box; }
+body.paper.desktop .splash.is-login .phone-row.is-phone .ghost-btn { flex: none; height: 48px; padding: 0 18px; border-radius: 10px; border-color: #17252a; color: #17252a; white-space: nowrap; font: 15px var(--sans); }

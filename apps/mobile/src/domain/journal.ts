@@ -1,7 +1,7 @@
 /**
  * 卦册: casts the visitor chose to keep (收卦入册), with dated notes on what happened next.
  * Cast records themselves stay immutable in history; the journal only adds a bookmark and
- * notes keyed by castId. Local to the device, like history; deleted with it.
+ * notes keyed by castId. Kept with the account like history (services/vault); deleted with it.
  */
 import { safeStore, type KeyValueStore } from './storage';
 

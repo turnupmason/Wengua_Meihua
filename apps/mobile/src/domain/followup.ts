@@ -4,7 +4,7 @@
  * what the hexagram said then and what happened later. Misses are kept as plainly as hits.
  *
  * The cast record itself stays frozen; answers live here, keyed by castId and the window's place in
- * the 应期参考. Local to the device, like history; deleted with it.
+ * the 应期参考. Kept with the account like history (services/vault); deleted with it.
  */
 import type { CastRecord } from './cast';
 import { safeStore, type KeyValueStore } from './storage';

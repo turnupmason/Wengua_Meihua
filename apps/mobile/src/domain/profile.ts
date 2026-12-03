@@ -17,15 +17,20 @@ export interface Profile {
   /** The online account (Apple, Google or email sign-in); absent for a name kept on this device. */
   userId?: string;
   email?: string | null;
+  phone?: string | null;
 }
 
 export interface AuthProvider {
   /** Methods this provider can actually complete; the login screen shows only these. */
   methods: SignInMethod[];
   /** Resolves null when sign-in continues elsewhere (the web's Apple / Google redirect). */
-  signIn(method: SignInMethod, input: { name?: string; email?: string; code?: string }): Promise<Profile | null>;
+  signIn(method: SignInMethod, input: { name?: string; email?: string; phone?: string; code?: string }): Promise<Profile | null>;
   /** Email sign-in: sends the six-digit code. */
   sendCode?(email: string): Promise<void>;
+  /** Phone sign-in: sends the six-digit code by text message (number in E.164). */
+  sendPhoneCode?(phone: string): Promise<void>;
+  /** Whether phone sign-in is switched on for the account service (it needs an SMS provider). */
+  phoneReady?(): Promise<boolean>;
 }
 
 const KEY = 'wengua.profile.v1';
