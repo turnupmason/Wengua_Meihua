@@ -10,28 +10,9 @@ import '../records.css';
 import { isAsking, localDay, timingOf, type Followups } from '../domain/followup';
 import { CoachTip, coach } from './coach';
 import { placeStore } from './placeStore';
+import { recordsHtml, recordsText } from '../domain/exportRecords';
+import { downloadText, nativeExport, printHtml, shareText } from './exportRecords';
 import type { Strings } from '../domain/i18n';
-
-async function shareOrDownload(json: string) {
-  const name = `wengua-history-${new Date().toISOString().slice(0, 10)}.json`;
-  const blob = new Blob([json], { type: 'application/json' });
-  try {
-    const file = new File([blob], name, { type: 'application/json' });
-    const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
-    if (nav.canShare?.({ files: [file] })) {
-      await nav.share({ files: [file], title: name });
-      return;
-    }
-  } catch {
-    /* fall through to download */
-  }
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
 
 interface Props {
   history: History;
@@ -93,6 +74,11 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
   }, [active]);
   const items = onlySaved ? all.filter((r) => book[r.castId]) : all;
   const lang = t === STRINGS.en ? 'en' : 'zh';
+  /** Every cast, newest first, with its question as shown here and its notes. */
+  const exportItems = () => {
+    const notes = journal.all();
+    return history.list().map((r) => ({ record: r, question: r.question ? shownQuestion(r.questionId, r.question, lang) : r.stages.primary.name, notes: notes[r.castId]?.notes ?? [] }));
+  };
   // The record whose ⋯ menu is open.
   const [menu, setMenu] = useState<string | null>(null);
   const [detail, setDetail] = useState<CastRecord | null>(null);
@@ -256,9 +242,21 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
           <h3 className="history-manage">{t.historyManage}</h3>
           <p className="privacy">{t.privacy} {t.localHistoryRisk}</p>
           <div className="btn-row">
-            <button className="ghost-btn" onClick={() => void shareOrDownload(JSON.stringify({ ...JSON.parse(history.exportJSON()), journal: journal.all() }, null, 2))}>
-              {t.exportHistory}
-            </button>
+            {/* 导出（2026-12-03 用户：不用 JSON）：iPhone 上交给系统分享，网页上存 PDF 或下载文字。 */}
+            {nativeExport() ? (
+              <button className="ghost-btn" disabled={!all.length} onClick={() => void shareText(t.exportTitle, recordsText(exportItems(), lang))}>
+                {t.exportShare}
+              </button>
+            ) : (
+              <>
+                <button className="ghost-btn" disabled={!all.length} onClick={() => printHtml(recordsHtml(exportItems(), lang))}>
+                  {t.exportPdf}
+                </button>
+                <button className="ghost-btn" disabled={!all.length} onClick={() => downloadText(`wengua-${new Date().toISOString().slice(0, 10)}.txt`, recordsText(exportItems(), lang))}>
+                  {t.exportText}
+                </button>
+              </>
+            )}
             <button
               className="ghost-btn danger"
               onClick={() => {
