@@ -12,7 +12,9 @@ const env = (import.meta.env ?? {}) as Record<string, string | undefined>;
 export const CLOUD = {
   supabaseUrl: env.VITE_SUPABASE_URL ?? '',
   supabaseAnonKey: env.VITE_SUPABASE_ANON_KEY ?? '',
-  revenueCatIosKey: env.VITE_REVENUECAT_IOS_KEY ?? '',
+  /** RevenueCat's App Store public key (2026-12-03). It is public by design (shipped inside every app),
+   *  so it is kept here; VITE_REVENUECAT_IOS_KEY can still override it. Purchases run only in the iOS app. */
+  revenueCatIosKey: env.VITE_REVENUECAT_IOS_KEY || 'appl_fEhgGZQVzMSGNyQrhBERqRdYMPC',
   googleIosClientId: env.VITE_GOOGLE_IOS_CLIENT_ID ?? '',
   googleWebClientId: env.VITE_GOOGLE_WEB_CLIENT_ID ?? '',
   /** Where the 断语 server is (default: this site on the web, https://wengualabs.com in the app). */
