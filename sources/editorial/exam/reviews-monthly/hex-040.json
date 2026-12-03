@@ -5,19 +5,19 @@
   "editor": "Codex",
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
-  "status": "partially-reviewed",
-  "wholeArticlesRead": 60,
+  "status": "author-readback-complete",
+  "wholeArticlesRead": 72,
   "authorshipScope": {
-    "currentReadback": "初六、九二、六三、九四、六五合计60篇。六五十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初六、九二、六三、九四、六五、上六合计72篇。上六十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 60,
+    "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "ddf8e3c6cc55b75cc6193b2ef3f72c44a79231d5fc73044f1bb36e8485f75916",
+    "sourceSha256": "b4e00a17468dc257f8654e0d612f4929219187e77cac8666e498c25acd1e5619",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-040.json",
-    "scope": "六五新增十二篇独立核读。原48篇与对应逐篇指纹核对一致。"
+    "scope": "上六新增十二篇独立核读。原60篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -139,6 +139,26 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，同层旁制不串算"
+    },
+    {
+      "path": "sources/editorial/exam/hex-040.json",
+      "scope": "上六五候原判与三档日期"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04解.txt",
+      "scope": "56–59 行，失位负乘、高墉、解悖"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "316、318、320 行，公非君、解终余害、器时"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "70 行，本义上六仅注《系辞》备矣"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "553、655、688、792、796、798、804 行，体生用、互变阶段、体衰同类无生及各时令旺衰"
     }
   ],
   "findings": [
@@ -236,6 +256,25 @@
         "40/5/丑"
       ],
       "finding": "王注小人服而无怨。孔疏爻辞释小人信服，小象释作难者信德而退；程颐取亲君子去小人，以去退为验；朱熹取四阴中六五居君位，必解去其余三同类，孚亦训验。正文、简断及日期用语逐篇读回，分开考试能过所据与爻辞取义，不引入具体考情。"
+    },
+    {
+      "id": "hex-040-line-6-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "40/6/寅",
+        "40/6/卯",
+        "40/6/辰",
+        "40/6/巳",
+        "40/6/午",
+        "40/6/未",
+        "40/6/申",
+        "40/6/酉",
+        "40/6/戌",
+        "40/6/亥",
+        "40/6/子",
+        "40/6/丑"
+      ],
+      "finding": "王孔以隼喻六三负乘失位，上六处解极而除悖；程以上六尊位非君、解终余害，须有可解之道并得时；朱熹只注《系辞》备矣。爻辞所解与考试成败依据分清，删原基准所附具体考试情节。"
     }
   ],
   "lineReviews": [
@@ -276,6 +315,14 @@
       "text": "解六五「君子维有解，吉。有孚于小人」，小象「君子有解，小人退也」。",
       "image": "雷水解六五动上震，下坎静取原体。原坎生初用上震为耗。互卦取水火既济，体互下离由原坎施制、用互上坎同原坎比和。变泽水困，上兑金向下坎施生。下互离从旁制末兑，卦内无土生末金，原坎制离不串算抵消离制末兑，金生水有减。",
       "reading": "春休坎生旺震耗重、中同休坎薄和、制相离费、囚兑薄生；夏囚坎生休震耗轻、中同囚坎薄和、制旺离最费、死兑微生；秋相坎生死震耗轻、同相坎实和、制囚离轻、旺兑薄生；冬旺坎生相震实耗、同旺坎实和、制死离轻、休兑薄生；四土死坎生囚震耗轻、同死坎薄和、制休离费、相兑薄生。全篇卦中无克体而末有生，能过稍迟。春寅卯只参本用上震初耗；夏与四土申酉只参末上兑薄助；秋冬申酉参合格消息。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 6,
+      "text": "解上六「公用射隼于高墉之上，获之，无不利」。小象「公用射隼，以解悖也」。",
+      "image": "雷水解上六动上震，静下坎为原体，原坎生本用上震为耗。互卦水火既济，上坎为用互比和原坎，下离为体互由原水施制。上震变上离，成火水未济，末上离也由原水施制。全盘无克原体、无生原体。",
+      "reading": "春原坎休，生旺震耗重、同休坎薄和、制两相离较费；夏原坎囚，生休震耗轻、同囚坎薄和、制两旺离最费；秋原坎相，生死震轻耗、同相坎实和、制两囚离轻；冬原坎旺，生相震实耗、同旺坎实和、制两死离轻；四土原坎死，生囚震轻耗、同死坎薄和、制两休离费力。依《求名占》体生用、终也无生，全过不了。春寅卯只参初上震耗；秋冬亥子只参互上坎相和；夏四土不另取日期。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -380,10 +427,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 6,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T15:36:36.988Z",
-  "sourceSha256": "ddf8e3c6cc55b75cc6193b2ef3f72c44a79231d5fc73044f1bb36e8485f75916",
+  "reviewedAt": "2026-12-03T15:52:49.071Z",
+  "sourceSha256": "b4e00a17468dc257f8654e0d612f4929219187e77cac8666e498c25acd1e5619",
   "articleReviews": [
     {
       "key": "40/1/寅",
@@ -684,18 +751,78 @@
       "key": "40/5/丑",
       "articleSha256": "9cfc08f10485e60ddc2a7bd9d8e019fde8d45388e3ce4ac95eb80b18d80a2431",
       "finding": "丑篇两死水仅薄和，原水制休离费力，土当令无土卦施生，申酉只参兑金末助。"
+    },
+    {
+      "key": "40/6/寅",
+      "articleSha256": "1865657a5d9aa376f4931cf3a7382f860e93d53afd59f93f97b4006cfcaaddf1",
+      "finding": "寅核休坎先给旺震重耗，互上同休薄和，原坎制两相离费力，寅卯只参初耗。"
+    },
+    {
+      "key": "40/6/卯",
+      "articleSha256": "470a6a4168222885815b2ad05c117f51677770aeef958f859fc078b5860f7022",
+      "finding": "卯首言中上坎的同水照应不能补最早重耗，程说解极具解道待时，寅卯只取初震。"
+    },
+    {
+      "key": "40/6/辰",
+      "articleSha256": "3652d1cd8efa02e81b6642642916aaef99e56538977e1cfbf169d150ffac1fc4",
+      "finding": "辰原坎和互上同死，只薄和，原坎制中下与末上休离仍要费力，不另取日期。"
+    },
+    {
+      "key": "40/6/巳",
+      "articleSha256": "3337cd8cf06cc2fb000591dd7756cde0a6f6ebbdf1bc107813217134f70a9a62",
+      "finding": "巳囚坎前生休震耗轻，中末两旺离皆为原水所制，过程后半最费，不独取日。"
+    },
+    {
+      "key": "40/6/午",
+      "articleSha256": "264f27e1895d9f8ae61c649a729f98d7e8cff8020d3e94d01f13149dc2b862c4",
+      "finding": "午获之属爻辞解悖，不能直接转为考试合格；囚水依先耗后制旺火而无生判难。"
+    },
+    {
+      "key": "40/6/未",
+      "articleSha256": "a08de7968b03e3fb4ff81790b7ce4b8497acb6bd4718c303019d2a3952a0dfd6",
+      "finding": "未四土原水少气、同水薄和，前生木后制火都是原水出力，无来生，整场不取日。"
+    },
+    {
+      "key": "40/6/申",
+      "articleSha256": "4e7c84008e167ff21a2ea3e980974c6adb31d8235f8819afdc2f9aa199973745",
+      "finding": "申秋水相可与互上相坎实和，两囚离皆受原水较轻之制，亥子只参中和。"
+    },
+    {
+      "key": "40/6/酉",
+      "articleSha256": "10d2ba8916512abe838cd048664894027f1434e3e438cc9fd5f152b7ba2ef21f",
+      "finding": "酉开头区分亥子应期与考方成绩，原坎有气可以轻制两离，走得较顺仍非补益。"
+    },
+    {
+      "key": "40/6/戌",
+      "articleSha256": "eb49a0c0043e186b185cbd92fde981611ad96f086f0453206268c9a134c651c6",
+      "finding": "戌原坎死，起初耗虽轻，制过程、终应的休火均须出力，卦内无生，不另取。"
+    },
+    {
+      "key": "40/6/亥",
+      "articleSha256": "ed35d7caf9b81690c751501df61af314bab1e49a4aa418554e7c25cdb5cc6bc3",
+      "finding": "亥初旺水生相震耗实，中旺水和、制两死火轻，亥子只参用互同水。"
+    },
+    {
+      "key": "40/6/子",
+      "articleSha256": "fe4593ec35c48bfce471b99111ca1faba2db19a071d5a4748684b153d582cb0f",
+      "finding": "子中水同旺相和实，早段已向相震出气，末处离只受坎制，亥子不参合格。"
+    },
+    {
+      "key": "40/6/丑",
+      "articleSha256": "0353b43c2723c471be4d387e9e79c25ed8fbb3ef1ef2ffe1b19e57665ed5e12b",
+      "finding": "丑两坎死，丑土月令与实际盘内分开，初耗轻而两处休离费力，不另取日期。"
     }
   ],
   "checks": {
-    "scope": "雷水解已发布60篇",
-    "chartComparisons": 1620,
+    "scope": "雷水解已发布72篇",
+    "chartComparisons": 1944,
     "chartMismatches": 0,
-    "dateCases": 120,
+    "dateCases": 144,
     "bodyHanRange": [
       450,
       507
     ],
-    "scenarioScanArticles": 60,
+    "scenarioScanArticles": 72,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
