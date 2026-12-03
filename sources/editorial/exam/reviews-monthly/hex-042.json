@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 48,
+  "wholeArticlesRead": 60,
   "authorshipScope": {
-    "currentReadback": "初九、六二、六三、六四合计48篇。六四十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初九、六二、六三、六四、九五合计60篇。九五十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 48,
+    "wholeArticlesRead": 60,
     "editor": "/root/guan_second",
-    "sourceSha256": "6cf8fed8a07437beeb2eafd443002fc9517f7063c960eed95689922b1ff771a6",
+    "sourceSha256": "b20b54a3c29be49ae5dfc13b13890a32c77d15f2d35e765cf6448e918dc35448",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-042.json",
-    "scope": "六四新增十二篇独立核读。原36篇与对应逐篇指纹核对一致。"
+    "scope": "九五新增十二篇独立核读。原48篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -107,6 +107,30 @@
     {
       "path": "sources/revised/meihua-volumes-1-3.txt",
       "scope": "495、553、682、792、796、798、804 行，本互变、求名旁生、有克无生和旺衰。"
+    },
+    {
+      "path": "sources/editorial/exam/hex-042.json",
+      "scope": "九五五候原断及春冬原震卯日、夏四土初巽寅卯、秋无期。"
+    },
+    {
+      "path": "sources/editorial/exam/review-v2/hex-042.json",
+      "scope": "九五五候原刊审计，夏四土从结果日改作开局吉应，难成。"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04益.txt",
+      "scope": "54–57 行，惠而不费、元吉不疑、信惠相报、大得志。"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "384、386 行，刚中正应六二，百姓爱戴，以君德泽为惠。"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "82 行，上以信惠下，下以信惠上。"
+    },
+    {
+      "path": "sources/revised/meihua-volumes-1-3.txt",
+      "scope": "553、682、688、792、796、798、804 行，求名、体用施受、前后旺衰。"
     }
   ],
   "findings": [
@@ -185,6 +209,25 @@
         "42/4/丑"
       ],
       "finding": "王、孔以六四柔居正、在上应下，位虽不中而能行中，依人迁国可得纳，孔释小象为公从之后其志得到益。程说近君且应初，不得中位应行中，迁国上依刚中、下顺刚才，所告为益天下之志故获信从。朱说以益下为心且合中，迁国有依的吉只就该问。正文去掉证明题、跳步、分差等实情假设。"
+    },
+    {
+      "id": "hex-042-line-5-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "42/5/寅",
+        "42/5/卯",
+        "42/5/辰",
+        "42/5/巳",
+        "42/5/午",
+        "42/5/未",
+        "42/5/申",
+        "42/5/酉",
+        "42/5/戌",
+        "42/5/亥",
+        "42/5/子",
+        "42/5/丑"
+      ],
+      "finding": "王弼说居尊为益之主，因民所利而利之，惠而不费；孔颖达解有惠有信已尽受益者之愿，勿问自可知吉，又以我先惠物、物以信回惠解惠我德。程说九五刚中得正应六二，百姓真以君德泽为惠，君道方行。朱取上下以信相惠。冬月只保中段稍缓，不照原稿造题，考试不编成绩和现场动作。"
     }
   ],
   "lineReviews": [
@@ -217,6 +260,14 @@
       "text": "「中行，告公从，利用为依迁国。」小象「告公从，以益志也」。",
       "image": "风雷益六四动上巽，静下震为原体，初上巽同为木。互山地剥，下坤为体互、上艮为用互，分别由原震去制。末成天雷无妄，上乾克原下震。两互土各生末乾。初巽另能制两土，亦受末乾所制，各按所施受之位取，不能再增加原震的克或耗。无水生震，无火制末乾。",
       "reading": "春震巽旺而同气，制两死土较轻，末囚乾受两土生仍有力，原复审已删除轻阻。夏两木休，制两相土费，死乾受相土又能克。秋两木死、两土休，末乾旺且旁生实克。冬两木相、中土囚，前段较有利，末休乾受囚土生仍克，较近合格而不成。四土两木囚，中土旺难制，末乾相复有旺土生，克重。十二篇难合格，仅末上乾申、酉日参末段受阻。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 5,
+      "text": "「有孚惠心，勿问元吉。有孚，惠我德。」小象「有孚惠心，勿问之矣。惠我德，大得志也」。",
+      "image": "风雷益九五动上巽，静下震为原体，初上巽同木比和。互山地剥，下坤为体互、上艮为用互，原震各制一处。变山雷颐，末上艮仍为原震所制。中艮、末艮分位置。初上巽也可直接制三土，分别看施受，不算入原震三处之外的新消耗。无水生原震，无金克原震。",
+      "reading": "春震巽俱旺，初实和，制三处死土耗轻，能过；夏两木休，初和薄，制三相土皆费，难；秋木俱死土休，制土仍需力，初和薄又无水生，难；冬两木相，初实和，中两囚土制之较轻但略缓，末艮囚能制，可过；四土木囚、三土俱旺，制之费且无来扶，难。春冬由原下震取卯日参合格消息，夏四土由初巽取寅卯日只参初助，秋无单日。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -301,10 +352,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 5,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T19:05:32.797Z",
-  "sourceSha256": "6cf8fed8a07437beeb2eafd443002fc9517f7063c960eed95689922b1ff771a6",
+  "reviewedAt": "2026-12-03T19:21:29.217Z",
+  "sourceSha256": "b20b54a3c29be49ae5dfc13b13890a32c77d15f2d35e765cf6448e918dc35448",
   "articleReviews": [
     {
       "key": "42/1/寅",
@@ -545,18 +616,78 @@
       "key": "42/4/丑",
       "articleSha256": "27518286eed1c2181814c44832ee8bf6af4183c132b4ff849a17bda20a743258",
       "finding": "从周东迁晋郑有依引出六四吉占边界，丑中制旺土与末金克木并述。"
+    },
+    {
+      "key": "42/5/寅",
+      "articleSha256": "5c9c8edf2faae1b9aae4f26aa25fce8f5ea0027313c67279f50a637ce811a008",
+      "finding": "春两旺木实和，中两土与末艮皆弱，花费轻，卯日只照原下震参合格消息。"
+    },
+    {
+      "key": "42/5/卯",
+      "articleSha256": "90795916ce8a00a2396744f65145608a5b9f00c85889cee1c2fdc62b23f71a89",
+      "finding": "两个艮分属互卦与变卦，原木分别制；杜绝重复把春旺当真有外部水生。"
+    },
+    {
+      "key": "42/5/辰",
+      "articleSha256": "ada56e2cb1945bffe9495ae2fbe04b8b630ebd5031774a227e3fcaab919a0ec8",
+      "finding": "以惠而不费说明古注，落到辰令弱木制三旺土费力，最初照应不够，局部木日。"
+    },
+    {
+      "key": "42/5/巳",
+      "articleSha256": "1996ca58f1b706911301367976d4f93568220205c5bb397e8a4bc460b18004fa",
+      "finding": "巳暑木衰制相土，起头木日只参薄和，王弼因民所利与孔正义回惠各述。"
+    },
+    {
+      "key": "42/5/午",
+      "articleSha256": "f2183631793181636fba2d1f56173c41df04fcb5f59151987576089cc96e6fe4",
+      "finding": "走势从末艮制土反观初上巽，不计为同类贯穿到底，午木弱而三处土有气。"
+    },
+    {
+      "key": "42/5/未",
+      "articleSha256": "d0f5e9159e21ec3c12a8be488b01fc7a16cbc9e258ae14ebfe6d8afb49c6a7c9",
+      "finding": "未专讲日参初助与末局制旺土的分别，巽能制土旁看不计作原震之费。"
+    },
+    {
+      "key": "42/5/申",
+      "articleSha256": "60182272209f5e97c494d246e2f7c9cb9ef2596a67a7b03601e9368ef48c2a47",
+      "finding": "秋土不旺也由死木施制，初助薄且无水，原判不成，不能单就一处取日。"
+    },
+    {
+      "key": "42/5/酉",
+      "articleSha256": "df63674d8a299e133a934704d1ad85678db4a5b88b3b4e41224152a205023b63",
+      "finding": "酉令金旺不是盘内见金，小象以大得志解释惠我德，卦里无水生震。"
+    },
+    {
+      "key": "42/5/戌",
+      "articleSha256": "5ddfe2fd67155f9d5cd5e907476b06253ab4755b3cf835493a529be949c1e710",
+      "finding": "戌旺土两处在中、一处在末，文中不虚设考试动作，孔疏勿问未提前断已回惠。"
+    },
+    {
+      "key": "42/5/亥",
+      "articleSha256": "4096cd052a0c7d8182859a3c7e433fbd38b0f537f243b84574a916523b3a5c32",
+      "finding": "冬相木与同类实和，中两弱土仍须花一点工夫，尾上一处制得动，取卯日。"
+    },
+    {
+      "key": "42/5/子",
+      "articleSha256": "3a81e7cd5c3b809dfeafb6b07e30f66b5fe25d9bdf712bf19b39e0b59b3c51f4",
+      "finding": "冬水为时令，不能当卦内水养原震；中段两处稍缓，无来克照原震卯日。"
+    },
+    {
+      "key": "42/5/丑",
+      "articleSha256": "638da71f6312f81c1461fafea056692b040737dd1fe1cd471753c8fa472df996",
+      "finding": "首巽与末艮各分不同位置，初和薄与中末施制费均实录，无水扶，日期只初助。"
     }
   ],
   "checks": {
-    "scope": "风雷益已发布48篇",
-    "chartComparisons": 1296,
+    "scope": "风雷益已发布60篇",
+    "chartComparisons": 1620,
     "chartMismatches": 0,
-    "dateCases": 96,
+    "dateCases": 120,
     "bodyHanRange": [
       450,
-      505
+      511
     ],
-    "scenarioScanArticles": 48,
+    "scenarioScanArticles": 60,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
