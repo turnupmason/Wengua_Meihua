@@ -12,6 +12,11 @@ export class TempleAudio {
   private dry: GainNode | null = null;
   private wet: GainNode | null = null;
   private enabled = false;
+  /**
+   * 钟声、磬、法铃与刻卦的叮声（2026-12-03 用户：钟声删除，太吵了）：都不再响；只留轻声的古琴背景，
+   * 仍由设置里的「声音」开关控制。
+   */
+  private bells = false;
 
   /** Pitches the 道乐 can play (D 宫 pentatonic and the octave below); rendered ahead of time. */
   private static readonly PITCHES = [146.83, 164.81, 185.0, 220.0, 246.94, 293.66, 329.63, 369.99, 440.0, 493.88, 587.33];
@@ -170,13 +175,13 @@ export class TempleAudio {
 
   /** Singing bowl (颂钵): a soft, slow swell that rings and fades; no deep strike. */
   bowl(strength = 1) {
-    if (!this.ready()) return;
+    if (!this.bells || !this.ready()) return;
     this.strike(528, [[1, 0.8, 6], [2.76, 0.22, 3.8], [5.4, 0.06, 2.2]], 0.09 * strength, 0.22);
   }
 
   /** Bowl gong (磬): clear, long ring. */
   qing(pitch = 1, strength = 1) {
-    if (!this.ready()) return;
+    if (!this.bells || !this.ready()) return;
     this.strike(392 * pitch, [[1, 0.9, 5.5], [2.71, 0.35, 3.2], [5.15, 0.12, 1.8], [8.43, 0.04, 0.9]], 0.16 * strength);
   }
 
@@ -201,7 +206,7 @@ export class TempleAudio {
 
   /** One note for each line written into the stone (`step` 0–17: six per hexagram). */
   chime(step: number) {
-    if (!this.ready()) return;
+    if (!this.bells || !this.ready()) return;
     // Each hexagram has its own voice, six ascending notes 初爻 → 上爻 (pentatonic):
     // 本卦 (目前) a low bowl 磬, 互卦 (经过) a soft 埙-like tone, 变卦 (结果) a bright 编钟 bell.
     const stage = Math.floor(step / 6) % 3;
@@ -354,7 +359,7 @@ export class TempleAudio {
 
   /** 法铃: a small hand bell, bright and brief, rung a few times. */
   handbell(times = 3) {
-    if (!this.ready()) return;
+    if (!this.bells || !this.ready()) return;
     for (let k = 0; k < times; k++) {
       setTimeout(() => this.ready() && this.strike(1320, [[1, 0.5, 1.4], [2.32, 0.25, 0.9], [4.1, 0.12, 0.5]], 0.07), k * 260);
     }

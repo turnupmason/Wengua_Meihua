@@ -1,6 +1,6 @@
 /**
- * Cast history on this device. Typed text and notes never leave it; casts given a 断语 are also kept
- * under the account on the server and come back after signing in (services/historySync).
+ * Cast history on this device, kept in step with the account on the server (services/vault): every
+ * record, with its question text and 断语, comes back after signing in on any phone.
  */
 import { CAST_SCHEMA, type CastRecord } from './cast';
 import { safeStore, type KeyValueStore } from './storage';

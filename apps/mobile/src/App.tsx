@@ -3,6 +3,8 @@ import { getKnowledge, type Knowledge } from './knowledge/knowledge';
 import { chargesToday, completeJudgment, fillJudgment, freezeCast, judgmentInput, restoredCast, withJudgment, type CastRecord } from './domain/cast';
 import { remoteProduct, serverReadings } from './services/readings';
 import { accountCasts } from './services/historySync';
+import { createVault } from './services/vault';
+import { safeStore } from './domain/storage';
 import { accountsReady } from './services/cloud';
 import { judgmentFor, windowDates } from './domain/judgment';
 import { createFollowups, type Outcome, type TimingRef } from './domain/followup';
@@ -158,10 +160,12 @@ export function App() {
   }, []);
   // Sign-in: on this device (道号, guest) and, with the keys, Apple / Google / email (services/appAuth).
   const auth = useMemo(() => createAppAuth(), []);
-  const history = useMemo(() => createHistory(), []);
-  const journal = useMemo(() => createJournal(), []);
+  // 问事录、卦册、回访先写本机，再随账号存到服务器（services/vault）。
+  const vault = useMemo(() => createVault(safeStore('local', true)), []);
+  const history = useMemo(() => createHistory(vault.store), [vault]);
+  const journal = useMemo(() => createJournal(vault.store), [vault]);
   // 应期回访: answers kept beside the records; followRev re-reads them after a change.
-  const followups = useMemo(() => createFollowups(), []);
+  const followups = useMemo(() => createFollowups(vault.store), [vault]);
   const [followRev, setFollowRev] = useState(0);
   const bumpFollow = useCallback(() => setFollowRev((n) => n + 1), []);
   // A record to open in 问事录 (from the hall's 回访 card or a reminder), a fresh token each time.
@@ -346,7 +350,12 @@ export function App() {
   useEffect(() => {
     if (!knowledge || !profile || !accountsReady()) return;
     let alive = true;
-    void accountCasts()
+    void vault
+      .sync()
+      .then((merged) => {
+        if (alive && merged) bumpFollow();
+        return accountCasts();
+      })
       .then((remote) => {
         if (!alive) return;
         const have = new Set(history.list().map((r) => r.castId));
@@ -366,7 +375,7 @@ export function App() {
     return () => {
       alive = false;
     };
-  }, [knowledge, profile?.id, history, bumpFollow]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [knowledge, profile?.id, history, vault, bumpFollow]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Load bundled texts once; failures can be retried.
   useEffect(() => {
@@ -683,8 +692,10 @@ export function App() {
         setSignInError(method === 'email' ? t.loginCodeFailed : t.loginFailed);
       });
   };
+  // 退出前把改动推上去；正式账号的记录推上去之后从本机清掉，下一个登录的人看不到（services/vault）。
+  const leaveAccount = () => void vault.leave().finally(() => (bumpFollow(), signOutAccount()));
   const onSwitchAccount = () => {
-    void signOutAccount();
+    leaveAccount();
     clearProfile();
     setProfile(null);
     setSignInError(null);
@@ -702,7 +713,7 @@ export function App() {
   };
   const onSignOut = () => {
     inHall.current = true;
-    void signOutAccount();
+    leaveAccount();
     clearProfile();
     setProfile(null);
     setSplashMode('login');
@@ -937,6 +948,8 @@ export function App() {
                   ? {
                       onDeleteAccount: async () => {
                         await deleteAccount();
+                        vault.forget();
+                        bumpFollow();
                         clearProfile();
                         setProfile(null);
                         inHall.current = true;
