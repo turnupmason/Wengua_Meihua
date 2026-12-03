@@ -2,16 +2,18 @@
   "schemaVersion": "1.0.0",
   "item": "exam",
   "questionId": "career.exams.exam",
-  "batch": "exam-monthly-lv-line6-old-copy-rewrite-20261203",
+  "batch": "exam-monthly-preview-2676-20261203",
   "publicationDate": "2026-12-03",
   "publicationTimeZone": "America/New_York",
   "scope": "copy-preview-only",
-  "uploadedArticles": 2664,
-  "newArticlesSincePrevious": 0,
-  "newHexagrams": [],
+  "uploadedArticles": 2676,
+  "newArticlesSincePrevious": 12,
+  "newHexagrams": [
+    38
+  ],
   "fullTarget": 4608,
-  "remainingArticles": 1944,
-  "authorWholeArticleReadback": 2664,
+  "remainingArticles": 1932,
+  "authorWholeArticleReadback": 2676,
   "hexagrams": [
     {
       "primaryId": 1,
@@ -576,6 +578,22 @@
         "favourable": 12,
         "difficult": 60
       }
+    },
+    {
+      "primaryId": 38,
+      "name": "火泽睽",
+      "articles": 12,
+      "fullArticleReadback": 12,
+      "sourcePath": "sources/editorial/exam/monthly/hex-038.json",
+      "sourceSha256": "6ee259d300042638ca1f4acd97e624e6414be990e44b7fc8de62cb6010bfe548",
+      "receiptPath": "sources/editorial/exam/reviews-monthly/hex-038.json",
+      "secondReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-038.json",
+      "independentFullArticleReadback": 12,
+      "readingPath": "docs/exam/monthly-preview/hex-038.md",
+      "outcomes": {
+        "favourable": 0,
+        "difficult": 12
+      }
     }
   ],
   "checks": {
@@ -590,16 +608,16 @@
       60,
       105
     ],
-    "independentChartComparisons": 71928,
+    "independentChartComparisons": 72252,
     "independentChartMismatches": 0,
-    "dateCases": 5328,
-    "judgmentCorrectionArticles": 2402,
+    "dateCases": 5352,
+    "judgmentCorrectionArticles": 2414,
     "machineReport": "docs/review/EXAM_MONTHLY_CHECKS.json"
   },
   "ruleFindingStatuses": {
     "open-priority": 75,
     "corrected-unsupported-scenes": 4,
-    "interpreted-with-limits": 178,
+    "interpreted-with-limits": 179,
     "open-interpretation": 29,
     "open": 1,
     "corrected-editorial-language": 66
@@ -1326,24 +1344,31 @@
   },
   "nextExpectedKey": {
     "primaryId": 38,
-    "movingLine": 1,
+    "movingLine": 2,
     "monthBranch": "寅"
   },
-  "partiallyPublishedHexagrams": [],
-  "independentWholeArticleReadback": 1586,
-  "revisedArticlesSincePrevious": 12,
-  "recentRevisedKeys": [
-    "10/6/寅",
-    "10/6/卯",
-    "10/6/辰",
-    "10/6/巳",
-    "10/6/午",
-    "10/6/未",
-    "10/6/申",
-    "10/6/酉",
-    "10/6/戌",
-    "10/6/亥",
-    "10/6/子",
-    "10/6/丑"
-  ]
+  "partiallyPublishedHexagrams": [
+    {
+      "primaryId": 38,
+      "name": "火泽睽",
+      "articles": 12,
+      "fullArticleReadback": 12,
+      "sourcePath": "sources/editorial/exam/monthly/hex-038.json",
+      "sourceSha256": "6ee259d300042638ca1f4acd97e624e6414be990e44b7fc8de62cb6010bfe548",
+      "receiptPath": "sources/editorial/exam/reviews-monthly/hex-038.json",
+      "secondReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-038.json",
+      "independentFullArticleReadback": 12,
+      "readingPath": "docs/exam/monthly-preview/hex-038.md",
+      "outcomes": {
+        "favourable": 0,
+        "difficult": 12
+      },
+      "completedMovingLines": [
+        1
+      ]
+    }
+  ],
+  "independentWholeArticleReadback": 1598,
+  "revisedArticlesSincePrevious": 0,
+  "recentRevisedKeys": []
 }
