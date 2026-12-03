@@ -10,7 +10,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { EVENT_LIST, YUXIAJI_SOURCE, ZODIAC, ymd, type AlmanacBasisAnswer, type AlmanacCellData, type AlmanacEventAnswer, type AlmanacJudgedData, type AlmanacLeafData, type Couple, type EventId } from '../domain/almanacShared';
-import { AlmanacLocked, fetchBasis, fetchEvent, fetchLeaf, fetchMonth } from '../services/almanac';
+import { AlmanacLocked, fetchBasis, fetchEvent, fetchLeaf, fetchMonth, peekLeaf } from '../services/almanac';
 import '../almanac.css';
 
 type Judged = AlmanacJudgedData;
@@ -42,7 +42,9 @@ const eventLabel = (id: EventId | 'all') => EVENT_LIST.find((e) => e.id === id)?
 /** 首页上的一行：今日宜什么、忌什么，点开去「黄历」。 */
 export function AlmanacStrip({ onOpen, tile = false }: { onOpen: () => void; tile?: boolean }) {
   const date = ymd(new Date());
-  const { data: t } = useRemote(`day:${date}`, () => fetchLeaf(date));
+  const [kept] = useState(() => peekLeaf(date));
+  const { data: fetched } = useRemote(`day:${date}`, () => fetchLeaf(date));
+  const t = fetched ?? kept;
   // 撕页的「忌」先列百事忌，这里只取各事的忌。
   const yi = (t?.yi ?? []).filter((x) => x !== '祈福还愿').slice(0, 3).map((x) => x.slice(0, 2));
   const ji = (t?.ji ?? []).filter((x) => EVENT_LIST.some((e) => e.label === x)).slice(0, 2).map((x) => x.slice(0, 2));
@@ -52,8 +54,10 @@ export function AlmanacStrip({ onOpen, tile = false }: { onOpen: () => void; til
     return (
       <button type="button" className="today-tile today-alm" onClick={onOpen}>
         <small>今日黄历</small>
-        <b>{t?.lunarLabel || `${d.getMonth() + 1}月${d.getDate()}日`}</b>
-        <span className="today-sub">{t ? `${t.ganzhi}日 · ${t.jianchu}日` : '看今天宜什么、忌什么'}</span>
+        {/* 取到之前先占着位置（灰条），不先写公历日子再跳成农历。 */}
+        {t ? <b>{t.lunarLabel}</b> : <b className="today-wait" aria-label={`${d.getMonth() + 1}月${d.getDate()}日`} />}
+        {t ? <span className="today-sub">{`${t.ganzhi}日 · ${t.jianchu}日`}</span> : <span className="today-wait is-short" aria-hidden="true" />}
+        {!t && <span className="today-wait is-line" aria-hidden="true" />}
         {t && (
           <span className="today-yiji">
             <em className="is-yi">宜</em>

@@ -33,7 +33,37 @@ async function getJSON<T>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-export const fetchLeaf = (date: string) => once(`day:${date}`, () => getJSON<AlmanacLeafData>(`/api/almanac/day?d=${date}`));
+const LEAF_KEY = 'wengua.almanac.days.v1';
+function keptLeaves(): Record<string, AlmanacLeafData> {
+  try {
+    return JSON.parse(localStorage.getItem(LEAF_KEY) || '{}') as Record<string, AlmanacLeafData>;
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * 某一天的撕页，这台设备上存过的就立即给（按日期结果固定）。首页的「今日黄历」因此一打开就在，不等
+ * 服务器（2026-12-03，用户：有些地方第一时间没加载出来）。只留最近十来天。
+ */
+export function peekLeaf(date: string): AlmanacLeafData | null {
+  return keptLeaves()[date] ?? null;
+}
+
+export const fetchLeaf = (date: string) =>
+  once(`day:${date}`, async () => {
+    const kept = peekLeaf(date);
+    if (kept) return kept;
+    const leaf = await getJSON<AlmanacLeafData>(`/api/almanac/day?d=${date}`);
+    try {
+      const all = { ...keptLeaves(), [date]: leaf };
+      const days = Object.keys(all).sort().slice(-12);
+      localStorage.setItem(LEAF_KEY, JSON.stringify(Object.fromEntries(days.map((d) => [d, all[d]]))));
+    } catch {
+      /* only a convenience */
+    }
+    return leaf;
+  });
 export const fetchMonth = (month: string) => once(`month:${month}`, () => getJSON<{ cells: AlmanacCellData[] }>(`/api/almanac/month?m=${month}`).then((x) => x.cells));
 
 /** 当前登录账号的令牌（游客也算登录，只是不是会员）；没登录则无。 */

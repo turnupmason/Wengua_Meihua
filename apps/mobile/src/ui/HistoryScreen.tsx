@@ -11,7 +11,7 @@ import { isAsking, localDay, timingOf, type Followups } from '../domain/followup
 import { CoachTip, coach } from './coach';
 import { placeStore } from './placeStore';
 import { recordsHtml, recordsText } from '../domain/exportRecords';
-import { downloadText, nativeExport, printHtml, shareText } from './exportRecords';
+import { downloadText, exportFonts, nativeExport, printHtml, sharePdf, shareText } from './exportRecords';
 import type { Strings } from '../domain/i18n';
 import { hexBits, shortName } from '../domain/hexBits';
 import { MiniGua } from './MiniGua';
@@ -113,6 +113,23 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
   const exportItems = () => {
     const notes = journal.all();
     return history.list().map((r) => ({ record: r, question: r.question ? shownQuestion(r.questionId, r.question, lang) : r.stages.primary.name, notes: notes[r.castId]?.notes ?? [] }));
+  };
+  const [pdfBusy, setPdfBusy] = useState(false);
+  /** 存为 PDF: the laid-out document (iPhone: shared as a PDF file; browser: printed to PDF). */
+  const savePdf = async () => {
+    if (pdfBusy) return;
+    setPdfBusy(true);
+    try {
+      const html = recordsHtml(exportItems(), lang, new Date(), { fonts: await exportFonts(), pageMargins: !nativeExport() });
+      if (!nativeExport()) return printHtml(html);
+      const day = new Date();
+      const stamp = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
+      const how = await sharePdf(html, `${lang === 'en' ? 'Wengua' : '问卦·问事录'}-${stamp}.pdf`, t.exportTitle, 'Wengua Labs · wengualabs.com');
+      // An app build without the PDF maker still hands over the text.
+      if (how === 'unavailable') await shareText(t.exportTitle, recordsText(exportItems(), lang));
+    } finally {
+      setPdfBusy(false);
+    }
   };
   // The record whose ⋯ menu is open.
   const [menu, setMenu] = useState<string | null>(null);
@@ -322,19 +339,17 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
           <p className="privacy">{t.privacy} {t.localHistoryRisk}</p>
           <div className="btn-row">
             {/* 导出（2026-12-03 用户：不用 JSON）：iPhone 上交给系统分享，网页上存 PDF 或下载文字。 */}
+            <button className="ghost-btn" disabled={!all.length || pdfBusy} onClick={() => void savePdf()}>
+              {t.exportPdf}
+            </button>
             {nativeExport() ? (
               <button className="ghost-btn" disabled={!all.length} onClick={() => void shareText(t.exportTitle, recordsText(exportItems(), lang))}>
-                {t.exportShare}
+                {t.exportShareText}
               </button>
             ) : (
-              <>
-                <button className="ghost-btn" disabled={!all.length} onClick={() => printHtml(recordsHtml(exportItems(), lang))}>
-                  {t.exportPdf}
-                </button>
-                <button className="ghost-btn" disabled={!all.length} onClick={() => downloadText(`wengua-${new Date().toISOString().slice(0, 10)}.txt`, recordsText(exportItems(), lang))}>
-                  {t.exportText}
-                </button>
-              </>
+              <button className="ghost-btn" disabled={!all.length} onClick={() => downloadText(`wengua-${new Date().toISOString().slice(0, 10)}.txt`, recordsText(exportItems(), lang))}>
+                {t.exportText}
+              </button>
             )}
             <button
               className="ghost-btn danger"

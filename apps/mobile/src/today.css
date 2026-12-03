@@ -57,3 +57,12 @@ body.paper .sheet-backdrop.followup-backdrop:has(.daily-pop.is-brand) { backgrou
 .confirm-get span { font: 14px/1.6 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; color: rgba(243, 238, 228, 0.8); }
 .confirm-precepts { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 2px solid rgba(198, 177, 139, 0.45); display: grid; gap: 6px; }
 .confirm-precepts li { font: 14px/1.7 'WenguaSerif', 'Noto Serif SC', 'Songti SC', serif; color: rgba(243, 238, 228, 0.85); letter-spacing: 0.04em; }
+
+/* 还没取到时的占位（2026-12-03）：与取到后同样大小，淡淡地呼吸，不跳。 */
+@keyframes todayWait { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.9; } }
+.today-wait { display: block; height: 18px; width: 72%; margin-top: 6px; border-radius: 5px; background: rgba(243, 238, 228, 0.1); animation: todayWait 1.4s ease-in-out infinite; }
+.today-wait.is-short { height: 12px; width: 52%; margin-top: 7px; }
+.today-wait.is-line { height: 12px; width: 64%; margin-top: 8px; }
+.today-tile.is-waiting::after { display: none; }
+.today-tile.is-waiting .today-bars i { background: rgba(198, 177, 139, 0.22); animation: todayWait 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .today-wait, .today-tile.is-waiting .today-bars i { animation: none; } }

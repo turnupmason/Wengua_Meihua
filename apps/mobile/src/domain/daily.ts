@@ -63,6 +63,52 @@ export function createDaily(store: KeyValueStore = safeStore('local'), now: () =
 
 export type Daily = ReturnType<typeof createDaily>;
 
+const VIEW_KEY = 'wengua.daily.view.v1';
+
+/** What 首页's 今日一卦 shows, kept for the day so the tile is there the moment 首页 opens (2026-12-03,
+ *  the user: 今日一卦 came 2–3 seconds after 黄历) instead of waiting for the texts to load. */
+export interface DailySnapshot {
+  day: string;
+  id: number;
+  name: string;
+  theme: string;
+  bits: number[];
+  text: string;
+  vernacular: string;
+  imageVernacular: string;
+  movingLine: number;
+  line: { label: string; text: string; vernacular: string };
+  timeLabel: string;
+}
+
+export function keepDailySnapshot(s: DailySnapshot, store: KeyValueStore = safeStore('local')) {
+  try {
+    store.setItem(VIEW_KEY, JSON.stringify(s));
+  } catch {
+    /* only a convenience */
+  }
+}
+
+/** Today's snapshot, or null when there is none for today. */
+export function dailySnapshot(now = new Date(), store: KeyValueStore = safeStore('local')): DailySnapshot | null {
+  try {
+    const s = JSON.parse(store.getItem(VIEW_KEY) || 'null') as DailySnapshot | null;
+    return s && s.day === localDay(now) && Number.isInteger(s.id) && Array.isArray(s.bits) && s.bits.length === 6 ? s : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Whether today's 今日一卦 has been opened. */
+export function dailySeen(store: KeyValueStore = safeStore('local')): boolean {
+  try {
+    const d = JSON.parse(store.getItem(DAILY_KEY) || 'null');
+    return !!d?.seen;
+  } catch {
+    return false;
+  }
+}
+
 export interface MetEntry {
   /** First met (ISO). */
   at: string;

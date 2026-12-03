@@ -30,7 +30,20 @@ export interface DailyView {
 /** `tile`: the square on 首页 under 开始问卦 (2026-12-03), with the hexagram drawn small. */
 export function DailyCard({ t, daily, tile = false }: { t: Strings; daily: DailyView | null; tile?: boolean }) {
   const [open, setOpen] = useState(false);
-  if (!daily) return null;
+  // 首页的方块在今日一卦算好之前先占着位置，黄历不会先跑到左边（2026-12-03 用户的反馈）。
+  if (!daily)
+    return tile ? (
+      <div className="today-tile today-daily is-waiting" aria-busy="true">
+        <small>{t.dailyKicker}</small>
+        <span className="today-bars" aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <i key={i} />
+          ))}
+        </span>
+        <span className="today-wait" aria-hidden="true" />
+        <span className="today-wait is-short" aria-hidden="true" />
+      </div>
+    ) : null;
   const close = () => {
     setOpen(false);
     daily.onSeen();
