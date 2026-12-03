@@ -118,7 +118,7 @@ export const ITEMS = {
   question:{mode:'narrative', question_type:'examination_result', question:'这次考试能通过吗', sourceDomainIds:['domain-09']},
   scopeNote:'本页的“这次”只指本次考试能否达到合格要求。',
   verdictLabel:{favourable:'这次考试能通过', difficult:'这次考试过不了'},
-  verdict:{favourable:/(?:能|能够|可以)通过|能过|过得了|考得过|能合格|能过线/u, difficult:/不能通过|过不了|无法通过|考不过|合格不了|还差一截|离合格线还差|没能过线/u},
+  verdict:{favourable:/(?:能|能够|可以)通过|能过|过得了|考得过|能合格|能过线/u, difficult:/不能通过|过不了|无法通过|考不过|合格不了|还差一截|离合格线还差|没能过线|难(?:以)?合格|够不(?:上|着|到)合格(?:线|要求)?|达不到合格(?:线|要求)|合格线还够不上|落在合格线[以之]?下/u},
   note:{favourable:/定为能过/u, difficult:/定为过不了|定为不成/u},
  },
 };
