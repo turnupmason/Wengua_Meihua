@@ -515,6 +515,8 @@ body.paper .tab-bar { grid-template-columns: repeat(4, 1fr); background: rgba(27
 body.paper .tab-bar button { color: var(--ya-2); }
 body.paper .tab-bar button.is-on { color: var(--jin); font-weight: 500; }
 body.in-flow .tab-bar { display: none; }
+/* 问事各步是深绿整页：底部那条浅色渐变会在手机底部露出一道白条（2026-12-03 用户真机所见），这里不要。 */
+body.paper.in-flow .temple .temple-bottom { background: none; }
 
 /* 象: the 卦笺's head on dark green, the hexagrams in gold, the moving line and marks in a light cinnabar. */
 body.paper .jian-bar:not(.study-bar) { background: var(--lu); color: var(--ya); border-bottom: 1px solid var(--gold-rule); }
@@ -609,3 +611,36 @@ body.paper .dark-notes .alm-strip { margin-top: 8px; }
 body.paper .plan-sub { color: #6f6250; }
 body.paper .plan-tag { white-space: nowrap; }
 body.paper.night .plan-sub { color: rgba(239, 230, 210, 0.66); }
+
+/* 断语何以可信（2026-12-03 用户真机反馈）：每段首行空两格，段与段之间留一点距离，不再一句一行地顶格。 */
+.member-story p { text-indent: 2em; text-align: justify; }
+.member-story p + p { margin-top: 6px; }
+body.paper .member-story p { font: 14px/1.85 var(--sans); color: #5f5138; }
+body.paper.night .member-story p { color: rgba(239, 230, 210, 0.78); }
+
+/* 跟着做一次（2026-12-03）：一张小卡贴在屏幕另一半，不挡要点的地方；玄墨绿、香槟金，与开头介绍一套。
+   要点的那一处一圈金光在呼吸。 */
+:root body.paper .tour-card.is-pinned {
+  position: fixed; padding: 13px 16px 6px; border-radius: 14px;
+  border: 1px solid rgba(198, 177, 139, 0.42);
+  background: #202724; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+:root body.paper .tour-card.is-pinned .tour-count { color: #c6b18b; letter-spacing: 0.2em; }
+:root body.paper .tour-card.is-pinned h3 { font: 600 17.5px var(--song-head, var(--serif)); color: #f3eee4; margin-bottom: 4px; }
+:root body.paper .tour-card.is-pinned .tour-text { font: 14.5px/1.7 var(--sans); color: rgba(243, 238, 228, 0.78); }
+:root body.paper .tour-card.is-pinned .tour-skip { font: 13.5px var(--sans); color: rgba(243, 238, 228, 0.5); }
+:root body.paper .tour-card.is-pinned .tour-prev { font: 500 14.5px var(--sans); color: #c6b18b; }
+:root body.paper .tour-card.is-pinned .tour-next { border: 0; background: #c6b18b; color: #1b221f; font: 600 14.5px var(--sans); }
+:root body.paper .tour-card.is-pinned .tour-wait { font: 500 13.5px var(--sans); color: #c6b18b; }
+:root body.paper .tour-layer.is-tap .tour-hole {
+  box-shadow: 0 0 0 9999px rgba(10, 14, 12, 0.5), 0 0 0 2px #c6b18b;
+  animation: tourPulse 1.6s ease-in-out infinite;
+}
+@keyframes tourPulse {
+  0%, 100% { box-shadow: 0 0 0 9999px rgba(10, 14, 12, 0.5), 0 0 0 2px #c6b18b, 0 0 0 0 rgba(198, 177, 139, 0.55); }
+  50% { box-shadow: 0 0 0 9999px rgba(10, 14, 12, 0.5), 0 0 0 2px #c6b18b, 0 0 0 9px rgba(198, 177, 139, 0); }
+}
+@media (prefers-reduced-motion: reduce) { body.paper .tour-layer.is-tap .tour-hole { animation: none; } }
+
+/* 会员页从「我的」里打开时要盖在「我的」之上（2026-12-03 自查：原来开在下面，点「开通」像没反应）。 */
+.sheet-backdrop.member-backdrop { z-index: 80; }

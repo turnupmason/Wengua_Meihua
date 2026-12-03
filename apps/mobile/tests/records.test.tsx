@@ -78,12 +78,21 @@ describe('藏经阁', () => {
 
   it('opens a hexagram page with its lines, marks the line used by the reading, and links each change', async () => {
     const knowledge = await testKnowledge();
-    let went: number | null = null;
-    render(<HexagramPage knowledge={knowledge} target={{ hexagramId: 34, line: 1, context: '本次问事：本卦雷天大壮，初九动' }} t={STRINGS.zh} lang="zh" onNavigate={(x) => (went = x.hexagramId)} onBack={() => {}} />);
+    let left = 0;
+    render(<HexagramPage knowledge={knowledge} target={{ hexagramId: 34, line: 1, context: '本次问事：本卦雷天大壮，初九动' }} t={STRINGS.zh} lang="zh" onBack={() => (left += 1)} />);
     expect(screen.getByText('本次问事：本卦雷天大壮，初九动')).toBeTruthy();
     expect(document.querySelectorAll('.hex-lines li').length).toBeGreaterThanOrEqual(6);
     expect(document.querySelector('.hex-lines li.is-target')?.textContent).toMatch(/初九/);
+    // 此爻变 opens that hexagram in the same page; ← (or a swipe from the left edge) comes back to 大壮 first.
+    const changed = knowledge.library.getChangedHexagram(34, 1);
     fireEvent.click(screen.getAllByRole('button', { name: /此爻变 → / })[0]);
-    expect(went).toBe(knowledge.library.getChangedHexagram(34, 1).id);
+    const page = () => document.querySelector('.hex-page')?.textContent ?? '';
+    expect(page()).toContain(changed.name);
+    const back = () => fireEvent.click(document.querySelector<HTMLElement>('.hex-page .icon-btn')!);
+    back();
+    expect(page()).toContain('雷天大壮');
+    expect(left).toBe(0);
+    back();
+    expect(left).toBe(1);
   });
 });

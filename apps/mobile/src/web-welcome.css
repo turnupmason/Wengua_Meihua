@@ -721,3 +721,10 @@
   font-weight: 700; font-size: 14px; text-decoration: none;
 }
 .appbar-x { flex: none; border: 0; background: none; color: rgba(239, 230, 210, .6); font-size: 16px; padding: 6px; cursor: pointer; }
+
+/* 在 iPhone App 里打开（2026-12-03：「我的 · 了解问卦」与开头介绍页的「看完整介绍」）：让出状态栏与底部，
+   左上一个返回，右上在「问卦介绍」与「关于我们」之间切换，不显示登录按钮。 */
+.ww.is-app { z-index: 240; padding-top: var(--safe-t, 0px); padding-bottom: var(--safe-b, 0px); }
+.ww .gnav .ww-close { flex: none; width: 40px; height: 40px; margin-right: -6px; border: 0; background: none; color: var(--jin); font: 22px var(--sans); cursor: pointer; }
+.ww .gnav .links a.ww-switch { display: inline; color: var(--jin); font-size: 15px; letter-spacing: 0.08em; }
+.ww.is-app .gnav .brand b { display: inline; }

@@ -30,6 +30,7 @@ body.paper.night .alm-page, .ww.dark .alm-page, .alm.is-dark .alm-page {
 
 /* 选事 */
 .alm-label { margin: 0 0 10px; font: 14px var(--sn); color: var(--mo-2); }
+.alm-label b { display: block; margin-bottom: 2px; font: 600 17px var(--hd); letter-spacing: 0.06em; color: var(--mo); }
 .alm-events { display: flex; flex-wrap: wrap; gap: 8px; }
 .alm-events button {
   height: 36px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--rule-2); background: var(--card); color: var(--mo);
@@ -43,9 +44,9 @@ body.paper.night .alm-page, .ww.dark .alm-page, .alm.is-dark .alm-page {
 .alm-couple .alm-src { grid-column: 1 / -1; margin: 0; }
 .alm-warnline { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--xiong-bg); color: var(--xiong); font: 14.5px var(--sn); }
 @media (max-width: 999px) {
-  .alm-events { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 8px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
-  .alm-events::-webkit-scrollbar { display: none; }
-  .alm-events button { flex: none; height: 34px; padding: 0 13px; font-size: 14.5px; }
+  /* 手机上十五件事一眼全看见（2026-12-03：横向滑动时用户找不到要看的事）。 */
+  .alm-events { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .alm-events button { height: 36px; padding: 0 4px; font-size: 14px; white-space: nowrap; }
   .alm-pagehead h2 { font-size: 27px; }
 }
 

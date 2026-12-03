@@ -268,7 +268,7 @@ export function AlmanacPage({ onClose, member = false, onUpgrade, cta = '开通�
       </header>
 
       <div className="alm-pick">
-        <p className="alm-label">要办什么事？选一件，日历上就标出好日子{!member && <span className="alm-member-tag">会员</span>}</p>
+        <p className="alm-label"><b>要看什么事？{!member && <span className="alm-member-tag">会员</span>}</b>选一件要办的事，日历上就标出宜办的好日子；只看黄历，就看每天的宜忌。</p>
         <div className="alm-events" role="radiogroup" aria-label="要办的事">
           <button type="button" role="radio" aria-checked={event === 'all'} className={event === 'all' ? 'on' : ''} onClick={() => pick('all')}>只看黄历</button>
           {EVENT_LIST.map((e) => (

@@ -3,6 +3,7 @@
  * reading as it was given then (frozen; never rewritten) → what happened later (notes appended
  * with their own dates). The original and the follow-up stay visibly separate.
  */
+import { useEdgeSwipeBack } from './edgeSwipe';
 import { otherTimeZone } from './timeText';
 import { useState } from 'react';
 import type { CastRecord } from '../domain/cast';
@@ -42,6 +43,7 @@ interface Props {
 }
 
 export function RecordDetail({ record: r, journal, followups = null, remindOn = false, t, onOpen, onBack, onChanged }: Props) {
+  const swipe = useEdgeSwipeBack(onBack);
   const [note, setNote] = useState('');
   const [saveError, setSaveError] = useState(false);
   const [entry, setEntry] = useState(() => journal.get(r.castId));
@@ -67,7 +69,7 @@ export function RecordDetail({ record: r, journal, followups = null, remindOn = 
     }
   };
   return (
-    <article className="record-detail">
+    <article className="record-detail" {...swipe}>
       <header className="screen-head">
         <button className="icon-btn desk-back" onClick={onBack} aria-label={t.back}>
           ←<span className="desk-back-label">{t.history}</span>

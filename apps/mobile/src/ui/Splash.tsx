@@ -21,6 +21,8 @@ interface Props {
   profile?: Profile | null;
   auth?: AuthProvider;
   onSignIn?: (method: SignInMethod, name: string, email?: { email: string; code: string }) => void;
+  /** 登录卡片「断语何以可信」：App 里重开登录前的介绍页（ui/FirstRun）。 */
+  onAbout?: () => void;
   /** The 3D courtyard is rendering behind: drop the painted backdrop and show it. */
   live?: boolean;
   /** Loading progress 0..1, or null once ready. */
@@ -54,7 +56,7 @@ function useSceneShown(live: boolean) {
   return shown;
 }
 
-export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch, mode = 'title', profile, auth, onSignIn, live = false, welcoming = false, signInError }: Props) {
+export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch, mode = 'title', profile, auth, onSignIn, onAbout, live = false, welcoming = false, signInError }: Props) {
   const sceneShown = useSceneShown(live && progress === null);
   // Over the live gate, 「轻触 · 入殿」 waits until the gate is drawn.
   const titleReady = progress === null && !error && mode === 'title';
@@ -65,7 +67,6 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
   const [showEmail, setShowEmail] = useState(false);
   const [codeSent, setCodeSent] = useState(false);
   const [sending, setSending] = useState(false);
-  const [showAbout, setShowAbout] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const can = (m: SignInMethod) => !!auth?.methods.includes(m);
   // The three ways in (2026-11-17, the US App Store first: Apple, Google, an email code), always
@@ -214,7 +215,7 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
             {anyProvider && guest}
             <p className="login-note">{anyProvider ? t.loginNoteOnline : t.loginNote}</p>
             {/* On the web the explanation is the homepage's own section, not a popup over the sign-in. */}
-            <button type="button" className="about-link" onClick={(e) => (onWeb() ? (e.stopPropagation(), goHomepage(undefined, 'why')) : setShowAbout(true))}>
+            <button type="button" className="about-link" onClick={(e) => (onWeb() ? (e.stopPropagation(), goHomepage(undefined, 'why')) : onAbout?.())}>
               {t.aboutJudgments} ›
             </button>
             {onWeb() && (
@@ -262,22 +263,6 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
           </>
         )}
       </div>
-      {showAbout && (
-        <div className="splash-about" onClick={() => setShowAbout(false)}>
-          <section role="dialog" aria-label={t.modelStoryTitle} onClick={(e) => e.stopPropagation()}>
-            <header>
-              <h2>{t.modelStoryTitle}</h2>
-              <button type="button" className="icon-btn" onClick={() => setShowAbout(false)} aria-label={t.close}>
-                ✕
-              </button>
-            </header>
-            {t.modelStory.map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
-          </section>
-        </div>
-      )}
-
       {welcoming && (
         <div className="splash-welcome-gate" role="status">
           <p>{t.welcomeEnter}</p>

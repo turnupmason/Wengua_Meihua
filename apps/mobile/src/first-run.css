@@ -1,0 +1,96 @@
+/* 开头介绍（FirstRun.tsx）：登录前左右滑的几页。玄墨绿底、香槟金字，与开篇同一套。 */
+.fr {
+  --fr-ink: #202724;
+  --fr-jin: #c6b18b;
+  --fr-ya: #f3eee4;
+  --fr-dim: rgba(243, 238, 228, 0.66);
+  --fr-line: rgba(198, 177, 139, 0.26);
+  --fr-head: 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', serif;
+  --fr-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+  position: fixed; inset: 0; z-index: 230; display: flex; flex-direction: column;
+  background: radial-gradient(ellipse 120% 70% at 50% 28%, #2b3530 0%, #202724 58%, #1a201d 100%);
+  color: var(--fr-ya); font-family: var(--fr-sans);
+  padding: calc(var(--safe-t, 0px) + 10px) 0 calc(var(--safe-b, 0px) + 14px);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.fr-top { display: flex; align-items: center; justify-content: space-between; padding: 6px 20px; min-height: 40px; }
+.fr-brand { font: 400 12px/1 var(--fr-head); letter-spacing: 0.4em; color: var(--fr-jin); }
+.fr-skip { border: 0; background: none; color: var(--fr-dim); font: 14px var(--fr-sans); padding: 8px 4px; }
+
+.fr-viewport { flex: 1; overflow: hidden; position: relative; min-height: 0; }
+.fr-track { display: flex; height: 100%; transition: transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1); will-change: transform; }
+.fr-page {
+  flex: 0 0 100%; height: 100%; box-sizing: border-box; overflow-y: auto;
+  display: flex; flex-direction: column; justify-content: center; padding: 8px 28px 12px;
+}
+.fr-art { min-height: 190px; display: grid; place-items: center; margin-bottom: 26px; }
+.fr-kicker { margin: 0; font: 12.5px var(--fr-sans); letter-spacing: 0.24em; color: var(--fr-jin); }
+.fr-page h2 { margin: 10px 0 0; font: 400 26px/1.4 var(--fr-head); letter-spacing: 0.06em; color: var(--fr-ya); }
+.fr-text { margin: 14px 0 0; font: 15.5px/1.85 var(--fr-sans); color: var(--fr-dim); text-align: justify; }
+
+.fr-mark { width: 112px; height: 124px; color: var(--fr-jin); }
+.fr-mark svg { width: 100%; height: 100%; }
+
+.fr-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; width: 100%; max-width: 330px; }
+.fr-fields span {
+  padding: 13px 0; text-align: center; border: 1px solid var(--fr-line); border-radius: 10px;
+  font: 400 15px var(--fr-head); letter-spacing: 0.06em; color: var(--fr-dim);
+}
+.fr-fields span.is-on { border-color: var(--fr-jin); color: var(--fr-jin); background: rgba(198, 177, 139, 0.1); }
+.fr-picked { grid-column: 1 / -1; margin: 10px 0 0; text-align: center; font: 14px var(--fr-sans); color: var(--fr-dim); }
+.fr-picked i { font-style: normal; color: var(--fr-jin); margin: 0 4px; }
+.fr-picked b { font-weight: 500; color: var(--fr-ya); }
+
+.fr-trio { display: flex; justify-content: center; gap: 18px; }
+.fr-trio > div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.fr .fr-trio .hexagram-svg .bar, body.paper .fr .fr-trio .hexagram-svg .bar { fill: #c9a265; filter: none; }
+.fr .fr-trio .hexagram-svg .moving .bar, body.paper .fr .fr-trio .hexagram-svg .moving .bar { fill: #ff5a2c; filter: drop-shadow(0 0 4px rgba(255, 110, 50, 0.8)); }
+.fr-trio b { font: 400 14.5px var(--fr-head); color: var(--fr-ya); letter-spacing: 0.04em; }
+.fr-trio small { font: 12px var(--fr-sans); color: var(--fr-jin); }
+
+.fr-reading { width: 100%; max-width: 340px; display: grid; gap: 9px; }
+.fr-reading > div {
+  display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 10px;
+  padding: 12px 14px; border: 1px solid var(--fr-line); border-radius: 10px; background: rgba(255, 255, 255, 0.03);
+}
+.fr-reading small { font: 13px var(--fr-head); color: var(--fr-jin); letter-spacing: 0.1em; }
+.fr-reading b { font: 500 15px var(--fr-sans); color: var(--fr-ya); }
+.fr-reading span { font: 14px/1.5 var(--fr-sans); color: var(--fr-dim); }
+.fr-reading em { font-style: normal; font-size: 12px; padding: 1px 6px; border-radius: 4px; margin-left: 2px; }
+.fr-reading em.is-ji { color: #63c487; background: rgba(99, 196, 135, 0.14); }
+.fr-reading em.is-xiong { color: #e8735f; background: rgba(232, 115, 95, 0.14); }
+
+.fr-events { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; max-width: 340px; }
+.fr-events span {
+  padding: 9px 0; text-align: center; border: 1px solid var(--fr-line); border-radius: 999px;
+  font: 13.5px var(--fr-sans); color: var(--fr-dim);
+}
+.fr-events span:nth-child(4) { border-color: var(--fr-jin); color: var(--fr-jin); }
+
+.fr-stats { width: 100%; max-width: 340px; display: grid; gap: 10px; }
+.fr-stats > div { display: grid; grid-template-columns: 78px 1fr; align-items: baseline; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--fr-line); }
+.fr-stats b { font: 400 26px/1.3 var(--fr-head); color: var(--fr-jin); }
+.fr-stats span { font: 13.5px/1.55 var(--fr-sans); color: var(--fr-dim); }
+/* 断语何以可信：一整段，首行缩进，不另起短行。 */
+.fr-page:last-child .fr-text { text-indent: 2em; font-size: 14.5px; }
+
+.fr-foot { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6px 24px 0; }
+.fr-dots { display: flex; gap: 7px; }
+.fr-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(243, 238, 228, 0.22); transition: width 0.25s, background 0.25s; }
+.fr-dots i.is-on { width: 18px; border-radius: 3px; background: var(--fr-jin); }
+.fr-nav { display: flex; gap: 10px; width: 100%; max-width: 360px; }
+.fr-nav button, .fr-go {
+  flex: 1; height: 50px; border-radius: 12px; font: 500 16px var(--fr-sans); letter-spacing: 0.12em;
+}
+.fr-prev { border: 1px solid var(--fr-line); background: none; color: var(--fr-dim); }
+.fr-prev:disabled { opacity: 0.35; }
+.fr-next, .fr-go { border: 0; background: var(--fr-jin); color: #1b221f; }
+.fr-go { width: 100%; max-width: 360px; flex: none; }
+.fr-more { border: 0; background: none; color: var(--fr-jin); font: 14px var(--fr-sans); padding: 2px 8px; }
+
+@media (max-height: 700px) {
+  .fr-art { min-height: 150px; margin-bottom: 16px; }
+  .fr-page h2 { font-size: 23px; }
+  .fr-text { font-size: 14.5px; line-height: 1.75; }
+}
+@media (prefers-reduced-motion: reduce) { .fr-track { transition: none; } }

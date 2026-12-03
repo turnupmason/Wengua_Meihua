@@ -4,7 +4,8 @@
  * hexagram, and where the text comes from. Opened from the 藏经阁 shelf or straight from a reading's
  * evidence, in which case the line used by the reading is marked and scrolled to.
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useEdgeSwipeBack } from './edgeSwipe';
 import type { Knowledge } from '../knowledge/knowledge';
 import type { Strings } from '../domain/i18n';
 import type { Lang } from '../domain/settings';
@@ -28,11 +29,20 @@ interface Props {
   target: BookTarget;
   t: Strings;
   lang: Lang;
-  onNavigate: (target: BookTarget) => void;
+  /** No longer used: the page keeps its own trail of hexagrams opened from it. */
+  onNavigate?: (target: BookTarget) => void;
   onBack: () => void;
 }
 
-export function HexagramPage({ knowledge, target, t, lang, onNavigate, onBack }: Props) {
+export function HexagramPage({ knowledge, target: opened, t, lang, onBack: leave }: Props) {
+  // 卦页里点到别的卦（变卦、互卦）一页页往下翻；← 和右滑先一页页退回，退到最初那一卦再离开
+  // （2026-12-03：用户说点了别的卦就回不去了）。
+  const [trail, setTrail] = useState<BookTarget[]>([]);
+  useEffect(() => setTrail([]), [opened]);
+  const target = trail[trail.length - 1] ?? opened;
+  const onNavigate = (next: BookTarget) => setTrail((s) => [...s, next]);
+  const onBack = () => (trail.length ? setTrail((s) => s.slice(0, -1)) : leave());
+  const swipe = useEdgeSwipeBack(onBack);
   const lib = knowledge.library;
   const h = lib.getHexagram(target.hexagramId);
   const mutual = lib.getMutualHexagram(h.id);
@@ -46,11 +56,11 @@ export function HexagramPage({ knowledge, target, t, lang, onNavigate, onBack }:
   const src = (ref: { startLine: number; endLine: number }) => t.bookSourceLines(ref.startLine, ref.endLine);
 
   return (
-    <article className="hex-page" aria-labelledby={`hp-${h.id}`}>
+    <article className="hex-page" aria-labelledby={`hp-${h.id}`} {...swipe}>
       <div ref={top} />
       <header className="hex-page-head">
         <button className="icon-btn desk-back" onClick={onBack} aria-label={t.back}>
-          ←<span className="desk-back-label">{t.allHexagrams}</span>
+          ←<span className="desk-back-label">{trail.length ? t.back : t.allHexagrams}</span>
         </button>
         <p className="hex-page-kicker">{t.library}</p>
         <span />

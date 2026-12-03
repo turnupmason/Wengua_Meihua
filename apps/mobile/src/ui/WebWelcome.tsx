@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { CLOUD, native } from '../services/cloud';
 import { BrandMark } from './BrandMark';
+import { useEdgeSwipeBack } from './edgeSwipe';
 import { DOMAINS, enabledQuestions, questionById, readinessOf } from '../domain/questionCatalog';
 import type { Profile } from '../domain/profile';
 import '../web-welcome.css';
@@ -499,6 +500,8 @@ interface Props {
   /** A question picked on the homepage: cast it at once. */
   onAsk: (questionId: string) => void;
   onNavigate: (page: WelcomePage, anchor?: string) => void;
+  /** Shown inside the iPhone app (我的 · 了解问卦, the first-run pages): a ← back, no sign-in buttons. */
+  onClose?: () => void;
 }
 
 const THEME_KEY = 'wengua.web.theme';
@@ -571,12 +574,13 @@ function AppBar() {
   );
 }
 
-export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props) {
+export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate, onClose }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [dark, toggleTheme] = useWebTheme();
   useEffect(() => {
+    if (onClose) return;
     document.title = page === 'about' ? '关于问卦 · Wengua' : '问卦 · 梅花易数';
-  }, [page]);
+  }, [page, onClose]);
   // Things rise into place as they scroll into view (none when motion is reduced).
   useEffect(() => {
     const box = root.current;
@@ -609,6 +613,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
     };
   }, [page]);
 
+  const swipe = useEdgeSwipeBack(() => onClose?.());
   const go = (target: WelcomePage, anchor?: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     if (target === page && anchor) {
@@ -620,6 +625,11 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
 
   const nav = (
     <header className="gnav">
+      {onClose && (
+        <button type="button" className="ww-close" onClick={onClose} aria-label="返回">
+          ←
+        </button>
+      )}
       <a className="brand" href="/" onClick={go('welcome')}>
         <BrandMark />
         <b>WENGUA</b>
@@ -638,8 +648,18 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
           )}
         </button>
-        <button type="button" className="login" onClick={onLogin}>登录</button>
-        <button type="button" className="btn gold" onClick={onStart}>开始问卦</button>
+        {onClose ? (
+          page === 'about' ? (
+            <a href="/" className="ww-switch" onClick={go('welcome')}>问卦介绍</a>
+          ) : (
+            <a href="/about" className="ww-switch" onClick={go('about')}>关于我们</a>
+          )
+        ) : (
+          <>
+            <button type="button" className="login" onClick={onLogin}>登录</button>
+            <button type="button" className="btn gold" onClick={onStart}>开始问卦</button>
+          </>
+        )}
       </nav>
     </header>
   );
@@ -654,8 +674,8 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
   );
 
   return (
-    <div className={`ww ${dark ? 'dark' : ''}`} ref={root}>
-      <AppBar />
+    <div className={`ww ${dark ? 'dark' : ''} ${onClose ? 'is-app' : ''}`} ref={root} {...(onClose ? swipe : {})}>
+      {!onClose && <AppBar />}
       {page === 'welcome' ? (
         <>
           <section className="hero">
@@ -826,7 +846,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
                 <div className="ww-plan hl"><h3>年度会员</h3><p className="p">$69.99<small> / 年</small></p><ul><li>每天五卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>折合每月 $5.83，省六成</li><li>复盘以前的卦，不计次数</li></ul></div>
                 <div className="ww-plan"><h3>单次</h3><p className="p">$1.99<small> / 篇</small></p><ul><li>解锁一篇断语全文</li><li>5 次香火包 $7.99</li><li>折合每次 $1.59，不过期</li><li>不用订阅</li></ul></div>
               </div>
-              <p className="price-note">目前在 iPhone 的问卦 App 里购买；同一账号登录网页，也能读全文。网页付款即将开通。</p>
+              {onClose ? <p className="price-note">在「我的 · 会员」里开通或购买；同一账号登录网页，也能读全文。</p> : <p className="price-note">目前在 iPhone 的问卦 App 里购买；同一账号登录网页，也能读全文。网页付款即将开通。</p>}
             </div>
           </section>
 

@@ -1148,7 +1148,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               <button
                 className="text-btn"
                 onClick={() => {
-                  coach.reset();
+                  // 只重走例子引导；旧的零散提示已停用（App.tsx）。
                   tour.reset();
                   // The arrow starts from the six fields: clear what was chosen.
                   onForm(EMPTY_FORM);

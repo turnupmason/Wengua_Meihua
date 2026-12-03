@@ -27,6 +27,10 @@ export interface MeData {
   onLibrary: () => void;
   /** 研习与校订 */
   onStudy?: () => void;
+  /** 了解问卦：登录前那几页介绍（ui/FirstRun）。 */
+  onIntro?: () => void;
+  /** 官网首页与关于我们，在 App 里打开（ui/WebWelcome）。 */
+  onSite?: () => void;
   onSignIn: () => void;
   onSignOut: () => void;
   /** Purchases open (not 内测): the plan line, credits left, and the membership sheet. */
@@ -51,6 +55,8 @@ const ICONS = {
   saved: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
   book: 'M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h9.5',
   settings: 'M5 7h14M5 12h14M5 17h14',
+  intro: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 10.5V16M12 7.5v.5',
+  site: 'M3.5 12h17M12 3.5c2.6 2.4 3.6 5.2 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.2-3.6-8.5S9.4 5.9 12 3.5zM12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z',
   study: 'M4 5.5c2.5-1 5-1 8 1 3-2 5.5-2 8-1V19c-2.5-1-5-1-8 1-3-2-5.5-2-8-1zM12 6.5V20',
   gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',
 };
@@ -199,6 +205,21 @@ export function MeScreen({ t, lang, data, onClose, onSettings }: { t: Strings; l
             <button type="button" onClick={data.onStudy}>
               <Icon d={ICONS.study} />
               <span>{t.meStudy}</span>
+              <i aria-hidden="true">›</i>
+            </button>
+          )}
+          {data.onIntro && (
+            <button type="button" onClick={data.onIntro}>
+              <Icon d={ICONS.intro} />
+              <span>{t.meIntro}</span>
+              <small>{t.meIntroLine}</small>
+              <i aria-hidden="true">›</i>
+            </button>
+          )}
+          {data.onSite && (
+            <button type="button" onClick={data.onSite}>
+              <Icon d={ICONS.site} />
+              <span>{t.meSite}</span>
               <i aria-hidden="true">›</i>
             </button>
           )}
