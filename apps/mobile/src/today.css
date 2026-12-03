@@ -1,0 +1,59 @@
+/* 首页的今日一卦与今日黄历（2026-12-03）：开始问卦下面并排两块，玄墨绿底上的细金边方块。
+   今日一卦的弹窗也改为玄墨绿底、香槟金字（原来是一大块白底）。 */
+.today-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 22px; }
+.today-row.is-one { grid-template-columns: 1fr; }
+.today-tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 128px; padding: 13px 14px 12px;
+  border-radius: 14px; border: 1px solid rgba(198, 177, 139, 0.3); background: rgba(243, 238, 228, 0.04);
+  color: #f3eee4; text-align: left; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+}
+.today-tile:active { background: rgba(243, 238, 228, 0.08); }
+.today-tile::after { content: '›'; position: absolute; right: 12px; top: 9px; font-size: 18px; color: rgba(198, 177, 139, 0.8); }
+.today-tile small { font-size: 11.5px; letter-spacing: 0.16em; color: #c6b18b; }
+.today-tile b { font: 400 19px/1.3 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif; letter-spacing: 0.04em; color: #f3eee4; margin-top: 2px; }
+.today-sub { font-size: 12px; color: rgba(243, 238, 228, 0.6); }
+.today-bars { display: flex; flex-direction: column; gap: 3px; width: 34px; margin: 6px 0 4px; }
+.today-bars i { display: block; height: 3.5px; border-radius: 1px; background: #c6b18b; }
+.today-bars i.yin { background: linear-gradient(90deg, #c6b18b 0 42%, transparent 42% 58%, #c6b18b 58%); }
+.today-bars i.mv { background: #c8604f; }
+.today-bars i.yin.mv { background: linear-gradient(90deg, #c8604f 0 42%, transparent 42% 58%, #c8604f 58%); }
+.today-alm b { margin-top: 8px; font-size: 21px; }
+.today-yiji { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: rgba(243, 238, 228, 0.82); white-space: nowrap; overflow: hidden; max-width: 100%; }
+.today-yiji em { flex: none; font-style: normal; font-size: 11px; width: 17px; height: 17px; border-radius: 4px; display: grid; place-items: center; }
+.today-yiji em.is-yi { color: #1b221f; background: #8fbf8f; }
+.today-yiji em.is-ji { color: #1b221f; background: #e39a8a; }
+.today-alm .today-yiji:first-of-type { margin-top: 4px; }
+
+/* 首页的卦环小一些，让今日两块在一屏之内。 */
+body.paper .dark-hero { padding: 3vh 0 20px; }
+body.paper .dark-emblem { width: min(46vw, 188px); }
+body.paper .dark-hero h1 { margin-top: 22px; }
+body.paper .dark-cta { margin-top: 20px; }
+
+/* 今日一卦弹窗：玄墨绿 */
+body.paper .followup-pop.daily-pop.is-brand, body.paper.night .followup-pop.daily-pop.is-brand {
+  background: #202724 !important; border: 1px solid rgba(198, 177, 139, 0.35) !important; color: #f3eee4; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45) !important;
+}
+body.paper .daily-pop.is-brand .fu-kicker b { color: #c6b18b; }
+body.paper .daily-pop.is-brand .fu-kicker span { color: rgba(243, 238, 228, 0.55); }
+body.paper .daily-pop.is-brand h3 { color: #f3eee4; }
+body.paper .daily-pop.is-brand .daily-theme { color: #c6b18b; }
+body.paper .daily-pop.is-brand .hexagram-svg .bar { fill: #c6b18b; filter: none; }
+body.paper .daily-pop.is-brand .hexagram-svg .moving .bar { fill: #d0604c; filter: none; }
+body.paper .daily-pop.is-brand .daily-body p { color: rgba(243, 238, 228, 0.78); }
+body.paper .daily-pop.is-brand .daily-body .daily-classic { color: #f3eee4; }
+body.paper .daily-pop.is-brand .daily-line { border-top-color: rgba(198, 177, 139, 0.25) !important; color: #f3eee4 !important; }
+body.paper .daily-pop.is-brand .daily-line b { color: #e08a76; }
+body.paper .daily-pop.is-brand .fu-foot button { color: #c6b18b; }
+body.paper .daily-pop.is-brand .fu-foot .daily-ok { background: #c6b18b !important; color: #1b221f !important; border: 0 !important; }
+body.paper .sheet-backdrop.followup-backdrop:has(.daily-pop.is-brand) { background: rgba(8, 10, 9, 0.55) !important; }
+
+/* 确认所问：这一卦会告诉你什么、问卦三戒（2026-12-03）。在玄墨绿的立问页上。 */
+.confirm-more { margin: 4px 0 18px; }
+.confirm-label { margin: 18px 0 8px; font: 12px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; letter-spacing: 0.16em; color: #c6b18b; }
+.confirm-get { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.confirm-get li { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: baseline; padding: 11px 14px; border-radius: 12px; background: rgba(243, 238, 228, 0.045); border: 1px solid rgba(198, 177, 139, 0.16); }
+.confirm-get b { font: 400 15px 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif; color: #c6b18b; letter-spacing: 0.06em; }
+.confirm-get span { font: 13.5px/1.6 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; color: rgba(243, 238, 228, 0.8); }
+.confirm-precepts { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 2px solid rgba(198, 177, 139, 0.45); display: grid; gap: 6px; }
+.confirm-precepts li { font: 14px/1.7 'WenguaSerif', 'Noto Serif SC', 'Songti SC', serif; color: rgba(243, 238, 228, 0.85); letter-spacing: 0.04em; }

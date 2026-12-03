@@ -76,7 +76,8 @@ describe('问事录', () => {
     history.save(r);
     render(<HistoryScreen history={history} journal={createJournal(memoryStore())} followups={createFollowups(memoryStore())} canRead={() => false} onFollowup={() => {}} t={t} onOpen={() => {}} onBack={() => {}} />);
     const item = document.querySelector('.history-main')!;
-    expect([...item.children].map((c) => c.className)).toEqual(['history-top', 'history-verdict', 'history-meta']);
+    expect([...item.children].map((c) => c.className)).toEqual(['history-hex', 'history-body']);
+    expect([...item.querySelector('.history-body')!.children].map((c) => c.className)).toEqual(['history-top', 'history-verdict', 'history-meta']);
     expect(item.querySelector('.history-verdict')!.textContent).toBe('有望通过，细节确认时要答得完整');
     // The time beside the title; the small line is the hexagrams only.
     expect(item.querySelector('.history-top .history-when')!.textContent).toMatch(/\d{1,2}:\d{2}$/);

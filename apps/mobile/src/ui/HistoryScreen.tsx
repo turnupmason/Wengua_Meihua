@@ -1,11 +1,12 @@
 import { otherTimeZone, recordWhen } from './timeText';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { shownQuestion } from '../domain/questionCatalog';
 import { STRINGS } from '../domain/i18n';
 import type { CastRecord } from '../domain/cast';
 import type { History } from '../domain/history';
 import type { Journal } from '../domain/journal';
 import { RecordDetail } from './RecordDetail';
+import '../records.css';
 import { isAsking, localDay, timingOf, type Followups } from '../domain/followup';
 import { CoachTip, coach } from './coach';
 import type { Strings } from '../domain/i18n';
@@ -94,11 +95,15 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
   useEffect(() => {
     if (!active) setDetail(null);
   }, [active]);
+  const direct = useRef(false);
   // Asked to open one record (回访 card, reminder): straight to its page.
   useEffect(() => {
     if (!openDetail) return;
     const r = history.get(openDetail.castId);
-    if (r) setDetail(r);
+    if (r) {
+      setDetail(r);
+      direct.current = true;
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openDetail]);
   const today = localDay(new Date());
@@ -113,7 +118,14 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
         remindOn={remindOn}
         t={t}
         onOpen={(read) => onOpen(detail, read)}
-        onBack={() => setDetail(null)}
+        onBack={() => {
+          setDetail(null);
+          // Opened straight from elsewhere (我的 · 最近问卦, a reminder): ← goes back there.
+          if (direct.current) {
+            direct.current = false;
+            onBack();
+          }
+        }}
         onChanged={() => {
           refresh();
           onFollowup();
@@ -121,14 +133,14 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
       />
     );
   return (
-    <main className="screen">
+    <main className="screen history-screen">
       {/* ← and the two lists on one row (the place tab above already says 问事录), so the first record
           comes up sooner under the desk. */}
       <header className="screen-head history-head">
         <button className="icon-btn top-back" onClick={onBack} aria-label={t.back}>
           ←
         </button>
-        <h2 className="sr-only">{t.history}</h2>
+        <h2 className="history-title">{t.history}</h2>
         <div className="mode-switch history-tabs" role="tablist">
           <button role="tab" aria-selected={!onlySaved} onClick={() => setOnlySaved(false)}>
             {t.bookAll} {all.length}
@@ -158,9 +170,14 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
                   onClick={() => {
                     coach.done('records');
                     setMenu(null);
+                    direct.current = false;
                     setDetail(r);
                   }}
                 >
+                  <span className="history-hex" aria-hidden="true">
+                    {String.fromCodePoint(0x4dc0 + r.stages.primary.id - 1)}
+                  </span>
+                  <span className="history-body">
                   <span className="history-top">
                     <span className="history-q">{r.question ? shownQuestion(r.questionId, r.question, lang) : r.stages.primary.name}</span>
                     <time className="history-when" dateTime={r.localWallClock ?? r.createdAt}>
@@ -182,6 +199,7 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
                       {book[r.castId].notes.length > 0 && <span> · {book[r.castId].notes[book[r.castId].notes.length - 1].text}</span>}
                     </span>
                   )}
+                  </span>
                 </button>
                 {/* 删除 is in the card's menu (it still asks first). */}
                 <button
@@ -218,6 +236,7 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
               </li>
             ))}
           </ul>
+          <section className="history-manage-box">
           <h3 className="history-manage">{t.historyManage}</h3>
           <p className="privacy">{t.privacy} {t.localHistoryRisk}</p>
           <div className="btn-row">
@@ -240,6 +259,7 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
               {t.deleteAll}
             </button>
           </div>
+          </section>
         </>
       )}
     </main>

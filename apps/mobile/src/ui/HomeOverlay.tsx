@@ -22,7 +22,7 @@ import { DailyCard, type DailyView } from './DailyCard';
 import { AlmanacStrip } from './AlmanacSheet';
 import { askMotion } from './ShakeCast';
 import { MeScreen, type MeData } from './MeScreen';
-import { askReminderPermission, canRemind } from '../domain/reminders';
+import { SettingsPage } from './SettingsPage';
 import type { Settings } from '../domain/settings';
 import type { Strings } from '../domain/i18n';
 import { createCalendarProvider } from '../domain/calendar';
@@ -364,10 +364,9 @@ const takeArrivalAsk = () => {
   return on;
 };
 
-export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error, onForm, onSettings, onEnter, onLibrary, onHistory, onTitle, onDebug, onSignOut, profileName, onMembership, memberLine, busy = false, followup = null, daily = null, me }: Props) {
+export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error, onForm, onSettings, onEnter, onLibrary, onHistory, onTitle, onDebug, onSignOut, onMembership, memberLine, busy = false, followup = null, daily = null, me }: Props) {
   const [showSettings, setShowSettings] = useState(false);
   // 今日宜忌与选吉日（玉匣记）
-  const [remindDenied, setRemindDenied] = useState(false);
   const [showMe, setShowMe] = useState(false);
   // The bottom tab bar's 我的 (TempleView) asks for the user centre through this event.
   useEffect(() => {
@@ -375,7 +374,6 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
     window.addEventListener('wengua:me', open);
     return () => window.removeEventListener('wengua:me', open);
   }, [me]);
-  const set = <K extends keyof Settings>(k: K, v: Settings[K]) => onSettings({ ...settings, [k]: v });
   const f = <K extends keyof EntryForm>(k: K, v: EntryForm[K]) => onForm({ ...form, [k]: v });
 
   // The hour of casting, live (or the chosen moment).
@@ -552,6 +550,26 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
         </div>
       </>
     )}
+    {/* 确认页不再空着（2026-12-03，用户：这个页面太空了）：这一卦会得到什么，起卦前心里记着什么。 */}
+    {PAPER && !readOnly && !desk && (
+      <div className="confirm-more">
+        <p className="confirm-label">{t.confirmGetTitle}</p>
+        <ol className="confirm-get">
+          {t.confirmGet.map(([k, v]) => (
+            <li key={k}>
+              <b>{k}</b>
+              <span>{v}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="confirm-label">{t.preceptsTitle}</p>
+        <ul className="confirm-precepts" lang="zh">
+          {t.precepts.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+      </div>
+    )}
     {error && <p className="error" role="alert">{error}</p>}
     <div className="enter-row">
       <button type="submit" form="wengua-ask" className="enter-seal" disabled={busy} aria-busy={busy}>
@@ -655,6 +673,14 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               </button>
               <p className="dark-cta-note">{t.homeMethodsNote}</p>
             </div>
+            {/* 今日一卦与今日黄历（2026-12-03：原来在页底，要往下滑才看得到）：开始问卦下面并排两块。 */}
+            <div className={`today-row${settings.lang === 'zh' ? '' : ' is-one'}`}>
+              <DailyCard t={t} daily={daily} tile />
+              {settings.lang === 'zh' && <AlmanacStrip tile onOpen={() => placeStore.set('almanac')} />}
+            </div>
+            <div className="dark-notes">
+              <FollowupCard t={t} ask={followup} lang={settings.lang} />
+            </div>
             <nav className="dark-links" aria-label={t.homeLinksLabel}>
               {me?.onStudy && (
                 <button type="button" onClick={me.onStudy}>
@@ -671,11 +697,6 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
                 <i aria-hidden="true">↗</i>
               </button>
             </nav>
-            <div className="dark-notes">
-              <FollowupCard t={t} ask={followup} lang={settings.lang} />
-              {!followup && <DailyCard t={t} daily={daily} />}
-              {settings.lang === 'zh' && <AlmanacStrip onOpen={() => placeStore.set('almanac')} />}
-            </div>
 
             {/* 网页版: 立问 and 确认 on one page, three columns. */}
             {desk && step !== 'home' && (
@@ -1050,129 +1071,53 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
           lang={lang}
           data={{ ...me, onOpenRecord: (r) => { setShowMe(false); me.onOpenRecord(r); }, onRecords: () => { setShowMe(false); me.onRecords(); }, onSaved: () => { setShowMe(false); me.onSaved(); }, onLibrary: () => { setShowMe(false); me.onLibrary(); }, onStudy: me.onStudy && (() => { setShowMe(false); me.onStudy?.(); }) }}
           onClose={() => setShowMe(false)}
-          onSettings={() => {
-            setShowMe(false);
-            setShowSettings(true);
-          }}
+          onSettings={() => setShowSettings(true)}
         />
       )}
         </Exit>,
         document.body,
       )}
-      <Exit show={!!(showSettings)}>{showSettings && (
-        <div className="sheet-backdrop" onClick={() => setShowSettings(false)}>
-          <section className="sheet settings-sheet" role="dialog" aria-label={t.settings} onClick={(e) => e.stopPropagation()}>
-            <header className="sheet-head">
-              <h2>{t.settings}</h2>
-              <button className="icon-btn" onClick={() => setShowSettings(false)} aria-label={t.close}>
-                ✕
-              </button>
-            </header>
-            <div className="sheet-body toggles">
-              <div className="lang-switch" role="group" aria-label={t.language}>
-                <button className={settings.lang === 'zh' ? 'is-on' : ''} onClick={() => onSettings({ ...settings, lang: 'zh', langChosen: true })}>
-                  中文
-                </button>
-                <button className={settings.lang === 'en' ? 'is-on' : ''} onClick={() => onSettings({ ...settings, lang: 'en', langChosen: true })}>
-                  English
-                </button>
-              </div>
-              {/* 夜间模式: 宣纸 by day, 玄墨绿 by night, or as the phone is set. */}
-              <div className="lang-switch theme-switch" role="group" aria-label={t.themeLabel}>
-                {(['light', 'dark', 'system'] as const).map((m) => (
-                  <button key={m} className={settings.theme === m ? 'is-on' : ''} onClick={() => onSettings({ ...settings, theme: m })}>
-                    {t.themeNames[m]}
-                  </button>
-                ))}
-              </div>
-              <label className="toggle">
-                <input type="checkbox" checked={settings.sound} onChange={(e) => set('sound', e.target.checked)} /> {t.sound}
-              </label>
-              <label className="toggle">
-                <input type="checkbox" checked={settings.reducedMotion} onChange={(e) => set('reducedMotion', e.target.checked)} /> {t.reducedMotion}
-              </label>
-              <label className="toggle">
-                <input type="checkbox" checked={settings.haptics} onChange={(e) => set('haptics', e.target.checked)} /> {t.haptics}
-              </label>
-              {!PAPER && (
-              <label>
-                <span>{t.quality}</span>
-                <select value={settings.quality} onChange={(e) => set('quality', e.target.value as Settings['quality'])}>
-                  {(['auto', 'high', 'medium', 'low', '2d'] as const).map((q) => (
-                    <option key={q} value={q}>
-                      {t[`quality_${q}`]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              )}
-              {!PAPER && <p className="note">{t.flatModeNote}</p>}
-              {canRemind() && (
-                <>
-                  <label className="toggle">
-                    <input
-                      type="checkbox"
-                      checked={settings.timingReminders}
-                      onChange={async (e) => {
-                        const on = e.target.checked;
-                        if (on && !(await askReminderPermission())) {
-                          setRemindDenied(true);
-                          return;
-                        }
-                        setRemindDenied(false);
-                        set('timingReminders', on);
-                      }}
-                    />{' '}
-                    {t.remindToggle}
-                  </label>
-                  <p className="note">{remindDenied ? t.remindDenied : t.remindNote}</p>
-                </>
-              )}
-              <label>
-                <span>{t.calendarPolicy}</span>
-                <select value={settings.ziHour} onChange={(e) => set('ziHour', e.target.value as Settings['ziHour'])}>
-                  <option value="zi-starts-next-day">{t.zi_next}</option>
-                  <option value="zi-late-same-day">{t.zi_same}</option>
-                </select>
-                <select value={settings.calendarClock} onChange={(e) => set('calendarClock', e.target.value as Settings['calendarClock'])}>
-                  <option value="local-wallclock">{t.clock_local}</option>
-                  <option value="china-standard-time">{t.clock_cst}</option>
-                </select>
-              </label>
-              {onMembership && (
-                <button className="ghost-btn settings-member" onClick={() => { setShowSettings(false); onMembership?.(); }}>
-                  {t.memberTitle}
-                  {memberLine ? ` · ${memberLine}` : ''}
-                </button>
-              )}
-              <button
-                className="text-btn"
-                onClick={() => {
-                  // 只重走例子引导；旧的零散提示已停用（App.tsx）。
-                  tour.reset();
-                  // The arrow starts from the six fields: clear what was chosen.
-                  onForm(EMPTY_FORM);
+      {createPortal(
+        <Exit show={showSettings}>
+          {showSettings && (
+            <SettingsPage
+              t={t}
+              settings={settings}
+              onSettings={onSettings}
+              onClose={() => setShowSettings(false)}
+              account={me && !me.guest ? { name: me.name, id: me.id, method: me.method ?? '' } : null}
+              member={onMembership ? { line: memberLine ?? '', onOpen: () => { setShowSettings(false); onMembership?.(); } } : null}
+              onReplayTour={() => {
+                // 只重走例子引导；旧的零散提示已停用（App.tsx）。The walk starts from 首页: clear what was chosen.
+                tour.reset();
+                onForm(EMPTY_FORM);
+                setShowSettings(false);
+                setShowMe(false);
+              }}
+              onIntro={me?.onIntro}
+              onSite={me?.onSite}
+              onSignOut={
+                onSignOut &&
+                (() => {
                   setShowSettings(false);
-                }}
-              >
-                {t.coachReplay}
-              </button>
-              {onSignOut && (
-                <button className="text-btn" onClick={onSignOut}>
-                  {t.signOut}
-                  {profileName ? `（${profileName}）` : ''}
-                </button>
-              )}
-              {/* 手动联调 is a development tool: not in a release build. */}
-              {import.meta.env.DEV && (
-                <button className="text-btn" onClick={onDebug}>
-                  {t.debug}
-                </button>
-              )}
-            </div>
-          </section>
-        </div>
-      )}</Exit>
+                  setShowMe(false);
+                  onSignOut();
+                })
+              }
+              onDeleteAccount={
+                me?.onDeleteAccount &&
+                (async () => {
+                  await me.onDeleteAccount?.();
+                  setShowSettings(false);
+                  setShowMe(false);
+                })
+              }
+              onDebug={import.meta.env.DEV ? onDebug : undefined}
+            />
+          )}
+        </Exit>,
+        document.body,
+      )}
     </div>
   );
 });

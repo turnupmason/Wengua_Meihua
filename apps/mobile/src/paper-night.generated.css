@@ -901,6 +901,9 @@ body.paper.night .plan-name {
 body.paper.night .plan-price {
   color: #e0d9c8;
 }
+body.paper.night .plan-sub {
+  color: rgba(224, 217, 200, 0.7);
+}
 body.paper.night .plan-tag {
   background: #d07262;
   color: #e3dccd;
@@ -2620,11 +2623,25 @@ body.paper.night .study-note-text {
 body.paper.night .study-note-more {
   color: var(--tong-ink);
 }
-body.paper.night {
-  --lu: #e4ddce;
-  --lu-2: #e1daca;
-  --jin: #e5dac8;
-  --ya: #232b27;
-  --ya-2: rgba(35, 43, 39, 0.66);
-  --gold-rule: rgba(229, 218, 200, 0.28);
+body.paper.night .jian-seal.is-good {
+  background: #3fae67;
+  color: #2b3530;
+}
+body.paper.night .jian-seal.is-bad {
+  background: #cf6963;
+  color: #2b3530;
+}
+body.paper.night .timing-list li.is-good .timing-tag {
+  background: rgba(63, 174, 103, 0.16);
+  color: #3fae67;
+}
+body.paper.night .timing-list li.is-bad .timing-tag {
+  background: rgba(207, 105, 99, 0.14);
+  color: #cf6963;
+}
+body.paper.night .plan-sub {
+  color: #99876f;
+}
+body.paper.night .member-story p {
+  color: #dad1bd;
 }

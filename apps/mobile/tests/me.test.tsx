@@ -27,7 +27,7 @@ describe('我的', () => {
     expect(screen.getByText('清和')).toBeTruthy();
     expect(screen.getByText('ID A1B2C3D4')).toBeTruthy();
     expect(screen.getByText(t.meBetaTitle)).toBeTruthy();
-    const stats = [...document.querySelectorAll('.me-stats p')].map((p) => p.textContent);
+    const stats = [...document.querySelectorAll('.mx-stats button')].map((p) => p.textContent);
     // 应了 3, 没应 1, 说不准 2: six answered; no rate is shown.
     expect(stats).toEqual(['4累计问卦', '2已收藏', '19/64卦册结识', '6已反馈']);
     expect(screen.getByText(t.meHitsLine(6))).toBeTruthy();
@@ -38,15 +38,15 @@ describe('我的', () => {
     const d = data();
     const settings = vi.fn();
     render(<MeScreen t={t} lang="zh" data={d} onClose={() => {}} onSettings={settings} />);
-    const recent = [...document.querySelectorAll('.me-recent b')].map((b) => b.textContent);
+    const recent = [...document.querySelectorAll('.mx-recent b')].map((b) => b.textContent);
     expect(recent).toEqual(['求职录用', '跳槽去留', '考试选拔']);
     fireEvent.click(screen.getByRole('button', { name: /跳槽去留/ }));
     expect(d.onOpenRecord).toHaveBeenCalledWith(d.records[1]);
-    fireEvent.click(screen.getByRole('button', { name: /卦册/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^卦册/ }));
     expect(d.onLibrary).toHaveBeenCalled();
     // 设置: the gear in the header and the row in the menu.
-    expect(screen.getAllByRole('button', { name: t.settings })).toHaveLength(2);
-    fireEvent.click(screen.getAllByRole('button', { name: t.settings })[0]);
+    expect(screen.getAllByRole('button', { name: new RegExp(`^${t.settings}`) })).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: t.settings }));
     expect(settings).toHaveBeenCalled();
   });
 
@@ -54,8 +54,8 @@ describe('我的', () => {
     const d = data({ name: '', guest: true, id: '', tally: { happened: 0, not: 0, unsure: 0 } });
     render(<MeScreen t={t} lang="zh" data={d} onClose={() => {}} onSettings={() => {}} />);
     expect(screen.getByText(t.meGuest)).toBeTruthy();
-    expect(document.querySelector('.me-id')).toBeNull();
-    expect([...document.querySelectorAll('.me-stats p')][3].textContent).toBe('0已反馈');
+    expect(document.body.textContent).not.toMatch(/ID /);
+    expect([...document.querySelectorAll('.mx-stats button')][3].textContent).toBe('0已反馈');
     expect(screen.getByText('记录问事结果，回看卦象变化')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: t.meSignIn }));
     expect(d.onSignIn).toHaveBeenCalled();
