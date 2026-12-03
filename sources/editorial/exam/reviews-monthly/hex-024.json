@@ -11,9 +11,13 @@
     "currentReadback": "地雷复已写72篇，按篇从作者源读回标题、简断、正文、取期，修订处再读。"
   },
   "independentReview": {
-    "status": "pending",
+    "status": "ai-independent-selected-read-complete",
     "reviewerIsHuman": false,
-    "scope": "逐篇作者读回与机器排盘已另记。独立全文复核待定。"
+    "scope": "已刊各篇的逐篇指纹有效，本次修订由独立读者另行回读。",
+    "sourceSha256": "bd696a212bc1c94bd9410212e88d61691aabcf2e7cc919665f15ff158fc77289",
+    "editor": "/root/ordinary_reader",
+    "wholeArticlesRead": 12,
+    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-024.json"
   },
   "sourceEvidence": [
     {
@@ -219,6 +223,25 @@
         "24/6/子"
       ],
       "finding": "寅卯与亥子最明显：原体能担、四土少力，体用可按《求名占》取成。第十三节在无克体且有直接落在所问结果的凶辞时据此改断，故四篇仍过不了。如果将上六之凶限于原文行师为国，不将其取成一般所求不成，优先级会不同。巳午、土月也依现行裁决，审计保留前中末由自身担当的困难。秋月体死无援，盘上的不成并不依赖爻辞单项裁决。"
+    },
+    {
+      "id": "hex-024-reader-feedback-bd696a212b",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "24/6/寅",
+        "24/6/卯",
+        "24/6/辰",
+        "24/6/巳",
+        "24/6/午",
+        "24/6/未",
+        "24/6/申",
+        "24/6/酉",
+        "24/6/戌",
+        "24/6/亥",
+        "24/6/子",
+        "24/6/丑"
+      ],
+      "finding": "重读原稿与已通过项目的同卦文章，删去就近重复的结论、顺序和生硬转述，按普通读者回评再修。"
     }
   ],
   "lineReviews": [
@@ -403,8 +426,8 @@
       "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-11-22T02:48:19.999Z",
-  "sourceSha256": "a95e733789b2f1df0f9757183bba6a74999747bf84b12c5b8bf6e70d2f133895",
+  "reviewedAt": "2026-12-03T21:59:24.866Z",
+  "sourceSha256": "bd696a212bc1c94bd9410212e88d61691aabcf2e7cc919665f15ff158fc77289",
   "checks": {
     "scope": "地雷复已写72篇",
     "chartComparisons": 1944,
@@ -466,6 +489,625 @@
           ]
         }
       ]
+    }
+  ],
+  "revisionReadbackHistory": [],
+  "revisionReadback": {
+    "scope": "依用户反馈回修正文语序、解释和独立起笔，参照已通过的问项同卦断语。",
+    "wholeArticlesRead": 12,
+    "sourceSha256": "bd696a212bc1c94bd9410212e88d61691aabcf2e7cc919665f15ff158fc77289",
+    "previousSourceSha256": "a95e733789b2f1df0f9757183bba6a74999747bf84b12c5b8bf6e70d2f133895",
+    "articleReviews": [
+      {
+        "key": "24/6/寅",
+        "articleSha256": "f191e155f123af3428ce488156d5b273dee96749f2b89a7e4e9e2bc73a2bd532",
+        "oldArticleSha256": "a73ca61a1671dbb371d65829383eb0a31b893dbdaebd29d6fd73319dd3a0b56f",
+        "finding": "删去旺木等于有真本领的说法，区分四处土可制与上六终迷；期栏由两阶段的关系说明无取日。"
+      },
+      {
+        "key": "24/6/卯",
+        "articleSha256": "fb76132a758990ecf054b70b101f9f22625c5fdcfc2fc676ebbf85689b5f9e10",
+        "oldArticleSha256": "f7650f33ca3449aae20481b1ad64b1af898c53faf59a0dcadd3604705afcfe69",
+        "finding": "由孔疏说迷暗于复道独立起笔，删掉考生过去学得踏实的经历。体用是有利的一头，不拿它软化终败辞。"
+      },
+      {
+        "key": "24/6/辰",
+        "articleSha256": "bb17c0714b1e67884b9340f867a24efa93a8f0fab28684570c14124cf4ebbc24",
+        "oldArticleSha256": "83552bf0191729a25062eddbee6d8d288362b35eff34017f374b2b522611a183",
+        "finding": "以土旺而木少力领全篇，交代中间两坤不能并成一处。去掉已会内容及现实表现，把起中末的力量写回卦本身。"
+      },
+      {
+        "key": "24/6/巳",
+        "articleSha256": "0f11ab4985a37ff986d8d5e8776b1f5d7344cfff733b5bbcc8010146b31749ba",
+        "oldArticleSha256": "8c779e3edccfea881f093aa98a5287d4fab29277799aa61ad14acfc753791e98",
+        "finding": "保留体能制用而未见续援的差别；正面解释王弼的以迷求复，删去先前已有技能可施展的说法。"
+      },
+      {
+        "key": "24/6/午",
+        "articleSha256": "b6192ece73f17df5ef9d7d921bb7618f97da6cc8257696dfe050012a42c29e6e",
+        "oldArticleSha256": "b556645109207fa704528b8c7fbb1ae7994c0bbfab173b9414d0c8a3e15fafe3",
+        "finding": "由古辞「十年不克征」起笔，分程颐的数终和王注的败后难复。说明旺的是时令火，盘上没有另见火卦。"
+      },
+      {
+        "key": "24/6/未",
+        "articleSha256": "49bd423b09f3a7f1c73931663ee1d5fcec38c6ab1e70332047a5eb46723ff6d0",
+        "oldArticleSha256": "517d7a2ee09031cb5df3379f014700113f9511ddd71a1dbdade3f0eabdc1a577",
+        "finding": "由变艮而仍需制土起笔，按孔疏区分行师和治国。删去原稿能力多寡与臆计实际分给几处的情节。"
+      },
+      {
+        "key": "24/6/申",
+        "articleSha256": "e920551252dabd8af7c128bf8688239f60a8244604e610edd41a223de0f59b57",
+        "oldArticleSha256": "ece6d687585d25ca383512149206d024162f53d935d00fb7b924f65a93b324a2",
+        "finding": "秋木极弱，制的也是退气的土。用春申土同弱、木不同来说明费力，不以木弱直接论考生本领。"
+      },
+      {
+        "key": "24/6/酉",
+        "articleSha256": "15a59837fee402154242fd93e2b546f64add118b2881fd80616875e48995af19",
+        "oldArticleSha256": "3d434cacb6ef1cb9565487244f000149b5251f2078117ea869af2e1ed21dabbc",
+        "finding": "保留秋令金旺与卦中无金的区别；朱熹的说法改作终迷不复之象，程颐的灾眚未转为考试事故。"
+      },
+      {
+        "key": "24/6/戌",
+        "articleSha256": "e46f4dbb1c9b5cc8c2f3c785b37218cae969f577521dfe4159b0aec936351c2f",
+        "oldArticleSha256": "db907568951ed78edbe7045b732da8bebbfe9793f583c471cf1ed24f96888935",
+        "finding": "从最后坤换艮却还是旺土起笔，拆清允许着手和能够收束。删掉考生已经会和现在能用多少的说法。"
+      },
+      {
+        "key": "24/6/亥",
+        "articleSha256": "52d782717e5a6343a9068699deea0c21fcae8c7d9c0a4e1497f0a1f32378fa37",
+        "oldArticleSha256": "1edad22d75f2749047d449ea8da2664645681f39a9a32e92193caf69028ac778",
+        "finding": "分清冬令水旺与卦中有水是两层。对读王弼和程颐，不把古代行师十年当成可能发生的考期。"
+      },
+      {
+        "key": "24/6/子",
+        "articleSha256": "ea50b89651a182a9610234c68da47dd6dc5f3b4c6741853f594fff73f50c2dbf",
+        "oldArticleSha256": "2bf79ab9f0319c4b3f4fba7098c3cfea9c60d2aea49b87c42a38432fdc1f89dd",
+        "finding": "用能应付开头引到爻的终处，承认原震有利而不等同实际懂得多少。按春冬原断留无单独取日。"
+      },
+      {
+        "key": "24/6/丑",
+        "articleSha256": "842b4c8c5417853e573b5ccb9c521968b7c89e12b987b0f5d55fb35411de8abe",
+        "oldArticleSha256": "7b3f1fc3e5f0ed2c7136eb9ec52f64822b1ed443afef2cfb3204f513d6412379",
+        "finding": "按起卦月令辨别坤艮旺衰，爻辞里的君道留在原来的上下文。删去考试现场、个人熟手范围和固定日期的误读。"
+      }
+    ],
+    "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-024.json"
+  },
+  "legacyStyleReadbacks": [
+    {
+      "primaryId": 24,
+      "movingLine": 6,
+      "previousSourceSha256": "a95e733789b2f1df0f9757183bba6a74999747bf84b12c5b8bf6e70d2f133895",
+      "editor": "Codex",
+      "wholeArticlesRead": 12,
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 6,
+        "stage": "独立旧稿预读",
+        "reviewedCommit": "a57b4ba0a29b75838e095ae5b8d0b02c731bd69d",
+        "sourcePath": "sources/editorial/exam/monthly/hex-024.json",
+        "sourceSha256": "a95e733789b2f1df0f9757183bba6a74999747bf84b12c5b8bf6e70d2f133895",
+        "articleReviews": [
+          {
+            "key": "24/6/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "a73ca61a1671dbb371d65829383eb0a31b893dbdaebd29d6fd73319dd3a0b56f",
+            "retain": "震旺制四处死土，盘面本有利，最终依上六终败之辞。",
+            "problem": "开头到收尾，你都有本领应付",
+            "otherOriginalQuote": "这份本领在卦里确实很足",
+            "revision": "旺震可制弱土，只够说明春月卦势。标题、简断、正文和应期都把旺落实成学习能力；连同专业栏的「实际能发挥的范围」一并辨明。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "卦象有本领可用，爻辞警告结果难成，所指贯穿发挥，不另取日。"
+          },
+          {
+            "key": "24/6/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "f7650f33ca3449aae20481b1ad64b1af898c53faf59a0dcadd3604705afcfe69",
+            "retain": "震旺制四处死土，盘面本有利，最终依上六终败之辞。",
+            "problem": "原来学得踏实的地方仍有可用之处",
+            "otherOriginalQuote": "起头确实用得出平时的本领",
+            "revision": "这两句替读者补了学习经历。能制土是木土关系；是否肯回头属于爻义的借鉴，无从判断考生作过何种选择。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "所问成败取全程，爻辞的久迷不折算为日期。"
+          },
+          {
+            "key": "24/6/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "83552bf0191729a25062eddbee6d8d288362b35eff34017f374b2b522611a183",
+            "retain": "震囚制四处旺土，所克者当令；仍是木克土。盘本主成迟，最终定难。",
+            "problem": "几处土越有气，自己能够正常用出的本领便越有限",
+            "otherOriginalQuote": "已有的本领要用在几处，能够留给最后的就少了",
+            "revision": "季土当令，受制者厚，原震囚而制土费力。原盘没有可以逐段分配、用到最后变少的个人能力。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "从前到后均须自己承担，未形成单独可取的日期。"
+          },
+          {
+            "key": "24/6/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "8c779e3edccfea881f093aa98a5287d4fab29277799aa61ad14acfc753791e98",
+            "retain": "震休制四处相土，盘面本主成迟，凶辞裁定难成。",
+            "problem": "原来会的可以继续发挥",
+            "otherOriginalQuote": "最初有本领可以用，这场考试还是过不了",
+            "revision": "初坤、末艮都得时；中间两坤同属土。写清收尾仍是震制土即可，休木并不证明会哪些内容。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "全程有承担，爻辞主整体失利，不取某日作单独应期。"
+          },
+          {
+            "key": "24/6/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "b556645109207fa704528b8c7fbb1ae7994c0bbfab173b9414d0c8a3e15fafe3",
+            "retain": "震休制四处相土，盘面本主成迟，凶辞裁定难成。",
+            "problem": "平日真掌握的本领可以用来应付眼前",
+            "otherOriginalQuote": "起初可以大胆用所学",
+            "revision": "夏木休、土相，初与末都由震出力。把开头转作「大胆」的临场主张，已超过本月位置与力量能给的证据。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "几段都靠自己用力，爻辞着眼整体成否，未另取应期。"
+          },
+          {
+            "key": "24/6/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "517d7a2ee09031cb5df3379f014700113f9511ddd71a1dbdade3f0eabdc1a577",
+            "retain": "震囚制四处旺土，所克者当令；仍是木克土。盘本主成迟，最终定难。",
+            "problem": "自己可以凭所学处理眼前一些事情",
+            "otherOriginalQuote": "你能用的本来就少",
+            "revision": "用方同属土，土令皆旺，没有别卦生木；不能由此断当事人所学、掌握量或中途还剩几分力。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "力量分在多处，所缺贯穿前后，不另取日应。"
+          },
+          {
+            "key": "24/6/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "ece6d687585d25ca383512149206d024162f53d935d00fb7b924f65a93b324a2",
+            "retain": "震居死地，四处土休，原震无比和、无卦生，盘与上六凶辞同向。",
+            "problem": "难处主要在自己原先能用出的力少",
+            "otherOriginalQuote": "自己可以拿出来的却同样少",
+            "revision": "秋木死、土休，两方皆弱，须以原震居死而无生来说明困难。旧文却转成了学生能力低。《衰旺论》的有生稍解只适用于真有来生。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "前后有实际承担却少补益，按整场考量，未另取日期。"
+          },
+          {
+            "key": "24/6/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "3d434cacb6ef1cb9565487244f000149b5251f2078117ea869af2e1ed21dabbc",
+            "retain": "震居死地，四处土休，原震无比和、无卦生，盘与上六凶辞同向。",
+            "problem": "所以可以在把握范围内做好一部分",
+            "otherOriginalQuote": "朱熹说「以阴柔居复终，终迷不复者也」",
+            "revision": "秋土休不支持推演出某部分能答好。经注另有引文硬伤：《本义》作「终迷不复之象」，程传才有「终迷不复者也」，直接引语要分别依原文。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "不足贯穿实际发挥，久迷的爻辞不据为单日或期限。"
+          },
+          {
+            "key": "24/6/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "db907568951ed78edbe7045b732da8bebbfe9793f583c471cf1ed24f96888935",
+            "retain": "震囚制四处旺土，所克者当令；仍是木克土。盘本主成迟，最终定难。",
+            "problem": "前半程能靠本领做成一些",
+            "otherOriginalQuote": "已有的表现无法再往上走",
+            "revision": "标题和正文把原震囚、旺土难制讲成已经做成一部分、表现不能再提高，甚至暗示当事人未及时改正；原断只及这一次所问成否。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "卦所示为前后承担当中难复其正，不另取一个日子。"
+          },
+          {
+            "key": "24/6/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "1edad22d75f2749047d449ea8da2664645681f39a9a32e92193caf69028ac778",
+            "retain": "震相制四处囚土，盘面可承担，冬水并未入卦作来生。上六定难。",
+            "problem": "你确有实力应付开头，也有本领做到最后",
+            "otherOriginalQuote": "紧接着说「终有大败」",
+            "revision": "冬木相、土囚，只说明木在卦中有力。经文在「迷复，凶」与「终有大败」中间还有「有灾眚。用行师」，不能称紧接；后句有明确应用语境。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "有力而未能据正，所断关乎整体，无单独日期。"
+          },
+          {
+            "key": "24/6/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "2bf79ab9f0319c4b3f4fba7098c3cfea9c60d2aea49b87c42a38432fdc1f89dd",
+            "retain": "震相制四处囚土，盘面可承担，冬水并未入卦作来生。上六定难。",
+            "problem": "从卦里看你确有基础",
+            "otherOriginalQuote": "子月的可惜在于本来有力量作出调整",
+            "revision": "木相来自冬令。卦里无水生原震，也看不出学习基础或是否有机会改错。须区分盘面有利与上六凶辞主最后结果。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "整体方向与成否一并取断，爻辞久迷不作日应。"
+          },
+          {
+            "key": "24/6/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "7b3f1fc3e5f0ed2c7136eb9ec52f64822b1ed443afef2cfb3204f513d6412379",
+            "retain": "震囚制四处旺土，所克者当令；仍是木克土。盘本主成迟，最终定难。",
+            "problem": "丑月所能依靠的，首先是自己实在会的部分",
+            "otherOriginalQuote": "本领为什么不容易在一处用足",
+            "revision": "原震囚，前后都面对旺土，初坤与变艮须分开。不能改说会什么、如何分配本领，或把迷而不复写成考试中一直守错。",
+            "timingToPreserve": "保留无独立日期。四处均是原震制土，全程成败由本月卦势与上六合断，没有另可落日的阶段事件。",
+            "originalTiming": "缺口在整体的发挥与成否，不取单独日期。"
+          }
+        ],
+        "classicalNotes": {
+          "经象": "爻辞在迷复之后分说行师、治国及十年不克征。小象以反君道说明其凶。不可把十年换成考试期限、下一次成绩或届期即可成功。",
+          "王注": "上六最处复后，以迷求复；用于国则反君道，虽十年修之犹未能征。",
+          "孔疏": "释「以」为用；以迷复用于其国则反君道。师败国凶，量其形势虽至十年犹不能征伐。",
+          "程传": "阴柔居复终，终迷不复；灾自外来，眚由己作。十年为数之终，指终不能行；人君居上应从天下之善，反君道为凶。",
+          "朱本义": "阴柔居复终是终迷不复之象，故占如此；「以犹及也」。本条未释十年为数之终。"
+        },
+        "notes": [
+          "卦从地雷复变山雷颐，静下震为体，原上坤、体互下坤、用互上坤、变上艮四处均受原震所制，互卦为坤为地。无生体、克体、比和、泄体的另卦。",
+          "十二篇均判 difficult，逐键保留无单独日期。正式五候审稿五条均确认原无期说明；早期五候底稿在说明无期时附会题型、猜题或错前提，这些情节不能作无期依据。",
+          "春冬专业栏也把原震有气写成实际发挥。寅应期栏写本领，酉写实际发挥，亥写未能据正，可保留无期角色并校正说明的主语。",
+          "十二篇反复使用有本领、先能做、结局却难成的框架；秋卦弱和春冬卦原有利可分说，四土受制也须与某人分配学力分开。"
+        ],
+        "existingIndependentCoverage": {
+          "path": "sources/editorial/exam/second-reviews-monthly/hex-024.json",
+          "trackedAtFixedCommit": false
+        },
+        "evidence": [
+          {
+            "path": "sources/original/yijing64.txt",
+            "lines": [
+              1012,
+              1014
+            ],
+            "sha256": "cb3f5b347970a49a46ced459e34928797187fa23e86e42e0da80850b9caf38f6"
+          },
+          {
+            "path": "sources/reference/zhouyi-zhengyi-hans/03復.txt",
+            "lines": [
+              55,
+              56,
+              57
+            ],
+            "sha256": "844effc0913e09c94c562457bd92cb165a5314447a150c8a599f20a8f057c38e"
+          },
+          {
+            "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt",
+            "lines": [
+              300,
+              302,
+              304
+            ],
+            "sha256": "d36a94ba505cd18c7d2b6a3d553c4fb06c15b0fd5888544e5d413e7b14efca6b"
+          },
+          {
+            "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+            "lines": [
+              192
+            ],
+            "sha256": "dbd6db4c6c90f8d4df1344a2d4c988ccafaabe200b40583093c541fa1c027649"
+          }
+        ],
+        "seasonRuleSource": "sources/editorial/exam/hex-024.json",
+        "seasonRuleSourceSha256": "987e1c353b3d9e78e13ad88688ddfecea91ee6ea79187e188ab02a8c4dc5a222",
+        "recalculationSource": {
+          "path": "sources/audit/exam-six-role/blind-facts.json",
+          "sha256": "8df58fbb35bed6a543b2afa54ad80a3ca3138c64c415098b6f7dbe841e8f4f36"
+        },
+        "formalReview": {
+          "path": "sources/editorial/exam/review-v2/hex-024.json",
+          "sha256": "3a45994228bc9755dbf4955138af95cc2fd7ca1211762689d9dbb7aadeb55f11"
+        },
+        "fiveSeasons": [
+          {
+            "branches": "寅卯",
+            "season": "spring-wood",
+            "retain": "震旺制四处死土，盘面本有利，最终依上六终败之辞。",
+            "formalKey": "career.exams.exam/24/6/spring-wood",
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原无期说明，与新结论不冲突。"
+            },
+            "nodes": [
+              [
+                "body",
+                "震",
+                "木",
+                "旺"
+              ],
+              [
+                "use",
+                "坤",
+                "土",
+                "死"
+              ],
+              [
+                "body_mutual",
+                "坤",
+                "土",
+                "死"
+              ],
+              [
+                "use_mutual",
+                "坤",
+                "土",
+                "死"
+              ],
+              [
+                "body_inherited",
+                "震",
+                "木",
+                "旺"
+              ],
+              [
+                "changed_use",
+                "艮",
+                "土",
+                "死"
+              ]
+            ],
+            "stages": [
+              [
+                24,
+                "地雷复"
+              ],
+              [
+                2,
+                "坤为地"
+              ],
+              [
+                27,
+                "山雷颐"
+              ]
+            ]
+          },
+          {
+            "branches": "巳午",
+            "season": "summer-fire",
+            "retain": "震休制四处相土，盘面本主成迟，凶辞裁定难成。",
+            "formalKey": "career.exams.exam/24/6/summer-fire",
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原无期说明，与新结论不冲突。"
+            },
+            "nodes": [
+              [
+                "body",
+                "震",
+                "木",
+                "休"
+              ],
+              [
+                "use",
+                "坤",
+                "土",
+                "相"
+              ],
+              [
+                "body_mutual",
+                "坤",
+                "土",
+                "相"
+              ],
+              [
+                "use_mutual",
+                "坤",
+                "土",
+                "相"
+              ],
+              [
+                "body_inherited",
+                "震",
+                "木",
+                "休"
+              ],
+              [
+                "changed_use",
+                "艮",
+                "土",
+                "相"
+              ]
+            ],
+            "stages": [
+              [
+                24,
+                "地雷复"
+              ],
+              [
+                2,
+                "坤为地"
+              ],
+              [
+                27,
+                "山雷颐"
+              ]
+            ]
+          },
+          {
+            "branches": "申酉",
+            "season": "autumn-metal",
+            "retain": "震居死地，四处土休，原震无比和、无卦生，盘与上六凶辞同向。",
+            "formalKey": "career.exams.exam/24/6/autumn-metal",
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原无期说明，与新结论不冲突。"
+            },
+            "nodes": [
+              [
+                "body",
+                "震",
+                "木",
+                "死"
+              ],
+              [
+                "use",
+                "坤",
+                "土",
+                "休"
+              ],
+              [
+                "body_mutual",
+                "坤",
+                "土",
+                "休"
+              ],
+              [
+                "use_mutual",
+                "坤",
+                "土",
+                "休"
+              ],
+              [
+                "body_inherited",
+                "震",
+                "木",
+                "死"
+              ],
+              [
+                "changed_use",
+                "艮",
+                "土",
+                "休"
+              ]
+            ],
+            "stages": [
+              [
+                24,
+                "地雷复"
+              ],
+              [
+                2,
+                "坤为地"
+              ],
+              [
+                27,
+                "山雷颐"
+              ]
+            ]
+          },
+          {
+            "branches": "亥子",
+            "season": "winter-water",
+            "retain": "震相制四处囚土，盘面可承担，冬水并未入卦作来生。上六定难。",
+            "formalKey": "career.exams.exam/24/6/winter-water",
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原无期说明，与新结论不冲突。"
+            },
+            "nodes": [
+              [
+                "body",
+                "震",
+                "木",
+                "相"
+              ],
+              [
+                "use",
+                "坤",
+                "土",
+                "囚"
+              ],
+              [
+                "body_mutual",
+                "坤",
+                "土",
+                "囚"
+              ],
+              [
+                "use_mutual",
+                "坤",
+                "土",
+                "囚"
+              ],
+              [
+                "body_inherited",
+                "震",
+                "木",
+                "相"
+              ],
+              [
+                "changed_use",
+                "艮",
+                "土",
+                "囚"
+              ]
+            ],
+            "stages": [
+              [
+                24,
+                "地雷复"
+              ],
+              [
+                2,
+                "坤为地"
+              ],
+              [
+                27,
+                "山雷颐"
+              ]
+            ]
+          },
+          {
+            "branches": "辰戌丑未",
+            "season": "seasonal-earth",
+            "retain": "震囚制四处旺土，所克者当令；仍是木克土。盘本主成迟，最终定难。",
+            "formalKey": "career.exams.exam/24/6/seasonal-earth",
+            "formalTiming": {
+              "changed": false,
+              "reason": "保留原无期说明，与新结论不冲突。"
+            },
+            "nodes": [
+              [
+                "body",
+                "震",
+                "木",
+                "囚"
+              ],
+              [
+                "use",
+                "坤",
+                "土",
+                "旺"
+              ],
+              [
+                "body_mutual",
+                "坤",
+                "土",
+                "旺"
+              ],
+              [
+                "use_mutual",
+                "坤",
+                "土",
+                "旺"
+              ],
+              [
+                "body_inherited",
+                "震",
+                "木",
+                "囚"
+              ],
+              [
+                "changed_use",
+                "艮",
+                "土",
+                "旺"
+              ]
+            ],
+            "stages": [
+              [
+                24,
+                "地雷复"
+              ],
+              [
+                2,
+                "坤为地"
+              ],
+              [
+                27,
+                "山雷颐"
+              ]
+            ]
+          }
+        ]
+      }
     }
   ]
 }
