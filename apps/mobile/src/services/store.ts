@@ -4,7 +4,7 @@
  * - The RevenueCat user is the Supabase account (a guest has an anonymous one), so a purchase
  *   always has an owner and follows the visitor to a real account (accounts.ts, adopt-guest).
  * - 月度 / 年度会员 give the entitlement `member`; RevenueCat reads it from the App Store.
- * - 单次 / 十次 give reading credits. The server counts them from RevenueCat's record of the
+ * - 单次 / 5 次香火包 give reading credits. The server counts them from RevenueCat's record of the
  *   purchases (edge function claim-purchases) and spends them (spend_credit), so they cannot be
  *   made up on the device.
  */
@@ -85,6 +85,17 @@ export const appStore: PurchaseProvider = {
       return Object.fromEntries(products.map((p) => [p.identifier, p.priceString])) as Partial<Record<ProductId, string>>;
     } catch {
       return {};
+    }
+  },
+  async introEligible() {
+    try {
+      await ready();
+      const ids: ProductId[] = ['wengua.member.monthly'];
+      const res = await Purchases.checkTrialOrIntroductoryPriceEligibility({ productIdentifiers: ids });
+      // 2 = INTRO_ELIGIBILITY_STATUS_ELIGIBLE. Unknown or ineligible: no offer is shown (RevenueCat's advice).
+      return ids.filter((id) => res[id]?.status === 2);
+    } catch {
+      return [];
     }
   },
   async sync() {

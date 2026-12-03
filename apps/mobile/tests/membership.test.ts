@@ -8,7 +8,7 @@ function memStore() {
 const at = (s: string) => new Date(s);
 
 describe('membership', () => {
-  it('free visitors cast once a day; members three times', () => {
+  it('new casts a day: free 1, monthly 3, yearly 5 (2026-12-02)', () => {
     const ms = createMembership(memStore(), { openBeta: false });
     const now = at('2026-11-10T09:00:00');
     expect(ms.canCast(now)).toBe(true);
@@ -16,10 +16,15 @@ describe('membership', () => {
     expect(ms.canCast(now)).toBe(false);
     expect(ms.canCast(at('2026-11-11T09:00:00'))).toBe(true);
     ms.grant('wengua.member.monthly', null, now);
-    expect(ms.isMember(now)).toBe(true);
+    expect(ms.dailyLimit(now)).toBe(3);
     ms.recordCast('二', now);
     ms.recordCast('三', now);
-    expect(ms.castsToday(now)).toBe(3);
+    expect(ms.canCast(now)).toBe(false);
+    ms.grant('wengua.member.yearly', null, now);
+    expect(ms.dailyLimit(now)).toBe(5);
+    expect(ms.canCast(now)).toBe(true);
+    ms.recordCast('四', now);
+    ms.recordCast('五', now);
     expect(ms.canCast(now)).toBe(false);
   });
 
@@ -55,7 +60,7 @@ describe('test-store helpers', () => {
     m.grant('wengua.member.yearly', null, now);
     m.grant('wengua.reading.single', 'c1', now);
     for (let i = 0; i < 3; i++) m.recordCast(`q${i}`, now);
-    expect(m.canCast(now)).toBe(false);
+    expect(m.castsToday(now)).toBe(3);
     m.resetToday(now);
     expect(m.castsToday(now)).toBe(0);
     expect(m.canCast(now)).toBe(true);
@@ -78,15 +83,15 @@ describe('内测 (OPEN_BETA)', () => {
 });
 
 describe('reading credits (2026-11-17)', () => {
-  it('a pack gives ten; each opens one reading, the same reading only once', () => {
+  it('a 香火包 gives five; each opens one reading, the same reading only once', () => {
     const m = createMembership(memStore(), { openBeta: false });
-    m.grant('wengua.reading.pack10', 'c1');
+    m.grant('wengua.reading.pack5', 'c1');
     expect(m.canReadFull('c1')).toBe(true);
-    expect(m.credits()).toBe(9);
+    expect(m.credits()).toBe(4);
     expect(m.useCredit('c1')).toBe(true);
-    expect(m.credits()).toBe(9);
+    expect(m.credits()).toBe(4);
     expect(m.useCredit('c2')).toBe(true);
-    expect(m.credits()).toBe(8);
+    expect(m.credits()).toBe(3);
     expect(m.canReadFull('c3')).toBe(false);
   });
 
@@ -112,10 +117,10 @@ describe('reading credits (2026-11-17)', () => {
   it('prices are the launch prices until the App Store says its own', async () => {
     const { PRODUCTS } = await import('../src/domain/membership');
     expect(Object.fromEntries(Object.values(PRODUCTS).map((p) => [p.id, p.price.en]))).toEqual({
-      'wengua.member.monthly': '$9.99 / month',
+      'wengua.member.monthly': '$14.99 / month',
       'wengua.member.yearly': '$69.99 / year',
-      'wengua.reading.single': '$0.99',
-      'wengua.reading.pack10': '$4.99',
+      'wengua.reading.single': '$1.99',
+      'wengua.reading.pack5': '$7.99',
     });
   });
 });

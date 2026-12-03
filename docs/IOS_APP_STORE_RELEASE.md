@@ -14,7 +14,7 @@
 
 **进度（2026-11-28）**：D-U-N-S 编码和 EIN 都已拿到；Apple ID 已用公司邮箱 developer@wengualabs.com 注册。同日已提交开发者计划注册申请（公司 Wengua Labs LLC），Apple 已收到，正在核实签约权限；核实后会发邮件说明如何付款完成注册。Bundle ID 同日定为 `com.wengualabs.wengua`，代码已改好。
 
-**进度（2026-12-01）**：Apple 开发者账号（公司 Wengua Labs LLC）已正式开通，App Store Connect 可以登录；免费 App 协议已生效，欧盟 DSA 合规已完成。付费 App 协议状态为 New：要先开公司银行账户（户名 Wengua Labs LLC），再填银行与税表。12-01 已在 Capital One 申请 Basic Checking（单一成员 LLC），银行人工核实中，3 个工作日内邮件答复。开户期间可以先做第二、三节（App ID、建 App、内购商品、.p8 钥匙）。
+**进度（2026-12-01）**：Apple 开发者账号（公司 Wengua Labs LLC）已正式开通，App Store Connect 可以登录；免费 App 协议已生效，欧盟 DSA 合规已完成。付费 App 协议状态为 New：要先开公司银行账户（户名 Wengua Labs LLC），再填银行与税表。12-01 已在 Capital One 申请 Basic Checking（单一成员 LLC），银行人工核实中，3 个工作日内邮件答复。**12-02 Capital One 公司账户已批准；同日付费 App 协议已提交**：银行账户（Wengua Labs Operating）处理中，W-9 已生效（LLC - Disregarded Entity，用 EIN，Non-Exempt），协议状态 Processing，等苹果审核变 Active。同日：Stripe 已注册（Managed Payments）；App Store Connect 已建四个内购商品（单次 $1.99、5 次香火包 $7.99、年度 $69.99、月度 $14.99 首月 $4.99），状态 Prepare for Submission，随第一版一起送审；claim-purchases、adopt-guest、delete-account 已从 Mac 部署，REVENUECAT_SECRET_KEY 已设。待办：SQL Editor 运行 `20261202000000_new_account_trial.sql`（如未运行）；阿灵顿县居家经营许可与营业执照。开户期间可以先做第二、三节（App ID、建 App、内购商品、.p8 钥匙）。
 
 1. ~~**等 D-U-N-S 编码**~~（已完成）。编码刚下来的 1–2 个工作日内，Apple 可能还查不到。可以先在 [Apple 的 D-U-N-S 查询页](https://developer.apple.com/enroll/duns-lookup/)查一下：查得到，就记下那里显示的公司名和地址，注册时照抄；查不到，过一两天再试。
 2. **同时准备好**：
@@ -51,13 +51,16 @@
 
 | 类型 | 商品 ID | 价格 | 说明 |
 | --- | --- | --- | --- |
-| 消耗型 Consumable | `wengua.reading.single` | $0.99 | 单次解锁本卦断语 |
-| 消耗型 Consumable | `wengua.reading.pack10` | $4.99 | 十次解锁包（随用随开，不过期） |
-| 自动续期订阅 | `wengua.member.monthly` | $9.99 / 1 个月 | 月度会员 |
-| 自动续期订阅 | `wengua.member.yearly` | $69.99 / 1 年 | 年度会员 |
+| 消耗型 Consumable | `wengua.reading.single` | $1.99 | 单次解锁本卦断语 |
+| 消耗型 Consumable | `wengua.reading.pack5` | $7.99 | 5 次香火包（折合 $1.59/次，随用随开，不过期） |
+| 自动续期订阅 | `wengua.member.monthly` | $14.99 / 1 个月 | 月度会员，每天三卦（新用户首月 $4.99） |
+| 自动续期订阅 | `wengua.member.yearly` | $69.99 / 1 年 | 年度会员，每天五卦（不设试用） |
 
 - 两个订阅放进同一个**订阅群组**（比如「会员 Membership」），年度排在上面（级别 1）。
-- 「新用户免费 3 天」：给两个订阅各加一个**推介促销（Introductory Offer）→ 免费试用 → 3 天**，适用新订阅者。
+- 推介促销（Introductory Offer，2026-12-02 用户定价）：
+  - **年度**：不设推介促销（年费本身已是大折扣）。
+  - **月度**：推介促销 → **随用随付（Pay As You Go）→ $4.99，1 个周期（1 个月）**；之后按 $14.99/月续费。
+  - 「新账号送 3 天会员」不是苹果的试用，由我们服务器发放（`supabase/migrations/20261202000000_new_account_trial.sql`，在 SQL Editor 运行一次），不用绑卡、不会扣费。
 - 每个商品都要填中英文显示名称和描述，并上传一张**审核截图**（付费页截图即可，可以用网页预览截一张）。
 - 用户与访问 → **集成 → App 内购买项目**：生成一把 **In-App Purchase Key（.p8）**，记下 Key ID 和 Issuer ID（给 RevenueCat 用）。
 - 用户与访问 → **沙盒 → 测试员**：加一个沙盒测试账号（用一个没注册过 Apple ID 的邮箱），用来在 TestFlight 里试购买，不扣真钱。
@@ -261,7 +264,7 @@
 - [ ] 游客进入也能用
 - [ ] 起卦后的付费页显示 App Store 的真实价格
 - [ ] 用沙盒账号买月度会员：付费页显示会员到期日（沙盒里 1 个月 = 5 分钟）
-- [ ] 买十次包：「还可解锁 N 卦」出现，用一次后减 1；换一台手机登录同一账号，次数还在
+- [ ] 买 5 次香火包：「还可解锁 N 卦」出现，用一次后减 1；换一台手机登录同一账号，次数还在
 - [ ] 「恢复购买」能找回会员
 - [ ] 「我的 → 删除账号」能删，删完回到登录页
 - [ ] 没写完的问题显示「古籍考据编写中·即将上线」，不扣次数
