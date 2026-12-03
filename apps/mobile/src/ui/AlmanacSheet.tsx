@@ -40,12 +40,35 @@ const weekday = (date: string) => new Date(`${date}T12:00:00`).getDay();
 const eventLabel = (id: EventId | 'all') => EVENT_LIST.find((e) => e.id === id)?.label ?? '';
 
 /** 首页上的一行：今日宜什么、忌什么，点开去「黄历」。 */
-export function AlmanacStrip({ onOpen }: { onOpen: () => void }) {
+export function AlmanacStrip({ onOpen, tile = false }: { onOpen: () => void; tile?: boolean }) {
   const date = ymd(new Date());
   const { data: t } = useRemote(`day:${date}`, () => fetchLeaf(date));
   // 撕页的「忌」先列百事忌，这里只取各事的忌。
   const yi = (t?.yi ?? []).filter((x) => x !== '祈福还愿').slice(0, 3).map((x) => x.slice(0, 2));
   const ji = (t?.ji ?? []).filter((x) => EVENT_LIST.some((e) => e.label === x)).slice(0, 2).map((x) => x.slice(0, 2));
+  // 首页「开始问卦」下的方块（2026-12-03）：农历日子大字，下面宜忌各一行。
+  if (tile) {
+    const d = new Date();
+    return (
+      <button type="button" className="today-tile today-alm" onClick={onOpen}>
+        <small>今日黄历</small>
+        <b>{t?.lunarLabel || `${d.getMonth() + 1}月${d.getDate()}日`}</b>
+        <span className="today-sub">{t ? `${t.ganzhi}日 · ${t.jianchu}日` : '看今天宜什么、忌什么'}</span>
+        {t && (
+          <span className="today-yiji">
+            <em className="is-yi">宜</em>
+            {yi.length ? yi.join(' ') : '诸事平平'}
+          </span>
+        )}
+        {t && ji.length > 0 && (
+          <span className="today-yiji">
+            <em className="is-ji">忌</em>
+            {ji.join(' ')}
+          </span>
+        )}
+      </button>
+    );
+  }
   return (
     <button type="button" className="followup-strip alm-strip" onClick={onOpen}>
       <b>今日黄历</b>

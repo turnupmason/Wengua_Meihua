@@ -27,7 +27,8 @@ export interface DailyView {
   onRead: () => void;
 }
 
-export function DailyCard({ t, daily }: { t: Strings; daily: DailyView | null }) {
+/** `tile`: the square on 首页 under 开始问卦 (2026-12-03), with the hexagram drawn small. */
+export function DailyCard({ t, daily, tile = false }: { t: Strings; daily: DailyView | null; tile?: boolean }) {
   const [open, setOpen] = useState(false);
   if (!daily) return null;
   const close = () => {
@@ -37,16 +38,29 @@ export function DailyCard({ t, daily }: { t: Strings; daily: DailyView | null })
   return (
     <>
       {/* Stays all day (2026-12-02, the user's direction): opened, it can be read again. */}
-      <button type="button" className={`followup-strip daily-strip${daily.seen ? ' is-seen' : ''}`} onClick={() => setOpen(true)} aria-haspopup="dialog">
-        <b>{t.dailyKicker}</b>
-        <span>{daily.name}</span>
-        <em aria-hidden="true">›</em>
-      </button>
+      {tile ? (
+        <button type="button" className="today-tile today-daily" onClick={() => setOpen(true)} aria-haspopup="dialog">
+          <small>{t.dailyKicker}</small>
+          <span className="today-bars" aria-hidden="true">
+            {[5, 4, 3, 2, 1, 0].map((i) => (
+              <i key={i} className={`${daily.bits[i] === 1 ? '' : 'yin'}${daily.movingLine === i + 1 ? ' mv' : ''}`.trim() || undefined} />
+            ))}
+          </span>
+          <b>{daily.name}</b>
+          {daily.theme && <span className="today-sub">{daily.theme}</span>}
+        </button>
+      ) : (
+        <button type="button" className={`followup-strip daily-strip${daily.seen ? ' is-seen' : ''}`} onClick={() => setOpen(true)} aria-haspopup="dialog">
+          <b>{t.dailyKicker}</b>
+          <span>{daily.name}</span>
+          <em aria-hidden="true">›</em>
+        </button>
+      )}
       {createPortal(
         <Exit show={open}>
           {open && (
           <div className="sheet-backdrop followup-backdrop" onClick={close}>
-            <section className="followup-pop daily-pop" role="dialog" aria-modal="true" aria-label={t.dailyKicker} onClick={(e) => e.stopPropagation()}>
+            <section className="followup-pop daily-pop is-brand" role="dialog" aria-modal="true" aria-label={t.dailyKicker} onClick={(e) => e.stopPropagation()}>
               <p className="fu-kicker">
                 <b>{t.dailyKicker}</b>
                 <span>{daily.timeLabel}</span>
@@ -67,7 +81,6 @@ export function DailyCard({ t, daily }: { t: Strings; daily: DailyView | null })
                 </p>
                 <p lang="zh">{daily.line.vernacular}</p>
               </div>
-              <p className="daily-note">{t.dailyNote}</p>
               <p className="fu-foot">
                 <button
                   type="button"

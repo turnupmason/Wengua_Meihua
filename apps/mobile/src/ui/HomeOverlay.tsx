@@ -550,6 +550,26 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
         </div>
       </>
     )}
+    {/* 确认页不再空着（2026-12-03，用户：这个页面太空了）：这一卦会得到什么，起卦前心里记着什么。 */}
+    {PAPER && !readOnly && !desk && (
+      <div className="confirm-more">
+        <p className="confirm-label">{t.confirmGetTitle}</p>
+        <ol className="confirm-get">
+          {t.confirmGet.map(([k, v]) => (
+            <li key={k}>
+              <b>{k}</b>
+              <span>{v}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="confirm-label">{t.preceptsTitle}</p>
+        <ul className="confirm-precepts" lang="zh">
+          {t.precepts.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+      </div>
+    )}
     {error && <p className="error" role="alert">{error}</p>}
     <div className="enter-row">
       <button type="submit" form="wengua-ask" className="enter-seal" disabled={busy} aria-busy={busy}>
@@ -653,6 +673,14 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               </button>
               <p className="dark-cta-note">{t.homeMethodsNote}</p>
             </div>
+            {/* 今日一卦与今日黄历（2026-12-03：原来在页底，要往下滑才看得到）：开始问卦下面并排两块。 */}
+            <div className={`today-row${settings.lang === 'zh' ? '' : ' is-one'}`}>
+              <DailyCard t={t} daily={daily} tile />
+              {settings.lang === 'zh' && <AlmanacStrip tile onOpen={() => placeStore.set('almanac')} />}
+            </div>
+            <div className="dark-notes">
+              <FollowupCard t={t} ask={followup} lang={settings.lang} />
+            </div>
             <nav className="dark-links" aria-label={t.homeLinksLabel}>
               {me?.onStudy && (
                 <button type="button" onClick={me.onStudy}>
@@ -669,11 +697,6 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
                 <i aria-hidden="true">↗</i>
               </button>
             </nav>
-            <div className="dark-notes">
-              <FollowupCard t={t} ask={followup} lang={settings.lang} />
-              {!followup && <DailyCard t={t} daily={daily} />}
-              {settings.lang === 'zh' && <AlmanacStrip onOpen={() => placeStore.set('almanac')} />}
-            </div>
 
             {/* 网页版: 立问 and 确认 on one page, three columns. */}
             {desk && step !== 'home' && (

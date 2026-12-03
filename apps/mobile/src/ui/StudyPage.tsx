@@ -33,6 +33,16 @@ const CASES = [
   { line: 2, month: '亥' },
   { line: 5, month: '巳' },
 ] as const;
+/**
+ * The three 断语 as written (求职录用, interview-pass), kept here so 第三章 reads the same in the iPhone app,
+ * where 断语 come from the server one cast at a time and none are bundled (2026-12-03: the user saw
+ * only 「…」). The bundled product, when there is one, is read first.
+ */
+const CASE_TEXT = [
+  { title: '一路清水', short: '准备过的方向，几乎问到了一大半，背景对方给得宽裕，中段一处细节想一下就对上。能过，踏踏实实，结束前你还留出工夫，反问了两个岗位上的问题。' },
+  { title: '一路走一路滴', short: '整场没被哪一问难住，丢的都是细处：讲成果没说时间跨度，讲团队没说自己管哪一块，讲数字没说跟什么比。每个例子漏一点，攒在一起，就没够上对方要的样子，这次没成。' },
+  { title: '讲做法最费时间', short: '几道要你把做法讲给外行听的问题，说起来特别费时，一不留神就讲长，整场就数这一段最累人，但这一轮过得去。照对方问的几点逐条说，说完就停，给最后几问留够时间。' },
+] as const;
 const BOOKS = ['年月日时起例', '卦以八除', '爻以六除', '体用总诀', '体用互变之诀', '体用衰旺之诀'];
 
 export interface StudyExample {
@@ -184,7 +194,8 @@ export function StudyPage({ knowledge, t, onClose, example = null }: { knowledge
                 <p className="study-case-label">
                   {caseHex.name} · {lineLabel(k.line)}动 · {k.month}月
                 </p>
-                <p className="study-case-word">{cases[i]?.title ?? '…'}</p>
+                <p className="study-case-word">{cases[i]?.title ?? CASE_TEXT[i].title}</p>
+                <p className="study-case-short">{cases[i]?.short ?? CASE_TEXT[i].short}</p>
                 <p className="study-case-why">
                   {i === 1 ? t.studyWhyLine(lineLabel(CASES[0].line), lineLabel(k.line)) : i === 2 ? t.studyWhyMonth(CASES[0].month, k.month) : t.studyWhyBase}
                   <span>{tiyongLine(t, caseReadings[i], k.month)}</span>

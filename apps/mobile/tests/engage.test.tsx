@@ -137,7 +137,7 @@ describe('今日一卦 and 卦册', () => {
     fireEvent.click(screen.getByRole('button', { name: /今日一卦/ }));
     const slip = screen.getByRole('dialog', { name: '今日一卦' });
     expect(slip.textContent).toContain('干父之蛊，用誉。');
-    expect(slip.textContent).toContain(t.dailyNote);
+    expect(slip.textContent).not.toContain(t.dailyNote);
     fireEvent.click(screen.getByRole('button', { name: t.coachOk }));
     expect(onSeen).toHaveBeenCalled();
   });
