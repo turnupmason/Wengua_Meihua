@@ -6,16 +6,22 @@
 // products, see stripeUnits).
 import { admin, balance, cors, json, userOf } from '../_shared/common.ts';
 
-// Units per product. Purchases on the web (Stripe, through RevenueCat) carry Stripe's own product ids:
-// list them here as prod_… → units once they are created (RevenueCat → Products → Wengua (Stripe)).
-const UNITS: Record<string, number> = { 'wengua.reading.single': 1, 'wengua.reading.pack5': 5, ...stripeUnits() };
+// Units per product. Purchases on the web (Stripe, through RevenueCat) carry Stripe's price id as their
+// product id (RevenueCat → Products → Wengua (Stripe)); new ones can also come from STRIPE_PRODUCTS.
+const UNITS: Record<string, number> = {
+  'wengua.reading.single': 1,
+  'wengua.reading.pack5': 5,
+  price_1UifTKCSRpJPE1R1HExfhfOk: 1, // 单次解卦 US$1.99 (Stripe)
+  price_1UifTmCSRpJPE1R1Fxg9MWGG: 5, // 解卦五次 US$7.99 (Stripe)
+  ...stripeUnits(),
+};
 
-/** STRIPE_PRODUCTS secret, e.g. "prod_AAA=1,prod_BBB=5" (Supabase → Edge Functions → Secrets). */
+/** STRIPE_PRODUCTS secret, e.g. "price_AAA=1,price_BBB=5" (Supabase → Edge Functions → Secrets). */
 function stripeUnits(): Record<string, number> {
   const out: Record<string, number> = {};
   for (const pair of (Deno.env.get('STRIPE_PRODUCTS') ?? '').split(',')) {
     const [id, n] = pair.split('=').map((x) => x.trim());
-    if (/^prod_\w+$/.test(id ?? '') && Number(n) > 0) out[id] = Number(n);
+    if (/^(price|prod)_\w+$/.test(id ?? '') && Number(n) > 0) out[id] = Number(n);
   }
   return out;
 }
@@ -44,7 +50,7 @@ Deno.serve(async (req) => {
   const { error: memberError } = await db.from('memberships').upsert({ user_id: user.id, expires_at: expiresAt, product_id: ent?.product_identifier ?? null, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
   if (memberError) return json({ error: memberError.message }, 500);
   const active = !!expiresAt && new Date(expiresAt).getTime() > Date.now();
-  // Yearly by our id, or (a web purchase, Stripe's prod_… id) by running past two months.
+  // Yearly by our id, or (a web purchase, Stripe's price_… id) by running past two months.
   const span = ent?.purchase_date && expiresAt ? new Date(expiresAt).getTime() - new Date(ent.purchase_date).getTime() : 0;
   const plan = !active ? 'free' : ent?.product_identifier === 'wengua.member.yearly' || span > 62 * 86400_000 ? 'yearly' : 'monthly';
   if (rows.length) {

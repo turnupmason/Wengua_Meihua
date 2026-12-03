@@ -39,7 +39,7 @@ export const MEMBER_ENTITLEMENT = 'member';
 
 /**
  * Whether the `member` entitlement comes from the yearly plan. A membership bought on the web carries
- * Stripe's own product id (prod_…), so besides our id the length decides: past two months is yearly.
+ * Stripe's price id (price_…), so besides our id the length decides: past two months is yearly.
  */
 export const isYearly = (productId: string, from: Date | string | null | undefined, to: Date | string | null | undefined) =>
   productId === 'wengua.member.yearly' || (!!from && !!to && new Date(to).getTime() - new Date(from).getTime() > 62 * 86400_000);

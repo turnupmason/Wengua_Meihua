@@ -6,7 +6,7 @@
  *
  * 只在浏览器里启用。公开 key 是 RevenueCat 里 Stripe 应用的 strp_…（内置在 services/cloud.ts，可用
  * VITE_REVENUECAT_WEB_KEY 换成别的，Web Billing 的 rcb_… 也能用）。
- * Stripe 导入的商品 ID 是 Stripe 自己的 prod_…，与 App Store 的不同，所以按 Offering 里的套餐认商品：
+ * Stripe 导入的商品 ID 是 Stripe 的价格 ID price_…，与 App Store 的不同，所以按 Offering 里的套餐认商品：
  * default 的 $rc_monthly、$rc_annual 与自定义的 single、pack5 各放一个 App Store 商品和一个 Stripe 商品
  * （PACKAGE_PRODUCT）。商品 ID 与 App Store 相同时（Web Billing 的 rcb_）也认。
  * iOS App 里不出现，App 内仍按 Apple 规定走 App 内购买。
