@@ -596,3 +596,10 @@ body.paper.desktop .splash.is-login .code-row input { flex: 1; min-width: 0; }
 body.paper.desktop .splash.is-login .code-row .ghost-btn { flex: none; width: auto; height: 48px; padding: 0 18px; border-radius: 10px; white-space: nowrap; font: 15px var(--sans); cursor: pointer; }
 body.paper.desktop .splash.is-login .login-note { margin-top: 16px; font-size: 14px; line-height: 1.7; }
 body.paper.desktop .splash.is-login .about-link { font-size: 14.5px; }
+/* 吉绿凶红（2026-12-03，用户定：吉一定是绿色，不吉红色，一眼分开） */
+body.paper .jian-seal.is-good, body.paper.night .jian-seal.is-good { background: #2f7a4a; color: #fff; }
+body.paper .jian-seal.is-bad, body.paper.night .jian-seal.is-bad { background: #b8322a; color: #fff; }
+body.paper .timing-list li.is-good .timing-tag { background: rgba(47, 122, 74, 0.16); color: #2f7a4a; }
+body.paper .timing-list li.is-bad .timing-tag { background: rgba(184, 50, 42, 0.14); color: #b8322a; }
+body.paper.night .timing-list li.is-good .timing-tag { background: rgba(95, 191, 131, 0.18); color: #7fd19c; }
+body.paper.night .timing-list li.is-bad .timing-tag { background: rgba(226, 112, 95, 0.18); color: #f09a8a; }

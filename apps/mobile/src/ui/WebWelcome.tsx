@@ -157,6 +157,9 @@ function CountUp({ value }: { value: number }) {
   return <b ref={ref}>{n}</b>;
 }
 
+/** What each paragraph of the sample 详断 does (the monthly readings keep this order). */
+const READING_PARTS = ['结论与走向', '卦理：月令与体用', '爻辞怎么说', '该怎么做', '收束'];
+
 /** The written questions of each field, for the homepage: one click casts that question. */
 const ASKABLE = DOMAINS.map((d) => ({
   id: d.domain_id,
@@ -350,8 +353,33 @@ interface Props {
   onNavigate: (page: WelcomePage, anchor?: string) => void;
 }
 
+const THEME_KEY = 'wengua.web.theme';
+/** 日间或夜间：记住访客上次的选择，没选过就跟随系统。 */
+function useWebTheme(): [boolean, () => void] {
+  const [dark, setDark] = useState(() => {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved) return saved === 'dark';
+    } catch {
+      /* private mode */
+    }
+    return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+  });
+  const toggle = () =>
+    setDark((d) => {
+      try {
+        localStorage.setItem(THEME_KEY, d ? 'light' : 'dark');
+      } catch {
+        /* private mode */
+      }
+      return !d;
+    });
+  return [dark, toggle];
+}
+
 export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props) {
   const root = useRef<HTMLDivElement>(null);
+  const [dark, toggleTheme] = useWebTheme();
   useEffect(() => {
     document.title = page === 'about' ? '关于问卦 · Wengua' : '问卦 · 梅花易数';
   }, [page]);
@@ -403,9 +431,17 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
         <b>WENGUA</b>
       </a>
       <nav className="links" aria-label="网页导航">
+        <a href="/#why" onClick={go('welcome', 'why')}>为什么选问卦</a>
         <a href="/#proof" onClick={go('welcome', 'proof')}>真实反馈</a>
         <a href="/#price" onClick={go('welcome', 'price')}>价格</a>
         <a href="/about" className={page === 'about' ? 'on' : ''} onClick={go('about')}>关于我们</a>
+        <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={dark ? '切换到日间模式' : '切换到夜间模式'} title={dark ? '日间模式' : '夜间模式'}>
+          {dark ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+          ) : (
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+          )}
+        </button>
         <button type="button" className="login" onClick={onLogin}>登录</button>
         <button type="button" className="btn gold" onClick={onStart}>开始问卦</button>
       </nav>
@@ -422,7 +458,7 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
   );
 
   return (
-    <div className="ww" ref={root}>
+    <div className={`ww ${dark ? 'dark' : ''}`} ref={root}>
       {page === 'welcome' ? (
         <>
           <section className="hero">
@@ -468,7 +504,36 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
             </div>
           </section>
 
-          <section className="ww-band" id="proof">
+          <section className="ww-band why-band" id="why">
+            <div className="wrap">
+              <p className="kicker">为什么选问卦</p>
+              <h2 className="sec">同样是起一卦，断语差在哪里</h2>
+              <p className="sec-lead">市面上多数算卦工具，一卦给一段通用解释；通用 AI 则是你问一句、它临场编一段。问卦把古籍的断法落到每一种情形上，提前写好、逐篇审过，对错还敢公开。</p>
+              <div className="why-stats">
+                <div><b>20+</b><span>部易学古籍，人工校理为训练数据</span></div>
+                <div><b>4,608</b><span>篇断语，每一问都按卦、动爻、月令分写</span></div>
+                <div><b>到日</b><span>应期从起卦日推算，写明哪天、何事、吉凶</span></div>
+                <div><b>{'≈'}85%</b><span>网上公开卦例中断对的比例，错的也公开</span></div>
+              </div>
+              <div className="vs-wrap">
+                <table className="vs">
+                  <thead>
+                    <tr><th scope="col"></th><th scope="col">常见算卦工具</th><th scope="col">通用 AI 聊天</th><th scope="col" className="us">问卦</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">断语从哪里来</th><td>一卦一段固定解释</td><td>你问时临场生成</td><td className="us">自研易学模型按古籍断法写定，再逐篇审定</td></tr>
+                    <tr><th scope="row">同一卦，不同的事</th><td>大多同一段话</td><td>看提问怎么写</td><td className="us">按所问之事分开写：面试、复合、寻物各不相同</td></tr>
+                    <tr><th scope="row">月份不同</th><td>多不区分</td><td>多不区分</td><td className="us">十二月令旺衰分开写，轻重、结论随之不同</td></tr>
+                    <tr><th scope="row">什么时候应验</th><td>很少给</td><td>常常含糊</td><td className="us">换算成具体日期，标明吉凶</td></tr>
+                    <tr><th scope="row">引文可不可靠</th><td>不一定注出处</td><td>可能编造出处</td><td className="us">卦辞、爻辞、古注逐字对照原典，附出处</td></tr>
+                    <tr><th scope="row">准不准，敢不敢公开</th><td>—</td><td>—</td><td className="us">网上公开卦例逐一对照，断错的写明原因</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section className="ww-band alt" id="proof">
             <div className="wrap">
               <p className="kicker">真实反馈</p>
               <h2 className="sec">网上公开卦例，逐一对照</h2>
@@ -477,56 +542,68 @@ export function WebWelcome({ page, onStart, onLogin, onAsk, onNavigate }: Props)
             </div>
           </section>
 
-          <section className="ww-band alt" id="reading">
+          <section className="ww-band" id="reading">
             <div className="wrap">
               <p className="kicker">你会读到什么</p>
-              <h2 className="sec">一篇断语的样子</h2>
-              <p className="sec-lead">仍以上面这一盘为例：面试，水风井九五动，亥月。</p>
+              <h2 className="sec">一次完整的问卦，长这样</h2>
+              <div className="story">
+                <div className="story-step"><i>1</i><div><b>你的处境</b><p>假设你 {sample.castingLabel} 下午刚面完一家公司，正在等通知，心里放不下。</p></div></div>
+                <div className="story-step"><i>2</i><div><b>选事、起卦</b><p>在问卦里选「这次面试能通过吗？」，按起卦时刻得 <em>{sample.names[0]}</em>，九五动；互卦 {sample.names[1]}，变卦 {sample.names[2]}；当时是{sample.monthBranch}月。</p></div></div>
+                <div className="story-step"><i>3</i><div><b>读断语</b><p>先看一句话的简断，再看详断：为什么这么断、过程会怎样、该怎么准备、哪天有消息。</p></div></div>
+              </div>
               <div className="read-demo">
                 <div className="rd-main">
-                  <p className="rd-label">简断</p>
+                  <p className="rd-label">简断 · 一句话结论</p>
                   <p className="rd-short">{sample.short}</p>
-                  <p className="rd-label">详断（节选）</p>
+                  <p className="rd-label">详断 · 全文</p>
                   {sample.paragraphs.map((x, i) => (
-                    <p key={i} className="rd-para">{x}</p>
+                    <div key={i} className="rd-part">
+                      <span className="rd-note">{READING_PARTS[i] ?? '收束'}</span>
+                      <p className="rd-para">{x}</p>
+                    </div>
                   ))}
-                  <p className="rd-more">全文另有卦象、爻辞与古注，以及判断所依的条文出处。</p>
                 </div>
                 <div className="rd-side">
                   <div className="rd-box">
-                    <p className="rd-label">应期</p>
+                    <p className="rd-label">应期 · 哪天有消息</p>
                     {sample.timing.map((t) => (
                       <div key={t.event} className="rd-date">
-                        <b>{t.dates}</b>
+                        <div className="rd-date-head">
+                          <b>{t.dates}前后</b>
+                          <span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span>
+                        </div>
                         <span>{t.event}</span>
-                        <span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span>
                       </div>
                     ))}
-                    <p className="rd-note">自起卦之日推算，日期随起卦日而定，日后翻看不变。</p>
+                    <p className="rd-note-line">从起卦那天往后推，取与本卦相应的日子。日期跟着起卦日走，日后翻看不会变。</p>
                   </div>
                   <div className="rd-box">
-                    <p className="rd-label">一盘一篇</p>
-                    <p className="rd-note">每一问按六十四卦、六爻、十二月令分为 4,608 种情形，各写一篇；同一卦在不同月份，轻重与结论各有不同。</p>
+                    <p className="rd-label">判断依据 · 给想深究的人</p>
+                    <p className="rd-basis">{sample.judgment}</p>
+                  </div>
+                  <div className="rd-box rd-cta">
+                    <p>同一卦换到别的月份、别的事，断语就不一样。</p>
+                    <button type="button" className="btn gold" onClick={() => onAsk('career.interview.interview-pass')}>我也问一卦 →</button>
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <section className="ww-band" id="how">
+          <section className="ww-band alt" id="how">
             <div className="wrap">
               <p className="kicker">断语的来历</p>
               <h2 className="sec">自研易学模型撰写，逐篇审定后收录</h2>
               <div className="origin">
-                <div><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对、整理，制成训练数据。</p></div>
-                <div><h3>训练模型</h3><p>在开源大模型基础上训练、微调，专用于梅花易数的体用断法。</p></div>
-                <div><h3>两道审定</h3><p>每篇先经 AI 校验取象、体用、旺衰、应期与引文，再经人工逐篇审读。</p></div>
+                <div><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对、整理，制成训练数据。原文不改，订正注明出处。</p></div>
+                <div><h3>训练模型</h3><p>在开源大模型基础上训练、微调，专用于梅花易数的体用断法，不是通用聊天 AI。</p></div>
+                <div><h3>两道审定</h3><p>每篇先经 AI 校验取象、体用、旺衰、应期与引文，再经人工逐篇审读，有一处不合即退回重写。</p></div>
               </div>
               <a className="text-link" href="/about" onClick={go('about')}>成稿过程与古籍卦例回测 →</a>
             </div>
           </section>
 
-          <section className="ww-band alt price" id="price">
+          <section className="ww-band price" id="price">
             <div className="wrap">
               <p className="kicker">价格</p>
               <h2 className="sec">免费起卦，按需解锁</h2>
