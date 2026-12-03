@@ -5,6 +5,7 @@
  * (edge function `adopt-guest`). Apple and Google sign in natively on iOS and by redirect on the web.
  */
 import { CLOUD, accountsReady, nativeSignIn, supabase } from './cloud';
+import type { AccountProfile } from '../domain/profile';
 
 export type CloudMethod = 'apple' | 'google' | 'email' | 'phone';
 
@@ -23,7 +24,8 @@ const toUser = (u: { id: string; email?: string | null; phone?: string | null; i
   id: u.id,
   email: u.email ?? null,
   phone: u.phone ? `+${String(u.phone).replace(/^\+/, '')}` : null,
-  name: String(u.user_metadata?.full_name ?? u.user_metadata?.name ?? '').slice(0, 16),
+  // The name chosen in 我的 → 个人资料 first, then what Apple or Google gave.
+  name: String(u.user_metadata?.display_name || u.user_metadata?.full_name || u.user_metadata?.name || '').slice(0, 16),
   anonymous: !!u.is_anonymous,
   provider: String(u.app_metadata?.provider ?? 'email'),
 });
@@ -179,3 +181,26 @@ export async function deleteAccount() {
 }
 
 export const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
+
+/** The name and 头像 kept with the account (public.user_kv, key 'profile'), or null when there are none. */
+export async function pullAccountProfile(): Promise<AccountProfile | null> {
+  if (!accountsReady()) return null;
+  const sb = await supabase();
+  const { data, error } = await sb.from('user_kv').select('value').eq('key', 'profile').maybeSingle();
+  if (error) throw error;
+  const v = (data?.value ?? null) as Partial<AccountProfile> | null;
+  if (!v || typeof v.at !== 'string') return null;
+  return { name: typeof v.name === 'string' ? v.name : '', avatar: typeof v.avatar === 'string' && v.avatar.startsWith('data:image/') ? v.avatar : null, at: v.at };
+}
+
+/** Keeps the name and 头像 with the account, and the name also on the sign-in itself (so a new device shows it at once). */
+export async function pushAccountProfile(p: AccountProfile): Promise<void> {
+  if (!accountsReady()) return;
+  const sb = await supabase();
+  const { data } = await sb.auth.getSession();
+  const uid = data.session?.user.id;
+  if (!uid) throw new Error('signed out');
+  const { error } = await sb.from('user_kv').upsert({ user_id: uid, key: 'profile', value: p, updated_at: new Date().toISOString() }, { onConflict: 'user_id,key' });
+  if (error) throw error;
+  if (data.session?.user.user_metadata?.display_name !== p.name) await sb.auth.updateUser({ data: { display_name: p.name } }).catch(() => undefined);
+}

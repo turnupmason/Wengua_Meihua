@@ -9,6 +9,8 @@ import './paper.css';
 import './today.css';
 import './typography.css';
 import './desktop.css';
+// Page changes (push, back, tabs) last of all.
+import './motion.css';
 import { PAPER } from './ui/paper';
 import { loadCarveFont } from './scene/engrave';
 import { preloadShrine } from './scene/Sanqing';
