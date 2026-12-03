@@ -114,7 +114,7 @@ console.log(JSON.stringify({total: out.total, same: out.same, opposite: out.oppo
     return {dates: days.length ? `${m}月${days.map(d => Number(d.date.slice(8))).join('日、')}日` : '', branches: s.branches, event: s.event, valence: s.valence};
   });
   const sample = {...SAMPLE, castingLabel: '2026年11月11日', title: a.title, outcome: a.outcome,
-    brief: sentences(a.short)[0], process: sentences(a.paragraphs[0])[1] ?? '', timing, short: a.short, paragraphs: a.paragraphs.slice(0, 2),
+    brief: sentences(a.short)[0], process: sentences(a.paragraphs[0])[1] ?? '', timing, short: a.short, paragraphs: a.paragraphs, judgment: a.judgment,
     names: Object.values(reading.stages).map(s => s.name), source: 'docs/interview-pass/monthly-preview/hex-048.md'};
   await writeFile('apps/mobile/src/data/webSample.json', JSON.stringify(sample, null, 1) + '\n');
   console.log('首页卦笺', sample.brief, sample.timing.map(t => t.dates + t.event).join('；'));
