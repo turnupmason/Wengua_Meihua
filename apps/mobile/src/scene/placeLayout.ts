@@ -6,7 +6,8 @@
  */
 type V3 = [number, number, number];
 
-export type Place = 'altar' | 'library' | 'records';
+/** 黄历 (2026-12-03) is a page of its own; the camera stays before the 三清 for it. */
+export type Place = 'altar' | 'almanac' | 'library' | 'records';
 
 /** Where each piece stands (centre of its footprint on the floor) and which way it faces. */
 export const PLACE_SPOTS = {
@@ -18,7 +19,7 @@ export const PLACE_SPOTS = {
  * Camera when visiting: standing in the aisle, looking across between the columns at the piece.
  * The panel covers the lower part of the screen, so the view is framed above it.
  */
-export const PLACE_POSES: Record<Exclude<Place, 'altar'>, { pos: V3; target: V3 }> = {
+export const PLACE_POSES: Record<'library' | 'records', { pos: V3; target: V3 }> = {
   // From the centre aisle: a phone's portrait view is narrow, so the whole piece and its plaque
   // only fit above the panel from about eight metres away.
   library: { pos: [0.4, 1.8, -4.0], target: [-8.3, 2.05, -4.0] },

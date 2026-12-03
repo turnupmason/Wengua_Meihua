@@ -42,6 +42,7 @@ import type { Journal } from '../domain/journal';
 import { sceneInsets } from '../scene/insets';
 import { LineTip } from './LineTip';
 import { placeStore, usePlace } from './placeStore';
+import { AlmanacPage } from './AlmanacSheet';
 import type { Membership } from '../domain/membership';
 import { missingText } from './judgmentText';
 import type { MembershipReason } from './MembershipSheet';
@@ -108,6 +109,7 @@ const TAB_ICON = {
   altar: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM14.8 9.2l-1.6 4-4 1.6 1.6-4z',
   library: 'M5 4.5v15M9 4.5v15M13 6l3.6 13.4M19 19.5H4',
   records: 'M7 3.5h8l3 3V20.5H7zM15 3.5v3h3M9.5 11h6M9.5 14h6M9.5 17h4',
+  almanac: 'M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 4v5M15.5 4v5M8 14h2M11 14h2M14 14h2M8 17h2M11 17h2',
   me: 'M12 12.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2zM5 20c.8-3.8 3.6-5.8 7-5.8s6.2 2 7 5.8',
 } as const;
 
@@ -186,14 +188,14 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
   const [sectionPage, setSectionPage] = useState<SectionTarget | null>(null);
   // Place panels are built once, in idle time after arriving in the hall, then kept: a tap only
   // slides them in (no rebuilding 64 hexagram cards while the camera is moving).
-  const [panelsReady, setPanelsReady] = useState({ library: false, records: false });
+  const [panelsReady, setPanelsReady] = useState({ almanac: false, library: false, records: false });
   useEffect(() => {
     if (place !== 'altar' && !panelsReady[place]) setPanelsReady((r) => ({ ...r, [place]: true }));
   }, [place, panelsReady]);
   useEffect(() => {
     if (ritual.phase !== 'idle' || intro !== 'done' || (panelsReady.library && panelsReady.records)) return;
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
-    const run = () => setPanelsReady({ library: true, records: true });
+    const run = () => setPanelsReady((r) => ({ ...r, library: true, records: true }));
     if (w.requestIdleCallback) {
       const id = w.requestIdleCallback(run, { timeout: 2500 });
       return () => w.cancelIdleCallback?.(id);
@@ -486,9 +488,9 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
           </span>
           )}
           <nav aria-label={t.placesLabel}>
-            {(['altar', 'library', 'records'] as const).map((p) => (
+            {(['altar', 'almanac', 'library', 'records'] as const).map((p) => (
               <button key={p} type="button" aria-current={place === p ? 'page' : undefined} className={place === p ? 'is-on' : ''} onClick={() => onPlace(p)}>
-                {p === 'altar' ? t.placeAltar : p === 'library' ? t.library : t.history}
+                {p === 'altar' ? t.placeAltar : p === 'almanac' ? t.placeAlmanac : p === 'library' ? t.library : t.history}
               </button>
             ))}
           </nav>
@@ -523,21 +525,21 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
         // On paper (2026-11-15): three places at the foot, 问事 · 藏经阁 · 问事录 (我的 is in 首页's menu);
         // hidden while asking (body.in-flow) and at a reading.
         <nav className="tab-bar" aria-label={t.placesLabel}>
-          {(['altar', 'library', 'records'] as const).map((p) => (
+          {(['altar', 'almanac', 'library', 'records'] as const).map((p) => (
             <button key={p} type="button" aria-current={place === p ? 'page' : undefined} className={place === p ? 'is-on' : ''} onClick={() => onPlace(p)}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d={TAB_ICON[p]} />
               </svg>
-              <span>{p === 'altar' ? t.placeAltar : p === 'library' ? t.library : t.history}</span>
+              <span>{p === 'altar' ? t.placeAltar : p === 'almanac' ? t.placeAlmanac : p === 'library' ? t.library : t.history}</span>
             </button>
           ))}
         </nav>
       )}
       {phase === 'idle' && intro === 'done' && !PAPER && (
         <nav className="place-tabs" aria-label={t.placesLabel}>
-          {(['altar', 'library', 'records'] as const).map((p) => (
+          {(['altar', 'almanac', 'library', 'records'] as const).map((p) => (
             <button key={p} aria-current={place === p ? 'page' : undefined} className={place === p ? 'is-on' : ''} onClick={() => onPlace(p)}>
-              {p === 'altar' ? t.placeAltar : p === 'library' ? t.library : t.history}
+              {p === 'altar' ? t.placeAltar : p === 'almanac' ? t.placeAlmanac : p === 'library' ? t.library : t.history}
             </button>
           ))}
         </nav>
@@ -549,19 +551,19 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
       )}
       {phase === 'idle' &&
         intro === 'done' &&
-        (['library', 'records'] as const).map(
+        (['almanac', 'library', 'records'] as const).map(
           (p) =>
             panelsReady[p] && (
               <div
                 key={p}
-                className={`place-panel ${place === p ? 'is-on' : ''}`}
+                className={`place-panel ${place === p ? 'is-on' : ''} ${p === 'almanac' ? 'is-raised is-almanac' : ''}`}
                 aria-hidden={place !== p}
                 inert={place !== p}
                 // Scrolled up, the panel rises over the picture so the list has the screen; back at the
                 // top it settles again under the desk or the shelves.
-                onScroll={(e) => e.currentTarget.classList.toggle('is-raised', e.currentTarget.scrollTop > 8)}
+                onScroll={(e) => p !== 'almanac' && e.currentTarget.classList.toggle('is-raised', e.currentTarget.scrollTop > 8)}
               >
-                {p === 'library' ? libraryPanel : cloneElement(recordsPanel, { active: place === 'records' })}
+                {p === 'almanac' ? <AlmanacPage /> : p === 'library' ? libraryPanel : cloneElement(recordsPanel, { active: place === 'records' })}
               </div>
             ),
         )}

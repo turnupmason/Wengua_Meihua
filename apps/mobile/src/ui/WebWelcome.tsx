@@ -179,7 +179,7 @@ function TodayAlmanac() {
       </div>
       <div className="ta-cta">
         <button type="button" className="btn line-dark" onClick={() => setOpen('today')}>看今日详解</button>
-        <button type="button" className="btn gold" onClick={() => setOpen('pick')}>选个好日子 →</button>
+        <button type="button" className="btn gold" onClick={() => setOpen('pick')}>打开吉日日历 →</button>
       </div>
       {open && <AlmanacSheet start={open} onClose={() => setOpen(null)} />}
     </div>

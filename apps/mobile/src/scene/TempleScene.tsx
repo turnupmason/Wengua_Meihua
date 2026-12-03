@@ -96,7 +96,7 @@ function CameraRig({ clock, reduced, intro }: { clock: MutableRefObject<RitualCl
     last.current = c.elapsed;
     const v = visit.current;
     for (const p of ['library', 'records'] as const) {
-      const goal = c.phase === 'idle' && sceneInsets.place === p ? 1 : 0;
+      const goal = c.phase === 'idle' && sceneInsets.place === p ? 1 : 0; // 黄历 keeps the altar view
       v[p] = reduced ? goal : v[p] + (goal - v[p]) * Math.min(1, dt * 2.2);
       if (v[p] > 0.001) {
         const k = v[p] * v[p] * (3 - 2 * v[p]);
