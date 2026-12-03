@@ -92,6 +92,26 @@
     {
       "path": "sources/revised/meihua-volumes-1-3.txt",
       "scope": "第144、655、682、688、792、798、804行观梅、月令、间接生克、旺衰、全局与末比和"
+    },
+    {
+      "path": "sources/editorial/exam/hex-010.json",
+      "scope": "初九五候原断，春夏中克日、秋冬四土尾耗日"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/02履.txt",
+      "scope": "32–35 行，履始用质素，孔疏独行愿"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷1.txt",
+      "scope": "324、326 行，安其卑下之素，有所作为而进，专行志愿"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt",
+      "scope": "110 行，以阳在下居履之初，未为物迁，率其素履"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "494–495、553、655、682、688、792、798、804 行，体用生克、受制缓克、时令衰旺、求名泄耗"
     }
   ],
   "lineReviews": [
@@ -99,7 +119,7 @@
       "movingLine": 1,
       "text": "素履往，无咎。",
       "image": "素履之往，独行原也。",
-      "reading": "王弼、孔颖达以处履之始、质素而行、物无犯释无咎。象经作原，孔疏作愿，均如源记录。卷面能写实处有分，不把没写出的根据算入。",
+      "reading": "王弼据初九在履之始，履道恶华，素行而往遂无咎。孔颖达以质素释素，别人尚华，己独守质素而行所愿，物无犯。王孔底本小象题「独行原也」，孔疏释语用「独行愿」，程传和本义亦用「愿」。程颐说阳刚居至下，先安其素，所进为有所为，专行自己的志愿。朱熹说阳在下居履之初，未为外物所迁，循平素之履而往则无咎。无咎为守素而行的辞意，考试成否依五候体用。",
       "status": "author-readback-complete",
       "openFindingIds": [
         "exam-010-line-1-weights-and-timing"
@@ -514,15 +534,37 @@
         "10/2/午"
       ],
       "finding": "修订所列篇次的开头及相关题名、简断。逐篇回读，原判断、古义、取期字段均照旧。"
+    },
+    {
+      "id": "hex-010-line-1-plain-language-rewrite",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "10/1/寅",
+        "10/1/卯",
+        "10/1/辰",
+        "10/1/巳",
+        "10/1/午",
+        "10/1/未",
+        "10/1/申",
+        "10/1/酉",
+        "10/1/戌",
+        "10/1/亥",
+        "10/1/子",
+        "10/1/丑"
+      ],
+      "finding": "履初九动下兑，上乾静为原体。本用下兑与原乾比和；体互上巽受原乾金克，用互下离火克乾。中离得上巽所生，也受变下坎制，须随月态看两向的分量。变天水讼，末下坎由乾生而耗；全局无土生乾。春乾兑同囚，比和薄，乾克旺巽有费，相离受休坎制仍有中克，尾休坎耗轻；夏乾兑同死，巽休、离旺，中克重，尾囚坎耗轻。秋乾兑同旺，本用比和实，巽死，离囚并受相坎制中克轻，末相坎受乾生实耗。冬乾兑休，巽相，死离被旺坎制而轻克，尾旺坎耗重。四土乾兑相，巽囚，离休，末死坎仍耗轻。照《占卦诀》有克无生，且末体生用，五候均难。寅卯巳午四篇取中离巳、午日参中克；秋冬及四土八篇取末下坎亥、子日参尾耗。考试和成绩日期依考方公布。原有假定题型、卷面、分数和答题过程全部移除。"
     }
   ],
   "independentReview": {
-    "status": "pending",
-    "reviewerIsHuman": false,
-    "scope": "作者逐篇读回、出处核查与机器排盘已有各自记录，独立全文和古籍解释复核待定。"
+    "status": "ai-independent-second-read-complete-for-selected-articles",
+    "wholeArticlesRead": 13,
+    "editor": "/root/guan_second",
+    "sourceSha256": "0a3bb3348aa059b48e169e3a00447d6d9a3c78f8a9ddf893bccd67809f45ed52",
+    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-010.json",
+    "scope": "初九十二篇回修后独立核读，保留九二午月先前独立核读记录。"
   },
-  "reviewedAt": "2026-12-02T16:22:20.618Z",
-  "sourceSha256": "f5a55bf2003610ff7d7671a5fb3de1b37897e4813ef68f7ae892d6e626099044",
+  "reviewedAt": "2026-12-03T08:20:54.591Z",
+  "sourceSha256": "0a3bb3348aa059b48e169e3a00447d6d9a3c78f8a9ddf893bccd67809f45ed52",
   "checks": {
     "scope": "天泽履已写72篇，核对作者源与阅读页",
     "chartComparisons": 1944,
@@ -1306,15 +1348,296 @@
     }
   ],
   "revisionReadback": {
-    "sourceSha256": "f5a55bf2003610ff7d7671a5fb3de1b37897e4813ef68f7ae892d6e626099044",
-    "wholeArticlesRead": 1,
+    "scope": "天泽履初九十二个月，较早稿复查及全文改写。",
+    "wholeArticlesRead": 12,
+    "sourceSha256": "0a3bb3348aa059b48e169e3a00447d6d9a3c78f8a9ddf893bccd67809f45ed52",
+    "previousSourceSha256": "f5a55bf2003610ff7d7671a5fb3de1b37897e4813ef68f7ae892d6e626099044",
     "articleReviews": [
       {
-        "key": "10/2/午",
-        "articleSha256": "203da070fe0b829534d82f925c0abcb66c90a694a4b81104e571d45a71f78208",
-        "finding": "履九二的中守照《正义》36–38 行及小象理解。新的首段和简断单篇可读，死乾受旺离、无生，原断与取期照留。"
+        "key": "10/1/寅",
+        "articleSha256": "9d2f8dfcfee89e3df7c9f6971d1732f319473e31772f887a36a14450c37bbb86",
+        "finding": "寅篇改去反向问法、长材料和用时情节。初同囚相和薄，旺巽由原体制，相离中克，末休坎轻耗。王孔守质素和考试难成各有依据。"
+      },
+      {
+        "key": "10/1/卯",
+        "articleSha256": "951eb3cd0c5286047b891ffef40d5cd6cd76df33313f18a16889ad8575ae787e",
+        "finding": "卯篇去题型和卷面分，先由程传安素、志愿说入，落到中旺巽耗力和相离实克，从用互取巳午。"
+      },
+      {
+        "key": "10/1/辰",
+        "articleSha256": "0f42046fa871c72f9ea95986be471b1dacdfd2315e2e5b6c84f95c27485a95b2",
+        "finding": "辰篇去顺手作答和收尾议论题，区分土令金相、乾兑比和、卦里无土生金。朱注用未为物迁解释素履。"
+      },
+      {
+        "key": "10/1/巳",
+        "articleSha256": "02b2273bf98a0c1f5bf579901e059cc81d56d19d3e09c8bbdfffbfe1bc11f4fc",
+        "finding": "巳篇取消评分步骤与来不及作答，旺火中克照时气，末囚坎所耗轻。王孔履始贵素的范围保留。"
+      },
+      {
+        "key": "10/1/午",
+        "articleSha256": "ad32a2054eb639ce98541ce9b5f88e691a85efecd6b384c3c6b49dae28392421",
+        "finding": "午篇去题序及临考应对。旺火克死乾是中段重点，夏水囚制火薄；末用没有生体。程传安于卑下、有所为才进照原注。"
+      },
+      {
+        "key": "10/1/未",
+        "articleSha256": "35037ebf7814584655c2f31c4348f22b4ec3ba74918d1e181deed9d209527914",
+        "finding": "未篇删去答题口味、复写与扣分预设。用本义未被外物迁改释素，初体用相金有和，中火轻克，末坎轻耗。"
+      },
+      {
+        "key": "10/1/申",
+        "articleSha256": "feb0f04b25b55773227bf82e4ac0bcbf2b7e2bca52bfee72de4bc106f24f1a15",
+        "finding": "申篇不推实际会做题或卷尾欠写。同旺金初有利，互下离囚且受相坎制，实际轻克，变下坎受旺乾生的尾耗成立。"
+      },
+      {
+        "key": "10/1/酉",
+        "articleSha256": "1f92f62f20ef29b3bef54f89e1145f18825bbfd06c5dfdb0eafda118d743e4bd",
+        "finding": "酉篇把同一坎对离的制约与从乾受生分开，保留末亥子日。朱熹以居下履初、未为物迁读爻。"
+      },
+      {
+        "key": "10/1/戌",
+        "articleSha256": "c19ead65137a71d18b7b2c19f950221b464c1c742c50a1c8b4c0a942f81b6bbe",
+        "finding": "戌篇删除分数、最后题型和重复卷面的假设。程传以安素而后进释无咎；月令使金相与土卦生金两层分明。"
+      },
+      {
+        "key": "10/1/亥",
+        "articleSha256": "c14bc230f39bf0236d3857d23bb89ccf8e373efc2426eb4a87b53abcaa8b39b8",
+        "finding": "亥篇去誊写慢、最后没答完。用互死火被末旺坎所制虽克得轻，末坎受休乾生仍实耗，取末日候。"
+      },
+      {
+        "key": "10/1/子",
+        "articleSha256": "9956584d5fbf18afa4f8526184c5f24bc87c1a68cc2a83d393d7519d81c61a3a",
+        "finding": "子篇去卷面赶写、作答顺利或能力判断。从旺坎同时减轻中火克、并加重末耗来讲，程传初处安素落到人的行履。"
+      },
+      {
+        "key": "10/1/丑",
+        "articleSha256": "866b39e2d8760143535c5ec3bc04cb0aa501342b4f7b767afd4cb625a8010d8e",
+        "finding": "丑篇去题目常规和扣分原因。初两相金有和、休火来克轻、死坎由乾生轻耗，无土卦生乾；朱注保留未为物迁。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-010.json"
-  }
+  },
+  "revisionReadbackHistory": [
+    {
+      "sourceSha256": "f5a55bf2003610ff7d7671a5fb3de1b37897e4813ef68f7ae892d6e626099044",
+      "wholeArticlesRead": 1,
+      "articleReviews": [
+        {
+          "key": "10/2/午",
+          "articleSha256": "203da070fe0b829534d82f925c0abcb66c90a694a4b81104e571d45a71f78208",
+          "finding": "履九二的中守照《正义》36–38 行及小象理解。新的首段和简断单篇可读，死乾受旺离、无生，原断与取期照留。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-010.json"
+    }
+  ],
+  "legacyStyleReadbacks": [
+    {
+      "primaryId": 10,
+      "movingLine": 1,
+      "previousSourceSha256": "f5a55bf2003610ff7d7671a5fb3de1b37897e4813ef68f7ae892d6e626099044",
+      "wholeArticlesRead": 12,
+      "editor": "Codex",
+      "initialFindings": [
+        {
+          "key": "10/1/寅",
+          "articleSha256": "24dbcc598858377d5b80ce0706700c0f0ae5012ce789251702571562a4a6c84d",
+          "finding": "旧从『进场能照平日本领发挥』开始，爻辞守质不能推实际发挥；保留两囚金比和薄、原乾制旺巽费与用互相离中克，尾坎休耗。"
+        },
+        {
+          "key": "10/1/卯",
+          "articleSha256": "f579d8e88a78af822bc389e7775d02127c8c8f6d89caa8086010d6bc022b477d",
+          "finding": "旧把平素本领已存在与照实力行事写成事实。分初同金、中旺巽与相火、末坎受原乾所生，巳午日参中离。"
+        },
+        {
+          "key": "10/1/辰",
+          "articleSha256": "7b3cf7fd0540470e3346d480251f8793ebec7e9ff72cd7980b952233a10fd632",
+          "finding": "『照平日熟悉程度发挥』『能保有原来许多实力』无卦据。保乾兑相、克囚巽、休火轻克、末死坎耗又无直接土生。"
+        },
+        {
+          "key": "10/1/巳",
+          "articleSha256": "450f6ad8d3bccc3b84db1b80f3c04d92b798f89d9dc39874d638b971d13add64",
+          "finding": "旧在做法上写确有把握、平日本领派上用场。领用时只论夏金死比和薄、中旺离重克、尾囚坎轻耗。火日取中。"
+        },
+        {
+          "key": "10/1/午",
+          "articleSha256": "c07d4d2a0e6e3c0d91c9caa31631acef22551494db7c57809bb044d3ac152932",
+          "finding": "旧称出现的一种压力使实际本领难发挥，又认初已能起步。尽说盘上同气、中火强克弱金、尾坎耗薄，巳午日中离。"
+        },
+        {
+          "key": "10/1/未",
+          "articleSha256": "5efa78b7c5b640f26407cbed42f1819e6f03bf2bafe57084ffbadb7195b1b612",
+          "finding": "旧先答平常能力有然后把无咎许为信自己，改读孤行质素。四土令相金能制囚巽，休火轻克与死水薄耗并见，尾水日。"
+        },
+        {
+          "key": "10/1/申",
+          "articleSha256": "dbd00d8d3608db02855a61488bb81caf0dccf62e1a215fe6d66d22cdf90d62fc",
+          "finding": "旧『原本够应付眼前』及过程可担，状态无据。秋乾兑旺和与囚离克轻、尾相坎有实际耗各落其位，亥子取末。"
+        },
+        {
+          "key": "10/1/酉",
+          "articleSha256": "01eb3f2c448a5ad9fe99464b737092c2bcd6f78333824c0034b5ca3267d1d6ab",
+          "finding": "旧具体预设实际发挥和会装出本领，删去。原乾兑旺，中木死、离火囚而有两方面生制，尾相水真耗。"
+        },
+        {
+          "key": "10/1/戌",
+          "articleSha256": "b258e1e4532a73ff1aa5e62acf1cc0d4df234c24a88b44a88dcea448a7ede925",
+          "finding": "旧用『已有实力』和『所能走稳的那一段』替本人下断，替换为相乾兑比和与巽囚、火休中克轻、末水死耗薄。"
+        },
+        {
+          "key": "10/1/亥",
+          "articleSha256": "0a6606208b36f8371eb89c368da4f4a4a4addb6de30026486833110d4135c8bb",
+          "finding": "旧认平日本来会的和起步做得稳，次段再把质素许成个人有据。冬金休、初兑薄和、中相巽受制耗气、离死克轻、末旺水重耗。"
+        },
+        {
+          "key": "10/1/子",
+          "articleSha256": "d82dbc6e7b1013f5fd1760f8c4f9dd5fa636c0c13508874ff7bf06f4b7e3c021",
+          "finding": "旧把两金同气换成考生所会能够合到实际试题，又以真实所学来断中途能力。保中木有相、末旺水耗重、火在死地且木生水制共见。"
+        },
+        {
+          "key": "10/1/丑",
+          "articleSha256": "f3350ecd60c10f9c9bf7689fb4f744af26a074f526e86019660ac93bd23be3c6",
+          "finding": "旧有『金有实力自己拿得住』『已经学到的可以信任』预设，改开头同气、中休火克轻、末死水耗轻、无土生乾与尾坎水日。"
+        }
+      ],
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 1,
+        "stage": "已刊旧稿预读",
+        "reviewedCommit": "f50c7d27ace26b649e07e34ba138cb03b4738804",
+        "sourceSha256": "f5a55bf2003610ff7d7671a5fb3de1b37897e4813ef68f7ae892d6e626099044",
+        "articleReviews": [
+          {
+            "key": "10/1/寅",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "24dbcc598858377d5b80ce0706700c0f0ae5012ce789251702571562a4a6c84d",
+            "retain": "春乾兑囚，乾制旺巽吃力，中相离克体，末生休坎耗轻。",
+            "problem": "「进场能照平日的本领发挥」「眼前的要求还合得来」预写考场表现和考方要求。「要自己出力去办」与「不能全然发挥」把两种五行关系写成人身上的事实。",
+            "revision": "从中互相离克囚乾和乾制旺巽的方向写起，质素是履道，未说明实际会什么。",
+            "timingToPreserve": "control/use_mutual：中下离，巳、午日参中克。"
+          },
+          {
+            "key": "10/1/卯",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "f579d8e88a78af822bc389e7775d02127c8c8f6d89caa8086010d6bc022b477d",
+            "retain": "春乾兑囚，乾制旺巽吃力，中相离克体，末生休坎耗轻。",
+            "problem": "标题「平素所学并未失去」及「它所保的是原有本领还能发挥」都把初兑比和当成发挥保证。首尾两次把无咎转成已有水平。",
+            "revision": "可对读孔疏「他人尚华，己独质素」与小象独行愿；卯月原体所承的中克单按相离交代。",
+            "timingToPreserve": "control/use_mutual：中下离，巳、午日参中克。"
+          },
+          {
+            "key": "10/1/辰",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "7b3cf7fd0540470e3346d480251f8793ebec7e9ff72cd7980b952233a10fd632",
+            "retain": "土月乾兑相、巽囚、离休，中克较轻，末死坎耗薄。",
+            "problem": "「代表你手里确有能够运用的本领」「眼前的事同你所长相合」由金得时推实有专长。「若将不利」式设问不必串起四段。",
+            "revision": "就辰月相乾、初兑相说明同气，区分季令土旺和盘内有土直接生体。",
+            "timingToPreserve": "drain/changed_use：末下坎，亥、子日只参尾耗。"
+          },
+          {
+            "key": "10/1/巳",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "450f6ad8d3bccc3b84db1b80f3c04d92b798f89d9dc39874d638b971d13add64",
+            "retain": "夏乾兑死，乾制休巽须出力；中旺离克重，末囚坎所耗轻。",
+            "problem": "「自己本来会的能在眼前派上用场」「起初的确有一份真实的把握」先认定会、再认定信心。「有人见」给读者假设两种误读占了篇幅。",
+            "revision": "直写巽生离、坎制离合看，夏火本旺；不可把旺克写成确定答不出来。",
+            "timingToPreserve": "control/use_mutual：中下离，巳、午日参中克。"
+          },
+          {
+            "key": "10/1/午",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "c07d4d2a0e6e3c0d91c9caa31631acef22551494db7c57809bb044d3ac152932",
+            "retain": "夏乾兑死，乾制休巽须出力；中旺离克重，末囚坎所耗轻。",
+            "problem": "「你有所长的地方自然还用得上」「事情的要求比你眼下能承担的重」替考生断长项，也替试方定要求。相合与实力能用三段回说。",
+            "revision": "保留中旺离克死乾最重、末坎囚耗轻。王氏无咎是处履以素，不能直接证明考生行得对。",
+            "timingToPreserve": "control/use_mutual：中下离，巳、午日参中克。"
+          },
+          {
+            "key": "10/1/未",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "5efa78b7c5b640f26407cbed42f1819e6f03bf2bafe57084ffbadb7195b1b612",
+            "retain": "土月乾兑相、巽囚、离休，中克较轻，末死坎耗薄。",
+            "problem": "「不是到场就无从着手」「对自己到底掌握了多少心中有数」替当事人设了到场的反应以及自知。「这份依据」标题虚泛。",
+            "revision": "囚巽受相乾所制，休离仍来克，末死坎泄相乾可作独立切入。",
+            "timingToPreserve": "drain/changed_use：末下坎，亥、子日只参尾耗。"
+          },
+          {
+            "key": "10/1/申",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "dbd00d8d3608db02855a61488bb81caf0dccf62e1a215fe6d66d22cdf90d62fc",
+            "retain": "秋乾兑旺、巽死，离囚克轻，末相坎受旺乾生有实耗。",
+            "problem": "「自己的本领原本够应付眼前」「有从容的本钱」「懂得怎样照平常已有的本领应付」连认定了能力、应对、心态。",
+            "revision": "金旺是月令，兑乾皆旺是初段同气；结果处的相坎耗重于中火，水日以末段支出为取事。",
+            "timingToPreserve": "drain/changed_use：末下坎，亥、子日只参尾耗。"
+          },
+          {
+            "key": "10/1/酉",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "01eb3f2c448a5ad9fe99464b737092c2bcd6f78333824c0034b5ca3267d1d6ab",
+            "retain": "秋乾兑旺、巽死，离囚克轻，末相坎受旺乾生有实耗。",
+            "problem": "「酉月的你颇有把握」「你手里本就有的实力与事情要你做的相称」先替人安心，又替考方配题。首尾从容回说，还假设有人补力。",
+            "revision": "初乾兑同气、中囚离轻克、末旺金生相坎分列；质素和是否有余裕分别论。",
+            "timingToPreserve": "drain/changed_use：末下坎，亥、子日只参尾耗。"
+          },
+          {
+            "key": "10/1/戌",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "b258e1e4532a73ff1aa5e62acf1cc0d4df234c24a88b44a88dcea448a7ede925",
+            "retain": "土月乾兑相、巽囚、离休，中克较轻，末死坎耗薄。",
+            "problem": "「前面的实力是真」「平常掌握的确是可以用的」「你能走稳的那一段还是走得稳」三次把相金落实为已具能力。",
+            "revision": "戌土属月令，不能计作末用新得土生；轻克、轻耗仍是相异阶段。",
+            "timingToPreserve": "drain/changed_use：末下坎，亥、子日只参尾耗。"
+          },
+          {
+            "key": "10/1/亥",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "0a6606208b36f8371eb89c368da4f4a4a4addb6de30026486833110d4135c8bb",
+            "retain": "冬乾兑休、巽相，死离来克轻，收尾旺坎受休乾生耗重。",
+            "problem": "「平日本来就会」「尤其自己此刻余力不多」同时虚定储备和当下状态；「起初合得上的本领」主语不清。",
+            "revision": "冬季相巽受休乾制有费；死离克轻，最后由休乾生旺坎，最费在末，可以卦气给出轻重。",
+            "timingToPreserve": "drain/changed_use：末下坎，亥、子日只参尾耗。"
+          },
+          {
+            "key": "10/1/子",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "d82dbc6e7b1013f5fd1760f8c4f9dd5fa636c0c13508874ff7bf06f4b7e3c021",
+            "retain": "冬乾兑休、巽相，死离来克轻，收尾旺坎受休乾生耗重。",
+            "problem": "「眼前所需与你自己会的合得来」「自己前面已尽过的力」把匹配程度和已付出的过程写成实况。「压力一层重过一层地压来」重词。",
+            "revision": "可单说冬火死地、木生水制并见仍作原气，水日来自末坎，勿把旺水牵制离写作另一应日。",
+            "timingToPreserve": "drain/changed_use：末下坎，亥、子日只参尾耗。"
+          },
+          {
+            "key": "10/1/丑",
+            "verdict": "退修",
+            "originalOutcome": "difficult",
+            "originalArticleSha256": "f3350ecd60c10f9c9bf7689fb4f744af26a074f526e86019660ac93bd23be3c6",
+            "retain": "土月乾兑相、巽囚、离休，中克较轻，末死坎耗薄。",
+            "problem": "「能让你安心」「已具备的本领有余地用出来」「这份把握有根基」互相复述，还推定读者情绪。「其实若从头到尾都是起初乾兑同气的情形」虚拟反证绕远。",
+            "revision": "初乾兑同相、中休离克与末死水耗，各以现有卦象解释。取期措辞「原判仍据」应换为读者能独立理解的依据。",
+            "timingToPreserve": "drain/changed_use：末下坎，亥、子日只参尾耗。"
+          }
+        ],
+        "classicalNotes": [
+          "《周易正义》卷二《履》32–35行。王注履道恶华、处履以素；孔疏由他人尚华、己独质素释独行所愿、物无犯。小象在库文本经处作「原」，疏释「愿」，程、朱本作「愿」。",
+          "《伊川易传》卷一324行以下。初在至下、有刚才可进，安其卑下之素而往则无咎；若为求去贫贱而躁进，是另一种用心。无据猜想考生境况或求名动机应撤。",
+          "《周易本义》卷一110行：以阳在下、居履之初，未为物迁而率其素履；占者如是则往无咎，有条件。毋将此占辞的条件写为已知学力。"
+        ],
+        "notes": [
+          "本天泽履，初九动下兑成下坎，上乾静为体，变天水讼；本用下兑比和，中上巽体互受乾克、中下离用互克乾，互风火家人。巽生离、末坎克离同看，中火按各月原气。通盘无土生乾，十二月均 difficult。",
+          "日期四篇中用互巳午火日、八篇末变用亥子水日，分别参考过程中的克与最后的耗，均不指发榜。秋、冬、四土虽同水日，秋相坎实耗、冬旺坎耗最重、四土死坎薄耗。",
+          "专业栏共见「依本项目一层法」「未具备定稿中……的条件」「已写实处有所得」和行号，面向读者请以各月事实及书名代替。旧春底稿反问重推、夏步骤扣分、冬誊写、土月卷尾评分点等不应重引。月文已甚少具体题型，主要问题是从五气直接认定人有本领、从容或在场发挥。"
+        ]
+      }
+    }
+  ]
 }
