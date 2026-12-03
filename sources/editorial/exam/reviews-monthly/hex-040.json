@@ -6,18 +6,18 @@
   "reviewerIsHuman": false,
   "userIndividuallyAccepted": false,
   "status": "partially-reviewed",
-  "wholeArticlesRead": 36,
+  "wholeArticlesRead": 48,
   "authorshipScope": {
-    "currentReadback": "初六、九二、六三合计36篇。六三十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
+    "currentReadback": "初六、九二、六三、九四合计48篇。九四十二篇逐月核读题名、简断、正文、古注、卦理和取期。"
   },
   "independentReview": {
     "status": "ai-independent-second-read-complete-for-published-articles",
     "reviewerIsHuman": false,
-    "wholeArticlesRead": 36,
+    "wholeArticlesRead": 48,
     "editor": "/root/guan_second",
-    "sourceSha256": "5e816b9da95276149dab78eae7db88036c04b2d1cbf149a1915e619b8161763c",
+    "sourceSha256": "8b53a78ace596125c71a115554533260cc8aff3babfc392adda655c9a32daa2c",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-040.json",
-    "scope": "六三新增十二篇独立核读。原24篇与对应逐篇指纹核对一致。"
+    "scope": "九四新增十二篇独立核读。原36篇与对应逐篇指纹核对一致。"
   },
   "sourceEvidence": [
     {
@@ -91,6 +91,30 @@
     {
       "path": "docs/READING_POLICY_V2.md",
       "scope": "134–139 行，旁生旁克同见照原气"
+    },
+    {
+      "path": "sources/editorial/exam/hex-040.json",
+      "scope": "九四原判、春冬初耗和其他月末克"
+    },
+    {
+      "path": "sources/reference/zhouyi-zhengyi-hans/04解.txt",
+      "scope": "48–51 行，王孔拇六三"
+    },
+    {
+      "path": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷3.txt",
+      "scope": "312、314 行，程说拇指下应初六"
+    },
+    {
+      "path": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷2.txt",
+      "scope": "68、70 行，朱说初四应不以正"
+    },
+    {
+      "path": "sources/original/meihua-volumes-1-3.txt",
+      "scope": "495、553、655、682、688、792、796、798、804 行，互卦体用上下、末克与体生用"
+    },
+    {
+      "path": "docs/READING_POLICY_V2.md",
+      "scope": "134–139 行，一层旁生旁制并见照原态"
     }
   ],
   "findings": [
@@ -150,6 +174,25 @@
         "40/3/丑"
       ],
       "finding": "分初中坎生、原震生互离耗、末下巽为同木比和。爻辞所吝按原注处非其据，不比附实际考场动作。旁生旁制各一层，日期不定为考试或放榜。"
+    },
+    {
+      "id": "hex-040-line-4-rule-review",
+      "status": "interpreted-with-limits",
+      "keys": [
+        "40/4/寅",
+        "40/4/卯",
+        "40/4/辰",
+        "40/4/巳",
+        "40/4/午",
+        "40/4/未",
+        "40/4/申",
+        "40/4/酉",
+        "40/4/戌",
+        "40/4/亥",
+        "40/4/子",
+        "40/4/丑"
+      ],
+      "finding": "核清互卦上下取爻、同水和与原水制离，原基准用互为坎、体互为离的命名正确。原水制离不能连算减少离对坤的旁生。留五候原判、两类取时，去原文里题面与具体作答情节。"
     }
   ],
   "lineReviews": [
@@ -174,6 +217,14 @@
       "text": "解六三「负且乘，致寇至，贞吝」，小象「自我致戎，又谁咎也」。王孔取位不当、下乘二又上附四，乘负所宜不称，咎寇由己所致。程解阴柔居下体之上、非其据而德器不称，朱取《系辞》义备，虽正可羞，避去可免。",
       "image": "雷水解六三动下坎，静上震为原体。初用下坎和体互上坎各生震，用互下离由震生而耗，旁有两坎克离，末巽还可生离，俱见依离原气。变雷风恒，下巽与静上震同木比和，全卦无用克体。",
       "reading": "春旺震得两休坎薄生、相离中耗、末旺巽实和；夏休震两囚水薄生、旺离中耗重、末休巽同休和；秋原震死、两相坎实生、囚离耗轻、末死巽薄和略迟；冬相震得两旺坎实生、死离耗轻、末相巽实和；四土囚震两死坎薄生、休离中耗轻、末囚巽薄和并迟。原判全能过。春冬四土末巽寅卯只参末和，夏中下离巳午只参耗，秋互上坎亥子只参中助。",
+      "status": "author-readback-complete",
+      "openFindingIds": []
+    },
+    {
+      "movingLine": 4,
+      "text": "解九四「解而拇，朋至斯孚」，小象「未当位也」。王注近比六三，三附为拇有失初应，孔训而为汝、拇足大指，以附足说明近附，解而后有孚。程、朱皆以拇指初六，程取远小人君子朋至，朱取初四皆失位、去其不正之应。",
+      "image": "雷水解九四动上震，下坎静为原体。原坎生本用上震初耗。二至四爻取离居下为体互，三至五爻取坎居上为用互，卦成水火既济。原坎制体互下离，与用互上坎同类相和。九四动成地水师，变上坤克原坎；本用上震旁制上坤，体互下离向坤施生，俱见不变坤原时气。",
+      "reading": "春坎休，初旺木耗重，同休水薄和，制相离费，末死坤轻克；夏坎囚，初休木耗轻，同囚水薄和，制旺离费，末相坤实克；秋坎相，初死木耗轻，同相坎实和，制囚火较轻，末休坤轻克；冬坎旺，初相震耗实，同旺坎实和，制死离轻，末囚坤轻克；四土坎死，初囚木耗轻，同死水薄和，制休离费，末旺坤重克。原判全难。春冬初上震寅卯只参本用耗；夏秋四土末上坤辰戌丑未日只参终克。",
       "status": "author-readback-complete",
       "openFindingIds": []
     }
@@ -238,10 +289,30 @@
       "wholeArticlesRead": 12,
       "status": "author-readback-complete",
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
+    },
+    {
+      "movingLine": 4,
+      "months": [
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥",
+        "子",
+        "丑"
+      ],
+      "wholeArticlesRead": 12,
+      "status": "author-readback-complete",
+      "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T14:50:49.196Z",
-  "sourceSha256": "5e816b9da95276149dab78eae7db88036c04b2d1cbf149a1915e619b8161763c",
+  "reviewedAt": "2026-12-03T15:07:57.629Z",
+  "sourceSha256": "8b53a78ace596125c71a115554533260cc8aff3babfc392adda655c9a32daa2c",
   "articleReviews": [
     {
       "key": "40/1/寅",
@@ -422,18 +493,78 @@
       "key": "40/3/丑",
       "articleSha256": "b7d822bdd7aa07bccd963dad448d4962ff815a45d1d7b658503cfcdd1d09c9c9",
       "finding": "丑区分薄水生及末同木薄和，原体没有直接来克之卦，各季结论不夸。"
+    },
+    {
+      "key": "40/4/寅",
+      "articleSha256": "2308569caa7c2ab206346c3dee4abefc74cc2f906beaa5619356829e0d6e9ba8",
+      "finding": "寅原坎休先生旺震耗实，互上坎薄和、体互下离受坎制，末死坤轻克，木日初耗。"
+    },
+    {
+      "key": "40/4/卯",
+      "articleSha256": "3487d72983ca9146662e61c342ed6053e63f392f93525ffffab21b866ab41333",
+      "finding": "卯先引程拇取初六，初用震旺受坎生，休坎制相离费，末死坤受离生震制仍轻克。"
+    },
+    {
+      "key": "40/4/辰",
+      "articleSha256": "e174f859874e327bc6cd2332a5a324d8d24ec109f2f03f82c86227cbe84c5f35",
+      "finding": "辰从土日期切入，原水死、土旺有重末克，互上水和薄及互下休火受制另说。"
+    },
+    {
+      "key": "40/4/巳",
+      "articleSha256": "bc156a81298a7ff5bab2cf2d4a5d45d6e414df6b6148fb1b58a8c14b0ba2c970",
+      "finding": "巳囚水中制旺火费，末相土由原震和互离分别旁制生，末克实，取坤日。"
+    },
+    {
+      "key": "40/4/午",
+      "articleSha256": "6a2bf77069bc2dad62bdb7cd3218eaadcf92e9a55e6525f139cc451c32a51f78",
+      "finding": "午分王近六三、孔疏未当位的解释，夏坎囚受相土来克，四土日参末阻。"
+    },
+    {
+      "key": "40/4/未",
+      "articleSha256": "64d6eb1409eb7014be862e07f1df4af84bede9ecf57d4194d316940866063826",
+      "finding": "未有旁生旁克的末坤当旺，原坎死而水和薄，取尾克，释程未当其位。"
+    },
+    {
+      "key": "40/4/申",
+      "articleSha256": "346afc83974d53cc4f0ffd3a6c4f7f905162f4a04974d523603f8ef0a726bc9f",
+      "finding": "申原坎相、用互上坎同相有和，原水制囚离较轻，末休坤虽弱仍克。"
+    },
+    {
+      "key": "40/4/酉",
+      "articleSha256": "e0b48d616dc6d505cc767659e11e1173fe781f0c1212445f97d894f55140818b",
+      "finding": "酉土日按变用五行，末土休照轻克，秋中旺度按相水，不以同类和作生。"
+    },
+    {
+      "key": "40/4/戌",
+      "articleSha256": "46f4f3ff60dfa5c1b7c456f829aad5cbf0fffc145fd2f13c0ddbd0d750cdb859",
+      "finding": "戌原水死、末土旺，休离从旁生土与震制坤各一层，不连原水制离。"
+    },
+    {
+      "key": "40/4/亥",
+      "articleSha256": "e68374957f34e8ea1dd696a9201591ce3c759ebd910fd63499d083ce3d7cf835",
+      "finding": "亥水旺可承，初生相木实耗，互里制死火轻且上坎实和，尾囚坤轻克仍有。"
+    },
+    {
+      "key": "40/4/子",
+      "articleSha256": "0096faaa14ab9738cdbe4ef3be6b6cf11c005b8832b085c8df7c2b74a5365490",
+      "finding": "子从初耗参期起，旺坎给相震实生而耗，末囚土轻克，敬避‘初中相和’混段。"
+    },
+    {
+      "key": "40/4/丑",
+      "articleSha256": "8ebe2038e11e3bef2be662a4ee10be26dc542de47728aaa4cd5584a416455d4b",
+      "finding": "丑区分王注六三为拇、孔指附足释，末用对死水实克，两处旁生克原气。"
     }
   ],
   "checks": {
-    "scope": "雷水解已发布36篇",
-    "chartComparisons": 972,
+    "scope": "雷水解已发布48篇",
+    "chartComparisons": 1296,
     "chartMismatches": 0,
-    "dateCases": 72,
+    "dateCases": 96,
     "bodyHanRange": [
       451,
       506
     ],
-    "scenarioScanArticles": 36,
+    "scenarioScanArticles": 48,
     "scenarioScanFlags": 0
   },
   "realWorldPredictionAccuracy": "not-validated"
