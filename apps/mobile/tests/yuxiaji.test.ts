@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayFacts, goodDays, jiuxing, judge, marriageYear, today, EVENTS } from '../src/domain/yuxiaji';
+import { dayFacts, goodDays, jiuxing, judge, marriageYear, today, EVENTS } from '../server/yuxiaji';
 
 describe('玉匣记择日', () => {
   it('reads a day the way the almanac does', () => {
@@ -75,5 +75,57 @@ describe('玉匣记择日', () => {
     expect(dayFacts('2027-02-05').festival).toBe('除夕');
     expect(dayFacts('2027-01-01').festival).toBe('元旦');
     expect(dayFacts('2026-12-03').festival).toBe('');
+  });
+});
+
+describe('黄历接口（server/almanac.ts）', () => {
+  it('names the same events on both sides', async () => {
+    const { EVENT_LIST } = await import('../src/domain/almanacShared');
+    expect(EVENT_LIST.filter((e) => e.id !== 'jiaqu' && e.id !== 'qifu').map((e) => [e.id, e.label])).toEqual(EVENTS.map((e) => [e.id, e.label]));
+  });
+
+  it('gives the day leaf and the month to anyone, and nothing past them', async () => {
+    const { answerFree } = await import('../server/almanac');
+    const day = answerFree('/api/almanac/day', new URLSearchParams('d=2027-02-06'));
+    expect(day.status).toBe(200);
+    expect(day.body).toMatchObject({ ganzhi: '丙辰', yearGanzhi: '丁未', festival: '春节', chong: '狗' });
+    expect(JSON.stringify(day.body)).not.toContain('《');
+    const month = answerFree('/api/almanac/month', new URLSearchParams('m=2026-12'));
+    const cells = (month.body as { cells: { date: string }[] }).cells;
+    expect(cells.length % 7).toBe(0);
+    expect(cells[0].date).toBe('2026-11-30');
+    expect(Object.keys(cells[0]).sort()).toEqual(['baishi', 'date', 'huangdao', 'sub', 'subKind']);
+    expect(answerFree('/api/almanac/day', new URLSearchParams('d=2026-02-30')).status).toBe(400);
+    expect(answerFree('/api/almanac/month', new URLSearchParams('m=1800-01')).status).toBe(400);
+  });
+
+  it('keeps choosing days and the sources for members, checked on the server', async () => {
+    const { handleAlmanacRequest } = await import('../server/almanac');
+    const ask = (member: boolean, body: unknown) =>
+      handleAlmanacRequest({ method: 'POST', path: '/api/almanac', params: new URLSearchParams(), authorization: 'Bearer x', json: async () => body }, { supabaseUrl: '', supabaseAnonKey: '', member: async () => member });
+    expect((await ask(false, { kind: 'event', month: '2026-12', event: 'banjia' })).status).toBe(403);
+    const ev = await ask(true, { kind: 'event', month: '2026-12', event: 'banjia' });
+    expect(ev.status).toBe(200);
+    expect((ev.body as { days: unknown[] }).days).toHaveLength(31);
+    expect((await ask(true, { kind: 'event', month: '2026-12', event: 'jiaqu' })).status).toBe(400);
+    const wed = await ask(true, { kind: 'event', month: '2026-12', event: 'jiaqu', couple: { bride: '子', groom: '午' } });
+    expect(wed.status).toBe(200);
+    const basis = await ask(true, { kind: 'basis', date: '2026-12-03', event: 'banjia' });
+    expect((basis.body as { rows: { k: string }[] }).rows[0].k).toBe('建除');
+    expect((await ask(true, { kind: 'event', month: '2026-12', event: 'nope' })).status).toBe(400);
+    // 没配好账号服务时不放行。
+    const noAccounts = await handleAlmanacRequest({ method: 'POST', path: '/api/almanac', params: new URLSearchParams(), authorization: null, json: async () => ({}) }, { supabaseUrl: '', supabaseAnonKey: '' });
+    expect(noAccounts.status).toBe(503);
+  });
+
+  it('counts a live membership or a new signed-in account as a member', async () => {
+    const { isMember } = await import('../server/almanac');
+    const reply = (rows: unknown, user: unknown) => (async (url: string) => new Response(JSON.stringify(url.includes('/rest/') ? rows : user))) as unknown as typeof fetch;
+    const later = new Date(Date.now() + 86400_000).toISOString();
+    const long = new Date(Date.now() - 30 * 86400_000).toISOString();
+    expect(await isMember('u', 'k', 'Bearer t', reply([{ expires_at: later }], { created_at: long }))).toBe(true);
+    expect(await isMember('u', 'k', 'Bearer t', reply([], { created_at: long }))).toBe(false);
+    expect(await isMember('u', 'k', 'Bearer t', reply([], { created_at: new Date().toISOString() }))).toBe(true);
+    expect(await isMember('u', 'k', 'Bearer t', reply([], { created_at: new Date().toISOString(), is_anonymous: true }))).toBe(false);
   });
 });

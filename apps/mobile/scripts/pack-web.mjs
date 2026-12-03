@@ -58,6 +58,8 @@ for (const d of direct) {
   if (!existsSync(folder)) continue;
   for (const f of readdirSync(folder)) if (/^hex-\d{3}\.json$/.test(f)) copy(`sources/editorial/${d}/${f}`);
 }
+// 简断修订（2026-12-03）：直读领域在服务器上读它；逐月覆盖脚本在打包时读它。
+if (existsSync(join(repo, 'sources/editorial/monthly-short-fixes.json'))) copy('sources/editorial/monthly-short-fixes.json');
 // 逐月长稿（各领域 docs/<问项>/monthly-preview）是新稿：在打包产物里把它们覆盖到对应的断语分片上（2026-12-02）。
 // 仓库里的旧稿不动；每次部署都读最新的逐月稿作者源。逐月稿写满 4,608 篇的问项才接入；摘要不合规则的篇保留旧稿，见 _data/data/authored-readings/monthly-overlay.json。
 execFileSync(process.execPath, [join(repo, 'scripts/apply-monthly-readings.mjs'), '--out', join(out, '_data/data/authored-readings')], { cwd: repo, stdio: 'inherit' });
