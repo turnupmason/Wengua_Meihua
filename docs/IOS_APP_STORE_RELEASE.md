@@ -296,6 +296,12 @@ App Store Connect → 你的 App → iOS App 1.0：
 
 ---
 
+## 十一、上架以后：网站引导手机用户下载 App
+
+手机上主要用 App，网页是退一步的办法（2026-12-03 用户定）。iPhone 用浏览器打开 wengualabs.com 时，顶部有一条「问卦 App」：上架前写「iPhone 版即将上架 App Store」；上架后在 Cloudflare 的 `wengua-app` → Settings → Build → **Build variables** 里加 `VITE_APP_STORE_URL` = App Store 页面地址（`https://apps.apple.com/app/id…`，App Store Connect → App 信息 → Apple ID 那串数字），再推一次 main，这一条就变成「下载」按钮。
+
+---
+
 ## 钥匙对照表
 
 | 填在哪里 | 值从哪里来 |
