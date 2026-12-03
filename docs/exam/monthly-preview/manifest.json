@@ -2,16 +2,18 @@
   "schemaVersion": "1.0.0",
   "item": "exam",
   "questionId": "career.exams.exam",
-  "batch": "exam-monthly-xiaoxu-line1-old-copy-rewrite-20261203",
+  "batch": "exam-monthly-preview-2532-20261203",
   "publicationDate": "2026-12-03",
   "publicationTimeZone": "America/New_York",
   "scope": "copy-preview-only",
-  "uploadedArticles": 2520,
-  "newArticlesSincePrevious": 0,
-  "newHexagrams": [],
+  "uploadedArticles": 2532,
+  "newArticlesSincePrevious": 12,
+  "newHexagrams": [
+    36
+  ],
   "fullTarget": 4608,
-  "remainingArticles": 2088,
-  "authorWholeArticleReadback": 2520,
+  "remainingArticles": 2076,
+  "authorWholeArticleReadback": 2532,
   "hexagrams": [
     {
       "primaryId": 1,
@@ -544,6 +546,22 @@
         "favourable": 24,
         "difficult": 48
       }
+    },
+    {
+      "primaryId": 36,
+      "name": "地火明夷",
+      "articles": 12,
+      "fullArticleReadback": 12,
+      "sourcePath": "sources/editorial/exam/monthly/hex-036.json",
+      "sourceSha256": "d5956a533ae0a9a52e755057c52c431253cb9891549335b351a811bab77e037a",
+      "receiptPath": "sources/editorial/exam/reviews-monthly/hex-036.json",
+      "secondReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-036.json",
+      "independentFullArticleReadback": 12,
+      "readingPath": "docs/exam/monthly-preview/hex-036.md",
+      "outcomes": {
+        "favourable": 12,
+        "difficult": 0
+      }
     }
   ],
   "checks": {
@@ -558,16 +576,16 @@
       60,
       112
     ],
-    "independentChartComparisons": 68040,
+    "independentChartComparisons": 68364,
     "independentChartMismatches": 0,
-    "dateCases": 5040,
-    "judgmentCorrectionArticles": 2232,
+    "dateCases": 5064,
+    "judgmentCorrectionArticles": 2244,
     "machineReport": "docs/review/EXAM_MONTHLY_CHECKS.json"
   },
   "ruleFindingStatuses": {
     "open-priority": 75,
     "corrected-unsupported-scenes": 4,
-    "interpreted-with-limits": 166,
+    "interpreted-with-limits": 167,
     "open-interpretation": 29,
     "open": 1,
     "corrected-editorial-language": 55
@@ -1294,24 +1312,31 @@
   },
   "nextExpectedKey": {
     "primaryId": 36,
-    "movingLine": 1,
+    "movingLine": 2,
     "monthBranch": "寅"
   },
-  "partiallyPublishedHexagrams": [],
-  "independentWholeArticleReadback": 1311,
-  "revisedArticlesSincePrevious": 12,
-  "recentRevisedKeys": [
-    "9/1/寅",
-    "9/1/卯",
-    "9/1/辰",
-    "9/1/巳",
-    "9/1/午",
-    "9/1/未",
-    "9/1/申",
-    "9/1/酉",
-    "9/1/戌",
-    "9/1/亥",
-    "9/1/子",
-    "9/1/丑"
-  ]
+  "partiallyPublishedHexagrams": [
+    {
+      "primaryId": 36,
+      "name": "地火明夷",
+      "articles": 12,
+      "fullArticleReadback": 12,
+      "sourcePath": "sources/editorial/exam/monthly/hex-036.json",
+      "sourceSha256": "d5956a533ae0a9a52e755057c52c431253cb9891549335b351a811bab77e037a",
+      "receiptPath": "sources/editorial/exam/reviews-monthly/hex-036.json",
+      "secondReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-036.json",
+      "independentFullArticleReadback": 12,
+      "readingPath": "docs/exam/monthly-preview/hex-036.md",
+      "outcomes": {
+        "favourable": 12,
+        "difficult": 0
+      },
+      "completedMovingLines": [
+        1
+      ]
+    }
+  ],
+  "independentWholeArticleReadback": 1323,
+  "revisedArticlesSincePrevious": 0,
+  "recentRevisedKeys": []
 }
