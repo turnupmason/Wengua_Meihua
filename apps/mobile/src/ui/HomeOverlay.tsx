@@ -19,6 +19,7 @@ import { Exit } from './Exit';
 import { tour } from './Tour';
 import { FollowupCard, type FollowupAsk } from './FollowupCard';
 import { DailyCard, type DailyView } from './DailyCard';
+import { AlmanacSheet, AlmanacStrip } from './AlmanacSheet';
 import { askMotion } from './ShakeCast';
 import { MeScreen, type MeData } from './MeScreen';
 import { askReminderPermission, canRemind } from '../domain/reminders';
@@ -365,6 +366,8 @@ const takeArrivalAsk = () => {
 
 export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error, onForm, onSettings, onEnter, onLibrary, onHistory, onTitle, onDebug, onSignOut, profileName, onMembership, memberLine, busy = false, followup = null, daily = null, me }: Props) {
   const [showSettings, setShowSettings] = useState(false);
+  // 今日宜忌与选吉日（玉匣记）
+  const [almanac, setAlmanac] = useState(false);
   const [remindDenied, setRemindDenied] = useState(false);
   const [showMe, setShowMe] = useState(false);
   // The bottom tab bar's 我的 (TempleView) asks for the user centre through this event.
@@ -588,8 +591,10 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
         <div className="followup-float">
           <FollowupCard t={t} ask={followup} lang={settings.lang} />
           {!followup && <DailyCard t={t} daily={daily} />}
+          {settings.lang === 'zh' && <AlmanacStrip onOpen={() => setAlmanac(true)} />}
         </div>
       )}
+      {!PAPER && almanac && <AlmanacSheet onClose={() => setAlmanac(false)} />}
 
       {!PAPER && <h1 className="sr-only">{t.appName} · {t.tagline}</h1>}
 
@@ -671,7 +676,9 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
             <div className="dark-notes">
               <FollowupCard t={t} ask={followup} lang={settings.lang} />
               {!followup && <DailyCard t={t} daily={daily} />}
+              {settings.lang === 'zh' && <AlmanacStrip onOpen={() => setAlmanac(true)} />}
             </div>
+            {almanac && <AlmanacSheet onClose={() => setAlmanac(false)} />}
 
             {/* 网页版: 立问 and 确认 on one page, three columns. */}
             {desk && step !== 'home' && (

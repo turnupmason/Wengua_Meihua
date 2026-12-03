@@ -1,0 +1,80 @@
+/* 今日宜忌与选吉日（ui/AlmanacSheet）。吉绿、忌红。 */
+.alm-backdrop { position: fixed; inset: 0; z-index: 260; display: flex; align-items: flex-end; justify-content: center; background: rgba(10, 14, 13, 0.55); animation: fadeIn 0.2s ease; }
+.alm {
+  --xuan: #f6f1e4; --card: #fbf8f0; --mo: #17252a; --mo-2: #3d4a4e; --mo-3: #6b7577; --rule: rgba(23, 37, 42, 0.12);
+  --ji: #2f7a4a; --xiong: #b8322a; --jin: #ad936b; --zhu: #ac5145;
+  width: min(760px, 100%); max-height: min(92vh, 980px); display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 20px 20px 0 0; background: var(--xuan); color: var(--mo); font-family: var(--serif-body, 'Noto Serif SC', serif);
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.35); animation: almUp 0.28s ease;
+}
+@keyframes almUp { from { transform: translateY(30px); opacity: 0; } }
+@media (min-width: 900px) { .alm-backdrop { align-items: center; } .alm { border-radius: 20px; } }
+body.paper.night .alm { --xuan: #171d1b; --card: #1f2724; --mo: #ece6d6; --mo-2: rgba(236, 230, 214, 0.82); --mo-3: rgba(236, 230, 214, 0.6); --rule: rgba(198, 177, 139, 0.2); --ji: #5fbf83; --xiong: #e2705f; }
+
+.alm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 10px; border-bottom: 1px solid var(--rule); }
+.alm-tabs { display: flex; gap: 6px; }
+.alm-tabs button { height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rule); background: none; color: var(--mo-2); font: 15px var(--sans, sans-serif); cursor: pointer; }
+.alm-tabs button.on { background: var(--mo); border-color: var(--mo); color: var(--xuan); }
+.alm-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: none; color: var(--mo-2); font-size: 15px; cursor: pointer; }
+.alm-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px 18px 20px; -webkit-overflow-scrolling: touch; }
+.alm-foot { padding: 10px 18px 14px; border-top: 1px solid var(--rule); font: 12.5px/1.7 var(--sans, sans-serif); color: var(--mo-3); }
+.alm-foot a { color: var(--jin); }
+
+.alm-date { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 8px; text-align: center; }
+.alm-date button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: var(--card); color: var(--mo); font-size: 22px; cursor: pointer; }
+.alm-date b { display: block; font: 600 22px var(--serif, serif); letter-spacing: 0.04em; }
+.alm-date small { display: block; margin-top: 4px; font-size: 14px; color: var(--mo-2); }
+.alm-date em { font-style: normal; color: var(--zhu); }
+.alm-back { display: block; margin: 8px auto 0; border: 0; background: none; color: var(--jin); font-size: 14px; cursor: pointer; }
+
+.alm-yiji { display: grid; gap: 10px; margin-top: 16px; }
+.alm-yi, .alm-ji { display: grid; grid-template-columns: 52px 1fr; align-items: start; gap: 12px; padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--rule); }
+.alm-big { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; color: #fff; font: 600 26px var(--serif, serif); }
+.alm-yi .alm-big { background: var(--ji); }
+.alm-ji .alm-big { background: var(--xiong); }
+.alm-yi > div, .alm-ji > div { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+.alm-chip { padding: 4px 12px; border-radius: 999px; font-size: 15px; }
+.alm-chip.is-yi { background: rgba(47, 122, 74, 0.12); color: var(--ji); }
+.alm-chip.is-ji { background: rgba(184, 50, 42, 0.1); color: var(--xiong); }
+.alm-none { font-size: 14.5px; color: var(--mo-3); padding: 4px 0; }
+.alm-none.big { margin: 18px 0; text-align: center; font-size: 15.5px; }
+
+.alm-cards { display: grid; gap: 10px; margin-top: 14px; }
+.alm-cards article { padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--rule); }
+.alm-cards article.is-warn { border-color: rgba(184, 50, 42, 0.35); }
+.alm-cards h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 600 16.5px var(--serif, serif); color: var(--mo); }
+.alm-quote { margin: 0; font-size: 15px; line-height: 1.85; color: var(--mo-2); text-wrap: pretty; }
+.alm-src { margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: var(--mo-3); }
+.alm-tag { padding: 1px 10px; border-radius: 999px; font: 600 13px var(--sans, sans-serif); }
+.alm-tag.is-yi { background: rgba(47, 122, 74, 0.14); color: var(--ji); }
+.alm-tag.is-top { background: var(--ji); color: #fff; }
+.alm-tag.is-ji { background: rgba(184, 50, 42, 0.12); color: var(--xiong); }
+.alm-cta { display: block; width: 100%; height: 48px; margin-top: 16px; border: 0; border-radius: 12px; background: var(--mo); color: var(--xuan); font: 16px var(--sans, sans-serif); cursor: pointer; }
+
+.alm-label { margin: 6px 0 10px; font-size: 13.5px; letter-spacing: 0.12em; color: var(--jin); }
+.alm-events { display: flex; flex-wrap: wrap; gap: 8px; }
+.alm-events button { height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--mo); font: 15px var(--sans, sans-serif); cursor: pointer; }
+.alm-events button.on { background: var(--zhu); border-color: var(--zhu); color: #fff; }
+.alm-couple { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--rule); }
+.alm-couple label { display: grid; gap: 6px; font-size: 14px; color: var(--mo-2); }
+.alm-couple select { height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--rule); background: var(--xuan); color: var(--mo); font-size: 15px; }
+.alm-couple .alm-src { grid-column: 1 / -1; margin: 0; }
+.alm-warnline { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: rgba(184, 50, 42, 0.08); color: var(--xiong); font-size: 14.5px; }
+.alm-days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.alm-day { border-radius: 12px; background: var(--card); border: 1px solid var(--rule); overflow: hidden; }
+.alm-day > button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.alm-day-date b { display: block; font: 600 17px var(--serif, serif); }
+.alm-day-date small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--mo-3); }
+.alm-day-why { padding: 0 14px 12px; border-top: 1px dashed var(--rule); }
+.alm-day-why p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.75; }
+.alm-why-yi { color: var(--ji); }
+.alm-why-note { color: var(--mo-3); }
+
+/* 首页一行 */
+.alm-strip span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alm-strip em { font-style: normal; }
+.alm-strip em.is-yi { color: #7fd19c; }
+.alm-strip em.is-ji { color: #f09a8a; }
+.alm-strip i { font-style: normal; opacity: 0.7; }
+.followup-strip.alm-strip span em { font: inherit; font-size: inherit; margin: 0; opacity: 1; }
+.followup-strip.alm-strip > i { margin-left: auto; }
