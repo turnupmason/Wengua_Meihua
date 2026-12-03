@@ -4,11 +4,14 @@
  * app.wengualabs.com still answers /api/reading for the iOS app; its pages move to wengualabs.com.
  *
  * - /api/reading: one cast's 断语, after the sign-in and entitlement checks (server/reading.ts).
+ * - /api/almanac: 黄历 (server/almanac.ts). The day leaf and the month view are free (GET, no sign-in);
+ *   choosing days for an event and the per-day sources are for members (POST, membership checked here).
  * - /_data/*: the 断语 library and the data the lookup reads. Packed beside the page
  *   (scripts/pack-web.mjs) but never served: only this Worker reads it, through the ASSETS binding.
  * - Everything else is the web app itself (static files, straight from the assets).
  */
 import { handleReadingRequest } from '../server/reading';
+import { handleAlmanacRequest } from '../server/almanac';
 
 interface Env {
   ASSETS: { fetch(input: Request | string): Promise<Response> };
@@ -26,7 +29,7 @@ const corsOf = (origin: string | null): Record<string, string> =>
     ? {
         'Access-Control-Allow-Origin': origin,
         'Access-Control-Allow-Headers': 'authorization, content-type',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
         'Access-Control-Max-Age': '86400',
         Vary: 'Origin',
       }
@@ -62,6 +65,17 @@ export default {
       return new Response(JSON.stringify(answer.body), {
         status: answer.status,
         headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+      });
+    }
+    if (url.pathname === '/api/almanac' || url.pathname.startsWith('/api/almanac/')) {
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+      const answer = await handleAlmanacRequest(
+        { method: request.method, path: url.pathname, params: url.searchParams, authorization: request.headers.get('Authorization'), json: () => request.json() },
+        { supabaseUrl: env.SUPABASE_URL, supabaseAnonKey: env.SUPABASE_ANON_KEY },
+      );
+      return new Response(JSON.stringify(answer.body), {
+        status: answer.status,
+        headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': answer.cache ? 'public, max-age=86400' : 'no-store' },
       });
     }
     if (url.pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });

@@ -14,7 +14,7 @@ import { DOMAINS, enabledQuestions, questionById, readinessOf } from '../domain/
 import type { Profile } from '../domain/profile';
 import '../web-welcome.css';
 import { AlmanacLeaf, AlmanacSheet } from './AlmanacSheet';
-import { ymd } from '../domain/yuxiaji';
+import { ymd } from '../domain/almanacShared';
 import sample from '../data/webSample.json';
 
 export type WelcomePage = 'welcome' | 'about';

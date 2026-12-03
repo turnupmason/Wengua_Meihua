@@ -53,6 +53,23 @@ function readingApi(mode: string): Plugin {
         res.setHeader('Cache-Control', 'no-store');
         res.end(JSON.stringify(answer.body));
       });
+      // /api/almanac in development: the same handler as the Worker (server/almanac.ts).
+      // Layout checks only: WENGUA_DEV_ALMANAC=member treats every caller as a member, =free as not.
+      server.middlewares.use('/api/almanac', async (req, res) => {
+        const chunks: Buffer[] = [];
+        for await (const c of req) chunks.push(c as Buffer);
+        const { handleAlmanacRequest } = (await server.ssrLoadModule('/server/almanac.ts')) as typeof import('./server/almanac');
+        const url = new URL(req.originalUrl ?? req.url ?? '/', 'http://localhost');
+        const dev = process.env.WENGUA_DEV_ALMANAC;
+        const answer = await handleAlmanacRequest(
+          { method: req.method ?? 'GET', path: url.pathname, params: url.searchParams, authorization: (req.headers.authorization as string | undefined) ?? null, json: async () => JSON.parse(Buffer.concat(chunks).toString('utf8')) },
+          { supabaseUrl: env.VITE_SUPABASE_URL ?? '', supabaseAnonKey: env.VITE_SUPABASE_ANON_KEY ?? '', ...(dev ? { member: async () => dev === 'member' } : {}) },
+        );
+        res.statusCode = answer.status;
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.setHeader('Cache-Control', answer.cache ? 'public, max-age=86400' : 'no-store');
+        res.end(JSON.stringify(answer.body));
+      });
     },
   };
 }

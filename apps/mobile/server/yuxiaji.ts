@@ -2,6 +2,7 @@
  * 玉匣记择日（2026-12-03，用户定：加入玉匣记，让人每天都用；婚嫁择日要放；符咒、医药、缠足纳婢等不收）。
  *
  * 原文：许真君《玉匣记》，维基文库 https://zh.wikisource.org/zh-hans/玉匣記 （用户提供全文）。
+ * 2026-12-03 起只在服务器上运行（server/almanac.ts），不随网页或 App 下发。
  * 本文件只收择日所需的篇目：每条规则旁附原文（照录，含原本笔误；干支表在解析时校正「已→己、末→未、戍→戌」
  * 并丢弃不成立的干支）。日历事实（日干支、节气月建、农历日、建除、二十八宿、节气）取自 lunar-javascript。
  *
@@ -9,14 +10,15 @@
  * 杨公忌、月忌、长短星、四不祥按农历日。
  */
 import { Solar } from 'lunar-javascript';
+import { EVENT_LIST, ymd, type Couple, type EventId, type Level } from '../src/domain/almanacShared';
 
-export const YUXIAJI_SOURCE = { title: '许真君《玉匣记》', url: 'https://zh.wikisource.org/zh-hans/%E7%8E%89%E5%8C%A3%E8%A8%98' };
+export { EVENT_LIST, ymd };
+export type { Couple, EventId, Level };
 
 const GAN = [...'甲乙丙丁戊己庚辛壬癸'];
 const ZHI = [...'子丑寅卯辰巳午未申酉戌亥'];
 const JIAZI = Array.from({ length: 60 }, (_, i) => GAN[i % 10] + ZHI[i % 12]);
 const ANIMAL: Record<string, string> = { 子: '鼠', 丑: '牛', 寅: '虎', 卯: '兔', 辰: '龙', 巳: '蛇', 午: '马', 未: '羊', 申: '猴', 酉: '鸡', 戌: '狗', 亥: '猪' };
-export const ZODIAC = ZHI.map((z) => ({ zhi: z, animal: ANIMAL[z] }));
 const MONTH_CN = ['', '正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
 
 /** 原文干支串 → 成立的六十甲子（校正常见笔误，丢弃不成立的）。 */
@@ -63,7 +65,6 @@ export interface DayFacts {
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
-export const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
 export function dayFacts(date: string): DayFacts {
   const [y, m, d] = date.split('-').map(Number);
@@ -218,7 +219,6 @@ export function baishiJi(f: DayFacts): Warning[] {
 
 // ---------------------------------------------------------------- 各事
 
-export type EventId = 'chuxing' | 'kaiye' | 'qiyue' | 'banjia' | 'maifang' | 'dongtu' | 'shangren' | 'ruxue' | 'kaoshi' | 'shoucai' | 'anchuang' | 'caiyi' | 'qifu' | 'jiaqu';
 
 interface EventRule {
   id: EventId;
@@ -370,7 +370,6 @@ export function qifu(f: DayFacts): { verdict: '大吉' | '吉' | '平' | '凶' |
 
 // ---------------------------------------------------------------- 判一日一事
 
-export type Level = '上吉' | '吉' | '忌';
 export interface Judged {
   date: string;
   facts: DayFacts;
@@ -425,12 +424,6 @@ const MARRY_MONTHS: Record<string, Record<string, number[]>> = {
 };
 const step = (z: string, n: number) => ZHI[(ZHI.indexOf(z) + n + 120) % 12];
 
-export interface Couple {
-  /** 女方、男方生肖（地支）。 */
-  bride: string;
-  groom: string;
-}
-
 /** 当年是否犯女命禁行嫁年、男命禁婚年。 */
 export function marriageYear(yearZhi: string, c: Couple): string[] {
   const out: string[] = [];
@@ -477,11 +470,6 @@ export function judgeMarriage(f: DayFacts, c: Couple): Judged & { monthClass: st
 
 // ---------------------------------------------------------------- 对外
 
-export const EVENT_LIST: { id: EventId; label: string }[] = [
-  { id: 'jiaqu', label: '婚嫁' },
-  ...EVENTS.map((e) => ({ id: e.id, label: e.label })),
-  { id: 'qifu', label: '祈福还愿' },
-];
 
 export function judge(id: EventId, date: string, couple?: Couple): Judged {
   const f = dayFacts(date);
