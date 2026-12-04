@@ -5,7 +5,7 @@
  */
 import { localAuth, saveProfile, type AuthProvider, type Profile, type SignInMethod } from '../domain/profile';
 import { accountsReady } from './cloud';
-import { currentUser, ensureGuestAccount, phoneLoginReady, sendEmailCode, sendPhoneCode, signInWith, verifyEmailCode, verifyPhoneCode, type CloudUser } from './accounts';
+import { currentUser, ensureGuestAccount, phoneLoginReady, sendEmailCode, sendPhoneCode, signInWith, signInWithPassword, verifyEmailCode, verifyPhoneCode, type CloudUser } from './accounts';
 
 const profileOf = (u: CloudUser, method: SignInMethod): Profile => ({
   id: u.id,
@@ -34,7 +34,9 @@ export function createAppAuth(): AuthProvider {
         method === 'apple' || method === 'google'
           ? await signInWith(method)
           : method === 'email'
-            ? await verifyEmailCode(input.email ?? '', input.code ?? '')
+            ? input.password
+              ? await signInWithPassword(input.email ?? '', input.password)
+              : await verifyEmailCode(input.email ?? '', input.code ?? '')
             : method === 'phone'
               ? await verifyPhoneCode(input.phone ?? '', input.code ?? '')
               : null;

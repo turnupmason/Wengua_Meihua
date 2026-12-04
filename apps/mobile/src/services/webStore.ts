@@ -13,7 +13,7 @@
  */
 import { ErrorCode, Purchases, type CustomerInfo, type Package } from '@revenuecat/purchases-js';
 import { CLOUD, supabase } from './cloud';
-import { withComp } from './staff';
+import { withComp } from './comp';
 import { isYearly, MEMBER_ENTITLEMENT, PRODUCTS, type PlanId, type ProductId, type PurchaseProvider, type ServerState } from '../domain/membership';
 
 let rc: Purchases | null = null;

@@ -130,6 +130,19 @@ export async function verifyEmailCode(email: string, code: string): Promise<Clou
 }
 
 /**
+ * 邮箱 + 密码（2026-12-04）：公司的内部号（supabase/migrations/20261204110000_insider_accounts.sql），
+ * 邮箱不必真实存在。普通用户仍用验证码。
+ */
+export async function signInWithPassword(email: string, password: string): Promise<CloudUser> {
+  const sb = await supabase();
+  const guest = await guestToken();
+  const { data, error } = await sb.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+  if (error || !data.user) throw error ?? new Error('sign-in-failed');
+  await adopt(guest);
+  return toUser(data.user);
+}
+
+/**
  * 手机号登录（2026-12-03）：短信验证码。要在 Supabase 后台 Authentication → Sign In / Providers → Phone
  * 打开并接好短信服务商（Twilio 等）才能用；没打开时登录页不显示这个按钮（看 /auth/v1/settings），
  * 也可以用 VITE_PHONE_LOGIN=1 强制显示。

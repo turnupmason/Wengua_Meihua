@@ -1,131 +1,31 @@
 -- 2026-12-04，用户：
---   「我们可以内部弄几个内测号，而且我作为 CEO 可以自己生成，就是永久享受会员，给我自己亲人之类的。」
+--   「不要弄一个内部会员在设置里，直接在邮箱登录里点注册，我提前注册好几个内部号，他们可以直接用邮箱、
+--    密码登录就行。这个邮箱不用是真实存在的邮箱。服务器知道就行。」
 --   「新手教学起的卦不占免费第一次。」
 --
--- 一、内部会员（永久）：public.staff 里的人（CEO）可在 App「设置 › 内部会员」里按邮箱或手机号给
---     账号开永久会员、随时收回。永久会员按年度会员的规矩：每天 5 卦，全文可读。
---     第一次用之前，在 Supabase → SQL Editor 里把自己加进 staff（把邮箱换成自己登录用的那个）：
---       insert into public.staff (user_id) select id from auth.users where email = '你的登录邮箱';
---     用手机号登录的，把 email = '…' 换成 phone = '1xxxxxxxxxx'（不带 +，Supabase 里存的样子）。
+-- 一、内部号（永久会员）：登录卡「邮箱 › 密码登录 › 内部注册」，填邮箱（可以是不存在的）、密码和内部码，
+--     由 edge function register-internal 建好账号（已确认，不发邮件）并记进 public.comp_members。
+--     内部码是 Supabase 的密钥 INTERNAL_SIGNUP_CODE，只在后台设置，不写进代码。
+--     内部号按年度会员的规矩：每天 5 卦，全文可读，黄历择日可用；永不到期。
+--     收回：Supabase → Table Editor → comp_members 删掉那一行（或 Authentication → Users 删掉账号）。
+--     已有的真实账号也想给永久会员：SQL Editor 里
+--       insert into public.comp_members (user_id, note) select id, '家人' from auth.users where email = '对方邮箱';
 -- 二、新手引导里起的那一卦：每个账号一次，不计入当天的次数，也不占「第一卦送详断」。
 --
 -- 在 20261204000000_user_profile.sql 之后运行（npx supabase db push）。重复运行无妨。
 
--- ---------------------------------------------------------------- 一、内部会员
-
-create table if not exists public.staff (
-  user_id uuid primary key references auth.users (id) on delete cascade,
-  created_at timestamptz not null default now()
-);
+-- ---------------------------------------------------------------- 一、内部号
 
 create table if not exists public.comp_members (
   user_id uuid primary key references auth.users (id) on delete cascade,
   note text check (note is null or char_length(note) <= 40),
-  granted_by uuid references auth.users (id) on delete set null,
   granted_at timestamptz not null default now()
 );
 
-alter table public.staff enable row level security;
 alter table public.comp_members enable row level security;
--- 本人只能看到自己那一行（App 据此显示「永久会员」）；增删只经下面的函数。
+-- 本人只能看到自己那一行（App 据此显示「永久会员」）；增删只在服务端（register-internal、SQL Editor）。
 drop policy if exists "read own comp" on public.comp_members;
 create policy "read own comp" on public.comp_members for select to authenticated using (auth.uid() = user_id);
-drop policy if exists "read own staff" on public.staff;
-create policy "read own staff" on public.staff for select to authenticated using (auth.uid() = user_id);
-
-create or replace function public.is_staff()
-returns boolean
-language sql
-stable
-security definer
-set search_path = public
-as $$
-  select exists (select 1 from public.staff where user_id = auth.uid());
-$$;
-
--- 列出所有内部会员（只有 staff 能用）。
-create or replace function public.comp_list()
-returns table (user_id uuid, account text, note text, granted_at timestamptz)
-language plpgsql
-stable
-security definer
-set search_path = public, auth
-as $$
-begin
-  if not exists (select 1 from public.staff s where s.user_id = auth.uid()) then
-    raise exception 'not staff' using errcode = '42501';
-  end if;
-  return query
-    select c.user_id, coalesce(u.email, nullif(u.phone, ''), c.user_id::text)::text, c.note, c.granted_at
-    from public.comp_members c join auth.users u on u.id = c.user_id
-    order by c.granted_at desc;
-end
-$$;
-
--- 按邮箱、手机号或账号 ID 开永久会员。返回 { ok, account } 或 { ok: false, error: 'not-found' | 'guest' }。
-create or replace function public.comp_grant(p_account text, p_note text default null)
-returns jsonb
-language plpgsql
-security definer
-set search_path = public, auth
-as $$
-declare
-  a text := btrim(coalesce(p_account, ''));
-  digits text := regexp_replace(a, '[^0-9]', '', 'g');
-  target auth.users%rowtype;
-begin
-  if not exists (select 1 from public.staff s where s.user_id = auth.uid()) then
-    raise exception 'not staff' using errcode = '42501';
-  end if;
-  if a = '' or char_length(a) > 120 then
-    return jsonb_build_object('ok', false, 'error', 'not-found');
-  end if;
-  if a ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
-    select * into target from auth.users where id = a::uuid;
-  elsif position('@' in a) > 0 then
-    select * into target from auth.users where lower(email) = lower(a) limit 1;
-  elsif char_length(digits) >= 6 then
-    -- 手机号：Supabase 存不带 + 的国际号码；只填了国内 11 位的，补 86。
-    select * into target from auth.users
-      where phone = digits or (char_length(digits) = 11 and phone = '86' || digits)
-      limit 1;
-  end if;
-  if target.id is null then
-    return jsonb_build_object('ok', false, 'error', 'not-found');
-  end if;
-  if coalesce(target.is_anonymous, false) then
-    return jsonb_build_object('ok', false, 'error', 'guest');
-  end if;
-  insert into public.comp_members (user_id, note, granted_by)
-    values (target.id, nullif(left(btrim(coalesce(p_note, '')), 40), ''), auth.uid())
-    on conflict (user_id) do update set note = excluded.note, granted_by = excluded.granted_by;
-  return jsonb_build_object('ok', true, 'account', coalesce(target.email, nullif(target.phone, ''), target.id::text));
-end
-$$;
-
-create or replace function public.comp_revoke(p_user uuid)
-returns boolean
-language plpgsql
-security definer
-set search_path = public
-as $$
-begin
-  if not exists (select 1 from public.staff s where s.user_id = auth.uid()) then
-    raise exception 'not staff' using errcode = '42501';
-  end if;
-  delete from public.comp_members where user_id = p_user;
-  return found;
-end
-$$;
-
-revoke all on function public.is_staff() from public, anon;
-revoke all on function public.comp_list() from public, anon;
-revoke all on function public.comp_grant(text, text) from public, anon;
-revoke all on function public.comp_revoke(uuid) from public, anon;
-grant execute on function public.is_staff() to authenticated;
-grant execute on function public.comp_list() to authenticated;
-grant execute on function public.comp_grant(text, text) to authenticated;
-grant execute on function public.comp_revoke(uuid) to authenticated;
 
 -- ---------------------------------------------------------------- 二、新手引导那一卦
 

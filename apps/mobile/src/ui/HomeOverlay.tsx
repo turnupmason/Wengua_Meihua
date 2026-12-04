@@ -23,7 +23,6 @@ import { AlmanacStrip } from './AlmanacSheet';
 import { askMotion } from './ShakeCast';
 import { MeScreen, type MeData } from './MeScreen';
 import { SettingsPage } from './SettingsPage';
-import { CompPage } from './CompPage';
 import { ProfileSheet } from './ProfileSheet';
 import type { Settings } from '../domain/settings';
 import type { Strings } from '../domain/i18n';
@@ -375,7 +374,6 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
   const [showSettings, setShowSettings] = useState(false);
   // 个人资料 (头像与名字), over 我的 or 设置.
   const [showProfile, setShowProfile] = useState(false);
-  const [showComp, setShowComp] = useState(false);
   // 今日宜忌与选吉日（玉匣记）
   const [showMe, setShowMe] = useState(false);
   // The bottom tab bar's 我的 (TempleView) asks for the user centre through this event.
@@ -1140,15 +1138,8 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
                 })
               }
               onDebug={import.meta.env.DEV ? onDebug : undefined}
-              onComp={() => setShowComp(true)}
             />
           )}
-        </Exit>,
-        document.body,
-      )}
-      {createPortal(
-        <Exit show={showComp && showSettings}>
-          {showComp && showSettings && <CompPage t={t} lang={settings.lang} onClose={() => setShowComp(false)} onChanged={me?.onMembershipChanged} />}
         </Exit>,
         document.body,
       )}

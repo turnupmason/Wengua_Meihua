@@ -123,7 +123,7 @@ body.paper.night .mx-seg button.is-on { background: #36413b; }
 .exit-wrap.is-closing .mx { animation: fadeOut 0.26s ease forwards; }
 
 /* 个人资料（ProfileSheet.tsx，2026-12-03）：头像与名字。 */
-.mx.mx-profile-edit, .mx.mx-comp { z-index: 74; }
+.mx.mx-profile-edit { z-index: 74; }
 .mx-avatar.has-photo { overflow: hidden; background: #202724; }
 .mx-avatar.has-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mx-avatar.is-big { width: 104px; height: 104px; font-size: 44px; }
@@ -162,12 +162,3 @@ body.paper.night .mx-seg button.is-on { background: #36413b; }
 .mx-bar-text { white-space: nowrap; }
 .mx-row > .mx-avatar { flex: none; }
 
-/* 内部会员（2026-12-04，ui/CompPage）：CEO 给内测号、家人开永久会员。 */
-.mx-comp-lead { margin: 4px 4px 14px; }
-.mx-comp .mx-field > span { min-width: 4.5em; }
-.mx-comp-go:disabled > span { opacity: 0.4; }
-.mx-comp-item { min-height: 60px; }
-.mx-comp-item > span { display: flex; flex-direction: column; gap: 3px; padding: 10px 0; }
-.mx-comp-item > span small { font: 12px var(--mx-sans); color: var(--mx-ink-3); overflow-wrap: anywhere; }
-.mx-comp-revoke { flex: none; border: 0; background: none; padding: 8px 0 8px 10px; color: var(--mx-zhu); font: 15px var(--mx-sans); }
-.mx-comp-empty { color: var(--mx-ink-3); font-size: 14px; }

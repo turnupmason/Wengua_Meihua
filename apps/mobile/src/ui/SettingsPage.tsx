@@ -10,7 +10,6 @@ import { askReminderPermission, canRemind } from '../domain/reminders';
 import { ICONS, Row } from './MeScreen';
 import { useEdgeSwipeBack } from './edgeSwipe';
 import { Avatar } from './ProfileSheet';
-import { useStaff } from '../services/staff';
 import '../me.css';
 
 interface Props {
@@ -28,8 +27,6 @@ interface Props {
   onSignOut?: () => void;
   onDeleteAccount?: () => Promise<void>;
   onDebug?: () => void;
-  /** 内部会员 (CompPage): shown only to staff accounts, which the server decides. */
-  onComp?: () => void;
 }
 
 function Seg<T extends string>({ value, options, onPick, label }: { value: T; options: [T, string][]; onPick: (v: T) => void; label: string }) {
@@ -54,9 +51,8 @@ function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange:
   );
 }
 
-export function SettingsPage({ t, settings, onSettings, onClose, account, onProfile, member, onReplayTour, onIntro, onSite, onSignOut, onDeleteAccount, onDebug, onComp }: Props) {
+export function SettingsPage({ t, settings, onSettings, onClose, account, onProfile, member, onReplayTour, onIntro, onSite, onSignOut, onDeleteAccount, onDebug }: Props) {
   const swipe = useEdgeSwipeBack(onClose, 3);
-  const staff = useStaff(onComp && account?.id ? account.id : null);
   const [remindDenied, setRemindDenied] = useState(false);
   const [asking, setAsking] = useState<'delete' | 'signout' | null>(null);
   const [busy, setBusy] = useState(false);
@@ -107,7 +103,6 @@ export function SettingsPage({ t, settings, onSettings, onClose, account, onProf
                 </div>
               )}
               {member && <Row label={t.memberTitle} note={member.line.split(' · ')[0]} onClick={member.onOpen} />}
-              {staff && onComp && <Row label={t.setComp} note={t.setCompLine} onClick={onComp} />}
               {onDeleteAccount && <Row label={t.accountDelete} onClick={() => setAsking('delete')} />}
             </section>
           </>

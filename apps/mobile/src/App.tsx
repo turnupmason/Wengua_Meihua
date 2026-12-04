@@ -187,7 +187,6 @@ export function App() {
   }, []);
   // Where purchases are open: the subscription, credits and opened readings come from the server
   // for whoever is signed in (and again after each change of account).
-  const [memberSync, setMemberSync] = useState(0);
   useEffect(() => {
     if (OPEN_BETA || !purchaseProvider.sync) return;
     let live = true;
@@ -199,7 +198,7 @@ export function App() {
     return () => {
       live = false;
     };
-  }, [membership, profile?.id, memberSync]);
+  }, [membership, profile?.id]);
   const [memberSheet, setMemberSheet] = useState<{ reason: MembershipReason; castId: string | null } | null>(null);
   // An earlier cast that may be about the same matter (the visitor decides).
   const [repeatOf, setRepeatOf] = useState<CastRecord | null>(null);
@@ -729,7 +728,7 @@ export function App() {
   }, [signedIn, splash, splashMode]);
   // First visit: sign in (a 道号 or as a guest) before walking in.
   const onSplashEnter = () => (signedIn ? walkIn() : setSplashMode('login'));
-  const onSignIn = (method: SignInMethod, name: string, email?: { email?: string; phone?: string; code: string }) => {
+  const onSignIn = (method: SignInMethod, name: string, email?: { email?: string; phone?: string; code: string; password?: string }) => {
     if (signInPending.current) return;
     signInPending.current = true;
     setSignInError(null);
@@ -751,7 +750,7 @@ export function App() {
         signInPending.current = false;
         // Closing Apple's or Google's own sheet is not a failure.
         if (/cancel/i.test(String((e as Error)?.message ?? e))) return;
-        setSignInError(method === 'email' || method === 'phone' ? t.loginCodeFailed : t.loginFailed);
+        setSignInError(email?.password ? t.loginPasswordFailed : method === 'email' || method === 'phone' ? t.loginCodeFailed : t.loginFailed);
       });
   };
   // 退出前把改动推上去；正式账号的记录推上去之后从本机清掉，下一个登录的人看不到（services/vault）。
@@ -984,8 +983,6 @@ export function App() {
                 onSaved: () => (setPlace('records'), placeStore.markFromMe('saved')),
                 onLibrary: () => (setPlace('library'), placeStore.markFromMe()),
                 onStudy: () => setStudy({ example: null }),
-                // 内部会员 changed (perhaps one's own): read the membership from the server again.
-                onMembershipChanged: () => setMemberSync((n) => n + 1),
                 ...(onWeb() ? {} : { onIntro: () => setFirstRunOpen(true), onSite: (page: WelcomePage) => setAppWelcome(page) }),
                 onSignIn: onSignOut,
                 onSignOut,

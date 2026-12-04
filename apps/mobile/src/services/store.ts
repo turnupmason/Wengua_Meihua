@@ -11,7 +11,7 @@
 import { Purchases, type CustomerInfo } from '@revenuecat/purchases-capacitor';
 import { CLOUD, supabase } from './cloud';
 import { ensureGuestAccount } from './accounts';
-import { withComp } from './staff';
+import { withComp } from './comp';
 import { isYearly, MEMBER_ENTITLEMENT, PRODUCTS, type PlanId, type ProductId, type PurchaseProvider, type ServerState } from '../domain/membership';
 
 let configured: Promise<string> | null = null;

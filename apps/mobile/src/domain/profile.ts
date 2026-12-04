@@ -52,7 +52,7 @@ export interface AuthProvider {
   /** Methods this provider can actually complete; the login screen shows only these. */
   methods: SignInMethod[];
   /** Resolves null when sign-in continues elsewhere (the web's Apple / Google redirect). */
-  signIn(method: SignInMethod, input: { name?: string; email?: string; phone?: string; code?: string }): Promise<Profile | null>;
+  signIn(method: SignInMethod, input: { name?: string; email?: string; phone?: string; code?: string; password?: string }): Promise<Profile | null>;
   /** Email sign-in: sends the six-digit code. */
   sendCode?(email: string): Promise<void>;
   /** Phone sign-in: sends the six-digit code by text message (number in E.164). */

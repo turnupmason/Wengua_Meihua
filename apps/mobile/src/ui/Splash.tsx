@@ -21,7 +21,7 @@ interface Props {
   mode?: 'title' | 'login';
   profile?: Profile | null;
   auth?: AuthProvider;
-  onSignIn?: (method: SignInMethod, name: string, email?: { email?: string; phone?: string; code: string }) => void;
+  onSignIn?: (method: SignInMethod, name: string, email?: { email?: string; phone?: string; code: string; password?: string }) => void;
   /** 登录卡片「断语何以可信」：App 里重开登录前的介绍页（ui/FirstRun）。 */
   onAbout?: () => void;
   /** The 3D courtyard is rendering behind: drop the painted backdrop and show it. */
@@ -65,6 +65,9 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
+  // 邮箱 › 密码登录 (2026-12-04): the company's internal accounts sign in with a password.
+  const [usePassword, setUsePassword] = useState(false);
+  const [password, setPassword] = useState('');
   // Which code form is open: 邮箱 or 手机号 (one at a time).
   const [open, setOpen] = useState<'email' | 'phone' | null>(null);
   const [codeSent, setCodeSent] = useState(false);
@@ -223,6 +226,33 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
                     <input type="tel" inputMode="tel" autoComplete="tel-national" aria-label={t.loginPhonePlaceholder} placeholder={t.loginPhonePlaceholder} value={phone} maxLength={20} onChange={(e) => setPhone(e.target.value.replace(/[^\d\s-]/g, ''))} />
                   </div>
                 )}
+                {open === 'email' && usePassword ? (
+                  <div className="code-row">
+                    <input
+                      type="password"
+                      autoComplete="current-password"
+                      aria-label={t.loginPasswordPlaceholder}
+                      placeholder={t.loginPasswordPlaceholder}
+                      value={password}
+                      maxLength={72}
+                      onChange={(e) => setPassword(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          if (validEmail && password) onSignIn?.('email', '', { email: email.trim().toLowerCase(), password, code: '' });
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="ghost-btn"
+                      disabled={!email.trim() || !password}
+                      onClick={() => (validEmail ? onSignIn?.('email', '', { email: email.trim().toLowerCase(), password, code: '' }) : setNotice(t.loginEmailBad))}
+                    >
+                      {t.loginVerify}
+                    </button>
+                  </div>
+                ) : (
                 <div className="code-row">
                   <input inputMode="numeric" autoComplete="one-time-code" aria-label={t.loginCodePlaceholder} placeholder={t.loginCodePlaceholder} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} />
                   {codeSent && code.length === 6 ? (
@@ -235,6 +265,20 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
                     </button>
                   )}
                 </div>
+                )}
+                {open === 'email' && (
+                  <button
+                    type="button"
+                    className="login-switch"
+                    onClick={() => {
+                      setUsePassword((v) => !v);
+                      setNotice(null);
+                      setPassword('');
+                    }}
+                  >
+                    {usePassword ? t.loginUseCode : t.loginUsePassword}
+                  </button>
+                )}
               </div>
             )}
             {notice && (
