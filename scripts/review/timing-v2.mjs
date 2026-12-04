@@ -175,6 +175,16 @@ for (let h = 1; h <= 64; h++) {
   { const m = (Array.isArray(a.timing) ? a.timing : []).map(s => s[3]).join('').match(/支持|帮助/u); if (m) add(`应期做法里「${m[0]}」没有所指`); }
   if (/相先/.test(body) && /抢着|争先/.test(body)) add('程颐「不唯志在相先」：相先是互相推举，不唯是不只是，不能解成抢着往前');
   if (/窘迫/.test(body)) add('「吝」是羞吝、难堪，不写窘迫');
+  // 第十轮（试读员两人第六次读，2026-12-04）：
+  const gen = Object.keys(rel).filter(r => rel[r] === 'use_generates_body' && r !== 'body_inherited'), ctl = Object.keys(rel).filter(r => rel[r] === 'use_controls_body' && r !== 'body_inherited');
+  if (/羞吝/.test(body.replace(/「[^」]*」/gu, ''))) add('正文「羞吝」没译成白话，写「难堪」并说明讲的是局势');
+  if (/「艰贞无咎，于食有福」/.test(body)) add('「艰贞无咎，于食有福」跳过了「勿恤其孚」，不能放在一对引号里当连续原话');
+  { const m = a.judgment.match(/最(?:为|是)?(?:吃力|难|重|轻|弱|强)/u); if (m) add(`专业说明「${m[0]}」没有比较对象`); }
+  if (!good) { const m = (Array.isArray(a.timing) ? a.timing : []).filter(s => s[0] === 'drain').map(s => s[2]).join('').match(/时段|另约|约一个|联系时间|方便联系|约时间|下一轮/u); if (m) add(`判不过的耗力事件像进下一轮的信号「${m[0]}」，换中性的事`); }
+  { const m = (a.short + body).match(/不在你讲得|不在话多话少|不在材料多少|不在你讲|不在你的表现/u); if (m) add(`安慰口气「${m[0]}」，盘面断不出你讲得怎样，删去`); }
+  if (!good && !gen.length) { const m = (a.short + body).match(/换回来的少|补回来的少|支持少|有利条件少/u); if (m) add(`整卦没有有利条件，却写「${m[0]}」，统一写没有`); }
+  if (good && ctl.length) { const m = body.match(/过程和结果都比较顺|都比较顺|一路都顺|全程都顺/u); if (m) add(`有阻碍（中途可能耽搁）却写「${m[0]}」`); }
+  if (!good && !/没有|缺|阻碍|不利|找不到|不见|无有利/.test(c1)) add(`判不过的结论行没说差在哪：${c1}`);
   const lead = a.paragraphs[0].split(/(?<=[。！？])/u).slice(0, 2).join('').replace(/「[^」]*」/gu, '');
   for (const [name, re] of TERMS) { const m = lead.match(re); if (m) { add(`详断第一段前两句有术语（${name}）「${m[0]}」，白话起头、术语后移`); break; } }
  }
@@ -214,7 +224,13 @@ for (let h = 1; h <= 64; h++) {
   [arts, /守中道的意思|照这一爻/u, 3, '「照这一爻守中道的意思」', a => a.paragraphs.join('')],
   [arts, /答应的事|答应/u, 3, '「答应的事」', a => a.paragraphs.join('')],
   [arts, /通知|通过以后|也照这个/u, 4, '正文末句「接到通知后、通过以后也照这个」一类', lastSent],
-  [arts, /变动/u, 8, '「变动」', a => a.paragraphs.join('')]]) {
+  [arts, /变动/u, 8, '「变动」', a => a.paragraphs.join('')],
+  // 第十轮：按意思再收一层。
+  [arts, /答应|应承|应下/u, 3, '「答应、应承」一类', a => a.short + a.paragraphs.join('')],
+  [arts, /如实归属|是谁做的|出自谁|如实分开|如实归给|归给别人|别人负责的部分/u, 6, '「别人的贡献如实归属」一类', a => a.short + a.paragraphs.join('')],
+  [arts, /设想|亲历|推想/u, 4, '「设想、亲历、推想」一类（连简断）', a => a.short + a.paragraphs.join('')],
+  [arts, /中道/u, 3, '第五段「这一爻……中道，落到准备上」收尾', a => a.paragraphs.at(-1)],
+  [fail, /记下|归档|往后对照|留作|留着|对照着/u, 6, '事败那天「记下、归档、往后对照」一类', a => (Array.isArray(a.timing) ? a.timing : []).filter(s => s[0] === 'control').map(s => s[3]).join('')]]) {
   const c = arr.filter(a => re.test(f(a))).length; if (c > max) out.push(`hex ${h}\t套话「${name}」见于 ${c} 篇（每卦至多 ${max}）`);
  }
  const g3 = s => { const t = String(s).replace(/[^\p{Script=Han}]/gu, ''), x = new Set(); for (let i = 0; i + 3 <= t.length; i++) x.add(t.slice(i, i + 3)); return x; };
