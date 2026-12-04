@@ -6,7 +6,7 @@
 - 上线问项按 12-04 用户定的十一项写，财运本次不上，所以文案不提财运。
 - 两个订阅都改为「前 3 天免费试用」，原月度「首月 $4.99」已停用。
 - 年度会员每天 5 卦，月度每天 3 卦。
-- 新增 iPad 13 寸截图，因为工程目前同时支持 iPhone 与 iPad（`TARGETED_DEVICE_FAMILY = "1,2"`）。
+- 不做 iPad（2026-12-04 用户定），工程改为仅 iPhone（`TARGETED_DEVICE_FAMILY = 1`），只传 iPhone 截图。
 
 字符数按 App Store Connect 的算法（一个汉字、一个字母、一个标点各算 1）标在每个字段后面，校验脚本见文末。
 
@@ -313,7 +313,7 @@ Apple 审核规则 3.1.2 对自动续期订阅有以下要求：
 3. **版权署名**：是否就用 `2026 Wengua Labs LLC`。
 4. **副标题二选一**：「梅花易数起卦，一盘一篇断语」（13）或「梅花易数起卦，古籍断语」（11）。
 5. **英文关键词里的 `tarot`** 要不要换成 `daoist`。
-6. **iPad**：工程现在同时支持 iPhone 与 iPad，所以 13 寸 iPad 截图是必传的。iPad 上 App 用的是放大的手机版排版，首页下半屏较空。如果只想上 iPhone，把 Xcode 里 Targeted Device Family 改成 iPhone，就可以不传 iPad 截图；但 Apple 仍可能在 iPad 上以兼容模式测试。
+6. **iPad**：已定不做，工程仅 iPhone，不传 iPad 截图。Apple 仍可能在 iPad 上以 iPhone 兼容模式打开测试，那时显示的就是 iPhone 版画面。
 
 ## 字符数校验
 
