@@ -83,7 +83,7 @@ function partsOf(item: ExportItem, lang: Lang): { title: string; parts: Part[] }
   const j = r.judgment?.state === 'ready' ? (r.judgment as ProductJudgment) : null;
   if (!j) parts.push({ head: s.brief, lines: [s.none] });
   else {
-    parts.push({ head: s.brief, lines: [j.title, j.short].filter(Boolean) });
+    parts.push({ head: s.brief, lines: [j.title, ...(j.short ?? '').split('\n')].filter(Boolean) });
     if (j.paragraphs?.length) parts.push({ head: s.detail, lines: j.paragraphs });
     else if (j.partial) parts.push({ head: s.detail, lines: [s.partial] });
     if (j.timing?.windows?.length) {
@@ -208,7 +208,7 @@ export function recordsHtml(items: readonly ExportItem[], lang: Lang, now = new 
     if (!j) blocks.push(`<div class="jian is-none"><p>${esc(s.none)}</p></div>`);
     else {
       blocks.push(
-        `<div class="jian"><div class="k">${esc(s.brief)}</div>${j.title ? `<p class="head">${esc(j.title)}</p>` : ''}${j.short ? `<p>${esc(j.short)}</p>` : ''}</div>`,
+        `<div class="jian"><div class="k">${esc(s.brief)}</div>${j.title ? `<p class="head">${esc(j.title)}</p>` : ''}${(j.short ?? '').split('\n').filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join('')}</div>`,
       );
       if (j.paragraphs?.length) blocks.push(`<div class="blk xiang"><div class="k">${esc(s.detail)}</div>${j.paragraphs.map(para).join('')}</div>`);
       else if (j.partial) blocks.push(`<div class="blk xiang"><div class="k">${esc(s.detail)}</div><p class="quiet">${esc(s.partial)}</p></div>`);

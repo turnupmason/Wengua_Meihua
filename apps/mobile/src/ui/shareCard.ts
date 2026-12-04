@@ -201,9 +201,16 @@ export async function drawCard(c: CardContent): Promise<Blob> {
   ctx.font = font(BODY, 38);
   // As many lines as fit above the brand at the foot (at most four).
   const room = Math.max(1, Math.min(4, Math.floor((H - 330 - y) / 60)));
-  for (const l of wrap(ctx, c.short, W - 260, room)) {
-    y += 60;
-    ctx.fillText(l, W / 2, y);
+  // The 简断 may come as two lines (结论, then 建议): each starts on a line of its own.
+  let left = room;
+  for (const part of c.short.split('\n').map((x) => x.trim()).filter(Boolean)) {
+    if (left <= 0) break;
+    const ls = wrap(ctx, part, W - 260, left);
+    left -= ls.length;
+    for (const l of ls) {
+      y += 60;
+      ctx.fillText(l, W / 2, y);
+    }
   }
 
   // The foot (2026-12-03, the user: whoever receives the picture should see whose it is): the Wengua Labs

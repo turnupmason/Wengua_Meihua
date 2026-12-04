@@ -21,6 +21,7 @@ import { HexagramSVG } from './HexagramSVG';
 import { topicById } from '../domain/topics';
 import { cautionsFor, practicalAdviceFor, questionById, subtypeById } from '../domain/questionCatalog';
 import { labelled, missingText } from './judgmentText';
+import { BriefLines } from './BriefLines';
 import { calculationGroups, chronological, shownWords, soonOf, windowBody, windowDates } from '../domain/judgment';
 import { localDay } from '../domain/followup';
 import { answerText, conclusionText, synthText, weatherText, type SynthStage } from './Verdict';
@@ -328,9 +329,7 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
           {j && words ? (
             <>
               {words.title && <ScriptTitle title={words.title} lang={words.lang} />}
-              <p className="read-answer authored" lang={words.lang}>
-                {words.short}
-              </p>
+              <BriefLines j={j} short={words.short} english={words.translated} t={t} lang={lang} partial={!authored?.full} className="read-answer authored" />
               {/* Which month's text it is is bookkeeping: it stays in 计算说明, not under the conclusion. */}
               {canTranslate ? (
                 <p className="jian-mt" lang="en">

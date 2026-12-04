@@ -15,6 +15,7 @@ import { questionById, shownQuestion, subtypeById } from '../domain/questionCata
 import { STRINGS } from '../domain/i18n';
 import { hasBegun, localDay, timingOf, type Followups, type Outcome } from '../domain/followup';
 import { shownWords, windowBody, windowDates } from '../domain/judgment';
+import { BriefLines } from './BriefLines';
 
 /** 11月22日 / 11/22, device time. */
 const dayOf = (iso: string, lang: 'zh' | 'en') => {
@@ -123,9 +124,7 @@ export function RecordDetail({ record: r, journal, followups = null, remindOn = 
                       <b>{w.title}</b>
                     </p>
                   )}
-                  <p className="rd-conclusion" lang={w.lang}>
-                    {w.short}
-                  </p>
+                  <BriefLines j={j} short={w.short} english={w.translated} t={t} lang={lang} partial={!!j.partial} className="rd-conclusion" />
                   {w.translated && <p className="rd-meta">{t.mtNote}</p>}
                 </>
               );
