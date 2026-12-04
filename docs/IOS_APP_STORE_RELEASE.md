@@ -62,6 +62,7 @@
   - 原月度「随用随付 $4.99 首月」（12-02 起）已停用：同一订阅同一地区的推介促销日期不能重叠，先结束旧的，再从次日起建免费试用。
   - 两个方案在同一订阅组，同一 Apple 账户只能试用一次（App 内写明「每个 Apple 账户限一次」）。
   - 网页端（Stripe）在 RevenueCat → Product catalog → Products 里给两个网页商品各设 3 天试用。
+  - **12-04 已完成**：App Store Connect 两个订阅的 3 天免费试用已建好（月度旧的 $4.99 首月已停用），RevenueCat 网页商品的 3 天试用已设好。
   - 「新账号送 3 天会员」不是苹果的试用，由我们服务器发放（`supabase/migrations/20261202000000_new_account_trial.sql`，在 SQL Editor 运行一次），不用绑卡、不会扣费。
 - 每个商品都要填中英文显示名称和描述，并上传一张**审核截图**（付费页截图即可，可以用网页预览截一张）。
 - 用户与访问 → **集成 → App 内购买项目**：生成一把 **In-App Purchase Key（.p8）**，记下 Key ID 和 Issuer ID（给 RevenueCat 用）。
