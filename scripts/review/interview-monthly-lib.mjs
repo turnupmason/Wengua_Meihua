@@ -96,7 +96,7 @@ export function shortLine3(timing,favourable) {
  // 原书不给日子的盘不显示第三行（测试者 2026-12-04，用户定），不编日子。
  if(i<0)return null;
  const when=(timing.paragraphs[i].match(/^可留意(.+?)前后/)||[])[1];
- return when?`${when}前后：${timing.slots[i].event}。`:null;
+ return when?`${when}前后：${timing.slots[i].event}。`+(!favourable&&timing.slots[i].kind==='drain'?'这是要你多花精力的事，不是结果消息。':''):null;
 }
 // 时间先后（测试者第三轮，2026-12-04）：判好以名成之日、判不好以事败之日为终点，第一个日子晚于终点的其他窗口不列，
 // 免得「先等来没通过的消息，后又来补材料」。日子按起卦日换算，先后随起卦日而变，所以在显示时筛。App 的 watchWindow 同规则。
@@ -124,6 +124,21 @@ export function displayTiming(timing,castingDate){
  const key=r=>r.dm.displayedDates[0]||'9999';
  rows.sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0);
  return {...timing,slots:rows.map(r=>r.slot),paragraphs:rows.map(r=>r.para),dateMatches:rows.map(r=>r.dm)};
+}
+// 原书条文栏（试读第六轮）：取期条文只列本篇显示出来的窗口真用到的；《求名占》体用四句只列专业说明引到的。
+const REL_QUOTES=[['体克用，名可成','体克用，名可成，但成迟。'],['用克体，名不可成','用克体，名不可成。'],['体生用，名不可就','体生用，名不可就，或因名有丧。'],['用生体，名易成','用生体，名易成，或因名有得。'],['体用比和，功名称意','体用比和，功名称意。']];
+const TIMING_Q=/事应于生体卦气之日|欲知名成之日|日应者|不宜体卦生之|止看卦体时序|阻于几日/;
+export function citedQuotes(a,row,timing,delay){
+ const kinds=new Set((timing.slots||[]).map(x=>x.kind));
+ const base=row.decision.sourceEvidence.filter(e=>!/谒见占/.test(e.title)&&!TIMING_Q.test(e.quote)&&!(e.title==='求名占第九'&&REL_QUOTES.some(([k])=>e.quote.startsWith(k))));
+ const rel=REL_QUOTES.filter(([k])=>a.judgment.includes(k)).map(([,q])=>({title:'求名占第九',quote:q}));
+ const t=[];
+ if(kinds.has('support')||kinds.has('name-support')||kinds.has('control'))t.push({title:'占卦诀',quote:'若以日期而论，看卦中有生体之卦，则事应于生体卦气之日；有克体之卦，则事败于克体卦气之日。'});
+ if(kinds.has('name-support'))t.push({title:'求名占第九',quote:'欲知名成之日，生体之卦气详之。'});
+ if(kinds.has('name-body'))t.push({title:'求名占第九',quote:'若无克体之卦，则名易就，止看卦体时序之类，以定日期。'});
+ if(kinds.has('drain'))t.push({title:'日应',quote:'日应者，以体卦为主，看所占属何卦，及体卦与本日衰旺如何。盖卦宜生体，宜比和；不宜克体，亦不宜体卦生之也。'});
+ if(delay)t.push({title:'占卦诀',quote:'若有生体之卦，又有克体之卦，则事有阻节，好中不足产。便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之。'});
+ return [...base,...rel,...t];
 }
 export function shortBlock(a,timing,delay) {
  const [c,adv]=a.short.split('\n'),l3=shortLine3(timing,a.outcome==='favourable');
@@ -167,7 +182,7 @@ export function renderHex(ctx,bundle) {
   const displayedLine=xiaoguoFourth?collatedLine:r.selectedMovingLine.text;
   const v4=a.short.includes('\n');
   out.push(`## ${r.selectedMovingLine.label}动 · ${a.monthBranch}月`,a.title,Object.values(r.stages).map(s=>s.name).join(' → '),...(v4?shortBlock(a,timing,delay):[]),...a.paragraphs,
-   '### 应期参考',...(timing.slots.length?[`以下为传统推算的参考窗口，日子按演示起卦日 ${date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日')}换算。`]:[]),...timing.paragraphs,...(delay?[delay]:[]),
+   '### 应期参考',...(timing.slots.length?[`以下为传统推算的参考窗口，日子按演示起卦日 ${date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日')}换算。`]:[]),...timing.paragraphs,...(!fav&&timing.slots.length&&!timing.slots.some(x=>x.kind==='control')?['原书这一卦不给出结果的日子，上面只是要你多花精力的时候，不是结果消息。']:[]),...(delay?[delay]:[]),
    '<details>\n<summary>卦理与出处</summary>',
    `判断：本轮面试${a.outcome==='favourable'?'能通过':'不能通过'}。`+r.edges.map(e=>{const n=r.nodes.find(n=>n.role===e.targetRole);return LABELS[n.role]+n.trigram+n.element+REL_LABELS[e.type];}).join('；')+'。',
    `旺衰：${a.monthBranch}月，`+r.nodes.filter(n=>n.role!=='body_inherited').map(n=>LABELS[n.role]+n.trigram+n.element+n.strength.state).join('；')+'。',
@@ -179,7 +194,7 @@ export function renderHex(ctx,bundle) {
    ...(a.decisionCorrection?['结论订正：'+a.decisionCorrection.reason+' 原结论为「'+(a.decisionCorrection.old.outcome==='favourable'?'能通过':'不能通过')+'」，原判断、原取期与改前全文保存在作者源的 decisionCorrection 及[改前存档](../../../sources/editorial/interview-pass/monthly-immediate-response-replaced/'+s+'.json)中；依据见[即应订正记录](../../review/INTERVIEW_IMMEDIATE_RESPONSE_20261201.md)。']:[]),
    '取期依据：'+timingReason,
    '原书相关条文（供对照，并非每条都适用于本盘）：',
-   [...(a.decisionCorrection?.quotes||[]),...row.decision.sourceEvidence.filter(e=>!/谒见占/.test(e.title)&&!(!fav&&/事应于生体卦气之日|欲知名成之日/.test(e.quote))&&!(/欲知名成之日/.test(e.quote)&&!(Array.isArray(a.timing)&&a.timing.some(s=>s[0]==='name-support')))),...(Array.isArray(a.timing)&&a.timing.some(s=>s[0]==='name-body')?[{title:'求名占第九',quote:'若无克体之卦，则名易就，止看卦体时序之类，以定日期。'}]:[]),...(Array.isArray(a.timing)&&a.timing.some(s=>s[0]==='drain')&&!row.decision.sourceEvidence.some(e=>/日应/.test(e.title))?[{title:'日应',quote:'日应者，以体卦为主，看所占属何卦，及体卦与本日衰旺如何。盖卦宜生体，宜比和；不宜克体，亦不宜体卦生之也。'}]:[]),...(delay?[{title:'占卦诀',quote:'若有生体之卦，又有克体之卦，则事有阻节，好中不足产。便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之。'}]:[])].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
+   [...(a.decisionCorrection?.quotes||[]),...citedQuotes(a,row,timing,delay)].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
    '</details>',...(v4?[]:['<details>\n<summary>简断摘要</summary>',a.short,'</details>']));
  }
  return out.join('\n\n')+'\n';

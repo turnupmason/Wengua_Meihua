@@ -8,6 +8,9 @@
 //   - 无生体而有比和：取比和之卦（823 行）。
 //   - 无生体无比和：只有两种有明文——求财体克用取被克之卦（557 行「卦中有体克用之卦……此卦气即见财之日」），
 //     求名无克体之卦取体卦（553 行「若无克体之卦，则名易就，止看卦体时序之类，以定日期」）。其余原书不给成事之日，不许写吉期。
+//   - 求名有生体之卦，不论有无克体之卦，名成之日都取生体之卦气（用户 2026-12-04 定）：553 行「欲知名成之日，生体之卦气详之」、
+//     793 行，823 行原书亲举「问求名则乾为体，看卦中有坤、艮，则断其辰、戌、丑、未之土月日……此为吉事生体之应」。
+//     553 行后半句「止看卦体时序」只用在无生体（也无比和）之盘。
 //  凶期：
 //   - 克体之卦卦气日：793 行「有克体之卦，则事败于克体卦气之日」，823 行「克体之年月为不吉之期」。
 //   - 无克体之卦：只有求财体生用取破财之日（557 行）；其余不写失败之日（体生用只可按 968 行《日应》「亦不宜体卦生之」写耗力之日）。
@@ -44,14 +47,15 @@ for (let h = 1; h <= 64; h++) {
   if ((GOOD[item] || []).includes(a.outcome)) {
    let need = null;
    // 求名（面试、晋升）照《求名占》553 行分两种：有克体之卦，名成之日取生体之卦气；「若无克体之卦……止看卦体时序之类，以定日期」，取体卦。
-   if (FAME.has(item)) need = !ctl.length ? {roles: ['body'], kinds: /^name-body$/, why: '体卦（求名 553 行：无克体之卦，止看卦体时序）'} : gen.length ? {roles: gen, kinds: /^name-support$/, why: '生体之卦（求名 553 行：欲知名成之日，生体之卦气详之）'} : null;
+   if (FAME.has(item)) need = gen.length ? {roles: gen, kinds: /^name-support$/, why: '生体之卦（553 行「欲知名成之日，生体之卦气详之」，823 行乾体见坤艮断土日）'} : eq.length ? {roles: [...eq, 'body'], kinds: /^(equal|name-body)$/, why: '比和之卦（823 行）'} : !ctl.length ? {roles: ['body'], kinds: /^name-body$/, why: '体卦（求名 553 行：无克体之卦，止看卦体时序）'} : null;
    else if (gen.length) need = {roles: gen, kinds: /^(name-support|support)$/, why: '生体之卦'};
    else if (eq.length) need = {roles: [...eq, 'body'], kinds: /^(equal|name-body)$/, why: '比和之卦'};
    else if (item === 'wealth-fortune' && over.length) need = {roles: over, kinds: /^name-overcome$/, why: '体克用之卦（求财 557 行）'};
    // 判好而有克体之卦：《占卦诀》792 行「便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之」——按卦数计耽搁天数，
    // 阅读页与 App 自动写「约耽搁几天」，不另给日期窗口（用户 2026-12-04 定）。所以判好的篇不许有 control 条。
    for (const s of t) if (s[0] === 'control') add(`判好的阻节按原书以卦数计耽搁天数，不给日期窗口，删去这条（${s[1]}）`);
-   if (FAME.has(item) && !ctl.length && t.some(s => s[0] === 'name-support')) add('无克体之卦，名成之日看体卦，生体之卦只作得助（support），不标 name-support（553 行）');
+   if (FAME.has(item) && gen.length && t.some(s => s[0] === 'name-body')) add('盘中有生体之卦，名成之日取生体之卦气（823 行乾体见坤艮断土日），不取体卦时序，删去 name-body 条');
+   { const nodes = independentFacts(h, a.movingLine, a.monthBranch).nodes, el = r => nodes.find(x => x.role === r)?.element; const ns = t.filter(s => s[0] === 'name-support').map(s => el(s[1])); for (const s of t) if (s[0] === 'support' && ns.includes(el(s[1]))) add(`得助条（${s[1]}）与名成之日同一五行、同一批日子，删去，免得同一天两件事`); }
    if (need && !t.some(s => need.kinds.test(s[0]) && need.roles.includes(s[1]))) add(`判好但没有成事吉期（应取${need.why}：${need.roles.join('、')}）`);
    if (!need && !FAME.has(item) && t.some(s => GOODK.test(s[0]))) add('判好、原书此盘不给成事之日，却写了吉期');
   } else {
@@ -130,6 +134,25 @@ for (let h = 1; h <= 64; h++) {
   if (/条件/.test(String(a.title).replace(/有利条件/gu, ''))) add(`标题的「条件」当前提用：${a.title}`);
   { const own = a.monthBranch, other = (a.judgment.match(/[子丑寅卯辰巳午未申酉戌亥](?:[、]?[子丑寅卯辰巳午未申酉戌亥])*月/gu) || []).filter(x => x.replace(/[、月]/gu, '') !== own); if (other.length || /各月|这两个月|其他月份|别的月/.test(a.judgment)) add(`专业说明谈到了别的月份「${other[0] || '各月'}」，只讲本月`); }
   if (/后续仍按实际|以实际信息为准|按实际确认|以实际消息为准/.test(JSON.stringify(a.timing))) add('应期依据有没有所指的「按实际确认」一类话，删去');
+  // 第七轮（试读员两人第三次读，2026-12-04）：
+  // 取期卦位顺序：名成之日取生体之卦按本用、两互、变用的第一处；耗力按变用、本用、两互的第一处（与第三行同序）。
+  const t = Array.isArray(a.timing) ? a.timing : [], rel = Object.fromEntries(independentFacts(h, a.movingLine, a.monthBranch).relations.map(r => [r.role, r.type]));
+  { const G = ['use', 'use_mutual', 'body_mutual', 'changed_use'].filter(r => rel[r] === 'use_generates_body'), L = ['changed_use', 'use', 'use_mutual', 'body_mutual'].filter(r => rel[r] === 'body_generates_use');
+    for (const s of t) { if (s[0] === 'name-support' && FAME.has(item) && G.length && s[1] !== G[0]) add(`名成之日应取${G[0]}（本用、两互、变用的第一处生体之卦），现取${s[1]}`); if (s[0] === 'drain' && L.length && s[1] !== L[0]) add(`耗力条应取${L[0]}（变用、本用、两互的第一处），现取${s[1]}`); }
+    // 判不好：盘中有体生用之卦就列耗力条，不论旺衰（与吉期「本月无气也取」同理），标准全卦一致。
+    if (!good && item === 'interview-pass' && L.length && !t.some(s => s[0] === 'drain')) add(`判不好、盘中有体生用之卦（${L.join('、')}），缺耗力条`); }
+  for (const s of t) if (s[0] === 'drain' && /力气|精力|工夫|费力/.test(s[2])) add(`耗力条事件又写了费力（阅读页会自动补「要多花些精力」）：${s[2]}`);
+  if (a.chartNote) { const m = a.chartNote.match(/成而迟|成迟|可成|不成|能成|名易|吉事/u); if (m) add(`盘面栏写了结论「${m[0]}」，盘面只放旺衰与生克`); }
+  { const m = (a.title + a.short + body).match(/扛得住|担得起|担得住|承受得住|撑得住|扛得起|吃得消/u); if (m) add(`评价人「${m[0]}」，只说你这边的处境`); }
+  { const m = (a.title + a.short + body + JSON.stringify(a.timing)).match(/别把|不把[^。]{0,12}(?:理解|当成|当作)|理解为|误作|误当|当成你的|托大|打包票|省事|代替自己判断|替自己作答|幸好有人|护着旧/u); if (m) add(`说教或暗指读者会犯错「${m[0]}」，写成正面做法`); }
+  { const m = (a.short + body).match(/不安|安心|担心|焦虑|害怕|紧张/u); if (m) add(`替读者断心意「${m[0]}」`); }
+  { const m = (a.title + a.short + body).match(/有利条件来了|有利条件[^。]{0,8}(?:理解|用上|辨明|判断)|小范围|此局|改过的做法|往届|所需的两样|两样都/u); if (m) add(`没有所指或说不通「${m[0]}」`); }
+  { const m = JSON.stringify(a.timing).match(/不预设|通知形式|经历表/u); if (m) add(`应期没有所指「${m[0]}」`); }
+  { const own = a.paragraphs.join('').match(/[初上][六九]|[六九][二三四五]/gu) || [], line = ['初', '二', '三', '四', '五', '上'][a.movingLine - 1]; const bad = own.filter(x => !x.includes(line)); const m = body.replace(/「[^」]*」/gu, '').match(/小象|阴爻|阳爻|爻位/u); if (bad.length) add(`正文提到别的爻「${bad[0]}」，读者不知道是什么，改白话`); if (m) add(`正文术语「${m[0]}」没解释，改白话`); }
+  { const m = (a.short + body).match(/刚面完|面完|还记得清|答题时|面试时|面试中|从容地发挥|临场/u); if (m) add(`假定了面试已做完或还没开始「${m[0]}」，写成前后都用得上的话`); }
+  if (good) { const m = (a.title + a.short + body).match(/可成[，。]?$|确认可成|主要靠|要自己备齐|事先备齐|要你自己理清|只是每一步|即可|别硬推/u); if (m) add(`判能过写成了有条件或把建议塞进结论「${m[0]}」`); }
+  if (/合于中道|合乎中道/.test(a.judgment + body) && /王弼|孔颖达/.test(a.judgment + body)) add('王弼、孔颖达把「中行」读作六五（得配六五之中），「合乎中行之道」是朱熹的说法，分开写');
+  if (/否不由于告命/.test(body + a.judgment) && /不相干|无关|不涉及/.test(body)) add('程颐「否不由于告命」是解释为什么说吝不说凶，不能推出与面试结果不相干');
   const lead = a.paragraphs[0].split(/(?<=[。！？])/u).slice(0, 2).join('').replace(/「[^」]*」/gu, '');
   for (const [name, re] of TERMS) { const m = lead.match(re); if (m) { add(`详断第一段前两句有术语（${name}）「${m[0]}」，白话起头、术语后移`); break; } }
  }
@@ -145,6 +168,10 @@ for (let h = 1; h <= 64; h++) {
  // 第六轮：高频句每卦限量；同一爻各月第一、二段不许像同一段话换词（三字组相似度 ≤0.30）。
  for (const [re, max, name] of [[/需要你主动推进/u, 8, '需要你主动推进'], [/没有挡你的事/u, 8, '没有挡你的事'], [/就足以让事情不成/u, 4, '就足以让事情不成'], [/结果出来前后/u, 4, '结果出来前后'], [/不另取日子/u, 3, '不另取日子'], [/只作一句提醒/u, 3, '只作一句提醒'], [/一句吉话要把结论翻过来|吉话要把结论翻/u, 3, '一句吉话要把结论翻过来'], [/城墙塌回了护城河/u, 3, '城墙塌回了护城河'], [/分清/u, 8, '分清'], [/讲清前提|前提讲清/u, 6, '讲清前提']]) {
   const c = arts.filter(a => re.test(txt(a))).length; if (c > max) out.push(`hex ${h}\t套话「${name}」见于 ${c} 篇（每卦至多 ${max}）`);
+ }
+ // 第七轮高频句限量。
+ for (const [re, max, name, f] of [[/守正也难免难堪|难免难堪/u, 3, '守正也难免难堪'], [/承诺/u, 6, '承诺'], [/通过以后/u, 4, '通过以后'], [/下次面试也用得上|这次之后也照这样|以后也用得上/u, 6, '下次面试也用得上'], [/一句吉话要把结论翻过来/u, 12, '专业说明里「一句吉话要把结论翻过来」', a => a.judgment], [/记下来，下次先/u, 3, '记下来，下次先'], [/王弼[^。]{0,40}程颐[^。]{0,60}朱熹/u, 18, '第二段三家古注全列', a => a.paragraphs[1] || '']]) {
+  const c = arts.filter(a => re.test(f ? f(a) : txt(a))).length; if (c > max) out.push(`hex ${h}\t套话「${name}」见于 ${c} 篇（每卦至多 ${max}）`);
  }
  const g3 = s => { const t = String(s).replace(/[^\p{Script=Han}]/gu, ''), x = new Set(); for (let i = 0; i + 3 <= t.length; i++) x.add(t.slice(i, i + 3)); return x; };
  const jac = (A, B) => { let k = 0; for (const x of A) if (B.has(x)) k++; return k / (A.size + B.size - k || 1); };
