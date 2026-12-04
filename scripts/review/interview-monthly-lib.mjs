@@ -97,6 +97,16 @@ export function shortLine3(timing,favourable) {
  const when=(timing.paragraphs[i].match(/^可留意(.+?)前后/)||[])[1];
  return when?`${when}前后：${timing.slots[i].event}。`:null;
 }
+// 时间先后（测试者第三轮，2026-12-04）：判好以名成之日、判不好以事败之日为终点，第一个日子晚于终点的其他窗口不列，
+// 免得「先等来没通过的消息，后又来补材料」。日子按起卦日换算，先后随起卦日而变，所以在显示时筛。App 的 watchWindow 同规则。
+export function orderedTiming(timing,favourable) {
+ const first=i=>timing.dateMatches[i]?.displayedDates?.[0];
+ const term=timing.slots.map((s,i)=>i).filter(i=>first(i)&&(favourable?/^name-(support|body|overcome)$/.test(timing.slots[i].kind):timing.slots[i].kind==='control'));
+ if(!term.length)return timing;
+ const end=term.map(first).sort()[0],keep=timing.slots.map((s,i)=>term.includes(i)||!first(i)||first(i)<=end);
+ const f=arr=>arr.filter((x,i)=>keep[i]);
+ return {...timing,slots:f(timing.slots),paragraphs:f(timing.paragraphs),dateMatches:f(timing.dateMatches)};
+}
 export function shortBlock(a,timing) {
  const [c,adv]=a.short.split('\n'),l3=shortLine3(timing,a.outcome==='favourable');
  return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意：${l3}`:'')];
@@ -108,7 +118,7 @@ export function renderHex(ctx,bundle) {
  `[返回预览目录](README.md) · [查看原版作对照](../${s}.md)`,
  `应期日期以 ${DEMO_DATE} 为演示基准，实际使用按起卦日换算。本页的“本轮”只指本轮面试。`];
  for(const a of bundle.source.articles) {
-  const r=readingFor(ctx,id,a),row=rowFor(bundle,a),timing=resolveTiming(r,a);
+  const r=readingFor(ctx,id,a),row=rowFor(bundle,a),timing=orderedTiming(resolveTiming(r,a),a.outcome==='favourable');
   const timingReason=typeof a.timing==='string'?a.timing:a.timing.map(s=>s[4]).join(' ');
   const effects=row.decision.indirectEffectsApplied||[];
   // Collate this quotation for the monthly reading page without changing chart facts.
@@ -127,14 +137,13 @@ export function renderHex(ctx,bundle) {
    ...(effects.length?['间接作用：按本库所取的一层作用解释，'+effects.map(e=>{const n=r.nodes.find(n=>n.role===e.role);return LABELS[e.role]+n.trigram+n.element+'：'+e.label;}).join('；')+'。上列月令五态保持原值，不作连环累计。']:[]),
    `爻辞：${r.selectedMovingLine.label}「${displayedLine}」；象曰「${r.selectedMovingLine.image}」。`,
    ...(xiaoguoFourth?['句读依据：本页依[《周易正义·小过》](https://zh.wikisource.org/zh-hans/周易正義/06小過)及程、朱注连读“勿用永贞”。王孔重免咎而不足长行其正，程传重随时之宜，不可固守。']:[]),
+   ...(a.chartNote?['盘面：'+a.chartNote]:[]),
    '专业说明：'+a.judgment,
-   ...(a.judgmentCorrection?['说明订正：'+a.judgmentCorrection.reason+' 原文、新文及来源保存在作者源的 judgmentCorrection 中；本次未改变结论或取期结构。']:[]),
    ...(a.decisionCorrection?['结论订正：'+a.decisionCorrection.reason+' 原结论为「'+(a.decisionCorrection.old.outcome==='favourable'?'能通过':'不能通过')+'」，原判断、原取期与改前全文保存在作者源的 decisionCorrection 及[改前存档](../../../sources/editorial/interview-pass/monthly-immediate-response-replaced/'+s+'.json)中；依据见[即应订正记录](../../review/INTERVIEW_IMMEDIATE_RESPONSE_20261201.md)。']:[]),
    '取期依据：'+timingReason,
    '条文对照：以下保留相关判读原文，供核对条件；并非每条都适用于本盘。具体采用、反证与尚待复核的权重，见上方专业说明及本卦核读记录。',
    [...(a.decisionCorrection?.quotes||[]),...row.decision.sourceEvidence].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
    `稿件键：\`${QUESTION_ID}/${id}/${a.movingLine}/${a.monthBranch}/${a.outcome}\`。作者源：[${s}.json](../../../${SOURCE_DIR}/${s}.json)。`,
-   ...(a.timingUpgrade?['取期订正：'+a.timingUpgrade.reason+' 原第 10 栏取期保存在作者源的 timingUpgrade.old 中；五气稿未改。']:[]),
    '</details>',...(v4?[]:['<details>\n<summary>简断摘要</summary>',a.short,'</details>']));
  }
  return out.join('\n\n')+'\n';

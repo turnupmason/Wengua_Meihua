@@ -19,6 +19,7 @@
 import {readFileSync, existsSync} from 'node:fs';
 import {independentFacts} from './monthly-lib.mjs';
 import {TERMS} from './short-v4.mjs';
+import {TRIGRAM_PERIOD_SPECS} from '../../src/timing-rules.js';
 const [item, ...rest] = process.argv.slice(2);
 const hi = rest.indexOf('--hex'), only = hi >= 0 ? new Set(rest[hi + 1].split(',').map(Number)) : null;
 const GOOD = {'interview-pass': ['favourable'], 'job-change': ['switch', 'prepare'], 'promotion-pay': ['favourable'], 'workplace-stability': ['stable'],
@@ -66,6 +67,8 @@ for (let h = 1; h <= 64; h++) {
    for (const [name, re] of TERMS) { const m = String(event).match(re); if (m) add(`事件有术语（${name}）：${m[0]}｜${event}`); }
    if (!hint || /^(若|如|要是|近期)/.test(hint)) add(`做法缺或以若、如、要是、近期起句：${hint}`);
    if (/\d{3}\s*行|\d{3}–\d{3}/.test(basis || '')) add(`依据写了原书行号：${basis}`);
+   // 体卦名成之日按《八卦万物属类》各卦「时序」条取支（乾戌亥、坤未申、震卯、巽辰巳、坎子、离午、艮丑寅、兑酉），依据须写对（测试者第三轮查出写成五行）。
+   if (s[0] === 'name-body') { const tri = independentFacts(h, a.movingLine, a.monthBranch).nodes.find(n => n.role === 'body').trigram; const spec = TRIGRAM_PERIOD_SPECS.find(x => x.trigram === tri); if (spec && (!spec.branches.every(b => String(basis).includes(b)) || /金日|木日|水日|火日|土日/.test(basis))) add(`体卦名成之日依据须照《八卦万物属类》${tri}卦时序取${spec.branches.join('、')}日：${basis}`); }
   }
  }
 }
@@ -78,6 +81,12 @@ for (let h = 1; h <= 64; h++) {
   const k = `${h}/${a.movingLine}/${a.monthBranch}`, add = w => out.push(`${k}	${w}`), body = a.paragraphs.join('');
   if (/王孔/.test(body)) add('详断写「王孔」，应写王弼、孔颖达');
   for (const [i, para] of a.paragraphs.entries()) { const m = para.match(/[子丑寅卯辰巳午未申酉戌亥、]+日参|不作(?:录取|通过|名成)[^。]*|取期/u); if (m) add(`详断第${i + 1}段有取期笔记「${m[0]}」，挪进应期依据`); }
+  // 第三轮（测试者，2026-12-04）：详断正文不出现盘面术语（旺衰、体用、五行、八卦名、月令），整句挪进「盘面」说明（chartNote）；
+  // 引文要跟一句白话（由通读核）；面试不写「下一轮」（问的可能是终面），写「下一步安排」；「不必……也不」「不是……而是」每篇至多一处。
+  for (const [i, para] of a.paragraphs.entries()) { const bare = para.replace(/「[^」]*」/gu, ''); for (const [name, re] of TERMS.filter(([n]) => n !== '引文' && n !== '爻名')) { const m = bare.match(re); if (m) { add(`详断第${i + 1}段有术语（${name}）「${m[0]}」，整句挪进盘面说明`); break; } } }
+  if (item === 'interview-pass' && /下一轮/.test([a.short, body, JSON.stringify(a.timing)].join(''))) add('写了「下一轮」，改「下一步安排」');
+  const pat = (body.match(/不必[^。！？]{0,24}也不|不是[^。！？]{0,24}而是/gu) || []).length; if (pat > 1) add(`「不必……也不」「不是……而是」用了 ${pat} 处（每篇至多 1）`);
+  if (/待复核|本批不改|待决|待定|待核/.test(a.judgment)) add('专业说明含改稿批注（待复核、本批不改一类），按定稿口径定下后用 judgmentCorrection 改');
   const lead = a.paragraphs[0].split(/(?<=[。！？])/u).slice(0, 2).join('').replace(/「[^」]*」/gu, '');
   for (const [name, re] of TERMS) { const m = lead.match(re); if (m) { add(`详断第一段前两句有术语（${name}）「${m[0]}」，白话起头、术语后移`); break; } }
  }

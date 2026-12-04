@@ -19,6 +19,8 @@ export const TERMS = [
 ];
 // 结论行不用「接」类比喻（测试者 2026-12-04：新手不知道「接」是谁接谁）。
 export const METAPHOR = /接应|接成|承接|接住|接不住|接不上|接得上|接得住|接起来|接回|接下|接手|接稳|接续/u;
+// 两行都不用盘面比喻（测试者第三轮：务实派问「帮我的一方是面试官还是内推人」）。说清是什么事。
+export const VAGUE = /帮你的一方|帮衬|往外耗|往外流|往外走|往外付出|一路出力|出力|收成|没接成|力气.{0,4}往外/u;
 const HEDGE = /有望|偏难|多半|大概率|成败两可|或许|未必|恐怕|把握不大|把握较大|胜算|可能性|说不准|难说|看运气|有条件/u;
 const TIMING = /应期|吉应|凶应|窗口|候选日期|起卦|换算|计算说明|计算依据|卦气|旬空|半空|干支/u;
 const han = s => (String(s).match(/\p{Script=Han}/gu) || []).length;
@@ -43,6 +45,7 @@ for (let h = 1; h <= 64; h++) {
   for (const [name, re] of TERMS) for (const [w, s] of [['结论', c], ['建议', adv]]) { const m = s.match(re); if (m) add(`${w}行有术语（${name}）：${m[0]}`); }
   for (const [w, s] of [['结论', c], ['建议', adv]]) { if (HEDGE.test(s)) add(`${w}行含糊词：${s.match(HEDGE)[0]}`); if (TIMING.test(s)) add(`${w}行写了应期或计算：${s.match(TIMING)[0]}`); }
   { const m = c.match(METAPHOR); if (m) add(`结论行用了比喻「${m[0]}」，直接说差在哪`); }
+  for (const [w, s] of [['结论', c], ['建议', adv]]) { const m = s.match(VAGUE); if (m) add(`${w}行用了盘面比喻「${m[0]}」，说清是什么事`); }
   if (verdict) { const v = verdict[a.outcome]; if (v && !v.test(c)) add(`结论行没有判词（${a.outcome}）`); }
  }
 }
