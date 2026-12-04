@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { BriefLines } from '../src/ui/BriefLines';
 import { STRINGS } from '../src/domain/i18n';
-import { briefLines, watchWindow, type ProductJudgment, type TimingWindow } from '../src/domain/judgment';
+import { briefLines, byEndPoint, watchWindow, type ProductJudgment, type TimingWindow } from '../src/domain/judgment';
 
 afterEach(cleanup);
 const t = STRINGS.zh;
@@ -27,6 +27,23 @@ describe('简断三行', () => {
   it('a failing verdict never names a 吉 day: 凶 first, then 耗, else nothing', () => {
     expect(watchWindow(judgment('career.interview/difficult', [win('吉', 'use', '2026-12-02'), win('耗', 'use', '2026-12-05'), win('凶', 'changed_use', '2026-12-07')]))?.valence).toBe('凶');
     expect(watchWindow(judgment('career.interview/difficult', [win('吉', 'use', '2026-12-02')]))).toBeNull();
+  });
+
+  it('with kinds: 判好 takes a 名成 day before a 得助 one; 判不好 the 事败 day, by 变用、本用、两互', () => {
+    const k = (kind: string, valence: string, role: string, date: string) => ({ ...win(valence, role, date), kind });
+    const good = judgment('career.interview/favourable', [k('support', '吉', 'use', '2026-12-02'), k('name-body', '吉', 'body', '2026-12-09')]);
+    expect(watchWindow(good)?.kind).toBe('name-body');
+    expect(watchWindow(judgment('career.interview/favourable', [k('support', '吉', 'use', '2026-12-02')]))?.kind).toBe('support');
+    const bad = judgment('career.interview/difficult', [k('drain', '耗', 'use', '2026-12-02'), k('control', '凶', 'use', '2026-12-03'), k('control', '凶', 'changed_use', '2026-12-08')]);
+    expect(watchWindow(bad)?.role).toBe('changed_use');
+  });
+
+  it('no window after the end point: 先等来没通过的消息，后又来补材料 is not listed', () => {
+    const k = (kind: string, valence: string, date: string) => ({ ...win(valence, 'use', date), kind });
+    const ws = [k('control', '凶', '2026-12-12'), k('drain', '耗', '2026-12-18'), k('drain', '耗', '2026-12-05')];
+    expect(byEndPoint('career.interview/difficult', ws).map((w) => w.dates[0])).toEqual(['2026-12-12', '2026-12-05']);
+    expect(byEndPoint('career.interview/favourable', [k('support', '吉', '2026-12-30'), k('name-body', '吉', '2026-12-20')]).map((w) => w.kind)).toEqual(['name-body']);
+    expect(byEndPoint('career.interview/difficult', [k('drain', '耗', '2026-12-18')])).toHaveLength(1);
   });
 
   it('renders 结论、建议、留意; with only the 简断 given, 留意 waits for the whole reading', () => {

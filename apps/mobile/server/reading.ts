@@ -134,6 +134,13 @@ const briefOf = (c: Content) => ({
 });
 
 /** The whole 断语, as the app shows it. */
+/** What a window is (name-body, support, control, drain…): its slot id is the kind, then the role. */
+const kindOf = (w: Content): string | null => {
+  const id = typeof w.slotId === 'string' ? w.slotId : '';
+  const role = w.calculationBasis?.role;
+  return role && id.endsWith(`-${role}`) ? id.slice(0, -role.length - 1) : null;
+};
+
 const fullOf = (c: Content) => ({
   ...briefOf(c),
   ...(c.movingLineText === undefined ? {} : { movingLineText: c.movingLineText }),
@@ -143,7 +150,7 @@ const fullOf = (c: Content) => ({
         referenceNote: c.timingSection.referenceNote,
         ...(c.timingSection.phaseNotes ? { phaseNotes: [...c.timingSection.phaseNotes] } : {}),
         // role: which of 本用、互、变用 the window is read from (the 简断's 留意 line takes the first, src/domain/judgment.ts).
-        windows: (c.timingSection.windows ?? []).map((w: Content) => ({ event: w.event, valence: w.valence, text: w.text, displayedDates: [...(w.displayedDates ?? [])], ...(w.calculationBasis?.role ? { role: w.calculationBasis.role } : {}) })),
+        windows: (c.timingSection.windows ?? []).map((w: Content) => ({ event: w.event, valence: w.valence, text: w.text, displayedDates: [...(w.displayedDates ?? [])], ...(w.calculationBasis?.role ? { role: w.calculationBasis.role } : {}), ...(kindOf(w) ? { kind: kindOf(w) } : {}) })),
       }
     : null,
   // Our rule profile, draft versions and source files stay here (src/domain/publicText).
