@@ -76,10 +76,9 @@ const keyboardFields = () => [...document.querySelectorAll('textarea, input, [co
 /** A cast of 水风井 九五 in 亥月 on 2026-11-11 (己丑日): its 断语 is written. */
 const WELL: JudgmentInput = { questionId: INTERVIEW, primaryId: 48, movingLine: 5, method: 'classical-time', monthBranch: '亥', dayGanzhi: '己丑', localWallClock: '2026-11-11T09:00' };
 
-/** Entries with several written questions offer each of them (近期财运, 2026-12-02). */
-const SEVERAL: Record<string, [string, string][]> = {
-  'wealth.income': [['wealth.near-term.outlook', '近期财运怎么样？'], ['wealth.near-term.inflow', '近期有进账的机会吗？']],
-};
+/** Entries with several written questions offer each of them (近期财运, 2026-12-02). 财运 is held back from the
+ *  first release (2026-12-04), so its entry is one pending question again until it returns. */
+const SEVERAL: Record<string, [string, string][]> = {};
 
 describe('QuestionCatalog = the formal product catalog', () => {
   it('has its six categories and 30 entries in order, each the one question it asks, with the fixed questions behind them', () => {
@@ -99,9 +98,10 @@ describe('QuestionCatalog = the formal product catalog', () => {
       }
     }
     expect(allSubtypes()).toHaveLength(30);
-    expect(allQuestions()).toHaveLength(31);
-    // An entry that now offers two questions still resolves for records cast under it.
-    expect(questionById('wealth.income')).toMatchObject({ content_id: 'wealth.near-term.outlook', authored: true });
+    expect(allQuestions()).toHaveLength(30);
+    // 近期财运 held back (2026-12-04): its entry is one pending question, still resolvable for older records.
+    expect(questionById('wealth.income')).toMatchObject({ authored: false });
+    expect(readinessOf(questionById('wealth.income')!)).toBe('pending');
     // The catalog's own questions stay resolvable (records cast before entries), under their entry.
     expect(catalogQuestions().map((q) => q.question_id)).toEqual(file.categories.flatMap((c) => c.subcategories.flatMap((s) => s.questions.map((q) => q.id))));
     expect(questionById(INTERVIEW)).toMatchObject({ subtype_id: JOB, question_text: { zh: '这次面试能通过吗？' } });
@@ -129,7 +129,6 @@ describe('QuestionCatalog = the formal product catalog', () => {
     const written = [
       [JOB, INTERVIEW], ['career.promotion-pay', 'career.promotion-pay.promotion'],
       ['career.job-change', 'career.job-change.decision'], ['career.workplace', 'career.job-stability.layoff'],
-      ['wealth.near-term.outlook', undefined], ['wealth.near-term.inflow', undefined],
       ['relationships.affection', 'relationships.new-partner.opportunity'],
       ['relationships.confession', 'relationships.confession.decision'],
       ['relationships.dating', 'relationships.developing.relationship'],

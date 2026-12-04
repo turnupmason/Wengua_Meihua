@@ -49,7 +49,7 @@ export interface Answer {
   body: Record<string, unknown>;
 }
 
-const CORE = ['data/catalog.json', 'data/meihua-sections.json', 'data/domains.json'] as const;
+export const CORE = ['data/catalog.json', 'data/meihua-sections.json', 'data/domains.json'] as const;
 const BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const CAST_ID = /^[A-Za-z0-9._:-]{1,80}$/;

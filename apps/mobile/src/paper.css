@@ -751,7 +751,8 @@ body.paper .jian-detail .jian-kicker + .jian-part.is-plain { margin-top: 4px; }
 .script-part.is-plain p { text-indent: 2em; text-align: justify; }
 .script-part.is-plain + .script-part.is-plain { margin-top: 0.9em; }
 
-/* 断语改用宋体（2026-12-04 用户：断语的字体不是很好看，排版不好看，新段落要空格）。
+/* 断语改用宋体（2026-12-04 用户：断语的字体不是很好看，排版不好看，新段落要空格；随后又说「字体感觉有点浅」，
+   所以正文字库改用思源宋体 Medium，颜色压深到近墨）。
    正文用思源宋体的子集（public/fonts，npm run font:subset 随稿更新），网页与 iOS 显示一致；只换中文界面，英文仍用无衬线。
    简断的标题用宋体粗一级；正文 17px、行距 2、字距略开，每段段首空两格，段与段之间空出约一行的三分之二。 */
 html:lang(zh-Hans) body.paper .jian-brief h2 { font: 600 21px/1.55 var(--song-head); letter-spacing: 0.04em; }
@@ -763,9 +764,13 @@ html:lang(zh-Hans) body.paper .script-part.is-plain p {
   font-size: 17px;
   line-height: 2;
   letter-spacing: 0.04em;
-  -webkit-font-smoothing: antialiased;
+  color: #1d1a16;
 }
 body.paper .jian-brief-text { margin-top: 10px; text-indent: 2em; }
 body.paper .jian-part.is-plain + .jian-part.is-plain,
 .script-part.is-plain + .script-part.is-plain { margin-top: 0.7em; }
 body.paper .jian-detail .jian-kicker { margin-bottom: 12px; }
+html:lang(zh-Hans) body.paper .jian-brief-text { color: #2a2620; }
+html:lang(zh-Hans) body.paper.night .jian-brief-text,
+html:lang(zh-Hans) body.paper.night .jian-part p:not(.jian-basis),
+html:lang(zh-Hans) body.paper.night .script-part.is-plain p { color: var(--mo); }

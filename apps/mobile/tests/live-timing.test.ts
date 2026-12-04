@@ -1,6 +1,7 @@
 /**
  * 2026-12-04 用户：
- *  - 「现在写好的，要接入的是这些，都在 monthly-preview」「没上线的不能点，点不了」——只开放十二项（财运两问）；
+ *  - 「现在写好的，要接入的是这些，都在 monthly-preview」「没上线的不能点，点不了」——只开放这些项；
+ *    同日又定：上架只用十一项，财运（wealth-fortune）问题多，先不上；
  *    服务器也不给其余问项断语（旧稿也不给）。
  *  - 「这里面的应期怎么乱七八糟的」——应期按日子先后排；不是公历日期的（财运原先的「本月6号」）不显示、不出错。
  */
@@ -10,6 +11,8 @@ import { LIVE_QUESTIONS } from '../src/domain/live';
 import { allQuestions, readinessOf } from '../src/domain/questionCatalog';
 import { chronological, isoDates, windowDates } from '../src/domain/judgment';
 import { readFromDisk } from './helpers';
+import { createLibrary, createProductRepository } from '@knowledge';
+import { CORE } from '../server/reading';
 
 const deps = (a: Access) => ({ readJSON: readFromDisk, access: async () => a });
 const body = (questionId: string) => ({
@@ -19,12 +22,12 @@ const body = (questionId: string) => ({
 });
 
 describe('上线的问项', () => {
-  it('is exactly the twelve monthly-preview items (财运 asks two questions)', () => {
+  it('is exactly the eleven monthly-preview items (财运 is held back)', () => {
     expect([...LIVE_QUESTIONS].sort()).toEqual(
       [
         'career.interview.interview-pass', 'career.job-change.decision', 'career.promotion-pay.promotion', 'career.job-stability.layoff',
         'relationships.developing.relationship', 'relationships.reconciliation.reconcile', 'relationships.new-partner.opportunity',
-        'relationships.confession.decision', 'relationships.married-life.continuation', 'wealth.near-term.outlook', 'wealth.near-term.inflow',
+        'relationships.confession.decision', 'relationships.married-life.continuation',
         'search.pets.recovery', 'search.missing-contact.contact',
       ].sort(),
     );
@@ -33,15 +36,18 @@ describe('上线的问项', () => {
   });
 
   it('the server gives no 断语 for one not live, even to a member', async () => {
-    for (const q of ['career.exams.exam', 'career.job-stability.probation', 'search.lost-object.recovery']) {
+    for (const q of ['career.exams.exam', 'career.job-stability.probation', 'search.lost-object.recovery', 'wealth.near-term.outlook', 'wealth.near-term.inflow']) {
       const a = await answerReading(body(q), deps({ access: 'full', reason: 'member' }));
       expect(a.body).toMatchObject({ access: 'full', content: { status: 'pending-authoring', predictionAllowed: false } });
       expect((a.body.content as { paragraphs?: unknown }).paragraphs).toBeUndefined();
     }
   });
 
-  it('财运 gives its 应期 as calendar dates, in order', async () => {
-    const a = await answerReading(body('wealth.near-term.outlook'), deps({ access: 'full', reason: 'member' }));
+  it('财运 (held back, kept for when it returns) gives its 应期 as calendar dates, in order', async () => {
+    const [catalog, sections, domains] = await Promise.all(CORE.map((p) => readFromDisk(p)));
+    const product = createProductRepository({ library: createLibrary({ catalog, sections, domains } as never), readJSON: readFromDisk } as never);
+    const content = await product.getContent(body('wealth.near-term.outlook').options as never);
+    const a = { body: { content: content as unknown } };
     const windows = (a.body.content as { timingSection: { windows: { displayedDates: string[]; text: string }[] } }).timingSection.windows;
     expect(windows.length).toBeGreaterThan(0);
     for (const w of windows) {

@@ -1,4 +1,4 @@
-// Builds small web fonts from Noto Serif SC (SIL Open Font License 1.1) containing only the
+// Builds small web fonts from Noto Serif SC (body in Medium: 2026-12-04 the user found Regular too light for the readings) (SIL Open Font License 1.1) containing only the
 // characters this app displays. Regenerate with `npm run font:subset` after texts change.
 import { readFileSync, writeFileSync, readdirSync, statSync, copyFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -70,7 +70,7 @@ for (const f of walk(join(repo, 'site/public')).filter((x) => x.endsWith('.html'
   add(chars.body, text);
 }
 
-for (const [name, weight, set] of [['heading', '600SemiBold', chars.heading], ['body', '400Regular', chars.body]]) {
+for (const [name, weight, set] of [['heading', '600SemiBold', chars.heading], ['body', '500Medium', chars.body]]) {
   const ttf = readFileSync(join(src, weight, `NotoSerifSC_${weight}.ttf`));
   const text = [...set].join('') + ascii;
   const woff2 = await subsetFont(ttf, text, { targetFormat: 'woff2' });
