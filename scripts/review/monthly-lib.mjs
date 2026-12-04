@@ -179,6 +179,16 @@ export function resolveTiming(c,reading,article,date=DEMO_DATE,viewDate=date) {
  const slots=promotionTimingSlots(reading,article.timing,article.outcome,c.profile);
  return {slots,...resolveManuscriptDates({paragraphs:slots.map(s=>s.token),dateSlots:slots,reading,castingDate:date,viewDate,timingScale:'day',timingContext:{castingMethod:'pre-heaven',periodMethod:'element-qi'}})};
 }
+export function examTimingParagraphs(timing) {
+ return timing.paragraphs.map((paragraph,index)=>{
+  const slot=timing.slots[index];
+  if(!slot||!timing.dateMatches[index]?.displayedDates.length)return paragraph;
+  // A window about one stage of the exam does not carry an overall verdict.
+  const labeledEnd='，属'+slot.valence+'应。'+slot.text;
+  if(!paragraph.endsWith(labeledEnd))throw new Error('Unexpected exam timing display');
+  return paragraph.slice(0,-labeledEnd.length)+'。'+slot.text;
+ });
+}
 // State the condition before showing its dates. Each displayed day comes from the resolved slot.
 export function workplaceTimingParagraphs(article,timing) {
  if(typeof article.timing==='string')return [article.timing];
@@ -225,7 +235,7 @@ export function renderHex(ctx,c,bundle) {
   const displayedLine=guFirst?collatedGuLine:r.selectedMovingLine.text;
   const timingNotes=['### 应期参考',...(timing.slots.length?[
    '以下为传统推算的参考窗口。',
-  ]:[]),...(['workplace-stability','confession-decision'].includes(c.name)?workplaceTimingParagraphs(a,timing):timing.paragraphs)];
+  ]:[]),...(c.name==='exam'?examTimingParagraphs(timing):['workplace-stability','confession-decision'].includes(c.name)?workplaceTimingParagraphs(a,timing):timing.paragraphs)];
   out.push(`## ${r.selectedMovingLine.label}动 · ${a.monthBranch}月`,a.title,Object.values(r.stages).map(x=>x.name).join(' → '),...a.paragraphs,
    ...(c.name==='promotion-pay'?['### 随岗薪资',a.payExplanation]:[]),
    ...timingNotes,

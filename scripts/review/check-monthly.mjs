@@ -6,7 +6,7 @@ import {confessionScopeIssues} from './confession-scope.mjs';
 import {writeFile,access} from 'node:fs/promises';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {MONTHS,QI,stem,sha256,han,normalize,stripQuotes,listMonthlyIds,context,loadHex,oldFor,rowFor,independentFacts,readingFor,resolveTiming,workplaceTimingParagraphs,timingSignature,item,renderHex} from './monthly-lib.mjs';
+import {MONTHS,QI,stem,sha256,han,normalize,stripQuotes,listMonthlyIds,context,loadHex,oldFor,rowFor,independentFacts,readingFor,resolveTiming,examTimingParagraphs,workplaceTimingParagraphs,timingSignature,item,renderHex} from './monthly-lib.mjs';
 
 // 全卦通用的正文禁区（照面试月稿规范：不编人物心理、原话与具体经过；内部审稿用语不进正文）。
 // 2026-11-20 加：规则名目（降档、升档、按结局拆、专属爻辞、只推迟时机）与专业说明的「定为……」是写给审稿看的，不进正文、简断、标题。
@@ -270,7 +270,7 @@ export async function auditMonthly(name,{ids,draft=false,docs=false}={}) {
    if(sections&&name==='exam'){
     const section=sections[i]??'';
     const visible=section.split('<details>',1)[0];
-    const expectedTiming=resolveTiming(c,r,a).paragraphs.join('\n\n');
+    const expectedTiming=examTimingParagraphs(resolveTiming(c,r,a)).join('\n\n');
     if(!visible.includes('\n\n### 应期参考\n\n')||!visible.trimEnd().endsWith(expectedTiming))
      err(key,'exam-visible-timing','正文后须显示本篇的应期参考或不单取日的理由，且应与原稿一致');
    }
