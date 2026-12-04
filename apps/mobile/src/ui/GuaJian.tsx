@@ -74,7 +74,7 @@ interface Props {
   /** The hexagrams this cast added to 卦册. */
   newMet?: { names: string[]; count: number } | null;
   /** 应期提醒 (phone app only). */
-  remind?: { on: boolean; onTurnOn: () => void };
+  remind?: { on: boolean; denied?: boolean; onTurnOn: () => void };
   /** 研习与校订 */
   onStudy?: () => void;
   /** While the reading is first shown (the ritual's 'revealing'): the three come up one by one. */
@@ -206,9 +206,12 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
                       (remind.on ? (
                         <p className="jian-note">{t.remindIsOn}</p>
                       ) : (
-                        <button type="button" className="jian-remind" onClick={remind.onTurnOn}>
-                          {t.remindAsk}
-                        </button>
+                        <>
+                          <button type="button" className="jian-remind" onClick={remind.onTurnOn}>
+                            {t.remindAsk}
+                          </button>
+                          {remind.denied && <p className="jian-note" role="status">{t.remindDenied}</p>}
+                        </>
                       ))}
                   </section>
                 )}

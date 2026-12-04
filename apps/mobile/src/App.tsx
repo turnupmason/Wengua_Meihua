@@ -175,6 +175,7 @@ export function App() {
     placeStore.set('records');
   }, []);
   const membership = useMemo(() => createMembership(), []);
+  const [remindDenied, setRemindDenied] = useState(false);
   const [memberRev, setMemberRev] = useState(0);
   // Back from the web's Apple / Google sign-in: the session is there, the profile not yet.
   // Also when a guest or device-only name is saved here (2026-12-03, the user's report): a visitor who
@@ -601,7 +602,7 @@ export function App() {
 
   void memberRev;
   const memberLine = membership.isMember()
-    ? (membership.entitlement().permanent ? `${t.memberPermanent} · ` : '') + t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))
+    ? (membership.entitlement().permanent ? `${t.memberPermanent} · ` : membership.entitlement().plan === 'yearly' ? `${t.memberPlanYearly} · ` : membership.entitlement().plan === 'monthly' ? `${t.memberPlanMonthly} · ` : '') + t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))
     : `${t.memberFree} · ${t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))}`;
   // 应期回访 in the hall: the most recent 应期 that has come and is not yet answered.
   const followAsk = useMemo(() => {
@@ -1033,8 +1034,13 @@ export function App() {
           newMet={newMet && newMet.castId === record?.castId ? { names: newMet.ids.map((id) => knowledge.library.getHexagram(id).name), count: collection.count() } : null}
           remind={{
             on: settings.timingReminders,
+            // 走查 2026-12-04: with notifications refused, the button did nothing; now it says where to turn them on.
+            denied: remindDenied,
             onTurnOn: async () => {
-              if (await askReminderPermission()) setSettings({ ...settings, timingReminders: true });
+              if (await askReminderPermission()) {
+                setRemindDenied(false);
+                setSettings({ ...settings, timingReminders: true });
+              } else setRemindDenied(true);
             },
           }}
         />

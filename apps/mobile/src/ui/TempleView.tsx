@@ -96,7 +96,7 @@ interface Props {
   /** 研习与校订 */
   onStudy?: (example?: StudyExample) => void;
   /** 应期提醒: whether it is on, and turning it on (asks the phone first). */
-  remind?: { on: boolean; onTurnOn: () => void };
+  remind?: { on: boolean; denied?: boolean; onTurnOn: () => void };
   journal: Journal;
   /** 殿中三处: the pages shown at 藏经阁 and 问事录 (the place itself is in placeStore). */
   libraryPanel: ReactNode;
@@ -806,12 +806,14 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, t, o
           }}
         />
       )}
-      {sectionPage && readMode && (
+      {/* Over the 卦笺 or the 读卦 page. The 卦笺 straight after a cast (directJian) has no readMode:
+          走查 2026-12-04, tapping a hexagram on it did nothing. */}
+      {sectionPage && (readMode || directJian) && (
         <div className="book-overlay">
           <SectionPage target={sectionPage} t={t} onBack={() => setSectionPage(null)} />
         </div>
       )}
-      {bookPage && readMode && (
+      {bookPage && (readMode || directJian) && (
         <div className="book-overlay">
           <HexagramPage knowledge={knowledge} target={bookPage} t={t} lang={settings.lang} onNavigate={setBookPage} onBack={() => setBookPage(null)} />
         </div>

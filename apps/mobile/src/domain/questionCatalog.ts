@@ -261,7 +261,10 @@ export function questionWording(q: CatalogQuestion, conditions: Record<string, s
  */
 export function shownQuestion(questionId: string | null | undefined, saved: string, lang: 'zh' | 'en') {
   const entry = questionId ? byQuestion.get(questionId) : undefined;
-  return entry ? entry.question_text[lang] : saved;
+  // An entry with a written question is shown as that question (「这次面试能通过吗？」), not the entry's
+  // name (「求职录用」) (走查 2026-12-04, 问事录「当时所问」).
+  const asked = entry?.content_id ? byMember.get(entry.content_id) : undefined;
+  return asked ? asked.question_text[lang] : entry ? entry.question_text[lang] : saved;
 }
 
 /** The chosen options as the product repository takes them (years as numbers). */

@@ -597,8 +597,8 @@ describe('cast, reading and 问事录', () => {
     const base = freezeCast(library, { method: 'manual', manual: { primaryId: 48, movingLine: 5, monthBranch: '亥', dayGanzhi: '己丑' }, questionId: JOB, instant: new Date('2026-11-11T09:00:00+08:00'), timeZone: 'Asia/Shanghai' });
     // The entry is the question: it is saved and shown as 求职录用.
     expect(base).toMatchObject({ questionId: JOB, subtypeId: JOB, question: '求职录用', domainId: 'domain-09', topicId: 'career' });
-    // A record saved with the narrower wording (2026-11-12 builds) still shows the entry's name.
-    expect(shownQuestion(JOB, '这次面试能通过吗？', 'zh')).toBe('求职录用');
+    // Shown as the question the entry asks, as the 卦笺 shows it (走查 2026-12-04: 问事录 said 求职录用).
+    expect(shownQuestion(JOB, '求职录用', 'zh')).toBe('这次面试能通过吗？');
     expect(shownQuestion(INTERVIEW, '这次面试能通过吗？', 'zh')).toBe('这次面试能通过吗？');
     const j = (await judgmentFor(product, questionById(JOB)!, { ...WELL, questionId: JOB })) as ProductJudgment;
     const written = (await judgmentFor(product, questionById(INTERVIEW)!, WELL)) as ProductJudgment;

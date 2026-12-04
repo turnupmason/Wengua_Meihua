@@ -40,6 +40,12 @@ export function shareFileName(verdict: string | undefined, hexName: string): str
 export function ShareCardButton({ reading, judgment: j, field, castTime, t, className = 'ghost-btn share-btn' }: Props) {
   const [sharing, setSharing] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  // The note says how sharing or saving went, then goes (走查 2026-12-04: it stayed over the 详断 for good).
+  useEffect(() => {
+    if (!note) return;
+    const id = window.setTimeout(() => setNote(null), 3200);
+    return () => window.clearTimeout(id);
+  }, [note]);
   const [preview, setPreview] = useState<{ blob: Blob; url: string; name: string } | null>(null);
   useEffect(
     () => () => {

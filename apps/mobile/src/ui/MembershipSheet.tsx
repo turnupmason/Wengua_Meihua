@@ -50,6 +50,9 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
   const full = !membership.canCast();
   const ent = membership.entitlement();
   const credits = membership.credits();
+  // Opened because the server says today's casts are used (another device, or a count this device has
+  // not seen): the line agrees with it, not「0/1」under「今日之卦已问」(走查 2026-12-04).
+  const usedToday = reason === 'limit' ? Math.max(membership.castsToday(), membership.dailyLimit()) : membership.castsToday();
   const until = ent.expiresAt ? new Date(ent.expiresAt).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US') : '';
   // 内部会员 never runs out: no date is said.
   const status = ent.permanent ? t.memberPermanent : t.memberUntil.replace('{date}', until);
@@ -130,7 +133,7 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
           <div>
             <h2>{t.memberTitle}</h2>
             <p className="sheet-kicker">
-              {member ? status : t.memberFree} · {t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))}
+              {member ? status : t.memberFree} · {t.memberToday.replace('{n}', String(usedToday)).replace('{max}', String(membership.dailyLimit()))}
               {credits > 0 && ` · ${t.memberCredits(credits)}`}
             </p>
           </div>

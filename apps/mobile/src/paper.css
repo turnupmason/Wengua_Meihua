@@ -780,3 +780,9 @@ html:lang(zh-Hans) body.paper.desktop .jian-brief-text { font-size: 20px; line-h
 body.paper .repeat-sheet .enter-seal, .repeat-sheet .enter-seal { letter-spacing: 0.04em; text-indent: 0; }
 /* 长标题（逐月稿里婚后生活、表白的标题常有三五十字）小一号，两行读完，不压成三四行的大字。 */
 html:lang(zh-Hans) body.paper .jian-brief h2.is-long { font-size: 18px; line-height: 1.6; letter-spacing: 0.02em; }
+/* 问事录详情的「当时解读」与卦笺同一排法：宋体、段首空两格（走查 2026-12-04）。 */
+html:lang(zh-Hans) body.paper .rd-conclusion { font-family: var(--song); font-size: 16px; line-height: 1.95; letter-spacing: 0.03em; text-indent: 2em; text-align: justify; }
+/* 应期回访里「吉」「凶」小签不单独掉到下一行。 */
+.fu-then .timing-tag { white-space: nowrap; display: inline-block; }
+/* 卦笺右上角「易学解读」只是一页的名目，不是链接：颜色压淡，不像可点的字。 */
+body.paper .jian-bar .jian-kind { opacity: 0.6; pointer-events: none; }

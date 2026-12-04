@@ -86,7 +86,7 @@ interface Props {
   /** 'detail': open on the 详断, unfolded (the stone's 「看详断」). */
   startAt?: 'detail';
   /** 应期提醒 (phone app only): offered under the 应期 until it is on. */
-  remind?: { on: boolean; onTurnOn: () => void };
+  remind?: { on: boolean; denied?: boolean; onTurnOn: () => void };
   /** The hexagrams this cast added to 卦册. */
   newMet?: { names: string[]; count: number } | null;
   saved: boolean;
@@ -440,9 +440,12 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
                     (remind.on ? (
                       <p className="read-meta remind-on">{t.remindIsOn}</p>
                     ) : (
-                      <button type="button" className="ghost-btn remind-ask" onClick={remind.onTurnOn}>
-                        {t.remindAsk}
-                      </button>
+                      <>
+                        <button type="button" className="ghost-btn remind-ask" onClick={remind.onTurnOn}>
+                          {t.remindAsk}
+                        </button>
+                        {remind.denied && <p className="read-meta" role="status">{t.remindDenied}</p>}
+                      </>
                     ))}
                 </div>
               )}

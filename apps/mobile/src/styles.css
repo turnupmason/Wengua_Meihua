@@ -2485,3 +2485,11 @@ body.shrine-open .home-panel, body.shrine-open .home-top, body.shrine-open .foll
 .me-member-title em { background: var(--c-zhu); color: #f8ecd8; }
 .me-member-text { color: #d6cdb8; }
 .jian-part.is-plain { display: block; }
+/* 卦页从动爻打开时停在那一爻，返回键不能跟着滚出屏幕（走查 2026-12-04）：标题栏吸在刘海下方，
+   上方的空隙用同色阴影盖住。 */
+.book-overlay .hex-page-head { position: sticky; top: var(--safe-t); z-index: 3; background: #131f23; box-shadow: 0 calc(-1 * var(--safe-t)) 0 var(--safe-t) #131f23; }
+body.paper .book-overlay .hex-page-head { background: #f3efe3; box-shadow: 0 calc(-1 * var(--safe-t)) 0 var(--safe-t) #f3efe3; }
+body.paper.night .book-overlay .hex-page-head { background: #232b27; box-shadow: 0 calc(-1 * var(--safe-t)) 0 var(--safe-t) #232b27; }
+/* 分享、保存后的一句提示：浮在按钮栏上方的小签，有底色，不和正文叠在一起。 */
+.jian-actions .share-note { left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 6px 14px; border-radius: 999px; background: rgba(23, 37, 42, 0.92); color: #f3eee4; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+html body.paper.night .jian-actions .share-note { background: rgba(243, 238, 228, 0.94); color: #1d1a16; }
