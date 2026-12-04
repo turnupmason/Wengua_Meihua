@@ -5,6 +5,7 @@ import {loadLibrary} from '../../src/index.js';
 import {createContextualReading, promotionTimingSlots, INTERVIEW_V3_PROFILE} from '../../src/interview-manuscripts.js';
 import {resolveManuscriptDates} from '../../src/prewritten-manuscripts.js';
 import {findUpcomingCivilDayMatches,formatUpcomingCivilDay} from '../../src/day-calendar.js';
+import {readFileSync} from 'node:fs';
 
 export const MONTHS = [...'寅卯辰巳午未申酉戌亥子丑'];
 export const QI = {寅:'spring-wood',卯:'spring-wood',辰:'seasonal-earth',巳:'summer-fire',午:'summer-fire',未:'seasonal-earth',申:'autumn-metal',酉:'autumn-metal',戌:'seasonal-earth',亥:'winter-water',子:'winter-water',丑:'seasonal-earth'};
@@ -127,8 +128,24 @@ export function displayTiming(timing,castingDate){
 }
 // 原书条文栏（试读第六轮）：取期条文只列本篇显示出来的窗口真用到的；《求名占》体用四句只列专业说明引到的。
 const REL_QUOTES=[['体克用，名可成','体克用，名可成，但成迟。'],['用克体，名不可成','用克体，名不可成。'],['体生用，名不可就','体生用，名不可就，或因名有丧。'],['用生体，名易成','用生体，名易成，或因名有得。'],['体用比和，功名称意','体用比和，功名称意。']];
-const TIMING_Q=/事应于生体卦气之日|欲知名成之日|日应者|不宜体卦生之|止看卦体时序|阻于几日/;
-export function citedQuotes(a,row,timing,delay){
+const TIMING_Q=/事应于生体卦气之日|欲知名成之日|日应者|不宜体卦生之|止看卦体时序|阻于几日|细观生体之卦|事不谐矣/;
+// 专业说明引到的《梅花易数》原句，原样从底本取整句列进条文栏（试读第七轮：定判用到的条文漏列）。
+let MH=null;
+function judgmentQuotes(judgment){
+ MH??=readFileSync('sources/revised/meihua-volumes-1-3.txt','utf8').split('\n');
+ const out=[];
+ for(const m of String(judgment).matchAll(/「([^」]{5,})」/gu)){
+  const q=m[1],i=MH.findIndex(l=>l.includes(q));if(i<0)continue;
+  let h=i;while(h>0&&!/^【[^】]+】$/.test(MH[h].trim()))h--;
+  const title=MH[h].trim().replace(/[【】]/g,''),line=MH[i],at=line.indexOf(q);
+  let st=line.lastIndexOf('。',at-1)+1;
+  if(/^[则便盖]/.test(q)&&st>0)st=line.lastIndexOf('。',st-2)+1;
+  const en=line.indexOf('。',at+q.length);
+  out.push({title,core:q,quote:line.slice(st,en<0?line.length:en+1)});
+ }
+ return out;
+}
+export function citedQuotes(a,row,timing,delay,reading){
  const kinds=new Set((timing.slots||[]).map(x=>x.kind));
  const base=row.decision.sourceEvidence.filter(e=>!/谒见占/.test(e.title)&&!TIMING_Q.test(e.quote)&&!(e.title==='求名占第九'&&REL_QUOTES.some(([k])=>e.quote.startsWith(k))));
  const rel=REL_QUOTES.filter(([k])=>a.judgment.includes(k)).map(([,q])=>({title:'求名占第九',quote:q}));
@@ -138,13 +155,18 @@ export function citedQuotes(a,row,timing,delay){
  if(kinds.has('name-body'))t.push({title:'求名占第九',quote:'若无克体之卦，则名易就，止看卦体时序之类，以定日期。'});
  if(kinds.has('drain'))t.push({title:'日应',quote:'日应者，以体卦为主，看所占属何卦，及体卦与本日衰旺如何。盖卦宜生体，宜比和；不宜克体，亦不宜体卦生之也。'});
  if(delay)t.push({title:'占卦诀',quote:'若有生体之卦，又有克体之卦，则事有阻节，好中不足产。便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之。'});
- return [...base,...rel,...t];
+ // 求名名成之日取土日、体为金时，补《占卜克应之诀》原书亲举的例子（用户 2026-12-04 定取期依据）。
+ if(kinds.has('name-support')&&reading){const ns=(timing.slots||[]).filter(x=>x.kind==='name-support').map(x=>reading.nodes.find(n=>n.role===x.role)?.element),body=reading.nodes.find(n=>n.role==='body')?.element;
+  if(body==='金'&&ns.includes('土'))t.push({title:'占卜克应之诀',quote:'如问求名则乾为体，看卦中有坤、艮，则断其辰、戌、丑、未之土月日。盖乾、兑，金体也。此为吉事生体之应。'});}
+ const fixed=[...base,...rel,...t],jq=judgmentQuotes(a.judgment).filter(q=>!fixed.some(x=>x.quote.includes(q.core))),all=[...base,...rel,...jq.map(({title,quote})=>({title,quote})),...t],seen=[];
+ for(const q of all)if(!seen.some(x=>x.quote.includes(q.quote.replace(/。$/,''))||q.quote.includes(x.quote.replace(/。$/,''))&&(Object.assign(x,q),true)))seen.push({...q});
+ return seen;
 }
 export function shortBlock(a,timing,delay) {
  const [c,adv]=a.short.split('\n'),l3=shortLine3(timing,a.outcome==='favourable');
  // 阻节：第三行后补一句耽搁约几天（原书按卦数计，见 delayNote）。
  const lag=delay?(delay.match(/约耽搁(.+?)天/)||[])[1]:null;
- return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意${plainTiming(l3)}${lag?`途中另有约${lag}天的耽搁，原书没说要不要加在这天之后。`:''}`:'')];
+ return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意${plainTiming(l3)}${lag?`途中可能另有约${lag}天的耽搁。`:''}`:'')];
 }
 // 阅读页演示起卦日：每个月令取该节气月中的 12 日，「本月」就是这一篇的月份。
 export const DEMO_BY_BRANCH={寅:'2027-02-12',卯:'2027-03-12',辰:'2027-04-12',巳:'2027-05-12',午:'2027-06-12',未:'2027-07-12',申:'2027-08-12',酉:'2027-09-12',戌:'2027-10-12',亥:'2027-11-12',子:'2027-12-12',丑:'2028-01-12'};
@@ -194,7 +216,7 @@ export function renderHex(ctx,bundle) {
    ...(a.decisionCorrection?['结论订正：'+a.decisionCorrection.reason+' 原结论为「'+(a.decisionCorrection.old.outcome==='favourable'?'能通过':'不能通过')+'」，原判断、原取期与改前全文保存在作者源的 decisionCorrection 及[改前存档](../../../sources/editorial/interview-pass/monthly-immediate-response-replaced/'+s+'.json)中；依据见[即应订正记录](../../review/INTERVIEW_IMMEDIATE_RESPONSE_20261201.md)。']:[]),
    '取期依据：'+timingReason,
    '原书相关条文（供对照，并非每条都适用于本盘）：',
-   [...(a.decisionCorrection?.quotes||[]),...citedQuotes(a,row,timing,delay)].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
+   [...(a.decisionCorrection?.quotes||[]),...citedQuotes(a,row,timing,delay,r)].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
    '</details>',...(v4?[]:['<details>\n<summary>简断摘要</summary>',a.short,'</details>']));
  }
  return out.join('\n\n')+'\n';

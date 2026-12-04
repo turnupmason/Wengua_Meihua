@@ -153,6 +153,16 @@ for (let h = 1; h <= 64; h++) {
   if (good) { const m = (a.title + a.short + body).match(/可成[，。]?$|确认可成|主要靠|要自己备齐|事先备齐|要你自己理清|只是每一步|即可|别硬推/u); if (m) add(`判能过写成了有条件或把建议塞进结论「${m[0]}」`); }
   if (/合于中道|合乎中道/.test(a.judgment + body) && /王弼|孔颖达/.test(a.judgment + body)) add('王弼、孔颖达把「中行」读作六五（得配六五之中），「合乎中行之道」是朱熹的说法，分开写');
   if (/否不由于告命/.test(body + a.judgment) && /不相干|无关|不涉及/.test(body)) add('程颐「否不由于告命」是解释为什么说吝不说凶，不能推出与面试结果不相干');
+  // 第八轮（试读员两人第四次读，2026-12-04）：体克用只说「要你自己多费力」，原书没说是什么事，不坐实成谈判、争取一类具体安排，也不教谈判做法；
+  // 有利条件是卦里的情形，不是读者能拿来用的东西；不凭空写对方补来什么；结论行不用落实、着落一类空话。
+  { const m = (a.title + a.short + body).match(/谈定|说定|谈妥|谈拢|敲定|说服|去争取|需你开口|能让的|不能让|要谈|去谈|谈之前|出面/u); if (m) add(`把「要你多费力」坐实成了具体的谈判安排「${m[0]}」：原书没说是什么事，只说费力`); }
+  { const m = (a.title + a.short + body).match(/认真利用|可用时|有效补充|外来支持|支持有限|没到手的支持|帮助没落实|外部帮助|好条件宜用来|余力|能承担|承担较多/u); if (m) add(`把有利条件写成能拿来用的东西或评价承受力「${m[0]}」`); }
+  { const m = (a.short + body).match(/对方补来|对方给的|对方若|对方发来的|对方来信|依反馈|反馈调整/u); if (m) add(`正文、简断凭空写了对方会做的事「${m[0]}」（应期栏才写那天的事）`); }
+  { const m = c1.match(/落实|着落|落得实|落稳|踏实/u); if (m) add(`结论行用了空话「${m[0]}」，说清能过或不能过、难在哪`); }
+  if (!good && /补充|补材料|补一段|说明/.test(c1)) add('判不过的结论行把「要你补充」写成没过的原因，读者会和耗力日的补材料混淆；写结局只有你的付出、没有回来的帮助');
+  { const m = body.match(/硬撑|放松辨别|全部保证|当成现成|当成已经具备|代替判断|让熟悉代替|代替实际/u); if (m) add(`说教「${m[0]}」`); }
+  if (/本义是/.test(body)) add('「本义是」会被当成引朱熹《本义》，改「原意是」');
+  { const m = a2.match(/^(通知到了|收到通知|结果落定后|接到通知)/u); if (m && good) add(`建议行以「${m[0]}」开头，简断建议写现在做什么（这一步应期栏已写）`); }
   const lead = a.paragraphs[0].split(/(?<=[。！？])/u).slice(0, 2).join('').replace(/「[^」]*」/gu, '');
   for (const [name, re] of TERMS) { const m = lead.match(re); if (m) { add(`详断第一段前两句有术语（${name}）「${m[0]}」，白话起头、术语后移`); break; } }
  }
@@ -172,6 +182,18 @@ for (let h = 1; h <= 64; h++) {
  // 第七轮高频句限量。
  for (const [re, max, name, f] of [[/守正也难免难堪|难免难堪/u, 3, '守正也难免难堪'], [/承诺/u, 6, '承诺'], [/通过以后/u, 4, '通过以后'], [/下次面试也用得上|这次之后也照这样|以后也用得上/u, 6, '下次面试也用得上'], [/一句吉话要把结论翻过来/u, 12, '专业说明里「一句吉话要把结论翻过来」', a => a.judgment], [/记下来，下次先/u, 3, '记下来，下次先'], [/王弼[^。]{0,40}程颐[^。]{0,60}朱熹/u, 18, '第二段三家古注全列', a => a.paragraphs[1] || '']]) {
   const c = arts.filter(a => re.test(f ? f(a) : txt(a))).length; if (c > max) out.push(`hex ${h}\t套话「${name}」见于 ${c} 篇（每卦至多 ${max}）`);
+ }
+ // 第八轮：换词躲限量的套话按意思限量。
+ const fail = arts.filter(a => !(GOOD[item] || []).includes(a.outcome)), lastSent = a => (a.paragraphs.at(-1).match(/[^。！？]+[。！？]?$/u) || [''])[0];
+ for (const [arr, re, max, name, f] of [
+  [fail, /下次|下一次|之后也|以后也|同样适用|照样|一样有用|也用得/u, 8, '判不过的末句「下次也用得上」一类', lastSent],
+  [fail, /记下|记一笔|留着下次|下次照/u, 8, '事败那天做法「记下来、留着下次」一类', a => (Array.isArray(a.timing) ? a.timing : []).filter(s => s[0] === 'control').map(s => s[3]).join('')],
+  [arts, /只作一句提醒|只作提醒|只是提醒|两回事|无关|不落在这一轮/u, 4, '上六「只作一句提醒、不落在这一轮」一类', a => a.paragraphs[1] || ''],
+  [arts, /已落实的和待争取|设想不说成亲历|设想和亲历/u, 4, '「设想不说成亲历、已落实和待争取分开」一类', a => a.paragraphs.join('')],
+  [arts, /分开写|分开讲|两栏|分成两|你做的和别人做的/u, 6, '「你做的和别人做的分开写」一类', a => a.short + a.paragraphs.join('')],
+  [arts, /补交|补一段|补一份|补材料|补充材料|补些材料|补.{0,4}说明/u, 12, '耗力事件「对方请你补材料」一类', a => (Array.isArray(a.timing) ? a.timing : []).filter(s => s[0] === 'drain').map(s => s[2]).join('')],
+  [arts, /当成/u, 6, '「当成」', a => a.paragraphs.join('')]]) {
+  const c = arr.filter(a => re.test(f(a))).length; if (c > max) out.push(`hex ${h}\t套话「${name}」见于 ${c} 篇（每卦至多 ${max}）`);
  }
  const g3 = s => { const t = String(s).replace(/[^\p{Script=Han}]/gu, ''), x = new Set(); for (let i = 0; i + 3 <= t.length; i++) x.add(t.slice(i, i + 3)); return x; };
  const jac = (A, B) => { let k = 0; for (const x of A) if (B.has(x)) k++; return k / (A.size + B.size - k || 1); };
