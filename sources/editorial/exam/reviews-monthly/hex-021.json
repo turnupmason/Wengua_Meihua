@@ -11,9 +11,13 @@
     "currentReadback": "火雷噬嗑已写72篇，按篇从作者源读回标题、简断、正文、取期，修订处再读。"
   },
   "independentReview": {
-    "status": "pending",
+    "status": "ai-independent-selected-read-complete",
     "reviewerIsHuman": false,
-    "scope": "逐篇作者读回与机器排盘已另记。独立全文复核待定。"
+    "scope": "已刊各篇的逐篇指纹有效，本次修订由独立读者另行回读。",
+    "sourceSha256": "f8d49c5c8794dee0051e24487f9e7fb2b7002fba6c93fa90b57bffe4306be2c9",
+    "editor": "/root/ordinary_reader",
+    "wholeArticlesRead": 12,
+    "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-021.json"
   },
   "sourceEvidence": [
     {
@@ -223,6 +227,25 @@
         "21/6/丑"
       ],
       "finding": "春双震旺、冬双震相，末应有力，冬初耗轻且旺坎受制的生扶量待核。仍依初用泄且末不生定难，「凶」也与定断同向。保留弱土可制当旺之水的幅度和弱耗能否被同气接过两点解释分歧。"
+    },
+    {
+      "id": "hex-021-reader-feedback-f8d49c5c87",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "21/2/寅",
+        "21/2/卯",
+        "21/2/辰",
+        "21/2/巳",
+        "21/2/午",
+        "21/2/未",
+        "21/2/申",
+        "21/2/酉",
+        "21/2/戌",
+        "21/2/亥",
+        "21/2/子",
+        "21/2/丑"
+      ],
+      "finding": "重读原稿与已通过项目的同卦文章，删去就近重复的结论、顺序和生硬转述，按普通读者回评再修。"
     }
   ],
   "lineReviews": [
@@ -409,8 +432,8 @@
       "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-11-22T01:24:29.082Z",
-  "sourceSha256": "340d07404b787e1e0f700217474760ef09521638c666389319e6f54530757343",
+  "reviewedAt": "2026-12-04T00:22:15.909Z",
+  "sourceSha256": "f8d49c5c8794dee0051e24487f9e7fb2b7002fba6c93fa90b57bffe4306be2c9",
   "checks": {
     "scope": "火雷噬嗑已写72篇",
     "chartComparisons": 1944,
@@ -502,6 +525,945 @@
           ]
         }
       ]
+    }
+  ],
+  "revisionReadbackHistory": [],
+  "revisionReadback": {
+    "scope": "依用户反馈回修正文语序、解释和独立起笔，参照已通过的问项同卦断语。",
+    "wholeArticlesRead": 12,
+    "sourceSha256": "f8d49c5c8794dee0051e24487f9e7fb2b7002fba6c93fa90b57bffe4306be2c9",
+    "previousSourceSha256": "340d07404b787e1e0f700217474760ef09521638c666389319e6f54530757343",
+    "articleReviews": [
+      {
+        "key": "21/2/寅",
+        "articleSha256": "c2b8116a785242f23ffc87300eac5d304f230b5061de1129259483008f19688a",
+        "oldArticleSha256": "2d2eec2cfa8fcfe7a181300e65bc5d682ea5bed0bdb3b282bf43b05a380800b1",
+        "finding": "原离有气得旺震实生，水受生制后按原休、兼看火生艮及末制弱兑；木日明确参合格通知。"
+      },
+      {
+        "key": "21/2/卯",
+        "articleSha256": "094670f225c1f21fb6e54581e622de2d9ae726626999caefeb8da360b2aece9c",
+        "oldArticleSha256": "73fd74b001668c6266d84ddb7f5ef87a3706701727a0ae86ecb94128ff8ccc34",
+        "finding": "以朱熹膚柔易处却乘刚起笔，旺震生离，坎仍弱，末离制弱兑，木日参合格消息。"
+      },
+      {
+        "key": "21/2/辰",
+        "articleSha256": "e48dd847da0ff059c91ee0c066194181acb4bf1c173c18f51dc356bdd875d3e0",
+        "oldArticleSha256": "72f7553f3dcda773b1fe55efbcdc9e033d25b2c984ca06d31b96fc26c9536f09",
+        "finding": "前生助薄、中旺艮受原离所生耗力较重，坎水弱，尾兑有气可制，日期选中艮。"
+      },
+      {
+        "key": "21/2/巳",
+        "articleSha256": "464739d218e482f91b8f921cbec7de7e9b6f174a12b12ffd6081d563a9f28251",
+        "oldArticleSha256": "c8b48ed506d4875ecdea37c57c42062e0c21c57836c3ce527dfac06aac6c7682",
+        "finding": "离火自旺与初震薄生各明，坎克轻而过程耗土实，末制弱兑，木日参可能获知合格。"
+      },
+      {
+        "key": "21/2/午",
+        "articleSha256": "a5139777a20bcec93868256cf0743b522ef79cbfbdc89a0c8ec523ae0af1fa8e",
+        "oldArticleSha256": "9ce59b1bf5d4af2327c735822ff15091555efc1a6dbcd488fcc3f3600ffdda83",
+        "finding": "从中艮有气受离所生起笔，水克不重，旺离末制弱兑；日期按初震只参可能知道合格。"
+      },
+      {
+        "key": "21/2/未",
+        "articleSha256": "c53f6d62517878a4dafd6845444f82f1b0590e64b3c29c7c0192fe223924fed2",
+        "oldArticleSha256": "0c9337ca2beab246e7f8bd4a05c8d199e3fd4fb851ecf93c625e9f1db966307c",
+        "finding": "未月过程主要耗在火生旺艮，弱水另克，中间四土日不写成正式放榜日期。"
+      },
+      {
+        "key": "21/2/申",
+        "articleSha256": "a4603e3e93a28a8c8c4d9b555f175613458f662e0e6f22738f7aebb19da049ba",
+        "oldArticleSha256": "a181b155b91922de5d1f812496a21750c72e8de0131189ba6f80a34a953acd16",
+        "finding": "不同施受分开，兑生坎与土制坎相抵，秋水仍相克弱离，末火能制旺兑而迟。"
+      },
+      {
+        "key": "21/2/酉",
+        "articleSha256": "e151b9875b4659f1c0b0327f04c4ebb893aa1cb32ff26071e3e4ac6de5c25ccb",
+        "oldArticleSha256": "5c53e53938b91081023cd1aae0db1965d0dd0bf3292f7d81669ed7708c91af87",
+        "finding": "从六二居正仍乘刚古注起，前震生弱、秋坎克实、末制旺金须费工夫，日期只参中阻。"
+      },
+      {
+        "key": "21/2/戌",
+        "articleSha256": "c17c482865aa73433ec06a928f3b87ce67cf4beda8707188e2ee991656ef53d5",
+        "oldArticleSha256": "80ca0b4ed8328952f71e64e938ad197431fdc90fd223fb2e0d7c232e7d103535",
+        "finding": "中旺艮耗原离较重、坎水受生制后按月令弱，尾上制兑仍可成，取期只参中耗。"
+      },
+      {
+        "key": "21/2/亥",
+        "articleSha256": "abfc38fe75acfd1c370a12651b411c05ed4bc15a799940a9d5cd1220b5571e10",
+        "oldArticleSha256": "d7a00107a54b0b4464261d04682d8a9f91b79e9589bbf2e1a02350befe7424a3",
+        "finding": "冬坎旺中克重、初相震有效来生、末兑退势而可制，应期只参中段的水克。"
+      },
+      {
+        "key": "21/2/子",
+        "articleSha256": "eceeb61f99fa05913ca18b47b07734ff68dea56e38ee9c2f3a5a7017d3d6b9f3",
+        "oldArticleSha256": "0d26045306d93c432c792441bd77e873a4ec86c5522a3fc04a27f24afc5371d5",
+        "finding": "以水日参中阻入笔，兑生坎和艮制坎同照，弱离尾能制退势兑，非正式放榜日。"
+      },
+      {
+        "key": "21/2/丑",
+        "articleSha256": "853400ebc9a40d92491b0f1591ca498e8e1870463a852bc17ba32336f87a668b",
+        "oldArticleSha256": "39868996549cf954fa583901d77f02c2cf557344f104c1b7e7ea30c86e3e0729",
+        "finding": "原离休、初震弱、中生旺艮耗实，坎水最弱；尾制有气兑，四土日只参过程耗力。"
+      }
+    ],
+    "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-021.json"
+  },
+  "timingReaderCorrections": [
+    {
+      "sourceSha256": "f8d49c5c8794dee0051e24487f9e7fb2b7002fba6c93fa90b57bffe4306be2c9",
+      "previousSourceSha256": "340d07404b787e1e0f700217474760ef09521638c666389319e6f54530757343",
+      "sourceEvidence": [
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《求名占》553 行，名成之日按生体的卦气。"
+        }
+      ],
+      "reason": "恢复合格消息窗口的原用途，保留日期推算方法和取用卦位；注明正式发布日期依考试方安排。",
+      "changes": [
+        {
+          "key": "21/2/寅",
+          "event": "name-support",
+          "role": "use",
+          "previousWording": [
+            "起头旺木生扶自身，为通过所据",
+            "按寅、卯日参所求得成。"
+          ],
+          "newWording": [
+            "参何时可能得知合格",
+            "寅、卯日从开头的震木取，参什么时候可能获知合格，成绩按考方公布。"
+          ]
+        },
+        {
+          "key": "21/2/卯",
+          "event": "name-support",
+          "role": "use",
+          "previousWording": [
+            "春木生火，是本次有力的开端",
+            "寅、卯日可参通过之应。"
+          ],
+          "newWording": [
+            "留意合格消息",
+            "寅、卯日照原卦下震取，看看什么时候可能有合格消息，实际日期照考方。"
+          ]
+        },
+        {
+          "key": "21/2/巳",
+          "event": "name-support",
+          "role": "use",
+          "previousWording": [
+            "本用震木虽弱，仍有生火之意",
+            "参寅、卯日看此事得成。"
+          ],
+          "newWording": [
+            "参考何时可能获知合格",
+            "取寅、卯日参合格消息，所依据的是起头的震木，实际出成绩照考方。"
+          ]
+        },
+        {
+          "key": "21/2/午",
+          "event": "name-support",
+          "role": "use",
+          "previousWording": [
+            "依本用震木生离取成事参考",
+            "寅、卯日参这次得成之应。"
+          ],
+          "newWording": [
+            "参合格消息何时可能到",
+            "寅、卯日照开头的下震取，参何时可能得知合格，正式消息照考方。"
+          ]
+        }
+      ]
+    }
+  ],
+  "legacyStyleReadbacks": [
+    {
+      "primaryId": 21,
+      "movingLine": 2,
+      "previousSourceSha256": "340d07404b787e1e0f700217474760ef09521638c666389319e6f54530757343",
+      "editor": "Codex",
+      "wholeArticlesRead": 12,
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 2,
+        "stage": "现刊独立技术预读",
+        "reviewedCommit": "c1386de20576cf475648bfce6ada07d89a0add34",
+        "sourcePath": "sources/editorial/exam/monthly/hex-021.json",
+        "sourceSha256": "340d07404b787e1e0f700217474760ef09521638c666389319e6f54530757343",
+        "articleReviews": [
+          {
+            "key": "21/2/寅",
+            "originalArticleSha256": "2d2eec2cfa8fcfe7a181300e65bc5d682ea5bed0bdb3b282bf43b05a380800b1",
+            "originalTitle": "开头得来的助力，足以让你走到能够作主的时候",
+            "originalShort": "中间虽有一点阻力，这场能过。寅月最可取的是起头的帮助有分量，自己也接得住。经过里为难你的力量不强，到了结果处，原来需要理顺的事还在你的掌握之内。前面的所助和末后的主动，合起来支撑了这一断。",
+            "originalOpening": "最先遇到的是一处能帮你的力量，后来才轮到你自己把事情办成。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/spring-wood",
+            "oldReviewOutcome": "favourable",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。寅卯月震木旺，开头生体有力；体离火相，坎水休，按无气，《体用衰旺之诀》「凡体卦宜乘旺……虽有他卦克之，亦无大害」（804 行）；兑金囚，收尾易制。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "name-support",
+                "use",
+                "起头旺木生扶自身，为通过所据",
+                "按寅、卯日参所求得成。",
+                "旺震本用生相离，取寅、卯日参名成。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月12、13号前后，起头旺木生扶自身，为通过所据，属吉应。按寅、卯日参所求得成。",
+            "dayBranches": [
+              "寅",
+              "卯"
+            ],
+            "timingToPreserve": "从初本用下震取寅卯日，参何时可能收到或查到合格消息，以考方实际发布为准。",
+            "timingFinding": "关系、日支和终属结果的方向均对，现刊写“得成／参通过”，仍未说明这些日子参看的是得知合格；未发现明言只能参过程的相反结论。",
+            "earlyInputTiming": [
+              "name-support",
+              "use",
+              "成绩出来，这一科标着合格",
+              "查分页上看正式成绩，截图留底。",
+              "旺震本用生相离，取寅、卯日参名成。"
+            ],
+            "priorTimingTriage": "事件未说清",
+            "retain": "春离相、震旺，初助实。中坎休、艮死，水克与离生土之耗皆轻；末兑囚，火有力制金。",
+            "earlyInputStory": "一口咬进去，别埋了鼻子",
+            "earlyInputQuote": "能过，题题都有现成的下笔处，中途那处细节核一下就过。唯一要防的是写得太深：会的题越写越长，三言两语能说完的讲成一大段，后面的时间就被挤薄了。",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "有这份支持，自己的力量更足，到了中途要用的时候，也就有了能承受一层制约的本钱。"
+              },
+              {
+                "paragraph": 4,
+                "text": "寅、卯日从开头能生离火的震木取，作为所求得成的传统日应参考。"
+              }
+            ],
+            "revision": "开头与结尾都在说有助以后能作主，“本钱”把卦势讲成考生已经具备的承受力。寅令旺震确实生火，宜说为何以寅卯日参可能查到合格；“传统日应参考”没有交代在等什么。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "21/2/卯",
+            "originalArticleSha256": "73fd74b001668c6266d84ddb7f5ef87a3706701727a0ae86ecb94128ff8ccc34",
+            "originalTitle": "有需要亲自做的事，因此到结尾更要看自己的力量",
+            "originalShort": "结尾还有自己能经手的地方，这场考试能过。开始已有实在的扶助，走到中间虽有牵制，实际落到自己身上的少。那股早先得到的力没有用尽，到了结果处仍有本领把所遇掌握下来，所以经过所费没有截断后面的事。",
+            "originalOpening": "「噬肤」说得上有地方可以着手，这场考试能过，到了末后仍是自己确有力量把所遇掌握下来。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/spring-wood",
+            "oldReviewOutcome": "favourable",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。寅卯月震木旺，开头生体有力；体离火相，坎水休，按无气，《体用衰旺之诀》「凡体卦宜乘旺……虽有他卦克之，亦无大害」（804 行）；兑金囚，收尾易制。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "name-support",
+                "use",
+                "春木生火，是本次有力的开端",
+                "寅、卯日可参通过之应。",
+                "旺震本用生相离，取寅、卯日参名成。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月12、13号前后，春木生火，是本次有力的开端，属吉应。寅、卯日可参通过之应。",
+            "dayBranches": [
+              "寅",
+              "卯"
+            ],
+            "timingToPreserve": "从初本用下震取寅卯日，参何时可能收到或查到合格消息，以考方实际发布为准。",
+            "timingFinding": "关系、日支和终属结果的方向均对，现刊写“得成／参通过”，仍未说明这些日子参看的是得知合格；未发现明言只能参过程的相反结论。",
+            "earlyInputTiming": [
+              "name-support",
+              "use",
+              "成绩出来，这一科标着合格",
+              "查分页上看正式成绩，截图留底。",
+              "旺震本用生相离，取寅、卯日参名成。"
+            ],
+            "priorTimingTriage": "事件未说清",
+            "retain": "春离相、震旺，初助实。中坎休、艮死，水克与离生土之耗皆轻；末兑囚，火有力制金。",
+            "earlyInputStory": "一口咬进去，别埋了鼻子",
+            "earlyInputQuote": "能过，题题都有现成的下笔处，中途那处细节核一下就过。唯一要防的是写得太深：会的题越写越长，三言两语能说完的讲成一大段，后面的时间就被挤薄了。",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "「噬肤」说得上有地方可以着手，这场考试能过，到了末后仍是自己确有力量把所遇掌握下来。"
+              },
+              {
+                "paragraph": 2,
+                "text": "因此不宜将末后之好说成忽然得了便宜，归处本来就要靠自身，前面所获使你一直有本领承担它。"
+              }
+            ],
+            "revision": "第一段反复说末处能掌握、火能制金、事情在手里；第二段直接认定“有本领”。春相离制囚兑容易是卦位判断，不能据此认定现实掌握程度。卯日栏“参通过之应”仍未说明查知合格。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "21/2/辰",
+            "originalArticleSha256": "72f7553f3dcda773b1fe55efbcdc9e033d25b2c984ca06d31b96fc26c9536f09",
+            "originalTitle": "事情还有可成的一面，最费力量的是经过",
+            "originalShort": "这次考试能过，辰月得把其中费力的地方算足。开头来帮你的力量轻，经过中又有一份实在的所费。到了末后，所求仍留在你能掌握的范围内。艰难的一段宜认作事情中间需要自己出力，通盘仍有走到结果的依据。",
+            "originalOpening": "最费力的地方落在经过，辰月这场考试仍能过。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/seasonal-earth",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。辰戌丑未月坎水死，中段阻轻；震木囚，生力薄；体离火休；用互艮土旺，泄体较重，所费主要在中段；兑金相，体制之费力而可制。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "drain",
+                "use_mutual",
+                "中途艮土当令，所费较重",
+                "辰、戌、丑、未日参中段的耗力。",
+                "旺艮用互受休离生，按辰、戌、丑、未日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，中途艮土当令，所费较重，属耗应。辰、戌、丑、未日参中段的耗力。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "从用互下艮取四土日，参半途中较费力的时段。",
+            "timingFinding": "期栏已说中途耗力，不能给半途添具体任务，或当成获悉成绩。",
+            "earlyInputTiming": [
+              "drain",
+              "use_mutual",
+              "按步骤给分，要写的行数多出一截",
+              "按步骤写满不跳步，多余推演留在草稿上。",
+              "旺艮用互受休离生，按辰、戌、丑、未日。"
+            ],
+            "priorTimingTriage": null,
+            "retain": "四土离休、震囚初助薄，中坎死阻轻、旺艮受离生而耗重；末兑相，休离制之较费。",
+            "earlyInputStory": "一步一行，都要写出来",
+            "earlyInputQuote": "能过，功夫全花在手上：这一卷明说按步骤给分，跳一步扣一步，前前后后要写的行数比平时多出一截，笔一直停不下来。整卷几乎找不到绊脚的题，最后两道要用点力，拿得下来。",
+            "quotedProblems": [
+              {
+                "paragraph": 3,
+                "text": "卦上起初的帮助可用到什么程度，经过有哪些所费，都需照实计入，最后才能知道本场的成处有多少分量。"
+              },
+              {
+                "paragraph": 4,
+                "text": "依这一占，事情较难的时候在中间，到了最后，自己仍能将它做到有结果。"
+              }
+            ],
+            "revision": "“成处有多少分量”“将它做到有结果”空泛，首末两段两次说中途重耗、结尾能办成。旺艮取日看离生土要付出，所参不是外部重压。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "21/2/巳",
+            "originalArticleSha256": "c8b48ed506d4875ecdea37c57c42062e0c21c57836c3ce527dfac06aac6c7682",
+            "originalTitle": "你本来有力，收尾也还由自己掌握",
+            "originalShort": "做得动的本领从起头就有，这场考试能过。最先得到的支持一般，经过却有自己必须承担的分量。好在直接来约束你的那一处弱，到了结尾仍由你应付。最初有多少力量，与结果处要应付多少，两边相称便有成。",
+            "originalOpening": "有一段确实要自己出力，这场仍能过，因为后面所遇的分量也在自己能够应付的范围里。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/summer-fire",
+            "oldReviewOutcome": "favourable",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。巳午月体离火旺；震木休，按无气，开头之助轻；坎水囚，阻轻；用互艮土相，泄体有力，经过所费较显；兑金死，收尾易制。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "name-support",
+                "use",
+                "本用震木虽弱，仍有生火之意",
+                "参寅、卯日看此事得成。",
+                "休震本用生旺离，依求名取寅、卯日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月12、13号前后，本用震木虽弱，仍有生火之意，属吉应。参寅、卯日看此事得成。",
+            "dayBranches": [
+              "寅",
+              "卯"
+            ],
+            "timingToPreserve": "从初本用下震取寅卯日，参何时可能收到或查到合格消息，以考方实际发布为准。",
+            "timingFinding": "关系、日支和终属结果的方向均对，现刊写“得成／参通过”，仍未说明这些日子参看的是得知合格；未发现明言只能参过程的相反结论。",
+            "earlyInputTiming": [
+              "name-support",
+              "use",
+              "合格名单公布，号码在上面",
+              "官方名单为准，准考证号逐位核对。",
+              "休震本用生旺离，依求名取寅、卯日。"
+            ],
+            "priorTimingTriage": "事件未说清",
+            "retain": "夏离旺、震休，初助轻。中坎囚克轻、艮相受离生而耗明显；末兑死，旺火易制。",
+            "earlyInputStory": "话多的题挑主干写",
+            "earlyInputQuote": "能过，时间会耗在中间那几道开放的长题上。问得宽，能写的东西多，每多写一段都要花实打实的工夫；挑出影响结论的那两三条写透，其余点到。收尾的题反而好拿，写到那里还有余裕。",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "代表你的离火在初夏当旺，中间即便需要你出力，本身也有余裕承担，到了决定结果的时候还有本领可用。"
+              },
+              {
+                "paragraph": 2,
+                "text": "故有些事确实会用去自己的力量，受人压制的那一面却相对轻。"
+              }
+            ],
+            "revision": "旺离说的是夏火，不是“从起头就有”的本领；水克火也没有一个具体施压的人。末兑死，容易制；初休震所生虽轻，仍是取合格消息日的依据。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "21/2/午",
+            "originalArticleSha256": "9ce59b1bf5d4af2327c735822ff15091555efc1a6dbcd488fcc3f3600ffdda83",
+            "originalTitle": "中间有实在的所费，最后仍有把握",
+            "originalShort": "中间的一份所费确有分量，这场考试能过，自己在那个时候承担得起。来压你的那一处力量弱，既有气力可以留住，结果又落在原先能由你掌握的一边。所问走到末处仍做得动，前面费过的力照算进去也够。",
+            "originalOpening": "自己原有的力量足以担起中间的花费，这场考试能过，先费一阵力和后来仍可用力办理，都有凭据。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/summer-fire",
+            "oldReviewOutcome": "favourable",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。巳午月体离火旺；震木休，按无气，开头之助轻；坎水囚，阻轻；用互艮土相，泄体有力，经过所费较显；兑金死，收尾易制。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "name-support",
+                "use",
+                "依本用震木生离取成事参考",
+                "寅、卯日参这次得成之应。",
+                "休震本用生旺离，依求名取寅、卯日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月12、13号前后，依本用震木生离取成事参考，属吉应。寅、卯日参这次得成之应。",
+            "dayBranches": [
+              "寅",
+              "卯"
+            ],
+            "timingToPreserve": "从初本用下震取寅卯日，参何时可能收到或查到合格消息，以考方实际发布为准。",
+            "timingFinding": "关系、日支和终属结果的方向均对，现刊写“得成／参通过”，仍未说明这些日子参看的是得知合格；未发现明言只能参过程的相反结论。",
+            "earlyInputTiming": [
+              "name-support",
+              "use",
+              "合格名单公布，号码在上面",
+              "官方名单为准，准考证号逐位核对。",
+              "休震本用生旺离，依求名取寅、卯日。"
+            ],
+            "priorTimingTriage": "事件未说清",
+            "retain": "夏离旺、震休，初助轻。中坎囚克轻、艮相受离生而耗明显；末兑死，旺火易制。",
+            "earlyInputStory": "话多的题挑主干写",
+            "earlyInputQuote": "能过，时间会耗在中间那几道开放的长题上。问得宽，能写的东西多，每多写一段都要花实打实的工夫；挑出影响结论的那两三条写透，其余点到。收尾的题反而好拿，写到那里还有余裕。",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "自己原有的力量足以担起中间的花费，这场考试能过，先费一阵力和后来仍可用力办理，都有凭据。"
+              },
+              {
+                "paragraph": 1,
+                "text": "那笔所费究竟会不会拖累结果，要连同自己的力量和最后所任一起看。"
+              }
+            ],
+            "revision": "前两句围着“费力能否拖累结果”转，开头还直接宣称本人力量足够。“此前真实耗费”也不应写成既成事实。木日参考事件，即何时看到合格，需补在公开栏。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "21/2/未",
+            "originalArticleSha256": "0c9337ca2beab246e7f8bd4a05c8d199e3fd4fb851ecf93c625e9f1db966307c",
+            "originalTitle": "途中耗力明显，归处还可以亲手做成",
+            "originalShort": "到了结果还由你亲自办理，这场考试能过。起头帮你的少，中间又有一份实在的耗用，因而做起来费力。末后所遇仍有分量，事情却在你自己能掌握的一边，经过里所费虽多，结果处仍有能够办成的地方。",
+            "originalOpening": "先过中间费力的那一段，这场考试能过，到末处换成你自己还能够掌握的一端。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/seasonal-earth",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。辰戌丑未月坎水死，中段阻轻；震木囚，生力薄；体离火休；用互艮土旺，泄体较重，所费主要在中段；兑金相，体制之费力而可制。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "drain",
+                "use_mutual",
+                "艮土旺，中间一段所费比起头的帮扶重",
+                "参辰、戌、丑、未日看经过处的耗力。",
+                "旺艮用互受休离生，按辰、戌、丑、未日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，艮土旺，中间一段所费比起头的帮扶重，属耗应。参辰、戌、丑、未日看经过处的耗力。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "从用互下艮取四土日，参半途中较费力的时段。",
+            "timingFinding": "期栏已说中途耗力，不能给半途添具体任务，或当成获悉成绩。",
+            "earlyInputTiming": [
+              "drain",
+              "use_mutual",
+              "按步骤给分，要写的行数多出一截",
+              "按步骤写满不跳步，多余推演留在草稿上。",
+              "旺艮用互受休离生，按辰、戌、丑、未日。"
+            ],
+            "priorTimingTriage": null,
+            "retain": "四土离休、震囚初助薄，中坎死阻轻、旺艮受离生而耗重；末兑相，休离制之较费。",
+            "earlyInputStory": "一步一行，都要写出来",
+            "earlyInputQuote": "能过，功夫全花在手上：这一卷明说按步骤给分，跳一步扣一步，前前后后要写的行数比平时多出一截，笔一直停不下来。整卷几乎找不到绊脚的题，最后两道要用点力，拿得下来。",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "上离取作自身，火能制金，归处有你可以出得了手的一面。"
+              },
+              {
+                "paragraph": 1,
+                "text": "卦上的可成不等于容易，肯把眼前这点分量算进去，得出的断语才合乎全程的轻重。"
+              }
+            ],
+            "revision": "第一段“归处”“所任”“出得了手”绕着能成反复说，第二、末段又照同一顺序复盘。未土旺使中间的耗大，末金相仍费力；日期跟前者走。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "21/2/申",
+            "originalArticleSha256": "a181b155b91922de5d1f812496a21750c72e8de0131189ba6f80a34a953acd16",
+            "originalTitle": "难处会拖住你，到结果处还有可由你掌握的地方",
+            "originalShort": "自己的力量本来少，开头所得又薄，这场考试仍能过。途中受约束的那一处有气，这层分量不能照很轻说。到了结果还要费力，事情却依旧能够自己去掌握，成的凭据在这里，快慢也该照已经历过的分量说。",
+            "originalOpening": "能过，经过有一段会很吃力，最后所遇也得自己去应付，成得慢正有这两处的缘由。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/autumn-metal",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。申酉月体离火囚，震木死，生力薄；坎水相，得兑金之生又受艮土所制，两相抵仍按相论，中段之阻实；兑金旺，体弱制之费力，主迟不主败。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "坎水有气，中段克火是实在的约束",
+                "亥、子日参看中间的压力。",
+                "相坎体互克囚离，取亥、子日观过程压力。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月21、22号前后，坎水有气，中段克火是实在的约束，属凶应。亥、子日参看中间的压力。",
+            "dayBranches": [
+              "亥",
+              "子"
+            ],
+            "timingToPreserve": "从体互上坎取亥子日，参半途中较容易遇到阻力的时段。",
+            "timingFinding": "期栏已说中途的压力／制约，不能据此想象真有难题卡住，或改成获知结果。",
+            "earlyInputTiming": [
+              "control",
+              "body_mutual",
+              "中间那道题的条件拦人，依据不够",
+              "卡人的题别耗太久，留一大块时间给说理题。",
+              "相坎体互克囚离，取亥、子日观过程压力。"
+            ],
+            "priorTimingTriage": null,
+            "retain": "秋离囚、震死，初助薄。中坎相，既得兑生又受艮制仍按相，中阻实；艮休，离亦向土付出。末兑旺，由囚火去制，成较迟。",
+            "earlyInputStory": "说理题一句一个依据",
+            "earlyInputQuote": "能过，过得慢，慢在最后那组说理题：每题都要讲出依据，标准卡得紧，得一句句写实。中间有个条件实打实地拦人，换个方向能推开。卷子没有送分的部分，分要一道道挣，但挣得到。",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "自己能够动用的力气本来就少，所遇又没有一份厚的来援，这使得起头难有宽裕。"
+              },
+              {
+                "paragraph": 3,
+                "text": "卦中看得见自己起手不宽裕，中间还有所费，不能只认一个无咎便说每一处都能从容。"
+              }
+            ],
+            "revision": "“自己能够动用的力气本来就少”把秋火囚写成事实；简断的“照已经历过的分量说”也预设已经考过这一段。半途水阻和尾段制旺金各有其因。亥子日仅看前者。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "21/2/酉",
+            "originalArticleSha256": "5c53e53938b91081023cd1aae0db1965d0dd0bf3292f7d81669ed7708c91af87",
+            "originalTitle": "自己可以动用的力量不多，最后还有你可以作主的一步",
+            "originalShort": "要费工夫的地方到末后仍有，这场考试能过。开头能添给你的少，中间受的压力也须算足。等到归处，所遇又确有分量，却仍在你自己可以掌握的一边，前面用了力还能把这一段完成，所问便有成处。",
+            "originalOpening": "末后所遇仍在有分量的时候，这场考试能过，自己虽费力，事情到最后仍由你掌握。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/autumn-metal",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。申酉月体离火囚，震木死，生力薄；坎水相，得兑金之生又受艮土所制，两相抵仍按相论，中段之阻实；兑金旺，体弱制之费力，主迟不主败。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "中段坎水有气，参其克离之处",
+                "亥、子日看经过里的制约。",
+                "相坎体互克囚离，取亥、子日观过程压力。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月21、22号前后，中段坎水有气，参其克离之处，属凶应。亥、子日看经过里的制约。",
+            "dayBranches": [
+              "亥",
+              "子"
+            ],
+            "timingToPreserve": "从体互上坎取亥子日，参半途中较容易遇到阻力的时段。",
+            "timingFinding": "期栏已说中途的压力／制约，不能据此想象真有难题卡住，或改成获知结果。",
+            "earlyInputTiming": [
+              "control",
+              "body_mutual",
+              "中间那道题的条件拦人，依据不够",
+              "卡人的题别耗太久，留一大块时间给说理题。",
+              "相坎体互克囚离，取亥、子日观过程压力。"
+            ],
+            "priorTimingTriage": null,
+            "retain": "秋离囚、震死，初助薄。中坎相，既得兑生又受艮制仍按相，中阻实；艮休，离亦向土付出。末兑旺，由囚火去制，成较迟。",
+            "earlyInputStory": "说理题一句一个依据",
+            "earlyInputQuote": "能过，过得慢，慢在最后那组说理题：每题都要讲出依据，标准卡得紧，得一句句写实。中间有个条件实打实地拦人，换个方向能推开。卷子没有送分的部分，分要一道道挣，但挣得到。",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "末后所遇仍在有分量的时候，这场考试能过，自己虽费力，事情到最后仍由你掌握。"
+              },
+              {
+                "paragraph": 1,
+                "text": "只是此时的关系仍为火能制金，所问之事还有由自己掌握的一面。"
+              }
+            ],
+            "revision": "“末后所遇仍在有分量的时候”缺主语，连三句都说收尾由你掌握。可以用秋旺的金为何能使事迟解释，不能把火克金直接当作本人确有把握。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "21/2/戌",
+            "originalArticleSha256": "80ca0b4ed8328952f71e64e938ad197431fdc90fd223fb2e0d7c232e7d103535",
+            "originalTitle": "中段所费依然在，收尾的关系却有变化",
+            "originalShort": "费力多的一段在中间，这场考试能过。早先能得的扶助少，中间又要你拿出一份力。到了真正看结果的时候，原先一路往外出力的处境有了变化，所遇虽还有分量，自己有地方可以着手，能把开头所做的接到末了。",
+            "originalOpening": "中间由你出力，最后所遇又确实能够由你应付，这场考试能过，两处所需得分别照它所在看。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/seasonal-earth",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。辰戌丑未月坎水死，中段阻轻；震木囚，生力薄；体离火休；用互艮土旺，泄体较重，所费主要在中段；兑金相，体制之费力而可制。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "drain",
+                "use_mutual",
+                "中途艮土最有力，体火生土而有所耗",
+                "辰、戌、丑、未日参经过里的付出。",
+                "旺艮用互受休离生，按辰、戌、丑、未日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，中途艮土最有力，体火生土而有所耗，属耗应。辰、戌、丑、未日参经过里的付出。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "从用互下艮取四土日，参半途中较费力的时段。",
+            "timingFinding": "期栏已说中途耗力，不能给半途添具体任务，或当成获悉成绩。",
+            "earlyInputTiming": [
+              "drain",
+              "use_mutual",
+              "按步骤给分，要写的行数多出一截",
+              "按步骤写满不跳步，多余推演留在草稿上。",
+              "旺艮用互受休离生，按辰、戌、丑、未日。"
+            ],
+            "priorTimingTriage": null,
+            "retain": "四土离休、震囚初助薄，中坎死阻轻、旺艮受离生而耗重；末兑相，休离制之较费。",
+            "earlyInputStory": "一步一行，都要写出来",
+            "earlyInputQuote": "能过，功夫全花在手上：这一卷明说按步骤给分，跳一步扣一步，前前后后要写的行数比平时多出一截，笔一直停不下来。整卷几乎找不到绊脚的题，最后两道要用点力，拿得下来。",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "中间由你出力，最后所遇又确实能够由你应付，这场考试能过，两处所需得分别照它所在看。"
+              },
+              {
+                "paragraph": 2,
+                "text": "卦中据最后的关系许成，合的是所求在归处能够理得妥，至于一路费不费力，应算上这段旺土的所耗。"
+              }
+            ],
+            "revision": "起笔“两处所需得分别照它所在看”让人辨不出两处何指。二段和四段都回述火生旺土、火克相金。日期只参前者，不能写成规定写多少步骤。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "21/2/亥",
+            "originalArticleSha256": "d7a00107a54b0b4464261d04682d8a9f91b79e9589bbf2e1a02350befe7424a3",
+            "originalTitle": "最需要扶助的时候，开头确有力量可以借",
+            "originalShort": "自己少力的时候能得到实助，这场考试仍能过。前面先有一份力量帮你，中间遇上有分量的制约，还是要受一段。末后所遇较轻，尚在你能亲自应对的范围，最初所得能够用到这里，所以到结果仍可做成。",
+            "originalOpening": "自己在最弱的时候还有凭借，这场考试能过，开头实际有力量来扶，到了末后所任也较轻。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/winter-water",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。亥子月体离火死，坎水旺，得兑生、受艮制两相抵，中段最重；震木相，生体有力，《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行）；兑金为休金，收尾虽仍由体火去制，所制较秋月为轻，弱体与旺克的权重另记。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "冬水有力，克弱火在中间",
+                "亥、子日参中途所受的限制。",
+                "旺坎体互克死离，参亥、子日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月21、22号前后，冬水有力，克弱火在中间，属凶应。亥、子日参中途所受的限制。",
+            "dayBranches": [
+              "亥",
+              "子"
+            ],
+            "timingToPreserve": "从体互上坎取亥子日，参半途中较容易遇到阻力的时段。",
+            "timingFinding": "期栏已说中途的压力／制约，不能据此想象真有难题卡住，或改成获知结果。",
+            "earlyInputTiming": [
+              "control",
+              "body_mutual",
+              "中间那道大题光凭临场推不开",
+              "卡住时回头翻前面写出的结论，找能用的那条。",
+              "旺坎体互克死离，参亥、子日。"
+            ],
+            "priorTimingTriage": null,
+            "retain": "冬离死、震相，有初生而衰稍解。中坎旺，虽有艮囚来制亦见兑休来生，仍依旺论，阻重；离生囚艮。尾离制休兑，目标较秋轻，弱体实承有疑而保最终成断。",
+            "earlyInputStory": "拿前面的结论去啃中间那题",
+            "earlyInputQuote": "能通过，难只难在中间那道条件最多的大题。它规定严、绕得深，光凭临场去想推不开；好在前面一道小题的结论正好用得进去，先把它搬过来，再一步步往下推。这一关过了，收尾平和。",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "若单看自己，会觉得能够动用的本领有限。"
+              },
+              {
+                "paragraph": 4,
+                "text": "自己之弱没有因为卦变就忽然消失，真正可以取的是所任较轻，而最初也有震木从旁生扶。"
+              }
+            ],
+            "revision": "“若单看自己，会觉得”代入考生心态；“震木从旁生扶”宜说开头下震直接生上离，另与中坎受金生、土制的旁关系分清。冬兑休只是比秋金轻，不能保证死火轻松办妥。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "21/2/子",
+            "originalArticleSha256": "0d26045306d93c432c792441bd77e873a4ec86c5522a3fc04a27f24afc5371d5",
+            "originalTitle": "压力最重处在中间，到了结果还有可用之力",
+            "originalShort": "开头有一份实在的支持，这场考试能过，中间受制的分量依然要算。自己起初本就弱，经过遇上的压力不轻。到收尾，所遇已退气，还可由自己出力办理，原来得的一份支持到这里就有地方用上，结果仍能落定。",
+            "originalOpening": "中途所受的压力有分量，这场仍能过，一边有先前所得的扶助，一边是末后所任的分量已经轻了。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/winter-water",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。亥子月体离火死，坎水旺，得兑生、受艮制两相抵，中段最重；震木相，生体有力，《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行）；兑金为休金，收尾虽仍由体火去制，所制较秋月为轻，弱体与旺克的权重另记。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "control",
+                "body_mutual",
+                "坎克离较重，所应在经过",
+                "取亥、子日参中段的压力。",
+                "旺坎体互克死离，参亥、子日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月21、22号前后，坎克离较重，所应在经过，属凶应。取亥、子日参中段的压力。",
+            "dayBranches": [
+              "亥",
+              "子"
+            ],
+            "timingToPreserve": "从体互上坎取亥子日，参半途中较容易遇到阻力的时段。",
+            "timingFinding": "期栏已说中途的压力／制约，不能据此想象真有难题卡住，或改成获知结果。",
+            "earlyInputTiming": [
+              "control",
+              "body_mutual",
+              "中间那道大题光凭临场推不开",
+              "卡住时回头翻前面写出的结论，找能用的那条。",
+              "旺坎体互克死离，参亥、子日。"
+            ],
+            "priorTimingTriage": null,
+            "retain": "冬离死、震相，有初生而衰稍解。中坎旺，虽有艮囚来制亦见兑休来生，仍依旺论，阻重；离生囚艮。尾离制休兑，目标较秋轻，弱体实承有疑而保最终成断。",
+            "earlyInputStory": "拿前面的结论去啃中间那题",
+            "earlyInputQuote": "能通过，难只难在中间那道条件最多的大题。它规定严、绕得深，光凭临场去想推不开；好在前面一道小题的结论正好用得进去，先把它搬过来，再一步步往下推。这一关过了，收尾平和。",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "子月最有分量的制约则在中间，须照这个时节的轻重来取。"
+              },
+              {
+                "paragraph": 4,
+                "text": "问一场考试能否通过，要把扶你的木和能掌握的归处都算进去，不能只凭途中的力不从心便说不成。"
+              }
+            ],
+            "revision": "第一段头两句重复“中间的压力有分量”，末段再把旺水说成考生本人“力不从心”。开头相震实生，与中段旺坎重克可同时成立；亥子日专参中阻。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "21/2/丑",
+            "originalArticleSha256": "39868996549cf954fa583901d77f02c2cf557344f104c1b7e7ea30c86e3e0729",
+            "originalTitle": "事情走到最后，仍留着你能用力的地方",
+            "originalShort": "最初能得的支持少，中间又要自己多出一份力，这场考试仍能过。能够直接压过来的力量已弱，途中最重的反是你要承担的那一份。到末后还在自己能够掌握的一边，虽费了力，真正看结果时还有余地做成。",
+            "originalOpening": "须自己往外出力的一段较重，这场考试还是能过，到了末处的所遇依旧还有掌握得住的地方。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/21/2/seasonal-earth",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "判断：本用震木生体离火，体互坎水克体，用互艮土受体所生，变用兑金受体所克。间接作用依本库一层规则，坎得兑生又受艮制，彼此抵消，坎水保留月令所定旺衰。《求名占》「体克用，名可成，但成迟」（553 行），《体用互变之诀》「变为事占之终应」（796 行），定为能过。辰戌丑未月坎水死，中段阻轻；震木囚，生力薄；体离火休；用互艮土旺，泄体较重，所费主要在中段；兑金相，体制之费力而可制。六二「噬肤灭鼻，无咎」。王孔取所刑中当，又以乘刚释处置之深，终以得其理为无咎。朱熹释所治甚易而仍有伤。无咎有断辞，所免须按爻义理解，依据前中末的取舍定考试结果。",
+            "originalTiming": [
+              [
+                "drain",
+                "use_mutual",
+                "旺艮在中段受自身所生，所费较明显",
+                "辰、戌、丑、未日取中间耗力之应。",
+                "旺艮用互受休离生，按辰、戌、丑、未日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，旺艮在中段受自身所生，所费较明显，属耗应。辰、戌、丑、未日取中间耗力之应。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "从用互下艮取四土日，参半途中较费力的时段。",
+            "timingFinding": "期栏已说中途耗力，不能给半途添具体任务，或当成获悉成绩。",
+            "earlyInputTiming": [
+              "drain",
+              "use_mutual",
+              "按步骤给分，要写的行数多出一截",
+              "按步骤写满不跳步，多余推演留在草稿上。",
+              "旺艮用互受休离生，按辰、戌、丑、未日。"
+            ],
+            "priorTimingTriage": null,
+            "retain": "四土离休、震囚初助薄，中坎死阻轻、旺艮受离生而耗重；末兑相，休离制之较费。",
+            "earlyInputStory": "一步一行，都要写出来",
+            "earlyInputQuote": "能过，功夫全花在手上：这一卷明说按步骤给分，跳一步扣一步，前前后后要写的行数比平时多出一截，笔一直停不下来。整卷几乎找不到绊脚的题，最后两道要用点力，拿得下来。",
+            "quotedProblems": [
+              {
+                "paragraph": 2,
+                "text": "途中也有一处坎水，照性情它本要克火。"
+              },
+              {
+                "paragraph": 2,
+                "text": "不论担子轻重，都得先问轻重落在哪一边。"
+              }
+            ],
+            "revision": "“照性情”指代含混，“担子轻重……轻重落在哪一边”读起来绕口。艮制坎与离生艮分别说明阻轻耗重；四土日专参旺艮的中耗。",
+            "existingSignedReview": false
+          }
+        ],
+        "existingCoverage": {
+          "signedWholeArticlesInHexagram": 0,
+          "priorSignedArticlesInThisLine": 0,
+          "publishedSecondReviewPresent": false,
+          "authorReadbackCount": 72,
+          "authorIndependentReviewStatus": "pending",
+          "matchingEarlierDateChecks": 4,
+          "wholeArticlesReadNow": 12,
+          "newlySigned": 0
+        },
+        "evidence": {
+          "fiveSeasonInput": "sources/editorial/exam/hex-021.json",
+          "formal": "sources/editorial/exam/review-v2/hex-021.json",
+          "publishedAuthorAudit": "sources/editorial/exam/reviews-monthly/hex-021.json",
+          "absentPublishedSecondReview": "sources/editorial/exam/second-reviews-monthly/hex-021.json",
+          "publicPage": "docs/exam/monthly-preview/hex-021.md",
+          "previousTimingTriage": "exam-name-support-independent-triage.json"
+        },
+        "fiveSeasons": [
+          {
+            "key": "career.exams.exam/21/2/spring-wood",
+            "old": "favourable",
+            "current": "favourable",
+            "reason": "体旺克衰：体相有力，克体之坎休（无气），变用体克用，生体之震旺，取吉，定稿为成。与早先结论一致。",
+            "originalTimingReview": {
+              "changed": false,
+              "reason": "原取本用生体之结果日，判成可用，保留。"
+            },
+            "final": {
+              "from": "favourable",
+              "to": "favourable",
+              "rules": [
+                "R2↑ 吉 → 成",
+                "第十三节第 3 步：爻辞无凶辞，不翻",
+                "V2.2：坎休为无气"
+              ],
+              "note": "结论未变；计算说明按「体有力（旺相）」改写引文，坎休写作无气。"
+            },
+            "retain": "春离相、震旺，初助实。中坎休、艮死，水克与离生土之耗皆轻；末兑囚，火有力制金。"
+          },
+          {
+            "key": "career.exams.exam/21/2/summer-fire",
+            "old": "favourable",
+            "current": "favourable",
+            "reason": "体旺克衰：体旺，克体之坎囚，变用体克用，生体之震休（无气，助轻）；夏令震休虽无气，变用兑死而体克之，《求名占》「体克用，名可成」，定稿为成。与早先结论一致。",
+            "originalTimingReview": {
+              "changed": false,
+              "reason": "原取本用生体之结果日，判成可用，保留。"
+            },
+            "final": {
+              "from": "favourable",
+              "to": "favourable",
+              "rules": [
+                "R2↑ 吉 → 成",
+                "第十三节第 3 步：爻辞无凶辞，不翻",
+                "V2.2：震休为无气"
+              ],
+              "note": "结论未变；简断末句改去全问项重复说法，计算说明写明震休为无气。"
+            },
+            "retain": "夏离旺、震休，初助轻。中坎囚克轻、艮相受离生而耗明显；末兑死，旺火易制。"
+          },
+          {
+            "key": "career.exams.exam/21/2/autumn-metal",
+            "old": "difficult",
+            "current": "favourable",
+            "reason": "定稿二分：有生有克（本用震生体，体互坎克体），变用兑为体克用，非末后之克，按第十三节拆为成（《求名占》「体克用，名可成，但成迟」，553 行）。坎相得兑生、受艮克，相抵按原五态，中段之阻实；体囚而兑旺，收尾吃力而迟。六二无凶辞，不翻。",
+            "originalTimingReview": {
+              "changed": false,
+              "reason": "原取体互克体之过程事件（中段依据不够），判成之篇可保留过程凶应，写成中途要过的坎，未改。"
+            },
+            "final": {
+              "from": "conditional",
+              "to": "favourable",
+              "rules": [
+                "第十三节第 2 步：R2 变用体克用 → 成",
+                "第十三节第 3 步：爻辞无凶辞，不翻"
+              ],
+              "note": "定为成；正文整篇按成重写口气。"
+            },
+            "retain": "秋离囚、震死，初助薄。中坎相，既得兑生又受艮制仍按相，中阻实；艮休，离亦向土付出。末兑旺，由囚火去制，成较迟。"
+          },
+          {
+            "key": "career.exams.exam/21/2/winter-water",
+            "old": "difficult",
+            "current": "favourable",
+            "reason": "定稿二分：有生有克；体死、体互坎旺克，但本用震相生体，衰稍解（688 行），不入「克体之卦气旺，而体卦气衰」之条；变用兑为体克用，按第十三节拆为成（553 行）。六二无凶辞，不翻。",
+            "originalTimingReview": {
+              "changed": false,
+              "reason": "原取体互克体之过程事件，判成之篇可保留，写成中途要过的坎，未改。"
+            },
+            "final": {
+              "from": "conditional",
+              "to": "favourable",
+              "rules": [
+                "第十三节第 2 步：R2 变用体克用 → 成",
+                "第十三节第 3 步：爻辞无凶辞，不翻"
+              ],
+              "note": "定为成；正文整篇按成重写口气。"
+            },
+            "retain": "冬离死、震相，有初生而衰稍解。中坎旺，虽有艮囚来制亦见兑休来生，仍依旺论，阻重；离生囚艮。尾离制休兑，目标较秋轻，弱体实承有疑而保最终成断。"
+          },
+          {
+            "key": "career.exams.exam/21/2/seasonal-earth",
+            "old": "difficult",
+            "current": "favourable",
+            "reason": "定稿二分：有生有克，体休，克体之坎死，阻轻；变用兑为体克用，按第十三节拆为成（553 行）。用互艮旺泄重，过程耗时。六二无凶辞，不翻。",
+            "originalTimingReview": {
+              "changed": false,
+              "reason": "原取用互泄体之过程事件（中段写足理由耗时），判成之篇可保留，未改。"
+            },
+            "final": {
+              "from": "conditional",
+              "to": "favourable",
+              "rules": [
+                "第十三节第 2 步：R2 变用体克用 → 成",
+                "第十三节第 3 步：爻辞无凶辞，不翻"
+              ],
+              "note": "定为成；正文整篇按成重写口气。"
+            },
+            "retain": "四土离休、震囚初助薄，中坎死阻轻、旺艮受离生而耗重；末兑相，休离制之较费。"
+          }
+        ],
+        "openInterpretation": {
+          "id": "hex-021-line-2",
+          "status": "open-interpretation",
+          "keys": [
+            "21/2/寅",
+            "21/2/卯",
+            "21/2/辰",
+            "21/2/巳",
+            "21/2/午",
+            "21/2/未",
+            "21/2/申",
+            "21/2/酉",
+            "21/2/戌",
+            "21/2/亥",
+            "21/2/子",
+            "21/2/丑"
+          ],
+          "finding": "秋月震木死、离囚，末兑旺而仍取体克用成迟。冬月离死、旺坎克，依木相仍有生扶保留条件盘，末兑休只说所任较轻。两季收尾能否制得住的权重仍有解释余地。巳午取休震应期只依关系取，不以应期反推生扶有力。"
+        },
+        "chartReading": "原上离静而为体。初本用下震木直接生离；二至四取下艮为用互，受原离生，耗出于离；三至五取上坎为体互，坎克原离，互卦水山蹇。六二动下震变下兑，上离克末下兑金，成火泽睽。中上坎另外受到末下兑金之生和互下艮土之克，各计一层，照原水气判，不叠算。中艮不是来克火，末兑亦不克火。",
+        "classicalNotes": [
+          {
+            "source": "sources/original/yijing64.txt:875、877",
+            "reading": "六二“噬肤，灭鼻，无咎”，小象“噬肤，灭鼻，乘刚也”。灭鼻是爻象，不能拿来预告考场伤害或失分。"
+          },
+          {
+            "source": "sources/reference/zhouyi-zhengyi-hans/03噬嗑.txt:40–43",
+            "reading": "王弼训噬为啮、指刑克，六二处中得位而所刑者当，乘刚而刑、未尽顺道而过分；虽深，所刑得其所疾，故无咎。孔疏以柔脆喻服罪受刑者，灭鼻说用刑太深，无咎由其刑中理；小象疏取乘刚所以深。"
+          },
+          {
+            "source": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt:204、206",
+            "reading": "程颐说中正易服人，如噬肌肤易入；但乘初刚，所刑者刚强，须深严才合宜。王注强调噬过其分，程传强调对刚强者深严得宜，不能笼统合署。"
+          },
+          {
+            "source": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt:174",
+            "reading": "朱从祭祀肤鼎之柔脆而易合说起。六二中正，所治甚易，以柔乘刚仍不免伤，占者虽伤而终无咎；不据此断考生必有损失。"
+          }
+        ],
+        "timingAudit": "春夏四个名成候全取初震寅卯。原输入春“成绩出来，这一科标着合格”、夏“合格名单公布，号码在上面”，正式review-v2两候均标本用生体之结果日。现刊四条能辨大致是得成，但没说何时知道自己合格，皆为事件未说清。秋冬四条亥子中阻、四土四条四土日中耗，角色明确。公开本月数字是页面展示实例。",
+        "currentRuleBoundary": "原五候最终全过，秋冬四土在早判为难。刊本保留正式规则与解释疑点：秋火囚制旺兑、冬火死而受旺坎克，先受相震实生。秋冬末制的权重仍有解释余地，不能说考试全由考生实际能力掌握；最终不是附条件或改回不过。夏初震休也取木日，因其生体而非旺。",
+        "crossRead": "十二篇均四段，11篇把经注放第三段（卯置第四），反复按王孔讲得当、乘刚深入、朱熹仍有伤的顺序，再套“经过程中耗、归处仍由你掌握”。题目、简断、正文多次重复“自己有本领、办得成”，有的把旺衰落实为已知能力，巳写受人压制、申简断写已经历过。现刊未核见具体试题故事；早期五候题干、翻前题及分步给分等另列原句。"
+      }
     }
   ]
 }
