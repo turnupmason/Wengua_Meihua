@@ -40,12 +40,14 @@ for (let h = 1; h <= 64; h++) {
   const gen = of('use_generates_body'), eq = of('equal'), over = of('body_controls_use'), ctl = of('use_controls_body'), leak = of('body_generates_use');
   if ((GOOD[item] || []).includes(a.outcome)) {
    let need = null;
-   if (gen.length) need = {roles: gen, kinds: /^(name-support|support)$/, why: '生体之卦'};
+   // 求名（面试、晋升）照《求名占》553 行分两种：有克体之卦，名成之日取生体之卦气；「若无克体之卦……止看卦体时序之类，以定日期」，取体卦。
+   if (FAME.has(item)) need = !ctl.length ? {roles: ['body'], kinds: /^name-body$/, why: '体卦（求名 553 行：无克体之卦，止看卦体时序）'} : gen.length ? {roles: gen, kinds: /^name-support$/, why: '生体之卦（求名 553 行：欲知名成之日，生体之卦气详之）'} : null;
+   else if (gen.length) need = {roles: gen, kinds: /^(name-support|support)$/, why: '生体之卦'};
    else if (eq.length) need = {roles: [...eq, 'body'], kinds: /^(equal|name-body)$/, why: '比和之卦'};
    else if (item === 'wealth-fortune' && over.length) need = {roles: over, kinds: /^name-overcome$/, why: '体克用之卦（求财 557 行）'};
-   else if (FAME.has(item) && !ctl.length) need = {roles: ['body'], kinds: /^name-body$/, why: '体卦（求名 553 行，无克体之卦）'};
+   if (FAME.has(item) && !ctl.length && t.some(s => s[0] === 'name-support')) add('无克体之卦，名成之日看体卦，生体之卦只作得助（support），不标 name-support（553 行）');
    if (need && !t.some(s => need.kinds.test(s[0]) && need.roles.includes(s[1]))) add(`判好但没有成事吉期（应取${need.why}：${need.roles.join('、')}）`);
-   if (!need && t.some(s => GOODK.test(s[0]))) add('判好、原书此盘不给成事之日，却写了吉期');
+   if (!need && !FAME.has(item) && t.some(s => GOODK.test(s[0]))) add('判好、原书此盘不给成事之日，却写了吉期');
   } else {
    if (ctl.length && !t.some(s => s[0] === 'control' && ctl.includes(s[1]))) add(`判不好但没有克体之卦的凶期（${ctl.join('、')}）`);
    if (!ctl.length && item === 'wealth-fortune' && leak.length && !t.some(s => s[0] === 'drain' && leak.includes(s[1]))) add(`求财判不好但没有破财之日（${leak.join('、')}）`);

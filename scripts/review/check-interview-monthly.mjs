@@ -70,7 +70,11 @@ export async function auditMonthly({ids,draft=false,docs=false}={}) {
      report.judgmentCorrections.push({key,old:c.old,new:c.new,reason:c.reason,sourceEvidence:c.sourceEvidence,interpretationApproval:'not-implied-by-structural-check'});
     }
    } else if(a.judgmentCorrection)err(key,'judgment-correction','Correction record present but judgment is unchanged');
-   if(!dc&&timingSignature(a.timing)!==timingSignature(old[10]))err(key,'baseline-timing','Changed timing kind, role, method, count or presence');
+   // 应期第二版（2026-12-04）：逐月长稿可补取期，须带 timingUpgrade（原第 10 栏全文与理由），新结构由 timing-v2.mjs 按原书条文核对；五气稿不动。
+   const tu=a.timingUpgrade;
+   if(tu&&(JSON.stringify(tu.old)!==JSON.stringify(old[10])||typeof tu.reason!=='string'||han(tu.reason)<12))err(key,'timing-upgrade','Upgrade must bind the exact column-10 timing and give a reason');
+   if(tu&&JSON.stringify(a.timing)===JSON.stringify(old[10]))err(key,'timing-upgrade','Upgrade record present but timing unchanged');
+   if(!dc&&!tu&&timingSignature(a.timing)!==timingSignature(old[10]))err(key,'baseline-timing','Changed timing kind, role, method, count or presence');
    if(typeof a.title!=='string'||!a.title.trim()||typeof a.short!=='string'||!Array.isArray(a.paragraphs)||a.paragraphs.some(p=>typeof p!=='string'||!p.trim())){err(key,'copy-shape','Missing title, short or nonempty paragraphs');continue;}
    const body=a.paragraphs.join('\n\n'),bLen=han(body),sLen=han(a.short);
    detail.bodyHanRange=[Math.min(detail.bodyHanRange[0],bLen),Math.max(detail.bodyHanRange[1],bLen)];
@@ -78,13 +82,15 @@ export async function auditMonthly({ids,draft=false,docs=false}={}) {
    report.shortHanRange=[Math.min(report.shortHanRange[0],sLen),Math.max(report.shortHanRange[1],sLen)];
    if(bLen<400||bLen>700)err(key,'body-length',`${bLen} Han; expected full long-form copy around 450–650`);
    else if(bLen<450||bLen>650)warn(key,'flexible-body-length',bLen);
-   if(sLen<60||sLen>120)err(key,'short-length',sLen);
+   // 简断第四版（两行：结论、建议）字数与术语由 short-v4.mjs 查；旧版一段仍按 60–120 汉字。
+   const v4=a.short.includes('\n');
+   if(!v4&&(sLen<60||sLen>120))err(key,'short-length',sLen);
    if(a.paragraphs.length<3)err(key,'body-paragraphs','Too few independent paragraphs');
    const first=a.paragraphs[0].split(/[。！？]/u)[0];
    const negative=/不能通过|过不了|无法通过|不会通过|不能过关/u.test(first);
    const positive=/(?:能|能够|可以)通过|能过关|能够过关|本轮能过|这一轮能过|这轮能过/u.test(first.replace(/不能通过|无法通过|不会通过|不能过关/gu,''));
    if(a.outcome==='difficult'?!negative:!positive||negative)err(key,'opening-verdict',first);
-   const shortFirst=a.short.split(/[。！？]/u)[0];
+   const shortFirst=v4?a.short.split('\n')[0]:a.short.split(/[。！？]/u)[0];
    if(a.outcome==='difficult'&&!/不能通过|过不了|无法通过|不会通过|不能过关/u.test(shortFirst))err(key,'short-verdict',shortFirst);
    if(a.outcome==='favourable'&&!/(?:能|能够|可以)通过|能过关|能够过关|本轮能过|这一轮能过|这轮能过/u.test(shortFirst))err(key,'short-verdict',shortFirst);
    if(/\{\{|\bTODO\b|\[待(?:补|写)\]/u.test(body+a.short))err(key,'placeholder','Unfinished prose');
@@ -111,7 +117,7 @@ export async function auditMonthly({ids,draft=false,docs=false}={}) {
      if(JSON.stringify(timing.dateMatches.map(m=>m.displayedDates))!==JSON.stringify(later.dateMatches.map(m=>m.displayedDates)))err(key,'history-date','Viewing date rolled saved candidate dates');
     }
    }catch(e){err(key,'timing',e.message);}
-   if(doc)for(const [label,value] of [['title',a.title],['short',a.short],...a.paragraphs.map((p,i)=>['paragraph '+(i+1),p])])if(!doc.includes(value))err(key,'reading-document',`${label} missing from Markdown`);
+   if(doc)for(const [label,value] of [['title',a.title],...a.short.split('\n').map((s,i)=>['short '+(i+1),s]),...a.paragraphs.map((p,i)=>['paragraph '+(i+1),p])])if(!doc.includes(value))err(key,'reading-document',`${label} missing from Markdown`);
   }
   if(!draft)for(let line=1;line<=6;line++)for(const month of MONTHS)if(!keys.has(`${line}/${month}`))err(`${id}/${line}/${month}`,'month-key','Missing');
   report.hexagrams.push(detail);

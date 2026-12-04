@@ -81,6 +81,25 @@ export function oldFor(bundle,a) {return bundle.base.find(d=>d[0]===a.movingLine
 export function rowFor(bundle,a) {return bundle.data.rows.find(r=>r.movingLine===a.movingLine&&r.monthOrder===QI[a.monthBranch]&&r.baseProse!==false);}
 export function timingSignature(timing) {return typeof timing==='string'?'not-derived':JSON.stringify(timing.map(s=>[s[0],s[1],s[5]||'element-qi']));}
 
+// 简断第四版（用户 2026-12-04 定）：short 存「结论\n建议」两行；第三行「留意」由应期取一条拼成，不写进稿子。
+// 判好取成事吉期，判不好取克体之卦的凶期；几处并存时按展示约定取：吉期本用＞两互＞变用（《占卦诀》792 行即成、渐成、稍迟），
+// 凶期变用＞本用＞两互（《体用互变之诀》「变为事占之终应」）。原书不给日子的盘照实说明，不编日子。
+const LINE3_GOOD=['use','use_mutual','body_mutual','changed_use','body'],LINE3_BAD=['changed_use','use','use_mutual','body_mutual'];
+export function shortLine3(timing,favourable) {
+ const pick=(kinds,order)=>{let best=-1;timing.slots.forEach((s,i)=>{if(!kinds.test(s.kind)||!timing.dateMatches[i]?.displayedDates.length)return;if(best<0||order.indexOf(s.role)<order.indexOf(timing.slots[best].role))best=i;});return best;};
+ // 判好先取名成一类（name-*，原书所说成事之日），没有才退到得助、比和一类。
+ const res=pick(/^(name-support|name-body|name-overcome)$/,LINE3_GOOD);
+ const i=favourable?(res>=0?res:pick(/^(support|equal)$/,LINE3_GOOD)):pick(/^control$/,LINE3_BAD)>=0?pick(/^control$/,LINE3_BAD):pick(/^drain$/,LINE3_BAD);
+ // 原书不给日子的盘（判不好而无克体之卦等），照实说，不编日子。
+ const none=favourable?'这一轮出结果的日子，此盘不给具体指向。':'这一轮的难处不落在哪一天，没有特别要留意的日子。';
+ if(i<0)return none;
+ const when=(timing.paragraphs[i].match(/^可留意(.+?)前后/)||[])[1];
+ return when?`${when}前后：${timing.slots[i].event}。`:none;
+}
+export function shortBlock(a,timing) {
+ const [c,adv]=a.short.split('\n');
+ return ['**简断**',`结论：${c}  \n建议：${adv}  \n留意：${shortLine3(timing,a.outcome==='favourable')}`];
+}
 export function renderHex(ctx,bundle) {
  const id=bundle.source.primaryId,name=ctx.library.getHexagram(id).name,s=stem(id);
  const out=[`# ${id} · ${name}：六动爻与十二月令`,
@@ -98,7 +117,8 @@ export function renderHex(ctx,bundle) {
   if(xiaoguoFourth&&![inheritedLine,collatedLine].includes(r.selectedMovingLine.text))
    throw new Error('Unexpected wording for hex-62-line-4; recheck the punctuation witness');
   const displayedLine=xiaoguoFourth?collatedLine:r.selectedMovingLine.text;
-  out.push(`## ${r.selectedMovingLine.label}动 · ${a.monthBranch}月`,a.title,Object.values(r.stages).map(s=>s.name).join(' → '),...a.paragraphs,
+  const v4=a.short.includes('\n');
+  out.push(`## ${r.selectedMovingLine.label}动 · ${a.monthBranch}月`,a.title,Object.values(r.stages).map(s=>s.name).join(' → '),...(v4?shortBlock(a,timing):[]),...a.paragraphs,
    '### 应期参考',...(timing.slots.length?['以下为传统推算的参考窗口。']:[]),...timing.paragraphs,
    '<details>\n<summary>卦理与出处</summary>',
    `判断：本轮面试${a.outcome==='favourable'?'能通过':'不能通过'}。`+r.edges.map(e=>{const n=r.nodes.find(n=>n.role===e.targetRole);return LABELS[n.role]+n.trigram+n.element+REL_LABELS[e.type];}).join('；')+'。',
@@ -113,7 +133,8 @@ export function renderHex(ctx,bundle) {
    '条文对照：以下保留相关判读原文，供核对条件；并非每条都适用于本盘。具体采用、反证与尚待复核的权重，见上方专业说明及本卦核读记录。',
    [...(a.decisionCorrection?.quotes||[]),...row.decision.sourceEvidence].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
    `稿件键：\`${QUESTION_ID}/${id}/${a.movingLine}/${a.monthBranch}/${a.outcome}\`。作者源：[${s}.json](../../../${SOURCE_DIR}/${s}.json)。`,
-   '</details>','<details>\n<summary>简断摘要</summary>',a.short,'</details>');
+   ...(a.timingUpgrade?['取期订正：'+a.timingUpgrade.reason+' 原第 10 栏取期保存在作者源的 timingUpgrade.old 中；五气稿未改。']:[]),
+   '</details>',...(v4?[]:['<details>\n<summary>简断摘要</summary>',a.short,'</details>']));
  }
  return out.join('\n\n')+'\n';
 }
