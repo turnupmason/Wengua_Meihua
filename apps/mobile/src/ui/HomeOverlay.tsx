@@ -214,6 +214,7 @@ function AskDrawer({ t, domain, lang, form, onPick, onClose, start = null }: { t
     } else onPick(q, {});
   };
   const openSubtype = (s: CatalogSubtype) => {
+    if (subtypeReadiness(s) === 'pending') return;
     const qs = enabledQuestions(s);
     // An entry is its own question: chosen at once. (A safety note shows with what it opens.)
     if (qs.length === 1) choose(qs[0]);
@@ -251,7 +252,7 @@ function AskDrawer({ t, domain, lang, form, onPick, onClose, start = null }: { t
               {domain.subtypes.map((s) => {
                 const on = current?.subtype_id === s.subtype_id;
                 return (
-                  <button type="button" key={s.subtype_id} data-tour={s.subtype_id} className={on ? 'is-on' : ''} aria-current={on ? 'true' : undefined} onClick={() => openSubtype(s)}>
+                  <button type="button" key={s.subtype_id} data-tour={s.subtype_id} className={on ? 'is-on' : ''} aria-current={on ? 'true' : undefined} disabled={subtypeReadiness(s) === 'pending'} onClick={() => openSubtype(s)}>
                     <span>{s.label[lang]}</span>
                     {tag(subtypeReadiness(s))}
                   </button>
@@ -270,7 +271,7 @@ function AskDrawer({ t, domain, lang, form, onPick, onClose, start = null }: { t
                 {enabledQuestions(subtype).map((q) => {
                   const on = form.questionId === q.question_id;
                   return (
-                    <button type="button" key={q.question_id} className={on ? 'is-on' : ''} aria-current={on ? 'true' : undefined} onClick={() => choose(q)}>
+                    <button type="button" key={q.question_id} className={on ? 'is-on' : ''} aria-current={on ? 'true' : undefined} disabled={readinessOf(q) === 'pending'} onClick={() => choose(q)}>
                       <span>{q.question_text[lang]}</span>
                       {tag(readinessOf(q))}
                     </button>
@@ -486,6 +487,8 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
   const tray = useRef<HTMLFormElement>(null);
   /** 立问: an entry with one question and nothing to pick is chosen at once; otherwise its drawer opens there. */
   const pickSubtype = (d: CatalogDomain, st: CatalogSubtype) => {
+    // 没上线的问项点不了。
+    if (subtypeReadiness(st) === 'pending') return;
     const qs = enabledQuestions(st);
     if (qs.length === 1 && !qs[0].conditions?.length) {
       setLastDomain(d.domain_id);
@@ -762,7 +765,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
                         const asks = enabledQuestions(st);
                         const full = asks.length > 1 ? asks.map((q) => q.question_text[lang]).join(lang === 'en' ? ' / ' : '　') : asks[0]?.content_id ? questionById(asks[0].content_id)?.question_text[lang] : null;
                         return (
-                          <button type="button" key={st.subtype_id} data-tour={st.subtype_id} className={`desk-entry is-${state} ${on ? 'is-on' : ''}`} aria-current={on ? 'true' : undefined} onClick={() => pickSubtype(deskDomain, st)}>
+                          <button type="button" key={st.subtype_id} data-tour={st.subtype_id} className={`desk-entry is-${state} ${on ? 'is-on' : ''}`} aria-current={on ? 'true' : undefined} disabled={state === 'pending'} onClick={() => pickSubtype(deskDomain, st)}>
                             <b>{st.label[lang]}</b>
                             {full && <span>{full}</span>}
                             <small>{on ? `✓ ${t.deskChosen}` : state === 'written' ? '' : state === 'pending' ? t.scriptPendingTag : state === 'reference' ? t.referenceTag : t.guidanceTag}</small>
@@ -828,7 +831,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
                                 const on = chosen?.subtype_id === st.subtype_id;
                                 const state = subtypeReadiness(st);
                                 return (
-                                  <button type="button" key={st.subtype_id} data-tour={st.subtype_id} className={on ? 'is-on' : ''} aria-current={on ? 'true' : undefined} onClick={() => pickSubtype(d, st)}>
+                                  <button type="button" key={st.subtype_id} data-tour={st.subtype_id} className={on ? 'is-on' : ''} aria-current={on ? 'true' : undefined} disabled={state === 'pending'} onClick={() => pickSubtype(d, st)}>
                                     <span>{st.label[lang]}</span>
                                     {state !== 'written' && <small className={`ready-tag is-${state}`}>{state === 'pending' ? t.scriptPendingTag : state === 'reference' ? t.referenceTag : t.guidanceTag}</small>}
                                     {on && <i aria-hidden="true">✓</i>}
@@ -876,7 +879,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
           <div className="common-asks" role="group" aria-label={t.commonAsks}>
             {COMMON_ASKS.map((c) => {
               const q = questionById(c.id);
-              if (!q) return null;
+              if (!q || readinessOf(q) === 'pending') return null;
               return (
                 <button type="button" key={c.id} onClick={() => q && pickAsk(q)}>
                   {c.words[lang]}

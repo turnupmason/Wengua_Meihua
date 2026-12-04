@@ -129,14 +129,12 @@ describe('QuestionCatalog = the formal product catalog', () => {
     const written = [
       [JOB, INTERVIEW], ['career.promotion-pay', 'career.promotion-pay.promotion'],
       ['career.job-change', 'career.job-change.decision'], ['career.workplace', 'career.job-stability.layoff'],
-      ['career.exams', 'career.exams.exam'], ['career.probation', 'career.job-stability.probation'],
       ['wealth.near-term.outlook', undefined], ['wealth.near-term.inflow', undefined],
       ['relationships.affection', 'relationships.new-partner.opportunity'],
       ['relationships.confession', 'relationships.confession.decision'],
       ['relationships.dating', 'relationships.developing.relationship'],
       ['relationships.reconciliation', 'relationships.reconciliation.reconcile'],
       ['relationships.married-life', 'relationships.married-life.continuation'],
-      ['search.lost-object', 'search.lost-object.recovery'],
       ['search.pets', 'search.pets.recovery'],
       ['search.missing-contact', 'search.missing-contact.contact'],
     ];
@@ -179,7 +177,10 @@ describe('click-only home', () => {
       expect(document.querySelectorAll('.fold-body')).toHaveLength(1);
     }
     fireEvent.click(within(list).getByRole('radio', { name: '事业工作' }));
-    expect(screen.queryByText(STRINGS.zh.scriptPendingTag)).toBeNull();
+    // 2026-12-04：只开放 monthly-preview 已写满的十二项；考试选拔、能否转正标「即将上线」，点不了。
+    expect(screen.getAllByText(STRINGS.zh.scriptPendingTag)).toHaveLength(2);
+    expect((screen.getByRole('button', { name: /考试选拔/ }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole('button', { name: /能否转正/ }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(within(list).getByRole('radio', { name: '健康疾病' }));
     expect(screen.getAllByText(STRINGS.zh.referenceTag)).toHaveLength(4);
   });
@@ -196,8 +197,11 @@ describe('click-only home', () => {
     expect(entryProblem(last)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /所问之事.*求职录用/ }));
     expect(screen.getByRole('button', { name: /求职录用/ }).getAttribute('aria-current')).toBe('true');
+    // 没上线的点了也不选（考试选拔）。
     fireEvent.click(screen.getByRole('button', { name: /考试选拔/ }));
-    expect(last.questionId).toBe('career.exams');
+    expect(last.questionId).toBe(JOB);
+    fireEvent.click(screen.getByRole('button', { name: /晋升加薪/ }));
+    expect(last.questionId).toBe('career.promotion-pay');
     expect(screen.getByRole('region', { name: STRINGS.zh.confirmTitle })).toBeTruthy();
     expect(keyboardFields()).toHaveLength(0);
   });
@@ -272,24 +276,23 @@ describe('click-only home', () => {
     expect(await judgmentFor(product, questionById('career.job-change')!, { ...WELL, questionId: 'career.job-change', primaryId: 64, movingLine: 6 })).toMatchObject({ state: 'ready' });
   });
 
-  it('reads the 考试选拔 断语 for every hexagram', async () => {
+  it('gives no 断语 for an entry not yet live (考试选拔: its old drafts stay unread)', async () => {
     const { product } = await testKnowledge();
-    // All 64 are written (2026-11-14).
-    for (const id of [1, 10, 19, 28, 37, 46, 55, 64]) {
+    for (const id of [1, 28, 64]) {
       const j = await judgmentFor(product, questionById('career.exams')!, { ...WELL, questionId: 'career.exams', primaryId: id, movingLine: 1 + (id % 6) });
-      expect(j).toMatchObject({ state: 'ready', contentQuestionId: 'career.exams.exam', primaryId: id });
-      expect((j as ProductJudgment).paragraphs).toHaveLength(4);
+      expect(j).toMatchObject({ state: 'missing', reason: 'pending-authoring' });
     }
   });
 
-  it('asks no fixed option for an entry (物品找回 is chosen at once)', () => {
+  it('asks no fixed option for an entry (宠物走失 is chosen at once; 物品找回 is not live yet)', () => {
     let last: EntryForm = EMPTY_FORM;
     render(<Home onChange={(f) => (last = f)} />);
     toAsk();
     fireEvent.click(screen.getByRole('radio', { name: '寻人失物' }));
-    fireEvent.click(screen.getByRole('button', { name: /物品找回/ }));
+    expect((screen.getByRole('button', { name: /物品找回/ }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: /宠物走失/ }));
     expect(screen.queryByRole('radiogroup', { name: '物品类型' })).toBeNull();
-    expect(last).toMatchObject({ questionId: 'search.lost-object', conditions: {}, domainId: 'domain-15' });
+    expect(last).toMatchObject({ questionId: 'search.pets', conditions: {} });
     expect(entryProblem(last)).toBeNull();
   });
 
@@ -651,16 +654,16 @@ describe('cast, reading and 问事录', () => {
 
   it('a cast made while its 断语 was being written is given it once written, for its own day', async () => {
     const knowledge = await testKnowledge();
-    const base = freezeCast(knowledge.library, castRequest(form({ questionId: 'career.exams' }), opts(new Date('2026-12-20T09:00:00+08:00'))));
+    const base = freezeCast(knowledge.library, castRequest(form({ questionId: 'career.promotion-pay' }), opts(new Date('2026-12-20T09:00:00+08:00'))));
     const waiting = withJudgment(base, { state: 'missing', season: null, reason: 'pending-authoring' }) as CastRecord;
     const store = memoryStore();
     const history = createHistory(store);
     history.save(waiting);
-    const written = await judgmentFor(knowledge.product, questionById('career.exams')!, judgmentInput(waiting)!);
+    const written = await judgmentFor(knowledge.product, questionById('career.promotion-pay')!, judgmentInput(waiting)!);
     expect(written).toMatchObject({ state: 'ready', castingDate: waiting.localWallClock!.slice(0, 10) });
     history.fill(fillJudgment(waiting, written) as CastRecord);
     const kept = history.get(waiting.castId)!;
-    expect(kept.judgment).toMatchObject({ state: 'ready', contentQuestionId: 'career.exams.exam' });
+    expect(kept.judgment).toMatchObject({ state: 'ready', contentQuestionId: 'career.promotion-pay.promotion' });
     expect({ ...kept, judgment: null, snapshot: null }).toEqual({ ...waiting, judgment: null, snapshot: null });
     // A record that already has its 断语 is never rewritten.
     expect(() => fillJudgment(kept, written)).toThrow();

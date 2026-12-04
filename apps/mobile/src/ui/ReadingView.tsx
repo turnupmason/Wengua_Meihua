@@ -21,7 +21,7 @@ import { HexagramSVG } from './HexagramSVG';
 import { topicById } from '../domain/topics';
 import { cautionsFor, practicalAdviceFor, questionById, subtypeById } from '../domain/questionCatalog';
 import { labelled, missingText } from './judgmentText';
-import { calculationGroups, windowBody, windowDates } from '../domain/judgment';
+import { calculationGroups, chronological, windowBody, windowDates } from '../domain/judgment';
 import { answerText, conclusionText, synthText, weatherText, type SynthStage } from './Verdict';
 import type { ReadingSnapshot } from '../domain/cast';
 import { DisplayGradeText, domainTitle } from './text';
@@ -394,7 +394,7 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
                 // 结局 reads its outcome first, like the parts before it.
                 const { plain, basis } = label ? plainFirst(text, { verdictFirst: /结局/.test(label) }) : { plain: text, basis: null };
                 return (
-                  <div key={para} className="script-part">
+                  <div key={para} className={`script-part ${label ? '' : 'is-plain'}`}>
                     {label && <h3 lang="zh">{label}</h3>}
                     <p lang="zh">{plain}</p>
                     {basis && (
@@ -415,7 +415,7 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
                   {j.timing.phaseNotes?.map((note) => <p key={note} className="timing-text" lang="zh">{note}</p>)}
                   {j.timing.windows.length > 0 && (
                     <ul className="timing-list">
-                      {j.timing.windows.map((w) => {
+                      {chronological(j.timing.windows).map((w) => {
                         // The dates once, on a line of their own (with 前后 when the text said so); the text from its condition on.
                         const body = w.dates.length ? windowBody(w.text) : { around: false, text: w.text };
                         const when = w.dates.length ? windowDates(w.dates, j.castingDate, lang) : null;

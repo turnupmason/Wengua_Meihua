@@ -65,8 +65,11 @@ export function createMonthlyDirectRepository({library, readJSON, questionId}) {
       if (stored?.slots?.length) {
         const viewDate = options.viewDate && options.viewDate >= options.castingDate ? options.viewDate : options.castingDate;
         const t = resolveWealthFortuneTiming({reading, specs: stored.slots, referenceDate: viewDate, castingDate: options.castingDate, mode: 'history'});
-        const windows = t.slots.map(s => ({event: s.event, valence: VALENCE[s.kind] ?? '吉', text: s.display, label: s.label,
-          displayedDates: s.dates.map(d => d.display), dates: s.dates.map(d => d.date), branches: s.branches, reason: s.reason}));
+        // 与其他问项一样：displayedDates 是公历日期（YYYY-MM-DD），text 只写这段时间要做的事，日期由 App 自己排
+        // （2026-12-04：原先放的是「本月6号」这样的显示字，App 按日期换算时整页出错）。只留算得出日子的窗口。
+        const windows = t.slots.filter(s => s.dates.length).map(s => ({event: s.event, valence: VALENCE[s.kind] ?? '吉', text: `${s.event}。`, label: s.label,
+          displayedDates: s.dates.map(d => d.date), dates: s.dates.map(d => d.date), branches: s.branches, reason: s.reason}))
+          .sort((a, b) => (a.dates[0] < b.dates[0] ? -1 : a.dates[0] > b.dates[0] ? 1 : 0)); // 按日子先后（2026-12-04 用户：应期乱七八糟）
         timingSection = {title: '应期参考', referenceNote: '传统推算的参考窗口，按起卦日换算；只作留意与安排的参考，不保证得财。', castingDate: reading.castingDate, windows};
         timingLines = t.slots.map(s => `${s.label}：取${s.branches.join('、')}日；${s.display}。${s.reason}`);
       } else if (typeof article.timing === 'string') {

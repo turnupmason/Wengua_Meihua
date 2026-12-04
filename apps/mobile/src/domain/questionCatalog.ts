@@ -13,6 +13,8 @@
  *   (health, 失联寻人), they are shown at once, with no cast and no prediction.
  * The catalog's own questions stay resolvable by id, for records cast before entries.
  */
+import { LIVE_QUESTIONS } from './live';
+export { LIVE_QUESTIONS };
 import raw from '../../../../data/product-categories.json';
 import labels from '../data/product-catalog.labels.json';
 
@@ -140,7 +142,7 @@ function toQuestion(q: ProductQuestion): CatalogQuestion {
     source_section_ids: q.sourceSections.map((s) => s.sectionId),
     practical_advice: [...q.practicalAdvice],
     paragraphs: [...(q.referenceParagraphs ?? q.guidanceParagraphs ?? [])],
-    authored: q.mode === 'narrative' && !!(q.manuscriptIndexPath || q.monthlySourcePath),
+    authored: q.mode === 'narrative' && !!(q.manuscriptIndexPath || q.monthlySourcePath) && LIVE_QUESTIONS.has(q.id),
     enabled: !q.archived,
     ...(conditions ? { conditions } : {}),
   };

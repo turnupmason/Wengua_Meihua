@@ -24,7 +24,7 @@ import type { SynthStage } from './Verdict';
 import type { Reading } from '../knowledge/knowledge';
 import type { Strings } from '../domain/i18n';
 import type { Lang } from '../domain/settings';
-import { calculationGroups, windowBody, windowDates } from '../domain/judgment';
+import { calculationGroups, chronological, windowBody, windowDates } from '../domain/judgment';
 import type { JudgmentView } from './DetailSheet';
 import { labelled } from './judgmentText';
 import { plainFirst } from './plainFirst';
@@ -186,7 +186,7 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
                     <p className="jian-kicker">{t.timingTitle}</p>
                     <p className="jian-note">{j.timing.referenceNote}</p>
                     <ul>
-                      {j.timing.windows.map((w) => {
+                      {chronological(j.timing.windows).map((w) => {
                         const body = w.dates.length ? windowBody(w.text) : { around: false, text: w.text };
                         const when = w.dates.length ? windowDates(w.dates, j.castingDate, lang) : null;
                         return (

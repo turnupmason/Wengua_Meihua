@@ -57,7 +57,7 @@ export function timingOf(r: Pick<CastRecord, 'castId' | 'judgment'>): TimingRef[
     const dates = [...new Set(w.dates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
     if (!dates.length) return [];
     return [{ castId: r.castId, index, event: w.event, valence: w.valence, text: w.text, dates, first: dates[0], last: dates[dates.length - 1] }];
-  });
+  }).sort((a, b) => (a.first < b.first ? -1 : a.first > b.first ? 1 : a.index - b.index));
 }
 
 /** When to remind about a window: its last day, in the evening, device time. */

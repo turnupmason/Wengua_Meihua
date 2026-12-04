@@ -8,7 +8,7 @@
 import type { CastRecord } from './cast';
 import type { JournalEntry } from './journal';
 import type { ProductJudgment } from './judgment';
-import { windowBody, windowDates } from './judgment';
+import { chronological, windowBody, windowDates } from './judgment';
 import { hexBits } from './hexBits';
 
 export interface ExportItem {
@@ -90,7 +90,7 @@ function partsOf(item: ExportItem, lang: Lang): { title: string; parts: Part[] }
       parts.push({
         head: s.timing,
         lines: [
-          ...j.timing.windows.map((w) => {
+          ...chronological(j.timing.windows).map((w) => {
             const dates = windowDates(w.dates, j.castingDate, lang);
             return `${dates ? `${dates}：` : ''}${windowBody(w.text).text}`;
           }),
@@ -173,8 +173,9 @@ const HTML_L = {
 
 /** 「开局：先难。」 → the lead word set apart, as the reading screen does. */
 function para(text: string): string {
-  const m = /^([^：:。，]{1,6})[：:](.+)$/su.exec(text);
-  return m ? `<p><b>${esc(m[1])}</b>${esc(m[2])}</p>` : `<p>${esc(text)}</p>`;
+  const m = /^(开局|过程|结局|总断|应期)[：:](.+)$/su.exec(text);
+  // 逐月稿是一段段的正文：段首空两格（2026-12-04 用户：另起一行要空格）。
+  return m ? `<p><b>${esc(m[1])}</b>${esc(m[2])}</p>` : `<p class="plain">${esc(text)}</p>`;
 }
 
 export interface HtmlOptions {
@@ -212,7 +213,7 @@ export function recordsHtml(items: readonly ExportItem[], lang: Lang, now = new 
       if (j.paragraphs?.length) blocks.push(`<div class="blk xiang"><div class="k">${esc(s.detail)}</div>${j.paragraphs.map(para).join('')}</div>`);
       else if (j.partial) blocks.push(`<div class="blk xiang"><div class="k">${esc(s.detail)}</div><p class="quiet">${esc(s.partial)}</p></div>`);
       if (j.timing?.windows?.length) {
-        const rows = j.timing.windows
+        const rows = chronological(j.timing.windows)
           .map((w) => {
             const dates = windowDates(w.dates, j.castingDate, lang);
             const tone = w.valence === '吉' ? 'good' : w.valence === '凶' ? 'bad' : 'other';
@@ -295,6 +296,7 @@ h2 { margin: 9pt 0 14pt; font: 600 17pt/1.4 'WenguaSerifHeading', 'WenguaSerif',
 .ying, .notes { break-inside: avoid; page-break-inside: avoid; }
 .xiang p:first-of-type { break-before: avoid; }
 .xiang p { margin: 0 0 6pt; text-indent: 0; }
+.xiang p.plain { margin: 0 0 8pt; text-indent: 2em; }
 .xiang p b { display: inline-block; margin-right: 6pt; padding: 0 5pt; border-radius: 2.5pt; background: #f1ead9; color: #6d5427; font: 600 8.5pt/1.7 -apple-system, 'PingFang SC', sans-serif; letter-spacing: 0.06em; vertical-align: 1pt; }
 .quiet { color: #8f8672; font-size: 9pt; }
 

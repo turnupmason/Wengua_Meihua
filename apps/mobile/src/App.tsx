@@ -932,7 +932,6 @@ export function App() {
           ritual={ritual}
           dispatch={dispatch}
           settings={settings}
-          onToggleSound={() => setSettings({ ...settings, sound: !settings.sound })}
           t={t}
           onExit={leaveTemple}
           onNewCast={leaveTemple}
@@ -987,7 +986,7 @@ export function App() {
                 onSignIn: onSignOut,
                 onSignOut,
                 // Purchases open: the membership card, with its plans.
-                ...(OPEN_BETA ? {} : { member: { line: memberLine, credits: membership.credits(), onOpen: () => setMemberSheet({ reason: 'browse', castId: null }) } }),
+                ...(OPEN_BETA ? {} : { member: { line: memberLine, credits: membership.credits(), kind: membership.entitlement().permanent ? 'permanent' : membership.isMember() ? 'paid' : 'free', onOpen: () => setMemberSheet({ reason: 'browse', castId: null }) } }),
                 // An online account can be deleted here (App Store rule 5.1.1(v)).
                 ...(profile?.userId
                   ? {

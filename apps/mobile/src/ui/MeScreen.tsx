@@ -44,7 +44,8 @@ export interface MeData {
   onSignIn: () => void;
   onSignOut: () => void;
   /** Purchases open (not 内测): the plan line, credits left, and the membership sheet. */
-  member?: { line: string; credits: number; onOpen: () => void };
+  /** `kind`: free (开通), paid (查看), permanent (内部永久会员：只标「已开通」，没有可买的). */
+  member?: { line: string; credits: number; onOpen: () => void; kind?: 'free' | 'paid' | 'permanent' };
   /** An online account: delete it and what the server keeps for it. */
   onDeleteAccount?: () => Promise<void>;
 }
@@ -188,9 +189,11 @@ export function MeScreen({ t, lang, data, onClose, onSettings, onProfile }: { t:
               )}
             </p>
           </div>
-          {data.member ? (
+          {data.member?.kind === 'permanent' ? (
+            <em className="mx-member-tag">{t.memberOpened}</em>
+          ) : data.member ? (
             <button type="button" className="mx-member-btn" onClick={data.member.onOpen}>
-              {t.memberBuy}
+              {data.member.kind === 'paid' ? t.memberView : t.memberBuy}
             </button>
           ) : (
             <em className="mx-member-tag">{t.meBetaOn}</em>

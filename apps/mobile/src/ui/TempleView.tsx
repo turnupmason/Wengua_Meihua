@@ -75,7 +75,6 @@ interface Props {
   ritual: RitualState;
   dispatch: (e: RitualEvent) => void;
   settings: Settings;
-  onToggleSound: () => void;
   t: Strings;
   onExit: () => void;
   onNewCast: () => void;
@@ -114,7 +113,7 @@ const TAB_ICON = {
   me: 'M12 12.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2zM5 20c.8-3.8 3.6-5.8 7-5.8s6.2 2 7 5.8',
 } as const;
 
-export function TempleView({ knowledge, record, ritual, dispatch, settings, onToggleSound, t, onExit, onNewCast, home, intro, onIntroDone, membership, memberRev, memberOpen = false, onOpenMembership, journal, libraryPanel, recordsPanel, readOnOpen = null, remind, newMet = null, slipFor = null, onStudy }: Props) {
+export function TempleView({ knowledge, record, ritual, dispatch, settings, t, onExit, onNewCast, home, intro, onIntroDone, membership, memberRev, memberOpen = false, onOpenMembership, journal, libraryPanel, recordsPanel, readOnOpen = null, remind, newMet = null, slipFor = null, onStudy }: Props) {
   const place = usePlace();
   // 网页版: a wide browser window gets the desk layout (desktop.ts, desktop.css).
   const desk = useDesktop();
@@ -339,13 +338,6 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [intro]);
-
-  // 道乐 plays softly while in the hall (follows the sound toggle).
-  useEffect(() => {
-    if (settings.sound) templeAudio.startMusic();
-    else templeAudio.stopMusic();
-    return () => templeAudio.stopMusic();
-  }, [settings.sound]);
 
   // A tapped line glows and a small tip appears beside it; the full text opens from the tip.
   const [tip, setTip] = useState<{ sel: Selection; at: [number, number] } | null>(null);
@@ -596,9 +588,7 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
         ) : (
           <span />
         )}
-        <button className="icon-btn" onClick={onToggleSound} aria-pressed={settings.sound} aria-label={t.sound}>
-          {settings.sound ? '♪' : '♪̸'}
-        </button>
+        <span />
       </header>
       {showQuestion && asked && (
         <div className="question-full" role="dialog" aria-label={t.askedMatter} onClick={() => setShowQuestion(false)}>
