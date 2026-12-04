@@ -108,7 +108,7 @@ body.paper.night .alm-cell.lv-top::before, .ww.dark .alm-cell.lv-top::before, .a
    在弹性布局里会被压扁，章就盖上去了；所以格子加高，三样东西都不许压缩，章只斜一点。 */
 .alm-cell > * { flex-shrink: 0; }
 .alm-cell small { line-height: 16px; }
-.alm-grid.is-marking .alm-cell { height: 82px; }
+.alm-grid.is-marking .alm-cell { height: 88px; padding-top: 9px; }
 .alm-grid.is-marking .alm-cell .seal { margin-top: 2px; transform: rotate(-3deg); }
 .alm-cell.lv-top .seal, .seal.is-top, .seal-key.is-top { background: var(--ji); color: #fff; }
 
@@ -202,7 +202,7 @@ body.paper.night .alm-cell.lv-top::before, .ww.dark .alm-cell.lv-top::before, .a
   .alm-cell small { font-size: 11px; }
   .alm-cell .seal { font-size: 10px; padding: 0 3px; }
   .alm-cell small { line-height: 14px; }
-  .alm-grid.is-marking .alm-cell { height: 73px; padding-top: 5px; }
+  .alm-grid.is-marking .alm-cell { height: 78px; padding-top: 7px; }
   .alm-grid.is-marking .alm-cell .seal { margin-top: 1px; line-height: 1.35; }
   .alm-ym select { font-size: 19px; }
   .leaf-day { font-size: 96px; }

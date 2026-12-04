@@ -37,10 +37,17 @@ export const PACKAGE_PRODUCT: Record<string, ProductId> = {
   pack5: 'wengua.reading.pack5',
 };
 
-function subscriptionOf(info: CustomerInfo): { plan: PlanId; expiresAt: string | null } {
+/**
+ * The plan of the active membership. A web purchase carries Stripe's id, so it is matched against the
+ * product in the offering's 年度 package (2026-12-04, the user: 网页上买的年度会员…认成月度); the span is
+ * only the fallback, since a 3-day free trial is short.
+ */
+export function subscriptionOf(info: CustomerInfo, all?: Map<string, Package>): { plan: PlanId; expiresAt: string | null } {
   const e = info.entitlements.active[MEMBER_ENTITLEMENT];
   if (!e) return { plan: 'free', expiresAt: null };
-  return { plan: isYearly(e.productIdentifier, e.latestPurchaseDate, e.expirationDate) ? 'yearly' : 'monthly', expiresAt: e.expirationDate ? e.expirationDate.toISOString() : null };
+  const yearlyPkg = all?.get('wengua.member.yearly');
+  const yearly = (!!yearlyPkg && productOf(yearlyPkg)?.identifier === e.productIdentifier) || isYearly(e.productIdentifier, e.latestPurchaseDate, e.expirationDate);
+  return { plan: yearly ? 'yearly' : 'monthly', expiresAt: e.expirationDate ? e.expirationDate.toISOString() : null };
 }
 
 async function state(): Promise<ServerState> {
@@ -96,7 +103,7 @@ export const webStore: PurchaseProvider = {
   },
   async restore() {
     const { purchases } = await ready();
-    const sub = subscriptionOf(await purchases.getCustomerInfo());
+    const sub = subscriptionOf(await purchases.getCustomerInfo(), await packages(purchases).catch(() => undefined));
     return sub.plan === 'free' ? null : sub;
   },
   async prices() {
