@@ -24,6 +24,8 @@ const hi = rest.indexOf('--hex'), only = hi >= 0 ? new Set(rest[hi + 1].split(',
 const GOOD = {'interview-pass': ['favourable'], 'job-change': ['switch', 'prepare'], 'promotion-pay': ['favourable'], 'workplace-stability': ['stable'],
  'relationship-establishment': ['favourable'], 'relationship-reconciliation': ['favourable'], 'new-relationship-opportunity': ['favourable'],
  'lost-pet-recovery': ['favourable'], 'missing-contact': ['favourable'], 'wealth-fortune': ['favourable']};
+// 各问项「现场」用词：应期事件不许写这些（日子在起卦之后，现场的事不会刚好落在那天）。
+const SCENE = {'interview-pass': /追问|问到|提问|回答|答题|作答|当场|现场|面试中|开场|开头的交谈|问答|题目|自我介绍/u};
 const FAME = new Set(['interview-pass', 'promotion-pay']);
 const ORDER = ['use', 'use_mutual', 'body_mutual', 'changed_use'];
 const GOODK = /^(name-support|support|equal|name-body|name-overcome)$/;
@@ -49,16 +51,33 @@ for (let h = 1; h <= 64; h++) {
    if (need && !t.some(s => need.kinds.test(s[0]) && need.roles.includes(s[1]))) add(`判好但没有成事吉期（应取${need.why}：${need.roles.join('、')}）`);
    if (!need && !FAME.has(item) && t.some(s => GOODK.test(s[0]))) add('判好、原书此盘不给成事之日，却写了吉期');
   } else {
+   // 判不好不出吉期（测试者 2026-12-04；原书 793 行「有救无害」指问凶事，不是成事之期）。
+   for (const s of t) if (GOODK.test(s[0])) add(`判不好却列了吉期（${s[0]}／${s[1]}）`);
    if (ctl.length && !t.some(s => s[0] === 'control' && ctl.includes(s[1]))) add(`判不好但没有克体之卦的凶期（${ctl.join('、')}）`);
    if (!ctl.length && item === 'wealth-fortune' && leak.length && !t.some(s => s[0] === 'drain' && leak.includes(s[1]))) add(`求财判不好但没有破财之日（${leak.join('、')}）`);
   }
   for (const s of t) {
    const [, , event, hint, basis] = s;
+   // 应期是起卦以后的某几天，事件只写结果那一侧看得见的事（消息、回音、通知、安排变动），不写面试现场（测试者 2026-12-04）。
+   if (SCENE[item]) { const m = String(event).match(SCENE[item]); if (m) add(`事件写了现场的事「${m[0]}」，应写结果那一侧：${event}`); }
    if (han(event) > 25) add(`事件 ${han(event)} 字（≤25）：${event}`);
    for (const [name, re] of TERMS) { const m = String(event).match(re); if (m) add(`事件有术语（${name}）：${m[0]}｜${event}`); }
    if (!hint || /^(若|如|要是|近期)/.test(hint)) add(`做法缺或以若、如、要是、近期起句：${hint}`);
    if (/\d{3}\s*行|\d{3}–\d{3}/.test(basis || '')) add(`依据写了原书行号：${basis}`);
   }
+ }
+}
+// 详断（测试者 2026-12-04，用户同意）：不写「王孔」（写王弼、孔颖达）；取期笔记（某日参……、不作录取日期）挪进应期依据；
+// 第一段前两句白话起头，不带术语，术语往后放。
+for (let h = 1; h <= 64; h++) {
+ if (only && !only.has(h)) continue;
+ const p = `sources/editorial/${item}/monthly/hex-${String(h).padStart(3, '0')}.json`; if (!existsSync(p)) continue;
+ for (const a of JSON.parse(readFileSync(p, 'utf8')).articles) {
+  const k = `${h}/${a.movingLine}/${a.monthBranch}`, add = w => out.push(`${k}	${w}`), body = a.paragraphs.join('');
+  if (/王孔/.test(body)) add('详断写「王孔」，应写王弼、孔颖达');
+  for (const [i, para] of a.paragraphs.entries()) { const m = para.match(/[子丑寅卯辰巳午未申酉戌亥、]+日参|不作(?:录取|通过|名成)[^。]*|取期/u); if (m) add(`详断第${i + 1}段有取期笔记「${m[0]}」，挪进应期依据`); }
+  const lead = a.paragraphs[0].split(/(?<=[。！？])/u).slice(0, 2).join('').replace(/「[^」]*」/gu, '');
+  for (const [name, re] of TERMS) { const m = lead.match(re); if (m) { add(`详断第一段前两句有术语（${name}）「${m[0]}」，白话起头、术语后移`); break; } }
  }
 }
 if (rest.includes('--list')) for (const x of out) console.log(x);

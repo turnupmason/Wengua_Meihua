@@ -83,22 +83,22 @@ export function timingSignature(timing) {return typeof timing==='string'?'not-de
 
 // 简断第四版（用户 2026-12-04 定）：short 存「结论\n建议」两行；第三行「留意」由应期取一条拼成，不写进稿子。
 // 判好取成事吉期，判不好取克体之卦的凶期；几处并存时按展示约定取：吉期本用＞两互＞变用（《占卦诀》792 行即成、渐成、稍迟），
-// 凶期变用＞本用＞两互（《体用互变之诀》「变为事占之终应」）。原书不给日子的盘照实说明，不编日子。
+// 凶期变用＞本用＞两互（《体用互变之诀》「变为事占之终应」）。原书不给日子的盘不显示第三行。
 const LINE3_GOOD=['use','use_mutual','body_mutual','changed_use','body'],LINE3_BAD=['changed_use','use','use_mutual','body_mutual'];
 export function shortLine3(timing,favourable) {
  const pick=(kinds,order)=>{let best=-1;timing.slots.forEach((s,i)=>{if(!kinds.test(s.kind)||!timing.dateMatches[i]?.displayedDates.length)return;if(best<0||order.indexOf(s.role)<order.indexOf(timing.slots[best].role))best=i;});return best;};
  // 判好先取名成一类（name-*，原书所说成事之日），没有才退到得助、比和一类。
  const res=pick(/^(name-support|name-body|name-overcome)$/,LINE3_GOOD);
- const i=favourable?(res>=0?res:pick(/^(support|equal)$/,LINE3_GOOD)):pick(/^control$/,LINE3_BAD)>=0?pick(/^control$/,LINE3_BAD):pick(/^drain$/,LINE3_BAD);
- // 原书不给日子的盘（判不好而无克体之卦等），照实说，不编日子。
- const none=favourable?'这一轮出结果的日子，此盘不给具体指向。':'这一轮的难处不落在哪一天，没有特别要留意的日子。';
- if(i<0)return none;
+ // 判不好只取克体之卦的事败之日（793 行）；耗力之日不上第三行。
+ const i=favourable?(res>=0?res:pick(/^(support|equal)$/,LINE3_GOOD)):pick(/^control$/,LINE3_BAD);
+ // 原书不给日子的盘不显示第三行（测试者 2026-12-04，用户定），不编日子。
+ if(i<0)return null;
  const when=(timing.paragraphs[i].match(/^可留意(.+?)前后/)||[])[1];
- return when?`${when}前后：${timing.slots[i].event}。`:none;
+ return when?`${when}前后：${timing.slots[i].event}。`:null;
 }
 export function shortBlock(a,timing) {
- const [c,adv]=a.short.split('\n');
- return ['**简断**',`结论：${c}  \n建议：${adv}  \n留意：${shortLine3(timing,a.outcome==='favourable')}`];
+ const [c,adv]=a.short.split('\n'),l3=shortLine3(timing,a.outcome==='favourable');
+ return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意：${l3}`:'')];
 }
 export function renderHex(ctx,bundle) {
  const id=bundle.source.primaryId,name=ctx.library.getHexagram(id).name,s=stem(id);
