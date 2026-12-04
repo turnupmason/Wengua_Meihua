@@ -195,7 +195,7 @@ export function renderHex(ctx,bundle) {
   const date=DEMO_BY_BRANCH[a.monthBranch],fav=a.outcome==='favourable';
   const r=readingFor(ctx,id,a,date),row=rowFor(bundle,a),raw=orderedTiming(displayTiming(resolveTiming(r,a,date),date),fav),delay=delayNote(r,fav);
   const timing={...raw,paragraphs:raw.paragraphs.map(plainTiming)};
-  const timingReason=typeof a.timing==='string'?a.timing:timing.slots.map(s=>s.reason).join('')+(delay?'盘中有克体之卦，事有阻节，原书「便看克体卦气阻于几日」，按卦数计耽搁天数。':'');
+  const timingReason=typeof a.timing==='string'?a.timing:timing.slots.map(s=>s.reason).join('')+(delay?'盘中有克体之卦，事有阻节，原书「便看克体卦气阻于几日」，按卦数计耽搁天数。':'')+(timing.slots.some(x=>x.kind==='name-support')&&!r.edges.some(e=>e.type==='use_controls_body')?'盘中虽没有克体之卦，但有生体之卦，所以名成之日取生体之卦的五行日；原书「止看卦体时序」只用在没有生体之卦的盘。':'');
   const effects=row.decision.indirectEffectsApplied||[];
   // Collate this quotation for the monthly reading page without changing chart facts.
   const xiaoguoFourth=id===62&&a.movingLine===4;
