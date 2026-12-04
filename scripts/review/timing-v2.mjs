@@ -67,6 +67,10 @@ for (let h = 1; h <= 64; h++) {
    for (const [name, re] of TERMS) { const m = String(event).match(re); if (m) add(`事件有术语（${name}）：${m[0]}｜${event}`); }
    if (!hint || /^(若|如|要是|近期)/.test(hint)) add(`做法缺或以若、如、要是、近期起句：${hint}`);
    if (/\d{3}\s*行|\d{3}–\d{3}/.test(basis || '')) add(`依据写了原书行号：${basis}`);
+   // 结果那天（名成、事败）的做法写面试之后的事：判过写确认安排，判不过写为下一次做什么（测试者第四轮）。
+   if (s[0].startsWith('name-') && !/确认|回复|答复|入职|报到|安排|通知|手续/.test(hint)) add(`名成那天的做法应写确认安排一类：${hint}`);
+   if (s[0] === 'control' && !(GOOD[item] || []).includes(a.outcome) && !/下次|下一次|以后|往后|复盘|记下|总结|留着/.test(hint)) add(`事败那天的做法应写为下一次做什么：${hint}`);
+   if ((s[0] === 'support' || s[0] === 'equal') && /名成之日/.test(basis || '')) add('得助条的依据重复了名成之日，删去');
    // 体卦名成之日按《八卦万物属类》各卦「时序」条取支（乾戌亥、坤未申、震卯、巽辰巳、坎子、离午、艮丑寅、兑酉），依据须写对（测试者第三轮查出写成五行）。
    if (s[0] === 'name-body') { const tri = independentFacts(h, a.movingLine, a.monthBranch).nodes.find(n => n.role === 'body').trigram; const spec = TRIGRAM_PERIOD_SPECS.find(x => x.trigram === tri); if (spec && (!spec.branches.every(b => String(basis).includes(b)) || /金日|木日|水日|火日|土日/.test(basis))) add(`体卦名成之日依据须照《八卦万物属类》${tri}卦时序取${spec.branches.join('、')}日：${basis}`); }
   }
@@ -86,6 +90,12 @@ for (let h = 1; h <= 64; h++) {
   for (const [i, para] of a.paragraphs.entries()) { const bare = para.replace(/「[^」]*」/gu, ''); for (const [name, re] of TERMS.filter(([n]) => n !== '引文' && n !== '爻名')) { const m = bare.match(re); if (m) { add(`详断第${i + 1}段有术语（${name}）「${m[0]}」，整句挪进盘面说明`); break; } } }
   // 正文白话也不许用没有所指的比喻（测试者第三轮：「帮你的一方」是谁？），照白话对照表写（CLAUDE_WORKFLOW 3c）。
   { const m = body.match(/帮你的一方|同路的一方|帮衬|往外耗|往外流|往外走|往外付出|往外给|一路出力|出力|收成|没接成|被压着|有劲|没劲/u); if (m) add(`详断用了没有所指的比喻「${m[0]}」，照白话对照表改`); }
+  // 第四轮（测试者五人，2026-12-04）：专业说明（阅读页依据栏）不留内部记号；正文、简断不断人（「底子、底气」）；
+  // 「打了折扣」须说清被什么削弱；判不过不写好结果的话。
+  { const m = a.judgment.match(/\d{3}\s*行|按定稿|定稿回测|定稿口径|据此降档|王孔|待复核|本批|核读记录|R\d/u); if (m) add(`专业说明有内部记号「${m[0]}」`); }
+  { const m = (a.short + a.title + body).match(/底子|底气|状态好|状态不错|状态一般|状态偏弱|状态差|状态不佳/u); if (m) add(`写了「${m[0]}」，是断人，改说你这边的条件`); }
+  for (const s of body.split(/(?<=[。！？])/u)) if (/打了折扣/.test(s) && !/被|因|受|让|叫/.test(s)) { add(`「打了折扣」没说是什么削弱：${s.slice(0, 30)}`); break; }
+  if (!(GOOD[item] || []).includes(a.outcome)) { const m = (a.short + body).match(/会有好结果|有利条件都在|结果会好|一定能|必能/u); if (m) add(`判不过却写「${m[0]}」`); }
   if (item === 'interview-pass' && /下一轮/.test([a.short, body, JSON.stringify(a.timing)].join(''))) add('写了「下一轮」，改「下一步安排」');
   const pat = (body.match(/不必[^。！？]{0,24}也不|不是[^。！？]{0,24}而是/gu) || []).length; if (pat > 1) add(`「不必……也不」「不是……而是」用了 ${pat} 处（每篇至多 1）`);
   if (/待复核|本批不改|待决|待定|待核/.test(a.judgment)) add('专业说明含改稿批注（待复核、本批不改一类），按定稿口径定下后用 judgmentCorrection 改');

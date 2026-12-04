@@ -119,7 +119,7 @@ export function renderHex(ctx,bundle) {
  `应期日期以 ${DEMO_DATE} 为演示基准，实际使用按起卦日换算。本页的“本轮”只指本轮面试。`];
  for(const a of bundle.source.articles) {
   const r=readingFor(ctx,id,a),row=rowFor(bundle,a),timing=orderedTiming(resolveTiming(r,a),a.outcome==='favourable');
-  const timingReason=typeof a.timing==='string'?a.timing:a.timing.map(s=>s[4]).join(' ');
+  const timingReason=typeof a.timing==='string'?a.timing:timing.slots.map(s=>s.reason).join(' ');
   const effects=row.decision.indirectEffectsApplied||[];
   // Collate this quotation for the monthly reading page without changing chart facts.
   const xiaoguoFourth=id===62&&a.movingLine===4;
@@ -141,9 +141,8 @@ export function renderHex(ctx,bundle) {
    '专业说明：'+a.judgment,
    ...(a.decisionCorrection?['结论订正：'+a.decisionCorrection.reason+' 原结论为「'+(a.decisionCorrection.old.outcome==='favourable'?'能通过':'不能通过')+'」，原判断、原取期与改前全文保存在作者源的 decisionCorrection 及[改前存档](../../../sources/editorial/interview-pass/monthly-immediate-response-replaced/'+s+'.json)中；依据见[即应订正记录](../../review/INTERVIEW_IMMEDIATE_RESPONSE_20261201.md)。']:[]),
    '取期依据：'+timingReason,
-   '条文对照：以下保留相关判读原文，供核对条件；并非每条都适用于本盘。具体采用、反证与尚待复核的权重，见上方专业说明及本卦核读记录。',
+   '原书相关条文（供对照，并非每条都适用于本盘）：',
    [...(a.decisionCorrection?.quotes||[]),...row.decision.sourceEvidence].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
-   `稿件键：\`${QUESTION_ID}/${id}/${a.movingLine}/${a.monthBranch}/${a.outcome}\`。作者源：[${s}.json](../../../${SOURCE_DIR}/${s}.json)。`,
    '</details>',...(v4?[]:['<details>\n<summary>简断摘要</summary>',a.short,'</details>']));
  }
  return out.join('\n\n')+'\n';
