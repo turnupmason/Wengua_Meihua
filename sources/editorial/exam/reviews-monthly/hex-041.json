@@ -15,9 +15,9 @@
     "reviewerIsHuman": false,
     "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "9af3328f4236f3634dc8ad587c3ae36eb99c79bffbc822ec492a3036000063b7",
+    "sourceSha256": "9b70cbecad115b253cb93c004bfcdca5a97fb14646fa7d4845b09b0bc5b6fde8",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-041.json",
-    "scope": "上九新增十二篇独立核读。原60篇与对应逐篇指纹核对一致。"
+    "scope": "已刊各篇的逐篇指纹有效，本次修订由独立读者另行回读。"
   },
   "sourceEvidence": [
     {
@@ -279,6 +279,15 @@
         "41/6/丑"
       ],
       "finding": "分王孔损终反益、得臣则天下归一，程以不损下反益下释大得志、得臣为人心归服无远近内外，朱以惠而不费释居上益下且必守其正。正文避免编写压轴题、题目条件及答卷动作。确认库内有攸往与传本利有攸往字差，各从所引来源。"
+    },
+    {
+      "id": "hex-041-calendar-reader-feedback-9b70cbecad",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "41/3/子",
+        "41/4/未"
+      ],
+      "finding": "逐篇改以成败关节起笔，将干支及日期依据移至应期或出处；分清合格消息和过程变化，原判与取期结构不变。"
     }
   ],
   "lineReviews": [
@@ -453,8 +462,8 @@
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T17:48:38.932Z",
-  "sourceSha256": "9af3328f4236f3634dc8ad587c3ae36eb99c79bffbc822ec492a3036000063b7",
+  "reviewedAt": "2026-12-04T01:43:32.806Z",
+  "sourceSha256": "9b70cbecad115b253cb93c004bfcdca5a97fb14646fa7d4845b09b0bc5b6fde8",
   "articleReviews": [
     {
       "key": "41/1/寅",
@@ -829,5 +838,27 @@
     "scenarioScanArticles": 72,
     "scenarioScanFlags": 0
   },
-  "realWorldPredictionAccuracy": "not-validated"
+  "realWorldPredictionAccuracy": "not-validated",
+  "revisionReadbackHistory": [],
+  "revisionReadback": {
+    "scope": "回修以干支起笔或夹带日期的考试稿，题名、简断与正文说清考得如何；应期单列日期所指。",
+    "wholeArticlesRead": 2,
+    "sourceSha256": "9b70cbecad115b253cb93c004bfcdca5a97fb14646fa7d4845b09b0bc5b6fde8",
+    "previousSourceSha256": "9af3328f4236f3634dc8ad587c3ae36eb99c79bffbc822ec492a3036000063b7",
+    "articleReviews": [
+      {
+        "key": "41/3/子",
+        "articleSha256": "1a1d19c3c91cd257793db4d689d10abe989dc80f0402afec39b611a01fd4effb",
+        "oldArticleSha256": "089804abbaf98f7809cfbcfcf9862f1bdbb0e2db78905229d9eadce3acf7441d",
+        "finding": "坤艮薄相应；震受两金制后轻克，原艮之角色不变，头尾土生金耗轻。日期仅照中震。"
+      },
+      {
+        "key": "41/4/未",
+        "articleSha256": "c896ae68e235af029362b5f658f1bb77646c31b3dc5af279f5d946ba98c10627",
+        "oldArticleSha256": "a6859bd8f631d13001cf81fe0de4634c57f55cf833feb12b27ccdb932b623619",
+        "finding": "旺艮与旺坤前中两生、原兑制弱震轻，末离受震生仍克原兑。应期只参中助。"
+      }
+    ],
+    "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-041.json"
+  }
 }

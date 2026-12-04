@@ -18,8 +18,8 @@
     6
   ],
   "sourcePath": "sources/editorial/exam/monthly/hex-041.json",
-  "sourceSha256": "9af3328f4236f3634dc8ad587c3ae36eb99c79bffbc822ec492a3036000063b7",
-  "reviewedAt": "2026-12-03T17:48:38.932Z",
+  "sourceSha256": "9b70cbecad115b253cb93c004bfcdca5a97fb14646fa7d4845b09b0bc5b6fde8",
+  "reviewedAt": "2026-12-04T01:43:32.806Z",
   "fieldsRead": [
     "title",
     "short",
@@ -209,8 +209,11 @@
     },
     {
       "key": "41/3/子",
-      "articleSha256": "089804abbaf98f7809cfbcfcf9862f1bdbb0e2db78905229d9eadce3acf7441d",
-      "finding": "子水当令而卦内无水养木，中震受金制仍克，首末休金受弱土生。寅卯只参经过。"
+      "articleSha256": "1a1d19c3c91cd257793db4d689d10abe989dc80f0402afec39b611a01fd4effb",
+      "previousArticleSha256": "089804abbaf98f7809cfbcfcf9862f1bdbb0e2db78905229d9eadce3acf7441d",
+      "finding": "金制木只减中阻，开头和收尾仍由土出力，日期只看中阻。",
+      "reviewer": "/root/ordinary_reader",
+      "reviewerModel": "gpt-6.2-sol"
     },
     {
       "key": "41/3/丑",
@@ -244,8 +247,11 @@
     },
     {
       "key": "41/4/未",
-      "articleSha256": "a6859bd8f631d13001cf81fe0de4634c57f55cf833feb12b27ccdb932b623619",
-      "finding": "未月四土日从中坤取，旺土前中生兑，收尾休离有震生而克兑。"
+      "articleSha256": "c896ae68e235af029362b5f658f1bb77646c31b3dc5af279f5d946ba98c10627",
+      "previousArticleSha256": "a6859bd8f631d13001cf81fe0de4634c57f55cf833feb12b27ccdb932b623619",
+      "finding": "旺坤中途实生与末离克金分开，遄字一次解释清楚。",
+      "reviewer": "/root/ordinary_reader",
+      "reviewerModel": "gpt-6.2-sol"
     },
     {
       "key": "41/4/申",
@@ -398,5 +404,18 @@
       "finding": "朱释惠广，程说人归服不拘远近。丑令兑有气，制弱震所费少，末坤土日参何时得知合格。"
     }
   ],
-  "realWorldPredictionAccuracy": "not-validated"
+  "realWorldPredictionAccuracy": "not-validated",
+  "readerRevisionHistory": [
+    {
+      "sourceSha256": "9b70cbecad115b253cb93c004bfcdca5a97fb14646fa7d4845b09b0bc5b6fde8",
+      "previousSourceSha256": "9af3328f4236f3634dc8ad587c3ae36eb99c79bffbc822ec492a3036000063b7",
+      "editor": "/root/ordinary_reader",
+      "model": "gpt-6.2-sol",
+      "previousEditor": "/root/guan_second",
+      "keys": [
+        "41/3/子",
+        "41/4/未"
+      ]
+    }
+  ]
 }
