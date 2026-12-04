@@ -11,13 +11,16 @@
 @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pageFadeOut { from { opacity: 1; } to { opacity: 0; } }
 
-/* 我的、设置、个人资料：一页压一页。 */
-body.paper .mx { animation: pageIn 0.32s var(--push) both; }
+/* 我的、设置、个人资料：一页压一页。
+   进场动画一律 backwards，不用 both（2026-12-04 用户：退出登录的确认框在很上面，要拉上去，滑动卡卡的）：
+   both 在动画结束后仍留着 transform，整页成了 position: fixed 的参照，确认框就贴在页面顶上而不是屏幕上，
+   页面也一直被当成合成层，滑起来发卡。backwards 只在动画进行时起作用，结束后什么都不留。 */
+body.paper .mx { animation: pageIn 0.32s var(--push) backwards; }
 body.paper .exit-wrap.is-closing .mx { animation: pageOut 0.26s var(--pull) forwards; }
 
 /* 立问 → 确认（往前），确认 → 立问、立问 → 首页（往回）。 */
-body.paper[data-nav='fwd'] .flow-page { animation: pageIn 0.32s var(--push) both; }
-body.paper[data-nav='back'] .flow-page { animation: pageUnderIn 0.32s var(--push) both; }
+body.paper[data-nav='fwd'] .flow-page { animation: pageIn 0.32s var(--push) backwards; }
+body.paper[data-nav='back'] .flow-page { animation: pageUnderIn 0.32s var(--push) backwards; }
 body.paper[data-nav='fwd'] .exit-wrap.is-closing .flow-page { animation: pageUnderOut 0.32s var(--push) forwards; }
 body.paper[data-nav='back'] .exit-wrap.is-closing .flow-page { z-index: 41; animation: pageOut 0.26s var(--pull) forwards; }
 
@@ -29,21 +32,21 @@ body.paper .temple .place-panel.is-on { transform: none; transition: opacity 0.2
 
 /* 问事录里的一条记录、藏经阁里的一卦：淡入略上浮；返回时列表同样淡入。 */
 body.paper .record-detail,
-body.paper .hex-page { animation: pageIn 0.34s var(--push) both; }
+body.paper .hex-page { animation: pageIn 0.34s var(--push) backwards; }
 body.paper .history-screen.is-returning,
-body.paper .place-panel .screen.is-returning { animation: pageUnderIn 0.3s var(--push) both; }
+body.paper .place-panel .screen.is-returning { animation: pageUnderIn 0.3s var(--push) backwards; }
 
 /* 减少动效：只淡入淡出。 */
 body.calm .mx, body.calm[data-nav] .flow-page, body.calm .record-detail, body.calm .hex-page,
-body.calm .history-screen.is-returning, body.calm .place-panel .screen.is-returning { animation: pageFadeIn 0.2s ease both !important; box-shadow: none; }
+body.calm .history-screen.is-returning, body.calm .place-panel .screen.is-returning { animation: pageFadeIn 0.2s ease backwards !important; box-shadow: none; }
 body.calm .exit-wrap.is-closing .mx, body.calm[data-nav] .exit-wrap.is-closing .flow-page { animation: pageFadeOut 0.2s ease forwards !important; }
 body.calm .temple .place-panel, body.calm .temple .place-panel.is-on { transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
   body.paper .mx, body.paper[data-nav] .flow-page, body.paper .record-detail, body.paper .hex-page,
-  body.paper .history-screen.is-returning, body.paper .place-panel .screen.is-returning { animation: pageFadeIn 0.2s ease both !important; box-shadow: none; }
+  body.paper .history-screen.is-returning, body.paper .place-panel .screen.is-returning { animation: pageFadeIn 0.2s ease backwards !important; box-shadow: none; }
   body.paper .exit-wrap.is-closing .mx, body.paper[data-nav] .exit-wrap.is-closing .flow-page { animation: pageFadeOut 0.2s ease forwards !important; }
   body.paper .temple .place-panel, body.paper .temple .place-panel.is-on { transform: none !important; }
 }
 
 /* 网页大屏：立问与确认在同一页三栏，淡入即可。 */
-body.paper .flow-page.is-desk, body.paper[data-nav] .flow-page.is-desk { animation: pageFadeIn 0.26s ease both; box-shadow: none; }
+body.paper .flow-page.is-desk, body.paper[data-nav] .flow-page.is-desk { animation: pageFadeIn 0.26s ease backwards; box-shadow: none; }

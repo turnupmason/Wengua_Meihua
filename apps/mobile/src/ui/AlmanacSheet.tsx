@@ -353,7 +353,7 @@ export function AlmanacPage({ onClose, member = false, onUpgrade, cta = '开通�
               </>
             )}
           </p>
-          <div className={`alm-grid ${sameMonth && (!marking || eventReady) ? '' : 'is-loading'}`} role="grid" aria-busy={!sameMonth}>
+          <div className={`alm-grid ${marking ? 'is-marking' : ''} ${sameMonth && (!marking || eventReady) ? '' : 'is-loading'}`} role="grid" aria-busy={!sameMonth}>
             {!monthData.data && <p className="alm-wait alm-grid-wait">{monthData.error ? '日历暂时连不上，稍后再试' : '正在排这个月…'}</p>}
             {'一二三四五六日'.split('').map((w, i) => <span key={w} className={`alm-wk ${i >= 5 ? 'is-weekend' : ''}`}>{w}</span>)}
             {cells.map((c) => {

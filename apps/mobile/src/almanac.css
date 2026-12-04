@@ -104,6 +104,12 @@ body.paper.night .alm-cell.lv-top::before, .ww.dark .alm-cell.lv-top::before, .a
   font: 600 11px/1.45 var(--hd); font-style: normal; letter-spacing: 0.04em; transform: rotate(-5deg);
 }
 .alm-cell .seal { margin-top: 1px; }
+/* 选了事以后格子里多一枚章（2026-12-04 用户：黄历的「上吉」挡住了农历日子名称）。农历那一行 overflow: hidden，
+   在弹性布局里会被压扁，章就盖上去了；所以格子加高，三样东西都不许压缩，章只斜一点。 */
+.alm-cell > * { flex-shrink: 0; }
+.alm-cell small { line-height: 16px; }
+.alm-grid.is-marking .alm-cell { height: 82px; }
+.alm-grid.is-marking .alm-cell .seal { margin-top: 2px; transform: rotate(-3deg); }
 .alm-cell.lv-top .seal, .seal.is-top, .seal-key.is-top { background: var(--ji); color: #fff; }
 
 .alm-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 12px; font: 13px var(--sn); color: var(--mo-2); }
@@ -195,6 +201,9 @@ body.paper.night .alm-cell.lv-top::before, .ww.dark .alm-cell.lv-top::before, .a
   .alm-cell b { width: 28px; height: 28px; font-size: 17px; }
   .alm-cell small { font-size: 11px; }
   .alm-cell .seal { font-size: 10px; padding: 0 3px; }
+  .alm-cell small { line-height: 14px; }
+  .alm-grid.is-marking .alm-cell { height: 73px; padding-top: 5px; }
+  .alm-grid.is-marking .alm-cell .seal { margin-top: 1px; line-height: 1.35; }
   .alm-ym select { font-size: 19px; }
   .leaf-day { font-size: 96px; }
 }
