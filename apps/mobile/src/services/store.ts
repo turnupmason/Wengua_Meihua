@@ -98,16 +98,17 @@ export const appStore: PurchaseProvider = {
     try {
       await ready();
       const ids: ProductId[] = ['wengua.member.yearly', 'wengua.member.monthly'];
-      const [res, { products }] = await Promise.all([
-        Purchases.checkTrialOrIntroductoryPriceEligibility({ productIdentifiers: ids }),
-        Purchases.getProducts({ productIdentifiers: ids }),
-      ]);
+      const { products } = await Purchases.getProducts({ productIdentifiers: ids });
+      // Eligibility asked on its own: if StoreKit cannot say (an error, or UNKNOWN = 0), the trial the
+      // product carries is still shown — Apple's own sheet states the terms at purchase. Only a clear
+      // INELIGIBLE (1, the account has had one) or NO_INTRO_OFFER_EXISTS (3) hides it.
+      const status = await Purchases.checkTrialOrIntroductoryPriceEligibility({ productIdentifiers: ids }).catch(() => ({}) as Record<string, { status?: number }>);
       const out: Partial<Record<ProductId, number>> = {};
       for (const id of ids) {
-        // 2 = INTRO_ELIGIBILITY_STATUS_ELIGIBLE. Unknown or ineligible: no trial is shown (RevenueCat's advice).
-        // Only a free introductory period is a trial (a paid first period is not spoken of as one).
         const intro = products.find((p) => p.identifier === id)?.introPrice;
-        if (res[id]?.status !== 2 || !intro || intro.price !== 0) continue;
+        const st = (status as Record<string, { status?: number } | undefined>)[id]?.status;
+        // Only a free introductory period is a trial (a paid first period is not spoken of as one).
+        if (!intro || intro.price !== 0 || st === 1 || st === 3) continue;
         const days = trialDays(intro.periodUnit, intro.periodNumberOfUnits * Math.max(1, intro.cycles));
         if (days) out[id] = days;
       }
