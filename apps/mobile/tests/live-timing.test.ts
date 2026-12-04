@@ -22,13 +22,13 @@ const body = (questionId: string) => ({
 });
 
 describe('上线的问项', () => {
-  it('is exactly the eleven monthly-preview items (财运 is held back)', () => {
+  it('is exactly the ten monthly-preview items (财运 and 失联寻人 held back)', () => {
     expect([...LIVE_QUESTIONS].sort()).toEqual(
       [
         'career.interview.interview-pass', 'career.job-change.decision', 'career.promotion-pay.promotion', 'career.job-stability.layoff',
         'relationships.developing.relationship', 'relationships.reconciliation.reconcile', 'relationships.new-partner.opportunity',
         'relationships.confession.decision', 'relationships.married-life.continuation',
-        'search.pets.recovery', 'search.missing-contact.contact',
+        'search.pets.recovery',
       ].sort(),
     );
     const written = allQuestions().filter((q) => readinessOf(q) === 'written').map((q) => q.content_id ?? q.question_id);
@@ -36,7 +36,7 @@ describe('上线的问项', () => {
   });
 
   it('the server gives no 断语 for one not live, even to a member', async () => {
-    for (const q of ['career.exams.exam', 'career.job-stability.probation', 'search.lost-object.recovery', 'wealth.near-term.outlook', 'wealth.near-term.inflow']) {
+    for (const q of ['career.exams.exam', 'career.job-stability.probation', 'search.lost-object.recovery', 'wealth.near-term.outlook', 'wealth.near-term.inflow', 'search.missing-contact.contact']) {
       const a = await answerReading(body(q), deps({ access: 'full', reason: 'member' }));
       expect(a.body).toMatchObject({ access: 'full', content: { status: 'pending-authoring', predictionAllowed: false } });
       expect((a.body.content as { paragraphs?: unknown }).paragraphs).toBeUndefined();

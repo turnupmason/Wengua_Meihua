@@ -5,6 +5,7 @@ import { answerReading, handleReadingRequest, parseBody, verifiedUser, type Acce
 import worker from '../worker/index';
 import { judgmentFor, type ProductJudgment } from '../src/domain/judgment';
 import { questionById } from '../src/domain/questionCatalog';
+import { LIVE_QUESTIONS } from '../src/domain/live';
 import { readFromDisk, testKnowledge } from './helpers';
 
 const INTERVIEW = 'career.interview.interview-pass';
@@ -71,7 +72,8 @@ describe('/api/reading answers', () => {
     expect(brief.decisionId).toBe(whole.decisionId);
   });
 
-  it('carries the collated 小过九四 wording into the saved full 断语', async () => {
+  // 失联寻人 is held back from the release (2026-12-04, the user); this runs again once it is live.
+  it.skipIf(!LIVE_QUESTIONS.has('search.missing-contact.contact'))('carries the collated 小过九四 wording into the saved full 断语', async () => {
     const questionId = 'search.missing-contact.contact';
     const options = { ...OPTIONS, questionId, primaryId: 62, movingLine: 4 };
     const body = { ...BODY, options };

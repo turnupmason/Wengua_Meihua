@@ -47,6 +47,8 @@ export interface CatalogQuestion {
   paragraphs: string[];
   /** A written 断语 library exists for this question (others are still being written). */
   authored: boolean;
+  /** Written, but not in this release (domain/live). */
+  held_back?: boolean;
   enabled: boolean;
   /** Fixed options the question needs first (never typed, never asked by AI). */
   conditions?: CatalogCondition[];
@@ -143,6 +145,9 @@ function toQuestion(q: ProductQuestion): CatalogQuestion {
     practical_advice: [...q.practicalAdvice],
     paragraphs: [...(q.referenceParagraphs ?? q.guidanceParagraphs ?? [])],
     authored: q.mode === 'narrative' && !!(q.manuscriptIndexPath || q.monthlySourcePath) && LIVE_QUESTIONS.has(q.id),
+    // Written but held back from the release (财运、失联寻人, 2026-12-04): its entry is 「即将上线」, not
+    // the guidance or reference that sits beside it.
+    ...(q.mode === 'narrative' && !!(q.manuscriptIndexPath || q.monthlySourcePath) && !LIVE_QUESTIONS.has(q.id) ? { held_back: true } : {}),
     enabled: !q.archived,
     ...(conditions ? { conditions } : {}),
   };
@@ -156,7 +161,8 @@ export function entryQuestion(s: { id: string; label: string }, all: CatalogQues
   const members = all.filter((q) => q.enabled);
   const written = members.find((q) => q.authored) ?? null;
   const readable = members.filter((q) => q.mode !== 'narrative');
-  const mode: QuestionMode = written || !readable.length ? 'narrative' : readable.every((q) => q.mode === 'guidance') ? 'guidance' : 'reference';
+  const held = members.some((q) => q.held_back);
+  const mode: QuestionMode = written || held || !readable.length ? 'narrative' : readable.every((q) => q.mode === 'guidance') ? 'guidance' : 'reference';
   const chart = written ?? members.find((q) => q.mode === 'narrative') ?? members[0];
   const shown = mode === 'narrative' ? (written ? [written] : []) : readable;
   return {

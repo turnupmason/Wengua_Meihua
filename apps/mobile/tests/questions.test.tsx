@@ -123,7 +123,7 @@ describe('QuestionCatalog = the formal product catalog', () => {
     // Health is traditional reference only; 现实寻人线索 is the separate guidance entry.
     expect(allQuestions().filter((q) => q.domain_id === 'health').map((q) => q.mode)).toEqual(['reference', 'reference', 'reference', 'reference']);
     expect(readinessOf(questionById('search.direction.symbolism')!)).toBe('reference');
-    expect(readinessOf(questionById('search.missing-contact')!)).toBe('written');
+    expect(readinessOf(questionById('search.missing-contact')!)).toBe('pending'); // held back 2026-12-04
     expect(readinessOf(questionById('search.person-leads.guidance')!)).toBe('guidance');
     // Each written entry reads its own manuscript library.
     const written = [
@@ -135,7 +135,6 @@ describe('QuestionCatalog = the formal product catalog', () => {
       ['relationships.reconciliation', 'relationships.reconciliation.reconcile'],
       ['relationships.married-life', 'relationships.married-life.continuation'],
       ['search.pets', 'search.pets.recovery'],
-      ['search.missing-contact', 'search.missing-contact.contact'],
     ];
     expect(allQuestions().filter((q) => readinessOf(q) === 'written').map((q) => [q.question_id, q.content_id])).toEqual(written);
     expect(allQuestions().filter((q) => q.mode === 'narrative' && !written.some(([id]) => id === q.question_id)).every((q) => q.content_id === null)).toBe(true);
@@ -372,15 +371,15 @@ describe('click-only home', () => {
     expect(backs).toBe(1);
   });
 
-  it('shows real-world help before casting for 失联寻人', () => {
+  it('失联寻人 is held back (2026-12-04): shown, coming soon, not chosen', () => {
     let last: EntryForm = EMPTY_FORM;
     render(<Home onChange={(f) => (last = f)} />);
     toAsk();
     fireEvent.click(screen.getByRole('radio', { name: '寻人失物' }));
-    fireEvent.click(screen.getByRole('button', { name: /失联寻人/ }));
-    expect(last.questionId).toBe('search.missing-contact');
-    expect(screen.getByText(/911.*报警.*卦象不能说明真实位置或安全状况/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: /确认，进入起卦/ })).toBeTruthy();
+    const entry = screen.getByRole('button', { name: /失联寻人/ }) as HTMLButtonElement;
+    expect(entry.disabled).toBe(true);
+    fireEvent.click(entry);
+    expect(last.questionId).not.toBe('search.missing-contact');
   });
 
   it('takes casting numbers on an in-app pad and no longer offers 字占', () => {

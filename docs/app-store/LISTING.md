@@ -3,7 +3,7 @@
 填在 App Store Connect → 问卦 · 梅花易数 → iOS App 1.0。主要语言简体中文，英文（English (U.S.)）在「本地化」里另加。截图见 [screenshots/](screenshots/) 与 [README.md](README.md)。
 
 本版取代 [../APP_STORE_LISTING.md](../APP_STORE_LISTING.md)（12-01/12-03 稿）。改动如下：
-- 上线问项按 12-04 用户定的十一项写，财运本次不上，所以文案不提财运。
+- 上线问项按 12-04 用户定的十项写：财运、失联寻人本次不上，文案都不提。十项均经创始人逐篇审定。
 - 两个订阅都改为「前 3 天免费试用」，原月度「首月 $4.99」已停用。
 - 年度会员每天 5 卦，月度每天 3 卦。
 - 不做 iPad（2026-12-04 用户定），工程改为仅 iPhone（`TARGETED_DEVICE_FAMILY = 1`），只传 iPhone 截图。
@@ -36,24 +36,24 @@
 
 > 若想更短可用「梅花易数起卦，古籍断语」（11）。
 
-### 推广文本 Promotional Text（82 / 170）
+### 推广文本 Promotional Text（77 / 170）
 
 ```
-十一个具体问题已上线：面试、跳槽、晋升、职场，恋爱、复合、桃花、表白、婚后，走失宠物与失联寻人。每个问题按六十四卦、六个动爻、十二个月令逐篇写成断语，逐篇人工审读。
+十个具体问题已上线：面试、跳槽、晋升、职场，恋爱、复合、桃花、表白、婚后，走失的宠物。每个问题按六十四卦、六个动爻、十二个月令逐篇写成断语，逐篇人工审读。
 ```
 
 推广文本以后可随时改，不用重新送审。
 
-### 描述 Description（1,206 / 4,000）
+### 描述 Description（1,195 / 4,000）
 
 ```
 问卦依《梅花易数》古法断事。立一个具体的问题，起一卦，读一篇专为这一盘写的断语。
 
 【一事一问，问得具体】
-首批开放十一个具体问题：
+首批开放十个具体问题：
 · 事业：这次面试能过吗、该不该跳槽、能不能升上去、眼下职场稳不稳；
 · 感情：恋爱能否确定关系、能否复合、近期有没有新桃花、该不该表白、婚后的日子；
-· 寻找：走失的宠物能否找回、失联的人能否联系上。
+· 寻找：走失的宠物能否找回。
 其他问题会在古籍考据写定后逐项上线。同一件事七天内再问，会先提醒你——初筮告，再三渎。
 
 【一盘一篇断语】
@@ -141,13 +141,13 @@ Wengua · Meihua Yishu
 Plum Blossom I Ching readings
 ```
 
-### Promotional Text（160 / 170）
+### Promotional Text（157 / 170）
 
 ```
-Eleven questions are live: interviews, job moves, promotion, love, reconciliation, a lost pet and more. Each is written out chart by chart and reviewed by hand.
+Ten questions are live: interviews, job moves, promotion, love, reconciliation, a lost pet and more. Each is written out chart by chart and reviewed by hand.
 ```
 
-### Description（3,499 / 4,000）
+### Description（3,447 / 4,000）
 
 ```
 Wengua reads a matter the way the classic Meihua Yishu (Plum Blossom Numerology) does. Pick one clear question, cast a hexagram, and read a judgment written for that exact chart.
@@ -155,10 +155,10 @@ Wengua reads a matter the way the classic Meihua Yishu (Plum Blossom Numerology)
 The menus can be shown in English; the readings and the almanac are written in Simplified Chinese.
 
 ONE MATTER, ONE QUESTION
-Eleven questions open first:
+Ten questions open first:
 • Work: will this interview go through, should I change jobs, will I be promoted, how secure is my job.
 • Love: will we become a couple, can we get back together, is someone new coming, should I say how I feel, our married life.
-• Finding: will my lost pet come home, will I hear from someone I have lost touch with.
+• Finding: will my lost pet come home.
 More questions open one by one as their sources are finished. Ask the same thing again within seven days and the app reminds you first.
 
 ONE CHART, ONE READING
@@ -278,7 +278,7 @@ Readings are not generated at the moment of use and the app is not a chatbot. Fo
 
 OTHER NOTES
 - Health topics open reference passages from the classics only; they do not cast or predict.
-- The missing-person question shows 911 and NCMEC contacts before anything else.
+- The missing-person question is not in this release; the 现实寻人线索 entry gives only real-world help (911, NCMEC).
 - Deleting the account: Menu (top right) > 我的 (Me) > settings (账号、外观、历法) > 删除账号 (Delete account).
 ```
 
