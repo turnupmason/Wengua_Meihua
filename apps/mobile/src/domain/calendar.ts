@@ -174,10 +174,17 @@ export function createCalendarProvider(): CalendarProvider {
   };
 }
 
+let zone: { at: number; tz: string } | null = null;
+/** The device's time zone, read again at most once a minute (a new Intl formatter each call cost ~40 ms at start). */
 export function deviceTimeZone(): string {
+  const now = Date.now();
+  if (zone && now - zone.at < 60_000) return zone.tz;
+  let tz = 'UTC';
   try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   } catch {
-    return 'UTC';
+    /* UTC */
   }
+  zone = { at: now, tz };
+  return tz;
 }

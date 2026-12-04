@@ -339,12 +339,16 @@ export async function judgmentFor(product: Pick<ProductRepository, 'getContent'>
  */
 export function shownWords(j: ProductJudgment, english: boolean) {
   const en = english ? j.en : undefined;
+  // A 详断 that opens with the 简断's own words (some 职场、晋升 readings): not said twice on one page
+  // (走查 2026-12-04). Decided on the Chinese, so the English drops the same paragraph.
+  const first = j.paragraphs[0]?.trim();
+  const skip = first && j.paragraphs.length > 1 && j.short.includes(first) ? 1 : 0;
   return {
     lang: (en ? 'en' : 'zh') as 'en' | 'zh',
     translated: !!en,
     title: en ? en.title : j.title,
     short: en ? en.short : j.short,
-    paragraphs: en ? en.paragraphs : j.paragraphs,
+    paragraphs: (en ? en.paragraphs : j.paragraphs).slice(skip),
     /** A window's words, without the dates it opens with (they are shown on their own line). */
     window: (w: TimingWindow) => (en && w.en ? w.en.text : windowBody(w.text).text),
     /** A window's event alone (for a reminder). */

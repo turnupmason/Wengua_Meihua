@@ -58,4 +58,19 @@ describe('对外文字不带内部信息', () => {
     expect(checked).toBeGreaterThan(3000);
     expect(leaks.slice(0, 10)).toEqual([]);
   }, 300_000);
+  it('drops archive line numbers and reviewers’ notes, and keeps the reasoning (走查 2026-12-04)', () => {
+    const out = publicCalculation([
+      '判断：九四「终不吉也」（804 行），体互生体。',
+      '对照《婚姻占》（531 行）与（《体用互变之诀》796 行）。',
+      '判断：体克用可成。爻吉与末克优先的分歧保留审计，火生土的加力量级未定。',
+      '判断：不指定通知日。用互生体，过程有助。',
+      '吉应 · 收尾：取变用坎水所应亥、子日；显示2026-12-09、2026-12-10（起卦当月匹配）。取期方法为五行卦气。',
+    ]).join('\n');
+    expect(out).not.toMatch(/\d\s*行|审计|量级|不指定|显示20|取期方法|（\s*）/);
+    expect(out).toContain('「终不吉也」，体互生体');
+    expect(out).toContain('《婚姻占》');
+    expect(out).toContain('体克用可成');
+    expect(out).toContain('用互生体，过程有助');
+    expect(out).toContain('取变用坎水所应亥、子日');
+  });
 });

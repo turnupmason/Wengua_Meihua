@@ -499,12 +499,12 @@ describe('断语 lookup (createProductRepository)', () => {
   });
 
   it('groups the 计算说明 as 历法 / 卦象 / 体用 / 取期, and writes window dates for scanning', () => {
-    const lines = ['月令：亥月。', '起卦日：2026-11-12，庚寅日。', '本互变：风地观 → 山地剥 → 风水涣，本卦六二动。', '本用坤土囚，原体巽木相。', '本用受体所克，变用生体。', '体克用须实际处理，依mh-117。', '判断口径：interview-evidence-1.0.0。稿件版本：interview-pass-2.1.0。', '吉应 · 收尾：取变用坎水所应亥、子日；显示2026-11-21、2026-11-22（起卦当月匹配）。'];
+    const lines = ['月令：亥月。', '起卦日：2026-11-12，庚寅日。', '本互变：风地观 → 山地剥 → 风水涣，本卦六二动。', '本用坤土囚，原体巽木相。', '本用受体所克，变用生体。', '体克用须实际处理，依mh-117。', '判断口径：interview-evidence-1.0.0。稿件版本：interview-pass-2.1.0。', '吉应 · 收尾：取变用坎水所应亥、子日。'];
     expect(calculationGroups(lines, (id) => (id === 'mh-117' ? '体用总诀' : null))).toEqual([
       { group: 'calendar', lines: ['月令：亥月。', '起卦日：2026-11-12，庚寅日。'] },
       { group: 'chart', lines: ['本互变：风地观 → 山地剥 → 风水涣，本卦六二动。'] },
       { group: 'bodyUse', lines: ['本用坤土囚，原体巽木相。', '本用受体所克，变用生体。', '体克用须实际处理，依《体用总诀》。'] },
-      { group: 'timing', lines: ['吉应 · 收尾：取变用坎水所应亥、子日；显示2026-11-21、2026-11-22（起卦当月匹配）。'] },
+      { group: 'timing', lines: ['吉应 · 收尾：取变用坎水所应亥、子日。'] },
     ]);
     // A line after 判断口径 that gives no date is still about 取期.
     expect(calculationGroups(['判断口径：x。', '中后阶段可以查分工，日期无充分依据。'], () => null)).toEqual([{ group: 'timing', lines: ['中后阶段可以查分工，日期无充分依据。'] }]);

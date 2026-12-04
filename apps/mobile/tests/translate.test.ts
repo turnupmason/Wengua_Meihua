@@ -130,6 +130,13 @@ describe('a saved reading given its English later', () => {
     expect({ ...j, en: undefined, timing: null }).toEqual({ ...ready(), en: undefined, timing: null });
   });
 
+  it('does not repeat in 详断 the paragraph the 简断 already says (Chinese and English alike)', () => {
+    const j = ready({ short: '前句。一。', paragraphs: ['一。', '二。'], en: { title: 'T', short: 'S', paragraphs: ['One.', 'Two.'] } });
+    expect(shownWords(j, false).paragraphs).toEqual(['二。']);
+    expect(shownWords(j, true).paragraphs).toEqual(['Two.']);
+    expect(shownWords(ready({ short: '别的。', paragraphs: ['一。', '二。'] }), false).paragraphs).toEqual(['一。', '二。']);
+  });
+
   it('never for another 断语, or one that has English already', () => {
     expect(() => withEnglish(record(ready()), ready({ en, decisionId: 'other' }))).toThrow();
     expect(() => withEnglish(record(ready({ en })), ready({ en }))).toThrow();

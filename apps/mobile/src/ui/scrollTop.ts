@@ -25,6 +25,8 @@ export function usePageScroll(open: unknown): { mark: RefObject<HTMLSpanElement 
   const was = useRef(!!open);
   useLayoutEffect(() => {
     const now = !!open;
+    // Mounted with no page open, or still none: nothing to move, so no layout to read (走查 2026-12-04).
+    if (!now && !was.current) return;
     const sc = scrollParent(mark.current);
     if (sc) {
       if (now) sc.scrollTop = 0;

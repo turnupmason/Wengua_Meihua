@@ -177,8 +177,9 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, t, o
       sceneInsets.headerPx = el.getBoundingClientRect().height;
       el.closest<HTMLElement>('.temple')?.style.setProperty('--board-header', `${sceneInsets.headerPx}px`);
     };
-    update();
-    if (typeof ResizeObserver === 'undefined') return;
+    // ResizeObserver reports the size once on observe, after layout: no synchronous read on every
+    // ritual phase (走查 2026-12-04: a 130–150 ms forced layout as the 卦笺 opens).
+    if (typeof ResizeObserver === 'undefined') return void update();
     const ro = new ResizeObserver(update);
     ro.observe(el, { box: 'border-box' });
     return () => ro.disconnect();
@@ -217,8 +218,9 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, t, o
         el.closest<HTMLElement>('.temple')?.style.setProperty('--board-footer', `${h}px`);
       }
     };
-    update();
-    if (typeof ResizeObserver === 'undefined') return;
+    // ResizeObserver reports the size once on observe, after layout: no synchronous read on every
+    // ritual phase (走查 2026-12-04: a 130–150 ms forced layout as the 卦笺 opens).
+    if (typeof ResizeObserver === 'undefined') return void update();
     const ro = new ResizeObserver(update);
     ro.observe(el, { box: 'border-box' });
     return () => ro.disconnect();

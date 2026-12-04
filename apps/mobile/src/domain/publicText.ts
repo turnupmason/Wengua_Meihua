@@ -34,7 +34,7 @@ const INTERNAL =
 const RULE_PHRASE = /(?:并)?依(?:据)?(?:现行|冻结|本库|已更新的)?[^，。；]{0,30}?(?:专条|判据|规则|应用|拆分|口径|条|结果)(?=定为|定|取|判为|判)/g;
 const NOW = /(?:维持)?现行(?=定|以|因|取|判|将|按|仍|据|保留)/g;
 const WORKING_NOTE =
-  /审议|审核|复核|润色|签名|用户|擅|翻判|异读|取法|裁决|裁定|项目|算法|留待|另列|另留|开放|口径|现行|规则|判据|分组|闸门|待核|本库|定稿|冻结|专条|回改|作者|稿|正文|原结果|优先关系|优先次序|权重|阈值|定量|量定|不许|不得|写成|写为|缩成|改写|改标|拼成|故事|虚构|捏造|预设|不把|不将|不能把|不可把|不当作|不取真实|仅论|现代只|现代应用|[A-Za-z]{4,}/;
+  /审议|审核|复核|润色|签名|用户|擅|翻判|异读|取法|裁决|裁定|项目|算法|留待|另列|另留|开放|口径|现行|规则|判据|分组|闸门|待核|本库|定稿|冻结|专条|回改|作者|稿|正文|原结果|优先关系|优先次序|权重|阈值|定量|量定|不许|不得|写成|写为|缩成|改写|改标|拼成|故事|虚构|捏造|预设|不把|不将|不能把|不可把|不当作|不取真实|仅论|现代只|现代应用|审计|张力|量级|不指定|不虚定|不量化|不作实际|无可再翻|本篇|另见|取期方法|当月匹配|不是未知|非远程|GPS|不量作|不推现实|均不推|只核景|是类推|不混囚|[A-Za-z]{4,}/;
 
 /** A line of reasoning without the working notes in it (empty if nothing else is left). */
 export function withoutWorkingNotes(line: string): string {
@@ -69,6 +69,12 @@ export function publicCalculation(lines: readonly string[]): string[] {
     if (/〈|\.txt/.test(x) || (/^对照注疏/.test(x) && (x.includes('\n') || x.length > 160))) continue;
     // A book's line numbers after its title (《梅花》494–495、《说卦》09.11:35–36): the title is enough.
     x = x.replace(/（现代应用）/g, '').replace(/(《[^》]+》)\s*[\d.:：–—\-、]+(?=[、，。；）]|$)/g, '$1');
+    // …and the line numbers of the archive itself: 「（804 行）」「》796 行」「第531行」 (走查 2026-12-04).
+    x = x
+      .replace(/(》)\s*\d+(?:\s*[–—\-、~]\s*\d+)*\s*行/g, '$1')
+      .replace(/[（(]\s*第?\d+(?:\s*[–—\-、~]\s*\d+)*\s*行\s*[）)]/g, '')
+      .replace(/第?\d+(?:\s*[–—\-、~]\s*\d+)*\s*行(?=[）)，。；、]|$)/g, '')
+      .replace(/（\s*）|\(\s*\)/g, '');
     // 「判断：」 and the like keep their label when the reasoning after it is kept.
     const label = /^[^：]{1,8}：/.exec(x)?.[0] ?? '';
     const kept = withoutWorkingNotes(x.slice(label.length));

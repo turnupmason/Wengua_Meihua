@@ -48,8 +48,12 @@ export function useTrayDrag(panel: RefObject<HTMLElement | null>) {
     [panel],
   );
   // Where it was left last time (re-clamped to this screen).
+  // Nothing to place when it was left open (offset 0): no layout read at mount (走查 2026-12-04, a
+  // 100 ms+ forced layout as the home appears); otherwise on the next frame, after the page is laid out.
   useEffect(() => {
-    place(offset);
+    if (!offset) return;
+    const id = requestAnimationFrame(() => place(offset));
+    return () => cancelAnimationFrame(id);
   }, [place]);
   // Going to 藏经阁 or 问事录 puts it back as it was (fully open) for the return to 问事香案.
   useEffect(
