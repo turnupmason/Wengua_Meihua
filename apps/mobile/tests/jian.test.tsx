@@ -55,8 +55,8 @@ describe('卦笺', () => {
     // 水风井 九五 moves: 用 is the upper 坎水, 体 the lower 巽木, drawn in the figure; an arrow and 动爻 at the moving line.
     expect([...document.querySelectorAll('.gua-role text')].map((x) => x.textContent)).toEqual(['用', '坎水', '体', '巽木']);
     expect(document.querySelector('.gua-moving text')?.textContent).toBe('动爻');
-    // 体用 in full: trigram, element, 旺衰 in 亥月, the relation.
-    expect(document.querySelector('.jian-tiyong')?.textContent).toContain('体 巽木（相） · 用 坎水（旺） · 用生体');
+    // 体用 in full: trigram, element, 旺衰 in 亥月 in everyday words (相 有力, 旺 力最强), the relation.
+    expect(document.querySelector('.jian-tiyong')?.textContent).toContain('体 巽木（有力） · 用 坎水（力最强） · 用生体');
     expect(document.querySelectorAll('.jian-yao.is-moving')).toHaveLength(1);
     // Shown: everything shows, and the main button ends the reading.
     rerender(<GuaJian {...props} writing={null} />);

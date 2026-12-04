@@ -351,3 +351,11 @@ export function shownWords(j: ProductJudgment, english: boolean) {
     event: (w: Pick<TimingWindow, 'event' | 'en'>) => (en && w.en ? w.en.event : w.event),
   };
 }
+
+/** 「就是今天」/「就是明天」 when one of a window's days is today, or it opens tomorrow (the device's day). */
+export function soonOf(dates: readonly string[], today: string): 'today' | 'tomorrow' | null {
+  const ds = isoDates(dates);
+  if (ds.includes(today)) return 'today';
+  const tomorrow = new Date(Date.parse(`${today}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
+  return ds.includes(tomorrow) && ds.every((d) => d > today) ? 'tomorrow' : null;
+}

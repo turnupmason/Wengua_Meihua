@@ -796,3 +796,17 @@ body.paper.night .jian-mt { color: #a89d8b; }
 .jian-timing .jian-valence { display: block; margin: 1px 0 2px; font: 500 12.5px var(--sans); letter-spacing: 0.04em; color: #8a7f6f; }
 body.paper.night .jian-timing .jian-valence { color: #a89d8b; }
 .script-title.is-en { font-size: 20px; line-height: 1.4; }
+/* 同一时辰再起卦的说明（新手试用 2026-12-04）：一条朱线引着的一小段话，下面一个改用数字起卦的链接。 */
+.same-hour { margin: 12px 0 0; padding: 10px 12px 10px 14px; border-left: 2px solid #ac5145; border-radius: 0 10px 10px 0; background: rgba(172, 81, 69, 0.08); text-align: left; }
+.same-hour p { margin: 0; font: 13.5px/1.7 var(--sans); color: inherit; opacity: 0.88; }
+.same-hour button { appearance: none; border: 0; background: none; margin-top: 6px; padding: 4px 0; font: 500 13.5px var(--sans); color: #c46a5c; cursor: pointer; }
+body.paper:not(.night) .home-panel .same-hour button { color: #ac5145; }
+/* 卦象下面的「看不懂这些字？」：一行小字链接，居中，不抢卦象。 */
+.jian-howto { display: block; margin: 10px auto 0; padding: 6px 10px; appearance: none; border: 0; background: none; font: 500 13px var(--sans); letter-spacing: 0.02em; color: var(--tong, #c9a96a); cursor: pointer; text-decoration: underline; text-decoration-color: rgba(201, 169, 106, 0.45); text-underline-offset: 4px; }
+/* 23 点后起卦：时辰下面一行小字「子时按次日算」，与时辰对齐。 */
+body.paper .cast-fact:has(.zi-note) { flex-wrap: wrap; row-gap: 2px; }
+body.paper .cast-fact small.zi-note, .method-time + .zi-note, .zi-note { flex-basis: 100%; width: auto; padding-left: calc(4.5em + 12px); font: 12.5px/1.5 var(--sans); color: inherit; opacity: 0.7; }
+/* 应期窗口就在今天或明天：日期后面一枚小朱签。 */
+.jian-soon { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: #ac5145; color: #fff; font: 500 11.5px/1.6 var(--sans); font-style: normal; letter-spacing: 0.04em; vertical-align: 2px; white-space: nowrap; }
+/* 会员页：先一句免费能得到什么，再列会员权益。 */
+.member-free-note { margin: 2px 0 10px; font: 13.5px/1.7 var(--sans); color: var(--shiqing, #6f6656); }

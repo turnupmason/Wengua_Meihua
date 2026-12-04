@@ -24,7 +24,8 @@ import type { SynthStage } from './Verdict';
 import type { Reading } from '../knowledge/knowledge';
 import type { Strings } from '../domain/i18n';
 import type { Lang } from '../domain/settings';
-import { calculationGroups, chronological, shownWords, windowBody, windowDates } from '../domain/judgment';
+import { calculationGroups, chronological, shownWords, soonOf, windowBody, windowDates } from '../domain/judgment';
+import { localDay } from '../domain/followup';
 import type { JudgmentView } from './DetailSheet';
 import { labelled } from './judgmentText';
 import { plainFirst } from './plainFirst';
@@ -142,10 +143,16 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
           ))}
         </section>
         <p className="jian-tiyong">
-          {tiyongLine(t, reading, j?.monthBranch)}
+          {tiyongLine(t, reading, j?.monthBranch, true)}
           <i>·</i>
           {line.label}{lang === 'en' ? ' moves' : '动'}
         </p>
+        {/* The nine words of a 卦笺, for this chart, a tap away (新手试用 2026-12-04: only found at the very bottom). */}
+        {onStudy && unveiled && (
+          <button type="button" className="jian-howto" onClick={onStudy}>
+            {t.jianHowTo}
+          </button>
+        )}
         </div>
 
         {j && words ? (
@@ -209,7 +216,12 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
                               {w.valence}
                             </span>
                             <div>
-                              {when && <b>{around ? (lang === 'en' ? `around ${when}` : `${when}前后`) : when}</b>}
+                              {when && (
+                                <b>
+                                  {around ? (lang === 'en' ? `around ${when}` : `${when}前后`) : when}
+                                  {soonOf(w.dates, localDay(new Date())) && <em className="jian-soon">{soonOf(w.dates, localDay(new Date())) === 'today' ? t.soonToday : t.soonTomorrow}</em>}
+                                </b>
+                              )}
                               {lang === 'en' && <small className="jian-valence">{t.valenceWord(w.valence)}</small>}
                               <p lang={words.lang}>{words.window(w)}</p>
                             </div>

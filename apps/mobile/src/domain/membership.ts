@@ -143,6 +143,10 @@ export function createMembership(store: KeyValueStore = safeStore('local'), { op
     tutorialUsed() {
       return !!read().tutorialCast;
     },
+    /** The 新手引导's cast, if made here (it is practice: never offered as 「问过」 the same matter). */
+    tutorialCastId(): string | null {
+      return read().tutorialCast ?? null;
+    },
     /** Marks this cast as the 新手引导's: it is not counted against today's readings. */
     markTutorial(castId: string) {
       const e = read();

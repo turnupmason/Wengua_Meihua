@@ -201,6 +201,8 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
           {!member && (
             <>
               {/* 权益一条一行打勾，先看到能得到什么，再选方案（2026-12-03）。 */}
+              {/* What the free plan gives, said beside what membership adds (新手试用 2026-12-04). */}
+              <p className="member-free-note">{t.memberFreeNote}</p>
               <ul className="member-perks" aria-label={t.memberTitle}>
                 {t.memberBenefits.split(' · ').map((b) => (
                   <li key={b}>{b}</li>

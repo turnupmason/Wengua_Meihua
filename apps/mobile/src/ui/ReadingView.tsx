@@ -21,7 +21,8 @@ import { HexagramSVG } from './HexagramSVG';
 import { topicById } from '../domain/topics';
 import { cautionsFor, practicalAdviceFor, questionById, subtypeById } from '../domain/questionCatalog';
 import { labelled, missingText } from './judgmentText';
-import { calculationGroups, chronological, shownWords, windowBody, windowDates } from '../domain/judgment';
+import { calculationGroups, chronological, shownWords, soonOf, windowBody, windowDates } from '../domain/judgment';
+import { localDay } from '../domain/followup';
 import { answerText, conclusionText, synthText, weatherText, type SynthStage } from './Verdict';
 import type { ReadingSnapshot } from '../domain/cast';
 import { DisplayGradeText, domainTitle } from './text';
@@ -445,6 +446,7 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
                           <li key={w.event + w.text} className={w.valence === '吉' ? 'is-good' : w.valence === '凶' ? 'is-bad' : ''}>
                             <p className="timing-when">
                               {when && <b>{around ? (lang === 'en' ? `around ${when}` : `${when}前后`) : when}</b>}
+                              {soonOf(w.dates, localDay(new Date())) && <em className="jian-soon">{soonOf(w.dates, localDay(new Date())) === 'today' ? t.soonToday : t.soonTomorrow}</em>}
                               <span className="timing-tag">{lang === 'en' ? t.valenceWord(w.valence) : valence(w.valence)}</span>
                             </p>
                             <p className="timing-text" lang={words.lang}>

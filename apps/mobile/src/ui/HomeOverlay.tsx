@@ -108,6 +108,8 @@ interface Props {
   me?: MeData;
   /** 今日一卦, offered until opened that day (after any 回访). */
   daily?: DailyView | null;
+  /** The latest casts (newest first): one made in this same 时辰 by the hour gives this same hexagram. */
+  recentCasts?: readonly { createdAt: string; method: string; hex: string }[];
 }
 
 /**
@@ -371,7 +373,7 @@ const takeArrivalAsk = () => {
   return on;
 };
 
-export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error, onForm, onSettings, onEnter, onLibrary, onHistory, onTitle, onDebug, onSignOut, onMembership, memberLine, busy = false, followup = null, daily = null, me }: Props) {
+export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error, onForm, onSettings, onEnter, onLibrary, onHistory, onTitle, onDebug, onSignOut, onMembership, memberLine, busy = false, followup = null, daily = null, me, recentCasts }: Props) {
   const [showSettings, setShowSettings] = useState(false);
   // 个人资料 (头像与名字), over 我的 or 设置.
   const [showProfile, setShowProfile] = useState(false);
@@ -404,6 +406,41 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
   }, [provider, moment.getTime(), settings.ziHour, settings.calendarClock, settings.lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const [mk, dk] = METHOD_KEY[form.method];
+  // After 23:00 the 子时 belongs to the next day (新手试用 2026-12-04: 「十月廿六」 beside a record dated the 3rd).
+  const ziNote =
+    !Number.isNaN(moment.getTime()) && moment.getHours() === 23 && settings.ziHour === 'zi-starts-next-day'
+      ? t.ziNextDay(moment.toLocaleString(settings.lang === 'en' ? 'en-US' : 'zh-CN', { month: settings.lang === 'en' ? 'short' : 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }))
+      : null;
+  // Cast by the hour, in a 时辰 already cast in: the same hexagram comes again. Said before casting,
+  // with the way to another (a counted number).
+  const sameHour = useMemo(() => {
+    if (form.method !== 'classical-time' || timeText === '—') return null;
+    for (const r of recentCasts ?? []) {
+      if (r.method !== 'classical-time') continue;
+      try {
+        const cal = provider.resolve({ instant: new Date(r.createdAt), timeZone: deviceTimeZone(), policy: { ziHour: settings.ziHour, clock: settings.calendarClock } });
+        if (castTimeText(cal, settings.lang) === timeText) return r.hex;
+      } catch {
+        /* an unreadable old record: skip it */
+      }
+    }
+    return null;
+  }, [recentCasts, timeText, form.method, provider, settings.ziHour, settings.calendarClock, settings.lang]);
+  const sameHourNote = sameHour && (
+    <div className="same-hour" role="note">
+      <p>{t.sameHourText(sameHour)}</p>
+      <button
+        type="button"
+        onClick={() => {
+          onForm({ ...form, ...NO_METHOD_INPUT, method: 'object-count' });
+          setMethodStep('input');
+          setShowMethods(true);
+        }}
+      >
+        {t.sameHourUseNumber} ›
+      </button>
+    </div>
+  );
 
   const [showMethods, setShowMethods] = useState(false);
   // The sheet in two steps: the method's own page of inputs, and the list (← from that page).
@@ -551,6 +588,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               <span className="cast-fact">
                 <small>{t.castTimeLabel}</small>
                 <b>{timeText}</b>
+                {ziNote && <small className="zi-note">{ziNote}</small>}
               </span>
               <em>{t.moreMethods} ›</em>
             </button>
@@ -566,6 +604,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
           </button>
           )}
         </div>
+        {sameHourNote}
       </>
     )}
     {/* 确认页不再空着（2026-12-03，用户：这个页面太空了）：这一卦会得到什么，起卦前心里记着什么。 */}
@@ -936,6 +975,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
                   <span className="cast-fact">
                     <small>{t.castTimeLabel}</small>
                     <b>{timeText}</b>
+                    {ziNote && <small className="zi-note">{ziNote}</small>}
                   </span>
                   <em>{t.moreMethods} ›</em>
                 </button>
@@ -951,6 +991,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               </button>
               )}
             </div>
+            {sameHourNote}
           </>
         )}
         {error && <p className="error" role="alert">{error}</p>}

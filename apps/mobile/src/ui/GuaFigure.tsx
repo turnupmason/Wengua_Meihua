@@ -114,10 +114,12 @@ export function qiOf(element: string, monthBranch: string | null | undefined): s
 }
 
 /** The chart's 体用 in a line: 体 巽木（相）· 用 坎水（旺）· 用生体. */
-export function tiyongLine(t: Strings, r: Reading, month: string | null | undefined) {
+export function tiyongLine(t: Strings, r: Reading, month: string | null | undefined, plain = false) {
   const b = r.body;
   const u = r.use;
   const edge = r.edges.find((e) => e.targetRole === 'use');
-  const tag = (s: string) => (s ? `（${s}）` : '');
+  // plain (the 卦笺): 力量 in everyday words, 最强 … 最弱, not 旺相休囚死 (新手试用 2026-12-04: 「体 离火（死）」
+  // read as a verdict on the asker). The 研习 page keeps the classical words it teaches.
+  const tag = (s: string) => (s ? `（${plain ? t.qiPlain[s] ?? s : s}）` : '');
   return `${t.jianBody} ${b.trigram}${b.element}${tag(qiOf(b.element, month))} · ${t.jianUse} ${u.trigram}${u.element}${tag(qiOf(u.element, month))}${edge ? ` · ${t.relationWords[edge.type] ?? edge.label}` : ''}`;
 }

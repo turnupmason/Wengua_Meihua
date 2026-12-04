@@ -327,7 +327,12 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
           <>
           {!ready && <p className="splash-waiting" role="status">{t.lightingHall}</p>}
           <div className={`splash-enter-wrap ${ready ? '' : 'is-waiting'}`} aria-hidden={!ready}>
-            {profile && <p className="splash-welcome">{profile.name ? t.welcomeBack.replace('{name}', profile.name) : t.welcomeGuest}</p>}
+            {/* A name taken from the e-mail address (no name set) is not a greeting: 「t，欢迎回来」 (新手试用 2026-12-04). */}
+            {profile && (
+              <p className="splash-welcome">
+                {profile.name && !(profile.email && profile.name === profile.email.split('@')[0].slice(0, 16)) ? t.welcomeBack.replace('{name}', profile.name) : t.welcomeGuest}
+              </p>
+            )}
             <button
               type="button"
               className="splash-enter"

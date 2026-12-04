@@ -337,6 +337,11 @@ export function App() {
     setRecord(repaired);
   }, [history, productFor, settings.lang]);
 
+  // The latest casts, for the confirm page's 同一时辰 note (read again after each cast or deletion).
+  const recentCasts = useMemo(
+    () => history.list().slice(0, 12).map((r) => ({ createdAt: r.createdAt, method: r.method, hex: `${r.stages.primary.name} → ${r.stages.changed.name}` })),
+    [history, record?.castId, memberRev], // eslint-disable-line react-hooks/exhaustive-deps
+  );
   // 应期 are part of 详断: only records whose 详断 the visitor can read are asked about or reminded of.
   const readableRecords = useCallback(() => history.list().filter((r) => canRead(r.castId)), [history, canRead]);
   const reminderText = useCallback(
@@ -552,7 +557,9 @@ export function App() {
     }
     // Same matter within seven days? Offer the original reading first (no new cast is used).
     if (!confirmedRepeat) {
-      const earlier = sameMatterCandidate(history.list(), form.questionId);
+      // The 新手引导's practice cast is not a matter asked (新手试用 2026-12-04).
+      const practiceId = membership.tutorialCastId();
+      const earlier = sameMatterCandidate(history.list().filter((r) => r.castId !== practiceId), form.questionId);
       if (earlier) {
         setRepeatOf(earlier);
         return;
@@ -984,6 +991,8 @@ export function App() {
             form,
             error: entryError,
             pace,
+            // 同一时辰起过的卦（新手试用 2026-12-04：一小时内问四件事卦全一样，以为是写死的）。
+            recentCasts,
             onForm: (f: typeof form) => {
               setEntryError(null);
               setForm(f);
