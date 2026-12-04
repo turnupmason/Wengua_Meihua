@@ -184,7 +184,7 @@
 - 只返回这一卦、这一动爻、这个月令的那一篇。只给简断时，详断、应期、计算说明都不出服务器。
 - 每个账号每小时最多 60 次、每天 200 次查询；同一次起卦（cast id）第一次问的是哪一卦就固定了，不能拿去查别的卦。
 - 次数和赠阅都记在服务器（表 `casts`），清本机数据不会重置。会员到期时间由 `claim-purchases` 从 RevenueCat 抄进表 `memberships`。
-- 网页（Stripe）买的会员，RevenueCat 记的是 Stripe 的商品号，不是 `wengua.member.yearly`。2026-12-04 起 `claim-purchases` 查 Offering 里「年度」套餐（`$rc_annual`）对应的商品号，再按我们自己的商品号写进 `memberships.product_id`，`reading_access()` 才给网页年度会员每天 5 卦（3 天试用期内也算年度）。改了要重新部署：`npx supabase functions deploy claim-purchases`。保险起见可在 Supabase → Edge Functions → Secrets 加 `STRIPE_YEARLY`=年度的 Stripe 价格号（`price_…`，多个用逗号）。
+- 网页（Stripe）买的会员，RevenueCat 记的是 Stripe 的商品号，不是 `wengua.member.yearly`。2026-12-04 起 `claim-purchases` 查 Offering 里「年度」套餐（`$rc_annual`）对应的商品号，再按我们自己的商品号写进 `memberships.product_id`，`reading_access()` 才给网页年度会员每天 5 卦（3 天试用期内也算年度）。改了要重新部署：`npx supabase functions deploy claim-purchases`。年度的 Stripe 价格号 `price_1UifSHCSRpJPE1R1pwW6zBYD` 已写进代码，**12-04 也已设为 Secret `STRIPE_YEARLY`**（以后换价格号，在这里加，多个用逗号）。
 - 网页上暂不卖：会员和次数在 iPhone App 里买，用同一账号登录，网页上也能看全文。以后网页收款用 RevenueCat Web Billing（Stripe，要公司的 Stripe 账号）。
 - 数据库：在 SQL Editor 里运行过 [`20261117000000_credits.sql`](../apps/mobile/supabase/migrations/20261117000000_credits.sql) 和 [`20261118000000_readings.sql`](../apps/mobile/supabase/migrations/20261118000000_readings.sql)（2026-11-18 已运行）。
 
