@@ -107,19 +107,38 @@ export function orderedTiming(timing,favourable) {
  const f=arr=>arr.filter((x,i)=>keep[i]);
  return {...timing,slots:f(timing.slots),paragraphs:f(timing.paragraphs),dateMatches:f(timing.dateMatches)};
 }
-export function shortBlock(a,timing) {
+export function shortBlock(a,timing,delay) {
  const [c,adv]=a.short.split('\n'),l3=shortLine3(timing,a.outcome==='favourable');
- return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意：${l3}`:'')];
+ // 阻节：第三行后补一句耽搁约几天（原书按卦数计，见 delayNote）。
+ const lag=delay?(delay.match(/约耽搁(.+?)天/)||[])[1]:null;
+ return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意：${plainTiming(l3)}${lag?`中途可能耽搁约${lag}天。`:''}`:'')];
+}
+// 阅读页演示起卦日：每个月令取该节气月中的 12 日，「本月」就是这一篇的月份。
+export const DEMO_BY_BRANCH={寅:'2027-02-12',卯:'2027-03-12',辰:'2027-04-12',巳:'2027-05-12',午:'2027-06-12',未:'2027-07-12',申:'2027-08-12',酉:'2027-09-12',戌:'2027-10-12',亥:'2026-11-12',子:'2026-12-12',丑:'2027-01-12'};
+// 白话显示：吉凶标签换成白话；不相连的两天写「某号和某号」。
+const NUM={乾:1,兑:2,离:3,震:4,巽:5,坎:6,艮:7,坤:8},CN='零一二三四五六七八';
+export function plainTiming(text){
+ return String(text).replace(/，属吉应。/g,'，是好事。').replace(/，属凶应。/g,'，是不利的消息。').replace(/，属耗应。/g,'，要多花些精力。')
+  .replace(/(本月|下月)(\d+)、(\d+)号/g,(m,w,a,b)=>Number(b)===Number(a)+1?m:`${w}${a}号和${b}号`);
+}
+// 阻节（判能过而有克体之卦）：原书《占卦诀》「便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之」，按先天卦数计耽搁天数，不另给日期窗口（用户 2026-12-04 定）。
+export function delayNote(reading,favourable){
+ if(!favourable)return null;
+ const ctl=reading.edges.filter(e=>e.type==='use_controls_body').map(e=>reading.nodes.find(n=>n.role===e.targetRole).trigram);
+ if(!ctl.length)return null;
+ return `中途有${ctl.length>1?'几':'一'}道阻碍，按原书以卦数计耽搁的日子，约耽搁${ctl.map(t=>CN[NUM[t]]).join('、')}天，出结果的日子可能因此往后推。`;
 }
 export function renderHex(ctx,bundle) {
  const id=bundle.source.primaryId,name=ctx.library.getHexagram(id).name,s=stem(id);
  const out=[`# ${id} · ${name}：六动爻与十二月令`,
- `本页为逐月长稿预览中的${name}，共 ${bundle.source.articles.length} 篇：六个动爻各写十二个月。作者全文读回及古籍解释分歧见[核读记录](../../../${RECEIPT_DIR}/${s}.json)。`,
+ `本页为逐月长稿预览中的${name}，共 ${bundle.source.articles.length} 篇：六个动爻各写十二个月。`,
  `[返回预览目录](README.md) · [查看原版作对照](../${s}.md)`,
- `应期日期以 ${DEMO_DATE} 为演示基准，实际使用按起卦日换算。本页的“本轮”只指本轮面试。`];
+ `每篇的日子按那个月的演示起卦日（当月 12 日）换算，「本月」就是那一篇的月份；实际使用按你的起卦日换算。本页的“本轮”只指本轮面试。`];
  for(const a of bundle.source.articles) {
-  const r=readingFor(ctx,id,a),row=rowFor(bundle,a),timing=orderedTiming(resolveTiming(r,a),a.outcome==='favourable');
-  const timingReason=typeof a.timing==='string'?a.timing:timing.slots.map(s=>s.reason).join(' ');
+  const date=DEMO_BY_BRANCH[a.monthBranch],fav=a.outcome==='favourable';
+  const r=readingFor(ctx,id,a,date),row=rowFor(bundle,a),raw=orderedTiming(resolveTiming(r,a,date),fav),delay=delayNote(r,fav);
+  const timing={...raw,paragraphs:raw.paragraphs.map(plainTiming)};
+  const timingReason=typeof a.timing==='string'?a.timing:timing.slots.map(s=>s.reason).join('')+(delay?'盘中有克体之卦，事有阻节，原书「便看克体卦气阻于几日」，按卦数计耽搁天数。':'');
   const effects=row.decision.indirectEffectsApplied||[];
   // Collate this quotation for the monthly reading page without changing chart facts.
   const xiaoguoFourth=id===62&&a.movingLine===4;
@@ -129,12 +148,12 @@ export function renderHex(ctx,bundle) {
    throw new Error('Unexpected wording for hex-62-line-4; recheck the punctuation witness');
   const displayedLine=xiaoguoFourth?collatedLine:r.selectedMovingLine.text;
   const v4=a.short.includes('\n');
-  out.push(`## ${r.selectedMovingLine.label}动 · ${a.monthBranch}月`,a.title,Object.values(r.stages).map(s=>s.name).join(' → '),...(v4?shortBlock(a,timing):[]),...a.paragraphs,
-   '### 应期参考',...(timing.slots.length?['以下为传统推算的参考窗口。']:[]),...timing.paragraphs,
+  out.push(`## ${r.selectedMovingLine.label}动 · ${a.monthBranch}月`,a.title,Object.values(r.stages).map(s=>s.name).join(' → '),...(v4?shortBlock(a,timing,delay):[]),...a.paragraphs,
+   '### 应期参考',...(timing.slots.length?[`以下为传统推算的参考窗口，日子按演示起卦日 ${date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日')}换算。`]:[]),...timing.paragraphs,...(delay?[delay]:[]),
    '<details>\n<summary>卦理与出处</summary>',
    `判断：本轮面试${a.outcome==='favourable'?'能通过':'不能通过'}。`+r.edges.map(e=>{const n=r.nodes.find(n=>n.role===e.targetRole);return LABELS[n.role]+n.trigram+n.element+REL_LABELS[e.type];}).join('；')+'。',
    `旺衰：${a.monthBranch}月，`+r.nodes.filter(n=>n.role!=='body_inherited').map(n=>LABELS[n.role]+n.trigram+n.element+n.strength.state).join('；')+'。',
-   ...(effects.length?['间接作用：按本库所取的一层作用解释，'+effects.map(e=>{const n=r.nodes.find(n=>n.role===e.role);return LABELS[e.role]+n.trigram+n.element+'：'+e.label;}).join('；')+'。上列月令五态保持原值，不作连环累计。']:[]),
+   ...(effects.length?['间接作用：'+effects.map(e=>{const n=r.nodes.find(n=>n.role===e.role);return LABELS[e.role]+n.trigram+n.element+'：'+e.label;}).join('；')+'。']:[]),
    `爻辞：${r.selectedMovingLine.label}「${displayedLine}」；象曰「${r.selectedMovingLine.image}」。`,
    ...(xiaoguoFourth?['句读依据：本页依[《周易正义·小过》](https://zh.wikisource.org/zh-hans/周易正義/06小過)及程、朱注连读“勿用永贞”。王孔重免咎而不足长行其正，程传重随时之宜，不可固守。']:[]),
    ...(a.chartNote?['盘面：'+a.chartNote]:[]),
@@ -142,7 +161,7 @@ export function renderHex(ctx,bundle) {
    ...(a.decisionCorrection?['结论订正：'+a.decisionCorrection.reason+' 原结论为「'+(a.decisionCorrection.old.outcome==='favourable'?'能通过':'不能通过')+'」，原判断、原取期与改前全文保存在作者源的 decisionCorrection 及[改前存档](../../../sources/editorial/interview-pass/monthly-immediate-response-replaced/'+s+'.json)中；依据见[即应订正记录](../../review/INTERVIEW_IMMEDIATE_RESPONSE_20261201.md)。']:[]),
    '取期依据：'+timingReason,
    '原书相关条文（供对照，并非每条都适用于本盘）：',
-   [...(a.decisionCorrection?.quotes||[]),...row.decision.sourceEvidence].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
+   [...(a.decisionCorrection?.quotes||[]),...row.decision.sourceEvidence.filter(e=>!/谒见占/.test(e.title)),...(Array.isArray(a.timing)&&a.timing.some(s=>s[0]==='name-body')?[{title:'求名占第九',quote:'若无克体之卦，则名易就，止看卦体时序之类，以定日期。'}]:[]),...(delay?[{title:'占卦诀',quote:'若有生体之卦，又有克体之卦，则事有阻节，好中不足。便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之。'}]:[])].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
    '</details>',...(v4?[]:['<details>\n<summary>简断摘要</summary>',a.short,'</details>']));
  }
  return out.join('\n\n')+'\n';
