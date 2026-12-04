@@ -93,11 +93,12 @@ export function shortLine3(timing,favourable) {
  const res=pick(/^(name-support|name-body|name-overcome)$/,LINE3_GOOD);
  // 判不好先取克体之卦的事败之日（793 行），没有才退到耗力之日（968 行，测试者「最多写耗力之日」），与 App watchWindow 一致。
  const bad=pick(/^control$/,LINE3_BAD);
- const i=favourable?(res>=0?res:pick(/^(support|equal)$/,LINE3_GOOD)):(bad>=0?bad:pick(/^drain$/,LINE3_BAD));
+ // 判不好只取事败之日；没有就不显示第三行（用户 2026-12-04 第十二轮定：耗力日放第三行，读者以为对方还在要材料、还有希望）。
+ const i=favourable?(res>=0?res:pick(/^(support|equal)$/,LINE3_GOOD)):bad;
  // 原书不给日子的盘不显示第三行（测试者 2026-12-04，用户定），不编日子。
  if(i<0)return null;
  const when=(timing.paragraphs[i].match(/^可留意(.+?)前后/)||[])[1];
- return when?`${when}前后：${timing.slots[i].event}。`+(!favourable&&timing.slots[i].kind==='drain'?'这是要你多花精力的事，不是结果消息。':''):null;
+ return when?`${when}前后：${timing.slots[i].event}。`:null;
 }
 // 时间先后（测试者第三轮，2026-12-04）：判好以名成之日、判不好以事败之日为终点，第一个日子晚于终点的其他窗口不列，
 // 免得「先等来没通过的消息，后又来补材料」。日子按起卦日换算，先后随起卦日而变，所以在显示时筛。App 的 watchWindow 同规则。
@@ -168,7 +169,7 @@ export function shortBlock(a,timing,delay) {
  const [c,adv]=a.short.split('\n'),l3=shortLine3(timing,a.outcome==='favourable');
  // 阻节：第三行后补一句耽搁约几天（原书按卦数计，见 delayNote）。
  const lag=delay?(delay.match(/约耽搁(.+?)天/)||[])[1]:null;
- return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意${plainTiming(l3)}${lag?`途中可能另有约${lag}天的耽搁。`:''}`:'')];
+ return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意${plainTiming(l3)}${lag?`中途有阻碍，消息可能再晚约${lag}天。`:''}`:'')];
 }
 // 阅读页演示起卦日：每个月令取该节气月中的 12 日，「本月」就是这一篇的月份。
 export const DEMO_BY_BRANCH={寅:'2027-02-12',卯:'2027-03-12',辰:'2027-04-12',巳:'2027-05-12',午:'2027-06-12',未:'2027-07-12',申:'2027-08-12',酉:'2027-09-12',戌:'2027-10-12',亥:'2027-11-12',子:'2027-12-12',丑:'2028-01-12'};
@@ -183,7 +184,7 @@ export function delayNote(reading,favourable){
  if(!favourable)return null;
  const ctl=reading.edges.filter(e=>e.type==='use_controls_body').map(e=>reading.nodes.find(n=>n.role===e.targetRole).trigram);
  if(!ctl.length)return null;
- return `中途有${ctl.length>1?'几':'一'}道阻碍，按原书以卦数计耽搁的日子，约耽搁${ctl.map(t=>CN[NUM[t]]).join('、')}天。原书把成事之日和耽搁的天数分开给，没说两者怎么相加，所以上面的日子没有往后推，途中可能多出这几天。`;
+ return `中途有${ctl.length>1?'几':'一'}道阻碍，按原书以卦数计耽搁的日子，约耽搁${ctl.map(t=>CN[NUM[t]]).join('、')}天（原书「便看克体卦气阻于几日」），所以消息可能比上面的日子再晚约${ctl.map(t=>CN[NUM[t]]).join('、')}天。`;
 }
 export function renderHex(ctx,bundle) {
  const id=bundle.source.primaryId,name=ctx.library.getHexagram(id).name,s=stem(id);
@@ -206,7 +207,7 @@ export function renderHex(ctx,bundle) {
   const displayedLine=xiaoguoFourth?collatedLine:r.selectedMovingLine.text;
   const v4=a.short.includes('\n');
   out.push(`## ${r.selectedMovingLine.label}动 · ${a.monthBranch}月`,a.title,Object.values(r.stages).map(s=>s.name).join(' → '),...(v4?shortBlock(a,timing,delay):[]),...a.paragraphs,
-   '### 应期参考',...(timing.slots.length?[`以下为传统推算的参考窗口，日子按演示起卦日 ${date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日')}换算。`]:[]),...timing.paragraphs,...(!fav&&timing.slots.length&&!timing.slots.some(x=>x.kind==='control')?['原书这一卦不给出结果的日子，上面只是要你多花精力的时候，不是结果消息。']:[]),...(delay?[delay]:[]),
+   '### 应期参考',...(timing.slots.length?[`以下为传统推算的参考窗口，日子按演示起卦日 ${date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日')}换算。`]:[]),...timing.paragraphs,...(!fav&&timing.slots.length&&!timing.slots.some(x=>x.kind==='control')?['原书这一卦不给出结果的日子。上面的日子只是要你多花精力准备的时候，不是结果消息。']:[]),...(delay?[delay]:[]),
    '<details>\n<summary>卦理与出处</summary>',
    `判断：本轮面试${a.outcome==='favourable'?'能通过':'不能通过'}。`+r.edges.map(e=>{const n=r.nodes.find(n=>n.role===e.targetRole);return LABELS[n.role]+n.trigram+n.element+REL_LABELS[e.type];}).join('；')+'。',
    `旺衰：${a.monthBranch}月，`+r.nodes.filter(n=>n.role!=='body_inherited').map(n=>LABELS[n.role]+n.trigram+n.element+n.strength.state).join('；')+'。',
@@ -218,7 +219,7 @@ export function renderHex(ctx,bundle) {
    ...(a.decisionCorrection?['结论订正：'+a.decisionCorrection.reason+' 原结论为「'+(a.decisionCorrection.old.outcome==='favourable'?'能通过':'不能通过')+'」，原判断、原取期与改前全文保存在作者源的 decisionCorrection 及[改前存档](../../../sources/editorial/interview-pass/monthly-immediate-response-replaced/'+s+'.json)中；依据见[即应订正记录](../../review/INTERVIEW_IMMEDIATE_RESPONSE_20261201.md)。']:[]),
    '取期依据：'+timingReason,
    '原书相关条文（供对照，并非每条都适用于本盘）：',
-   [...(a.decisionCorrection?.quotes||[]),...citedQuotes(a,row,timing,delay,r)].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
+   [...(a.decisionCorrection?.quotes||[]),...citedQuotes(a,row,timing,delay,r)].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`+(/好中不足产/.test(s.quote)?'（「产」字底本原文如此）':'')).join('\n'),
    '</details>',...(v4?[]:['<details>\n<summary>简断摘要</summary>',a.short,'</details>']));
  }
  return out.join('\n\n')+'\n';

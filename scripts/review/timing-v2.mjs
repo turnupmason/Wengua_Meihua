@@ -185,6 +185,23 @@ for (let h = 1; h <= 64; h++) {
   if (!good && !gen.length) { const m = (a.short + body).match(/换回来的少|补回来的少|支持少|有利条件少/u); if (m) add(`整卦没有有利条件，却写「${m[0]}」，统一写没有`); }
   if (good && ctl.length) { const m = body.match(/过程和结果都比较顺|都比较顺|一路都顺|全程都顺/u); if (m) add(`有阻碍（中途可能耽搁）却写「${m[0]}」`); }
   if (!good && !/没有|缺|阻碍|不利|找不到|不见|无有利/.test(c1)) add(`判不过的结论行没说差在哪：${c1}`);
+  // 第十二轮（八位真人测试者，用户 2026-12-04 定四条）：
+  // 1. 耗力日事件泛说：原书只说这天耗力，没说是什么事，不编文件名、附件、联系人一类细事。
+  for (const s of t) if (s[0] === 'drain') { const m = String(s[2]).match(/文件名|附件|邮箱|电话|签名|职位编号|编号|联系人|空档|字数|格式|模板|扫描|身份|表格|问卷|系统|链接|简历|作品|样例|方案|对比|证明|视频|时段|时间/u); if (m || !/材料|内容|说明|准备|解释/.test(s[2])) add(`耗力日事件要泛说（原书只说这天耗力）：${s[2]}`); }
+  // 2. 「对你有利的条件」每篇第一次出现时说明大致对应外在的机会、时机一类；削弱只说帮得不多。「你这边的处境」同样说明一次。
+  if (/有利/.test(body) && !/机会|时机/.test(body)) add('用了「对你有利的条件」却没说明它大致指外在的机会、时机一类');
+  if (/处境/.test(body) && !/你自己这一方|你自身/.test(body)) add('用了「你这边的处境」却没说明它指你自己这一方的情况');
+  { const m = (a.short + body).match(/分去|压薄|冲淡|折去|分走|压掉|压去|削弱|削去|被削|削薄/u); if (m) add(`削弱写成了「${m[0]}」，只说帮得不多`); }
+  // 3. 第二段只留爻辞原话和白话，不点古人名字（古注在折叠栏的专业说明里）；不说「这一爻」；正文引号至多两处。
+  { const m = body.match(/王弼|孔颖达|程颐|朱熹|程传|本义|伊川|古注|注家/u); if (m) add(`正文点了古注「${m[0]}」，古注留在折叠栏`); }
+  { const bare = body.replace(/「[^」]*」/gu, ''); const m = bare.match(/爻|断开的线|征吉/u); if (m) add(`正文术语「${m[0]}」，改白话`); }
+  { const q = (body.match(/「[^」]*」/gu) || []).length; if (q > 2) add(`正文引号 ${q} 处（至多 2）`); }
+  // 4. 第三到五段口语、贴本月：不用书面腔。
+  { const m = body.match(/而非|并非|更有实质|机械地|乃是|予以|亦即|方为|之所在|对依据负责|守正要求|实质/u); if (m) add(`书面腔「${m[0]}」，改口语`); }
+  // 小处：判能过的上六不写吓人的话；判不过的建议行面试前后都用得上。
+  if (good) { const m = (a.short + body).match(/城已塌|城塌|塌|由盛转衰|转衰|衰败/u); if (m) add(`判能过却写了吓人的话「${m[0]}」`); }
+  if (!good && /^(下次|下一次|再面试|再次面试)/.test(a2)) add(`判不过的建议行只指向下一次面试，没顾到面试还没去的人：${a2}`);
+  if (good && /费力|费劲|吃力/.test(c1) && /畅通|顺/.test(c1)) add(`结论行前后打架：${c1}`);
   const lead = a.paragraphs[0].split(/(?<=[。！？])/u).slice(0, 2).join('').replace(/「[^」]*」/gu, '');
   for (const [name, re] of TERMS) { const m = lead.match(re); if (m) { add(`详断第一段前两句有术语（${name}）「${m[0]}」，白话起头、术语后移`); break; } }
  }
@@ -235,8 +252,9 @@ for (let h = 1; h <= 64; h++) {
  }
  const g3 = s => { const t = String(s).replace(/[^\p{Script=Han}]/gu, ''), x = new Set(); for (let i = 0; i + 3 <= t.length; i++) x.add(t.slice(i, i + 3)); return x; };
  const jac = (A, B) => { let k = 0; for (const x of A) if (B.has(x)) k++; return k / (A.size + B.size - k || 1); };
- for (let L = 1; L <= 6; L++) for (const pi of [0, 1]) {
-  const ps = arts.filter(a => a.movingLine === L).map(a => [a.monthBranch, g3(a.paragraphs[pi])]);
+ // 第十二轮起第三到五段也查（测试者：几个月份读着差不多），同一爻各月三字组相似 ≤0.30。
+ for (let L = 1; L <= 6; L++) for (const pi of [0, 1, 2, 3, 4]) {
+  const ps = arts.filter(a => a.movingLine === L).map(a => [a.monthBranch, g3(a.paragraphs[pi] || '')]);
   for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) { const v = jac(ps[i][1], ps[j][1]); if (v > 0.30) out.push(`hex ${h}/${L}\t第${pi + 1}段 ${ps[i][0]}月与${ps[j][0]}月像同一段话换词（三字组相似 ${v.toFixed(2)}，≤0.30）`); }
  }
 }
