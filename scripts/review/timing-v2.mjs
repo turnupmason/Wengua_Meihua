@@ -114,6 +114,22 @@ for (let h = 1; h <= 64; h++) {
   { const m = body.match(/要你推动的那件事/u); if (m) add('「要你推动的那件事」没有所指，说清是什么'); }
   if (item === 'interview-pass') { const m = a.judgment.match(/晋升|在职|职场|上六开头|六五开头|另一爻|那一爻/u); if (m) add(`专业说明提到别的问项或别的爻「${m[0]}」，只讲本篇`); }
   if (a.chartNote) { const m = a.chartNote.match(/通过|宜|准备|建议|面试/u); if (m) add(`盘面栏混进了结论或建议「${m[0]}」，盘面只放盘面`); }
+  // 第六轮（试读员两人复读，2026-12-04）：
+  // 原书「成迟」不换算成日子，日期照原书另取，所以正文、简断、专业说明都不拿快慢说出结果的时间（引文里的原话除外）；
+  // 「刻期而至」与「成迟」并举会自相矛盾，面试不引。
+  const good = (GOOD[item] || []).includes(a.outcome), noQ = s => String(s).replace(/「[^」]*」/gu, '');
+  { const m = noQ(a.title + a.short + body + a.judgment).match(/来得慢|慢一些|慢一点|慢些|慢慢|成而慢|成而迟|成得迟|成得更迟|快不起来|快不了|不会太快|来得快|快慢|耐着性子|别催|不必去催|不必催/u); if (m) add(`拿快慢说出结果的时间「${m[0]}」：原书的迟不换算成日子，正文只讲费力，专业说明照实说迟早原书没给`); }
+  if (item === 'interview-pass' && /刻期/.test(a.judgment + body)) add('引了「刻期而至」，与「成迟」并举自相矛盾，面试不引');
+  if (good) { const m = (a.short + body).match(/前提是|才用得上|才能成|才能过|要你自己用上|等你把|一处处确认就能|只要你/u); if (m) add(`判能过写成了有条件「${m[0]}」（能否类不附条件）`); }
+  if (!good) { const m = (a.short + body).match(/不论结果|无论结果|不管结果/u); if (m) add(`判不过写「${m[0]}」，结论已定，不要两头说`); }
+  { const m = (body + JSON.stringify(a.timing)).match(/有人替你|有人帮你|有人转来|有人打听|替你打听|你之前漏交|漏交|失手/u); if (m) add(`凭空添了人物或经过「${m[0]}」`); }
+  if (!good && /过不了|定为过不了/.test(a.judgment)) add('专业说明写「过不了」，写「不能通过」或「离通过还差一截」');
+  { const m = (a.short + body).match(/牵住|牵制|牵着|盘里|盘中|盘面|这套判法|有气|那一环/u); if (m) add(`正文、简断用了盘面腔「${m[0]}」，说清是什么事`); }
+  { const m = (a.short + body).match(/最(?:多|少|重|轻|大|小|强|弱|难|易|薄|厚)/u); if (m) add(`「${m[0]}」没有比较对象，删去或说清跟什么比`); }
+  { const m = (a.short + body).match(/是这一回的毛病|你的毛病|图轻松|等人代答|有人替你完成|只等|自行顺遂|无所不能/u); if (m) add(`断人或说教「${m[0]}」`); }
+  if (/条件/.test(String(a.title).replace(/有利条件/gu, ''))) add(`标题的「条件」当前提用：${a.title}`);
+  { const own = a.monthBranch, other = (a.judgment.match(/[子丑寅卯辰巳午未申酉戌亥](?:[、]?[子丑寅卯辰巳午未申酉戌亥])*月/gu) || []).filter(x => x.replace(/[、月]/gu, '') !== own); if (other.length || /各月|这两个月|其他月份|别的月/.test(a.judgment)) add(`专业说明谈到了别的月份「${other[0] || '各月'}」，只讲本月`); }
+  if (/后续仍按实际|以实际信息为准|按实际确认|以实际消息为准/.test(JSON.stringify(a.timing))) add('应期依据有没有所指的「按实际确认」一类话，删去');
   const lead = a.paragraphs[0].split(/(?<=[。！？])/u).slice(0, 2).join('').replace(/「[^」]*」/gu, '');
   for (const [name, re] of TERMS) { const m = lead.match(re); if (m) { add(`详断第一段前两句有术语（${name}）「${m[0]}」，白话起头、术语后移`); break; } }
  }
@@ -125,6 +141,16 @@ for (let h = 1; h <= 64; h++) {
  const arts = JSON.parse(readFileSync(p, 'utf8')).articles, txt = a => [a.title, a.short, ...a.paragraphs, JSON.stringify(a.timing)].join('');
  for (const [re, max, name] of [[/打了折扣/u, 12, '打了折扣'], [/翻不过|帮不上|补不上/u, 12, '翻不过、帮不上、补不上'], [/整盘没有一处对你有利/u, 6, '整盘没有一处对你有利'], [/虽未成，仍可|未成，仍可|未成，也/u, 6, '虽未成，仍可'], [/确认后续安排|确认后续/u, 12, '确认后续安排'], [/补来一份|补来一段|补发了/u, 8, '补来一份']]) {
   const c = arts.filter(a => re.test(txt(a))).length; if (c > max) out.push(`hex ${h}\t套话「${name}」见于 ${c} 篇（每卦至多 ${max}）`);
+ }
+ // 第六轮：高频句每卦限量；同一爻各月第一、二段不许像同一段话换词（三字组相似度 ≤0.30）。
+ for (const [re, max, name] of [[/需要你主动推进/u, 8, '需要你主动推进'], [/没有挡你的事/u, 8, '没有挡你的事'], [/就足以让事情不成/u, 4, '就足以让事情不成'], [/结果出来前后/u, 4, '结果出来前后'], [/不另取日子/u, 3, '不另取日子'], [/只作一句提醒/u, 3, '只作一句提醒'], [/一句吉话要把结论翻过来|吉话要把结论翻/u, 3, '一句吉话要把结论翻过来'], [/城墙塌回了护城河/u, 3, '城墙塌回了护城河'], [/分清/u, 8, '分清'], [/讲清前提|前提讲清/u, 6, '讲清前提']]) {
+  const c = arts.filter(a => re.test(txt(a))).length; if (c > max) out.push(`hex ${h}\t套话「${name}」见于 ${c} 篇（每卦至多 ${max}）`);
+ }
+ const g3 = s => { const t = String(s).replace(/[^\p{Script=Han}]/gu, ''), x = new Set(); for (let i = 0; i + 3 <= t.length; i++) x.add(t.slice(i, i + 3)); return x; };
+ const jac = (A, B) => { let k = 0; for (const x of A) if (B.has(x)) k++; return k / (A.size + B.size - k || 1); };
+ for (let L = 1; L <= 6; L++) for (const pi of [0, 1]) {
+  const ps = arts.filter(a => a.movingLine === L).map(a => [a.monthBranch, g3(a.paragraphs[pi])]);
+  for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) { const v = jac(ps[i][1], ps[j][1]); if (v > 0.30) out.push(`hex ${h}/${L}\t第${pi + 1}段 ${ps[i][0]}月与${ps[j][0]}月像同一段话换词（三字组相似 ${v.toFixed(2)}，≤0.30）`); }
  }
 }
 if (rest.includes('--list')) for (const x of out) console.log(x);

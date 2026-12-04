@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {loadLibrary} from '../../src/index.js';
 import {createContextualReading, promotionTimingSlots, INTERVIEW_V3_PROFILE} from '../../src/interview-manuscripts.js';
 import {resolveManuscriptDates} from '../../src/prewritten-manuscripts.js';
+import {findUpcomingCivilDayMatches,formatUpcomingCivilDay} from '../../src/day-calendar.js';
 
 export const MONTHS = [...'寅卯辰巳午未申酉戌亥子丑'];
 export const QI = {寅:'spring-wood',卯:'spring-wood',辰:'seasonal-earth',巳:'summer-fire',午:'summer-fire',未:'seasonal-earth',申:'autumn-metal',酉:'autumn-metal',戌:'seasonal-earth',亥:'winter-water',子:'winter-water',丑:'seasonal-earth'};
@@ -107,14 +108,31 @@ export function orderedTiming(timing,favourable) {
  const f=arr=>arr.filter((x,i)=>keep[i]);
  return {...timing,slots:f(timing.slots),paragraphs:f(timing.paragraphs),dateMatches:f(timing.dateMatches)};
 }
+// 显示取日（试读第六轮，2026-12-04，展示约定，不是原书结论）：起卦当天不算；每条只给头一个候选日，紧挨着的第二天才一起写；
+// 窗口按头一天先后排。候选日本身仍按原书卦气、时序取地支，本月无候选才查下月。App 的 watchWindow 须同规则。
+export function displayTiming(timing,castingDate){
+ if(!timing.slots?.length)return timing;
+ const next=d=>new Date(Date.parse(d+'T00:00:00Z')+864e5).toISOString().slice(0,10);
+ const rows=timing.slots.map((slot,i)=>{
+  const m=findUpcomingCivilDayMatches({castingDate,branches:slot.branches,isEligible:r=>r.date!==castingDate}).matches;
+  const shown=m.length?(m[1]&&m[1].date===next(m[0].date)?[m[0],m[1]]:[m[0]]):[];
+  const labels=shown.map(r=>formatUpcomingCivilDay(r.date,{castingDate}));
+  const head=l=>l.replace(/\d+号$/,'');
+  const label=labels.length===2&&head(labels[0])===head(labels[1])?labels[0].replace(/号$/,'')+'、'+labels[1].slice(head(labels[1]).length):labels.join('、');
+  return {slot,para:shown.length?slot.prefix+label+slot.suffix:slot.emptyText,dm:{...timing.dateMatches[i],matches:m,displayedDates:shown.map(r=>r.date)}};
+ });
+ const key=r=>r.dm.displayedDates[0]||'9999';
+ rows.sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0);
+ return {...timing,slots:rows.map(r=>r.slot),paragraphs:rows.map(r=>r.para),dateMatches:rows.map(r=>r.dm)};
+}
 export function shortBlock(a,timing,delay) {
  const [c,adv]=a.short.split('\n'),l3=shortLine3(timing,a.outcome==='favourable');
  // 阻节：第三行后补一句耽搁约几天（原书按卦数计，见 delayNote）。
  const lag=delay?(delay.match(/约耽搁(.+?)天/)||[])[1]:null;
- return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意：${plainTiming(l3)}${lag?`中途可能耽搁约${lag}天。`:''}`:'')];
+ return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意${plainTiming(l3)}${lag?`途中另有约${lag}天的耽搁，原书没说要不要加在这天之后。`:''}`:'')];
 }
 // 阅读页演示起卦日：每个月令取该节气月中的 12 日，「本月」就是这一篇的月份。
-export const DEMO_BY_BRANCH={寅:'2027-02-12',卯:'2027-03-12',辰:'2027-04-12',巳:'2027-05-12',午:'2027-06-12',未:'2027-07-12',申:'2027-08-12',酉:'2027-09-12',戌:'2027-10-12',亥:'2026-11-12',子:'2026-12-12',丑:'2027-01-12'};
+export const DEMO_BY_BRANCH={寅:'2027-02-12',卯:'2027-03-12',辰:'2027-04-12',巳:'2027-05-12',午:'2027-06-12',未:'2027-07-12',申:'2027-08-12',酉:'2027-09-12',戌:'2027-10-12',亥:'2027-11-12',子:'2027-12-12',丑:'2028-01-12'};
 // 白话显示：吉凶标签换成白话；不相连的两天写「某号和某号」。
 const NUM={乾:1,兑:2,离:3,震:4,巽:5,坎:6,艮:7,坤:8},CN='零一二三四五六七八';
 export function plainTiming(text){
@@ -126,7 +144,7 @@ export function delayNote(reading,favourable){
  if(!favourable)return null;
  const ctl=reading.edges.filter(e=>e.type==='use_controls_body').map(e=>reading.nodes.find(n=>n.role===e.targetRole).trigram);
  if(!ctl.length)return null;
- return `中途有${ctl.length>1?'几':'一'}道阻碍，按原书以卦数计耽搁的日子，约耽搁${ctl.map(t=>CN[NUM[t]]).join('、')}天，出结果的日子可能因此往后推。`;
+ return `中途有${ctl.length>1?'几':'一'}道阻碍，按原书以卦数计耽搁的日子，约耽搁${ctl.map(t=>CN[NUM[t]]).join('、')}天。原书把成事之日和耽搁的天数分开给，没说两者怎么相加，所以上面的日子没有往后推，途中可能多出这几天。`;
 }
 export function renderHex(ctx,bundle) {
  const id=bundle.source.primaryId,name=ctx.library.getHexagram(id).name,s=stem(id);
@@ -136,7 +154,7 @@ export function renderHex(ctx,bundle) {
  `每篇的日子按那个月的演示起卦日（当月 12 日）换算，「本月」就是那一篇的月份；实际使用按你的起卦日换算。本页的“本轮”只指本轮面试。`];
  for(const a of bundle.source.articles) {
   const date=DEMO_BY_BRANCH[a.monthBranch],fav=a.outcome==='favourable';
-  const r=readingFor(ctx,id,a,date),row=rowFor(bundle,a),raw=orderedTiming(resolveTiming(r,a,date),fav),delay=delayNote(r,fav);
+  const r=readingFor(ctx,id,a,date),row=rowFor(bundle,a),raw=orderedTiming(displayTiming(resolveTiming(r,a,date),date),fav),delay=delayNote(r,fav);
   const timing={...raw,paragraphs:raw.paragraphs.map(plainTiming)};
   const timingReason=typeof a.timing==='string'?a.timing:timing.slots.map(s=>s.reason).join('')+(delay?'盘中有克体之卦，事有阻节，原书「便看克体卦气阻于几日」，按卦数计耽搁天数。':'');
   const effects=row.decision.indirectEffectsApplied||[];
@@ -161,7 +179,7 @@ export function renderHex(ctx,bundle) {
    ...(a.decisionCorrection?['结论订正：'+a.decisionCorrection.reason+' 原结论为「'+(a.decisionCorrection.old.outcome==='favourable'?'能通过':'不能通过')+'」，原判断、原取期与改前全文保存在作者源的 decisionCorrection 及[改前存档](../../../sources/editorial/interview-pass/monthly-immediate-response-replaced/'+s+'.json)中；依据见[即应订正记录](../../review/INTERVIEW_IMMEDIATE_RESPONSE_20261201.md)。']:[]),
    '取期依据：'+timingReason,
    '原书相关条文（供对照，并非每条都适用于本盘）：',
-   [...(a.decisionCorrection?.quotes||[]),...row.decision.sourceEvidence.filter(e=>!/谒见占/.test(e.title)),...(Array.isArray(a.timing)&&a.timing.some(s=>s[0]==='name-body')?[{title:'求名占第九',quote:'若无克体之卦，则名易就，止看卦体时序之类，以定日期。'}]:[]),...(delay?[{title:'占卦诀',quote:'若有生体之卦，又有克体之卦，则事有阻节，好中不足。便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之。'}]:[])].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
+   [...(a.decisionCorrection?.quotes||[]),...row.decision.sourceEvidence.filter(e=>!/谒见占/.test(e.title)&&!(!fav&&/事应于生体卦气之日|欲知名成之日/.test(e.quote))&&!(/欲知名成之日/.test(e.quote)&&!(Array.isArray(a.timing)&&a.timing.some(s=>s[0]==='name-support')))),...(Array.isArray(a.timing)&&a.timing.some(s=>s[0]==='name-body')?[{title:'求名占第九',quote:'若无克体之卦，则名易就，止看卦体时序之类，以定日期。'}]:[]),...(Array.isArray(a.timing)&&a.timing.some(s=>s[0]==='drain')&&!row.decision.sourceEvidence.some(e=>/日应/.test(e.title))?[{title:'日应',quote:'日应者，以体卦为主，看所占属何卦，及体卦与本日衰旺如何。盖卦宜生体，宜比和；不宜克体，亦不宜体卦生之也。'}]:[]),...(delay?[{title:'占卦诀',quote:'若有生体之卦，又有克体之卦，则事有阻节，好中不足产。便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之。'}]:[])].map(s=>`- 《梅花易数·${s.title}》：“${s.quote}”`).join('\n'),
    '</details>',...(v4?[]:['<details>\n<summary>简断摘要</summary>',a.short,'</details>']));
  }
  return out.join('\n\n')+'\n';
