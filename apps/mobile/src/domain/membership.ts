@@ -20,7 +20,8 @@ export interface Product {
   kind: 'subscription' | 'consumable';
   /**
    * Shown until the App Store's own localized price is read (the user's launch prices,
-   * 2026-11-14; monthly raised to $14.99 with a $4.99 first month for new subscribers, yearly with no trial, 2026-12-02; the US store first, so dollars in both languages).
+   * 2026-11-14; monthly raised to $14.99, 2026-12-02; the US store first, so dollars in both languages). Since 2026-12-04
+   * (the user) both plans begin with 3 days free, cancel any time before and nothing is charged.
    */
   price: { zh: string; en: string };
   months?: number;
@@ -71,6 +72,10 @@ export interface Entitlement {
   firstGift?: string;
   /** Reading credits not yet spent. */
   credits?: number;
+  /** 内部会员: given by the company, never runs out (the server's comp_members). */
+  permanent?: boolean;
+  /** The cast made in the 新手引导: once per device, never counted (the server keeps its own, per account). */
+  tutorialCast?: string;
 }
 
 /** What the server says this account has (subscription from the App Store, credits and unlocks). */
@@ -79,6 +84,8 @@ export interface ServerState {
   expiresAt: string | null;
   credits: number;
   unlocked: string[];
+  /** 内部会员 (permanent; counted as yearly). */
+  permanent?: boolean;
 }
 
 const ENT_KEY = 'wengua.entitlement.v1';
@@ -132,6 +139,17 @@ export function createMembership(store: KeyValueStore = safeStore('local'), { op
       u.unshift({ at: now.toISOString(), q: questionId.slice(0, 200) });
       store.setItem(USAGE_KEY, JSON.stringify(u.slice(0, 400)));
     },
+    /** Whether the 新手引导's free cast has been made here. */
+    tutorialUsed() {
+      return !!read().tutorialCast;
+    },
+    /** Marks this cast as the 新手引导's: it is not counted against today's readings. */
+    markTutorial(castId: string) {
+      const e = read();
+      if (e.tutorialCast) return false;
+      write({ ...e, tutorialCast: castId });
+      return true;
+    },
     /** Full 断语 for this reading: members, or a single unlock. */
     canReadFull(castId: string | null, now = new Date()) {
       if (openBeta) return true;
@@ -170,7 +188,14 @@ export function createMembership(store: KeyValueStore = safeStore('local'), { op
     /** Replaces the copy kept here with the server's (after sign-in, a purchase or restore). */
     applyServer(state: ServerState) {
       const e = read();
-      write({ ...e, plan: state.plan, expiresAt: state.expiresAt, credits: state.credits, unlocked: [...new Set([...state.unlocked, ...e.unlocked])].slice(0, 1000) });
+      write({
+        ...e,
+        plan: state.plan,
+        expiresAt: state.expiresAt,
+        permanent: !!state.permanent,
+        credits: state.credits,
+        unlocked: [...new Set([...state.unlocked, ...e.unlocked])].slice(0, 1000),
+      });
     },
     /** Applies a completed purchase (test store; in the app the server's state is applied). */
     grant(product: ProductId, castId: string | null, now = new Date()) {
@@ -234,11 +259,12 @@ export interface PurchaseProvider {
   /** The store's localized prices, when it can say them. */
   prices?(): Promise<Partial<Record<ProductId, string>>>;
   /**
-   * The subscriptions whose introductory offer (monthly: first month $4.99; yearly has none) Apple
-   * will give this account: once, to an account that has never subscribed. Shown only when listed here.
-   * (The 3 days of membership for new accounts are the server's, not Apple's: 20261202000000_new_account_trial.sql.)
+   * The free trial each subscription gives this account, in days (2026-12-04 用户：年度、月度都先免费用
+   * 3 天，随时可以结束，3 天后再扣款). Apple gives it once, to an account that has never subscribed; the
+   * store says so, and the sheet speaks of a trial only when it is listed here.
+   * (The 3 days of membership for new accounts are the server's, not the store's: 20261202000000_new_account_trial.sql.)
    */
-  introEligible?(): Promise<ProductId[]>;
+  freeTrials?(): Promise<Partial<Record<ProductId, number>>>;
   /** The server's state for the signed-in account (subscription, credits, unlocks). */
   sync?(): Promise<ServerState | null>;
   /** Spends one credit on this reading, on the server. */
@@ -296,7 +322,7 @@ function lazyStore(real: () => Promise<PurchaseProvider>, payer: 'apple' | 'stri
     buy: async (p) => (await real()).buy(p),
     restore: async () => (await real()).restore(),
     prices: async () => (await real()).prices?.() ?? {},
-    introEligible: async () => (await real()).introEligible?.() ?? [],
+    freeTrials: async () => (await real()).freeTrials?.() ?? {},
     sync: async () => (await real()).sync?.() ?? null,
     unlock: async (id) => (await real()).unlock?.(id) ?? null,
     manage: async () => (await real()).manage?.(),

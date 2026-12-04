@@ -251,7 +251,7 @@ const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
     group: '会员与付费',
     items: [
       { q: '免费能用什么？', a: '每天起一卦，看简断；每天的黄历宜忌、藏经阁、问事录都免费。想看某一卦的全文与应期，可以单篇解锁，$1.99 一篇。以前起过的卦随时打开复盘，不计次数。' },
-      { q: '会员怎么收费？', a: '月度会员 $14.99 / 月，首次订阅首月 $4.99，每天三卦；年度会员 $69.99 / 年，每天五卦，折合每月约 $5.83。会员看断语全文与应期，黄历择日与依据也一直可用。不想订阅，可以买「5 次香火包」$7.99，不过期。新注册的账号送 3 天会员，与月度相同。' },
+      { q: '会员怎么收费？', a: '月度会员 $14.99 / 月，每天三卦；年度会员 $69.99 / 年，每天五卦，折合每月约 $5.83。两种会员都先免费用 3 天，期间随时可以取消，不扣一分钱，3 天后才开始扣款。会员看断语全文与应期，黄历择日与依据也一直可用。不想订阅，可以单买一篇 $1.99，或买「5 次香火包」$7.99，不过期。' },
       { q: '新账号送的 3 天会扣费吗？', a: '不会。这 3 天由我们直接送到账号上，不用绑卡，也不是订阅试用；到期自动回到免费版。' },
       { q: '怎么取消订阅？', a: '订阅由 Apple 管理：在 iPhone 的「设置」里点你的名字，进「订阅」，选问卦取消即可。取消后本期结束前仍可使用。' },
       { q: '网页上能付款吗？', a: '能。网页上用银行卡付款（由 Stripe 处理），iPhone 上在问卦 App 里购买；会员和单次解锁跟着账号走，用同一账号登录，网页和 App 两边通用。' },
@@ -934,8 +934,8 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <h2 className="sec">免费起卦，按需解锁</h2>
               <div className="ww-plans">
                 <div className="ww-plan"><h3>免费</h3><p className="p">$0</p><ul><li>每天一卦，看简断</li><li>每天的黄历宜忌</li><li>某一卦想看全文，可单买</li><li>问事录、卦册、藏经阁</li></ul></div>
-                <div className="ww-plan"><h3>月度会员</h3><p className="p">$14.99<small> / 月</small></p><ul><li>每天三卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>首次订阅，首月 $4.99</li><li>新注册送 3 天，不用绑卡</li></ul></div>
-                <div className="ww-plan hl"><h3>年度会员</h3><p className="p">$69.99<small> / 年</small></p><ul><li>每天五卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>折合每月 $5.83，省六成</li><li>复盘以前的卦，不计次数</li></ul></div>
+                <div className="ww-plan"><h3>月度会员</h3><p className="p">$14.99<small> / 月</small></p><ul><li>每天三卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>前 3 天免费，随时可取消</li><li>3 天后才扣款，自动续费</li></ul></div>
+                <div className="ww-plan hl"><h3>年度会员</h3><p className="p">$69.99<small> / 年</small></p><ul><li>每天五卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>折合每月 $5.83，省六成</li><li>前 3 天免费，随时可取消</li></ul></div>
                 <div className="ww-plan"><h3>单次</h3><p className="p">$1.99<small> / 篇</small></p><ul><li>解锁一篇断语全文</li><li>5 次香火包 $7.99</li><li>折合每次 $1.59，不过期</li><li>不用订阅</li></ul></div>
               </div>
               {onClose ? <p className="price-note">在「我的 · 会员」里开通或购买；同一账号登录网页，也能读全文。</p> : <p className="price-note">在 iPhone 的问卦 App 或网页上购买；同一账号两边通用。</p>}

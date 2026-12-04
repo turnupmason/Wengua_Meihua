@@ -187,6 +187,7 @@ export function App() {
   }, []);
   // Where purchases are open: the subscription, credits and opened readings come from the server
   // for whoever is signed in (and again after each change of account).
+  const [memberSync, setMemberSync] = useState(0);
   useEffect(() => {
     if (OPEN_BETA || !purchaseProvider.sync) return;
     let live = true;
@@ -198,7 +199,7 @@ export function App() {
     return () => {
       live = false;
     };
-  }, [membership, profile?.id]);
+  }, [membership, profile?.id, memberSync]);
   const [memberSheet, setMemberSheet] = useState<{ reason: MembershipReason; castId: string | null } | null>(null);
   // An earlier cast that may be about the same matter (the visitor decides).
   const [repeatOf, setRepeatOf] = useState<CastRecord | null>(null);
@@ -247,8 +248,8 @@ export function App() {
   // Where the 断语 come from: the server, one cast at a time (services/readings.ts), wherever
   // accounts are configured; otherwise the bundled interface (tests and builds without keys).
   const productFor = useCallback(
-    (knowledge: Knowledge, rec: Pick<CastRecord, 'castId' | 'localWallClock'>) =>
-      serverReadings() ? remoteProduct(rec.castId, (rec.localWallClock ?? new Date().toISOString()).slice(0, 10)) : knowledge.product,
+    (knowledge: Knowledge, rec: Pick<CastRecord, 'castId' | 'localWallClock'>, tutorial = false) =>
+      serverReadings() ? remoteProduct(rec.castId, (rec.localWallClock ?? new Date().toISOString()).slice(0, 10), tutorial) : knowledge.product,
     [],
   );
   // Whether a reading's 详断 can be read here. From the server, a reading has it or it has only the
@@ -454,12 +455,14 @@ export function App() {
       );
       const input = judgmentInput(base);
       const question = questionById(base.questionId);
-      const rec = input && question ? withJudgment(base, await judgmentFor(productFor(knowledge, base), question, input)) : base;
+      // 新手引导里起的那一卦不占当天的免费次数，也不占第一卦送的详断（2026-12-04 用户）；每个账号、每台设备一次。
+      const practice = tour.atCast() && !membership.tutorialUsed();
+      const rec = input && question ? withJudgment(base, await judgmentFor(productFor(knowledge, base, practice), question, input)) : base;
       // A cast that would be charged beyond today's readings is not kept (the visitor is asked first).
       // From the server, the server counts (and says so); otherwise this device does.
       const overLimit = serverReadings()
         ? rec.judgment?.state === 'missing' && rec.judgment.reason === 'daily-limit'
-        : chargesToday(rec) && !membership.canCast();
+        : !practice && chargesToday(rec) && !membership.canCast();
       if (overLimit) {
         tour.blocked();
         setMemberSheet({ reason: 'limit', castId: null });
@@ -471,10 +474,11 @@ export function App() {
         setEntryError(t.storageWriteFailed);
         return null;
       }
-      // Only a cast that was given a written 断语 counts toward today's readings.
-      if (chargesToday(rec) && rec.questionId) membership.recordCast(rec.questionId);
+      // Only a cast that was given a written 断语 counts toward today's readings; the 新手引导's never does.
+      if (practice && chargesToday(rec)) membership.markTutorial(rec.castId);
+      else if (chargesToday(rec) && rec.questionId) membership.recordCast(rec.questionId);
       // A newcomer's first written reading is read in full (once). From the server, it says so.
-      if (rec.judgment?.state === 'ready' && (!serverReadings() || rec.judgment.grantedBy === 'gift')) membership.giftFirst(rec.castId);
+      if (!practice && rec.judgment?.state === 'ready' && (!serverReadings() || rec.judgment.grantedBy === 'gift')) membership.giftFirst(rec.castId);
       const fresh = collection.meet([rec.stages.primary.id, rec.stages.mutual.id, rec.stages.changed.id], 'cast');
       setNewMet(fresh.length ? { castId: rec.castId, ids: fresh } : null);
       setMemberRev((n) => n + 1);
@@ -592,7 +596,7 @@ export function App() {
 
   void memberRev;
   const memberLine = membership.isMember()
-    ? t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))
+    ? (membership.entitlement().permanent ? `${t.memberPermanent} · ` : '') + t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))
     : `${t.memberFree} · ${t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))}`;
   // 应期回访 in the hall: the most recent 应期 that has come and is not yet answered.
   const followAsk = useMemo(() => {
@@ -980,6 +984,8 @@ export function App() {
                 onSaved: () => (setPlace('records'), placeStore.markFromMe('saved')),
                 onLibrary: () => (setPlace('library'), placeStore.markFromMe()),
                 onStudy: () => setStudy({ example: null }),
+                // 内部会员 changed (perhaps one's own): read the membership from the server again.
+                onMembershipChanged: () => setMemberSync((n) => n + 1),
                 ...(onWeb() ? {} : { onIntro: () => setFirstRunOpen(true), onSite: (page: WelcomePage) => setAppWelcome(page) }),
                 onSignIn: onSignOut,
                 onSignOut,

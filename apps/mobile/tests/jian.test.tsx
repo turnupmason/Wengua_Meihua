@@ -109,6 +109,37 @@ describe('研习与校订', () => {
     });
   });
 
+  it('第三章 from a 卦笺: that very 本卦 — its 断语, the moving line in the other half, another month; 小识 points into it', async () => {
+    const knowledge = await testKnowledge();
+    const reading = knowledge.library.createReading({ primaryId: 1, movingLine: 3 });
+    render(
+      <StudyPage
+        knowledge={knowledge}
+        t={t}
+        onClose={() => {}}
+        example={{ reading, calendar: null, monthBranch: '午', verdict: { title: '先难后成', short: '开头费力，后面顺。' }, asked: '这次面试能通过吗？' }}
+      />,
+    );
+    expect([...document.querySelectorAll('.study-chapter h2')][2].textContent).toBe(t.studyCh3OwnTitle);
+    const labels = [...document.querySelectorAll('.study-case-label')].map((x) => x.textContent);
+    expect(labels).toEqual(['你的卦乾为天 · 九三动 · 午月', '乾为天 · 上九动 · 午月', expect.stringMatching(/^乾为天 · 九三动 · .月$/)]);
+    // The month chosen turns the 体 (乾金, 死 in 午月) furthest the other way.
+    expect(labels[2]).not.toContain('午月');
+    const words = [...document.querySelectorAll('.study-case-word')].map((x) => x.textContent);
+    expect(words[0]).toBe('先难后成');
+    expect(document.querySelector('.study-case-short')?.textContent).toBe('开头费力，后面顺。');
+    expect(words[1]).toMatch(/比和|生|克/);
+    expect(document.body.textContent).toContain(t.studyCh3OwnNote);
+    // The fixed 水风井 case is not shown.
+    expect(document.body.textContent).not.toContain('水风井 · 九五动');
+    const yours = [...document.querySelectorAll('.study-yours')].map((x) => x.textContent ?? '');
+    expect(yours.some((y) => y.startsWith('你这一卦：本卦乾为天'))).toBe(true);
+    expect(yours.some((y) => y.includes('第 3 爻动，在下卦'))).toBe(true);
+    expect(document.querySelectorAll('.study-glossary > div')).toHaveLength(t.studyGlossary.length);
+    expect(t.studyGlossaryKeys).toHaveLength(t.studyGlossary.length);
+    expect(STRINGS.en.studyGlossary).toHaveLength(t.studyGlossary.length);
+  });
+
   it('says an even division by eight the classical way', () => {
     expect(t.studyTrigramsLine(24, 8, '坤', 25, 1, '乾', 1)).toBe('年月日之和 24，除八无余，作 8，为上卦坤；加时为 25，除八余 1，为下卦乾；除六余 1，第 1 爻动。');
   });

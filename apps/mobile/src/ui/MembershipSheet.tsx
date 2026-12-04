@@ -1,6 +1,6 @@
 /**
  * Membership sheet: current status and today's count, the reason it opened (daily limit, a
- * locked 断语, or browsing), yearly and monthly plans (3 days free for new members), reading
+ * locked 断语, or browsing), yearly and monthly plans (each with 3 days free, when the store gives it), reading
  * credits (one, or ten in a pack) for the current reading, restore purchases, manage the
  * subscription, and the renewal terms with the privacy policy and terms the App Store requires.
  * Prices are the App Store's own when it can say them.
@@ -32,15 +32,16 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
   const processing = useRef(false);
   const [note, setNote] = useState<string | null>(null);
   const [storePrices, setStorePrices] = useState<Partial<Record<ProductId, string>>>({});
-  // Offers Apple will give this account (none until it says so).
-  const [intro, setIntro] = useState<ProductId[]>([]);
-  const monthlyIntro = intro.includes('wengua.member.monthly');
+  // Free trials the store will give this account, in days (none until it says so).
+  const [trials, setTrials] = useState<Partial<Record<ProductId, number>>>({});
+  const yearlyTrial = trials['wengua.member.yearly'] ?? 0;
+  const monthlyTrial = trials['wengua.member.monthly'] ?? 0;
   // Re-read after test-store actions change membership or today's count.
   const [, setRev] = useState(0);
   useEffect(() => {
     let live = true;
     void store.prices?.().then((p) => live && setStorePrices(p));
-    void store.introEligible?.().then((ids) => live && setIntro(ids));
+    void store.freeTrials?.().then((d) => live && setTrials(d));
     return () => {
       live = false;
     };
@@ -50,6 +51,8 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
   const ent = membership.entitlement();
   const credits = membership.credits();
   const until = ent.expiresAt ? new Date(ent.expiresAt).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US') : '';
+  // 内部会员 never runs out: no date is said.
+  const status = ent.permanent ? t.memberPermanent : t.memberUntil.replace('{date}', until);
   const price = (id: ProductId) => storePrices[id] ?? PRODUCTS[id].price[lang];
   const opening = !member && !!castId && reason === 'judgment';
 
@@ -118,7 +121,7 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
           <div>
             <h2>{t.memberTitle}</h2>
             <p className="sheet-kicker">
-              {member ? t.memberUntil.replace('{date}', until) : t.memberFree} · {t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))}
+              {member ? status : t.memberFree} · {t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))}
               {credits > 0 && ` · ${t.memberCredits(credits)}`}
             </p>
           </div>
@@ -130,7 +133,7 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
           {member && (
             <div className="member-reason member-current">
               <h3>
-                {ent.plan === 'yearly' ? t.memberPlanYearly : t.memberPlanMonthly} · {t.memberUntil.replace('{date}', until)}
+                {ent.permanent ? t.memberPermanent : `${ent.plan === 'yearly' ? t.memberPlanYearly : t.memberPlanMonthly} · ${status}`}
               </h3>
               {full && <p>{t.memberFullToday.replace('{max}', String(membership.dailyLimit()))}</p>}
             </div>
@@ -195,15 +198,20 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
                 <button type="button" className="plan is-best" disabled={busy || !store.available} onClick={() => buy('wengua.member.yearly')}>
                   <span className="plan-name">{t.memberYearly}</span>
                   <span className="plan-price">{price('wengua.member.yearly')}</span>
+                  {yearlyTrial > 0 && <span className="plan-sub plan-trial">{t.memberTrialTag(yearlyTrial)}</span>}
                   <span className="plan-tag">{t.memberSave}</span>
                 </button>
                 <button type="button" className="plan" disabled={busy || !store.available} onClick={() => buy('wengua.member.monthly')}>
                   <span className="plan-name">{t.memberMonthly}</span>
                   <span className="plan-price">{price('wengua.member.monthly')}</span>
-                  {monthlyIntro && <span className="plan-tag">{t.memberMonthlyIntro}</span>}
+                  {monthlyTrial > 0 && <span className="plan-sub plan-trial">{t.memberTrialTag(monthlyTrial)}</span>}
                 </button>
               </div>
-              {monthlyIntro && <p className="member-trial">{t.memberTrial}</p>}
+              {(yearlyTrial > 0 || monthlyTrial > 0) && (
+                <p className="member-trial">
+                  {t.memberTrial(yearlyTrial, monthlyTrial, price('wengua.member.yearly'), price('wengua.member.monthly'), store.payer === 'stripe')}
+                </p>
+              )}
             </>
           )}
           {!member && (

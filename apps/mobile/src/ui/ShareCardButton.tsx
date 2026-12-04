@@ -21,6 +21,22 @@ interface Props {
   className?: string;
 }
 
+/**
+ * 问卦-断语.png (2026-12-04 用户：分享卦的名字要弄成 问卦-断语). The 断语 is cut to a file name's
+ * means: no path or reserved marks, no spaces, no closing punctuation, at most 24 characters;
+ * without one, the hexagram's name.
+ */
+export function shareFileName(verdict: string | undefined, hexName: string): string {
+  const clean = (s: string) =>
+    s
+      .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '')
+      .replace(/\s+/g, '')
+      .replace(/^[。，、；：！？…·.,;:!?\-—]+|[。，、；：！？…·.,;:!?\-—]+$/g, '');
+  let words = clean(verdict ?? '');
+  if ([...words].length > 24) words = clean([...words].slice(0, 24).join(''));
+  return `问卦-${words || clean(hexName) || '卦签'}.png`;
+}
+
 export function ShareCardButton({ reading, judgment: j, field, castTime, t, className = 'ghost-btn share-btn' }: Props) {
   const [sharing, setSharing] = useState(false);
   const [note, setNote] = useState<string | null>(null);
@@ -56,7 +72,7 @@ export function ShareCardButton({ reading, judgment: j, field, castTime, t, clas
             });
             // First a look at the card; sharing or saving is chosen there.
             setNote(null);
-            setPreview({ blob, url: URL.createObjectURL(blob), name: `wengua-${s.primary.name}.png` });
+            setPreview({ blob, url: URL.createObjectURL(blob), name: shareFileName(j.title || j.short, s.primary.name) });
           } catch {
             setNote(t.shareFailed);
           } finally {

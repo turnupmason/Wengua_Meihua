@@ -522,6 +522,10 @@ body.paper .home-panel.v3 .flow-page .privacy { text-align: center; font: 12px v
 /* The tab bar: three places, dark; out of the way while asking. */
 /* 2026-12-04 用户：主页问事、黄历上面一条白色的线太丑——不要描边；整条不透明，并向上多盖 1px，免得与深色首页之间露出宣纸底色。 */
 body.paper .tab-bar { grid-template-columns: repeat(4, 1fr); background: #1b211f; border-top: 0; box-shadow: 0 -1px 0 0 #1b211f; }
+/* 底栏的高度就是给它留的位置（--tabbar），不随字体行高变；iPhone 上字略矮时底栏矮了一两像素，
+   和上面的页之间露出宣纸底色，就是那条小白线。 */
+body.paper:not(.desktop) .tab-bar { box-sizing: border-box; height: var(--tabbar); align-content: start; }
+body.paper:not(.desktop) .tab-bar button { min-height: 48px; max-height: 50px; }
 body.paper .tab-bar button { color: var(--ya-2); }
 body.paper .tab-bar button.is-on { color: var(--jin); font-weight: 500; }
 body.in-flow .tab-bar { display: none; }
@@ -629,6 +633,9 @@ body.paper .plan-sub { color: #6f6250; }
 body.paper .plan-tag { white-space: nowrap; }
 body.paper .plan-sub { text-wrap: balance; }
 body.paper.night .plan-sub { color: rgba(239, 230, 210, 0.66); }
+/* 年度、月度前 3 天免费（2026-12-04）：一眼看得到，朱色。 */
+body.paper .plan-sub.plan-trial { color: var(--zhu); font-weight: 600; letter-spacing: 0.02em; }
+body.paper.night .plan-sub.plan-trial { color: #f09a8a; }
 
 /* 断语何以可信（2026-12-03 用户真机反馈）：每段首行空两格，段与段之间留一点距离，不再一句一行地顶格。 */
 .member-story p { text-indent: 2em; text-align: justify; }

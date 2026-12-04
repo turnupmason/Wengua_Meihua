@@ -120,12 +120,18 @@ describe('黄历接口（server/almanac.ts）', () => {
 
   it('counts a live membership or a new signed-in account as a member', async () => {
     const { isMember } = await import('../server/almanac');
-    const reply = (rows: unknown, user: unknown) => (async (url: string) => new Response(JSON.stringify(url.includes('/rest/') ? rows : user))) as unknown as typeof fetch;
+    const reply = (rows: unknown, user: unknown, comp: unknown = []) =>
+      (async (url: string) => new Response(JSON.stringify(url.includes('/comp_members') ? comp : url.includes('/rest/') ? rows : user))) as unknown as typeof fetch;
     const later = new Date(Date.now() + 86400_000).toISOString();
     const long = new Date(Date.now() - 30 * 86400_000).toISOString();
     expect(await isMember('u', 'k', 'Bearer t', reply([{ expires_at: later }], { created_at: long }))).toBe(true);
     expect(await isMember('u', 'k', 'Bearer t', reply([], { created_at: long }))).toBe(false);
     expect(await isMember('u', 'k', 'Bearer t', reply([], { created_at: new Date().toISOString() }))).toBe(true);
     expect(await isMember('u', 'k', 'Bearer t', reply([], { created_at: new Date().toISOString(), is_anonymous: true }))).toBe(false);
+    // 内部会员 (permanent): a row of one's own in comp_members.
+    expect(await isMember('u', 'k', 'Bearer t', reply([], { created_at: long }, [{ user_id: 'u' }]))).toBe(true);
+    // Before the table exists the lookup fails, and nothing changes.
+    const noTable = (async (url: string) => (url.includes('/comp_members') ? new Response('{}', { status: 404 }) : new Response(JSON.stringify(url.includes('/rest/') ? [] : { created_at: long })))) as unknown as typeof fetch;
+    expect(await isMember('u', 'k', 'Bearer t', noTable)).toBe(false);
   });
 });

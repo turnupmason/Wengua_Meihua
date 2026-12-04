@@ -10,6 +10,7 @@
 import { getCivilDay, resolveMonthSlot, seasonalStrength, type ProductRepository } from '@knowledge';
 import type { CatalogQuestion } from './questionCatalog';
 import { productContext } from './questionCatalog';
+import { publicCalculation } from './publicText';
 
 export type Season = 'spring' | 'summer' | 'autumn' | 'winter' | 'earth';
 
@@ -123,7 +124,7 @@ const castingMethodOf = (method: string) => (method === 'object-direction' ? 'po
  * section's title (《体用总诀》). Nothing else in the text changes.
  */
 export function readableCalculation(lines: readonly string[], sectionTitle: (id: string) => string | null): string[] {
-  return lines
+  return publicCalculation(lines)
     .filter((l) => !/^判断口径：/.test(l))
     .map((l) =>
       l
@@ -147,7 +148,8 @@ const CALC_ORDER: CalcGroup[] = ['calendar', 'chart', 'bodyUse', 'timing'];
 export function calculationGroups(lines: readonly string[], sectionTitle: (id: string) => string | null): { group: CalcGroup; lines: string[] }[] {
   const parts = new Map<CalcGroup, string[]>();
   let timing = false;
-  for (const line of lines) {
+  // Internal lines never show, even in a cast saved before the server dropped them.
+  for (const line of publicCalculation(lines)) {
     if (/^判断口径：/.test(line)) {
       timing = true;
       continue;
@@ -256,7 +258,7 @@ export async function judgmentFor(product: Pick<ProductRepository, 'getContent'>
             windows: timing.windows.map((w) => ({ event: w.event, valence: w.valence, text: w.text, dates: [...w.displayedDates] })),
           }
         : null,
-      calculation: [...(content.calculationExplanation?.paragraphs ?? [])],
+      calculation: publicCalculation(content.calculationExplanation?.paragraphs ?? []),
       sources: (content.sourceSections as { title?: string }[]).map((s) => s.title ?? '').filter(Boolean),
       castingDate,
       dayGanzhi: c.dayGanzhi!,
