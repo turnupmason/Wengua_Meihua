@@ -84,6 +84,8 @@ for (let h = 1; h <= 64; h++) {
   // 第三轮（测试者，2026-12-04）：详断正文不出现盘面术语（旺衰、体用、五行、八卦名、月令），整句挪进「盘面」说明（chartNote）；
   // 引文要跟一句白话（由通读核）；面试不写「下一轮」（问的可能是终面），写「下一步安排」；「不必……也不」「不是……而是」每篇至多一处。
   for (const [i, para] of a.paragraphs.entries()) { const bare = para.replace(/「[^」]*」/gu, ''); for (const [name, re] of TERMS.filter(([n]) => n !== '引文' && n !== '爻名')) { const m = bare.match(re); if (m) { add(`详断第${i + 1}段有术语（${name}）「${m[0]}」，整句挪进盘面说明`); break; } } }
+  // 正文白话也不许用没有所指的比喻（测试者第三轮：「帮你的一方」是谁？），照白话对照表写（CLAUDE_WORKFLOW 3c）。
+  { const m = body.match(/帮你的一方|同路的一方|帮衬|往外耗|往外流|往外走|往外付出|往外给|一路出力|出力|收成|没接成|被压着|有劲|没劲/u); if (m) add(`详断用了没有所指的比喻「${m[0]}」，照白话对照表改`); }
   if (item === 'interview-pass' && /下一轮/.test([a.short, body, JSON.stringify(a.timing)].join(''))) add('写了「下一轮」，改「下一步安排」');
   const pat = (body.match(/不必[^。！？]{0,24}也不|不是[^。！？]{0,24}而是/gu) || []).length; if (pat > 1) add(`「不必……也不」「不是……而是」用了 ${pat} 处（每篇至多 1）`);
   if (/待复核|本批不改|待决|待定|待核/.test(a.judgment)) add('专业说明含改稿批注（待复核、本批不改一类），按定稿口径定下后用 judgmentCorrection 改');
