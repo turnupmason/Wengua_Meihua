@@ -15,9 +15,9 @@
     "reviewerIsHuman": false,
     "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "6b76f74cbbc2b0024888219eea382a4a3c5e9a07c56ee439416607302cc232fa",
+    "sourceSha256": "8e12b6131184484019550a0b0a8f4def670913a17de0cd4b43b6a4e36eadd4d3",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-038.json",
-    "scope": "上九新增十二篇独立核读。原60篇与对应逐篇指纹核对一致。"
+    "scope": "已刊各篇的逐篇指纹有效，本次修订由独立读者另行回读。"
   },
   "sourceEvidence": [
     {
@@ -279,6 +279,18 @@
         "38/6/丑"
       ],
       "finding": "坎制火和震生火只取单层，按本气计两离，不将水制火改成兑得生、不把兑制震再回算离弱。十二篇保留原判与应期，移除考题、评分与实际能力的虚设。"
+    },
+    {
+      "id": "hex-038-calendar-reader-feedback-8e12b61311",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "38/1/未",
+        "38/1/丑",
+        "38/3/辰",
+        "38/3/酉",
+        "38/3/戌"
+      ],
+      "finding": "逐篇改以成败关节起笔，将干支及日期依据移至应期或出处；分清合格消息和过程变化，原判与取期结构不变。"
     }
   ],
   "lineReviews": [
@@ -453,8 +465,8 @@
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T11:58:22.528Z",
-  "sourceSha256": "6b76f74cbbc2b0024888219eea382a4a3c5e9a07c56ee439416607302cc232fa",
+  "reviewedAt": "2026-12-04T01:23:22.186Z",
+  "sourceSha256": "8e12b6131184484019550a0b0a8f4def670913a17de0cd4b43b6a4e36eadd4d3",
   "articleReviews": [
     {
       "key": "38/1/寅",
@@ -829,5 +841,45 @@
     "scenarioScanArticles": 72,
     "scenarioScanFlags": 0
   },
-  "realWorldPredictionAccuracy": "not-validated"
+  "realWorldPredictionAccuracy": "not-validated",
+  "revisionReadbackHistory": [],
+  "revisionReadback": {
+    "scope": "回修以干支起笔或夹带日期的考试稿，题名、简断与正文说清考得如何；应期单列日期所指。",
+    "wholeArticlesRead": 5,
+    "sourceSha256": "8e12b6131184484019550a0b0a8f4def670913a17de0cd4b43b6a4e36eadd4d3",
+    "previousSourceSha256": "6b76f74cbbc2b0024888219eea382a4a3c5e9a07c56ee439416607302cc232fa",
+    "articleReviews": [
+      {
+        "key": "38/1/未",
+        "articleSha256": "c9f23ce12489c3e1b8f26e72fe2ee37d989a9155d1ab28bee59095b582e8687d",
+        "oldArticleSha256": "e5ec0b7530e5d647dc25ae17ff5f87343817861e5d6e771f851dc625bb09307d",
+        "finding": "前耗、中坎克及离薄和、末坎另克分清。时令土旺无盘土，火日只参中薄和。"
+      },
+      {
+        "key": "38/1/丑",
+        "articleSha256": "2642b8e7c51507c54e5d098f95dd1aaeb337cb2374856ca4eef6db80c09a0a0b",
+        "oldArticleSha256": "d5c27cf3d1825c84e5d74f15931a1f181ea36b3cded6348e4abcdc30c631c72c",
+        "finding": "从末克重处起，保初离制相兑、中同火和、中末各弱坎得金生。火日只参中下离。"
+      },
+      {
+        "key": "38/3/辰",
+        "articleSha256": "639b889851e9ecd03081dad49002d228bf9a6cd4d6daf8aeb13fbecf3f48085e",
+        "oldArticleSha256": "4efa1c5e7816f76bf41a7d0d04d4de512f648b51f834d3cb45a82fec7505bc5f",
+        "finding": "首末两相金需火制，中同离薄和与坎得两金生真实克并存，结局无木生。日期只参中段同火。"
+      },
+      {
+        "key": "38/3/酉",
+        "articleSha256": "d0252de4620d2e1d88a3761ed7ca3ccf55c940c3f20047aec5e8c973283288e7",
+        "oldArticleSha256": "74b99374d6fdc5e27bfcb6385ad3b3eec991868fea85b0a54a742684287fccd0",
+        "finding": "明确水克在中，首尾火制旺金，薄同和不代木生，水日参中。"
+      },
+      {
+        "key": "38/3/戌",
+        "articleSha256": "1422f7b64d2b30c88176880f6c4724d3e89d3bb0a2bed11e1226f4e06f3fe58a",
+        "oldArticleSha256": "6b7265372c05503f003ec6e3b965a9ee5f8dbcafec8e55ebc032030840a8c825",
+        "finding": "初末休火制相金，互坎失令而得生有克，互离薄和只参中途。"
+      }
+    ],
+    "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-038.json"
+  }
 }
