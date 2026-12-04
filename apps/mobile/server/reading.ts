@@ -11,6 +11,7 @@
  */
 import { createLibrary, createProductRepository, resolveMonthSlot } from '@knowledge';
 import { publicCalculation } from '../src/domain/publicText';
+import { LIVE_QUESTIONS } from '../src/domain/live';
 
 export type ReadJSON = (path: string) => Promise<unknown>;
 
@@ -151,11 +152,14 @@ export async function answerReading(body: unknown, deps: ReadingDeps): Promise<A
   if (!parsed) return { status: 400, body: { error: 'bad-request' } };
   const product = await productFor(deps.readJSON);
   let content: Content;
-  try {
-    content = (await product.getContent(parsed.options as never)) as Content;
-  } catch {
-    return { status: 400, body: { error: 'bad-request' } };
-  }
+  // 没上线的问项不给断语（src/domain/live.ts），旧稿也不给。
+  if (!LIVE_QUESTIONS.has(parsed.options.questionId as string)) content = { status: 'pending-authoring', predictionAllowed: false };
+  else
+    try {
+      content = (await product.getContent(parsed.options as never)) as Content;
+    } catch {
+      return { status: 400, body: { error: 'bad-request' } };
+    }
   const ready = content.predictionAllowed === true;
   const acc = await deps.access(parsed.castId, parsed.request, parsed.localDay, ready, parsed.tutorial);
   switch (acc.access) {

@@ -721,3 +721,32 @@ body.paper.night details.member-story summary { color: #c6b18b; }
 
 /* 2026-12-04：没在读卦时页脚是空的，不要它那道宣纸色的渐变（电脑上首页底部露出一条浅色）。 */
 body.paper .temple.phase-idle .temple-bottom { background: none; pointer-events: none; }
+
+/* 没上线的问项（标「古籍考据编写中·即将上线」）点不了（2026-12-04 用户：没上线的不能点）。 */
+body.paper .subtype-grid button:disabled,
+body.paper .question-list button:disabled,
+body.paper .fold-body button:disabled,
+.desk-entry:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
+
+/* 密码框右边的「显示密码」（2026-12-04 用户：要有一个显示密码的按钮，网页跟 App 都要）。 */
+.pw-field { position: relative; display: block; flex: 1; min-width: 0; }
+.pw-field input { width: 100%; padding-right: 46px !important; box-sizing: border-box; }
+.pw-eye {
+  position: absolute; top: 50%; right: 3px; transform: translateY(-50%); display: grid; place-items: center;
+  width: 40px; height: 40px; padding: 0; border: 0; background: none; color: inherit; opacity: 0.62; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.pw-eye:hover, .pw-eye[aria-pressed='true'] { opacity: 0.95; }
+.pw-eye svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+body.paper.desktop .splash.is-login .pw-eye { color: #17252a; }
+/* 网页大屏的登录卡是白底输入框：占位字要看得见（2026-12-04 用户：网页直接两个空白）。 */
+body.paper.desktop .splash.is-login .email-row input::placeholder,
+body.paper.desktop .splash.is-login .phone-row input::placeholder { color: #8a9496; opacity: 1; }
+
+/* 断语正文（各问项的逐月稿）：一段一段，段首空两格，段与段之间留出一行的空（2026-12-04 用户：断语现在排版都不一样，
+   要弄 monthly-preview 的，另起一行要空格，排版要好看）。卦笺、旧版读卦页一样排。 */
+body.paper .jian-part.is-plain { padding: 0; }
+body.paper .jian-part.is-plain + .jian-part.is-plain { margin-top: 0.95em; }
+body.paper .jian-part.is-plain p { text-indent: 2em; text-align: justify; font: 17px/1.95 var(--sans); letter-spacing: 0.02em; hanging-punctuation: allow-end; }
+body.paper .jian-detail .jian-kicker + .jian-part.is-plain { margin-top: 4px; }
+.script-part.is-plain p { text-indent: 2em; text-align: justify; }
+.script-part.is-plain + .script-part.is-plain { margin-top: 0.9em; }

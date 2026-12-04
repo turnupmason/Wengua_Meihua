@@ -179,9 +179,28 @@ const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'
  * A window's dates as a reader scans them: consecutive days joined (11月21–22日), a month named once
  * (11月14日、17日), the year only when it is not the casting year.
  */
+/**
+ * Only calendar dates (YYYY-MM-DD) are dates: a window that carries display words instead (财运 did,
+ * 「本月6号」, until 2026-12-04) shows no date rather than breaking the page.
+ */
+export const isoDates = (dates: readonly unknown[] | null | undefined): string[] =>
+  (dates ?? []).filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)));
+
+/**
+ * 应期 in the order the days come (2026-12-04 用户：这里面的应期怎么乱七八糟的): by each window's first
+ * date, earliest first; a window without a date after the dated ones; ties keep the written order.
+ */
+export function chronological<W extends { dates: readonly string[] }>(windows: readonly W[]): W[] {
+  const first = (w: W) => [...isoDates(w.dates)].sort()[0] ?? '9999-99-99';
+  return windows
+    .map((w, i) => [w, i] as const)
+    .sort(([a, i], [b, k]) => (first(a) < first(b) ? -1 : first(a) > first(b) ? 1 : i - k))
+    .map(([w]) => w);
+}
+
 export function windowDates(dates: readonly string[], castingDate: string | null, lang: 'zh' | 'en'): string {
   const runs: [string, string][] = [];
-  for (const d of [...new Set(dates)].sort()) {
+  for (const d of [...new Set(isoDates(dates))].sort()) {
     const last = runs[runs.length - 1];
     if (last && addDays(last[1], 1) === d) last[1] = d;
     else runs.push([d, d]);
@@ -255,7 +274,7 @@ export async function judgmentFor(product: Pick<ProductRepository, 'getContent'>
         ? {
             referenceNote: timing.referenceNote,
             ...(timing.phaseNotes ? { phaseNotes: [...timing.phaseNotes] } : {}),
-            windows: timing.windows.map((w) => ({ event: w.event, valence: w.valence, text: w.text, dates: [...w.displayedDates] })),
+            windows: chronological(timing.windows.map((w) => ({ event: w.event, valence: w.valence, text: w.text, dates: isoDates(w.displayedDates) }))),
           }
         : null,
       calculation: publicCalculation(content.calculationExplanation?.paragraphs ?? []),

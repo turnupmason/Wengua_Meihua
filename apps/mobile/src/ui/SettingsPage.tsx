@@ -1,6 +1,6 @@
 /**
  * 设置（2026-12-03，用户真机试用后定）：一整页分组列表，照常见好用 App 的设置来排——账号与安全（名字、
- * 登录方式、会员、删除账号）、通用（语言、外观、声音、震动、动效）、起卦与历法（子时、入历时间、应期提醒）、
+ * 登录方式、会员、删除账号）、通用（语言、外观、震动、动效；2026-12-04 起不出任何声音，声音开关已去掉）、起卦与历法（子时、入历时间、应期提醒）、
  * 帮助与关于；最底下单独一行「退出登录」。删除账号要再确认一次。从「我的」打开，← 或右滑回到「我的」。
  */
 import { useState } from 'react';
@@ -118,7 +118,6 @@ export function SettingsPage({ t, settings, onSettings, onClose, account, onProf
             <span>{t.setAppearance}</span>
             <Seg label={t.setAppearance} value={settings.theme} options={(['light', 'dark', 'system'] as const).map((m) => [m, t.themeNames[m]] as [typeof m, string])} onPick={(v) => set('theme', v)} />
           </div>
-          <Toggle label={t.sound} on={settings.sound} onChange={(v) => set('sound', v)} />
           <Toggle label={t.haptics} on={settings.haptics} onChange={(v) => set('haptics', v)} />
           <Toggle label={t.reducedMotion} on={settings.reducedMotion} onChange={(v) => set('reducedMotion', v)} />
         </section>

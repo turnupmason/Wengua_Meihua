@@ -68,6 +68,8 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
   // 邮箱 › 密码登录 (2026-12-04): the company's internal accounts sign in with a password.
   const [usePassword, setUsePassword] = useState(false);
   const [password, setPassword] = useState('');
+  // 显示密码（2026-12-04 用户：要有一个显示密码的按钮，不然想看打没打错都不行）。
+  const [showPassword, setShowPassword] = useState(false);
   // Which code form is open: 邮箱 or 手机号 (one at a time).
   const [open, setOpen] = useState<'email' | 'phone' | null>(null);
   const [codeSent, setCodeSent] = useState(false);
@@ -228,9 +230,13 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
                 )}
                 {open === 'email' && usePassword ? (
                   <div className="code-row">
+                    <span className="pw-field">
                     <input
-                      type="password"
+                      type={showPassword ? 'text' : 'password'}
                       autoComplete="current-password"
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
                       aria-label={t.loginPasswordPlaceholder}
                       placeholder={t.loginPasswordPlaceholder}
                       value={password}
@@ -243,6 +249,21 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
                         }
                       }}
                     />
+                    <button
+                      type="button"
+                      className="pw-eye"
+                      aria-label={showPassword ? t.loginHidePassword : t.loginShowPassword}
+                      aria-pressed={showPassword}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => setShowPassword((v) => !v)}
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                        {!showPassword && <path d="M4 20 20 4" />}
+                      </svg>
+                    </button>
+                    </span>
                     <button
                       type="button"
                       className="ghost-btn"
@@ -274,6 +295,7 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
                       setUsePassword((v) => !v);
                       setNotice(null);
                       setPassword('');
+                      setShowPassword(false);
                     }}
                   >
                     {usePassword ? t.loginUseCode : t.loginUsePassword}
