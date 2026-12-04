@@ -18,7 +18,7 @@ export const TERMS = [
  ['引文', /[「」《》]/u],
 ];
 // 结论行不用「接」类比喻（测试者 2026-12-04：新手不知道「接」是谁接谁）。
-export const METAPHOR = /接应|接成|承接|接住|接不住|接不上|接得上|接得住|接起来|接回|接下|接手|接稳|接续/u;
+export const METAPHOR = /接应|接成|承接|接住|接不住|接不上|接得上|接得住|接起来|接回|接下|接手|接稳|接续|接实|接完整|接紧/u;
 // 两行都不用盘面比喻（测试者第三轮：务实派问「帮我的一方是面试官还是内推人」）。说清是什么事。
 export const VAGUE = /帮你的一方|帮衬|往外耗|往外流|往外走|往外付出|一路出力|出力|收成|没接成|力气.{0,4}往外/u;
 const HEDGE = /有望|偏难|多半|大概率|成败两可|或许|未必|恐怕|把握不大|把握较大|胜算|可能性|说不准|难说|看运气|有条件/u;
@@ -36,6 +36,7 @@ for (let h = 1; h <= 64; h++) {
  for (const a of JSON.parse(readFileSync(p, 'utf8')).articles) {
   n++; const k = `${h}/${a.movingLine}/${a.monthBranch}`, add = w => out.push(`${k}\t${w}`);
   for (const [name, re] of TERMS) { const m = String(a.title).match(re); if (m) add(`标题有术语（${name}）：${m[0]}｜${a.title}`); }
+  { const m = String(a.title).match(METAPHOR) || String(a.title).match(VAGUE); if (m) add(`标题用了比喻「${m[0]}」，直接说事｜${a.title}`); }
   if (rest.includes('--titles-only')) continue;
   const lines = String(a.short).split('\n');
   if (lines.length !== 2) { add(`简断须两行（结论、建议），现 ${lines.length} 行`); continue; }
