@@ -286,7 +286,10 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
   return (
     <div className="read-view" role="dialog" aria-modal={!blocked} aria-label={t.readMode} inert={blocked}
       onKeyDown={(e) => {
-        if (e.key === 'Escape') onClose();
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          onClose();
+        }
       }}>
       <header className="read-head">
         <button ref={backButton} className="icon-btn" onClick={onClose} aria-label={t.viewMode}>
@@ -410,7 +413,7 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
                 <div className="script-part script-timing">
                   <h3>{t.timingTitle}</h3>
                   <p className="read-meta" lang="zh">
-                    {j.timing.referenceNote}
+                    {t.timingNoteOwn || j.timing.referenceNote}
                   </p>
                   {j.timing.phaseNotes?.map((note) => <p key={note} className="timing-text" lang="zh">{note}</p>)}
                   {j.timing.windows.length > 0 && (

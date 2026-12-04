@@ -41,7 +41,8 @@ export function GuaFigure({
   const arrow = marked && moving !== null && (movingLabel || compact);
   // Room on the left for 体 / 用, on the right for the arrow and its word.
   const left = marked ? (compact ? 30 : 26) : 0;
-  const right = arrow ? (compact ? 14 : 36) : 0;
+  // Room for the word after the arrow: two Chinese characters, or a longer English word.
+  const right = arrow ? (compact ? 14 : Math.max(36, 18 + (/^[\x00-\x7f]+$/.test(movingLabel ?? '') ? (movingLabel ?? '').length * 6.4 : 0))) : 0;
   const role = (m: GuaMark | undefined, cy: number) =>
     m && (
       <g className="gua-role">
@@ -93,9 +94,11 @@ export function GuaFigure({
 }
 
 /** 体 and 用 of a reading's 本卦, placed on its upper and lower trigrams. */
-export function bodyUseMarks(t: Strings, r: Reading): { upper: GuaMark; lower: GuaMark } {
-  const body = { role: t.jianBody, name: `${r.body.trigram}${r.body.element}` };
-  const use = { role: t.jianUse, name: `${r.use.trigram}${r.use.element}` };
+export function bodyUseMarks(_t: Strings, r: Reading): { upper: GuaMark; lower: GuaMark } {
+  // The seal on the figure is the one character 体 / 用 in either language: the English words do not fit
+  // its small square (走查 2026-12-04:「Matter」was cut to「latter」).
+  const body = { role: '体', name: `${r.body.trigram}${r.body.element}` };
+  const use = { role: '用', name: `${r.use.trigram}${r.use.element}` };
   return r.body.side === 'upper' ? { upper: body, lower: use } : { upper: use, lower: body };
 }
 
@@ -116,5 +119,5 @@ export function tiyongLine(t: Strings, r: Reading, month: string | null | undefi
   const u = r.use;
   const edge = r.edges.find((e) => e.targetRole === 'use');
   const tag = (s: string) => (s ? `（${s}）` : '');
-  return `${t.jianBody} ${b.trigram}${b.element}${tag(qiOf(b.element, month))} · ${t.jianUse} ${u.trigram}${u.element}${tag(qiOf(u.element, month))}${edge ? ` · ${edge.label}` : ''}`;
+  return `${t.jianBody} ${b.trigram}${b.element}${tag(qiOf(b.element, month))} · ${t.jianUse} ${u.trigram}${u.element}${tag(qiOf(u.element, month))}${edge ? ` · ${t.relationWords[edge.type] ?? edge.label}` : ''}`;
 }

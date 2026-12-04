@@ -216,6 +216,14 @@ export function createMembership(store: KeyValueStore = safeStore('local'), { op
       write(e);
       return e;
     },
+    /**
+     * Signing out (走查 2026-12-04): the cached plan, credits and unlocked casts belong to the account,
+     * so the next person to sign in here does not see them first; the server's state is applied again
+     * after sign-in. The day's cast log stays with the device (it guards the free daily cast).
+     */
+    forget() {
+      store.removeItem(ENT_KEY);
+    },
     /** Test store only: forget today's casts so the flow can be tried again. */
     resetToday(now = new Date()) {
       const day = now.toDateString();

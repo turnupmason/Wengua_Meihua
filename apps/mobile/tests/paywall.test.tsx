@@ -44,7 +44,7 @@ describe('付费页 (App Store)', () => {
     const m = createMembership(memoryStore(), { openBeta: false });
     const { store } = fakeStore({ plan: 'free', expiresAt: null, credits: 0, unlocked: [] }, {});
     render(<MembershipSheet t={t} lang="zh" membership={m} store={store} reason="browse" onClose={() => {}} onChanged={() => {}} />);
-    expect(await screen.findByText('US$69.99')).toBeTruthy();
+    expect(await screen.findByText('US$69.99 / 年')).toBeTruthy();
     expect(screen.queryByText(t.memberTrialTag(3))).toBeNull();
     expect(document.querySelector('.member-trial')).toBeNull();
   });
@@ -53,12 +53,12 @@ describe('付费页 (App Store)', () => {
     const m = createMembership(memoryStore(), { openBeta: false });
     const { store } = fakeStore({ plan: 'free', expiresAt: null, credits: 0, unlocked: [] });
     render(<MembershipSheet t={t} lang="zh" membership={m} store={store} reason="browse" onClose={() => {}} onChanged={() => {}} />);
-    expect(await screen.findByText('US$69.99')).toBeTruthy();
+    expect(await screen.findByText('US$69.99 / 年')).toBeTruthy();
     expect(screen.getByText('US$7.99')).toBeTruthy();
     expect(await screen.findAllByText(t.memberTrialTag(3))).toHaveLength(2);
     const note = document.querySelector('.member-trial')?.textContent ?? '';
     expect(note).toContain('年度、月度会员都先免费用 3 天');
-    expect(note).toContain('试用结束才开始扣款（年度 US$69.99，月度 $14.99 / 月）');
+    expect(note).toContain('试用结束才开始扣款（年度 US$69.99 / 年，月度 $14.99 / 月）');
     expect(note).toContain('Apple 账户限一次');
     expect(screen.getByText(t.memberRenewApple)).toBeTruthy();
     expect(screen.getByRole('link', { name: t.memberTerms }).getAttribute('href')).toMatch(/apple\.com\/legal/);

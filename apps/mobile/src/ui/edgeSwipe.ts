@@ -23,6 +23,56 @@ const layers: Layer[] = [];
 let seq = 0;
 let installed = false;
 
+/*
+ * 网页版的浏览器后退（2026-12-04 走查：读完一卦按后退，整个 App 退回官网首页）。
+ * While any way back is open, the browser history holds one extra entry for the same address; the
+ * browser's back button (or a phone browser's back gesture) pops it, and that runs the topmost way
+ * back here, exactly as the edge swipe does, then sets a new entry if more remain. Closing the last
+ * one in the app itself takes the extra entry away again, so one press of back never does nothing.
+ * Only on the web (enableBrowserBack); the iOS app has no browser history.
+ */
+let browserBack = false;
+let armed = false;
+let skipPop = 0;
+let syncTimer: ReturnType<typeof setTimeout> | null = null;
+const MARK = 'wenguaBack';
+
+function syncHistory() {
+  if (!browserBack || syncTimer) return;
+  // After the commit: a page that replaces another removes one layer and adds the next in one go.
+  syncTimer = setTimeout(() => {
+    syncTimer = null;
+    const want = layers.length > 0;
+    if (want && !armed) {
+      window.history.pushState({ ...(window.history.state ?? {}), [MARK]: true }, '', window.location.href);
+      armed = true;
+    } else if (!want && armed) {
+      armed = false;
+      if (window.history.state?.[MARK]) {
+        skipPop++;
+        window.history.back();
+      }
+    }
+  }, 0);
+}
+
+/** 网页版: let the browser's back button close pages and sheets (see above). */
+export function enableBrowserBack() {
+  if (browserBack || typeof window === 'undefined') return;
+  browserBack = true;
+  window.addEventListener('popstate', () => {
+    if (skipPop > 0) {
+      skipPop--;
+      return;
+    }
+    if (!armed) return;
+    armed = false;
+    topLayer()?.back();
+    syncHistory();
+  });
+  syncHistory();
+}
+
 /** Set by Exit around a page that is on its way out. */
 export const ClosingContext = createContext(false);
 
@@ -62,6 +112,16 @@ function install() {
     { passive: true, capture: true },
   );
   document.addEventListener('touchcancel', () => (start = null), { passive: true, capture: true });
+  // 大屏 (走查 2026-12-04): Esc closes the topmost sheet or popup (会员, 黄历择日, 重复问事 …). Pages
+  // that close on Esc themselves (卦笺, 研习) mark the key as handled first.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    const top = topLayer();
+    if (top && top.level >= 5) {
+      e.preventDefault();
+      top.back();
+    }
+  });
 }
 
 /** Registers `onBack` as a way back while `active` (and not closing). */
@@ -75,9 +135,11 @@ export function useBackLayer(onBack: () => void, level = 2, active = true) {
     install();
     const layer: Layer = { id: ++seq, level, back: () => back.current() };
     layers.push(layer);
+    syncHistory();
     return () => {
       const i = layers.indexOf(layer);
       if (i >= 0) layers.splice(i, 1);
+      syncHistory();
     };
   }, [on, level]);
 }
@@ -94,6 +156,8 @@ export function useEdgeSwipeBack(onBack: () => void, level = 2): Record<string, 
 /** Tests: forget every layer. */
 export function resetBackLayers() {
   layers.length = 0;
+  armed = false;
+  skipPop = 0;
 }
 
 /** Tests: the topmost layer's action, as a swipe would run it. */

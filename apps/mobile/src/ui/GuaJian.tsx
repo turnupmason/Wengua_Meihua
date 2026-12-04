@@ -104,7 +104,7 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
   const line = reading.selectedMovingLine;
   const stages: [StageKey, string][] = [['primary', t.jianPrimary], ['mutual', t.jianMutual], ['changed', t.jianChanged]];
   return (
-    <div className={`jian-page ${unveiled ? '' : 'is-unveiling'}`} role="dialog" aria-modal="true" aria-label={t.jianTitle} onKeyDown={(e) => e.key === 'Escape' && onClose()}>
+    <div className={`jian-page ${unveiled ? '' : 'is-unveiling'}`} role="dialog" aria-modal="true" aria-label={t.jianTitle} onKeyDown={(e) => e.key === 'Escape' && (e.preventDefault(), onClose())}>
       <header className="jian-bar">
         <button type="button" className="jian-back" onClick={onClose} aria-label={t.back}>
           ←
@@ -149,7 +149,9 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
             {/* 简断: the answer first. */}
             <section className="jian-brief">
               <p className="jian-kicker">{t.jianBriefKicker}</p>
-              <h2>{j.title || j.short}</h2>
+              {/* A title longer than a line or so (婚后生活、表白 often run 30–50 characters) steps down a size,
+                  so it reads as a heading in two lines rather than three or four. */}
+              <h2 className={(j.title || j.short).length > 22 ? 'is-long' : undefined}>{j.title || j.short}</h2>
               {j.title && <p className="jian-brief-text">{j.short}</p>}
             </section>
 
@@ -184,7 +186,7 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
                 {j.timing && j.timing.windows.length > 0 && (
                   <section className="jian-timing">
                     <p className="jian-kicker">{t.timingTitle}</p>
-                    <p className="jian-note">{j.timing.referenceNote}</p>
+                    <p className="jian-note">{t.timingNoteOwn || j.timing.referenceNote}</p>
                     <ul>
                       {chronological(j.timing.windows).map((w) => {
                         const body = w.dates.length ? windowBody(w.text) : { around: false, text: w.text };
@@ -193,7 +195,7 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
                           <li key={w.event + w.text}>
                             <span className={`jian-seal is-${w.valence === '吉' ? 'good' : w.valence === '凶' ? 'bad' : 'other'}`}>{w.valence}</span>
                             <div>
-                              {when && <b>{body.around ? `${when}前后` : when}</b>}
+                              {when && <b>{body.around ? (lang === 'en' ? `around ${when}` : `${when}前后`) : when}</b>}
                               <p lang="zh">{body.text}</p>
                             </div>
                           </li>

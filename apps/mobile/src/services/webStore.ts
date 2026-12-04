@@ -66,6 +66,12 @@ export function isoDays(period: string | null | undefined): number {
 }
 
 /** A package's product (Stripe apps and Web Billing name the field differently across SDK versions). */
+/**
+ * The checkout page's language. RevenueCat names Simplified Chinese `zh_Hans`; the page's own lang
+ * (`zh-Hans`) matched none of its keys and the checkout fell back to English (走查 2026-12-04).
+ */
+export const checkoutLocale = (lang = typeof document === 'undefined' ? '' : document.documentElement.lang) => (/^zh/i.test(lang) ? 'zh_Hans' : 'en');
+
 const productOf = (p: Package) => p.webBillingProduct ?? p.rcBillingProduct;
 
 /** Every package on sale, by our product id: the package's place in the offering, else its product's id. */
@@ -94,7 +100,7 @@ export const webStore: PurchaseProvider = {
       const { purchases, email } = await ready();
       const pkg = (await packages(purchases)).get(product);
       if (!pkg) return { ok: false, error: 'product-not-found' };
-      await purchases.purchase({ rcPackage: pkg, ...(email ? { customerEmail: email } : {}), selectedLocale: document.documentElement.lang || 'zh' });
+      await purchases.purchase({ rcPackage: pkg, ...(email ? { customerEmail: email } : {}), selectedLocale: checkoutLocale() });
       return { ok: true, product, state: await state() };
     } catch (e) {
       const code = (e as { errorCode?: number })?.errorCode;

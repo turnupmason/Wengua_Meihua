@@ -75,14 +75,15 @@
 <p>这些信息只用于登录、保存会员、购买与起卦记录，以及在你换手机后找回它们。</p>
 
 <h2>三、购买</h2>
-<p>会员订阅和解锁次数通过 Apple 的 App 内购买完成，付款由 Apple 处理，我们拿不到你的银行卡或支付信息。我们通过 RevenueCat 核对购买，服务器上保存你的账号标识、购买记录、剩余解锁次数，以及哪一次起卦已用次数解锁。</p>
+<p>在 iPhone 上，会员订阅和解锁次数通过 Apple 的 App 内购买完成，付款由 Apple 处理；在网页上，用银行卡付款，由 Stripe 处理。两种方式我们都拿不到你的银行卡或支付信息。我们通过 RevenueCat 核对购买，服务器上保存你的账号标识、购买记录、剩余解锁次数，以及哪一次起卦已用次数解锁。</p>
 
 <h2>四、我们使用的服务</h2>
 <ul>
   <li>Supabase：账号、问事录、收藏与笔记、解锁次数的存储（服务器位于美国）。</li>
   <li>短信服务商：用手机号登录时发送验证码，只经手你的手机号和验证码。</li>
 <li>Cloudflare：网站 wengualabs.com 与断语服务的托管；为传送网页和断语，会经手你的 IP 地址与请求，不另作他用。</li>
-  <li>RevenueCat：App 内购买与订阅的核对。</li>
+  <li>RevenueCat：App 内购买与订阅的核对，以及网页购买的结账页面。</li>
+  <li>Stripe：网页上银行卡付款的处理。</li>
   <li>Apple、Google：你选择用它们登录时的身份验证。</li>
 </ul>
 <p>我们不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
@@ -118,14 +119,15 @@
 <p>We use this only to sign you in, keep your membership, purchases and casts, and restore them on a new phone.</p>
 
 <h2>3. Purchases</h2>
-<p>Subscriptions and reading credits are bought through Apple In-App Purchase. Apple processes payment; we never see your card or payment details. We confirm purchases through RevenueCat. Our server keeps your account identifier, your purchase records, the credits you have left, and which casts you opened with a credit.</p>
+<p>On iPhone, subscriptions and reading credits are bought through Apple In-App Purchase and Apple processes payment; on the web, you pay by card and Stripe processes payment. Either way we never see your card or payment details. We confirm purchases through RevenueCat. Our server keeps your account identifier, your purchase records, the credits you have left, and which casts you opened with a credit.</p>
 
 <h2>4. Services we use</h2>
 <ul>
   <li>Supabase: storage for accounts, records, saved readings and notes, and credits (servers in the United States).</li>
   <li>SMS provider: sends sign-in codes when you sign in with your phone number; it handles only your number and the code.</li>
 <li>Cloudflare: hosting for wengualabs.com and the reading service; it handles your IP address and requests only to deliver pages and readings.</li>
-  <li>RevenueCat: confirming in-app purchases and subscriptions.</li>
+  <li>RevenueCat: confirming in-app purchases and subscriptions, and the checkout page for web purchases.</li>
+  <li>Stripe: card payments made on the web.</li>
   <li>Apple and Google: verifying your identity when you sign in with them.</li>
 </ul>
 <p>We show no ads, do not track you across other apps or websites, and do not sell personal information.</p>

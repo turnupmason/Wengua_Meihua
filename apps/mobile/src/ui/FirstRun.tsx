@@ -73,7 +73,7 @@ function Reading() {
       </div>
       <div>
         <small>详断</small>
-        <span>为什么这么断，开局、过程、结局，该怎么准备</span>
+        <span>为什么这么断，事情怎么走，该怎么准备</span>
       </div>
       <div>
         <small>应期</small>

@@ -54,7 +54,7 @@ import { HistoryScreen } from './ui/HistoryScreen';
 import { DebugScreen, type ManualCast } from './ui/DebugScreen';
 import { ReferenceSheet } from './ui/ReferenceSheet';
 import { WebWelcome, initialWelcome, onWeb, type WelcomePage } from './ui/WebWelcome';
-import { BackLayer } from './ui/edgeSwipe';
+import { BackLayer, enableBrowserBack } from './ui/edgeSwipe';
 
 type Screen = 'temple' | 'library' | 'history' | 'debug';
 
@@ -97,6 +97,10 @@ export function App() {
     if (!welcomePage) return;
     window.history.replaceState({ ww: welcomePage }, '', welcomePage === 'about' ? '/about' : '/');
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // 网页版: the browser's back button steps back inside the app (ui/edgeSwipe), not straight out of it.
+  useEffect(() => {
+    if (onWeb()) enableBrowserBack();
   }, []);
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
@@ -402,6 +406,8 @@ export function App() {
           history.save(rec as CastRecord);
           added += 1;
         }
+        // 卦册 follows the account's casts (it was cleared on signing out).
+        collection.meet(history.list().flatMap((r) => [r.stages.primary.id, r.stages.mutual.id, r.stages.changed.id]), 'cast');
         if (added) bumpFollow();
       })
       .catch((e: unknown) => console.warn('history restore', e));
@@ -754,7 +760,16 @@ export function App() {
       });
   };
   // 退出前把改动推上去；正式账号的记录推上去之后从本机清掉，下一个登录的人看不到（services/vault）。
-  const leaveAccount = () => void vault.leave().finally(() => (bumpFollow(), signOutAccount()));
+  const leaveAccount = () => {
+    // The account's own cache on this device: its plan and credits, and its 卦册 (rebuilt from the
+    // account's 问事录 after the next sign-in).
+    if (accountsReady()) {
+      membership.forget();
+      collection.clear();
+      setMemberRev((n) => n + 1);
+    }
+    void vault.leave().finally(() => (bumpFollow(), signOutAccount()));
+  };
   const onSwitchAccount = () => {
     leaveAccount();
     clearProfile();

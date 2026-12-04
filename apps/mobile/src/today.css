@@ -69,3 +69,7 @@ body.paper .sheet-backdrop.followup-backdrop:has(.daily-pop.is-brand) { backgrou
 .today-tile.is-waiting::after { display: none; }
 .today-tile.is-waiting .today-bars i { background: rgba(198, 177, 139, 0.22); animation: todayWait 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .today-wait, .today-tile.is-waiting .today-bars i { animation: none; } }
+/* English labels (Answer / Reading / Timing) are wider than two characters: the column fits them
+   instead of breaking them into "Ans wer" (走查 2026-12-04). */
+html:lang(en) .confirm-get li { grid-template-columns: 64px 1fr; }
+html:lang(en) .confirm-get b { letter-spacing: 0; }

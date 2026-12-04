@@ -53,10 +53,19 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
   const until = ent.expiresAt ? new Date(ent.expiresAt).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US') : '';
   // 内部会员 never runs out: no date is said.
   const status = ent.permanent ? t.memberPermanent : t.memberUntil.replace('{date}', until);
-  const price = (id: ProductId) => storePrices[id] ?? PRODUCTS[id].price[lang];
+  // The store's own price (local currency), with the period said for a subscription (走查 2026-12-04: the
+  // store gives only「$69.99」, and the sheet lost「/ 年」).
+  const price = (id: ProductId) => {
+    const own = storePrices[id];
+    const p = PRODUCTS[id];
+    if (!own) return p.price[lang];
+    if (p.kind !== 'subscription' || own.includes('/')) return own;
+    const per = p.months === 12 ? (lang === 'zh' ? '年' : 'year') : lang === 'zh' ? '月' : 'month';
+    return `${own} / ${per}`;
+  };
   const opening = !member && !!castId && reason === 'judgment';
 
-  const perform = async (action: () => Promise<string | null>) => {
+  const perform = async (action: () => Promise<string | null>, failed = t.memberFailed) => {
     if (!store.available || processing.current) return;
     processing.current = true;
     setBusy(true);
@@ -64,7 +73,7 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
     try {
       setNote(await action());
     } catch {
-      setNote(t.memberFailed);
+      setNote(failed);
     } finally {
       processing.current = false;
       setBusy(false);
@@ -111,7 +120,7 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
       if (!restored && !(state && state.credits > 0)) return t.memberNothingToRestore;
       onChanged();
       return t.memberThanks;
-    });
+    }, t.memberRestoreFailed);
 
   return (
     <div className="sheet-backdrop member-backdrop" onClick={onClose}>
@@ -247,7 +256,7 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
               {t.memberRestore}
             </button>
             {member && store.manage && (
-              <button type="button" className="text-btn" onClick={() => void store.manage?.()}>
+              <button type="button" className="text-btn member-restore" onClick={() => void store.manage?.()}>
                 {t.memberManage}
               </button>
             )}

@@ -774,3 +774,9 @@ html:lang(zh-Hans) body.paper .jian-brief-text { color: #2a2620; }
 html:lang(zh-Hans) body.paper.night .jian-brief-text,
 html:lang(zh-Hans) body.paper.night .jian-part p:not(.jian-basis),
 html:lang(zh-Hans) body.paper.night .script-part.is-plain p { color: var(--mo); }
+/* 大屏的简断（走查 2026-12-04）：宋体下比详断略大一级，不再被上面的 17px 盖住。 */
+html:lang(zh-Hans) body.paper.desktop .jian-brief-text { font-size: 20px; line-height: 1.95; }
+/* 重复问事提醒的按钮是一句话，不用印章那样拉开的字距。 */
+body.paper .repeat-sheet .enter-seal, .repeat-sheet .enter-seal { letter-spacing: 0.04em; text-indent: 0; }
+/* 长标题（逐月稿里婚后生活、表白的标题常有三五十字）小一号，两行读完，不压成三四行的大字。 */
+html:lang(zh-Hans) body.paper .jian-brief h2.is-long { font-size: 18px; line-height: 1.6; letter-spacing: 0.02em; }

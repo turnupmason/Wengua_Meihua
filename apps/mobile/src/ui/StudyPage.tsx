@@ -152,7 +152,7 @@ export function StudyPage({ knowledge, t, onClose, example = null }: { knowledge
     ['changed', t.jianChanged],
   ] as const;
   return (
-    <div className="jian-page study-page" role="dialog" aria-modal="true" aria-label={t.studyTitle} onKeyDown={(e) => e.key === 'Escape' && onClose()}>
+    <div className="jian-page study-page" role="dialog" aria-modal="true" aria-label={t.studyTitle} onKeyDown={(e) => e.key === 'Escape' && (e.preventDefault(), onClose())}>
       <header className="jian-bar study-bar">
         <button type="button" className="jian-back" onClick={onClose} aria-label={t.back}>
           ←
