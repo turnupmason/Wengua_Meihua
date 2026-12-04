@@ -14,9 +14,9 @@
     "status": "ai-independent-selected-read-complete",
     "reviewerIsHuman": false,
     "scope": "已刊各篇的逐篇指纹有效，本次修订由独立读者另行回读。",
-    "sourceSha256": "80b83db46de3697b31507d2113662a9ec92948025bf6a45ad2bc52bf9c85a454",
+    "sourceSha256": "c5f2ad7c95217ff88ff490d5533109161dacb7117c15597bfccb23d1c8edc7ca",
     "editor": "/root/ordinary_reader",
-    "wholeArticlesRead": 12,
+    "wholeArticlesRead": 24,
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-017.json"
   },
   "sourceEvidence": [
@@ -206,6 +206,25 @@
         "17/3/丑"
       ],
       "finding": "重读原稿与已通过项目的同卦文章，删去就近重复的结论、顺序和生硬转述，按普通读者回评再修。"
+    },
+    {
+      "id": "hex-017-reader-feedback-c5f2ad7c95",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "17/1/寅",
+        "17/1/卯",
+        "17/1/辰",
+        "17/1/巳",
+        "17/1/午",
+        "17/1/未",
+        "17/1/申",
+        "17/1/酉",
+        "17/1/戌",
+        "17/1/亥",
+        "17/1/子",
+        "17/1/丑"
+      ],
+      "finding": "重读原稿与已通过项目的同卦文章，删去就近重复的结论、顺序和生硬转述，按普通读者回评再修。"
     }
   ],
   "lineReviews": [
@@ -380,8 +399,8 @@
       "status": "author-readback-complete"
     }
   ],
-  "reviewedAt": "2026-12-03T21:47:08.905Z",
-  "sourceSha256": "80b83db46de3697b31507d2113662a9ec92948025bf6a45ad2bc52bf9c85a454",
+  "reviewedAt": "2026-12-04T00:12:45.673Z",
+  "sourceSha256": "c5f2ad7c95217ff88ff490d5533109161dacb7117c15597bfccb23d1c8edc7ca",
   "checks": {
     "scope": "泽雷随已写72篇",
     "chartComparisons": 1944,
@@ -392,84 +411,166 @@
       544
     ]
   },
-  "revisionReadbackHistory": [],
+  "revisionReadbackHistory": [
+    {
+      "scope": "依用户反馈回修正文语序、解释和独立起笔，参照已通过的问项同卦断语。",
+      "wholeArticlesRead": 12,
+      "sourceSha256": "80b83db46de3697b31507d2113662a9ec92948025bf6a45ad2bc52bf9c85a454",
+      "previousSourceSha256": "0db9e4c7f82858b26f4cd23d1a41425df6c47f8cbbf0c9ed3a7615ccec744e01",
+      "articleReviews": [
+        {
+          "key": "17/3/寅",
+          "articleSha256": "34a1e9dcc4e31871b9baace97297f96f788e57777350f1293473b2dcb1473c06",
+          "oldArticleSha256": "c23694e88cef1697a7759548efc8d6d0b4145727d9cdc67e0b6c842dc40177fb",
+          "finding": "删去考生已有本领、获利的说法，首木中木费力与中艮薄助各有位置，末离日只参收尾受制。"
+        },
+        {
+          "key": "17/3/卯",
+          "articleSha256": "18de32b406f9ab5c3c7530341460462c24e653c1b54b09fb0c8e842b62a00ec6",
+          "oldArticleSha256": "4d2a596dc383494cb81b5ecb8eb40b13bc460b3c554fa1262f78136432ba7134",
+          "finding": "辨六三从九四而四接纳，不作反向。春旺木制艮、生离，兑制旺木费，艮之助薄，末火真克。"
+        },
+        {
+          "key": "17/3/辰",
+          "articleSha256": "f7ef9097783b5266fdb68fea249db44d801b78aa2de2f40b9b7e7ad5240dcdf8",
+          "oldArticleSha256": "62f9fc5f1f442b035aab97f119c86035cfbec10fd9b4faf26f89c9824538c769",
+          "finding": "中艮受两木制也得离生，旺土的生扶实。未由兑制两木推离失生，尾火仍克。四土日只看中途。"
+        },
+        {
+          "key": "17/3/巳",
+          "articleSha256": "858c70134b766f6a9fbcf658b0e81e88c5fcd2eea2610592100ec44ac4ad2fd8",
+          "oldArticleSha256": "0f133e16c45bcea3c4b03e43e4dfbb90c3a66c347ffd26623cc7a730763a8da9",
+          "finding": "艮得夏气真生兑，夏火旺再受木生、直接克夏弱金，既有中助也有末克，巳午只参末段。"
+        },
+        {
+          "key": "17/3/午",
+          "articleSha256": "966ae247c66cf704b8b38f7a06a008e307fcff75609245aaf00252b8e0c04925",
+          "oldArticleSha256": "cea4657cad0df806264a4b35cef3d2b199e294ce8222bc78b502798240b68a50",
+          "finding": "避免写考生已经获得。六三归从九四，得有所从但须守正。中艮有气、末离旺克，参末阻。"
+        },
+        {
+          "key": "17/3/未",
+          "articleSha256": "489ffd0b83097ded4614d1df4dabcae8ed15e13b9a560b76425dff5efe034e5a",
+          "oldArticleSha256": "e49363dbf92b200cf8a739fd552ecc6ba3a355b9f7d66f3d3b193c8cd92812db",
+          "finding": "开头下震未动前属木，末变下离生艮并直接克原兑，各有所施。兑有气仍受克，土日参中助。"
+        },
+        {
+          "key": "17/3/申",
+          "articleSha256": "106d41d6f3d5d17959550196096ffad55a9097f59b3cfd60d78191d6295d30af",
+          "oldArticleSha256": "ae90df77db7f371bbad81c61d883e6fc41ebe081ef4a3c9747d0d568e1677e94",
+          "finding": "将旧稿‘本来就有实力’回到秋兑有力，前中制弱木较易、艮助薄，弱离有木生的克照算。"
+        },
+        {
+          "key": "17/3/酉",
+          "articleSha256": "f768a09a590243cfade0e196e2278c3033c1ef0226135f8929df727b4a254b13",
+          "oldArticleSha256": "008ee2dfc0e99439eb3b8cc42b5234d78d0eca7c6a26b921fb43aae1ee95a3dc",
+          "finding": "前遇震巽由兑制，末才换离火克。朱释三近而系四、利居贞，土日只看中间可得薄助。"
+        },
+        {
+          "key": "17/3/戌",
+          "articleSha256": "94bc16ca5583c0151d61ad0bdfab4acb1c6f5e856818e59925389c5f20f8f95b",
+          "oldArticleSha256": "4a5f7d959484c838c619257f33fc33351a2166e33ab80fb9f859c986e1b86d12",
+          "finding": "旺艮受两木制仍得火生，土生兑是真助。末火有生克兑仍实，日期只从下艮参中途助"
+        },
+        {
+          "key": "17/3/亥",
+          "articleSha256": "62e6885422dfad9be81cbf7ebc333377d32aece0921943f9435d90a81776dec4",
+          "oldArticleSha256": "2ecdded48182ff5ff152ebf3368184db0e322bb7c8e3c3be40ddb3e5216cdf49",
+          "finding": "冬水旺为时令，卦无实水制离。兑制有气两木费力，艮助薄，末离所遇关系不同。"
+        },
+        {
+          "key": "17/3/子",
+          "articleSha256": "e91056d24be4e615141eae66b808ff0483b3404ac4840a16bc037c1f027158e0",
+          "oldArticleSha256": "4703b5af477e3a6ef90970ada00698703ce5462e289f425a5b8c7517a0a16743",
+          "finding": "震巽与末火各自生克分开，与‘中途有助’同在不冲突。四土日不作合格消息。"
+        },
+        {
+          "key": "17/3/丑",
+          "articleSha256": "d65bc3628891346d9f4b20b37fb66fda65d74250432df0ab159580fc8bfaacb1",
+          "oldArticleSha256": "87015669c28c993d9170f34fe8b574fe0f5c79a1d5768cb91979b7d2aae1ff23",
+          "finding": "土旺能生上兑、末离仍受生来克。孔程朱解从四有得而守正，不作现实已得或已奉承。"
+        }
+      ],
+      "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-017.json"
+    }
+  ],
   "revisionReadback": {
     "scope": "依用户反馈回修正文语序、解释和独立起笔，参照已通过的问项同卦断语。",
     "wholeArticlesRead": 12,
-    "sourceSha256": "80b83db46de3697b31507d2113662a9ec92948025bf6a45ad2bc52bf9c85a454",
-    "previousSourceSha256": "0db9e4c7f82858b26f4cd23d1a41425df6c47f8cbbf0c9ed3a7615ccec744e01",
+    "sourceSha256": "c5f2ad7c95217ff88ff490d5533109161dacb7117c15597bfccb23d1c8edc7ca",
+    "previousSourceSha256": "80b83db46de3697b31507d2113662a9ec92948025bf6a45ad2bc52bf9c85a454",
     "articleReviews": [
       {
-        "key": "17/3/寅",
-        "articleSha256": "34a1e9dcc4e31871b9baace97297f96f788e57777350f1293473b2dcb1473c06",
-        "oldArticleSha256": "c23694e88cef1697a7759548efc8d6d0b4145727d9cdc67e0b6c842dc40177fb",
-        "finding": "删去考生已有本领、获利的说法，首木中木费力与中艮薄助各有位置，末离日只参收尾受制。"
+        "key": "17/1/寅",
+        "articleSha256": "db2a24b691a0f047b753a0db8bc0d8e063f30f705d7d0ed7ece3f6909fde479e",
+        "oldArticleSha256": "cb5f488bb3da12ae754adefd824e75bd92645219e20210aecf4fa257f5a7c800",
+        "finding": "由弱兑制两旺木费力起，初九从正经注就原义解；中艮末坤微生，日期只参后助。"
       },
       {
-        "key": "17/3/卯",
-        "articleSha256": "18de32b406f9ab5c3c7530341460462c24e653c1b54b09fb0c8e842b62a00ec6",
-        "oldArticleSha256": "4d2a596dc383494cb81b5ecb8eb40b13bc460b3c554fa1262f78136432ba7134",
-        "finding": "辨六三从九四而四接纳，不作反向。春旺木制艮、生离，兑制旺木费，艮之助薄，末火真克。"
+        "key": "17/1/卯",
+        "articleSha256": "4d4f30f48bad009007e4975c139a24c5b177c03c26067c730656c2d3295ee15c",
+        "oldArticleSha256": "71e07e0c669c59163b6d5b9f27a9a0c7bb84e26a306c9fe374271eb676016210",
+        "finding": "从中途两互切入，初中旺木须兑制，末坤春土微生，四土日只参收尾得到帮助。"
       },
       {
-        "key": "17/3/辰",
-        "articleSha256": "f7ef9097783b5266fdb68fea249db44d801b78aa2de2f40b9b7e7ad5240dcdf8",
-        "oldArticleSha256": "62f9fc5f1f442b035aab97f119c86035cfbec10fd9b4faf26f89c9824538c769",
-        "finding": "中艮受两木制也得离生，旺土的生扶实。未由兑制两木推离失生，尾火仍克。四土日只看中途。"
+        "key": "17/1/辰",
+        "articleSha256": "d3d26877eb2ecc04a80811c6cf9e2c65aa7892ff341a6bcbf2358f7a68bbbab9",
+        "oldArticleSha256": "2ee952bfb643276318f2ba500d353db7ba4c36aa6e5578a605b621184745a22e",
+        "finding": "把结果消息提到首段，明说四土日参何时可能得知合格，前中用力少，尾旺土仍受制。"
       },
       {
-        "key": "17/3/巳",
-        "articleSha256": "858c70134b766f6a9fbcf658b0e81e88c5fcd2eea2610592100ec44ac4ad2fd8",
-        "oldArticleSha256": "0f133e16c45bcea3c4b03e43e4dfbb90c3a66c347ffd26623cc7a730763a8da9",
-        "finding": "艮得夏气真生兑，夏火旺再受木生、直接克夏弱金，既有中助也有末克，巳午只参末段。"
+        "key": "17/1/巳",
+        "articleSha256": "ffe25709539e7ef6127bf647f4e82463ca6f5086bdb774c421956dd10598f2b4",
+        "oldArticleSha256": "b9d7177174ffe6d6bdfac1526cbcb3ec1ab6ef0329d23d43fc0271b99d0161e9",
+        "finding": "巳月兑弱而木也退，艮相能给过程薄助，四土日依据互下艮而非变用下坤。"
       },
       {
-        "key": "17/3/午",
-        "articleSha256": "966ae247c66cf704b8b38f7a06a008e307fcff75609245aaf00252b8e0c04925",
-        "oldArticleSha256": "cea4657cad0df806264a4b35cef3d2b199e294ce8222bc78b502798240b68a50",
-        "finding": "避免写考生已经获得。六三归从九四，得有所从但须守正。中艮有气、末离旺克，参末阻。"
+        "key": "17/1/午",
+        "articleSha256": "cb1b9e3b7dd123a22cf7309630411745bc255d06dc8a65233046bb100eadf944",
+        "oldArticleSha256": "956f0f86bc74ebffed47ad89904838b3e31e17a2d5a5d0ea4b21322a863da383",
+        "finding": "从中途可以参的日期起，把时令火旺与实际盘无火分开，保留中艮末坤薄助。"
       },
       {
-        "key": "17/3/未",
-        "articleSha256": "489ffd0b83097ded4614d1df4dabcae8ed15e13b9a560b76425dff5efe034e5a",
-        "oldArticleSha256": "e49363dbf92b200cf8a739fd552ecc6ba3a355b9f7d66f3d3b193c8cd92812db",
-        "finding": "开头下震未动前属木，末变下离生艮并直接克原兑，各有所施。兑有气仍受克，土日参中助。"
+        "key": "17/1/未",
+        "articleSha256": "eb9e288a83be2d7210a2609c5bf72aa4eb8035f327a434ab94aa36b9ee74e33d",
+        "oldArticleSha256": "a1aab75a98024358a0cfe811197e09a60ed42c528d58155dc914d4efbb74573f",
+        "finding": "去掉已经具备的本领和实际有人相助，季节金木之强弱照旧，末坤日参合格消息。"
       },
       {
-        "key": "17/3/申",
-        "articleSha256": "106d41d6f3d5d17959550196096ffad55a9097f59b3cfd60d78191d6295d30af",
-        "oldArticleSha256": "ae90df77db7f371bbad81c61d883e6fc41ebe081ef4a3c9747d0d568e1677e94",
-        "finding": "将旧稿‘本来就有实力’回到秋兑有力，前中制弱木较易、艮助薄，弱离有木生的克照算。"
+        "key": "17/1/申",
+        "articleSha256": "1682a6d794751e4795c29793707c019252df44ec7a0b81a5fa5b37bab9c4d3f4",
+        "oldArticleSha256": "83406a0a225c81cb51b05cb85351cc9efe0f3858f36c4907d90880bede7c5c4a",
+        "finding": "从秋兑旺论制弱木，艮坤退势而能薄生，恢复正式取日事件，照古注释从正。"
       },
       {
-        "key": "17/3/酉",
-        "articleSha256": "f768a09a590243cfade0e196e2278c3033c1ef0226135f8929df727b4a254b13",
-        "oldArticleSha256": "008ee2dfc0e99439eb3b8cc42b5234d78d0eca7c6a26b921fb43aae1ee95a3dc",
-        "finding": "前遇震巽由兑制，末才换离火克。朱释三近而系四、利居贞，土日只看中间可得薄助。"
+        "key": "17/1/酉",
+        "articleSha256": "9dbed63429436395484d72f9bec139c811a6acdfe51da8520f0b52d54cbe95f5",
+        "oldArticleSha256": "5e4959b1575a77cb2b340504baacfc500322699717536fa880976e595d1ee783",
+        "finding": "以程颐出门交作独立起笔，兑旺可制两弱木，尾坤虽薄仍取日参合格消息。"
       },
       {
-        "key": "17/3/戌",
-        "articleSha256": "94bc16ca5583c0151d61ad0bdfab4acb1c6f5e856818e59925389c5f20f8f95b",
-        "oldArticleSha256": "4a5f7d959484c838c619257f33fc33351a2166e33ab80fb9f859c986e1b86d12",
-        "finding": "旺艮受两木制仍得火生，土生兑是真助。末火有生克兑仍实，日期只从下艮参中途助"
+        "key": "17/1/戌",
+        "articleSha256": "884fb79fc9ac8f1e4185133472df45ae465a831d89e37fb5962c6dbf53473ad0",
+        "oldArticleSha256": "2d6aff763d583f27485f0e47eebe61734cdc8211189ed5a489aef641a0db818f",
+        "finding": "戌土旺而受木克，互艮末坤各在一段，结果消息跟末坤，删预设学习履历。"
       },
       {
-        "key": "17/3/亥",
-        "articleSha256": "62e6885422dfad9be81cbf7ebc333377d32aece0921943f9435d90a81776dec4",
-        "oldArticleSha256": "2ecdded48182ff5ff152ebf3368184db0e322bb7c8e3c3be40ddb3e5216cdf49",
-        "finding": "冬水旺为时令，卦无实水制离。兑制有气两木费力，艮助薄，末离所遇关系不同。"
+        "key": "17/1/亥",
+        "articleSha256": "46c022a9c3238b80e1e2101e282cf35fea4c3e29cff87c2c07d19925861b0f71",
+        "oldArticleSha256": "ff3d27c511b82aa0855da2da11179429c67823b1720da8e21f3313ab1e417db6",
+        "finding": "退势兑制两处有气的木较慢，尾弱土仍给微助，四土日只参最后的帮助。"
       },
       {
-        "key": "17/3/子",
-        "articleSha256": "e91056d24be4e615141eae66b808ff0483b3404ac4840a16bc037c1f027158e0",
-        "oldArticleSha256": "4703b5af477e3a6ef90970ada00698703ce5462e289f425a5b8c7517a0a16743",
-        "finding": "震巽与末火各自生克分开，与‘中途有助’同在不冲突。四土日不作合格消息。"
+        "key": "17/1/子",
+        "articleSha256": "72fca1db251a94de54e79462cccb6482d3e5cb9d78b5934dc0e55fed7ec556db",
+        "oldArticleSha256": "6250c6554fa733a5c15d67225403f1cda83a9b7f8d1c0d0d503dd4aea0d947a0",
+        "finding": "从中途见到下艮说起，前中制木与末后相生各有先后，日期只看尾助。"
       },
       {
-        "key": "17/3/丑",
-        "articleSha256": "d65bc3628891346d9f4b20b37fb66fda65d74250432df0ab159580fc8bfaacb1",
-        "oldArticleSha256": "87015669c28c993d9170f34fe8b574fe0f5c79a1d5768cb91979b7d2aae1ff23",
-        "finding": "土旺能生上兑、末离仍受生来克。孔程朱解从四有得而守正，不作现实已得或已奉承。"
+        "key": "17/1/丑",
+        "articleSha256": "22437f3628e429fd4717c31e67e892a3cf28ddc46ea579d20eed0a804ca9fe29",
+        "oldArticleSha256": "92f83a05dbc8dd1508edf36d014bc4c0cf068fa4182baf8c67e5de01a22548d3",
+        "finding": "从末坤生兑走到合格消息，原兑有气且过程艮土可用，保留旺土生扶折减。"
       }
     ],
     "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-017.json"
@@ -1234,6 +1335,839 @@
           }
         ]
       }
+    },
+    {
+      "primaryId": 17,
+      "movingLine": 1,
+      "previousSourceSha256": "80b83db46de3697b31507d2113662a9ec92948025bf6a45ad2bc52bf9c85a454",
+      "editor": "Codex",
+      "wholeArticlesRead": 12,
+      "independentInitialReadback": {
+        "editor": "/root/guan_second",
+        "movingLine": 1,
+        "stage": "现刊独立技术预读",
+        "reviewedCommit": "d4320a91891460d453143e3884dedca939ad3f52",
+        "sourceSha256": "80b83db46de3697b31507d2113662a9ec92948025bf6a45ad2bc52bf9c85a454",
+        "sourcePath": "sources/editorial/exam/monthly/hex-017.json",
+        "articleReviews": [
+          {
+            "key": "17/1/寅",
+            "originalArticleSha256": "cb5f488bb3da12ae754adefd824e75bd92645219e20210aecf4fa257f5a7c800",
+            "originalTitle": "肯随事情调整，虽费力，到底有两处扶得住你",
+            "originalShort": "这场能过，不过真正能落到结果的把握，需要你出力才能拿到。寅月自己的金偏弱，要掌握的木正旺，起步不能算轻松。好在中间和末后都有土来生金，力量虽然薄，始终没有一处转来克你，所下的工夫终于有处落定。",
+            "originalOpening": "别光凭开始有多费力，就替整场考试下结论，这次能过。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/spring-wood",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：寅卯月兑金囚，震、巽木旺，体克之费力；艮、坤土死，生力薄。《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行）；《求名占》「体克用，名可成，但成迟」（553 行），主慢。初九「官有渝，贞吉。出门交，有功」，小象「从正吉也」「不失也」。所守有变而从正则吉；寅卯月体金弱而掌握旺木费力，互变薄土仍可资体，主成迟，与盘面同向，不改结论。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "春土较薄，参四土日看末坤生金之助",
+                "先量自己承担旺木的费力，再看末后的轻扶。",
+                "死坤变用生囚兑，取辰、戌、丑、未日看弱助。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，春土较薄，参四土日看末坤生金之助，属吉应。先量自己承担旺木的费力，再看末后的轻扶。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "变用下坤取四土日，只参收尾时获得一点帮助。",
+            "timingFinding": "事件正确；公开栏与正文所指末助应保留，中间的艮只作盘据。",
+            "priorTimingTriage": null,
+            "retain": "春兑囚，震巽旺，两处制木费力；艮坤死，生兑都薄，成较迟。",
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "另一种做法在前面大题上验得通",
+              "长题干每一问拆开读，照新要求写。",
+              "死坤变用生囚兑，取辰、戌、丑、未日看弱助。"
+            ],
+            "earlyInputExample": "卷子厚，一页页啃得下来",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "只是眼下为寅月，木得令，金却偏弱，应当由你掌握的事情，比你现有的余力重一些。"
+              },
+              {
+                "paragraph": 4,
+                "text": "主动承担是你一直在做的事，原本偏弱的根底又两次得到补益，没有沉重的制约将这条路截断。"
+              }
+            ],
+            "revision": "两处都把囚兑制旺木写成读者眼下的余力、一直在做的事；“主动承担”首尾复述。可以从初段费劲、后来只有薄助解为何仍能过，不需评价意志。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "17/1/卯",
+            "originalArticleSha256": "71e07e0c669c59163b6d5b9f27a9a0c7bb84e26a306c9fe374271eb676016210",
+            "originalTitle": "不必把最初的吃力当作做不到，你有接得上的后劲",
+            "originalShort": "你要靠自己去掌握这一场，确实颇费力，考试仍能过。卯月两处木旺，代表自己的兑金却弱，若只看自己尚能驾驭事情，就容易估得太松。可中途有艮土生金，末后又有坤土接着给力，助虽不厚，结局有依靠。",
+            "originalOpening": "你若对这场考试有些拿不准，卯月的迟滞可以理解，但这次能过。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/spring-wood",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：寅卯月兑金囚，震、巽木旺，体克之费力；艮、坤土死，生力薄。《衰旺论》「体衰而有生体之卦，则衰稍解」（688 行）；《求名占》「体克用，名可成，但成迟」（553 行），主慢。初九「官有渝，贞吉。出门交，有功」，小象「从正吉也」「不失也」。所守有变而从正则吉；寅卯月体金弱而掌握旺木费力，互变薄土仍可资体，主成迟，与盘面同向，不改结论。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "变坤轻扶弱兑，参辰、戌、丑、未日",
+                "看中途与末后相生有无延续，按春土分量衡量。",
+                "死坤变用生囚兑，取辰、戌、丑、未日看弱助。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，变坤轻扶弱兑，参辰、戌、丑、未日，属吉应。看中途与末后相生有无延续，按春土分量衡量。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "变用下坤取四土日，只参收尾时获得一点帮助。",
+            "timingFinding": "事件正确；公开栏与正文所指末助应保留，中间的艮只作盘据。",
+            "priorTimingTriage": null,
+            "retain": "春兑囚，震巽旺，两处制木费力；艮坤死，生兑都薄，成较迟。",
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "另一种做法在前面大题上验得通",
+              "长题干每一问拆开读，照新要求写。",
+              "死坤变用生囚兑，取辰、戌、丑、未日看弱助。"
+            ],
+            "earlyInputExample": "卷子厚，一页页啃得下来",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "难就难在你原本有办法应付，不是全然受制于事情，眼前却需要比平常更多的力气把这份本事用出来。"
+              },
+              {
+                "paragraph": 4,
+                "text": "你本来便握着主动，中间到后来又都有来处可补，正因为这条联系能够接到底，先前用得慢、用得吃力，仍有通过的结果。"
+              }
+            ],
+            "revision": "首句是设若有些拿不准，后半却当作已经有本事、早已握主动。春令两处木旺仅说明制木费劲；中艮和末坤都薄，日期只取后者。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "17/1/辰",
+            "originalArticleSha256": "2ee952bfb643276318f2ba500d353db7ba4c36aa6e5578a605b621184745a22e",
+            "originalTitle": "能跟得上要求，还得到相称的支持",
+            "originalShort": "有实力作主，又有东西能给你添力，这场考试能过。辰月的兑金有气，要掌握的木偏弱，自己已担得下来。中间与末后两处土当旺，虽受木制而打些折扣，仍有实在的助益。随时而变的好处，在这里有根底撑着。",
+            "originalOpening": "你对这场考试有把握，是因为要求落在自己能担当的范围，调整做法也有可靠的依据，这次能过。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/seasonal-earth",
+            "oldReviewOutcome": "favourable",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：辰戌丑未月兑金相，震、巽木囚，体克之不难；艮、坤土旺，受二木所克而无火生，生力有折扣。体有气，过得不费力。初九「出门交，有功」，小象「不失也」。辰戌丑未月生体之卦旺，体可任事，互变两土生金，受木克而有折减，吉辞同向，不改结论。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "旺坤生有气之兑，四土日参所求有成",
+                "核其生扶虽受木制仍有分量，再参坤土之期。",
+                "旺坤末用生相兑，取辰、戌、丑、未日参名成。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，旺坤生有气之兑，四土日参所求有成，属吉应。核其生扶虽受木制仍有分量，再参坤土之期。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "由末下坤所主四土日参何时可从考方得知本次合格，实际公告日期依考方。",
+            "timingFinding": "原期种类、卦位和地支正确；公开栏及正文只写参所求有成、求名或末后助益，均未说清所等是合格消息。没有明文排除参结果，不记成取错位置。",
+            "priorTimingTriage": "事件未说清",
+            "retain": "四土兑相、木囚，制木较易；艮坤旺，但受两木制且无火卦来生，两处实生打折仍有分量。",
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格名单公布，号码在上面",
+              "官方名单为准，准考证号逐位核对。",
+              "旺坤末用生相兑，取辰、戌、丑、未日参名成。"
+            ],
+            "earlyInputExample": "后半卷把前面的都串起来",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "你对这场考试有把握，是因为要求落在自己能担当的范围，调整做法也有可靠的依据，这次能过。"
+              },
+              {
+                "paragraph": 1,
+                "text": "看自身，上兑金得土令之气，原有的本领相当够用。"
+              }
+            ],
+            "revision": "两句都断言应考者有信心而且能担；变坤的日期反倒只写“参求名有成”。可从土令看似助得厚、为何须扣木制，以及四土日何时查到合格切入。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "17/1/巳",
+            "originalArticleSha256": "b9d7177174ffe6d6bdfac1526cbcb3ec1ab6ef0329d23d43fc0271b99d0161e9",
+            "originalTitle": "自己一时吃力，先得到的那份支撑最要紧",
+            "originalShort": "你的根底在巳月偏弱，应付事情需费工夫，这场考试能过。能让你接着走下去的，是中间与末后都有土来生金。土虽得夏气，还要受木所约束，所以不能说有多从容。好处在于所缺的力量确有来源，外面又没有直接克你的一处。",
+            "originalOpening": "若只论你自己的状态，确有不够宽裕的地方，可这场考试能过。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/summer-fire",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：巳午月兑金死，震、巽木休；艮、坤土相，然受二木所克而无火生，《体用》「此卦生体，诸卦有克此卦者，彼灭其吉」（682 行），生力打折扣；体衰而有生，衰稍解（688 行），前段吃力。初九「出门交，有功」，小象「不失也」。巳午月前段体弱，有功取随宜从正，互艮生兑给过程以助，吉辞与两处生体同向，不改结论。",
+            "originalTiming": [
+              [
+                "support",
+                "use_mutual",
+                "互艮有气来生弱兑，参四土日看中途帮助",
+                "衡量土既生金又受木制，益处按实有分量看。",
+                "相艮用互生死兑，参辰、戌、丑、未日观中助。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，互艮有气来生弱兑，参四土日看中途帮助，属吉应。衡量土既生金又受木制，益处按实有分量看。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "用互下艮取四土日，只参半途获得帮助。",
+            "timingFinding": "事件正确；删劝衡量土或考生实力的说法，公开文字能答出“中途获得帮助”即可。",
+            "priorTimingTriage": null,
+            "retain": "夏兑死，两木休仍须兑出力；艮坤相，但两木克土、无火卦生土，帮助折减，体弱稍解。",
+            "originalInputTiming": [
+              "support",
+              "use_mutual",
+              "卷子中部认出一道换了数字的原题",
+              "前面写不顺先往后翻，把认得的两道写满。",
+              "相艮用互生死兑，参辰、戌、丑、未日观中助。"
+            ],
+            "earlyInputExample": "往后翻，熟题在后头",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "这里的难不在有人专来同你为难，卦内全无克金之卦，而在事情要由你主动担当，自己的本领一时较薄。"
+              },
+              {
+                "paragraph": 4,
+                "text": "《象》说「从正吉也」，放到眼前，是你看清了原先如何费劲，仍肯依照合宜的办法使本领有处可用，不必困守一开始的局促。"
+              }
+            ],
+            "revision": "“没有人专来为难”一类对人事的解释无须展开；不能以死兑断人本领薄，以爻义断读者确有正确态度。开头帮不上多少，第一处相生在中艮；日期只参中途接应。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "17/1/午",
+            "originalArticleSha256": "956f0f86bc74ebffed47ad89904838b3e31e17a2d5a5d0ea4b21322a863da383",
+            "originalTitle": "能随事情的轻重调节，原先吃力的地方便有接应",
+            "originalShort": "一开始要靠你亲自承担，这份力气并不宽裕，整场却能过。午月兑金弱，事情虽可由你掌握，真正办起来仍费力。中间的艮土来生金，末后再见坤土相生，帮助有折扣却接得上，因此这次的吃力并未贯穿成一道过不去的阻碍。",
+            "originalOpening": "你眼前最需要的，是有地方给原本偏薄的根底补上一分，这一占确有，所以考试能过。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/summer-fire",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：巳午月兑金死，震、巽木休；艮、坤土相，然受二木所克而无火生，《体用》「此卦生体，诸卦有克此卦者，彼灭其吉」（682 行），生力打折扣；体衰而有生，衰稍解（688 行），前段吃力。初九「出门交，有功」，小象「不失也」。巳午月前段体弱，有功取随宜从正，互艮生兑给过程以助，吉辞与两处生体同向，不改结论。",
+            "originalTiming": [
+              [
+                "support",
+                "use_mutual",
+                "得时艮土在中途生金，按土日参助",
+                "分别看金自身偏弱、帮助有气而受木所限。",
+                "相艮用互生死兑，参辰、戌、丑、未日观中助。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，得时艮土在中途生金，按土日参助，属吉应。分别看金自身偏弱、帮助有气而受木所限。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "用互下艮取四土日，只参半途获得帮助。",
+            "timingFinding": "事件正确；删劝衡量土或考生实力的说法，公开文字能答出“中途获得帮助”即可。",
+            "priorTimingTriage": null,
+            "retain": "夏兑死，两木休仍须兑出力；艮坤相，但两木克土、无火卦生土，帮助折减，体弱稍解。",
+            "originalInputTiming": [
+              "support",
+              "use_mutual",
+              "卷子中部认出一道换了数字的原题",
+              "前面写不顺先往后翻，把认得的两道写满。",
+              "相艮用互生死兑，参辰、戌、丑、未日观中助。"
+            ],
+            "earlyInputExample": "往后翻，熟题在后头",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "你眼前最需要的，是有地方给原本偏薄的根底补上一分，这一占确有，所以考试能过。"
+              },
+              {
+                "paragraph": 1,
+                "text": "午月金弱，既要应付下面的震木，中间还要驾驭巽木，都是得由你拿出真本事的地方。"
+              }
+            ],
+            "revision": "假设读者根底薄，又替读者规定要拿出真本事。两土得夏气和卦内无另一个火卦是不同事；木克土削去部分帮助，日期只在中艮。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "17/1/未",
+            "originalArticleSha256": "a1aab75a98024358a0cfe811197e09a60ed42c528d58155dc914d4efbb74573f",
+            "originalTitle": "本来已有能担事的底子，所获支持也用得起来",
+            "originalShort": "能过，而且用不着将结果全寄托在外来的帮助上。未月兑金有气，能主动掌握两处木，中途和末后的土同样有力。木虽会限制土所能给你的分量，仍未断开两处相生，有自己的本领作底，这些帮助足以用得上。",
+            "originalOpening": "你能过这场考试，最先该肯定的，是决定事情怎么办的分量在自己这一边。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/seasonal-earth",
+            "oldReviewOutcome": "favourable",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：辰戌丑未月兑金相，震、巽木囚，体克之不难；艮、坤土旺，受二木所克而无火生，生力有折扣。体有气，过得不费力。初九「出门交，有功」，小象「不失也」。辰戌丑未月生体之卦旺，体可任事，互变两土生金，受木克而有折减，吉辞同向，不改结论。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "末坤当令生兑，取四土日参求名有成",
+                "按旺土仍受木制估量补益，以本身有气为凭。",
+                "旺坤末用生相兑，取辰、戌、丑、未日参名成。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，末坤当令生兑，取四土日参求名有成，属吉应。按旺土仍受木制估量补益，以本身有气为凭。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "由末下坤所主四土日参何时可从考方得知本次合格，实际公告日期依考方。",
+            "timingFinding": "原期种类、卦位和地支正确；公开栏及正文只写参所求有成、求名或末后助益，均未说清所等是合格消息。没有明文排除参结果，不记成取错位置。",
+            "priorTimingTriage": "事件未说清",
+            "retain": "四土兑相、木囚，制木较易；艮坤旺，但受两木制且无火卦来生，两处实生打折仍有分量。",
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格名单公布，号码在上面",
+              "官方名单为准，准考证号逐位核对。",
+              "旺坤末用生相兑，取辰、戌、丑、未日参名成。"
+            ],
+            "earlyInputExample": "后半卷把前面的都串起来",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "金能克木，因此你不是只能被外面的要求推着走，而是有本领让事情在自己能够掌握的范围内进行。"
+              },
+              {
+                "paragraph": 4,
+                "text": "此次原有根基已经够用，所获支持虽受一点约束也仍真实，一路到末后都帮在事情可成的一边，故结果有着落。"
+              }
+            ],
+            "revision": "标题、开头、末段都在为读者证明本领够用，现实学力没有证据。“支持所求成就”仍未落到可能获知合格消息。可借出门交论不徇私，不给考生评品格。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "17/1/申",
+            "originalArticleSha256": "83406a0a225c81cb51b05cb85351cc9efe0f3858f36c4907d90880bede7c5c4a",
+            "originalTitle": "能从容应付，最可靠的凭借正在你自己身上",
+            "originalShort": "这次考试能过，主要不是靠外面的支持有多厚。申月兑金正旺，要应付的木已经很弱，你有实力把事情掌握住。中间到末后仍有土生金，帮助轻归轻，没有跟你相克的一头。所学有根底，遇事也就有余地调节。",
+            "originalOpening": "这场考试能过，真正叫人放心的是你自己的实力用得上。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/autumn-metal",
+            "oldReviewOutcome": "favourable",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：申酉月兑金旺，震、巽木死，体克之不难；艮、坤土休为无气，生力轻。《体用衰旺之诀》「凡体卦宜乘旺」（804 行），体自承得住，过得顺。初九「官有渝，贞吉」，小象「从正吉也」。申酉月体旺，兑金当令，体能任事，从正之吉来得顺，与盘面同向，不改结论。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "末坤轻生旺兑，四土日参所求有成",
+                "以兑金当令为主，辨明末助虽轻仍顺着结果。",
+                "休坤末用生旺兑，依求名取辰、戌、丑、未日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，末坤轻生旺兑，四土日参所求有成，属吉应。以兑金当令为主，辨明末助虽轻仍顺着结果。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "由末下坤所主四土日参何时可从考方得知本次合格，实际公告日期依考方。",
+            "timingFinding": "原期种类、卦位和地支正确；公开栏及正文只写参所求有成、求名或末后助益，均未说清所等是合格消息。没有明文排除参结果，不记成取错位置。",
+            "priorTimingTriage": "事件未说清",
+            "retain": "秋兑旺、震巽死，制木较易，艮坤休而所生轻，土亦受木制、无火卦生，成较顺。",
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "成绩出来，这一科标着合格",
+              "登录报名账号查正式成绩，截图留底。",
+              "休坤末用生旺兑，依求名取辰、戌、丑、未日。"
+            ],
+            "earlyInputExample": "题目对路，下笔就顺",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "这场考试能过，真正叫人放心的是你自己的实力用得上。"
+              },
+              {
+                "paragraph": 2,
+                "text": "于是事情面对你，确实在你的能力范围之内，实际的轻重也不使你为难。"
+              }
+            ],
+            "revision": "首段许诺读者的实力，第二段直接认定考试要求在能力范围；“从容”三度换词。秋兑旺能制死木，末坤弱仍可取名成时，消息何时能查才是事件。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "17/1/酉",
+            "originalArticleSha256": "5e4959b1575a77cb2b340504baacfc500322699717536fa880976e595d1ee783",
+            "originalTitle": "有分寸地改变，也有本事将改变后的事担下来",
+            "originalShort": "自己有实力，事情便有较大的余地可由你掌握，这场考试能过。酉月最强的是你的兑金，外面所需应对的木反弱，中间和末了都没有什么转过来克你，反而仍有土轻轻相生。所以通过主要凭已有本领，过程也较顺。",
+            "originalOpening": "所守可以调整，心里的准绳却很清楚，有这种本领的人应考不会只靠碰运气，这场能过。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/autumn-metal",
+            "oldReviewOutcome": "favourable",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：申酉月兑金旺，震、巽木死，体克之不难；艮、坤土休为无气，生力轻。《体用衰旺之诀》「凡体卦宜乘旺」（804 行），体自承得住，过得顺。初九「官有渝，贞吉」，小象「从正吉也」。申酉月体旺，兑金当令，体能任事，从正之吉来得顺，与盘面同向，不改结论。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "有根基承受末坤的轻扶，参辰、戌、丑、未日",
+                "先看自己能主事，再按变坤时序参求名。",
+                "休坤末用生旺兑，依求名取辰、戌、丑、未日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，有根基承受末坤的轻扶，参辰、戌、丑、未日，属吉应。先看自己能主事，再按变坤时序参求名。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "由末下坤所主四土日参何时可从考方得知本次合格，实际公告日期依考方。",
+            "timingFinding": "原期种类、卦位和地支正确；公开栏及正文只写参所求有成、求名或末后助益，均未说清所等是合格消息。没有明文排除参结果，不记成取错位置。",
+            "priorTimingTriage": "事件未说清",
+            "retain": "秋兑旺、震巽死，制木较易，艮坤休而所生轻，土亦受木制、无火卦生，成较顺。",
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "成绩出来，这一科标着合格",
+              "登录报名账号查正式成绩，截图留底。",
+              "休坤末用生旺兑，依求名取辰、戌、丑、未日。"
+            ],
+            "earlyInputExample": "题目对路，下笔就顺",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "所守可以调整，心里的准绳却很清楚，有这种本领的人应考不会只靠碰运气，这场能过。"
+              },
+              {
+                "paragraph": 1,
+                "text": "酉月你恰在有实力的时候，做法有可以调整的余地，你也能将调整后应当承担的事接在自己手里。"
+              }
+            ],
+            "revision": "先断读者心里有准绳、有实力，再从五行重复替读者肯定。公开栏首项只谈末坤轻扶，后项笼统“参求名”；应明确是合格消息可见，而非专观末助。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "17/1/戌",
+            "originalArticleSha256": "2d6aff763d583f27485f0e47eebe61734cdc8211189ed5a489aef641a0db818f",
+            "originalTitle": "已有的本事有处可用，可依靠的力量也没有断",
+            "originalShort": "拿得住眼前的要求，你这场能过。戌月兑金有气，震、巽两木较弱，原有本事能够发挥。中间的艮土和动后的坤土同样得时，虽要受木约束，仍能给金实在的扶持。结果有着落，是自己有力又受得了益。",
+            "originalOpening": "有时候依事情调整所守，是因为原本那条路实在走不通，有时候却是自己有判断、有能力，知道什么更合宜。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/seasonal-earth",
+            "oldReviewOutcome": "favourable",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：辰戌丑未月兑金相，震、巽木囚，体克之不难；艮、坤土旺，受二木所克而无火生，生力有折扣。体有气，过得不费力。初九「出门交，有功」，小象「不失也」。辰戌丑未月生体之卦旺，体可任事，互变两土生金，受木克而有折减，吉辞同向，不改结论。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "旺坤给有气之金添力，参四土日求名之期",
+                "将土受木制的折扣照算，保留末后实际所得。",
+                "旺坤末用生相兑，取辰、戌、丑、未日参名成。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，旺坤给有气之金添力，参四土日求名之期，属吉应。将土受木制的折扣照算，保留末后实际所得。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "由末下坤所主四土日参何时可从考方得知本次合格，实际公告日期依考方。",
+            "timingFinding": "原期种类、卦位和地支正确；公开栏及正文只写参所求有成、求名或末后助益，均未说清所等是合格消息。没有明文排除参结果，不记成取错位置。",
+            "priorTimingTriage": "事件未说清",
+            "retain": "四土兑相、木囚，制木较易；艮坤旺，但受两木制且无火卦来生，两处实生打折仍有分量。",
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格名单公布，号码在上面",
+              "官方名单为准，准考证号逐位核对。",
+              "旺坤末用生相兑，取辰、戌、丑、未日参名成。"
+            ],
+            "earlyInputExample": "后半卷把前面的都串起来",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "这场考试能过，戌月的你更接近后一种。"
+              },
+              {
+                "paragraph": 1,
+                "text": "本来金就能控制木，到了土旺之时，金有力而木势较弱，应该由你承担的部分，你确有本事把它拿稳。"
+              }
+            ],
+            "revision": "将眼前考生归在有判断、有能力者，题名与简断复述同一结论。正文“参看变坤对所求有成的好处”说功用不说何时得知；应答读者等的消息。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "17/1/亥",
+            "originalArticleSha256": "ff3d27c511b82aa0855da2da11179429c67823b1720da8e21f3313ab1e417db6",
+            "originalTitle": "拿稳这场需要工夫，最后仍有一份支持接得上",
+            "originalShort": "一口气把所有要求担起来，对亥月的你确实吃力，这场考试却能过。兑金已退气，要去掌握得水相助的木，事情比自己更有分量。好在有两处土可以生你，虽都弱，仍从过程接到结果，没有直接克金的阻碍。",
+            "originalOpening": "担得慢，跟担不下来，差别在你使力的时候还有没有地方能接应，这次考试能过。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/winter-water",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：亥子月兑金休为无气，震、巽木相，体克之费力；艮、坤土囚，生力薄。体衰而有生，衰稍解（688 行），只主慢。初九「官有渝，贞吉」。亥子月兑休而制有气两木费力，互变土薄而仍生体，主成较迟，不改结论。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "末坤力薄仍能生兑，随四土日参其帮助",
+                "把体金退气所致的费力与后来得土的补益合看。",
+                "囚坤变用生休兑，取辰、戌、丑、未日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，末坤力薄仍能生兑，随四土日参其帮助，属吉应。把体金退气所致的费力与后来得土的补益合看。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "变用下坤取四土日，只参收尾时获得一点帮助。",
+            "timingFinding": "事件正确；公开栏与正文所指末助应保留，中间的艮只作盘据。",
+            "priorTimingTriage": null,
+            "retain": "冬兑休，两木相而制木费力，艮坤囚，仍能薄生，成慢。",
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "末段一条说明核实了一处改法",
+              "题干读完，把最后那一句再读一遍。",
+              "囚坤变用生休兑，取辰、戌、丑、未日。"
+            ],
+            "earlyInputExample": "每道题都多读一遍",
+            "quotedProblems": [
+              {
+                "paragraph": 4,
+                "text": "最初要你驾驭的木强于你，后来向你而来的土虽弱但真实，这两句话都应保留。"
+              },
+              {
+                "paragraph": 4,
+                "text": "这场通过，凭的是你一直可以主动承担，而到末后也确有来处能扶一把。"
+              }
+            ],
+            "revision": "“这两句话都应保留”是给编辑的意见；末段先后推翻两个假想误读并再次断成。冬水是时令，使两木得相气，并无水卦另生木；末坤只给薄助，不能保证有人帮忙。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "17/1/子",
+            "originalArticleSha256": "6250c6554fa733a5c15d67225403f1cda83a9b7f8d1c0d0d503dd4aea0d947a0",
+            "originalTitle": "慢下来的地方有缘由，能走得通也有根由",
+            "originalShort": "自己用得上本事，却用得有些吃力，这场能过。子月水旺，木得到滋养，兑金反已退气，要你靠自己掌握的那一头较重。幸而中间和末后都能从土得到一点增益，分量虽小，却正好向着你，足以使事情有始有终。",
+            "originalOpening": "若因最初不够从容就说这场难有结果，对你并不公平，这场考试能过。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/winter-water",
+            "oldReviewOutcome": "difficult",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：亥子月兑金休为无气，震、巽木相，体克之费力；艮、坤土囚，生力薄。体衰而有生，衰稍解（688 行），只主慢。初九「官有渝，贞吉」。亥子月兑休而制有气两木费力，互变土薄而仍生体，主成较迟，不改结论。",
+            "originalTiming": [
+              [
+                "support",
+                "changed_use",
+                "坤土虽弱，参辰、戌、丑、未日看末后的接应",
+                "凭实际可用的薄助立断，不把费力解作失去主动。",
+                "囚坤变用生休兑，取辰、戌、丑、未日。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，坤土虽弱，参辰、戌、丑、未日看末后的接应，属吉应。凭实际可用的薄助立断，不把费力解作失去主动。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "变用下坤取四土日，只参收尾时获得一点帮助。",
+            "timingFinding": "事件正确；公开栏与正文所指末助应保留，中间的艮只作盘据。",
+            "priorTimingTriage": null,
+            "retain": "冬兑休，两木相而制木费力，艮坤囚，仍能薄生，成慢。",
+            "originalInputTiming": [
+              "support",
+              "changed_use",
+              "末段一条说明核实了一处改法",
+              "题干读完，把最后那一句再读一遍。",
+              "囚坤变用生休兑，取辰、戌、丑、未日。"
+            ],
+            "earlyInputExample": "每道题都多读一遍",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "若因最初不够从容就说这场难有结果，对你并不公平，这场考试能过。"
+              },
+              {
+                "paragraph": 1,
+                "text": "子月的慢有缘故，外兑代表你的实力，冬金已退气，下面的震木跟中间的巽木反得冬水之养。"
+              }
+            ],
+            "revision": "以“对你并不公平”替读者辩护，再把兑的强弱直译成个人实力。可以从初九有渝与贞为何能并说起，继而讲冬土两处薄生，土日只参收尾帮助。",
+            "existingSignedReview": false
+          },
+          {
+            "key": "17/1/丑",
+            "originalArticleSha256": "92f83a05dbc8dd1508edf36d014bc4c0cf068fa4182baf8c67e5de01a22548d3",
+            "originalTitle": "自己掌握得住，两处扶持也真正接得上",
+            "originalShort": "丑月这场有底气，考试能过。你自己的兑金有力，能够掌握的事并没有重过本领，中途艮土和末后坤土又都得时。木对土的牵制要算在内，但支持没有因此失去作用，所依的力量从开始到最后都能合到一处。",
+            "originalOpening": "这场能过，理由说到底有两件，你自己的本领能管得住事情，到后来，还有实在的力量能给你补益。",
+            "originalOutcome": "favourable",
+            "formalReviewKey": "career.exams.exam/17/1/seasonal-earth",
+            "oldReviewOutcome": "favourable",
+            "originalTechnicalJudgment": "体兑金，本用震木、体互巽木为体所克，用互艮土、变用坤土生体，无克体之卦。《占卦诀》「无克体之卦。则吉事必可成就矣」（792 行），定为能过。旺衰：辰戌丑未月兑金相，震、巽木囚，体克之不难；艮、坤土旺，受二木所克而无火生，生力有折扣。体有气，过得不费力。初九「出门交，有功」，小象「不失也」。辰戌丑未月生体之卦旺，体可任事，互变两土生金，受木克而有折减，吉辞同向，不改结论。",
+            "originalTiming": [
+              [
+                "name-support",
+                "changed_use",
+                "末后旺坤生有气之兑，随土日参所求有成",
+                "兼看根基与扶持两方面，把两木制土的分量照实扣除。",
+                "旺坤末用生相兑，取辰、戌、丑、未日参名成。"
+              ]
+            ],
+            "publicDateSentence": "可留意本月11、14号前后，末后旺坤生有气之兑，随土日参所求有成，属吉应。兼看根基与扶持两方面，把两木制土的分量照实扣除。",
+            "dayBranches": [
+              "辰",
+              "戌",
+              "丑",
+              "未"
+            ],
+            "timingToPreserve": "由末下坤所主四土日参何时可从考方得知本次合格，实际公告日期依考方。",
+            "timingFinding": "原期种类、卦位和地支正确；公开栏及正文只写参所求有成、求名或末后助益，均未说清所等是合格消息。没有明文排除参结果，不记成取错位置。",
+            "priorTimingTriage": "事件未说清",
+            "retain": "四土兑相、木囚，制木较易；艮坤旺，但受两木制且无火卦来生，两处实生打折仍有分量。",
+            "originalInputTiming": [
+              "name-support",
+              "changed_use",
+              "合格名单公布，号码在上面",
+              "官方名单为准，准考证号逐位核对。",
+              "旺坤末用生相兑，取辰、戌、丑、未日参名成。"
+            ],
+            "earlyInputExample": "后半卷把前面的都串起来",
+            "quotedProblems": [
+              {
+                "paragraph": 1,
+                "text": "这场能过，理由说到底有两件，你自己的本领能管得住事情，到后来，还有实在的力量能给你补益。"
+              },
+              {
+                "paragraph": 4,
+                "text": "自己担得起，也确实得到了有根的帮衬，朝向你的一面比限制所能减掉的更有分量，这场便成得顺当。"
+              }
+            ],
+            "revision": "“确实得到了有根的帮衬”把预测写成已经发生。首尾以个人本领和外助各说一遍，公开栏还写“参所求有成”，要落到合格消息由考方公布这一事件。",
+            "existingSignedReview": false
+          }
+        ],
+        "existingCoverage": {
+          "signedWholeArticlesInHexagram": 12,
+          "priorSignedMovingLines": [
+            3
+          ],
+          "priorSignedArticlesInThisLine": 0,
+          "matchedEarlierTimingTriage": 6,
+          "wholeArticlesReadNow": 12,
+          "newlySigned": 0
+        },
+        "evidence": {
+          "input": "sources/editorial/exam/hex-017.json",
+          "formal": "sources/editorial/exam/review-v2/hex-017.json",
+          "authorReview": "sources/editorial/exam/reviews-monthly/hex-017.json",
+          "publishedSecondReview": "sources/editorial/exam/second-reviews-monthly/hex-017.json",
+          "publishedPage": "docs/exam/monthly-preview/hex-017.md",
+          "previousTimingTriage": "exam-name-support-independent-triage.json"
+        },
+        "fiveSeasons": [
+          {
+            "key": "career.exams.exam/17/1/spring-wood",
+            "old": "difficult",
+            "current": "favourable",
+            "reason": "全盘无克体，用互、变用两处生体，属 R1a，定为成。旧判以体囚、生薄定为不成；体弱、生薄只影响快慢，不改方向。",
+            "timingAudit": {
+              "changed": false,
+              "reason": "保留原声明：该位置对原体的关系与事件种类一致，事件吉凶与新结论相合。"
+            },
+            "indirect": [],
+            "retain": "春兑囚，震巽旺，两处制木费力；艮坤死，生兑都薄，成较迟。"
+          },
+          {
+            "key": "career.exams.exam/17/1/summer-fire",
+            "old": "difficult",
+            "current": "favourable",
+            "reason": "无克体，两处相土生体，属 R1a，定为成；体死只主吃力，生体之卦相可解其衰，旧判不成无据。",
+            "timingAudit": {
+              "changed": false,
+              "reason": "保留原声明：该位置对原体的关系与事件种类一致，事件吉凶与新结论相合。"
+            },
+            "indirect": [
+              "艮土（用互）受震、巽木克，无火生之：生体之卦按气弱论",
+              "坤土（变用）受震、巽木克，无火生之：生体之卦按气弱论"
+            ],
+            "retain": "夏兑死，两木休仍须兑出力；艮坤相，但两木克土、无火卦生土，帮助折减，体弱稍解。"
+          },
+          {
+            "key": "career.exams.exam/17/1/autumn-metal",
+            "old": "favourable",
+            "current": "favourable",
+            "reason": "无克体，体旺，两处生体，属 R1a，定为成，与旧判同。",
+            "timingAudit": {
+              "changed": false,
+              "reason": "保留原声明：该位置对原体的关系与事件种类一致，事件吉凶与新结论相合。"
+            },
+            "indirect": [
+              "艮土（用互）受震、巽木克，无火生之：生体之卦按气弱论",
+              "坤土（变用）受震、巽木克，无火生之：生体之卦按气弱论"
+            ],
+            "retain": "秋兑旺、震巽死，制木较易，艮坤休而所生轻，土亦受木制、无火卦生，成较顺。"
+          },
+          {
+            "key": "career.exams.exam/17/1/winter-water",
+            "old": "difficult",
+            "current": "favourable",
+            "reason": "无克体，两处生体，属 R1a，定为成。旧判以体休、生薄定为不成，是以旺衰翻方向，不取。",
+            "timingAudit": {
+              "changed": false,
+              "reason": "保留原声明：该位置对原体的关系与事件种类一致，事件吉凶与新结论相合。"
+            },
+            "indirect": [],
+            "retain": "冬兑休，两木相而制木费力，艮坤囚，仍能薄生，成慢。"
+          },
+          {
+            "key": "career.exams.exam/17/1/seasonal-earth",
+            "old": "favourable",
+            "current": "favourable",
+            "reason": "无克体，体相，两处旺土生体，属 R1a，定为成，与旧判同。",
+            "timingAudit": {
+              "changed": false,
+              "reason": "保留原声明：该位置对原体的关系与事件种类一致，事件吉凶与新结论相合。"
+            },
+            "indirect": [
+              "艮土（用互）受震、巽木克，无火生之：生体之卦按气弱论",
+              "坤土（变用）受震、巽木克，无火生之：生体之卦按气弱论"
+            ],
+            "retain": "四土兑相、木囚，制木较易；艮坤旺，但受两木制且无火卦来生，两处实生打折仍有分量。"
+          }
+        ],
+        "chartReading": "初九动下震，静上兑为体。开头兑制下震。二至四取艮，为下互用互，土生兑；三至五取巽，为上互体互，木由兑制。互卦风山渐。初爻变后下坤、上兑，泽地萃，末坤再生兑。初震及互上巽各自克艮和坤，无火卦生土；旁克只减生力，卦内无直接克兑者。勿把冬季水旺写成另有盘中水。",
+        "classicalNotes": [
+          {
+            "source": "sources/original/yijing64.txt:714、716",
+            "reading": "官有渝，贞吉。出门交，有功。小象分释从正吉也、不失也；不能以出门交推断现实会遇上帮手。"
+          },
+          {
+            "source": "sources/reference/zhouyi-zhengyi-hans/03隨.txt:30–33（02隨.txt:28–31 同文）",
+            "reading": "王弼取初九上无其应、无所偏系，随宜而动、不以私欲。孔疏从执掌之职说到人心所主，所执可变、唯正是从；出门交指见善而随，释小象说不失正道。"
+          },
+          {
+            "source": "sources/reference/yichuan-yizhuan/伊川易傳__四庫全書本__卷2.txt:86、88",
+            "reading": "程颐训官为主守，所守因随而变；所从得正则吉，不得正乃过动。出门以交在不受亲昵偏私牵引。"
+          },
+          {
+            "source": "sources/reference/zhouyi-benyi/周易本義__四庫全書本__卷1.txt:150、152",
+            "reading": "朱熹辨卦以物随、爻以随物。初阳在下为震之主，既有所随，可能有所偏主而变常，唯得正则吉；出门以交不私其随，是象占相兼的戒意。"
+          }
+        ],
+        "timingAudit": "同一组四土日按原案分三事：春冬四变坤末助、夏二互艮中助、秋与四土六变坤名成。历史五候证据各有原期名、事件、日期来源。前次六条盘点的指纹逐一等于现刊；这六并非缺少日期，而是缺失合格消息何时可见的事件说明。",
+        "crossRead": "十二篇均四段。虽有不同开头，都是先推读者能力、再讲两处木土、再认证主动有益；标题与简断常重复判断个人本事。现刊主要是凭空认定实力、心理、已经调整或获得帮助，具体卷面设题则多在早期底稿（长题干逐问拆读、翻到熟题、查账号或核准考证号）。古注所说守正不能当成考生已有辨别力。",
+        "hiddenJudgment": "现刊五组专业栏与正式成败一致；秋、四土的“体能任事”只宜限于盘。已刊作者规则阅读还写“能任事的本领”，是旧表达待澄清。judgmentCorrection.old及早期日期中的虚设题面或查分步骤是历史证据。"
+      }
+    }
+  ],
+  "timingReaderCorrections": [
+    {
+      "sourceSha256": "c5f2ad7c95217ff88ff490d5533109161dacb7117c15597bfccb23d1c8edc7ca",
+      "previousSourceSha256": "80b83db46de3697b31507d2113662a9ec92948025bf6a45ad2bc52bf9c85a454",
+      "sourceEvidence": [
+        {
+          "path": "sources/original/meihua-volumes-1-3.txt",
+          "scope": "《求名占》553 行，名成之日按生体的卦气。"
+        }
+      ],
+      "reason": "恢复合格消息窗口的原用途，保留日期推算方法和取用卦位；注明正式发布日期依考试方安排。",
+      "changes": [
+        {
+          "key": "17/1/辰",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "旺坤生有气之兑，四土日参所求有成",
+            "核其生扶虽受木制仍有分量，再参坤土之期。"
+          ],
+          "newWording": [
+            "留意何时可能得知合格",
+            "辰、戌、丑、未日照末坤取，参什么时候可能获知合格，实际成绩由考方公布。"
+          ]
+        },
+        {
+          "key": "17/1/未",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "末坤当令生兑，取四土日参求名有成",
+            "按旺土仍受木制估量补益，以本身有气为凭。"
+          ],
+          "newWording": [
+            "参可能得知合格的时点",
+            "逢辰、戌、丑、未日，可留意是否有合格消息，正式结果按考方公布。"
+          ]
+        },
+        {
+          "key": "17/1/申",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "末坤轻生旺兑，四土日参所求有成",
+            "以兑金当令为主，辨明末助虽轻仍顺着结果。"
+          ],
+          "newWording": [
+            "参何时可能获知合格",
+            "按末坤取辰、戌、丑、未日留意合格消息，出成绩的实际日期照考方。"
+          ]
+        },
+        {
+          "key": "17/1/酉",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "有根基承受末坤的轻扶，参辰、戌、丑、未日",
+            "先看自己能主事，再按变坤时序参求名。"
+          ],
+          "newWording": [
+            "参什么时候可能知道合格",
+            "辰、戌、丑、未日取尾上的坤土，只参获知合格的时间，成绩以考方发布为准。"
+          ]
+        },
+        {
+          "key": "17/1/戌",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "旺坤给有气之金添力，参四土日求名之期",
+            "将土受木制的折扣照算，保留末后实际所得。"
+          ],
+          "newWording": [
+            "参考何时可能有合格消息",
+            "从末坤取辰、戌、丑、未日，参可能得知合格的时点，公布日期按考方。"
+          ]
+        },
+        {
+          "key": "17/1/丑",
+          "event": "name-support",
+          "role": "changed_use",
+          "previousWording": [
+            "末后旺坤生有气之兑，随土日参所求有成",
+            "兼看根基与扶持两方面，把两木制土的分量照实扣除。"
+          ],
+          "newWording": [
+            "可能得知合格的时间",
+            "从末坤取辰、戌、丑、未日参考合格消息，何时能查到成绩由考方公布。"
+          ]
+        }
+      ]
     }
   ]
 }
