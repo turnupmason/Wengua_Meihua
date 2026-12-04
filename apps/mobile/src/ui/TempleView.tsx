@@ -52,6 +52,7 @@ import { relationAria } from './text';
 
 const STAGE_LABEL = { primary: 'stage_primary', mutual: 'stage_mutual', changed: 'stage_changed' } as const;
 import { castTimeShort } from './timeText';
+import { useBackLayer } from './edgeSwipe';
 
 const TempleScene = lazy(() => import('../scene/TempleScene').then((m) => ({ default: m.TempleScene })));
 
@@ -385,6 +386,18 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
   const placeArtLoaded = usePlaceArt();
   const placeArt = !PAPER && placeArtLoaded;
   const paintedPlace = placeArt && walkInArt && intro === 'done' && phase === 'idle' && place !== 'altar';
+  // 右滑返回（2026-12-04）：黄历、藏经阁、问事录回首页（或回我的）；读卦页等于「礼毕 · 回殿」。
+  useBackLayer(() => placeStore.back(), 1, intro === 'done' && phase === 'idle' && place !== 'altar');
+  useBackLayer(() => onNewCast(), 1, phase === 'reading');
+  // 再进一处从顶头开始（2026-12-04 用户：黄历滑到一半，回首页再点今日黄历进去还在一半）。
+  useLayoutEffect(() => {
+    if (place === 'altar') return;
+    const panel = document.querySelector<HTMLElement>(`.place-panel[data-place="${place}"]`);
+    if (!panel) return;
+    panel.scrollTop = 0;
+    if (place !== 'almanac') panel.classList.remove('is-raised');
+    panel.querySelectorAll<HTMLElement>('.screen, .almanac-page').forEach((el) => el.scrollTop > 0 && (el.scrollTop = 0));
+  }, [place]);
   // While a painting covers the hall — the whole walk-in, home, 藏经阁, 问事录 — the 3D view rests;
   // it resumes the moment the visitor walks to the stone table.
   // During the ritual the painting reports when it fully covers the screen (the walk, sitting, looking up).
@@ -556,6 +569,7 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
             panelsReady[p] && (
               <div
                 key={p}
+                data-place={p}
                 className={`place-panel ${place === p ? 'is-on' : ''} ${p === 'almanac' ? 'is-raised is-almanac' : ''}`}
                 aria-hidden={place !== p}
                 inert={place !== p}

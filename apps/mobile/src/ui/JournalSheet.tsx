@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import type { Strings } from '../domain/i18n';
 import type { JournalEntry } from '../domain/journal';
+import { BackLayer } from './edgeSwipe';
 
 interface Props {
   t: Strings;
@@ -27,6 +28,7 @@ export function JournalSheet({ t, title, entry, onSave, onRemove, onClose }: Pro
   const [saveError, setSaveError] = useState(false);
   return (
     <div className="sheet-backdrop" onClick={onClose}>
+      <BackLayer onBack={onClose} />
       <section className="sheet journal-sheet" role="dialog" aria-label={t.saveToBook} onClick={(e) => e.stopPropagation()}>
         <header className="sheet-head">
           <div>

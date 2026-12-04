@@ -43,7 +43,7 @@ export function ProfileSheet({ t, name: name0, avatar: avatar0, onSave, onClose 
   const [busy, setBusy] = useState<'photo' | 'save' | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const file = useRef<HTMLInputElement>(null);
-  const swipe = useEdgeSwipeBack(onClose);
+  const swipe = useEdgeSwipeBack(onClose, 4);
   const clean = cleanName(name);
   const changed = clean !== cleanName(name0) || avatar !== avatar0;
   const pick = () => file.current?.click();

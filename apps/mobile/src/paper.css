@@ -520,7 +520,8 @@ body.paper .home-panel.v3 .flow-page .enter-seal { width: 100%; min-height: 52px
 body.paper .home-panel.v3 .flow-page .privacy { text-align: center; font: 12px var(--sans); color: var(--ya-2); }
 
 /* The tab bar: three places, dark; out of the way while asking. */
-body.paper .tab-bar { grid-template-columns: repeat(4, 1fr); background: rgba(27, 33, 31, 0.98); border-top: 1px solid var(--gold-rule); }
+/* 2026-12-04 用户：主页问事、黄历上面一条白色的线太丑——不要描边；整条不透明，并向上多盖 1px，免得与深色首页之间露出宣纸底色。 */
+body.paper .tab-bar { grid-template-columns: repeat(4, 1fr); background: #1b211f; border-top: 0; box-shadow: 0 -1px 0 0 #1b211f; }
 body.paper .tab-bar button { color: var(--ya-2); }
 body.paper .tab-bar button.is-on { color: var(--jin); font-weight: 500; }
 body.in-flow .tab-bar { display: none; }
@@ -626,6 +627,7 @@ body.paper .dark-notes .alm-strip { margin-top: 8px; }
 /* 香火包卡片里的说明（2026-12-03：原来整句挤在红签上，窄屏折成两行压住标题）。 */
 body.paper .plan-sub { color: #6f6250; }
 body.paper .plan-tag { white-space: nowrap; }
+body.paper .plan-sub { text-wrap: balance; }
 body.paper.night .plan-sub { color: rgba(239, 230, 210, 0.66); }
 
 /* 断语何以可信（2026-12-03 用户真机反馈）：每段首行空两格，段与段之间留一点距离，不再一句一行地顶格。 */
@@ -706,3 +708,6 @@ details.member-story[open] summary { margin-bottom: 10px; }
 body.paper.night details.member-story summary { color: #c6b18b; }
 /* 只有一个次数包时占满一行，不孤零零缩在左半边。 */
 .plans > .plan:only-child { grid-column: 1 / -1; }
+
+/* 2026-12-04：没在读卦时页脚是空的，不要它那道宣纸色的渐变（电脑上首页底部露出一条浅色）。 */
+body.paper .temple.phase-idle .temple-bottom { background: none; pointer-events: none; }

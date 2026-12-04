@@ -9,6 +9,7 @@ import type { Strings } from '../domain/i18n';
 import type { Lang } from '../domain/settings';
 import { DisplayGradeText } from './text';
 import { HexagramPage, type BookTarget } from './HexagramPage';
+import { usePageScroll } from './scrollTop';
 
 const TRIGRAM_IMAGE: Record<string, string> = { 乾: '天', 兑: '泽', 离: '火', 震: '雷', 巽: '风', 坎: '水', 艮: '山', 坤: '地' };
 
@@ -29,6 +30,8 @@ export const LibraryScreen = memo(function LibraryScreen({ knowledge, t, lang, o
   const [query, setQuery] = useState('');
   const [page, setPage] = useState<BookTarget | null>(null);
   const [returning, setReturning] = useState(false);
+  // A hexagram's page opens at the top (and each one it links to); back on the list, where it was.
+  const { mark, remember } = usePageScroll(page ? `${page.hexagramId}:${page.line ?? ''}` : null);
   useEffect(() => {
     if (openRequest) setPage({ hexagramId: openRequest.hexagramId, line: null });
   }, [openRequest]);
@@ -53,6 +56,8 @@ export const LibraryScreen = memo(function LibraryScreen({ knowledge, t, lang, o
 
   if (page)
     return (
+      <>
+      <span ref={mark} hidden />
       <HexagramPage
         knowledge={knowledge}
         target={page}
@@ -64,10 +69,13 @@ export const LibraryScreen = memo(function LibraryScreen({ knowledge, t, lang, o
           setPage(null);
         }}
       />
+      </>
     );
 
   return (
-    // Back from a hexagram's page, the list slides back in from the left (motion.css).
+    // Back from a hexagram's page, the list fades back in (motion.css).
+    <>
+    <span ref={mark} hidden />
     <main className={`screen${returning ? ' is-returning' : ''}`}>
       <header className="screen-head">
         <button className="icon-btn top-back" onClick={onBack} aria-label={t.back}>
@@ -92,7 +100,7 @@ export const LibraryScreen = memo(function LibraryScreen({ knowledge, t, lang, o
       <ul className="hex-grid two">
         {list.map((h) => (
           <li key={h.id}>
-            <button className={met[h.id] ? 'is-met' : ''} onClick={() => setPage({ hexagramId: h.id, line: null })}>
+            <button className={met[h.id] ? 'is-met' : ''} onClick={() => (remember(), setPage({ hexagramId: h.id, line: null }))}>
               {met[h.id] && <span className="hex-met">{t.metSeal}</span>}
               <span className="hex-sym" aria-hidden="true">
                 {h.symbol}
@@ -113,5 +121,6 @@ export const LibraryScreen = memo(function LibraryScreen({ knowledge, t, lang, o
       </ul>
       {list.length === 0 && <p className="muted center">{t.searchNone}</p>}
     </main>
+    </>
   );
 });

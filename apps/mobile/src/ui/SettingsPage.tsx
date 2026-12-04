@@ -52,7 +52,7 @@ function Toggle({ label, on, onChange }: { label: string; on: boolean; onChange:
 }
 
 export function SettingsPage({ t, settings, onSettings, onClose, account, onProfile, member, onReplayTour, onIntro, onSite, onSignOut, onDeleteAccount, onDebug }: Props) {
-  const swipe = useEdgeSwipeBack(onClose);
+  const swipe = useEdgeSwipeBack(onClose, 3);
   const [remindDenied, setRemindDenied] = useState(false);
   const [asking, setAsking] = useState<'delete' | 'signout' | null>(null);
   const [busy, setBusy] = useState(false);

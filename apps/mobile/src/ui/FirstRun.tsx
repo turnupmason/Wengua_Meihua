@@ -123,9 +123,51 @@ interface Props {
   onMore: () => void;
   /** 已登录时从「我的」打开：最后一页的按钮与右上角改为「知道了」「关闭」。 */
   signedIn?: boolean;
+  /** App 第一次打开：先放开屏动画，再淡入介绍（2026-12-04 用户：一下就跳出来了，中间需要一个过渡）。 */
+  opening?: boolean;
 }
 
-export function FirstRun({ start = 0, onDone, onMore, signedIn = false }: Props) {
+const OPEN_RECTS: [number, number, number, number][] = [
+  // 门: left post, its stub, the lintel, right post; then 兑 from the top: broken, solid, solid.
+  [20, 18, 7, 66],
+  [20, 18, 13, 7],
+  [39, 18, 41, 7],
+  [73, 18, 7, 66],
+  [35, 38, 12, 6],
+  [53, 38, 12, 6],
+  [35, 51, 30, 6],
+  [35, 64, 30, 6],
+];
+
+/** The opening: the mark drawn stroke by stroke, then 问卦 and the motto; a tap moves on. */
+function Opening({ leaving, onSkip }: { leaving: boolean; onSkip: () => void }) {
+  return (
+    <div className={`fr-open${leaving ? ' is-leaving' : ''}`} aria-hidden="true" onClick={onSkip}>
+      <svg className="fr-open-mark" viewBox="20 18 60 66" fill="currentColor">
+        {OPEN_RECTS.map(([x, y, w, h], i) => (
+          <rect key={i} x={x} y={y} width={w} height={h} className={h > w ? 'is-v' : 'is-h'} style={{ animationDelay: `${180 + i * 110}ms` }} />
+        ))}
+      </svg>
+      <p className="fr-open-name">问卦</p>
+      <p className="fr-open-motto">观象知变 · 以理明心</p>
+      <p className="fr-open-latin">WENGUA LABS</p>
+    </div>
+  );
+}
+
+export function FirstRun({ start = 0, onDone, onMore, signedIn = false, opening = false }: Props) {
+  const [open, setOpen] = useState<'on' | 'leaving' | 'off'>(opening ? 'on' : 'off');
+  useEffect(() => {
+    if (open === 'off') return;
+    let calm = false;
+    try {
+      calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('calm');
+    } catch {
+      /* motion as usual */
+    }
+    const id = window.setTimeout(() => setOpen(open === 'on' ? 'leaving' : 'off'), open === 'on' ? (calm ? 1000 : 2700) : 700);
+    return () => window.clearTimeout(id);
+  }, [open]);
   const pages: { kicker: string; title: string; text: ReactNode; art: ReactNode }[] = [
     {
       kicker: '梅花易数 · 体用断法',
@@ -192,7 +234,8 @@ export function FirstRun({ start = 0, onDone, onMore, signedIn = false }: Props)
   };
   const last = page === n - 1;
   return (
-    <div className="fr" role="dialog" aria-modal="true" aria-label="了解问卦" onClick={(e) => e.stopPropagation()}>
+    <div className={`fr${open !== 'off' ? ' is-opening' : ''}${open === 'leaving' ? ' is-revealing' : ''}`} role="dialog" aria-modal="true" aria-label="了解问卦" onClick={(e) => e.stopPropagation()}>
+      {open !== 'off' && <Opening leaving={open === 'leaving'} onSkip={() => open === 'on' && setOpen('leaving')} />}
       <header className="fr-top">
         <span className="fr-brand">WENGUA · 问卦</span>
         {(!last || signedIn) && (

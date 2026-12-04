@@ -30,6 +30,7 @@ import { createCalendarProvider } from '../domain/calendar';
 import { DIRECTIONS, METHODS, TRIGRAM_EXAMPLES, TRIGRAMS, type ClassicalMethod, type TrigramId } from '../domain/methods';
 import { castTimeText, deviceTimeZone } from './timeText';
 import { DOMAINS, SAFETY, enabledQuestions, questionById, questionWording, readinessOf, subtypeById, type CatalogDomain, type CatalogQuestion, type CatalogSubtype, type DomainId, type Readiness } from '../domain/questionCatalog';
+import { BackLayer } from './edgeSwipe';
 
 /** 立问 and 确认 move as pages (motion.css): long enough to see, short enough not to wait on. */
 const FLOW_MS = 320;
@@ -223,6 +224,7 @@ function AskDrawer({ t, domain, lang, form, onPick, onClose, start = null }: { t
   const heading = level === 'subtypes' ? domain.label[lang] : (subtype ?? (question ? subtypeOf(question) : null))?.label[lang];
   return (
     <div className="sheet-backdrop ask-backdrop" onClick={onClose}>
+      <BackLayer onBack={onClose} />
       <section className="sheet ask-sheet" role="dialog" aria-label={domain.label[lang]} onClick={(e) => e.stopPropagation()}>
         <header className="sheet-head ask-sheet-head">
           {level !== 'subtypes' ? (
@@ -782,6 +784,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
             <Exit show={!desk && step === 'ask'} ms={FLOW_MS}>
             {!desk && step === 'ask' && (
               <section className="flow-page" aria-label={t.askTitle}>
+                <BackLayer level={1} onBack={() => setStep('home')} />
                 <header className="flow-bar">
                   <button type="button" className="flow-back" onClick={() => setStep('home')} aria-label={t.back}>
                     ←
@@ -847,6 +850,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
             <Exit show={!desk && step === 'confirm' && !!chosen} ms={FLOW_MS}>
             {!desk && step === 'confirm' && chosen && (
               <section className="flow-page" aria-label={t.confirmTitle}>
+                <BackLayer level={1} onBack={() => (arrived && onWeb() ? (setArrived(false), goHomepage()) : setStep('ask'))} />
                 <header className="flow-bar">
                   <button type="button" className="flow-back" onClick={() => (arrived && onWeb() ? (setArrived(false), goHomepage()) : setStep('ask'))} aria-label={t.confirmBack}>
                     ←
@@ -987,6 +991,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
 
       <Exit show={!!(showMethods)}>{showMethods && (
         <div className="sheet-backdrop" onClick={() => setShowMethods(false)}>
+          <BackLayer onBack={() => (methodStep === 'input' ? backToMethods() : setShowMethods(false))} />
           <section ref={methodSheet} className="sheet method-sheet" role="dialog" aria-label={t.methodLabel} onClick={(e) => e.stopPropagation()}>
             <header className="sheet-head">
               {methodStep === 'input' && (
@@ -1105,7 +1110,8 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               onClose={() => setShowSettings(false)}
               account={me && !me.guest ? { name: me.name, id: me.id, method: me.method ?? '', avatar: me.avatar } : null}
               onProfile={me?.onSaveProfile && (() => setShowProfile(true))}
-              member={onMembership ? { line: memberLine ?? '', onOpen: () => { setShowSettings(false); onMembership?.(); } } : null}
+              // 会员在设置之上打开，关掉回到设置（2026-12-04 用户：关闭后跳出了设置，不行）。
+              member={onMembership ? { line: memberLine ?? '', onOpen: () => onMembership?.() } : null}
               onReplayTour={() => {
                 // 只重走例子引导；旧的零散提示已停用（App.tsx）。The walk starts from 首页: clear what was chosen.
                 tour.reset();

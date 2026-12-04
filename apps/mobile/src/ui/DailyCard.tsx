@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 import type { Strings } from '../domain/i18n';
 import { HexagramSVG } from './HexagramSVG';
 import { Exit } from './Exit';
+import { BackLayer } from './edgeSwipe';
 
 export interface DailyView {
   id: number;
@@ -73,6 +74,7 @@ export function DailyCard({ t, daily, tile = false }: { t: Strings; daily: Daily
         <Exit show={open}>
           {open && (
           <div className="sheet-backdrop followup-backdrop" onClick={close}>
+            <BackLayer onBack={close} />
             <section className="followup-pop daily-pop is-brand" role="dialog" aria-modal="true" aria-label={t.dailyKicker} onClick={(e) => e.stopPropagation()}>
               <p className="fu-kicker">
                 <b>{t.dailyKicker}</b>

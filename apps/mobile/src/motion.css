@@ -1,25 +1,25 @@
-/* 页面切换的缓冲（2026-12-03，用户：点东西就瞬间切换，中间没有一些缓冲）。照 iPhone 的习惯：
-   往里走（我的、设置、个人资料、立问 → 确认、一条记录、一卦的页）从右边推进来，下面那页略往左退；
-   返回时原路推出去。底下四个页签之间淡入并略上浮。动作都在 0.3 秒上下，跟手不拖沓。
-   「设置 → 减少动效」或系统的减少动态效果打开时，全部只剩淡入淡出。 */
+/* 页面切换的缓冲（2026-12-03，用户：点东西就瞬间切换，中间没有一些缓冲）。
+   2026-12-04 用户：从右边推进来的滑动特效太丑，就要藏经阁切换问事录那样的小特效。所以往里走、往回走都一样：
+   新的一页淡入并略上浮 10px，关掉的一页淡出并略下沉。动作都在 0.3 秒上下。
+   「设置 → 减少动效」或系统的减少动态效果打开时，只剩淡入淡出。 */
 :root { --push: cubic-bezier(0.22, 0.8, 0.24, 1); --pull: cubic-bezier(0.4, 0, 0.9, 0.6); }
 
-@keyframes pageIn { from { transform: translate3d(100%, 0, 0); } to { transform: none; } }
-@keyframes pageOut { from { transform: none; } to { transform: translate3d(100%, 0, 0); } }
-@keyframes pageUnderIn { from { transform: translate3d(-24%, 0, 0); opacity: 0.6; } to { transform: none; opacity: 1; } }
-@keyframes pageUnderOut { from { transform: none; opacity: 1; } to { transform: translate3d(-24%, 0, 0); opacity: 0.5; } }
+@keyframes pageIn { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+@keyframes pageOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, 6px, 0); } }
+@keyframes pageUnderIn { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+@keyframes pageUnderOut { from { opacity: 1; } to { opacity: 0; } }
 @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pageFadeOut { from { opacity: 1; } to { opacity: 0; } }
 
 /* 我的、设置、个人资料：一页压一页。 */
-body.paper .mx { animation: pageIn 0.36s var(--push) both; box-shadow: -10px 0 28px rgba(0, 0, 0, 0.1); }
+body.paper .mx { animation: pageIn 0.32s var(--push) both; }
 body.paper .exit-wrap.is-closing .mx { animation: pageOut 0.26s var(--pull) forwards; }
 
 /* 立问 → 确认（往前），确认 → 立问、立问 → 首页（往回）。 */
-body.paper[data-nav='fwd'] .flow-page { animation: pageIn 0.34s var(--push) both; box-shadow: -10px 0 28px rgba(0, 0, 0, 0.22); }
+body.paper[data-nav='fwd'] .flow-page { animation: pageIn 0.32s var(--push) both; }
 body.paper[data-nav='back'] .flow-page { animation: pageUnderIn 0.32s var(--push) both; }
 body.paper[data-nav='fwd'] .exit-wrap.is-closing .flow-page { animation: pageUnderOut 0.32s var(--push) forwards; }
-body.paper[data-nav='back'] .exit-wrap.is-closing .flow-page { z-index: 41; animation: pageOut 0.3s var(--pull) forwards; box-shadow: -10px 0 28px rgba(0, 0, 0, 0.22); }
+body.paper[data-nav='back'] .exit-wrap.is-closing .flow-page { z-index: 41; animation: pageOut 0.26s var(--pull) forwards; }
 
 /* 底下四个页签：淡入并略上浮（不再一下子换掉）。只在切换的那一刻有 transform，停下来后是 none，
    里面 position: fixed 的东西照常贴着屏幕。 */
@@ -27,7 +27,7 @@ body.paper .temple .place-panel,
 body.paper .temple .place-panel.is-raised { transform: translate3d(0, 10px, 0); transition: opacity 0.24s ease, transform 0.32s var(--push), visibility 0s linear 0.32s; will-change: auto; overflow-x: hidden; overflow-x: clip; }
 body.paper .temple .place-panel.is-on { transform: none; transition: opacity 0.28s ease, transform 0.36s var(--push), visibility 0s; }
 
-/* 问事录里的一条记录、藏经阁里的一卦：推进来；返回时列表从左边回来。 */
+/* 问事录里的一条记录、藏经阁里的一卦：淡入略上浮；返回时列表同样淡入。 */
 body.paper .record-detail,
 body.paper .hex-page { animation: pageIn 0.34s var(--push) both; }
 body.paper .history-screen.is-returning,

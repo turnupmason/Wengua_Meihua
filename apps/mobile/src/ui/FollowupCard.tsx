@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 import type { Strings } from '../domain/i18n';
 import type { Outcome, TimingRef } from '../domain/followup';
 import { Exit } from './Exit';
+import { BackLayer } from './edgeSwipe';
 
 export interface FollowupAsk {
   w: TimingRef;
@@ -48,6 +49,7 @@ export function FollowupCard({ t, ask, lang }: { t: Strings; ask: FollowupAsk | 
         <Exit show={open}>
           {open && (
           <div className="sheet-backdrop followup-backdrop" onClick={() => setOpen(false)}>
+            <BackLayer onBack={() => setOpen(false)} />
             <section className="followup-pop" role="dialog" aria-modal="true" aria-label={t.fuKicker} onClick={(e) => e.stopPropagation()}>
               <p className="fu-kicker">
                 <b>{t.fuKicker}</b>

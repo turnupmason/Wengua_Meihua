@@ -20,6 +20,7 @@ import { ELEMENT_EN } from '../domain/i18n';
 import type { Lang } from '../domain/settings';
 import { DisplayGradeText, domainTitle, relationText } from './text';
 import { castTimeText } from './timeText';
+import { BackLayer } from './edgeSwipe';
 
 const METHOD_NAME: Record<string, keyof Strings> = {
   'classical-time': 'm_classical',
@@ -133,6 +134,7 @@ export function DetailSheet({ knowledge, selection, reading, record, t, lang, on
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
+      <BackLayer onBack={onClose} />
       <section
         ref={sheetRef}
         className={`sheet ${expanded ? 'is-expanded' : ''} ${height !== null ? 'is-sized' : ''}`}
