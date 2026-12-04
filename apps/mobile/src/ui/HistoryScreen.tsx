@@ -16,6 +16,7 @@ import type { Strings } from '../domain/i18n';
 import { hexBits, shortName } from '../domain/hexBits';
 import { MiniGua } from './MiniGua';
 import { BrandMark } from './BrandMark';
+import { usePageScroll } from './scrollTop';
 
 interface Props {
   history: History;
@@ -138,6 +139,8 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
     if (!active) setDetail(null);
   }, [active]);
   const direct = useRef(false);
+  // A record's page opens at the top; back on the list, where it was (2026-12-04).
+  const { mark, remember } = usePageScroll(detail?.castId);
   // Back from a record's page, the list slides back in from the left (motion.css).
   const [returning, setReturning] = useState(false);
   // Asked to open one record (回访 card, reminder): straight to its page.
@@ -154,6 +157,8 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
   const tally = followups.tally(all.filter((r) => canRead(r.castId)));
   if (detail)
     return (
+      <>
+      <span ref={mark} hidden />
       <RecordDetail
         key={detail.castId}
         record={detail}
@@ -176,8 +181,11 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
           onFollowup();
         }}
       />
+      </>
     );
   return (
+    <>
+    <span ref={mark} hidden />
     <main className={`screen history-screen${returning ? ' is-returning' : ''}`}>
       {/* ← and the two lists on one row (the place tab above already says 问事录), so the first record
           comes up sooner under the desk. */}
@@ -268,6 +276,7 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
                           setMenu(null);
                           direct.current = false;
                           setReturning(false);
+                          remember();
                           setDetail(r);
                         }}
                       >
@@ -371,5 +380,6 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
         </>
       )}
     </main>
+    </>
   );
 }

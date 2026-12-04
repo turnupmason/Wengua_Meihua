@@ -9,6 +9,7 @@ import type { Strings } from '../domain/i18n';
 import type { ProductJudgment } from '../domain/judgment';
 import { canShareImage, drawCard, saveImage, shareImage } from './shareCard';
 import { Exit, EXIT_MS } from './Exit';
+import { BackLayer } from './edgeSwipe';
 
 interface Props {
   reading: Reading;
@@ -70,6 +71,7 @@ export function ShareCardButton({ reading, judgment: j, field, castTime, t, clas
         <Exit show={!!preview}>
           {preview && (
             <div className="sheet-backdrop share-backdrop" onClick={() => setPreview(null)}>
+              <BackLayer onBack={() => setPreview(null)} />
               <section className="share-preview" role="dialog" aria-modal="true" aria-label={t.sharePreviewTitle} onClick={(e) => e.stopPropagation()}>
                 <header className="share-head">
                   <h3>{t.sharePreviewTitle}</h3>

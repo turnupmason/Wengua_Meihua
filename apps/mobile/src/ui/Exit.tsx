@@ -8,6 +8,7 @@
  * kept, so the closing sheet keeps the state it had (the level it was on, what was typed).
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ClosingContext } from './edgeSwipe';
 
 export const EXIT_MS = 260;
 
@@ -33,7 +34,7 @@ export function Exit({ show, children, ms = EXIT_MS }: { show: boolean; children
   // A sheet on its way out is only a picture of itself: not read aloud, not tappable.
   return (
     <div className={`exit-wrap${!show ? ' is-closing' : ''}`} aria-hidden={!show || undefined} inert={!show || undefined}>
-      {show ? children : last.current}
+      <ClosingContext.Provider value={!show}>{show ? children : last.current}</ClosingContext.Provider>
     </div>
   );
 }

@@ -54,6 +54,7 @@ import { HistoryScreen } from './ui/HistoryScreen';
 import { DebugScreen, type ManualCast } from './ui/DebugScreen';
 import { ReferenceSheet } from './ui/ReferenceSheet';
 import { WebWelcome, initialWelcome, onWeb, type WelcomePage } from './ui/WebWelcome';
+import { BackLayer } from './ui/edgeSwipe';
 
 type Screen = 'temple' | 'library' | 'history' | 'debug';
 
@@ -124,6 +125,8 @@ export function App() {
     const p = loadProfile();
     return !(p && (!accountsReady() || (p.method !== 'guest' && p.method !== 'local')));
   });
+  // 只有真正第一次打开才放开屏动画；登录页「了解问卦」再打开时直接是介绍。
+  const firstLaunch = useRef(firstRunOpen);
   // 「看完整介绍」与「我的 · 了解问卦」：官网首页与关于我们，在 App 里打开。
   const [appWelcome, setAppWelcome] = useState<WelcomePage | null>(null);
   // The name in the app's top bar (web only) leads back to the homepage.
@@ -789,6 +792,7 @@ export function App() {
 
   // 开头介绍与 App 内的官网页：盖在开篇和殿内之上（只在 App 里）。
   const finishFirstRun = () => {
+    firstLaunch.current = false;
     firstRun.done();
     setFirstRunOpen(false);
     if (!signedIn) {
@@ -798,8 +802,10 @@ export function App() {
   };
   const appLayers = (
     <>
+      <Exit show={firstRunOpen} ms={360}>
       {firstRunOpen && (
         <FirstRun
+          opening={firstLaunch.current}
           signedIn={signedIn}
           onDone={finishFirstRun}
           onMore={() => {
@@ -808,6 +814,7 @@ export function App() {
           }}
         />
       )}
+      </Exit>
       {appWelcome && (
         <WebWelcome
           page={appWelcome}
@@ -882,7 +889,7 @@ export function App() {
         <>
         {splashLayer}
         {appLayers}
-        <Exit show={!!study && !!knowledge}>{study && knowledge && <StudyPage knowledge={knowledge} t={t} example={study.example} onClose={() => setStudy(null)} />}</Exit>
+        <Exit show={!!study && !!knowledge}>{study && knowledge && <BackLayer level={2} onBack={() => setStudy(null)} />}{study && knowledge && <StudyPage knowledge={knowledge} t={t} example={study.example} onClose={() => setStudy(null)} />}</Exit>
         {/* 完整仪式: the 签筒 before the 三清 (the hall stays behind it), then the slip that fell. */}
         <ShakeCast
           t={t}
@@ -1049,6 +1056,7 @@ export function App() {
         )}</Exit>
         <Exit show={!!(repeatOf)}>{repeatOf && (
           <div className="sheet-backdrop" onClick={() => setRepeatOf(null)}>
+            <BackLayer onBack={() => setRepeatOf(null)} />
             <section className="sheet repeat-sheet" role="alertdialog" aria-label={t.sameMatterTitle} onClick={(e) => e.stopPropagation()}>
               <div className="sheet-body member-body">
                 <div className="member-reason">

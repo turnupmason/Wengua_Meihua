@@ -7,6 +7,7 @@
 import type { Strings } from '../domain/i18n';
 import type { Lang } from '../domain/settings';
 import { cautionsFor, practicalAdviceFor, questionWording, type ResolvedQuestion } from '../domain/questionCatalog';
+import { BackLayer } from './edgeSwipe';
 
 interface Props {
   t: Strings;
@@ -24,6 +25,7 @@ export function ReferenceSheet({ t, lang, question: q, conditions, sectionTitle,
   const sources = q.source_section_ids.map(sectionTitle).filter((x): x is string => !!x);
   return (
     <div className="sheet-backdrop" onClick={onClose}>
+      <BackLayer onBack={onClose} />
       <section className="sheet reference-sheet" role="dialog" aria-label={questionWording(q, conditions, lang)} onClick={(e) => e.stopPropagation()}>
         <header className="sheet-head">
           <div className="ask-sheet-title">

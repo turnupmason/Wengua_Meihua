@@ -11,6 +11,7 @@ import type { Strings } from '../domain/i18n';
 import type { Lang } from '../domain/settings';
 import { PRODUCTS, type Membership, type ProductId, type PurchaseProvider } from '../domain/membership';
 import { LEGAL } from '../services/cloud';
+import { BackLayer } from './edgeSwipe';
 
 export type MembershipReason = 'browse' | 'limit' | 'judgment' | 'almanac';
 
@@ -111,6 +112,7 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
 
   return (
     <div className="sheet-backdrop member-backdrop" onClick={onClose}>
+      <BackLayer level={6} onBack={onClose} />
       <section className="sheet member-sheet" role="dialog" aria-label={t.memberTitle} onClick={(e) => e.stopPropagation()}>
         <header className="sheet-head">
           <div>
@@ -206,12 +208,12 @@ export function MembershipSheet({ t, lang, membership, store, reason, castId = n
           )}
           {!member && (
             <div className="plans plans-credits">
-              {opening && (
-                <button type="button" className="plan" disabled={busy || !store.available} onClick={() => buy('wengua.reading.single')}>
-                  <span className="plan-name">{t.memberSingle}</span>
-                  <span className="plan-price">{price('wengua.reading.single')}</span>
-                </button>
-              )}
+              {/* 单次（2026-12-04 用户：单次购买要加进去）：看着一卦时直接开这一卦；别处买下记为一次，随用随开。 */}
+              <button type="button" className="plan" disabled={busy || !store.available} onClick={() => buy('wengua.reading.single')}>
+                <span className="plan-name">{opening ? t.memberSingle : t.memberSingleAny}</span>
+                <span className="plan-price">{price('wengua.reading.single')}</span>
+                <span className="plan-sub">{opening ? t.memberSingleNow : t.memberSingleNote}</span>
+              </button>
               <button type="button" className="plan" disabled={busy || !store.available} onClick={() => buy('wengua.reading.pack5')}>
                 <span className="plan-name">{t.memberPack5}</span>
                 <span className="plan-price">{price('wengua.reading.pack5')}</span>
