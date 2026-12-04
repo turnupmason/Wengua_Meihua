@@ -8,6 +8,11 @@ import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {MONTHS,QI,stem,sha256,han,normalize,stripQuotes,listMonthlyIds,context,loadHex,oldFor,rowFor,independentFacts,readingFor,resolveTiming,examTimingParagraphs,workplaceTimingParagraphs,timingSignature,item,renderHex} from './monthly-lib.mjs';
 
+const EXAM_TIMING_LEAD = [
+ /[寅卯辰巳午未申酉戌亥子丑](?:[、，和与及至到或]?[寅卯辰巳午未申酉戌亥子丑]){0,3}日/u,
+ /(?:寅卯|巳午|申酉|亥子|辰戌丑未)(?:[、， ]*$|(?=参|看|取|照|按|从|由|随|是|跟|只|各|的日))/u,
+ /取日|日候|日子|(?:[四三二两]土|金|水|木|火)日(?=参|看|取|照|按|从|由|随|是|跟|只|用)|应日/u,
+];
 // 全卦通用的正文禁区（照面试月稿规范：不编人物心理、原话与具体经过；内部审稿用语不进正文）。
 // 2026-11-20 加：规则名目（降档、升档、按结局拆、专属爻辞、只推迟时机）与专业说明的「定为……」是写给审稿看的，不进正文、简断、标题。
 const INTERNAL = /口径|定档|有条件|R\d|盲断|复核|改判|原稿|待核|存疑|降档|升档|调档|翻档|专属爻辞|按结局拆|只推迟时机|升辞|降辞|列为降|列为升|定为(?:留|先准备|可走|能成|不成|能过|过不了|稳|有隐患|风险大|能升|升不了|能转正|转不了)/u;
@@ -184,6 +189,13 @@ export async function auditMonthly(name,{ids,draft=false,docs=false}={}) {
    const first=verdictLead(verdictParagraph,true),shortFirst=verdictLead(a.short);
    if(name==='exam' && calendarLead.test(a.paragraphs[0]))
     err(key,'exam-opening', '正文首句重复了标题中的爻位和月令');
+   if(name==='exam'){
+    for(const [field,text] of [['篇题',a.title],['简断',a.short],['正文',a.paragraphs[0]]]){
+     const firstSentence=text.split(/[。？！?!]/u,1)[0];
+     if(EXAM_TIMING_LEAD.some(pattern=>pattern.test(firstSentence)))
+      err(key,'exam-timing-opening',field+'起笔先讲考试，应期日期留在正文下方。');
+    }
+   }
    if(workplace){
     const monthFirst=/^(?:[寅卯辰巳午未申酉戌亥子丑本当此该]月|这(?:一|个)?月|月令)/u;
     for(const [field,lead,seen] of [['正文',a.paragraphs[0],bodyOpenings],['简断',a.short,shortOpenings]]){
