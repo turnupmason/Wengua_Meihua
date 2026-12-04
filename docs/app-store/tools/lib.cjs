@@ -4,7 +4,9 @@ exports.open=async(b,{w=440,h=956,dpr=1,lang='zh',ipad=false}={})=>{
  const UA=ipad?'Mozilla/5.0 (iPad; CPU OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148':'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
  const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr,isMobile:true,hasTouch:true,userAgent:UA,timezoneId:'America/New_York',locale:lang==='zh'?'zh-CN':'en-US'});
  await mock(c);
- await c.route('https://wengualabs.com/api/**',async r=>{const u=new URL(r.request().url());const res=await r.fetch({url:'http://127.0.0.1:5190'+u.pathname+u.search});await r.fulfill({response:res,headers:{...res.headers(),'access-control-allow-origin':'*','access-control-allow-headers':'*'}});});
+ await c.route('https://wengualabs.com/api/**',async r=>{const u=new URL(r.request().url());// WENGUA_SHOT_ZH_READING=1: ask for the 断语 without English (as the app shows it before the translation key is set).
+ let post=r.request().postData();if(post&&process.env.WENGUA_SHOT_ZH_READING){try{const j=JSON.parse(post);delete j.lang;post=JSON.stringify(j);}catch{}}
+ const res=await r.fetch({url:'http://127.0.0.1:5190'+u.pathname+u.search,...(post?{postData:post}:{})});await r.fulfill({response:res,headers:{...res.headers(),'access-control-allow-origin':'*','access-control-allow-headers':'*'}});});
  await c.addInitScript(({lang,ipad})=>{window.webkit={messageHandlers:{bridge:{postMessage(){}}}};
   try{localStorage.setItem('wengua.entitlement.v1',JSON.stringify({plan:'yearly',expiresAt:'2099-12-01T00:00:00Z',unlocked:[],credits:0}));
   localStorage.setItem('wengua.firstrun.v1','1');localStorage.setItem('wengua.tour.v2',JSON.stringify({step:0,done:true}));

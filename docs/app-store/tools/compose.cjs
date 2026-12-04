@@ -4,13 +4,13 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 const FONTS=path.resolve(__dirname,'../../../apps/mobile/public/fonts')+'/';
 const CAP={
  zh:[['01-home','心有所问，起一卦','依《梅花易数》古法起卦，按体用断事'],
-     ['02-ask','一事一问，问得具体','事业、感情、寻人寻宠，十一个具体问题'],
+     ['02-ask','一事一问，问得具体','事业、感情、宠物找回，十个具体问题'],
      ['03-confirm','先立问，再起卦','年月日时起卦，也可用数字、声音、方位'],
      ['04-reading','一盘一篇断语','每个问题 4,608 种盘面，逐篇写成、逐篇审读'],
      ['05-timing','应期参考，推到日子','按起卦日推算，写明何事、是吉是凶'],
      ['06-almanac','黄历择日，一眼看吉日','依许真君《玉匣记》，十四件事分别择日']],
  en:[['01-home','Ask what is on your mind','Cast with the classic Plum Blossom method'],
-     ['02-ask','One matter, one question','Career, love, and the lost and missing'],
+     ['02-ask','One matter, one question','Career, love, and lost pets'],
      ['03-confirm','Set the question, then cast','By the hour, or by numbers, sounds and directions'],
      ['04-reading','A reading for every chart','4,608 charts per question, each written and reviewed'],
      ['05-timing','Timing, down to the day','Worked out from the day you cast, for reference'],
@@ -32,8 +32,9 @@ p{position:absolute;top:${z.capTop+z.h1[lang]*1.2+44}px;left:70px;right:70px;mar
 .shot img{display:block;width:100%}${crop?`.shot{height:${crop.h}px;top:${Math.round(z.top+(z.H-z.top-crop.h)/2-40)}px}.shot img{margin-top:-${crop.top}px}`:''}
 </style></head><body><div class="mark">${lang==='zh'?'问卦 · 梅花易数':'WENGUA · PLUM BLOSSOM'}</div><h1>${h}</h1><p>${s}</p><div class="shot"><img src="data:image/png;base64,${b64(img)}"></div></body></html>`;
 (async()=>{const outRoot=process.argv[2];const b=await chromium.launch();
-for(const dev of ['iphone','ipad']){const z=SIZE[dev];const c=await b.newContext({viewport:{width:z.W,height:z.H},deviceScaleFactor:1});const p=await c.newPage();
+for(const dev of ['iphone']){const z=SIZE[dev];const c=await b.newContext({viewport:{width:z.W,height:z.H},deviceScaleFactor:1});const p=await c.newPage();
  for(const lang of ['zh','en']){const raw=`raw-${lang}-${dev==='iphone'?'phone':'ipad'}`;const out=path.join(outRoot,lang,dev);fs.mkdirSync(out,{recursive:true});
+  if(!fs.existsSync(raw))continue;
   for(const [n,h,s] of CAP[lang]){const cf=`${raw}/${n}.crop.json`;let crop=null;
    if(fs.existsSync(cf)){const {top}=JSON.parse(fs.readFileSync(cf));const rw=dev==='iphone'?1320:2064,rh=dev==='iphone'?2868:2752,k=z.shot/rw;crop={top:Math.round(top*k),h:Math.round((rh-top)*k)};}
    await p.setContent(html(`${raw}/${n}.png`,h,s,lang,z,crop),{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);

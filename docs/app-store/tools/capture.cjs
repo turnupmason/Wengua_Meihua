@@ -4,8 +4,6 @@ const lang=process.argv[2]||'zh', dev=process.argv[3]||'phone', out=process.argv
 const ipad=dev==='ipad';const W=ipad?1032:440,H=ipad?1376:956,DPR=ipad?2:3;
 (async()=>{fs.mkdirSync(out,{recursive:true});const b=await chromium.launch();
 const {p}=await open(b,{w:W,h:H,dpr:DPR,lang,ipad});await login(p);await p.waitForTimeout(1500);
-// English labels on the confirm page wrap inside a 40px column (reported to the app side); give them room for the shot.
-if(lang==='en')await p.addStyleTag({content:'.confirm-get li{grid-template-columns:74px 1fr!important}.confirm-get b{text-align:start!important;white-space:nowrap}'});
 const shot=async(n)=>{await p.waitForTimeout(500);await p.screenshot({path:`${out}/${n}.png`});};
 await shot('01-home');
 await p.locator('.dark-cta, .desk-cta, button:has-text("开始问卦"), button:has-text("Begin")').first().click();await p.waitForTimeout(900);

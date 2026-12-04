@@ -18,7 +18,7 @@
 | 文件 | 中文标题 / 副句 | 英文标题 / 副句 | 画面 |
 | --- | --- | --- | --- |
 | `01-home.png` | 心有所问，起一卦 / 依《梅花易数》古法起卦，按体用断事 | Ask what is on your mind / Cast with the classic Plum Blossom method | 首页：开始问卦、今日一卦、今日黄历（英文界面没有黄历小卡） |
-| `02-ask.png` | 一事一问，问得具体 / 事业、感情、寻人寻宠，十一个具体问题 | One matter, one question / Career, love, and the lost and missing | 选问项：展开「感情姻缘」。画面从「感情姻缘」一行起截，不出现财运；「谈婚论嫁」显示「即将上线」，只占一行 |
+| `02-ask.png` | 一事一问，问得具体 / 事业、感情、宠物找回，十个具体问题 | One matter, one question / Career, love, and lost pets | 选问项：展开「感情姻缘」。画面从「感情姻缘」一行起截，不出现财运；「谈婚论嫁」显示「即将上线」，只占一行 |
 | `03-confirm.png` | 先立问，再起卦 / 年月日时起卦，也可用数字、声音、方位 | Set the question, then cast / By the hour, or by numbers, sounds and directions | 确认所问：起卦时辰，以及这一卦给什么（简断、详断、应期） |
 | `04-reading.png` | 一盘一篇断语 / 每个问题 4,608 种盘面，逐篇写成、逐篇审读 | A reading for every chart / 4,608 charts per question, each written and reviewed | 卦笺：本卦、互卦、变卦，简断与详断开头 |
 | `05-timing.png` | 应期参考，推到日子 / 按起卦日推算，写明何事、是吉是凶 | Timing, down to the day / Worked out from the day you cast, for reference | 应期参考：12月6–7日前后（吉）与「到应期那天提醒我」 |
@@ -44,8 +44,6 @@
    - 纸色 `#f6f1e4`、朱红 `#ac5145`、墨色 `#17252a`。
    - 标题用 `apps/mobile/public/fonts/wengua-serif-heading.woff2`（思源宋体 SemiBold 子集），副句用正文子集。
    - 合成后用 Python 转成 RGB 并校验尺寸，见下方「尺寸校验」。
-
-**英文截图的一处临时处理**：英文界面的确认页里，「Answer / Reading / Timing」三个标签挤在 40px 宽的栏里，会折成「Ans wer」。`capture.cjs` 只在截英文图时临时加宽这一栏。送审前应在 App 里把这个排版修掉（`apps/mobile/src/today.css` 的 `.confirm-get li`），修好后删掉 `capture.cjs` 里这一行再重截，保证截图与 App 一致。
 
 ## 尺寸校验
 
