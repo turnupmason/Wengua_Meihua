@@ -735,7 +735,21 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, onTo
           focus={readMode === 'top' || readMode === 'detail' ? null : readMode}
           newMet={newMet}
           remind={remind}
-          onStudy={onStudy && (() => onStudy({ reading, calendar: record?.calendar ?? null, monthBranch: record?.context.monthBranch ?? null }))}
+          onStudy={
+            onStudy &&
+            (() => {
+              // 第三章 starts from this very cast: its 断语 (title and 简断) and what was asked.
+              const j = judgmentView?.state === 'ready' ? judgmentView.judgment : null;
+              const q = j ? questionById(j.contentQuestionId ?? j.questionId) : null;
+              onStudy({
+                reading,
+                calendar: record?.calendar ?? null,
+                monthBranch: record?.context.monthBranch ?? null,
+                verdict: j && (j.title || j.short) ? { title: j.title ?? '', short: j.short ?? '' } : null,
+                asked: q ? q.question_text[settings.lang] : null,
+              });
+            })
+          }
           writing={directJian && phase === 'revealing' ? { reduced } : null}
           pending={judgmentView.state === 'missing' ? missingText(t, judgmentView.reason) : null}
           closeLabel={directJian ? t.finish : undefined}

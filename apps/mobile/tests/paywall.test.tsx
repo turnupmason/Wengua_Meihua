@@ -9,7 +9,7 @@ const t = STRINGS.zh;
 afterEach(cleanup);
 
 /** A stand-in for the App Store: the server's state after each step. */
-function fakeStore(after: ServerState, eligible: ProductId[] = ['wengua.member.monthly']) {
+function fakeStore(after: ServerState, trials: Partial<Record<ProductId, number>> = { 'wengua.member.yearly': 3, 'wengua.member.monthly': 3 }) {
   const bought: string[] = [];
   const opened: string[] = [];
   const store: PurchaseProvider = {
@@ -25,8 +25,8 @@ function fakeStore(after: ServerState, eligible: ProductId[] = ['wengua.member.m
     async prices() {
       return { 'wengua.reading.pack5': 'US$7.99', 'wengua.member.yearly': 'US$69.99' };
     },
-    async introEligible() {
-      return eligible;
+    async freeTrials() {
+      return trials;
     },
     async sync() {
       return after;
@@ -40,23 +40,26 @@ function fakeStore(after: ServerState, eligible: ProductId[] = ['wengua.member.m
 }
 
 describe('付费页 (App Store)', () => {
-  it('shows no first-month offer to an account that has subscribed before', async () => {
+  it('speaks of no free trial to an account that has subscribed before', async () => {
     const m = createMembership(memoryStore(), { openBeta: false });
-    const { store } = fakeStore({ plan: 'free', expiresAt: null, credits: 0, unlocked: [] }, []);
+    const { store } = fakeStore({ plan: 'free', expiresAt: null, credits: 0, unlocked: [] }, {});
     render(<MembershipSheet t={t} lang="zh" membership={m} store={store} reason="browse" onClose={() => {}} onChanged={() => {}} />);
     expect(await screen.findByText('US$69.99')).toBeTruthy();
-    expect(screen.queryByText(t.memberMonthlyIntro)).toBeNull();
-    expect(screen.queryByText(t.memberTrial)).toBeNull();
+    expect(screen.queryByText(t.memberTrialTag(3))).toBeNull();
+    expect(document.querySelector('.member-trial')).toBeNull();
   });
 
-  it('shows the App Store’s prices, the first-month offer only to an account Apple says can have it, the renewal terms and the two links', async () => {
+  it('shows the App Store’s prices, 3 days free on both plans only to an account Apple says can have them, the renewal terms and the two links', async () => {
     const m = createMembership(memoryStore(), { openBeta: false });
     const { store } = fakeStore({ plan: 'free', expiresAt: null, credits: 0, unlocked: [] });
     render(<MembershipSheet t={t} lang="zh" membership={m} store={store} reason="browse" onClose={() => {}} onChanged={() => {}} />);
     expect(await screen.findByText('US$69.99')).toBeTruthy();
     expect(screen.getByText('US$7.99')).toBeTruthy();
-    expect(await screen.findByText(t.memberTrial)).toBeTruthy();
-    expect(screen.getByText(t.memberMonthlyIntro)).toBeTruthy();
+    expect(await screen.findAllByText(t.memberTrialTag(3))).toHaveLength(2);
+    const note = document.querySelector('.member-trial')?.textContent ?? '';
+    expect(note).toContain('年度、月度会员都先免费用 3 天');
+    expect(note).toContain('试用结束才开始扣款（年度 US$69.99，月度 $14.99 / 月）');
+    expect(note).toContain('Apple 账户限一次');
     expect(screen.getByText(t.memberRenewApple)).toBeTruthy();
     expect(screen.getByRole('link', { name: t.memberTerms }).getAttribute('href')).toMatch(/apple\.com\/legal/);
     expect(screen.getByRole('link', { name: t.memberPrivacy }).getAttribute('href')).toBe('https://wengualabs.com/privacy');

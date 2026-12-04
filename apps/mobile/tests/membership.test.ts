@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createMembership } from '../src/domain/membership';
+import { memoryStore } from './helpers';
 
 function memStore() {
   const m = new Map<string, string>();
@@ -122,5 +123,21 @@ describe('reading credits (2026-11-17)', () => {
       'wengua.reading.single': '$1.99',
       'wengua.reading.pack5': '$7.99',
     });
+  });
+
+  it('新手引导 cast: once per device, and a permanent membership kept from the server', () => {
+    const m = createMembership(memoryStore(), { openBeta: false });
+    expect(m.tutorialUsed()).toBe(false);
+    expect(m.markTutorial('c-1')).toBe(true);
+    expect(m.markTutorial('c-2')).toBe(false);
+    expect(m.entitlement().tutorialCast).toBe('c-1');
+    expect(m.castsToday()).toBe(0);
+    m.applyServer({ plan: 'yearly', expiresAt: '9999-12-31T00:00:00.000Z', credits: 0, unlocked: [], permanent: true });
+    expect(m.isMember()).toBe(true);
+    expect(m.dailyLimit()).toBe(5);
+    expect(m.entitlement().permanent).toBe(true);
+    m.applyServer({ plan: 'free', expiresAt: null, credits: 0, unlocked: [] });
+    expect(m.entitlement().permanent).toBe(false);
+    expect(m.isMember()).toBe(false);
   });
 });

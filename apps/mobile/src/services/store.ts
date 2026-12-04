@@ -11,6 +11,7 @@
 import { Purchases, type CustomerInfo } from '@revenuecat/purchases-capacitor';
 import { CLOUD, supabase } from './cloud';
 import { ensureGuestAccount } from './accounts';
+import { withComp } from './staff';
 import { isYearly, MEMBER_ENTITLEMENT, PRODUCTS, type PlanId, type ProductId, type PurchaseProvider, type ServerState } from '../domain/membership';
 
 let configured: Promise<string> | null = null;
@@ -48,7 +49,13 @@ async function credits(): Promise<{ credits: number; unlocked: string[] }> {
 async function state(info?: CustomerInfo): Promise<ServerState> {
   await ready();
   const ci = info ?? (await Purchases.getCustomerInfo()).customerInfo;
-  return { ...subscriptionOf(ci), ...(await credits()) };
+  return withComp({ ...subscriptionOf(ci), ...(await credits()) });
+}
+
+/** An introductory period in days (App Store units: DAY, WEEK, MONTH, YEAR). */
+export function trialDays(unit: string, n: number): number {
+  const per: Record<string, number> = { DAY: 1, WEEK: 7, MONTH: 30, YEAR: 365 };
+  return (per[String(unit).toUpperCase()] ?? 0) * n;
 }
 
 const cancelled = (e: unknown) => {
@@ -87,15 +94,26 @@ export const appStore: PurchaseProvider = {
       return {};
     }
   },
-  async introEligible() {
+  async freeTrials() {
     try {
       await ready();
-      const ids: ProductId[] = ['wengua.member.monthly'];
-      const res = await Purchases.checkTrialOrIntroductoryPriceEligibility({ productIdentifiers: ids });
-      // 2 = INTRO_ELIGIBILITY_STATUS_ELIGIBLE. Unknown or ineligible: no offer is shown (RevenueCat's advice).
-      return ids.filter((id) => res[id]?.status === 2);
+      const ids: ProductId[] = ['wengua.member.yearly', 'wengua.member.monthly'];
+      const [res, { products }] = await Promise.all([
+        Purchases.checkTrialOrIntroductoryPriceEligibility({ productIdentifiers: ids }),
+        Purchases.getProducts({ productIdentifiers: ids }),
+      ]);
+      const out: Partial<Record<ProductId, number>> = {};
+      for (const id of ids) {
+        // 2 = INTRO_ELIGIBILITY_STATUS_ELIGIBLE. Unknown or ineligible: no trial is shown (RevenueCat's advice).
+        // Only a free introductory period is a trial (a paid first period is not spoken of as one).
+        const intro = products.find((p) => p.identifier === id)?.introPrice;
+        if (res[id]?.status !== 2 || !intro || intro.price !== 0) continue;
+        const days = trialDays(intro.periodUnit, intro.periodNumberOfUnits * Math.max(1, intro.cycles));
+        if (days) out[id] = days;
+      }
+      return out;
     } catch {
-      return [];
+      return {};
     }
   },
   async sync() {

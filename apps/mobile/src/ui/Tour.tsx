@@ -75,6 +75,8 @@ export const tour = {
   blocked: () => {
     if (!state.done && TOUR[state.step]?.id === 'cast') tour.end();
   },
+  /** Whether the next cast is the walk-through's own (2026-12-04: it does not use the day's free cast). */
+  atCast: () => !state.done && TOUR[state.step]?.id === 'cast',
   /** 重看新手引导 */
   reset: () => save({ step: 0, done: false }),
   active: () => !state.done,

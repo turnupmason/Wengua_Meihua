@@ -94,6 +94,29 @@ describe('/api/reading answers', () => {
     expect(seen[0]?.ready ?? false).toBe(false);
   });
 
+  it('passes the 新手引导 mark on to the account check, and to Supabase only when it is set', async () => {
+    const marks: (boolean | undefined)[] = [];
+    const deps = { readJSON: readFromDisk, access: async (_c: string, _r: CastRequest, _d: string, _ready: boolean, tutorial?: boolean) => (marks.push(tutorial), { access: 'brief' }) as Access };
+    await answerReading({ ...BODY, tutorial: true }, deps);
+    await answerReading(BODY, deps);
+    await answerReading({ ...BODY, tutorial: 'yes' }, deps);
+    expect(marks).toEqual([true, false, false]);
+    const { supabaseAccess } = await import('../server/reading');
+    const sent: Record<string, unknown>[] = [];
+    // A Supabase without the new parameter yet (404) is asked again as an ordinary cast.
+    const fetcher = (async (_u: string, init: RequestInit) => {
+      const body = JSON.parse(String(init.body));
+      sent.push(body);
+      return 'p_tutorial' in body ? new Response('{}', { status: 404 }) : new Response(JSON.stringify({ access: 'brief' }));
+    }) as unknown as typeof fetch;
+    const ask = supabaseAccess('https://x.supabase.co', 'k', 'Bearer t', fetcher);
+    expect(await ask('c', BODY as never, '2026-11-11', true, true)).toEqual({ access: 'brief' });
+    expect(sent.map((b) => 'p_tutorial' in b)).toEqual([true, false]);
+    sent.length = 0;
+    await ask('c', BODY as never, '2026-11-11', true, false);
+    expect(sent.map((b) => 'p_tutorial' in b)).toEqual([false]);
+  });
+
   it('refuses over the daily limit, too many lookups, and a cast id used for another chart', async () => {
     expect((await answerReading(BODY, fixed({ access: 'limit', limit: 1 }).deps)).body).toEqual({ access: 'limit', limit: 1 });
     expect((await answerReading(BODY, fixed({ access: 'busy' }).deps)).status).toBe(429);

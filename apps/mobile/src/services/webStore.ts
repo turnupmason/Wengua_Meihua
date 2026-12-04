@@ -13,6 +13,7 @@
  */
 import { ErrorCode, Purchases, type CustomerInfo, type Package } from '@revenuecat/purchases-js';
 import { CLOUD, supabase } from './cloud';
+import { withComp } from './staff';
 import { isYearly, MEMBER_ENTITLEMENT, PRODUCTS, type PlanId, type ProductId, type PurchaseProvider, type ServerState } from '../domain/membership';
 
 let rc: Purchases | null = null;
@@ -46,7 +47,15 @@ async function state(): Promise<ServerState> {
   const sb = await supabase();
   const { data, error } = await sb.functions.invoke('claim-purchases', { body: {} });
   if (error) throw error;
-  return { plan: data?.plan ?? 'free', expiresAt: data?.expiresAt ?? null, credits: Number(data?.credits ?? 0), unlocked: Array.isArray(data?.unlocked) ? data.unlocked : [] };
+  return withComp({ plan: data?.plan ?? 'free', expiresAt: data?.expiresAt ?? null, credits: Number(data?.credits ?? 0), unlocked: Array.isArray(data?.unlocked) ? data.unlocked : [] });
+}
+
+/** An ISO 8601 period (P3D, P1W, P1M) in days; 0 when it cannot be read. */
+export function isoDays(period: string | null | undefined): number {
+  const m = /^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?$/.exec(period ?? '');
+  if (!m) return 0;
+  const [y, mo, w, d] = m.slice(1).map((x) => Number(x ?? 0));
+  return y * 365 + mo * 30 + w * 7 + d;
 }
 
 /** A package's product (Stripe apps and Web Billing name the field differently across SDK versions). */
@@ -95,6 +104,22 @@ export const webStore: PurchaseProvider = {
       const { purchases } = await ready();
       const all = await packages(purchases);
       return Object.fromEntries((Object.keys(PRODUCTS) as ProductId[]).flatMap((id) => (all.get(id) ? [[id, productOf(all.get(id)!).price.formattedPrice]] : []))) as Partial<Record<ProductId, string>>;
+    } catch {
+      return {};
+    }
+  },
+  /** The free trial a Web Billing / Stripe subscription carries (RevenueCat → Products), in days. */
+  async freeTrials() {
+    try {
+      const { purchases } = await ready();
+      const all = await packages(purchases);
+      const out: Partial<Record<ProductId, number>> = {};
+      for (const id of ['wengua.member.yearly', 'wengua.member.monthly'] as ProductId[]) {
+        const phase = all.get(id) ? productOf(all.get(id)!).freeTrialPhase : null;
+        const days = phase ? isoDays(phase.periodDuration) : 0;
+        if (days) out[id] = days;
+      }
+      return out;
     } catch {
       return {};
     }

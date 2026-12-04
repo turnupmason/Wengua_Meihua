@@ -39,6 +39,8 @@ export interface MeData {
   onStudy?: () => void;
   /** 了解问卦：登录前那几页介绍（ui/FirstRun）。 */
   onIntro?: () => void;
+  /** After 内部会员 changed: the server's membership is read again. */
+  onMembershipChanged?: () => void;
   /** 官网首页或关于我们，在 App 里打开（ui/WebWelcome）。 */
   onSite?: (page: 'welcome' | 'about') => void;
   onSignIn: () => void;

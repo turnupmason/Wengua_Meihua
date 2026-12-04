@@ -197,16 +197,19 @@ export function answerMember(body: unknown): Answer {
 const memberCache = new Map<string, { at: number; member: boolean }>();
 
 /**
- * 与断语同一口径（supabase/migrations 的 reading_access）：memberships 里未过期，或注册不满三天的正式（非游客）账号。
+ * 与断语同一口径（supabase/migrations 的 reading_access）：memberships 里未过期、内部会员（comp_members），或注册不满三天的正式（非游客）账号。
  * 用调用者自己的令牌去查（memberships 只许读自己的那一行），不需要服务端密钥。
  */
 export async function isMember(supabaseUrl: string, anonKey: string, authorization: string, fetcher: typeof fetch = fetch): Promise<boolean> {
   const headers = { apikey: anonKey, Authorization: authorization };
-  const [m, u] = await Promise.all([
+  const [m, u, c] = await Promise.all([
     fetcher(`${supabaseUrl}/rest/v1/memberships?select=expires_at`, { headers }),
     fetcher(`${supabaseUrl}/auth/v1/user`, { headers }),
+    // 内部会员 (permanent, 2026-12-04). Before its table exists the answer is an error: not counted.
+    fetcher(`${supabaseUrl}/rest/v1/comp_members?select=user_id`, { headers }).catch(() => null),
   ]);
   if (!m.ok || !u.ok) throw new Error('membership');
+  if (c?.ok && ((await c.json().catch(() => [])) as unknown[]).length > 0) return true;
   const rows = (await m.json()) as { expires_at: string | null }[];
   if (rows.some((r) => r.expires_at && Date.parse(r.expires_at) > Date.now())) return true;
   const user = (await u.json()) as { created_at?: string; is_anonymous?: boolean };

@@ -10,6 +10,7 @@
  * leaves the server.
  */
 import { createLibrary, createProductRepository, resolveMonthSlot } from '@knowledge';
+import { publicCalculation } from '../src/domain/publicText';
 
 export type ReadJSON = (path: string) => Promise<unknown>;
 
@@ -34,7 +35,11 @@ export interface CastRequest {
 
 export interface ReadingDeps {
   readJSON: ReadJSON;
-  access(castId: string, request: CastRequest, localDay: string, ready: boolean): Promise<Access>;
+  /**
+   * `tutorial`: the cast made in the 新手引导 (2026-12-04 用户：新手教学起的卦不占免费第一次). The server
+   * lets one such cast per account pass outside the day's count and the first-reading gift.
+   */
+  access(castId: string, request: CastRequest, localDay: string, ready: boolean, tutorial?: boolean): Promise<Access>;
 }
 
 /** The answer sent back: an HTTP status and a JSON body. */
@@ -69,7 +74,7 @@ function productFor(readJSON: ReadJSON): Promise<Product> {
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /** Checks the body and turns it into the product lookup and the request kept for the cast. */
-export function parseBody(body: unknown): { castId: string; localDay: string; options: Record<string, unknown>; request: CastRequest } | null {
+export function parseBody(body: unknown): { castId: string; localDay: string; tutorial: boolean; options: Record<string, unknown>; request: CastRequest } | null {
   if (!isObject(body) || !isObject(body.options)) return null;
   const { castId, localDay } = body;
   const o = body.options;
@@ -104,7 +109,7 @@ export function parseBody(body: unknown): { castId: string; localDay: string; op
     timingContext: { castingMethod: method, periodMethod: 'element-qi' },
   };
   const request: CastRequest = { q: o.questionId, ctx, hex: o.primaryId as number, line: o.movingLine as number, month: o.monthBranch, date: o.castingDate, method };
-  return { castId, localDay, options, request };
+  return { castId, localDay, tutorial: body.tutorial === true, options, request };
 }
 
 type Content = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -136,7 +141,8 @@ const fullOf = (c: Content) => ({
         windows: (c.timingSection.windows ?? []).map((w: Content) => ({ event: w.event, valence: w.valence, text: w.text, displayedDates: [...(w.displayedDates ?? [])] })),
       }
     : null,
-  calculationExplanation: { paragraphs: [...(c.calculationExplanation?.paragraphs ?? [])] },
+  // Our rule profile, draft versions and source files stay here (src/domain/publicText).
+  calculationExplanation: { paragraphs: publicCalculation(c.calculationExplanation?.paragraphs ?? []) },
 });
 
 /** Answers one lookup: { access, reason?, content } or an error. */
@@ -151,7 +157,7 @@ export async function answerReading(body: unknown, deps: ReadingDeps): Promise<A
     return { status: 400, body: { error: 'bad-request' } };
   }
   const ready = content.predictionAllowed === true;
-  const acc = await deps.access(parsed.castId, parsed.request, parsed.localDay, ready);
+  const acc = await deps.access(parsed.castId, parsed.request, parsed.localDay, ready, parsed.tutorial);
   switch (acc.access) {
     case 'busy':
       return { status: 429, body: { error: 'busy' } };
@@ -170,12 +176,16 @@ export async function answerReading(body: unknown, deps: ReadingDeps): Promise<A
 
 /** reading_access() in Supabase, asked as the caller (their own token). */
 export function supabaseAccess(url: string, anonKey: string, authorization: string, fetcher: typeof fetch = fetch): ReadingDeps['access'] {
-  return async (castId, request, localDay, ready) => {
-    const res = await fetcher(`${url}/rest/v1/rpc/reading_access`, {
-      method: 'POST',
-      headers: { apikey: anonKey, Authorization: authorization, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_cast_id: castId, p_request: request, p_local_day: localDay, p_ready: ready }),
-    });
+  return async (castId, request, localDay, ready, tutorial) => {
+    const ask = (withTutorial: boolean) =>
+      fetcher(`${url}/rest/v1/rpc/reading_access`, {
+        method: 'POST',
+        headers: { apikey: anonKey, Authorization: authorization, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_cast_id: castId, p_request: request, p_local_day: localDay, p_ready: ready, ...(withTutorial ? { p_tutorial: true } : {}) }),
+      });
+    let res = await ask(!!tutorial);
+    // Before 20261204100000_tutorial_cast.sql is in, the function has no p_tutorial: ask as an ordinary cast.
+    if (tutorial && res.status === 404) res = await ask(false);
     if (res.status === 401 || res.status === 403) throw new AccessError(401);
     if (!res.ok) throw new AccessError(502);
     return (await res.json()) as Access;
