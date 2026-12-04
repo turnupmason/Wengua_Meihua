@@ -142,7 +142,8 @@ const fullOf = (c: Content) => ({
     ? {
         referenceNote: c.timingSection.referenceNote,
         ...(c.timingSection.phaseNotes ? { phaseNotes: [...c.timingSection.phaseNotes] } : {}),
-        windows: (c.timingSection.windows ?? []).map((w: Content) => ({ event: w.event, valence: w.valence, text: w.text, displayedDates: [...(w.displayedDates ?? [])] })),
+        // role: which of 本用、互、变用 the window is read from (the 简断's 留意 line takes the first, src/domain/judgment.ts).
+        windows: (c.timingSection.windows ?? []).map((w: Content) => ({ event: w.event, valence: w.valence, text: w.text, displayedDates: [...(w.displayedDates ?? [])], ...(w.calculationBasis?.role ? { role: w.calculationBasis.role } : {}) })),
       }
     : null,
   // Our rule profile, draft versions and source files stay here (src/domain/publicText).
@@ -193,9 +194,11 @@ export async function inEnglish<C extends Content>(c: C, lang: 'zh' | 'en', tran
   const timing = c.timingSection as { referenceNote?: string; phaseNotes?: string[]; windows: { event: string; text: string }[] } | null | undefined;
   const windows = timing?.windows ?? [];
   const phaseNotes = timing?.phaseNotes ?? [];
+  // The 简断 is two lines (结论, 建议) since 2026-12-04: each is translated on its own.
+  const shortLines = String(c.short ?? '').split('\n');
   const pieces = [
     c.title ?? '',
-    c.short ?? '',
+    ...shortLines,
     ...paragraphs,
     timing?.referenceNote ?? '',
     ...phaseNotes,
@@ -207,7 +210,7 @@ export async function inEnglish<C extends Content>(c: C, lang: 'zh' | 'en', tran
     const next = () => en[i++] ?? '';
     const out = {
       title: next(),
-      short: next(),
+      short: shortLines.map(next).join('\n'),
       paragraphs: paragraphs.map(next),
       ...(timing
         ? {

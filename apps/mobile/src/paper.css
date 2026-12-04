@@ -810,3 +810,22 @@ body.paper .cast-fact small.zi-note, .method-time + .zi-note, .zi-note { flex-ba
 .jian-soon { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: #ac5145; color: #fff; font: 500 11.5px/1.6 var(--sans); font-style: normal; letter-spacing: 0.04em; vertical-align: 2px; white-space: nowrap; }
 /* 会员页：先一句免费能得到什么，再列会员权益。 */
 .member-free-note { margin: 2px 0 10px; font: 13.5px/1.7 var(--sans); color: var(--shiqing, #6f6656); }
+
+/* 简断第四版 (2026-12-04)：结论、建议、留意三行，左边小标签，右边正文。Colours only through the page's
+   variables, so the night page (which redefines them) needs nothing of its own. */
+.brief-lines { margin: 12px 0 0; display: grid; gap: 10px; }
+.brief-lines > div { display: grid; grid-template-columns: 3.2em 1fr; column-gap: 10px; align-items: baseline; }
+.brief-lines dt {
+  margin: 0; font: 500 13px/1.6 var(--sans); letter-spacing: 0.12em; color: var(--shiqing);
+  border-right: 1px solid color-mix(in srgb, var(--tong) 45%, transparent); padding-right: 8px; text-align: right;
+}
+.brief-lines dd { margin: 0; font: 17px/1.7 var(--sans); letter-spacing: 0.01em; color: var(--mo-2); }
+html:lang(zh-Hans) .brief-lines dd { font-family: var(--song, var(--sans)); }
+.brief-lines > div:first-child dd { color: var(--mo); font-weight: 600; }
+.brief-lines .is-watch dd b { font-weight: 600; color: var(--mo); margin-right: 2px; }
+.brief-lines .is-watch.is-good dt { color: var(--shiqing); }
+.brief-lines .is-watch.is-bad dt { color: var(--zhu); }
+.brief-lines .is-watch .jian-soon { margin-left: 6px; }
+.brief-lines .is-locked dd { color: var(--shiqing); font-size: 14.5px; }
+.brief-lines dd:lang(en) { font-size: 16px; line-height: 1.6; hyphens: auto; -webkit-hyphens: auto; }
+body.paper.desktop .brief-lines dd { font-size: 20px; }

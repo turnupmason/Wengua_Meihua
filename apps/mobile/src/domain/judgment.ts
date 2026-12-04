@@ -33,6 +33,8 @@ export interface TimingWindow {
   dates: string[];
   /** Machine English of the event and its advice (the text without its opening dates). */
   en?: { event: string; text: string };
+  /** Where in the chart it is read from: use, body_mutual, use_mutual, changed_use. */
+  role?: string;
 }
 
 /**
@@ -312,6 +314,7 @@ export async function judgmentFor(product: Pick<ProductRepository, 'getContent'>
                 valence: w.valence,
                 text: w.text,
                 dates: isoDates(w.displayedDates),
+                ...(typeof (w as { role?: unknown }).role === 'string' ? { role: (w as unknown as { role: string }).role } : {}),
                 ...(en?.windows[i] ? { en: en.windows[i] } : {}),
               })),
             ),
@@ -362,4 +365,37 @@ export function soonOf(dates: readonly string[], today: string): 'today' | 'tomo
   if (ds.includes(today)) return 'today';
   const tomorrow = new Date(Date.parse(`${today}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
   return ds.includes(tomorrow) && ds.every((d) => d > today) ? 'tomorrow' : null;
+}
+
+/** Outcomes read as good (the 留意 line looks for a 吉 window first); the rest look for 凶 first. */
+const GOOD_OUTCOMES = /\/(favourable|switch|stable)$/;
+const ROLE_ORDER = ['use', 'use_mutual', 'body_mutual', 'changed_use'];
+
+/**
+ * The window the 简断's third line names (2026-12-04 用户定：第三行「留意某日前后：事件」由 App 按应期生成):
+ * the one that matches the verdict (吉 for a good one; 凶, then 耗, for one that fails), and among those the first of
+ * 本用、两互、变用 (即成、渐成、稍迟). Null when the reading gives no dated window.
+ */
+export function watchWindow(j: Pick<ProductJudgment, 'decisionId' | 'timing'>): TimingWindow | null {
+  const ws = (j.timing?.windows ?? []).filter((w) => w.dates.length > 0);
+  if (!ws.length) return null;
+  // A 判好 reading names only a 成事 day, a 判不成 one only a 败、耗 day: the line never says the opposite
+  // of the verdict above it (no 吉 day under 过不了). Other verdicts take what there is, 凶 first.
+  const id = j.decisionId ?? '';
+  const order = GOOD_OUTCOMES.test(id) ? ['吉'] : /\/difficult$/.test(id) ? ['凶', '耗'] : ['凶', '耗', '吉'];
+  const rank = (w: TimingWindow) => {
+    const r = w.role ? ROLE_ORDER.indexOf(w.role) : -1;
+    return order.indexOf(w.valence) * 10 + (r < 0 ? 9 : r);
+  };
+  const fit = ws.filter((w) => order.includes(w.valence));
+  return fit.sort((a, b) => rank(a) - rank(b) || (a.dates[0] < b.dates[0] ? -1 : 1))[0] ?? null;
+}
+
+/**
+ * The 简断 as lines: since 2026-12-04 it is 结论 and 建议 (written, one per line), and 留意 (made here
+ * from the 应期). An older 简断 is one paragraph: `lines` has it alone and `labelled` is false.
+ */
+export function briefLines(short: string): { labelled: boolean; lines: string[] } {
+  const lines = short.split('\n').map((l) => l.trim()).filter(Boolean);
+  return { labelled: lines.length === 2, lines };
 }

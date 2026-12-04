@@ -565,6 +565,10 @@ const zh = {
   /** English only: the 应期 note (the written note is Chinese). Empty = show the written one. */
   timingNoteOwn: '按起卦那天推算的参考日子。这件事如果已经在进行（比如面试已经约好），就留意下面这几天。',
   soonToday: '就是今天',
+  briefConclusion: '结论',
+  briefAdvice: '建议',
+  briefWatch: '留意',
+  briefWatchLocked: '哪天要留意，看全文时在应期里写明。',
   soonTomorrow: '就是明天',
   // 断语的英文机器翻译（中文界面不用）。
   mtNote: '',
@@ -1371,6 +1375,10 @@ const en: Strings = {
   jianMovingLabel: 'moving',
   timingNoteOwn: 'Dates reckoned from the day you cast, for reference. If the matter is already under way (an interview booked, say), watch these days.',
   soonToday: 'today',
+  briefConclusion: 'Verdict',
+  briefAdvice: 'What to do',
+  briefWatch: 'Watch',
+  briefWatchLocked: 'Which day to watch is given with the full reading.',
   soonTomorrow: 'tomorrow',
   mtNote: 'Machine-translated from the Chinese reading.',
   mtShowOriginal: 'Show original',

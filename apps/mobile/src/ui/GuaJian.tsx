@@ -28,6 +28,7 @@ import { calculationGroups, chronological, shownWords, soonOf, windowBody, windo
 import { localDay } from '../domain/followup';
 import type { JudgmentView } from './DetailSheet';
 import { labelled } from './judgmentText';
+import { BriefLines } from './BriefLines';
 import { plainFirst } from './plainFirst';
 import { GuaFigure, bodyUseMarks, tiyongLine } from './GuaFigure';
 
@@ -163,7 +164,7 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
               {/* A title longer than a line or so (婚后生活、表白 often run 30–50 characters) steps down a size,
                   so it reads as a heading in two lines rather than three or four. */}
               <h2 className={(words.title || words.short).length > (words.translated ? 60 : 22) ? 'is-long' : undefined}>{words.title || words.short}</h2>
-              {words.title && <p className="jian-brief-text">{words.short}</p>}
+              {words.title && <BriefLines j={j} short={words.short} english={words.translated} t={t} lang={lang} partial={!full} className="jian-brief-text" />}
               {canTranslate && (
                 <p className="jian-mt" lang="en">
                   <span>{original ? t.mtShowingOriginal : t.mtNote}</span>
