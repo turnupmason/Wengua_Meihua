@@ -15,9 +15,9 @@
     "reviewerIsHuman": false,
     "wholeArticlesRead": 72,
     "editor": "/root/guan_second",
-    "sourceSha256": "e9963d218f5fa17d05fb7131561c8e18d98a4ef9cc5d9a7b660e8a933c598e5b",
+    "sourceSha256": "757391d7b22734cc2e8ea2c351b86fcb650d4dc8ed91f43e13b57d929ef9b470",
     "receiptPath": "sources/editorial/exam/second-reviews-monthly/hex-039.json",
-    "scope": "上六新增十二篇独立核读。原60篇与对应逐篇指纹核对一致。"
+    "scope": "已刊各篇的逐篇指纹有效，本次修订由独立读者另行回读。"
   },
   "sourceEvidence": [
     {
@@ -279,6 +279,17 @@
         "39/6/丑"
       ],
       "finding": "两坎生巽与两坎克离、末巽生离分别取一层作用。保留中生及终克，剔除连层增减与编设的考情。"
+    },
+    {
+      "id": "hex-039-calendar-reader-feedback-757391d7b2",
+      "status": "corrected-editorial-language",
+      "keys": [
+        "39/3/戌",
+        "39/4/未",
+        "39/5/戌",
+        "39/6/戌"
+      ],
+      "finding": "逐篇改以成败关节起笔，将干支及日期依据移至应期或出处；分清合格消息和过程变化，原判与取期结构不变。"
     }
   ],
   "lineReviews": [
@@ -453,8 +464,8 @@
       "scope": "逐月撰写、全文读回，退修后核对实际终刊"
     }
   ],
-  "reviewedAt": "2026-12-03T13:50:12.718Z",
-  "sourceSha256": "e9963d218f5fa17d05fb7131561c8e18d98a4ef9cc5d9a7b660e8a933c598e5b",
+  "reviewedAt": "2026-12-04T01:28:28.282Z",
+  "sourceSha256": "757391d7b22734cc2e8ea2c351b86fcb650d4dc8ed91f43e13b57d929ef9b470",
   "articleReviews": [
     {
       "key": "39/1/寅",
@@ -829,5 +840,39 @@
     "scenarioScanArticles": 72,
     "scenarioScanFlags": 0
   },
-  "realWorldPredictionAccuracy": "not-validated"
+  "realWorldPredictionAccuracy": "not-validated",
+  "revisionReadbackHistory": [],
+  "revisionReadback": {
+    "scope": "回修以干支起笔或夹带日期的考试稿，题名、简断与正文说清考得如何；应期单列日期所指。",
+    "wholeArticlesRead": 4,
+    "sourceSha256": "757391d7b22734cc2e8ea2c351b86fcb650d4dc8ed91f43e13b57d929ef9b470",
+    "previousSourceSha256": "e9963d218f5fa17d05fb7131561c8e18d98a4ef9cc5d9a7b660e8a933c598e5b",
+    "articleReviews": [
+      {
+        "key": "39/3/戌",
+        "articleSha256": "469fa3b2e717891757558ea491198a9adf6d468ed54821dd70cc852eaa842411",
+        "oldArticleSha256": "c05d341d528138aceb934399353605f2c3017aa54dc9e75c7c5c412147fc728b",
+        "finding": "旺艮与旺坤先后克弱坎，离生两土和互坎薄和各保其位。四土日只参末克。"
+      },
+      {
+        "key": "39/4/未",
+        "articleSha256": "85e6bc1cc9e74d40a3361168d7f1cd913667d5e5f222c11e4515cabf83c4df9a",
+        "oldArticleSha256": "a177e0b3561e2b06a9e7b57a5316aa919e665813e5625f524cce6156bb360e9d",
+        "finding": "旺艮能制初、中弱坎，休离受克薄生，末有气兑实耗。日期只照收尾。"
+      },
+      {
+        "key": "39/5/戌",
+        "articleSha256": "12759cf445da2062f92512a3782647732a5c2f96f2abf8d46efc0ff0382b9d31",
+        "oldArticleSha256": "9c8ff7e5a1dd2458258d377bb91e9947c5c3a05fdc443bfe41a4fd7b15d6139f",
+        "finding": "初中旺土克弱水，离受两坎制后仍薄生，末双旺土相和。火日参结果消息的来源在中离。"
+      },
+      {
+        "key": "39/6/戌",
+        "articleSha256": "34196a9774e197bfcb1e8367a7e87281303960e34458d33c480cd705f99b3ba6",
+        "oldArticleSha256": "675802e7a0ca81a442b57ec42f98e5ab1ad7e8a4883cf8c59b17b085bb54873c",
+        "finding": "中离有助，旁水克与末巽生并见，巽受两坎生又无金制，收尾仍克。日期只参中离助。"
+      }
+    ],
+    "independentReceiptPath": "sources/editorial/exam/second-reviews-monthly/hex-039.json"
+  }
 }
