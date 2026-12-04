@@ -163,6 +163,18 @@ for (let h = 1; h <= 64; h++) {
   { const m = body.match(/硬撑|放松辨别|全部保证|当成现成|当成已经具备|代替判断|让熟悉代替|代替实际/u); if (m) add(`说教「${m[0]}」`); }
   if (/本义是/.test(body)) add('「本义是」会被当成引朱熹《本义》，改「原意是」');
   { const m = a2.match(/^(通知到了|收到通知|结果落定后|接到通知)/u); if (m && good) add(`建议行以「${m[0]}」开头，简断建议写现在做什么（这一步应期栏已写）`); }
+  // 第九轮（试读员两人第五次读，2026-12-04）：
+  // 有利条件被削弱，不写成你费的力造成的（盘上是另一卦克它，专业说明已讲）；中途两件事分开讲，不在同一句里既费力又平顺。
+  { const m = body.match(/(?:你|多做|多下|费力|功夫|多投入|多花)[^。；]{0,16}(?:压薄|冲淡|分走|分去|削|压掉|压下)/u); if (m) add(`把有利条件被削弱写成了你费力造成的「${m[0]}」`); }
+  { const m = body.match(/除此之外中途平顺|中途本身也?平顺|中途另外也都平顺|中途其余部分|其余部分也平顺/u); if (m) add(`中途既费力又平顺「${m[0]}」：把中途两件事分开讲`); }
+  if (good && !/有利|没有阻碍|无阻碍|没有一道阻碍|一路|顺/.test(c1)) add(`判能过的结论行只说难处，没说为什么能过：${c1}`);
+  if (!good) { const m = (c1 + a.paragraphs[0]).match(/帮助回来|回来的帮助|没有帮助回/u); if (m) add(`「${m[0]}」没有所指，写结果那一段没有对你有利的条件`); }
+  if (!good) { const m = JSON.stringify(a.timing).match(/签名|签字|背景调查|入职|录用|薪资|offer/u); if (m) add(`判不过的应期事件像录用信号「${m[0]}」`); }
+  { const m = body.match(/得不到补充|缺补充|仍缺补充|结局有补充|能得到补充|补得实在|补回付出/u); if (m) add(`「补充」用在有利条件上，和你补材料混了「${m[0]}」，有利条件写「补回来」或直说`); }
+  { const m = (a.short + body).match(/那一位|下面的贤者|那位贤者|居中为主的|刚强居中的/u); if (m) add(`古注里的人没交代是谁「${m[0]}」，改白话或删去`); }
+  { const m = (Array.isArray(a.timing) ? a.timing : []).map(s => s[3]).join('').match(/支持|帮助/u); if (m) add(`应期做法里「${m[0]}」没有所指`); }
+  if (/相先/.test(body) && /抢着|争先/.test(body)) add('程颐「不唯志在相先」：相先是互相推举，不唯是不只是，不能解成抢着往前');
+  if (/窘迫/.test(body)) add('「吝」是羞吝、难堪，不写窘迫');
   const lead = a.paragraphs[0].split(/(?<=[。！？])/u).slice(0, 2).join('').replace(/「[^」]*」/gu, '');
   for (const [name, re] of TERMS) { const m = lead.match(re); if (m) { add(`详断第一段前两句有术语（${name}）「${m[0]}」，白话起头、术语后移`); break; } }
  }
@@ -192,7 +204,17 @@ for (let h = 1; h <= 64; h++) {
   [arts, /已落实的和待争取|设想不说成亲历|设想和亲历/u, 4, '「设想不说成亲历、已落实和待争取分开」一类', a => a.paragraphs.join('')],
   [arts, /分开写|分开讲|两栏|分成两|你做的和别人做的/u, 6, '「你做的和别人做的分开写」一类', a => a.short + a.paragraphs.join('')],
   [arts, /补交|补一段|补一份|补材料|补充材料|补些材料|补.{0,4}说明/u, 12, '耗力事件「对方请你补材料」一类', a => (Array.isArray(a.timing) ? a.timing : []).filter(s => s[0] === 'drain').map(s => s[2]).join('')],
-  [arts, /当成/u, 6, '「当成」', a => a.paragraphs.join('')]]) {
+  [arts, /当成/u, 6, '「当成」', a => a.paragraphs.join('')],
+  // 第九轮：按意思再放宽一层。
+  [fail, /记下|记一笔|留着|下次照|照此讲/u, 6, '事败那天「记下、留着、照此讲」一类', a => (Array.isArray(a.timing) ? a.timing : []).filter(s => s[0] === 'control').map(s => s[3]).join('')],
+  [arts, /设想|亲历/u, 4, '「设想、亲历」一类', a => a.paragraphs.join('')],
+  [arts, /分开|两栏|归给别人/u, 6, '「分开讲、两栏」一类', a => a.short + a.paragraphs.join('')],
+  [arts, /备齐/u, 6, '「备齐」', a => a.short + a.paragraphs.join('')],
+  [arts, /你这边能做的/u, 3, '「你这边能做的」', a => a.paragraphs.join('')],
+  [arts, /守中道的意思|照这一爻/u, 3, '「照这一爻守中道的意思」', a => a.paragraphs.join('')],
+  [arts, /答应的事|答应/u, 3, '「答应的事」', a => a.paragraphs.join('')],
+  [arts, /通知|通过以后|也照这个/u, 4, '正文末句「接到通知后、通过以后也照这个」一类', lastSent],
+  [arts, /变动/u, 8, '「变动」', a => a.paragraphs.join('')]]) {
   const c = arr.filter(a => re.test(f(a))).length; if (c > max) out.push(`hex ${h}\t套话「${name}」见于 ${c} 篇（每卦至多 ${max}）`);
  }
  const g3 = s => { const t = String(s).replace(/[^\p{Script=Han}]/gu, ''), x = new Set(); for (let i = 0; i + 3 <= t.length; i++) x.add(t.slice(i, i + 3)); return x; };

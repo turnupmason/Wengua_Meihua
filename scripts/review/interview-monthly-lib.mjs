@@ -135,11 +135,13 @@ function judgmentQuotes(judgment){
  MH??=readFileSync('sources/revised/meihua-volumes-1-3.txt','utf8').split('\n');
  const out=[];
  for(const m of String(judgment).matchAll(/「([^」]{5,})」/gu)){
-  const q=m[1],i=MH.findIndex(l=>l.includes(q));if(i<0)continue;
+  // 专业说明引文的标点可能与底本不同（如底本「无克体之卦。则吉事……」），逗号换句号再找；列出时照底本。
+  let q=m[1],i=MH.findIndex(l=>l.includes(q));if(i<0){const alt=q.replace(/，/g,'。');i=MH.findIndex(l=>l.includes(alt));if(i<0)continue;q=alt;}
   let h=i;while(h>0&&!/^【[^】]+】$/.test(MH[h].trim()))h--;
   const title=MH[h].trim().replace(/[【】]/g,''),line=MH[i],at=line.indexOf(q);
   let st=line.lastIndexOf('。',at-1)+1;
   if(/^[则便盖]/.test(q)&&st>0)st=line.lastIndexOf('。',st-2)+1;
+  // 列整句（懂行的人会追问后半句）；判不好不给日子的篇，应期栏已写明原书不给出结果的日子。
   const en=line.indexOf('。',at+q.length);
   out.push({title,core:q,quote:line.slice(st,en<0?line.length:en+1)});
  }
