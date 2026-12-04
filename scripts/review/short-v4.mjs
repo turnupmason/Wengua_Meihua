@@ -20,6 +20,9 @@ export const TERMS = [
 const HEDGE = /有望|偏难|多半|大概率|成败两可|或许|未必|恐怕|把握不大|把握较大|胜算|可能性|说不准|难说|看运气|有条件/u;
 const TIMING = /应期|吉应|凶应|窗口|候选日期|起卦|换算|计算说明|计算依据|卦气|旬空|半空|干支/u;
 const han = s => (String(s).match(/\p{Script=Han}/gu) || []).length;
+import {pathToFileURL} from 'node:url';
+const isMain = import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain) {
 let verdict = null;
 try { const lib = await import('./monthly-lib.mjs'); verdict = lib.ITEMS?.[item]?.verdict ?? null; } catch {}
 const out = []; let n = 0;
@@ -43,3 +46,4 @@ for (let h = 1; h <= 64; h++) {
 if (list) for (const x of out) console.log(x);
 console.log(JSON.stringify({item, articles: n, problems: out.length}));
 if (out.length) process.exitCode = 1;
+}

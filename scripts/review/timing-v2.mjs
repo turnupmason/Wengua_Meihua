@@ -1,0 +1,64 @@
+// 应期第二版检查（用户 2026-12-04 定，测试者反馈「应期写不出哪天发生什么、你那天做什么」）。
+// 取期只用原书有明文的取法（用户 2026-12-04：「严格遵守古籍，不要自己无中生有，任何结论必须有证据」），出处为
+// sources/revised/meihua-volumes-1-3.txt：
+//  吉期（成事之期）：
+//   - 生体之卦卦气日：《占卦诀》792 行「便看生体之卦，于八卦时序类决其日时」，793 行「事应于生体卦气之日」，
+//     《克应》823 行「生体及比和之年月为吉期」，《求名占》553 行「欲知名成之日，生体之卦气详之」，《求财占》556 行。
+//     原文未限旺衰，生体之卦本月无气也取（用户定）。
+//   - 无生体而有比和：取比和之卦（823 行）。
+//   - 无生体无比和：只有两种有明文——求财体克用取被克之卦（557 行「卦中有体克用之卦……此卦气即见财之日」），
+//     求名无克体之卦取体卦（553 行「若无克体之卦，则名易就，止看卦体时序之类，以定日期」）。其余原书不给成事之日，不许写吉期。
+//  凶期：
+//   - 克体之卦卦气日：793 行「有克体之卦，则事败于克体卦气之日」，823 行「克体之年月为不吉之期」。
+//   - 无克体之卦：只有求财体生用取破财之日（557 行）；其余不写失败之日（体生用只可按 968 行《日应》「亦不宜体卦生之」写耗力之日）。
+//  行人类（宠物找回、失联寻人）：823 行「以生体之日为归期，无生体比和之日，则归必迟」——无生体比和不给吉期。
+// 以下两项是展示约定，不是原书结论：简断第三行在几处生体中按本用、两互、变用的顺序取第一处（对应 792 行即成、渐成、稍迟）；
+// 宠物「约 N 天」只是起卦日到参考日期的天数。
+// 每条应期：事件写那天看得见的实事，≤25 汉字、不含术语（第三行要显示）；做法写那天做什么，不以「若、如、要是、近期」起句；依据不写原书行号。
+// 用法：node scripts/review/timing-v2.mjs <问项> [--hex 1,2] [--list]
+import {readFileSync, existsSync} from 'node:fs';
+import {independentFacts} from './monthly-lib.mjs';
+import {TERMS} from './short-v4.mjs';
+const [item, ...rest] = process.argv.slice(2);
+const hi = rest.indexOf('--hex'), only = hi >= 0 ? new Set(rest[hi + 1].split(',').map(Number)) : null;
+const GOOD = {'interview-pass': ['favourable'], 'job-change': ['switch', 'prepare'], 'promotion-pay': ['favourable'], 'workplace-stability': ['stable'],
+ 'relationship-establishment': ['favourable'], 'relationship-reconciliation': ['favourable'], 'new-relationship-opportunity': ['favourable'],
+ 'lost-pet-recovery': ['favourable'], 'missing-contact': ['favourable'], 'wealth-fortune': ['favourable']};
+const FAME = new Set(['interview-pass', 'promotion-pay']);
+const ORDER = ['use', 'use_mutual', 'body_mutual', 'changed_use'];
+const GOODK = /^(name-support|support|equal|name-body|name-overcome)$/;
+const han = s => (String(s).match(/\p{Script=Han}/gu) || []).length;
+const out = []; let n = 0;
+for (let h = 1; h <= 64; h++) {
+ if (only && !only.has(h)) continue;
+ const p = `sources/editorial/${item}/monthly/hex-${String(h).padStart(3, '0')}.json`; if (!existsSync(p)) continue;
+ for (const a of JSON.parse(readFileSync(p, 'utf8')).articles) {
+  n++; const k = `${h}/${a.movingLine}/${a.monthBranch}`, add = w => out.push(`${k}\t${w}`);
+  const t = Array.isArray(a.timing) ? a.timing : [];
+  const rel = Object.fromEntries(independentFacts(h, a.movingLine, a.monthBranch).relations.map(r => [r.role, r.type]));
+  const of = type => ORDER.filter(r => rel[r] === type);
+  const gen = of('use_generates_body'), eq = of('equal'), over = of('body_controls_use'), ctl = of('use_controls_body'), leak = of('body_generates_use');
+  if ((GOOD[item] || []).includes(a.outcome)) {
+   let need = null;
+   if (gen.length) need = {roles: gen, kinds: /^(name-support|support)$/, why: '生体之卦'};
+   else if (eq.length) need = {roles: [...eq, 'body'], kinds: /^(equal|name-body)$/, why: '比和之卦'};
+   else if (item === 'wealth-fortune' && over.length) need = {roles: over, kinds: /^name-overcome$/, why: '体克用之卦（求财 557 行）'};
+   else if (FAME.has(item) && !ctl.length) need = {roles: ['body'], kinds: /^name-body$/, why: '体卦（求名 553 行，无克体之卦）'};
+   if (need && !t.some(s => need.kinds.test(s[0]) && need.roles.includes(s[1]))) add(`判好但没有成事吉期（应取${need.why}：${need.roles.join('、')}）`);
+   if (!need && t.some(s => GOODK.test(s[0]))) add('判好、原书此盘不给成事之日，却写了吉期');
+  } else {
+   if (ctl.length && !t.some(s => s[0] === 'control' && ctl.includes(s[1]))) add(`判不好但没有克体之卦的凶期（${ctl.join('、')}）`);
+   if (!ctl.length && item === 'wealth-fortune' && leak.length && !t.some(s => s[0] === 'drain' && leak.includes(s[1]))) add(`求财判不好但没有破财之日（${leak.join('、')}）`);
+  }
+  for (const s of t) {
+   const [, , event, hint, basis] = s;
+   if (han(event) > 25) add(`事件 ${han(event)} 字（≤25）：${event}`);
+   for (const [name, re] of TERMS) { const m = String(event).match(re); if (m) add(`事件有术语（${name}）：${m[0]}｜${event}`); }
+   if (!hint || /^(若|如|要是|近期)/.test(hint)) add(`做法缺或以若、如、要是、近期起句：${hint}`);
+   if (/\d{3}\s*行|\d{3}–\d{3}/.test(basis || '')) add(`依据写了原书行号：${basis}`);
+  }
+ }
+}
+if (rest.includes('--list')) for (const x of out) console.log(x);
+console.log(JSON.stringify({item, articles: n, problems: out.length}));
+if (out.length) process.exitCode = 1;
