@@ -39,7 +39,7 @@ let offeringYearly: Set<string> | null = null;
 async function yearlyIds(userId: string): Promise<Set<string>> {
   if (offeringYearly) return offeringYearly;
   let found = false;
-  const out = new Set<string>([YEARLY]);
+  const out = new Set<string>([YEARLY, 'price_1UifSHCSRpJPE1R1pwW6zBYD' /* 年度会员 US$69.99 (Stripe) */]);
   for (const id of (Deno.env.get('STRIPE_YEARLY') ?? '').split(',')) if (/^(price|prod)_\w+$/.test(id.trim())) out.add(id.trim());
   for (const platform of ['stripe', 'rc_billing']) {
     try {
