@@ -33,8 +33,10 @@ export interface TimingWindow {
   dates: string[];
   /** Machine English of the event and its advice (the text without its opening dates). */
   en?: { event: string; text: string };
-  /** Where in the chart it is read from: use, body_mutual, use_mutual, changed_use. */
+  /** Where in the chart it is read from: use, body_mutual, use_mutual, changed_use, body. */
   role?: string;
+  /** What it is: name-body / name-support / name-overcome (成事之日), support, equal, control (事败), drain (耗). */
+  kind?: string;
 }
 
 /**
@@ -308,16 +310,17 @@ export async function judgmentFor(product: Pick<ProductRepository, 'getContent'>
         ? {
             referenceNote: timing.referenceNote,
             ...(timing.phaseNotes ? { phaseNotes: [...timing.phaseNotes] } : {}),
-            windows: chronological(
+            windows: byEndPoint(decision?.id ?? null, chronological(
               timing.windows.map((w, i) => ({
                 event: w.event,
                 valence: w.valence,
                 text: w.text,
                 dates: isoDates(w.displayedDates),
                 ...(typeof (w as { role?: unknown }).role === 'string' ? { role: (w as unknown as { role: string }).role } : {}),
+                ...(typeof (w as { kind?: unknown }).kind === 'string' ? { kind: (w as unknown as { kind: string }).kind } : {}),
                 ...(en?.windows[i] ? { en: en.windows[i] } : {}),
               })),
-            ),
+            )),
           }
         : null,
       calculation: publicCalculation(content.calculationExplanation?.paragraphs ?? []),
@@ -367,28 +370,57 @@ export function soonOf(dates: readonly string[], today: string): 'today' | 'tomo
   return ds.includes(tomorrow) && ds.every((d) => d > today) ? 'tomorrow' : null;
 }
 
-/** Outcomes read as good (the 留意 line looks for a 吉 window first); the rest look for 凶 first. */
+/** Outcomes read as good (the 留意 line looks for a 成事 day); the rest look for a 败、耗 day first. */
 const GOOD_OUTCOMES = /\/(favourable|switch|stable)$/;
-const ROLE_ORDER = ['use', 'use_mutual', 'body_mutual', 'changed_use'];
+const FAILS = /\/difficult$/;
+/** 吉期卦位：本用、两互、变用（即成、渐成、稍迟），体卦最后；凶、耗：变用、本用、两互. */
+const GOOD_ROLES = ['use', 'use_mutual', 'body_mutual', 'changed_use', 'body'];
+const BAD_ROLES = ['changed_use', 'use', 'use_mutual', 'body_mutual'];
+const NAMED = /^name-(support|body|overcome)$/;
+
+function firstBy(ws: readonly TimingWindow[], ok: (w: TimingWindow) => boolean, roles: readonly string[]): TimingWindow | null {
+  const rank = (w: TimingWindow) => {
+    const r = w.role ? roles.indexOf(w.role) : -1;
+    return r < 0 ? 99 : r;
+  };
+  return [...ws].filter(ok).sort((a, b) => rank(a) - rank(b) || (a.dates[0] < b.dates[0] ? -1 : 1))[0] ?? null;
+}
 
 /**
- * The window the 简断's third line names (2026-12-04 用户定：第三行「留意某日前后：事件」由 App 按应期生成):
- * the one that matches the verdict (吉 for a good one; 凶, then 耗, for one that fails), and among those the first of
- * 本用、两互、变用 (即成、渐成、稍迟). Null when the reading gives no dated window.
+ * The window the 简断's third line names (2026-12-04 用户定：第三行「留意某日前后：事件」由 App 按应期生成;
+ * the same rule as the reading pages' shortLine3, scripts/review/interview-monthly-lib.mjs):
+ *  - 判好: a 名成 day first (原书所说成事之日), else a 得助、比和 day, in the order 本用、两互、变用、体卦;
+ *  - 判不好: the 事败 day of a 克体之卦 first (793), else a 耗力 day (968), in the order 变用、本用、两互.
+ * Never the opposite of the verdict above it (no 吉 day under 过不了). Null when the 原书 gives no day.
+ * Readings without kinds (other items) go by 吉/凶/耗 alone.
  */
 export function watchWindow(j: Pick<ProductJudgment, 'decisionId' | 'timing'>): TimingWindow | null {
   const ws = (j.timing?.windows ?? []).filter((w) => w.dates.length > 0);
   if (!ws.length) return null;
-  // A 判好 reading names only a 成事 day, a 判不成 one only a 败、耗 day: the line never says the opposite
-  // of the verdict above it (no 吉 day under 过不了). Other verdicts take what there is, 凶 first.
   const id = j.decisionId ?? '';
-  const order = GOOD_OUTCOMES.test(id) ? ['吉'] : /\/difficult$/.test(id) ? ['凶', '耗'] : ['凶', '耗', '吉'];
-  const rank = (w: TimingWindow) => {
-    const r = w.role ? ROLE_ORDER.indexOf(w.role) : -1;
-    return order.indexOf(w.valence) * 10 + (r < 0 ? 9 : r);
-  };
-  const fit = ws.filter((w) => order.includes(w.valence));
-  return fit.sort((a, b) => rank(a) - rank(b) || (a.dates[0] < b.dates[0] ? -1 : 1))[0] ?? null;
+  const kinds = ws.some((w) => w.kind);
+  if (GOOD_OUTCOMES.test(id)) {
+    if (!kinds) return firstBy(ws, (w) => w.valence === '吉', GOOD_ROLES);
+    return firstBy(ws, (w) => NAMED.test(w.kind ?? ''), GOOD_ROLES) ?? firstBy(ws, (w) => /^(support|equal)$/.test(w.kind ?? ''), GOOD_ROLES);
+  }
+  const bad = kinds ? (w: TimingWindow) => w.kind === 'control' : (w: TimingWindow) => w.valence === '凶';
+  const drain = kinds ? (w: TimingWindow) => w.kind === 'drain' : (w: TimingWindow) => w.valence === '耗';
+  const found = firstBy(ws, bad, BAD_ROLES) ?? firstBy(ws, drain, BAD_ROLES);
+  if (found || FAILS.test(id)) return found;
+  return firstBy(ws, (w) => w.valence === '吉', GOOD_ROLES);
+}
+
+/**
+ * 时间先后（测试者第三轮，2026-12-04）：判好以名成之日、判不好以事败之日为终点，第一个日子晚于终点的其他
+ * 窗口不列，免得「先等来没通过的消息，后又来补材料」。Dates follow the casting day, so this is done here,
+ * the same as the reading pages' orderedTiming.
+ */
+export function byEndPoint(decisionId: string | null, ws: TimingWindow[]): TimingWindow[] {
+  const good = GOOD_OUTCOMES.test(decisionId ?? '');
+  const isEnd = (w: TimingWindow) => (good ? NAMED.test(w.kind ?? '') : w.kind === 'control');
+  const ends = ws.filter((w) => isEnd(w) && w.dates.length).map((w) => w.dates[0]).sort();
+  if (!ends.length) return ws;
+  return ws.filter((w) => isEnd(w) || !w.dates.length || w.dates[0] <= ends[0]);
 }
 
 /**
