@@ -319,6 +319,31 @@ export function completeJudgment(record: Readonly<CastRecord>, judgment: CastJud
   return withJudgment(rest as CastRecord, judgment);
 }
 
+/**
+ * A reading read in English after it was saved without English (cast in Chinese, or the translation
+ * was not to be had then): the same 断语, now with its machine English beside it. The Chinese, the
+ * dates and everything else stay exactly as they were.
+ */
+export function withEnglish(record: Readonly<CastRecord>, judgment: CastJudgment): Readonly<CastRecord> {
+  const was = record.judgment;
+  if (was?.state !== 'ready' || was.en) throw new Error('Only a 断语 without English is given it');
+  if (judgment.state !== 'ready' || !judgment.en || judgment.partial !== was.partial) throw new Error('No English to give');
+  if (judgment.decisionId !== was.decisionId || judgment.castingDate !== was.castingDate || judgment.manuscriptVersion !== was.manuscriptVersion)
+    throw new Error('This 断语 is not the one the reading was given');
+  const windows = was.timing?.windows ?? [];
+  const fresh = judgment.timing?.windows ?? [];
+  const timing = was.timing
+    ? {
+        ...was.timing,
+        windows: windows.map((w) => {
+          const same = fresh.find((f) => f.event === w.event && f.text === w.text && f.valence === w.valence);
+          return same?.en ? { ...w, en: same.en } : w;
+        }),
+      }
+    : was.timing;
+  return deepFreeze({ ...structuredClone(record), judgment: structuredClone({ ...was, timing, en: judgment.en }) } as CastRecord);
+}
+
 /** Freezes what the reading says now, in Chinese (the language of the record). */
 export function snapshotOf(reading: Reading, question: string, topicId: string | undefined, domainId: string, questionId?: string): ReadingSnapshot {
   const y = reading.synthesis;

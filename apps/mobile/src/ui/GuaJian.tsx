@@ -24,7 +24,7 @@ import type { SynthStage } from './Verdict';
 import type { Reading } from '../knowledge/knowledge';
 import type { Strings } from '../domain/i18n';
 import type { Lang } from '../domain/settings';
-import { calculationGroups, chronological, windowBody, windowDates } from '../domain/judgment';
+import { calculationGroups, chronological, shownWords, windowBody, windowDates } from '../domain/judgment';
 import type { JudgmentView } from './DetailSheet';
 import { labelled } from './judgmentText';
 import { plainFirst } from './plainFirst';
@@ -88,6 +88,8 @@ interface Props {
 export function GuaJian({ reading, judgment, question, field, asks, castTime, t, lang, saved, sectionTitle, onOpenSection, onOpenBook, onSave, onUnlock, onClose, focus = null, newMet = null, remind, onStudy, writing = null, pending = null, closeLabel }: Props) {
   const unveiled = useUnveiled(!!writing, !!writing?.reduced);
   const [basisOpen, setBasisOpen] = useState(focus !== null);
+  // English readers see the 断语's machine English first; 「Show original」 turns to the Chinese.
+  const [original, setOriginal] = useState(false);
   const stageRefs = useRef<Partial<Record<SynthStage, HTMLElement | null>>>({});
   // From a stage on the stone: the 依据 open, at that stage.
   useEffect(() => {
@@ -99,6 +101,8 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
   const y = reading.synthesis;
   const j = judgment.state === 'ready' ? judgment.judgment : null;
   const full = judgment.state === 'ready' && judgment.full;
+  const words = j ? shownWords(j, lang === 'en' && !original) : null;
+  const canTranslate = lang === 'en' && !!j?.en;
   const st = reading.stages;
   const primary = st.primary.detail;
   const line = reading.selectedMovingLine;
@@ -144,15 +148,23 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
         </p>
         </div>
 
-        {j ? (
+        {j && words ? (
           <>
             {/* 简断: the answer first. */}
-            <section className="jian-brief">
+            <section className="jian-brief" lang={words.lang}>
               <p className="jian-kicker">{t.jianBriefKicker}</p>
               {/* A title longer than a line or so (婚后生活、表白 often run 30–50 characters) steps down a size,
                   so it reads as a heading in two lines rather than three or four. */}
-              <h2 className={(j.title || j.short).length > 22 ? 'is-long' : undefined}>{j.title || j.short}</h2>
-              {j.title && <p className="jian-brief-text">{j.short}</p>}
+              <h2 className={(words.title || words.short).length > (words.translated ? 60 : 22) ? 'is-long' : undefined}>{words.title || words.short}</h2>
+              {words.title && <p className="jian-brief-text">{words.short}</p>}
+              {canTranslate && (
+                <p className="jian-mt" lang="en">
+                  <span>{original ? t.mtShowingOriginal : t.mtNote}</span>
+                  <button type="button" onClick={() => setOriginal((o) => !o)}>
+                    {original ? t.mtShowEnglish : t.mtShowOriginal}
+                  </button>
+                </p>
+              )}
             </section>
 
             {full ? (
@@ -160,8 +172,8 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
                 {/* 详断 */}
                 <section className="jian-detail">
                   <p className="jian-kicker">{t.jianDetailKicker}</p>
-                  {j.paragraphs.map((para) => {
-                    const [label, text] = labelled(para);
+                  {words.paragraphs.map((para) => {
+                    const [label, text] = words.translated ? [null, para] : labelled(para);
                     // The monthly readings (2026-12-02) are plain paragraphs with no 开局 / 过程 label: shown
                     // whole, across the full width, as written.
                     const { plain, basis } = label ? plainFirst(text, { verdictFirst: /结局/.test(label) }) : { plain: text, basis: null };
@@ -169,7 +181,7 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
                       <div key={para} className={`jian-part ${/总断/.test(label ?? '') ? 'is-final' : ''} ${label ? '' : 'is-plain'}`}>
                         {label && <h3>{label}</h3>}
                         <div>
-                          <p lang="zh">{plain}</p>
+                          <p lang={words.lang}>{plain}</p>
                           {basis && (
                             <p className="jian-basis" lang="zh">
                               <b>{t.basisWord}</b>
@@ -189,14 +201,17 @@ export function GuaJian({ reading, judgment, question, field, asks, castTime, t,
                     <p className="jian-note">{t.timingNoteOwn || j.timing.referenceNote}</p>
                     <ul>
                       {chronological(j.timing.windows).map((w) => {
-                        const body = w.dates.length ? windowBody(w.text) : { around: false, text: w.text };
+                        const around = w.dates.length > 0 && windowBody(w.text).around;
                         const when = w.dates.length ? windowDates(w.dates, j.castingDate, lang) : null;
                         return (
                           <li key={w.event + w.text}>
-                            <span className={`jian-seal is-${w.valence === '吉' ? 'good' : w.valence === '凶' ? 'bad' : 'other'}`}>{w.valence}</span>
+                            <span className={`jian-seal is-${w.valence === '吉' ? 'good' : w.valence === '凶' ? 'bad' : 'other'}`} title={t.valenceWord(w.valence)}>
+                              {w.valence}
+                            </span>
                             <div>
-                              {when && <b>{body.around ? (lang === 'en' ? `around ${when}` : `${when}前后`) : when}</b>}
-                              <p lang="zh">{body.text}</p>
+                              {when && <b>{around ? (lang === 'en' ? `around ${when}` : `${when}前后`) : when}</b>}
+                              {lang === 'en' && <small className="jian-valence">{t.valenceWord(w.valence)}</small>}
+                              <p lang={words.lang}>{words.window(w)}</p>
                             </div>
                           </li>
                         );

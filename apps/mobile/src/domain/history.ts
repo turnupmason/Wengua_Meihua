@@ -46,8 +46,13 @@ export function createHistory(store: KeyValueStore = safeStore('local', true), s
       const items = read();
       const at = items.findIndex((r) => isCastRecord(r) && r.castId === record.castId);
       const was = at >= 0 ? (items[at] as CastRecord).judgment : undefined;
-      // A 断语 still being written is filled in; a 简断-only reading is completed (never the reverse).
-      const fills = was?.state === 'missing' || (was?.state === 'ready' && was.partial && record.judgment?.state === 'ready' && !record.judgment.partial);
+      // A 断语 still being written is filled in; a 简断-only reading is completed (never the reverse);
+      // a 断语 saved without English is given its English (cast.ts withEnglish).
+      const now = record.judgment;
+      const fills =
+        was?.state === 'missing' ||
+        (was?.state === 'ready' && was.partial && now?.state === 'ready' && !now.partial) ||
+        (was?.state === 'ready' && !was.en && now?.state === 'ready' && !!now.en && now.decisionId === was.decisionId && now.castingDate === was.castingDate && !now.partial === !was.partial);
       if (!fills || record.judgment?.state !== 'ready') return;
       items[at] = record;
       write(items);

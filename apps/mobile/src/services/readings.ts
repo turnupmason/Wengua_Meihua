@@ -43,7 +43,7 @@ async function token(): Promise<string | null> {
  * The product interface, answered by the server for one cast. `castId` and the device's day of the
  * cast travel with the lookup: the server fixes what a cast id asked the first time it is used.
  */
-export function remoteProduct(castId: string, localDay: string, tutorial = false): Pick<ProductRepository, 'getContent'> {
+export function remoteProduct(castId: string, localDay: string, tutorial = false, lang: 'zh' | 'en' = 'zh'): Pick<ProductRepository, 'getContent'> {
   return {
     async getContent(options) {
       const send = async () => {
@@ -52,7 +52,8 @@ export function remoteProduct(castId: string, localDay: string, tutorial = false
         return fetch(`${apiBase()}/api/reading`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${auth}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ castId, localDay, options, ...(tutorial ? { tutorial: true } : {}) }),
+          // lang 'en': the server adds its machine English (content.en) beside the Chinese.
+          body: JSON.stringify({ castId, localDay, options, ...(tutorial ? { tutorial: true } : {}), ...(lang === 'en' ? { lang } : {}) }),
         });
       };
       let res = await send();

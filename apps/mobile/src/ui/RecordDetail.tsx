@@ -14,7 +14,7 @@ import { recordKind } from '../domain/cast';
 import { questionById, shownQuestion, subtypeById } from '../domain/questionCatalog';
 import { STRINGS } from '../domain/i18n';
 import { hasBegun, localDay, timingOf, type Followups, type Outcome } from '../domain/followup';
-import { windowBody, windowDates } from '../domain/judgment';
+import { shownWords, windowBody, windowDates } from '../domain/judgment';
 
 /** 11月22日 / 11/22, device time. */
 const dayOf = (iso: string, lang: 'zh' | 'en') => {
@@ -113,12 +113,23 @@ export function RecordDetail({ record: r, journal, followups = null, remindOn = 
         </h3>
         {j?.state === 'ready' && (
           <>
-            {j.title && (
-              <p className="rd-head">
-                <b>{j.title}</b>
-              </p>
-            )}
-            <p className="rd-conclusion">{j.short}</p>
+            {/* English readers: the machine English when the reading has it (the Chinese is the record). */}
+            {(() => {
+              const w = shownWords(j, lang === 'en');
+              return (
+                <>
+                  {w.title && (
+                    <p className="rd-head" lang={w.lang}>
+                      <b>{w.title}</b>
+                    </p>
+                  )}
+                  <p className="rd-conclusion" lang={w.lang}>
+                    {w.short}
+                  </p>
+                  {w.translated && <p className="rd-meta">{t.mtNote}</p>}
+                </>
+              );
+            })()}
             <p className="rd-meta">{t.rdJudgmentAtCast(j.monthBranch)}</p>
           </>
         )}
@@ -178,8 +189,9 @@ export function RecordDetail({ record: r, journal, followups = null, remindOn = 
                     <p className="fu-then">
                       <b>{t.fuThen}</b>
                       <span>
-                        {around ? (lang === 'en' ? `around ${when}` : `${when}前后`) : when} · <span lang="zh">{w.event}</span>
-                        {w.valence && <i className="timing-tag">{w.valence}</i>}
+                        {around ? (lang === 'en' ? `around ${when}` : `${when}前后`) : when} ·{' '}
+                        <span lang={lang === 'en' && w.en ? 'en' : 'zh'}>{lang === 'en' && w.en ? w.en.event : w.event}</span>
+                        {w.valence && <i className="timing-tag">{lang === 'en' ? t.valenceWord(w.valence) : w.valence}</i>}
                       </span>
                     </p>
                     <div className="fu-after">

@@ -14,6 +14,11 @@ const KEY = 'wengua.followup.v1';
 export const ASK_FOR_DAYS = 30;
 /** The evening of a window's last day, when the day's news is in. */
 export const REMIND_HOUR = 20;
+/**
+ * The morning a window opens: what the reading said to watch for (2026-12-04 用户：应期的话比如到了
+ * 什么地方，提醒人要注意这样).
+ */
+export const HEADS_UP_HOUR = 9;
 
 /** 应了 / 没应 / 说不准 */
 export type Outcome = 'happened' | 'not' | 'unsure';
@@ -36,6 +41,8 @@ export interface TimingRef {
   dates: string[];
   first: string;
   last: string;
+  /** Machine English of the event and its advice, when the reading has it. */
+  en?: { event: string; text: string };
 }
 
 interface Entry {
@@ -56,7 +63,7 @@ export function timingOf(r: Pick<CastRecord, 'castId' | 'judgment'>): TimingRef[
   return j.timing.windows.flatMap((w, index) => {
     const dates = [...new Set(w.dates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
     if (!dates.length) return [];
-    return [{ castId: r.castId, index, event: w.event, valence: w.valence, text: w.text, dates, first: dates[0], last: dates[dates.length - 1] }];
+    return [{ castId: r.castId, index, event: w.event, valence: w.valence, text: w.text, dates, first: dates[0], last: dates[dates.length - 1], ...(w.en ? { en: w.en } : {}) }];
   }).sort((a, b) => (a.first < b.first ? -1 : a.first > b.first ? 1 : a.index - b.index));
 }
 
@@ -64,6 +71,12 @@ export function timingOf(r: Pick<CastRecord, 'castId' | 'judgment'>): TimingRef[
 export function reminderAt(w: Pick<TimingRef, 'last'>): Date {
   const [y, m, d] = w.last.split('-').map(Number);
   return new Date(y, m - 1, d, REMIND_HOUR, 0, 0);
+}
+
+/** When to say a window has opened: its first day, in the morning, device time. */
+export function headsUpAt(w: Pick<TimingRef, 'first'>): Date {
+  const [y, m, d] = w.first.split('-').map(Number);
+  return new Date(y, m - 1, d, HEADS_UP_HOUR, 0, 0);
 }
 
 /** Whether a window's days have begun (only then is 应了/没应 asked). */
@@ -154,12 +167,18 @@ export function createFollowups(store: KeyValueStore = safeStore('local', true),
 
 export type Followups = ReturnType<typeof createFollowups>;
 
-/** Reminders still to come: windows not yet answered whose evening reminder is in the future. */
-export function upcomingReminders(records: readonly CastRecord[], followups: Followups, now: Date): (TimingRef & { at: Date })[] {
+/** A reminder to come: 'start' the morning a window opens (what to watch for), 'end' the evening it closes (how it went). */
+export type Reminder = TimingRef & { at: Date; kind: 'start' | 'end' };
+
+/** Reminders still to come, for windows not yet answered, soonest first. */
+export function upcomingReminders(records: readonly CastRecord[], followups: Followups, now: Date): Reminder[] {
   return records
     .flatMap(timingOf)
     .filter((w) => !followups.answerOf(w.castId, w.index))
-    .map((w) => ({ ...w, at: reminderAt(w) }))
+    .flatMap((w): Reminder[] => [
+      { ...w, at: headsUpAt(w), kind: 'start' },
+      { ...w, at: reminderAt(w), kind: 'end' },
+    ])
     .filter((w) => w.at.getTime() > now.getTime())
     .sort((a, b) => a.at.getTime() - b.at.getTime());
 }

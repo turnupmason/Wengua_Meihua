@@ -21,7 +21,7 @@ import { HexagramSVG } from './HexagramSVG';
 import { topicById } from '../domain/topics';
 import { cautionsFor, practicalAdviceFor, questionById, subtypeById } from '../domain/questionCatalog';
 import { labelled, missingText } from './judgmentText';
-import { calculationGroups, chronological, windowBody, windowDates } from '../domain/judgment';
+import { calculationGroups, chronological, shownWords, windowBody, windowDates } from '../domain/judgment';
 import { answerText, conclusionText, synthText, weatherText, type SynthStage } from './Verdict';
 import type { ReadingSnapshot } from '../domain/cast';
 import { DisplayGradeText, domainTitle } from './text';
@@ -99,7 +99,9 @@ interface Props {
  * The 断语 title, clause by clause: a clause stays on one line where it fits, and the size follows
  * the longest clause, so the line breaks after a comma rather than inside a phrase.
  */
-function ScriptTitle({ title }: { title: string }) {
+function ScriptTitle({ title, lang = 'zh' }: { title: string; lang?: 'zh' | 'en' }) {
+  // English runs as one heading; the Chinese is set clause by clause.
+  if (lang === 'en') return <h2 className="script-title is-en" lang="en">{title}</h2>;
   const clauses = title.split(/(?<=[，、；])/);
   const longest = Math.max(...clauses.map((c) => [...c].length));
   return (
@@ -128,6 +130,8 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
   // Layers: 简断 always; 详断 and 专业依据 open on demand (专业依据 opens itself for a stage chip).
   const [openDetail, setOpenDetail] = useState(startAt === 'detail' && judgment.state === 'ready');
   const [openPro, setOpenPro] = useState(focus !== null);
+  // English readers see the machine English first; 「Show original」 turns to the Chinese.
+  const [original, setOriginal] = useState(false);
   useEffect(() => {
     if (focus) setOpenPro(true);
   }, [focus]);
@@ -183,6 +187,8 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
   // rule-only conclusions (当前有利 / 结局顺和…): those ignore 旺衰 and can contradict the 断语.
   const quiet = !!j;
   const valence = (v: string) => (v === '吉' ? t.valenceGood : v === '凶' ? t.valenceBad : v);
+  const words = j ? shownWords(j, lang === 'en' && !original) : null;
+  const canTranslate = lang === 'en' && !!j?.en;
   // 体用 structure by the rules: in 详断 for older records (as they were shown), else in 专业依据.
   const structural = y.applicable ? (
     <section className="read-judge" aria-labelledby="rj-title">
@@ -318,14 +324,23 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
 
         <section className="read-verdict">
           <p className="read-kicker">{t.briefTitle}</p>
-          {j ? (
+          {j && words ? (
             <>
-              {j.title && <ScriptTitle title={j.title} />}
-              <p className="read-answer authored" lang="zh">
-                {j.short}
+              {words.title && <ScriptTitle title={words.title} lang={words.lang} />}
+              <p className="read-answer authored" lang={words.lang}>
+                {words.short}
               </p>
               {/* Which month's text it is is bookkeeping: it stays in 计算说明, not under the conclusion. */}
-              {lang === 'en' && <p className="read-meta">{t.zhOnly}</p>}
+              {canTranslate ? (
+                <p className="jian-mt" lang="en">
+                  <span>{original ? t.mtShowingOriginal : t.mtNote}</span>
+                  <button type="button" onClick={() => setOriginal((o) => !o)}>
+                    {original ? t.mtShowEnglish : t.mtShowOriginal}
+                  </button>
+                </p>
+              ) : (
+                lang === 'en' && <p className="read-meta">{t.zhOnly}</p>
+              )}
             </>
           ) : miss ? (
             <>
@@ -388,18 +403,18 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
             <b>{t.detailTitle}</b>
             <small>{t.detailHint}</small>
           </summary>
-          {j && authored?.full && (
+          {j && words && authored?.full && (
             <section className="script-full">
               {authored.gift && <p className="gift-note">{t.firstGiftNote}</p>}
-              {j.paragraphs.map((para) => {
-                const [label, text] = labelled(para);
+              {words.paragraphs.map((para) => {
+                const [label, text] = words.translated ? [null, para] : labelled(para);
                 // The plain judgment first, the terms it rests on after (ui/plainFirst: order only).
                 // 结局 reads its outcome first, like the parts before it.
                 const { plain, basis } = label ? plainFirst(text, { verdictFirst: /结局/.test(label) }) : { plain: text, basis: null };
                 return (
                   <div key={para} className={`script-part ${label ? '' : 'is-plain'}`}>
                     {label && <h3 lang="zh">{label}</h3>}
-                    <p lang="zh">{plain}</p>
+                    <p lang={words.lang}>{plain}</p>
                     {basis && (
                       <p className="script-basis" lang="zh">
                         <b>{t.basisWord}</b>
@@ -415,21 +430,25 @@ export function ReadingView({ blocked = false, reading, question, questionId, co
                   <p className="read-meta" lang="zh">
                     {t.timingNoteOwn || j.timing.referenceNote}
                   </p>
-                  {j.timing.phaseNotes?.map((note) => <p key={note} className="timing-text" lang="zh">{note}</p>)}
+                  {(words.translated && j.en?.timing?.phaseNotes ? j.en.timing.phaseNotes : j.timing.phaseNotes)?.map((note) => (
+                    <p key={note} className="timing-text" lang={words.lang}>
+                      {note}
+                    </p>
+                  ))}
                   {j.timing.windows.length > 0 && (
                     <ul className="timing-list">
                       {chronological(j.timing.windows).map((w) => {
                         // The dates once, on a line of their own (with 前后 when the text said so); the text from its condition on.
-                        const body = w.dates.length ? windowBody(w.text) : { around: false, text: w.text };
+                        const around = w.dates.length > 0 && windowBody(w.text).around;
                         const when = w.dates.length ? windowDates(w.dates, j.castingDate, lang) : null;
                         return (
                           <li key={w.event + w.text} className={w.valence === '吉' ? 'is-good' : w.valence === '凶' ? 'is-bad' : ''}>
                             <p className="timing-when">
-                              {when && <b>{body.around ? (lang === 'en' ? `around ${when}` : `${when}前后`) : when}</b>}
-                              <span className="timing-tag">{valence(w.valence)}</span>
+                              {when && <b>{around ? (lang === 'en' ? `around ${when}` : `${when}前后`) : when}</b>}
+                              <span className="timing-tag">{lang === 'en' ? t.valenceWord(w.valence) : valence(w.valence)}</span>
                             </p>
-                            <p className="timing-text" lang="zh">
-                              {body.text}
+                            <p className="timing-text" lang={words.lang}>
+                              {words.window(w)}
                             </p>
                           </li>
                         );

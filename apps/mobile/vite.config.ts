@@ -38,7 +38,11 @@ function readingApi(mode: string): Plugin {
         // Layout checks only (never in a build): WENGUA_DEV_READINGS=full answers every lookup in full
         // from this checkout, with no account or membership check.
         if (process.env.WENGUA_DEV_READINGS === 'full') {
-          const fake = await answerReading(JSON.parse(Buffer.concat(chunks).toString('utf8')), { readJSON, access: async () => ({ access: 'full', reason: 'member' }) as never });
+          const { googleTranslate, mockTranslate } = (await server.ssrLoadModule('/server/translate.ts')) as typeof import('./server/translate');
+          // English: Google with GOOGLE_TRANSLATE_KEY in the shell; WENGUA_DEV_TRANSLATE=mock marks the Chinese instead (layout only).
+          const key = process.env.GOOGLE_TRANSLATE_KEY;
+          const translate = key ? googleTranslate(key) : process.env.WENGUA_DEV_TRANSLATE === 'mock' ? mockTranslate : undefined;
+          const fake = await answerReading(JSON.parse(Buffer.concat(chunks).toString('utf8')), { readJSON, access: async () => ({ access: 'full', reason: 'member' }) as never, ...(translate ? { translate } : {}) });
           res.statusCode = fake.status;
           res.setHeader('Content-Type', 'application/json; charset=utf-8');
           res.end(JSON.stringify(fake.body));
@@ -46,7 +50,7 @@ function readingApi(mode: string): Plugin {
         }
         const answer = await handleReadingRequest(
           { method: req.method ?? 'GET', authorization: (req.headers.authorization as string | undefined) ?? null, json: async () => JSON.parse(Buffer.concat(chunks).toString('utf8')) },
-          { supabaseUrl: env.VITE_SUPABASE_URL ?? '', supabaseAnonKey: env.VITE_SUPABASE_ANON_KEY ?? '', readJSON },
+          { supabaseUrl: env.VITE_SUPABASE_URL ?? '', supabaseAnonKey: env.VITE_SUPABASE_ANON_KEY ?? '', readJSON, translateKey: process.env.GOOGLE_TRANSLATE_KEY },
         );
         res.statusCode = answer.status;
         res.setHeader('Content-Type', 'application/json; charset=utf-8');

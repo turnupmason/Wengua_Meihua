@@ -17,6 +17,8 @@ interface Env {
   ASSETS: { fetch(input: Request | string): Promise<Response> };
   SUPABASE_URL: string;
   SUPABASE_ANON_KEY: string;
+  /** Google Cloud Translation key (a Worker secret: `npx wrangler secret put GOOGLE_TRANSLATE_KEY`). Without it, 断语 stay in Chinese. */
+  GOOGLE_TRANSLATE_KEY?: string;
 }
 
 /** The web app itself and the iOS app (Capacitor serves it from capacitor://localhost). */
@@ -60,7 +62,7 @@ export default {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
       const answer = await handleReadingRequest(
         { method: request.method, authorization: request.headers.get('Authorization'), json: () => request.json() },
-        { supabaseUrl: env.SUPABASE_URL, supabaseAnonKey: env.SUPABASE_ANON_KEY, readJSON: readerFor(env, url.origin) },
+        { supabaseUrl: env.SUPABASE_URL, supabaseAnonKey: env.SUPABASE_ANON_KEY, readJSON: readerFor(env, url.origin), translateKey: env.GOOGLE_TRANSLATE_KEY },
       );
       return new Response(JSON.stringify(answer.body), {
         status: answer.status,

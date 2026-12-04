@@ -10,7 +10,8 @@
  * leaves the server.
  */
 import { createLibrary, createProductRepository, resolveMonthSlot } from '@knowledge';
-import { publicCalculation } from '../src/domain/publicText';
+import { publicCalculation, windowBody } from '../src/domain/publicText';
+import { googleTranslate, type Translate } from './translate';
 import { LIVE_QUESTIONS } from '../src/domain/live';
 
 export type ReadJSON = (path: string) => Promise<unknown>;
@@ -41,6 +42,8 @@ export interface ReadingDeps {
    * lets one such cast per account pass outside the day's count and the first-reading gift.
    */
   access(castId: string, request: CastRequest, localDay: string, ready: boolean, tutorial?: boolean): Promise<Access>;
+  /** English for a 断语 asked with lang 'en' (server/translate.ts); without it, Chinese only. */
+  translate?: Translate;
 }
 
 /** The answer sent back: an HTTP status and a JSON body. */
@@ -75,7 +78,7 @@ function productFor(readJSON: ReadJSON): Promise<Product> {
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /** Checks the body and turns it into the product lookup and the request kept for the cast. */
-export function parseBody(body: unknown): { castId: string; localDay: string; tutorial: boolean; options: Record<string, unknown>; request: CastRequest } | null {
+export function parseBody(body: unknown): { castId: string; localDay: string; tutorial: boolean; lang: 'zh' | 'en'; options: Record<string, unknown>; request: CastRequest } | null {
   if (!isObject(body) || !isObject(body.options)) return null;
   const { castId, localDay } = body;
   const o = body.options;
@@ -110,7 +113,7 @@ export function parseBody(body: unknown): { castId: string; localDay: string; tu
     timingContext: { castingMethod: method, periodMethod: 'element-qi' },
   };
   const request: CastRequest = { q: o.questionId, ctx, hex: o.primaryId as number, line: o.movingLine as number, month: o.monthBranch, date: o.castingDate, method };
-  return { castId, localDay, tutorial: body.tutorial === true, options, request };
+  return { castId, localDay, tutorial: body.tutorial === true, lang: body.lang === 'en' ? 'en' : 'zh', options, request };
 }
 
 type Content = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -172,9 +175,53 @@ export async function answerReading(body: unknown, deps: ReadingDeps): Promise<A
     case 'none':
       return { status: 200, body: { access: 'none', content: noneOf(content) } };
     case 'brief':
-      return { status: 200, body: { access: 'brief', content: ready ? briefOf(content) : noneOf(content) } };
+      return { status: 200, body: { access: 'brief', content: ready ? await inEnglish(briefOf(content), parsed.lang, deps.translate) : noneOf(content) } };
     case 'full':
-      return { status: 200, body: { access: 'full', reason: acc.reason, content: ready ? fullOf(content) : noneOf(content) } };
+      return { status: 200, body: { access: 'full', reason: acc.reason, content: ready ? await inEnglish(fullOf(content), parsed.lang, deps.translate) : noneOf(content) } };
+  }
+}
+
+/**
+ * The English of what is given, beside the Chinese (content.en), when English is asked for. Only the
+ * 断语 itself: 简断, 详断 and 应期 (each window's event and its advice, without the dates it opens with,
+ * which the app writes in English itself). The basis (古籍, 推演依据) stays in Chinese. Any failure
+ * leaves the Chinese alone.
+ */
+export async function inEnglish<C extends Content>(c: C, lang: 'zh' | 'en', translate?: Translate): Promise<C> {
+  if (lang !== 'en' || !translate) return c;
+  const paragraphs: string[] = c.paragraphs ?? [];
+  const timing = c.timingSection as { referenceNote?: string; phaseNotes?: string[]; windows: { event: string; text: string }[] } | null | undefined;
+  const windows = timing?.windows ?? [];
+  const phaseNotes = timing?.phaseNotes ?? [];
+  const pieces = [
+    c.title ?? '',
+    c.short ?? '',
+    ...paragraphs,
+    timing?.referenceNote ?? '',
+    ...phaseNotes,
+    ...windows.flatMap((w) => [w.event ?? '', windowBody(w.text ?? '').text]),
+  ];
+  try {
+    const en = await translate(pieces);
+    let i = 0;
+    const next = () => en[i++] ?? '';
+    const out = {
+      title: next(),
+      short: next(),
+      paragraphs: paragraphs.map(next),
+      ...(timing
+        ? {
+            timing: {
+              referenceNote: next(),
+              ...(phaseNotes.length ? { phaseNotes: phaseNotes.map(next) } : {}),
+              windows: windows.map(() => ({ event: next(), text: next() })),
+            },
+          }
+        : {}),
+    };
+    return { ...c, en: out };
+  } catch {
+    return c;
   }
 }
 
@@ -259,7 +306,7 @@ export async function verifiedUser(authorization: string | null, supabaseUrl: st
 /** The whole request: sign-in check, then the lookup. Used by the Worker and the dev server. */
 export async function handleReadingRequest(
   req: { method: string; authorization: string | null; json(): Promise<unknown> },
-  env: { supabaseUrl: string; supabaseAnonKey: string; readJSON: ReadJSON; fetcher?: typeof fetch },
+  env: { supabaseUrl: string; supabaseAnonKey: string; readJSON: ReadJSON; fetcher?: typeof fetch; translateKey?: string },
 ): Promise<Answer> {
   if (req.method !== 'POST') return { status: 405, body: { error: 'method' } };
   if (!env.supabaseUrl || !env.supabaseAnonKey) return { status: 503, body: { error: 'not-configured' } };
@@ -267,7 +314,11 @@ export async function handleReadingRequest(
   if (!user) return { status: 401, body: { error: 'sign-in' } };
   const body = await req.json().catch(() => null);
   try {
-    return await answerReading(body, { readJSON: env.readJSON, access: supabaseAccess(env.supabaseUrl, env.supabaseAnonKey, req.authorization!, env.fetcher) });
+    return await answerReading(body, {
+      readJSON: env.readJSON,
+      access: supabaseAccess(env.supabaseUrl, env.supabaseAnonKey, req.authorization!, env.fetcher),
+      ...(env.translateKey ? { translate: googleTranslate(env.translateKey, env.fetcher) } : {}),
+    });
   } catch (e) {
     if (e instanceof AccessError) return { status: e.status, body: { error: e.status === 401 ? 'sign-in' : 'unavailable' } };
     return { status: 500, body: { error: 'unavailable' } };

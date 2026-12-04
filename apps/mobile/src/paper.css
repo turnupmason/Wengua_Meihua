@@ -786,3 +786,13 @@ html:lang(zh-Hans) body.paper .rd-conclusion { font-family: var(--song); font-si
 .fu-then .timing-tag { white-space: nowrap; display: inline-block; }
 /* 卦笺右上角「易学解读」只是一页的名目，不是链接：颜色压淡，不像可点的字。 */
 body.paper .jian-bar .jian-kind { opacity: 0.6; pointer-events: none; }
+/* 断语英文机器翻译（2026-12-04）：英文不首行缩进、两端不硬撑；一行小字说明是机器翻译，旁边可切回原文。 */
+body.paper .jian-brief-text:lang(en), body.paper .jian-part p:lang(en), .script-part.is-plain p:lang(en), .read-answer:lang(en) { text-indent: 0; text-align: left; hyphens: auto; -webkit-hyphens: auto; }
+body.paper .jian-brief h2:lang(en) { font-size: 20px; line-height: 1.4; letter-spacing: 0; }
+body.paper .jian-brief h2.is-long:lang(en) { font-size: 18px; }
+.jian-mt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 12px 0 0; font: 13px/1.5 var(--sans); color: #8a7f6f; }
+.jian-mt button { appearance: none; border: 0; background: none; padding: 6px 0; margin: -6px 0; font: 500 13px var(--sans); color: var(--zhu, #a8322a); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+body.paper.night .jian-mt { color: #a89d8b; }
+.jian-timing .jian-valence { display: block; margin: 1px 0 2px; font: 500 12.5px var(--sans); letter-spacing: 0.04em; color: #8a7f6f; }
+body.paper.night .jian-timing .jian-valence { color: #a89d8b; }
+.script-title.is-en { font-size: 20px; line-height: 1.4; }

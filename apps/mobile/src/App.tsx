@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { getKnowledge, type Knowledge } from './knowledge/knowledge';
-import { chargesToday, completeJudgment, fillJudgment, freezeCast, judgmentInput, restoredCast, withJudgment, type CastRecord } from './domain/cast';
+import { chargesToday, completeJudgment, fillJudgment, freezeCast, judgmentInput, restoredCast, withEnglish, withJudgment, type CastRecord } from './domain/cast';
 import { remoteProduct, serverReadings } from './services/readings';
 import { accountCasts } from './services/historySync';
 import { createVault } from './services/vault';
 import { safeStore } from './domain/storage';
 import { accountsReady } from './services/cloud';
-import { judgmentFor, windowDates } from './domain/judgment';
-import { createFollowups, type Outcome, type TimingRef } from './domain/followup';
+import { judgmentFor, windowBody, windowDates } from './domain/judgment';
+import { createFollowups, type Outcome, type Reminder } from './domain/followup';
 import { createCollection, createDaily, dailySeen, dailySnapshot, keepDailySnapshot } from './domain/daily';
 import { createCalendarProvider } from './domain/calendar';
 import { askReminderPermission, onReminderTap, syncReminders } from './domain/reminders';
@@ -253,8 +253,8 @@ export function App() {
   // accounts are configured; otherwise the bundled interface (tests and builds without keys).
   const productFor = useCallback(
     (knowledge: Knowledge, rec: Pick<CastRecord, 'castId' | 'localWallClock'>, tutorial = false) =>
-      serverReadings() ? remoteProduct(rec.castId, (rec.localWallClock ?? new Date().toISOString()).slice(0, 10), tutorial) : knowledge.product,
-    [],
+      serverReadings() ? remoteProduct(rec.castId, (rec.localWallClock ?? new Date().toISOString()).slice(0, 10), tutorial, settings.lang) : knowledge.product,
+    [settings.lang],
   );
   // Whether a reading's 详断 can be read here. From the server, a reading has it or it has only the
   // 简断 (the server already applied membership, credits and the gift); otherwise this device's plan.
@@ -302,6 +302,25 @@ export function App() {
       setRecord(filled);
       return;
     }
+    // Read in English, saved without English (cast in Chinese, or no translation then): the same 断语
+    // is asked again (the server counts a cast once) for its English; nothing else changes.
+    if (serverReadings() && settings.lang === 'en' && previous?.state === 'ready' && !previous.en) {
+      const question = questionById(rec.questionId);
+      const input = judgmentInput(rec);
+      if (!input || !question) return;
+      const again = await judgmentFor(productFor(knowledge, rec), question, input);
+      const current = recordRef.current;
+      if (again.state !== 'ready' || !again.en || current?.castId !== rec.castId) return;
+      try {
+        const translated = withEnglish(current, again) as CastRecord;
+        history.fill(translated);
+        recordRef.current = translated;
+        setRecord(translated);
+      } catch {
+        /* Another 断语 now (a newer draft): the saved one is kept, in Chinese. */
+      }
+      return;
+    }
     // (Older records only, read from the bundled library: never asked of the server.)
     if (serverReadings() || previous?.state !== 'ready' || previous.timing?.windows.length || previous.timing?.phaseNotes?.length ||
         (previous.contentQuestionId ?? previous.questionId) !== 'career.promotion-pay.promotion') return;
@@ -316,12 +335,19 @@ export function App() {
     const repaired = {...current, judgment: {...previous, timing: updated.timing, calculation: updated.calculation}};
     recordRef.current = repaired;
     setRecord(repaired);
-  }, [history, productFor]);
+  }, [history, productFor, settings.lang]);
 
   // 应期 are part of 详断: only records whose 详断 the visitor can read are asked about or reminded of.
   const readableRecords = useCallback(() => history.list().filter((r) => canRead(r.castId)), [history, canRead]);
   const reminderText = useCallback(
-    (w: TimingRef) => ({ title: t.notifyTitle, body: t.notifyBody(windowDates(w.dates, w.first, settings.lang)) }),
+    (w: Reminder) => {
+      const when = windowDates(w.dates, w.first, settings.lang);
+      if (w.kind === 'end') return { title: t.notifyTitle, body: t.notifyBody(when) };
+      // The morning it opens: what the reading said to watch for (English when the reading has it).
+      const body = windowBody(w.text);
+      const watch = settings.lang === 'en' ? w.en?.text ?? '' : body.text;
+      return { title: t.notifyStartTitle(w.valence), body: t.notifyStartBody(when, watch, body.around) };
+    },
     [t, settings.lang],
   );
   useEffect(() => {

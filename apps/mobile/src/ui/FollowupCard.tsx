@@ -58,8 +58,8 @@ export function FollowupCard({ t, ask, lang }: { t: Strings; ask: FollowupAsk | 
               <p className="fu-said">
                 {t.fuSaid(ask.question)}
                 <span className={`fu-event ${tone}`}>
-                  <span lang="zh">{w.event}</span>
-                  {w.valence && <i>{lang === 'en' ? (w.valence === '吉' ? 'favourable' : w.valence === '凶' ? 'unfavourable' : w.valence) : w.valence}</i>}
+                  <span lang={lang === 'en' && w.en ? 'en' : 'zh'}>{lang === 'en' && w.en ? w.en.event : w.event}</span>
+                  {w.valence && <i>{lang === 'en' ? t.valenceWord(w.valence).toLowerCase() : w.valence}</i>}
                 </span>
               </p>
               <p className="fu-ask">{t.fuAsk}</p>

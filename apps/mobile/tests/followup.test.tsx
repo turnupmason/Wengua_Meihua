@@ -1,7 +1,7 @@
 /** 应期回访: asked when a 应期 comes, kept beside the record, misses as plainly as hits. */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { createFollowups, reminderAt, timingOf, upcomingReminders } from '../src/domain/followup';
+import { createFollowups, headsUpAt, reminderAt, timingOf, upcomingReminders } from '../src/domain/followup';
 import { reminderId } from '../src/domain/reminders';
 import type { CastRecord } from '../src/domain/cast';
 import { createJournal } from '../src/domain/journal';
@@ -73,17 +73,30 @@ describe('应期回访', () => {
     expect(createFollowups(store).answers('a')).toEqual({ 1: { outcome: 'not', at: 'y' } });
   });
 
-  it('reminds at 8 pm on a window’s last day, only for windows still to come and unanswered', () => {
+  it('reminds at 9 am on a window’s first day (what to watch for) and 8 pm on its last (how it went), only for windows still to come and unanswered', () => {
+    expect(headsUpAt({ first: '2026-11-21' })).toEqual(new Date(2026, 10, 21, 9, 0, 0));
     expect(reminderAt({ last: '2026-11-22' })).toEqual(new Date(2026, 10, 22, 20, 0, 0));
     const f = createFollowups(memoryStore(), at('2026-11-14T09:00:00'));
     const records = [rec('a', [win(['2026-11-21', '2026-11-22']), win(['2026-11-14'])]), rec('b', [win(['2026-11-13'])]), rec('c', [win(['2026-11-30'])])];
     f.answer('c', 0, 'happened');
     const up = upcomingReminders(records, f, new Date('2026-11-14T09:00:00'));
-    expect(up.map((w) => [w.castId, w.index, w.last])).toEqual([['a', 1, '2026-11-14'], ['a', 0, '2026-11-22']]);
-    // One id per window, the same every time.
-    expect(reminderId('a', 0)).toBe(reminderId('a', 0));
+    // 11-14's morning is already here; its evening still comes.
+    expect(up.map((w) => [w.castId, w.index, w.kind, w.at.getDate()])).toEqual([['a', 1, 'end', 14], ['a', 0, 'start', 21], ['a', 0, 'end', 22]]);
+    // One id per window and kind, the same every time.
+    expect(reminderId('a', 0)).toBe(reminderId('a', 0, 'end'));
     expect(reminderId('a', 0)).not.toBe(reminderId('a', 1));
+    expect(reminderId('a', 0, 'start')).not.toBe(reminderId('a', 0, 'end'));
     expect(reminderId('a', 0)).toBeGreaterThan(0);
+  });
+
+  it('says on the morning what the reading said to watch for, in English when the reading has it', () => {
+    const zh = STRINGS.zh;
+    const en = STRINGS.en;
+    expect(zh.notifyStartTitle('吉')).toBe('应期到了 · 吉应');
+    expect(zh.notifyStartBody('12月12–13日', '末后生扶承接本轮求名。', true)).toBe('12月12–13日前后，留意：末后生扶承接本轮求名。');
+    expect(en.notifyStartTitle('凶')).toMatch(/careful/);
+    expect(en.notifyStartBody('Dec 12–13', 'Support arrives late.', true)).toBe('Around Dec 12–13, watch for this: Support arrives late.');
+    expect(en.notifyStartBody('Dec 12', '', false)).toMatch(/Tap to see what to watch for/);
   });
 
   it('the hall: one line, then the question on a slip; one tap answers', () => {

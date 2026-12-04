@@ -127,7 +127,7 @@
 
 ## 二、English (U.S.)
 
-App 界面可切英文，但断语正文、黄历只有中文，描述里写明，免得英文用户下载后失望。
+App 界面可切英文；断语正文为中文原稿，英文界面下附机器翻译（可一键看原文），黄历只有中文。描述里写明，免得英文用户下载后失望。上架前须在 Cloudflare 设好 GOOGLE_TRANSLATE_KEY，否则英文用户看到的仍是中文。
 
 ### Name（21 / 30）
 
@@ -147,12 +147,12 @@ Plum Blossom I Ching readings
 Ten questions are live: interviews, job moves, promotion, love, reconciliation, a lost pet and more. Each is written out chart by chart and reviewed by hand.
 ```
 
-### Description（3,447 / 4,000）
+### Description（3,541 / 4,000）
 
 ```
 Wengua reads a matter the way the classic Meihua Yishu (Plum Blossom Numerology) does. Pick one clear question, cast a hexagram, and read a judgment written for that exact chart.
 
-The menus can be shown in English; the readings and the almanac are written in Simplified Chinese.
+The menus can be shown in English. The readings are written in Simplified Chinese; in English they come with a machine translation, and the original is one tap away. The almanac is in Chinese.
 
 ONE MATTER, ONE QUESTION
 Ten questions open first:
@@ -264,7 +264,7 @@ HOW TO TRY IT
 3. The reading opens: the short answer (简断), the full reading (详断) and, where it applies, reference dates (应期).
 4. The almanac tab (黄历): choose an occasion such as 搬家入宅 (moving house) to see the month's good days.
 Entries marked 即将上线 (coming soon) are not available yet and cannot be tapped; the server returns no reading for them.
-The menus can be switched to English in Settings; readings are written in Chinese.
+The menus can be switched to English in Settings. Readings are written in Chinese; with English chosen, each reading also shows a machine translation (Google Cloud Translation, done on our server) with a link back to the original.
 
 IN-APP PURCHASES
 Products: wengua.member.monthly and wengua.member.yearly (auto-renewable, one subscription group, each with a 3-day free trial), wengua.reading.single and wengua.reading.pack5 (consumable). Please test with a sandbox account.

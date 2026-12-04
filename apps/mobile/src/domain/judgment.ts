@@ -10,7 +10,8 @@
 import { getCivilDay, resolveMonthSlot, seasonalStrength, type ProductRepository } from '@knowledge';
 import type { CatalogQuestion } from './questionCatalog';
 import { productContext } from './questionCatalog';
-import { publicCalculation } from './publicText';
+import { publicCalculation, windowBody } from './publicText';
+export { windowBody } from './publicText';
 
 export type Season = 'spring' | 'summer' | 'autumn' | 'winter' | 'earth';
 
@@ -30,6 +31,19 @@ export interface TimingWindow {
   valence: string;
   text: string;
   dates: string[];
+  /** Machine English of the event and its advice (the text without its opening dates). */
+  en?: { event: string; text: string };
+}
+
+/**
+ * Machine English of a 断语 (server/translate.ts), kept beside the Chinese it was made from. The
+ * Chinese stays the 断语 itself; the English is only for reading it.
+ */
+export interface JudgmentEnglish {
+  title: string;
+  short: string;
+  paragraphs: string[];
+  timing?: { referenceNote: string; phaseNotes?: string[] };
 }
 
 /** A written 断语, as given at casting time. */
@@ -67,6 +81,8 @@ export interface ProductJudgment {
   partial?: true;
   /** Why the server gave the 详断 (shown, e.g., as 「首次赠阅」 for the gift). */
   grantedBy?: 'member' | 'unlock' | 'gift';
+  /** Machine English, when it was asked in English (the windows carry their own). */
+  en?: JudgmentEnglish;
 }
 
 export type MissingReason =
@@ -160,19 +176,6 @@ export function calculationGroups(lines: readonly string[], sectionTitle: (id: s
   return CALC_ORDER.filter((g) => parts.get(g)?.length).map((group) => ({ group, lines: parts.get(group)! }));
 }
 
-/** 「可留意本月21、22号前后，」: the dates a window's text opens with (shown on their own line instead). */
-const DATE_LEAD = /^可?留意(?:本月|下月|次月)?[\d、]+号(前后)?，/;
-
-/**
- * A window's text without the dates it opens with, since they are shown on their own line;
- * `around` keeps the 「前后」 for that line. Text that opens otherwise is left whole.
- */
-export function windowBody(text: string): { around: boolean; text: string } {
-  const m = DATE_LEAD.exec(text);
-  return m ? { around: !!m[1], text: text.slice(m[0].length).replace(/^([^。！？]+)，属[吉凶耗]应。/u, '$1。') }
-    : { around: false, text };
-}
-
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /**
@@ -207,7 +210,7 @@ export function windowDates(dates: readonly string[], castingDate: string | null
   }
   const year = castingDate?.slice(0, 4);
   let shownMonth = '';
-  return runs
+  const parts = runs
     .map(([a, b]) => {
       const [ay, am, ad] = [a.slice(0, 4), Number(a.slice(5, 7)), Number(a.slice(8, 10))];
       const [by, bm, bd] = [b.slice(0, 4), Number(b.slice(5, 7)), Number(b.slice(8, 10))];
@@ -222,8 +225,36 @@ export function windowDates(dates: readonly string[], castingDate: string | null
       const head = `${ay !== year && fresh ? `${ay}年` : ''}${fresh ? `${am}月` : ''}${ad}`;
       if (a === b) return `${head}日`;
       return am === bm && ay === by ? `${head}–${bd}日` : `${head}日–${by !== ay ? `${by}年` : ''}${bm}月${bd}日`;
-    })
-    .join(lang === 'en' ? ', ' : '、');
+    });
+  if (lang !== 'en') return parts.join('、');
+  // 「Dec 4, 15」 reads as a year: English says 「Dec 4 and 15」, 「Dec 4, 9 and 15」.
+  return parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
+}
+
+const str = (v: unknown) => (typeof v === 'string' ? v : '');
+
+/**
+ * The server's English (content.en), checked piece by piece against the Chinese it stands beside:
+ * anything missing or of the wrong shape, and there is no English at all (the Chinese is shown).
+ */
+export function englishOf(raw: unknown, paragraphs: number, windows: number): { judgment: JudgmentEnglish; windows: { event: string; text: string }[] } | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const e = raw as Record<string, unknown>;
+  const paras = Array.isArray(e.paragraphs) ? e.paragraphs.map(str) : [];
+  if (!str(e.title) && !str(e.short)) return null;
+  if (paras.length !== paragraphs) return null;
+  const t = e.timing as Record<string, unknown> | undefined;
+  const ws = t && Array.isArray(t.windows) ? t.windows.map((w) => ({ event: str((w as Record<string, unknown>)?.event), text: str((w as Record<string, unknown>)?.text) })) : [];
+  const timingOk = windows === 0 || ws.length === windows;
+  return {
+    judgment: {
+      title: str(e.title),
+      short: str(e.short),
+      paragraphs: paras,
+      ...(t && timingOk ? { timing: { referenceNote: str(t.referenceNote), ...(Array.isArray(t.phaseNotes) ? { phaseNotes: t.phaseNotes.map(str) } : {}) } } : {}),
+    },
+    windows: timingOk ? ws : [],
+  };
 }
 
 const missing = (monthBranch: string | null, reason: MissingReason): CastJudgment => ({ state: 'missing', season: seasonOf(monthBranch), reason });
@@ -257,6 +288,7 @@ export async function judgmentFor(product: Pick<ProductRepository, 'getContent'>
     }
     const timing = content.timingSection;
     const decision = content.decision as { id?: string } | undefined;
+    const en = englishOf((content as { en?: unknown }).en, content.paragraphs?.length ?? 0, timing?.windows?.length ?? 0);
     return {
       state: 'ready',
       source: 'product',
@@ -274,7 +306,15 @@ export async function judgmentFor(product: Pick<ProductRepository, 'getContent'>
         ? {
             referenceNote: timing.referenceNote,
             ...(timing.phaseNotes ? { phaseNotes: [...timing.phaseNotes] } : {}),
-            windows: chronological(timing.windows.map((w) => ({ event: w.event, valence: w.valence, text: w.text, dates: isoDates(w.displayedDates) }))),
+            windows: chronological(
+              timing.windows.map((w, i) => ({
+                event: w.event,
+                valence: w.valence,
+                text: w.text,
+                dates: isoDates(w.displayedDates),
+                ...(en?.windows[i] ? { en: en.windows[i] } : {}),
+              })),
+            ),
           }
         : null,
       calculation: publicCalculation(content.calculationExplanation?.paragraphs ?? []),
@@ -284,10 +324,30 @@ export async function judgmentFor(product: Pick<ProductRepository, 'getContent'>
       monthBranch: c.monthBranch,
       ...(access === 'brief' ? { partial: true as const } : {}),
       ...(access === 'full' && grantedBy ? { grantedBy } : {}),
+      ...(en ? { en: en.judgment } : {}),
     };
   } catch (e) {
     if ((e as Error).message === 'daily-limit') return missing(c.monthBranch, 'daily-limit');
     console.error('断语 lookup failed', e);
     return missing(c.monthBranch, 'unavailable');
   }
+}
+
+/**
+ * The words of a 断语 as shown: its machine English when `english` and the reading has it, else the
+ * Chinese as written. `lang` is for the page's lang attribute (font and line breaking).
+ */
+export function shownWords(j: ProductJudgment, english: boolean) {
+  const en = english ? j.en : undefined;
+  return {
+    lang: (en ? 'en' : 'zh') as 'en' | 'zh',
+    translated: !!en,
+    title: en ? en.title : j.title,
+    short: en ? en.short : j.short,
+    paragraphs: en ? en.paragraphs : j.paragraphs,
+    /** A window's words, without the dates it opens with (they are shown on their own line). */
+    window: (w: TimingWindow) => (en && w.en ? w.en.text : windowBody(w.text).text),
+    /** A window's event alone (for a reminder). */
+    event: (w: Pick<TimingWindow, 'event' | 'en'>) => (en && w.en ? w.en.event : w.event),
+  };
 }

@@ -560,6 +560,12 @@ const zh = {
   jianMovingLabel: '动爻',
   /** English only: the 应期 note (the written note is Chinese). Empty = show the written one. */
   timingNoteOwn: '',
+  // 断语的英文机器翻译（中文界面不用）。
+  mtNote: '',
+  mtShowOriginal: '',
+  mtShowEnglish: '',
+  mtShowingOriginal: '',
+  valenceWord: (v: string) => `${v}应`,
   /** 体用 relation words; Chinese keeps the engine's own label (体克用 …). */
   relationWords: {} as Record<string, string>,
   jianUse: '用',
@@ -768,6 +774,9 @@ const zh = {
   remindDenied: '没有通知权限，可在手机的系统设置里为本应用打开通知。',
   notifyTitle: '应期到了',
   notifyBody: (when: string) => `有一卦说的应期是${when}，事情怎样了？点开记下结果。`,
+  notifyStartTitle: (valence: string) => (valence === '吉' || valence === '凶' || valence === '耗' ? `应期到了 · ${valence}应` : '应期到了'),
+  notifyStartBody: (when: string, watch: string, around = false) =>
+    watch ? `${when}${around ? '前后' : ''}，留意：${watch}` : `${when}${around ? '前后' : ''}是一卦说的应期，点开看看要留意什么。`,
   rdAddNote: '追加进展',
   rdOpen: '重看此卦',
   rdOpenReading: '看全文断语',
@@ -1348,6 +1357,11 @@ const en: Strings = {
   jianBody: 'Self',
   jianMovingLabel: 'moving',
   timingNoteOwn: 'Windows reckoned by the traditional method, for reference only, for matters already under way.',
+  mtNote: 'Machine-translated from the Chinese reading.',
+  mtShowOriginal: 'Show original',
+  mtShowEnglish: 'Show English',
+  mtShowingOriginal: 'Showing the original Chinese.',
+  valenceWord: (v: string) => (v === '吉' ? 'Favourable' : v === '凶' ? 'Unfavourable' : v === '耗' ? 'Costly' : v),
   relationWords: { body_controls_use: 'Self checks Matter', use_controls_body: 'Matter checks Self', body_generates_use: 'Self feeds Matter', use_generates_body: 'Matter feeds Self', equal: 'Self and Matter agree' } as Record<string, string>,
   jianUse: 'Matter',
   jianBriefKicker: 'In short',
@@ -1548,6 +1562,10 @@ const en: Strings = {
   remindDenied: 'Notifications are off for this app; turn them on in the phone’s settings.',
   notifyTitle: 'A timing window has come',
   notifyBody: (when: string) => `A reading pointed to ${when}. How did it go? Tap to note it.`,
+  notifyStartTitle: (valence: string) =>
+    valence === '吉' ? 'A favourable window opens today' : valence === '凶' ? 'A window to be careful in opens today' : valence === '耗' ? 'A costly window opens today' : 'A timing window opens today',
+  notifyStartBody: (when: string, watch: string, around = false) =>
+    watch ? `${around ? 'Around' : 'On'} ${when}, watch for this: ${watch}` : `A reading pointed to ${around ? 'around ' : ''}${when}. Tap to see what to watch for.`,
   rdAddNote: 'Add a note',
   rdOpen: 'Open this reading',
   rdOpenReading: 'Read the whole judgment',
