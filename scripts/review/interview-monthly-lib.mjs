@@ -89,8 +89,9 @@ export function shortLine3(timing,favourable) {
  const pick=(kinds,order)=>{let best=-1;timing.slots.forEach((s,i)=>{if(!kinds.test(s.kind)||!timing.dateMatches[i]?.displayedDates.length)return;if(best<0||order.indexOf(s.role)<order.indexOf(timing.slots[best].role))best=i;});return best;};
  // 判好先取名成一类（name-*，原书所说成事之日），没有才退到得助、比和一类。
  const res=pick(/^(name-support|name-body|name-overcome)$/,LINE3_GOOD);
- // 判不好只取克体之卦的事败之日（793 行）；耗力之日不上第三行。
- const i=favourable?(res>=0?res:pick(/^(support|equal)$/,LINE3_GOOD)):pick(/^control$/,LINE3_BAD);
+ // 判不好先取克体之卦的事败之日（793 行），没有才退到耗力之日（968 行，测试者「最多写耗力之日」），与 App watchWindow 一致。
+ const bad=pick(/^control$/,LINE3_BAD);
+ const i=favourable?(res>=0?res:pick(/^(support|equal)$/,LINE3_GOOD)):(bad>=0?bad:pick(/^drain$/,LINE3_BAD));
  // 原书不给日子的盘不显示第三行（测试者 2026-12-04，用户定），不编日子。
  if(i<0)return null;
  const when=(timing.paragraphs[i].match(/^可留意(.+?)前后/)||[])[1];

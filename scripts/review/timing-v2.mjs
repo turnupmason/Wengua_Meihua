@@ -47,6 +47,8 @@ for (let h = 1; h <= 64; h++) {
    else if (gen.length) need = {roles: gen, kinds: /^(name-support|support)$/, why: '生体之卦'};
    else if (eq.length) need = {roles: [...eq, 'body'], kinds: /^(equal|name-body)$/, why: '比和之卦'};
    else if (item === 'wealth-fortune' && over.length) need = {roles: over, kinds: /^name-overcome$/, why: '体克用之卦（求财 557 行）'};
+   // 判好而有克体之卦：《占卦诀》792 行「若有生体之卦，又有克体之卦，则事有阻节……便看克体卦气阻于几日」，须有一条「阻」（control，写结果晚到、通知后推）。
+   if (ctl.length && !t.some(s => s[0] === 'control' && ctl.includes(s[1]))) add(`判好而有克体之卦，缺一条阻节之日（${ctl.join('、')}）`);
    if (FAME.has(item) && !ctl.length && t.some(s => s[0] === 'name-support')) add('无克体之卦，名成之日看体卦，生体之卦只作得助（support），不标 name-support（553 行）');
    if (need && !t.some(s => need.kinds.test(s[0]) && need.roles.includes(s[1]))) add(`判好但没有成事吉期（应取${need.why}：${need.roles.join('、')}）`);
    if (!need && !FAME.has(item) && t.some(s => GOODK.test(s[0]))) add('判好、原书此盘不给成事之日，却写了吉期');

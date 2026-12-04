@@ -174,6 +174,11 @@
      - 阅读页第三行：`scripts/review/interview-monthly-lib.mjs` 的 `shortLine3`；
      - 面试检查接受 `timingUpgrade`：`check-interview-monthly.mjs`；
      - 填原第 10 栏：`fill-timing-upgrade-old.mjs`。
+   - **App 第三行（`apps/mobile/src/domain/judgment.ts` 的 `watchWindow`）**：已由 App 会话对齐到同一规则，与阅读页 `shortLine3` 在面试第 11 卦 72/72 一致。规则是：
+     - 判好先取名成一类（eventScope `positive-result-candidate`），没有才退到得助、比和；吉期卦位顺序本用、两互、变用，体卦排最后。
+     - 判不好凶期优先，没有才退到耗；凶、耗按变用、本用、两互的顺序取。
+     - 财运要用的 `name-overcome`，到时要在 `src/interview-manuscripts.js` 的 `promotionTimingKinds` 里补上，并让 `isResult` 认它。
+     - App 线上数据现在读五气稿，逐月稿的 `timingUpgrade` 接进运行数据后才会生效。
    - **铺开前的状态**：面试全库还要补名成之日 1,158 篇、凶期 700 篇；其余问项各自的 lib 也要照面试接上第三行与 `timingUpgrade`。
 
 4. **表白一问三答没分开**：
