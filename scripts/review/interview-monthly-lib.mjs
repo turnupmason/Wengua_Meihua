@@ -173,7 +173,7 @@ export function shortBlock(a,timing,delay) {
  const [c,adv]=a.short.split('\n'),l3=shortLine3(timing,a.outcome==='favourable');
  // 阻节：第三行后补一句耽搁约几天（原书按卦数计，见 delayNote）。
  const lag=delay?(delay.match(/约耽搁(.+?)天/)||[])[1]:null;
- return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意${plainTiming(l3)}${lag?`中途有阻碍，消息可能再晚约${lag}天。`:''}${a.outcome!=='favourable'?'已经面完的，看这一天。':''}`:'')];
+ return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意${plainTiming(l3)}${lag?`中途有阻碍，消息可能再晚约${lag}天。`:''}`:'')];
 }
 // 阅读页演示起卦日：每个月令取该节气月中的 12 日，「本月」就是这一篇的月份。
 export const DEMO_BY_BRANCH={寅:'2027-02-12',卯:'2027-03-12',辰:'2027-04-12',巳:'2027-05-12',午:'2027-06-12',未:'2027-07-12',申:'2027-08-12',酉:'2027-09-12',戌:'2027-10-12',亥:'2027-11-12',子:'2027-12-12',丑:'2028-01-12'};
@@ -195,7 +195,7 @@ export function renderHex(ctx,bundle) {
  const out=[`# ${id} · ${name}：六动爻与十二月令`,
  `本页为逐月长稿预览中的${name}，共 ${bundle.source.articles.length} 篇：六个动爻各写十二个月。`,
  `[返回预览目录](README.md) · [查看原版作对照](../${s}.md)`,
- `每篇的日子按那个月的演示起卦日（当月 12 日）换算，「本月」就是那一篇的月份；实际使用按你的起卦日换算。本页的“本轮”只指本轮面试。`];
+ `每篇的日子按那个月的演示起卦日（当月 12 日）换算，按「面试已经面完」演示，「本月」就是那一篇的月份。在 App 里填了面试日期的，日子从面试那天之后算起，结果不会早于面试；实际使用按你的起卦日换算。本页的“本轮”只指本轮面试。`];
  for(const a of bundle.source.articles) {
   const date=DEMO_BY_BRANCH[a.monthBranch],fav=a.outcome==='favourable';
   const r=readingFor(ctx,id,a,date),row=rowFor(bundle,a),raw=orderedTiming(displayTiming(resolveTiming(r,a,date),date),fav),delay=delayNote(r,fav);
@@ -211,7 +211,7 @@ export function renderHex(ctx,bundle) {
   const displayedLine=xiaoguoFourth?collatedLine:r.selectedMovingLine.text;
   const v4=a.short.includes('\n');
   out.push(`## ${r.selectedMovingLine.label}动 · ${a.monthBranch}月`,a.title,Object.values(r.stages).map(s=>s.name).join(' → '),...(v4?shortBlock(a,timing,delay):[]),...a.paragraphs,
-   '### 应期参考',...(timing.slots.length?[`以下为传统推算的参考窗口，日子按演示起卦日 ${date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日')}换算。`]:[]),...timing.paragraphs,...(!fav&&timing.slots.length&&!timing.slots.some(x=>x.kind==='control')?['按原书的取法，这一盘不给出结果的日子。上面的日子只是要你多花精力准备的时候，不是结果消息。']:[]),...(delay?[delay]:[]),
+   '### 应期参考',...(timing.slots.length?[`以下为传统推算的参考窗口，日子按演示起卦日 ${date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日')}换算。`]:[]),...timing.paragraphs,...(!fav&&timing.slots.length&&!timing.slots.some(x=>x.kind==='control')?['按原书的取法，这一卦不给出结果的日子。上面的日子只是要你多花精力准备的时候，不是结果消息。']:[]),...(delay?[delay]:[]),
    '<details>\n<summary>卦理与出处</summary>',
    `判断：本轮面试${a.outcome==='favourable'?'能通过':'不能通过'}。`+r.edges.map(e=>{const n=r.nodes.find(n=>n.role===e.targetRole);return LABELS[n.role]+n.trigram+n.element+REL_LABELS[e.type];}).join('；')+'。',
    `旺衰：${a.monthBranch}月，`+r.nodes.filter(n=>n.role!=='body_inherited').map(n=>LABELS[n.role]+n.trigram+n.element+n.strength.state).join('；')+'。',

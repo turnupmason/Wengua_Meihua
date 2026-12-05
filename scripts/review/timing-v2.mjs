@@ -222,6 +222,16 @@ for (let h = 1; h <= 64; h++) {
   { const m = (a.short + body).match(/(?<!离通过)(?<!离录用)还差一截|结局在你额外的付出上|已约好却没去|力气有限|不必发愁|开头说的那一样|这句原话描绘的是一种局势/u); if (m) add(`说不清或断人「${m[0]}」`); }
   { const m = body.match(/赞同证明不了|不等于所做的事一定合适|附和|收着用力|不靠加力|看方向|艰危|找苦吃/u); if (m) add(`正文仍带注家的意思「${m[0]}」，第二段只讲原话字面和一句面试提醒`); }
   if (a.chartNote) { const m = a.chartNote.match(/可补|没有转成|换来|补回|转成/u); if (m) add(`盘面栏写了结论「${m[0]}」`); }
+  // 第十五轮（试读员第三次按八类读者读，2026-12-04）：
+  // 判不过的第一句说对原因：有克体之卦的写没有有利条件又有阻碍；无克体之卦（结局体生用）的写结局要你额外付出、原书说这种情形办不成（体生用，名不可就）。不拿付出、处境打头。
+  if (!good) { const first = (a.paragraphs[0].match(/^[^。]*。/u) || [''])[0] + (a.paragraphs[0].split('。')[1] || '');
+    if (ctl.length && !(/有利/.test(first) && /阻碍|拦/.test(first))) add(`判不过第一句没说对原因（应为没有有利条件、又有阻碍）：${first.slice(0, 40)}`);
+    if (!ctl.length && /有利条件/.test(c1)) add(`无阻碍的判不过，结论行仍拿缺有利条件当原因（应为结局要你额外付出，原书说这种情形办不成）：${c1}`);
+    { const m = first.match(/处境|付出却|投入却|精力没有换回|换不回/u); if (m && ctl.length) add(`判不过第一句拿「${m[0]}」打头，原因应先说没有有利条件又有阻碍`); } }
+  { const m = body.match(/放下身段|放低身段|降身|愿意和人结合|和人结亲|结伴往前的好处/u); if (m) add(`正文仍是注家的引申「${m[0]}」，第二段只讲原话字面`); }
+  if (a.chartNote) { const m = a.chartNote.match(/不足以补|仍能补接|补接|不足以/u); if (m) add(`盘面栏写了结论「${m[0]}」`); }
+  { const m = String(a.title).match(/肯|含混|兼顾之中|相成|所凭|强推|换取完整|无据处|守护|根基|恃/u); if (m) add(`标题书面腔或评人「${m[0]}」：${a.title}`); }
+  { const m = body.match(/就出不了错|就站得住|一定能|准能/u); if (m) add(`许诺「${m[0]}」`); }
   const lead = a.paragraphs[0].split(/(?<=[。！？])/u).slice(0, 2).join('').replace(/「[^」]*」/gu, '');
   for (const [name, re] of TERMS) { const m = lead.match(re); if (m) { add(`详断第一段前两句有术语（${name}）「${m[0]}」，白话起头、术语后移`); break; } }
  }
@@ -269,6 +279,8 @@ for (let h = 1; h <= 64; h++) {
   [arts, /照实/u, 12, '「照实」', a => a.short + a.paragraphs.join('')],
   [arts, /不等于/u, 8, '「不等于」', a => a.paragraphs.join('')],
   [arts, /没必要|犯不着/u, 6, '「没必要、犯不着」', a => a.paragraphs.join('')],
+  [arts, /成立的[^。]{0,8}留|失效的[^。]{0,6}放|留着成立|放下失效/u, 3, '「成立的留着、失效的放下」一类', a => a.paragraphs.join('')],
+  [arts, /已定[^。]{0,10}待确认|已落实[^。]{0,10}待/u, 4, '「已定的和待确认的分开」一类', a => a.paragraphs.join('')],
   // 第十轮：按意思再收一层。
   [arts, /答应|应承|应下/u, 3, '「答应、应承」一类', a => a.short + a.paragraphs.join('')],
   [arts, /如实归属|是谁做的|出自谁|如实分开|如实归给|归给别人|别人负责的部分/u, 6, '「别人的贡献如实归属」一类', a => a.short + a.paragraphs.join('')],
