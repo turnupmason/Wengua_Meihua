@@ -21,7 +21,13 @@ function dateList(rows,castingDate,viewDate){
  return labels.join('、');
 }
 /** Only date labels are dynamic. Every surrounding sentence and paragraph is already stored. */
-export function resolveManuscriptDates({paragraphs,dateSlots,reading,castingDate,viewDate,timingScale,timingContext={}}){
+/**
+ * `after` / `firstDay` (面试问项, 用户 2026-12-04; the same display rule as the reading pages'
+ * displayTiming in scripts/review/interview-monthly-lib.mjs): candidates are days strictly after
+ * `after` (the casting day itself, or the interview day when later), and each slot shows its first
+ * candidate, with the next day only when it follows at once. Without them, the old behaviour.
+ */
+export function resolveManuscriptDates({paragraphs,dateSlots,reading,castingDate,viewDate,timingScale,timingContext={},after,firstDay=false}){
  const missing=[];
  if(!castingDate)missing.push('castingDate');
  if(timingScale!=='day')missing.push('explicit day scale');
@@ -33,8 +39,11 @@ export function resolveManuscriptDates({paragraphs,dateSlots,reading,castingDate
  let output=[...paragraphs];const dateMatches=[];
  for(const slot of dateSlots){
   if(!slot.id||slot.token!==`{{date:${slot.id}}}`||!slot.branches?.length||slot.branches.some(b=>!branches.includes(b))||!slot.event||!slot.valence||!slot.sourceIds?.length)throw new Error('Manuscript date declaration invalid');
-  const matches=findUpcomingCivilDayMatches({castingDate,branches:slot.branches});
-  const displayed=matches.matches.slice(0,slot.displayLimit||2);
+  const matches=findUpcomingCivilDayMatches({castingDate,branches:slot.branches,...(after?{after}:{})});
+  const [m0,m1]=matches.matches,nextDay=m0&&new Date(Date.parse(m0.date+'T00:00:00Z')+864e5).toISOString().slice(0,10);
+  // The next day counts even when it falls in the next month (matches only cover one month).
+  const follows=m0&&(m1?.date===nextDay||slot.branches.includes(getCivilDay(nextDay).dayBranch));
+  const displayed=firstDay?(m0?(follows?[m0,m1?.date===nextDay?m1:{date:nextDay}]:[m0]):[]):matches.matches.slice(0,slot.displayLimit||2);
   const sentence=displayed.length?slot.prefix+dateList(displayed,castingDate,viewDate)+slot.suffix:slot.emptyText;
   output=output.map(p=>p.split(slot.token).join(sentence));
   dateMatches.push({slotId:slot.id,event:slot.event,valence:slot.valence,sourceIds:slot.sourceIds,

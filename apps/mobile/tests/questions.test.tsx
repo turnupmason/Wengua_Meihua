@@ -71,7 +71,7 @@ function toConfirm() {
 }
 
 /** Fields that would bring up the system keyboard. */
-const keyboardFields = () => [...document.querySelectorAll('textarea, input, [contenteditable="true"]')].filter((el) => !['checkbox', 'datetime-local'].includes((el as HTMLInputElement).type));
+const keyboardFields = () => [...document.querySelectorAll('textarea, input, [contenteditable="true"]')].filter((el) => !['checkbox', 'datetime-local', 'date'].includes((el as HTMLInputElement).type));
 
 /** A cast of 水风井 九五 in 亥月 on 2026-11-11 (己丑日): its 断语 is written. */
 const WELL: JudgmentInput = { questionId: INTERVIEW, primaryId: 48, movingLine: 5, method: 'classical-time', monthBranch: '亥', dayGanzhi: '己丑', localWallClock: '2026-11-11T09:00' };
@@ -192,6 +192,11 @@ describe('click-only home', () => {
     fireEvent.click(screen.getByRole('button', { name: /求职录用/ }));
     expect(last).toMatchObject({ questionId: JOB, domainId: 'domain-09', topicId: 'career' });
     expect(screen.getByRole('region', { name: STRINGS.zh.confirmTitle })).toBeTruthy();
+    expect(entryProblem(last)).toBeNull();
+    // 求职录用 asks the interview day (optional; blank when already interviewed).
+    const day = screen.getByLabelText(STRINGS.zh.interviewDateLabel) as HTMLInputElement;
+    fireEvent.change(day, { target: { value: '2099-01-08' } });
+    expect(last.eventDate).toBe('2099-01-08');
     expect(entryProblem(last)).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /所问之事.*求职录用/ }));
     expect(screen.getByRole('button', { name: /求职录用/ }).getAttribute('aria-current')).toBe('true');
@@ -544,6 +549,28 @@ describe('断语 lookup (createProductRepository)', () => {
 describe('cast, reading and 问事录', () => {
   const form = (o: Partial<EntryForm> = {}): EntryForm => ({ ...EMPTY_FORM, questionId: INTERVIEW, topicId: 'career', domainId: 'domain-09', ...o });
   const opts = (now: Date) => ({ lang: 'zh' as const, timeZone: 'Asia/Shanghai', calendarPolicy: {}, now });
+
+  it('面试日期 (2026-12-04): kept with the cast, and the dates to watch count from the day after it', async () => {
+    const { library, product } = await testKnowledge();
+    const now = new Date('2026-12-20T09:00:00+08:00');
+    // A day already passed (or the casting day) is an interview that is over: not kept.
+    expect(castRequest(form({ eventDate: '2026-12-20' }), opts(now)).eventDate).toBeUndefined();
+    expect(castRequest(form({ eventDate: '2027-01-08' }), opts(now)).eventDate).toBe('2027-01-08');
+    // Only the interview question asks it.
+    expect(castRequest(form({ questionId: 'career.promotion-pay', eventDate: '2027-01-08' }), opts(now)).eventDate).toBeUndefined();
+    const look = async (eventDate: string) => {
+      const base = freezeCast(library, castRequest(form({ eventDate }), opts(now)), { castId: `c-${eventDate}`, now });
+      expect(base.eventDate).toBe(eventDate || undefined);
+      return (await judgmentFor(product, questionById(INTERVIEW)!, judgmentInput(base)!)) as ProductJudgment;
+    };
+    const later = await look('2027-01-08');
+    const plain = await look('');
+    expect(later.state).toBe('ready');
+    const days = (j: ProductJudgment) => (j.timing?.windows ?? []).flatMap((w) => w.dates);
+    expect(days(later).length).toBeGreaterThan(0);
+    for (const d of days(later)) expect(d > '2027-01-08').toBe(true);
+    for (const d of days(plain)) expect(d > plain.castingDate).toBe(true);
+  });
 
   it('full ritual and 简洁问事 cast the same request and look up the same 断语', async () => {
     const { library, product } = await testKnowledge();

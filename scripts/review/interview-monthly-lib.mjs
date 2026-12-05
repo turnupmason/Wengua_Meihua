@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {loadLibrary} from '../../src/index.js';
 import {createContextualReading, promotionTimingSlots, INTERVIEW_V3_PROFILE} from '../../src/interview-manuscripts.js';
 import {resolveManuscriptDates} from '../../src/prewritten-manuscripts.js';
-import {findUpcomingCivilDayMatches,formatUpcomingCivilDay} from '../../src/day-calendar.js';
+import {findUpcomingCivilDayMatches,formatUpcomingCivilDay,getCivilDay} from '../../src/day-calendar.js';
 import {readFileSync} from 'node:fs';
 
 export const MONTHS = [...'寅卯辰巳午未申酉戌亥子丑'];
@@ -117,7 +117,9 @@ export function displayTiming(timing,castingDate){
  const next=d=>new Date(Date.parse(d+'T00:00:00Z')+864e5).toISOString().slice(0,10);
  const rows=timing.slots.map((slot,i)=>{
   const m=findUpcomingCivilDayMatches({castingDate,branches:slot.branches,isEligible:r=>r.date!==castingDate}).matches;
-  const shown=m.length?(m[1]&&m[1].date===next(m[0].date)?[m[0],m[1]]:[m[0]]):[];
+  // 紧挨的第二天落在下个月也算（与 src/prewritten-manuscripts.js 的 firstDay 同规则）。
+  const follows=m.length&&(m[1]?.date===next(m[0].date)||slot.branches.includes(getCivilDay(next(m[0].date)).dayBranch));
+  const shown=m.length?(follows?[m[0],m[1]?.date===next(m[0].date)?m[1]:{date:next(m[0].date)}]:[m[0]]):[];
   const labels=shown.map(r=>formatUpcomingCivilDay(r.date,{castingDate}));
   const head=l=>l.replace(/\d+号$/,'');
   const label=labels.length===2&&head(labels[0])===head(labels[1])?labels[0].replace(/号$/,'')+'、'+labels[1].slice(head(labels[1]).length):labels.join('、');

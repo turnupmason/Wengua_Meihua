@@ -7,6 +7,18 @@ import type { EntryForm } from './HomeOverlay';
 
 const num = (v: string) => (v.trim() === '' ? undefined : Number(v));
 
+/** The interview question (求职录用 reads it): it asks for the interview day (2026-12-04 用户定). */
+const INTERVIEW = 'career.interview.interview-pass';
+export const asksInterviewDate = (questionId: string | null | undefined) => {
+  const q = questionById(questionId);
+  return !!q && (q.content_id ?? q.question_id) === INTERVIEW;
+};
+
+/** The interview day as given, when the question asks for it and it is a day after `today`. */
+export function interviewDateOf(f: Pick<EntryForm, 'questionId' | 'eventDate'>, today: string): string | undefined {
+  return asksInterviewDate(f.questionId) && /^\d{4}-\d{2}-\d{2}$/.test(f.eventDate) && f.eventDate > today ? f.eventDate : undefined;
+}
+
 export function entryInputs(f: EntryForm): MethodInputs {
   switch (f.method) {
     case 'classical-time':
@@ -58,14 +70,19 @@ export function entryProblem(f: EntryForm): 'question' | 'conditions' | 'numbers
 export function castRequest(f: EntryForm, o: { lang: 'zh' | 'en'; timeZone: string; calendarPolicy: Partial<CalendarPolicy>; now?: Date }): CastRequest {
   const q = questionById(f.questionId);
   const custom = f.customTime && f.customAt ? new Date(f.customAt) : null;
+  const instant = custom ?? o.now ?? new Date();
+  // The casting day on this device; an interview day not after it is an interview already over.
+  const castDay = new Intl.DateTimeFormat('en-CA', { timeZone: o.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(instant);
+  const eventDate = interviewDateOf(f, castDay);
   return {
     method: f.method,
     questionId: f.questionId ?? undefined,
     // The wording as shown when it was chosen (kept with the record).
     question: q ? questionWording(q, f.conditions, o.lang) : '',
     conditions: f.conditions,
+    ...(eventDate ? { eventDate } : {}),
     inputs: entryInputs(f),
-    instant: custom ?? o.now ?? new Date(),
+    instant,
     customInstant: !!custom,
     timeZone: o.timeZone,
     calendarPolicy: o.calendarPolicy,

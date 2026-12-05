@@ -33,6 +33,11 @@ export interface CastRequest {
   month: string;
   date: string;
   method: string;
+  /**
+   * 面试日期 (2026-12-04 用户定), when given and later than the cast: the 应期 count from the day after it.
+   * Only present when asked, so the requests of earlier casts compare as before.
+   */
+  event?: string;
 }
 
 export interface ReadingDeps {
@@ -88,6 +93,14 @@ export function parseBody(body: unknown): { castId: string; localDay: string; tu
   if (!Number.isInteger(o.movingLine) || (o.movingLine as number) < 1 || (o.movingLine as number) > 6) return null;
   if (typeof o.monthBranch !== 'string' || o.monthBranch.length !== 1 || !BRANCHES.includes(o.monthBranch)) return null;
   if (typeof o.castingDate !== 'string' || !DAY.test(o.castingDate)) return null;
+  // 面试日期: optional; a civil day no earlier than the cast and within a year of it.
+  let eventDate: string | undefined;
+  if (o.eventDate !== undefined) {
+    if (typeof o.eventDate !== 'string' || !DAY.test(o.eventDate)) return null;
+    const span = (Date.parse(`${o.eventDate}T00:00:00Z`) - Date.parse(`${o.castingDate}T00:00:00Z`)) / 864e5;
+    if (!(span >= 0 && span <= 366)) return null;
+    if (span > 0) eventDate = o.eventDate;
+  }
   const method = isObject(o.timingContext) ? o.timingContext.castingMethod : undefined;
   if (typeof method !== 'string' || !METHODS.includes(method)) return null;
   const ctx: Record<string, string | number> = {};
@@ -111,8 +124,9 @@ export function parseBody(body: unknown): { castId: string; localDay: string; tu
     castingDate: o.castingDate,
     timingScale: 'day',
     timingContext: { castingMethod: method, periodMethod: 'element-qi' },
+    ...(eventDate ? { eventDate } : {}),
   };
-  const request: CastRequest = { q: o.questionId, ctx, hex: o.primaryId as number, line: o.movingLine as number, month: o.monthBranch, date: o.castingDate, method };
+  const request: CastRequest = { q: o.questionId, ctx, hex: o.primaryId as number, line: o.movingLine as number, month: o.monthBranch, date: o.castingDate, method, ...(eventDate ? { event: eventDate } : {}) };
   return { castId, localDay, tutorial: body.tutorial === true, lang: body.lang === 'en' ? 'en' : 'zh', options, request };
 }
 

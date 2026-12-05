@@ -117,6 +117,8 @@ export interface JudgmentInput {
   /** Local wall clock of the cast, e.g. 2026-11-11T09:30. */
   localWallClock: string | null;
   conditions?: Record<string, string>;
+  /** 面试日期 (YYYY-MM-DD), when the interview is after the cast: the 应期 count from the day after it. */
+  eventDate?: string;
 }
 
 const addDays = (date: string, n: number) => {
@@ -281,6 +283,8 @@ export async function judgmentFor(product: Pick<ProductRepository, 'getContent'>
       monthBranch: c.monthBranch as never,
       monthOrder: resolveMonthSlot({ monthBranch: c.monthBranch as never })?.qi,
       castingDate,
+      // 面试日期 (用户 2026-12-04): only a day after the cast moves the start; the 原书 day kind is unchanged.
+      ...(c.eventDate && /^\d{4}-\d{2}-\d{2}$/.test(c.eventDate) && c.eventDate > castingDate ? { eventDate: c.eventDate } : {}),
       timingScale: 'day',
       timingContext: { castingMethod: castingMethodOf(c.method) as never, periodMethod: 'element-qi' },
     });
@@ -390,7 +394,9 @@ function firstBy(ws: readonly TimingWindow[], ok: (w: TimingWindow) => boolean, 
  * The window the 简断's third line names (2026-12-04 用户定：第三行「留意某日前后：事件」由 App 按应期生成;
  * the same rule as the reading pages' shortLine3, scripts/review/interview-monthly-lib.mjs):
  *  - 判好: a 名成 day first (原书所说成事之日), else a 得助、比和 day, in the order 本用、两互、变用、体卦;
- *  - 判不好: the 事败 day of a 克体之卦 first (793), else a 耗力 day (968), in the order 变用、本用、两互.
+ *  - 判不好: the 事败 day of a 克体之卦 (793), in the order 变用、本用、两互. A 耗力 day is not put on this
+ *    line (用户 2026-12-04, 真人测试者: 「对方还在要材料」 under 不能通过 reads as hope); it stays in the 应期.
+ *    Readings without kinds (older items) still fall back to a 耗 day.
  * Never the opposite of the verdict above it (no 吉 day under 过不了). Null when the 原书 gives no day.
  * Readings without kinds (other items) go by 吉/凶/耗 alone.
  */
@@ -405,7 +411,7 @@ export function watchWindow(j: Pick<ProductJudgment, 'decisionId' | 'timing'>): 
   }
   const bad = kinds ? (w: TimingWindow) => w.kind === 'control' : (w: TimingWindow) => w.valence === '凶';
   const drain = kinds ? (w: TimingWindow) => w.kind === 'drain' : (w: TimingWindow) => w.valence === '耗';
-  const found = firstBy(ws, bad, BAD_ROLES) ?? firstBy(ws, drain, BAD_ROLES);
+  const found = firstBy(ws, bad, BAD_ROLES) ?? (kinds ? null : firstBy(ws, drain, BAD_ROLES));
   if (found || FAILS.test(id)) return found;
   return firstBy(ws, (w) => w.valence === '吉', GOOD_ROLES);
 }

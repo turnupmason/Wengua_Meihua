@@ -36,6 +36,8 @@ describe('简断三行', () => {
     expect(watchWindow(judgment('career.interview/favourable', [k('support', '吉', 'use', '2026-12-02')]))?.kind).toBe('support');
     const bad = judgment('career.interview/difficult', [k('drain', '耗', 'use', '2026-12-02'), k('control', '凶', 'use', '2026-12-03'), k('control', '凶', 'changed_use', '2026-12-08')]);
     expect(watchWindow(bad)?.role).toBe('changed_use');
+    // 用户 2026-12-04：判不好不拿耗力日上第三行（「对方还在要材料」读来像还有希望），没有事败之日就不显示。
+    expect(watchWindow(judgment('career.interview/difficult', [k('drain', '耗', 'changed_use', '2026-12-02')]))).toBeNull();
   });
 
   it('no window after the end point: 先等来没通过的消息，后又来补材料 is not listed', () => {

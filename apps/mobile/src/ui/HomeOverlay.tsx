@@ -31,6 +31,7 @@ import { DIRECTIONS, METHODS, TRIGRAM_EXAMPLES, TRIGRAMS, type ClassicalMethod, 
 import { castTimeText, deviceTimeZone } from './timeText';
 import { DOMAINS, SAFETY, enabledQuestions, questionById, questionWording, readinessOf, subtypeById, type CatalogDomain, type CatalogQuestion, type CatalogSubtype, type DomainId, type Readiness } from '../domain/questionCatalog';
 import { BackLayer } from './edgeSwipe';
+import { asksInterviewDate } from './entry';
 
 /** 立问 and 确认 move as pages (motion.css): long enough to see, short enough not to wait on. */
 const FLOW_MS = 320;
@@ -56,6 +57,8 @@ export interface EntryForm {
   customAt: string;
   /** The domain of the chosen question. */
   topicId: DomainId | null;
+  /** 面试日期 (YYYY-MM-DD), for the interview question only; '' when not given (already interviewed). */
+  eventDate: string;
 }
 
 /** Every method's own inputs, empty: each method keeps nothing of another's (物数 is not 声音). */
@@ -77,6 +80,7 @@ export const EMPTY_FORM: EntryForm = {
   directionTrigram: '',
   customTime: false,
   customAt: '',
+  eventDate: '',
 };
 
 interface Props {
@@ -518,6 +522,19 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
   const ready = chosen ? readinessOf(chosen) : null;
   // Reference and guidance questions are read at once: no method, time or pace to choose.
   const readOnly = ready === 'reference' || ready === 'guidance';
+  // 面试日期 (2026-12-04 用户定): when the interview is still ahead, the 应期 count from the day after it.
+  const interviewDateField = !readOnly && asksInterviewDate(form.questionId) ? (
+    <label className="custom-at interview-date">
+      <span className="interview-date-label">{t.interviewDateLabel}</span>
+      <input type="date" value={form.eventDate} min={localInputValue(new Date()).slice(0, 10)} aria-label={t.interviewDateLabel} onChange={(e) => f('eventDate', e.target.value)} />
+      {form.eventDate && (
+        <button type="button" className="interview-date-clear" onClick={() => f('eventDate', '')}>
+          {t.interviewDateClear}
+        </button>
+      )}
+      <small>{t.interviewDateHint}</small>
+    </label>
+  ) : null;
   // The field last tapped stays lit after its drawer closes (even with nothing chosen there); a matter
   // chosen elsewhere does not pull it back.
   const litDomain = drawer?.domain_id ?? lastDomain ?? chosen?.domain_id ?? null;
@@ -575,6 +592,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
       </button>
     )}
     {chosenSubtype?.safety && <p className="ask-safety compact">{SAFETY[chosenSubtype.safety][lang]}</p>}
+    {interviewDateField}
     {!readOnly && (
       <>
         <div className="cast-row">
@@ -962,6 +980,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
           </button>
         )}
         {chosenSubtype?.safety && <p className="ask-safety compact">{SAFETY[chosenSubtype.safety][lang]}</p>}
+        {interviewDateField}
         {!readOnly && (
           <>
             <div className="cast-row">

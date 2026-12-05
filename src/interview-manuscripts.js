@@ -290,12 +290,16 @@ export function createInterviewManuscriptRepository({library,readJSON,includeHis
   const timingBody=hasTiming?row.timingSlots.map(s=>s.token):phaseNotes;
   const paragraphs=[...stages,'应期：'+[timingNote,...timingBody].join('\n'),...(summary?[summary]:[])];
   const allSlots=hasTiming?[...row.timingSlots,...row.voidTimingSlots]:[];
-  const dates=hasTiming?resolveManuscriptDates({paragraphs,dateSlots:allSlots,reading,castingDate:options.castingDate,viewDate:options.viewDate,timingScale:options.timingScale,timingContext:options.timingContext}):
+  // 面试问项（用户 2026-12-04）：起卦当天不算，每条只给头一天（紧挨的第二天才一起写）；填了面试日期的，从面试那天之后算起。
+  // 原书取哪一种日子不变，只是起点放在面试之后。
+  const interviewDay=question.id===INTERVIEW_QUESTION_ID&&typeof options.eventDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(options.eventDate)&&options.eventDate>options.castingDate?options.eventDate:undefined;
+  const dayRule=question.id===INTERVIEW_QUESTION_ID?{after:interviewDay??options.castingDate,firstDay:true}:{};
+  const dates=hasTiming?resolveManuscriptDates({paragraphs,dateSlots:allSlots,reading,castingDate:options.castingDate,viewDate:options.viewDate,timingScale:options.timingScale,timingContext:options.timingContext,...dayRule}):
    {status:'resolved',paragraphs,dateMatches:[],castingDate:reading.castingDate,dayGanzhi:reading.dayGanzhi};
   if(dates.status!=='resolved')throw new Error('Complete interview context failed to resolve dates');
   const dateResolution={...dates,interpretationReviewed:false,independentInterpretationReview:'pending',dateMatches:dates.dateMatches.map(d=>{
    const slot=allSlots.find(s=>s.id===d.slotId);
-   const rendered=resolveManuscriptDates({paragraphs:[slot.token],dateSlots:[slot],reading,castingDate:options.castingDate,viewDate:options.viewDate,timingScale:options.timingScale,timingContext:options.timingContext});
+   const rendered=resolveManuscriptDates({paragraphs:[slot.token],dateSlots:[slot],reading,castingDate:options.castingDate,viewDate:options.viewDate,timingScale:options.timingScale,timingContext:options.timingContext,...dayRule});
    return {...d,text:rendered.paragraphs[0],eventScope:slot.eventScope,targetBranches:[...slot.branches],calculationBasis:slot.calculationBasis};
   })};
   const timingSection={title:'应期参考',referenceNote:timingNote,castingDate:reading.castingDate,

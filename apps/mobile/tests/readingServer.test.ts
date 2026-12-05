@@ -135,6 +135,27 @@ describe('/api/reading answers', () => {
     expect(parseBody({ ...BODY, options: { ...OPTIONS, timingContext: { castingMethod: 'other' } } })).toBeNull();
     expect(parseBody({ ...BODY, options: { ...OPTIONS, context: { 'a b': 1 } } })).toBeNull();
   });
+
+  it('面试日期 (2026-12-04): optional, not before the cast, within a year; kept with the cast request', async () => {
+    const at = (eventDate: unknown) => parseBody({ ...BODY, options: { ...OPTIONS, eventDate } });
+    expect(at('2026-11-20')?.options).toMatchObject({ eventDate: '2026-11-20' });
+    expect(at('2026-11-20')?.request.event).toBe('2026-11-20');
+    // The day of the cast itself, or none: as before (the request compares as before).
+    expect(at('2026-11-11')?.options).not.toHaveProperty('eventDate');
+    expect(at('2026-11-11')?.request).not.toHaveProperty('event');
+    expect(parseBody(BODY)?.request).not.toHaveProperty('event');
+    expect(at('2026-11-10')).toBeNull();
+    expect(at('2027-12-01')).toBeNull();
+    expect(at('soon')).toBeNull();
+    // The dates to watch count from the day after the interview.
+    const withDay = await answerReading({ ...BODY, options: { ...OPTIONS, eventDate: '2026-11-25' } }, fixed({ access: 'full', reason: 'member' }).deps);
+    const ws = (withDay.body.content as { timingSection: { windows: { displayedDates: string[] }[] } }).timingSection.windows;
+    expect(ws.length).toBeGreaterThan(0);
+    for (const w of ws) for (const d of w.displayedDates) expect(d > '2026-11-25').toBe(true);
+    const plain = await answerReading(BODY, fixed({ access: 'full', reason: 'member' }).deps);
+    for (const w of (plain.body.content as { timingSection: { windows: { displayedDates: string[] }[] } }).timingSection.windows)
+      for (const d of w.displayedDates) expect(d > '2026-11-11').toBe(true);
+  });
 });
 
 describe('sign-in check', () => {

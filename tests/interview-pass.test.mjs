@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { AUDIT_CHECKS, createProductRepository, findUpcomingCivilDayMatches, loadLibrary, MONTH_SLOTS } from '../src/index.js';
+import { AUDIT_CHECKS, createProductRepository, findUpcomingCivilDayMatches, getCivilDay, loadLibrary, MONTH_SLOTS } from '../src/index.js';
 import { checkChartFacts } from './helpers/chart-facts.mjs';
 
 const library = await loadLibrary();
@@ -107,8 +107,11 @@ test('all interview month keys retain authored copy, sources, layout, and comput
     assert.deepEqual(result.narrativeParagraphs.map(p => p.split('：',1)[0]), ['开局','过程','结局','总断']);
     assert.equal(result.timingSection.windows.length, row.timingSlots.length);
     for (const window of result.timingSection.windows) {
-     const expected = findUpcomingCivilDayMatches({castingDate:date, branches:window.targetBranches});
-     assert.deepEqual(window.displayedDates, expected.matches.slice(0,2).map(day => day.date));
+     // 2026-12-04（用户定，与阅读页 displayTiming 同规则）：起卦当天不算；只给头一天，紧挨的第二天（跨月也算）才一起写。
+     const [first] = findUpcomingCivilDayMatches({castingDate:date, branches:window.targetBranches, after:date}).matches;
+     const next = first && new Date(Date.parse(first.date + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10);
+     const expected = !first ? [] : window.targetBranches.includes(getCivilDay(next).dayBranch) ? [first.date, next] : [first.date];
+     assert.deepEqual(window.displayedDates, expected);
      assert.ok(window.text.includes(window.event));
      assert.equal(window.text.split('，属' + window.valence + '应。').length, 2);
     }

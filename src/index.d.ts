@@ -115,7 +115,7 @@ export interface WealthTimingResolution {status:'resolved';mode:'current'|'histo
 export function resolveWealthFortuneTiming(options:{reading:Reading&{castingDate:string;monthBranch:Branch};specs:WealthTimingSpec[];referenceDate:string;castingDate?:string;mode?:'current'|'history';displayLimit?:number;endDate?:string}):WealthTimingResolution;
 export function createWealthFortunePreviewRepository(options:{library:Library;readJSON:(path:string)=>Promise<any>}):{getReading(options:{primaryId:number;movingLine:number;monthBranch:Branch;referenceDate?:string;castingDate?:string;mode?:'current'|'history';endDate?:string}):Promise<{status:'preview';key:string;article:any;reading:Reading;timing:WealthTimingResolution;productionAllowed:false}|{status:'requires-reviewed-preview';key:string}>};
 export interface UpcomingCivilDayMatches {castingDate:string;monthOffset:0|1|null;matches:readonly Readonly<UpcomingCivilDay>[];selectedCycle:null;scope:'calendar-candidates-only'}
-export function findUpcomingCivilDayMatches(options:{castingDate:string;branches:readonly Branch[];isEligible?:(day:Readonly<CivilDay&{display:string;kind:'calendar-match';selectedAsEventDate:false}>)=>boolean}):Readonly<UpcomingCivilDayMatches>;
+export function findUpcomingCivilDayMatches(options:{castingDate:string;branches:readonly Branch[];after?:string;isEligible?:(day:Readonly<CivilDay&{display:string;kind:'calendar-match';selectedAsEventDate:false}>)=>boolean}):Readonly<UpcomingCivilDayMatches>;
 export interface FullChartRelations {rootBodyId:string;rootTrigram:Trigram;rootElement:Element;visiblePositions:6;rootBodyCount:1;independentNodeIdentities:number;nodes:ReadonlyArray<Reading['nodes'][number]&{label:string;entityId:string;rootBodyId:string;isInheritedBody:boolean}>;pairs:readonly {a:string;b:string;aRole:string;bRole:string;aTrigram:Trigram;bTrigram:Trigram;type:RelationType;kind:'equal'|'generates'|'controls';from:string|null;to:string|null;sameEntity:boolean;assessments:readonly unknown[];usage:string;sourceIds:string[]}[];chains:readonly {kind:string;nodes:string[];sourceIds:string[];usage:string}[];sourceIds:readonly string[];numericEnergyScore:null}
 export function buildFullChartRelations(reading:Reading):Readonly<FullChartRelations>;
 
@@ -133,7 +133,7 @@ export function createQuestionRepository(options:{library:Library;readJSON?:(pat
 export function questionStoryContextKey(reading:Reading):string;
 export function getVoidProfileKey(reading:Reading):string;
 export function unpackManuscript(file:{textPool:string[];verdictPool:ManuscriptVerdict[];timingPool:ManuscriptDateSlot[][];sourceIds:string[]},record:{paragraphIds:number[];verdictId:number;timingId:number}):{paragraphs:string[];verdict:ManuscriptVerdict;dateSlots:ManuscriptDateSlot[];sourceIds:string[]};
-export function resolveManuscriptDates(options:{paragraphs:string[];dateSlots:ManuscriptDateSlot[];reading:Reading;castingDate?:string;viewDate?:string;timingScale?:'day'|'month'|'year'|'hour';timingContext?:TimingContext}):ManuscriptDateResolution;
+export function resolveManuscriptDates(options:{paragraphs:string[];dateSlots:ManuscriptDateSlot[];reading:Reading;castingDate?:string;viewDate?:string;timingScale?:'day'|'month'|'year'|'hour';timingContext?:TimingContext;after?:string;firstDay?:boolean}):ManuscriptDateResolution;
 
 export const INTERPRETATION_POLICY_VERSION:'interpretation-2.0.0';
 export const AUDIT_CHECKS:readonly string[];
@@ -160,7 +160,7 @@ export interface ProductQuestion {id:string;categoryId:string;subcategoryId:stri
 export interface ProductSubcategory {id:string;categoryId:string;slug:string;label:string;position:number;exampleQuestions:readonly string[];questions:readonly ProductQuestion[]}
 export interface ProductCategory {id:string;number:string;label:string;position:number;policy:string;subcategories:readonly ProductSubcategory[]}
 export interface ProductCatalog {schemaVersion:'1.0.0';contentVersion:string;productCatalogVersion:'2.1.0';categoryCount:6;subcategoryCount:30;questionCount:83;classicalDomainCount:18;selectionPolicy:{input:string;aiClassification:false;freeTextChangesQuestion:false;missingContent:string};objectPracticalAdvice:Readonly<Record<string,readonly string[]>>;categories:readonly ProductCategory[]}
-export interface ProductContentOptions {questionId:string;categoryId?:string;subcategoryId?:string;question_type?:string;context?:Readonly<Record<string,string|number>>;primaryId?:number;movingLine?:number;monthBranch?:Branch;monthOrder?:MonthOrderId;voidContext?:VoidOptions;castingDate?:string;viewDate?:string;timingScale?:'day'|'month'|'year'|'hour';timingContext?:TimingContext}
+export interface ProductContentOptions {questionId:string;categoryId?:string;subcategoryId?:string;question_type?:string;context?:Readonly<Record<string,string|number>>;primaryId?:number;movingLine?:number;monthBranch?:Branch;monthOrder?:MonthOrderId;voidContext?:VoidOptions;castingDate?:string;viewDate?:string;timingScale?:'day'|'month'|'year'|'hour';timingContext?:TimingContext;/** 面试日期: the 应期 count from the day after it (interview question only). */eventDate?:string}
 export interface MonthSlot {branch:Branch;qi:MonthOrderId;position:number;label:string}
 export const MONTH_SLOTS:readonly Readonly<MonthSlot>[];
 export const MONTH_SLOT_POLICY:Readonly<Record<string,unknown>>;

@@ -23,6 +23,11 @@ export interface CastRequest {
   questionId?: string;
   /** Answers to the question's fixed-option conditions, if it has any. */
   conditions?: Record<string, string>;
+  /**
+   * 面试日期 (YYYY-MM-DD), for the interview question only, when the interview is still ahead
+   * (2026-12-04 用户定): the 应期 count from the day after it. Absent when already interviewed.
+   */
+  eventDate?: string;
   domainId?: string;
   /** Which of the six 问事 domains it was asked under ('pro' = a classical category). */
   topicId?: string;
@@ -84,6 +89,8 @@ export interface CastRecord {
   subtypeId?: string;
   catalogVersion?: string;
   conditions?: Record<string, string>;
+  /** 面试日期 given at casting (see CastRequest.eventDate); kept with the record, never changed later. */
+  eventDate?: string;
   /** 时令 of the casting month (from the actual casting time). */
   season?: Season | null;
   /** The 断语 given at casting time, frozen as given (catalog questions only; see withJudgment). */
@@ -247,6 +254,7 @@ export function freezeCast(
           subtypeId: cq.subtype_id,
           catalogVersion: CATALOG_VERSION,
           ...(request.conditions && Object.keys(request.conditions).length ? { conditions: { ...request.conditions } } : {}),
+          ...(request.eventDate && /^\d{4}-\d{2}-\d{2}$/.test(request.eventDate) ? { eventDate: request.eventDate } : {}),
         }
       : {}),
     season,
@@ -274,7 +282,7 @@ export function freezeCast(
 /** What a frozen cast tells the 断语 lookup (judgmentFor). */
 export const judgmentInput = (r: CastRecord): JudgmentInput | null =>
   r.questionId
-    ? { questionId: r.questionId, primaryId: r.primaryId, movingLine: r.movingLine, method: r.method, monthBranch: r.context.monthBranch, dayGanzhi: r.context.dayGanzhi, localWallClock: r.localWallClock, conditions: r.conditions }
+    ? { questionId: r.questionId, primaryId: r.primaryId, movingLine: r.movingLine, method: r.method, monthBranch: r.context.monthBranch, dayGanzhi: r.context.dayGanzhi, localWallClock: r.localWallClock, conditions: r.conditions, ...(r.eventDate ? { eventDate: r.eventDate } : {}) }
     : null;
 
 /**
@@ -385,7 +393,7 @@ export const chargesToday = (r: Pick<CastRecord, 'judgment' | 'questionId'>) => 
 export interface RemoteCast {
   castId: string;
   createdAt: string;
-  request: { q: string; ctx?: Record<string, string | number>; hex: number; line: number; month: string; date: string; method: string };
+  request: { q: string; ctx?: Record<string, string | number>; hex: number; line: number; month: string; date: string; method: string; event?: string };
 }
 
 /**
@@ -410,7 +418,7 @@ export function restoredCast(library: Library, remote: RemoteCast, timeZone: str
   try {
     base = freezeCast(
       library,
-      { method: 'manual', questionId: r.q, conditions, instant: noon, timeZone, manual: { primaryId: r.hex, movingLine: r.line, monthBranch: r.month, dayGanzhi: calendar.dayGanzhi } },
+      { method: 'manual', questionId: r.q, conditions, ...(typeof r.event === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.event) ? { eventDate: r.event } : {}), instant: noon, timeZone, manual: { primaryId: r.hex, movingLine: r.line, monthBranch: r.month, dayGanzhi: calendar.dayGanzhi } },
       { castId: remote.castId, now: new Date(remote.createdAt) },
     );
   } catch {

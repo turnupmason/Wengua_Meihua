@@ -551,6 +551,10 @@ a { color: var(--gold); }
 .custom-at { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .custom-at input { min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(207, 174, 108, 0.4); background: rgba(20, 14, 10, 0.6); color: #f3e6cc; color-scheme: dark; }
 .custom-at small { font-size: 11px; color: #a99677; }
+/* 面试日期 (2026-12-04): under the chosen interview question, same field look as 指定时刻. */
+.interview-date { margin: 10px auto 0; max-width: 340px; text-align: center; }
+.interview-date-label { font-size: 13px; letter-spacing: 0.08em; }
+.interview-date-clear { min-height: 28px; padding: 0 10px; font-size: 12px; background: none; border: none; color: inherit; text-decoration: underline; }
 
 .home .enter-btn {
   align-self: stretch; margin: 2px 8px 0; min-height: 48px; border-radius: 999px; font: 600 18px var(--serif); letter-spacing: 0.6em; text-indent: 0.6em;

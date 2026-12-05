@@ -39,15 +39,24 @@ export function formatUpcomingCivilDay(date,{castingDate,viewDate=castingDate}={
  return `${y===vy?'':y+'年'}${m}月${d}号`;
 }
 
-/** Calendar candidates only: current month first, next month only if none survive review. */
-export function findUpcomingCivilDayMatches({castingDate,branches,isEligible}={}){
+/**
+ * Calendar candidates only: current month first, next month only if none survive review.
+ * `after` (optional, a civil date on or after the casting date): only days strictly after it are
+ * candidates, and "current month" is that day's month. Used when the matter itself happens later
+ * than the cast (面试日期, 用户 2026-12-04): the 原书 day kind is unchanged, only the start moves.
+ */
+export function findUpcomingCivilDayMatches({castingDate,branches,isEligible,after}={}){
  ordinal(castingDate);
  if(isEligible!==undefined&&typeof isEligible!=='function')throw new TypeError('isEligible must be a synchronous boolean predicate');
- const [year,month]=castingDate.split('-').map(Number);
+ if(after!==undefined&&ordinal(after)<ordinal(castingDate))throw new RangeError('after cannot precede the casting date');
+ const base=after??castingDate;
+ const [year,month]=base.split('-').map(Number);
  const maxOffset=year===LAST_YEAR&&month===12?0:1;
+ const next=d=>new Date((ordinal(d)+1)*DAY).toISOString().slice(0,10);
  for(let offset=0;offset<=maxOffset;offset++){
-  const start=offset===0?castingDate:new Date(Date.UTC(year,month,1)).toISOString().slice(0,10);
+  const start=offset===0?(after?next(after):castingDate):new Date(Date.UTC(year,month,1)).toISOString().slice(0,10);
   const end=new Date(Date.UTC(year,month+offset,0)).toISOString().slice(0,10);
+  if(start>end)continue;
   const matches=findCivilDayMatches({startDate:start,endDate:end,branches}).filter(row=>{
    if(!isEligible)return true;
    const eligible=isEligible(row);
