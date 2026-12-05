@@ -211,7 +211,7 @@ for (let h = 1; h <= 64; h++) {
   if (good) { const m = body.match(/处境[^。；]{0,10}(?:所以能成|所以可以成|才能成)|靠的是你这边处境|处境好[^。；]{0,6}所以/u); if (m) add(`把处境好写成能过的原因「${m[0]}」：能过是因为没有阻碍、有对你有利的条件`); }
   { const m = (a.short + body).match(/不会白费|能得到所求|你有自己的本事|你有经验/u); if (m) add(`安慰或断人「${m[0]}」`); }
   if (/耽搁几天/.test(body)) add('正文写「耽搁几天」，与简断「消息可能再晚约N天」统一');
-  if (!good && !/照常去|照常参加|照样去|还是去|照去/.test(a.short + body)) add('判不过的篇没回答「面试还没去的话要不要照常去」（测试者问）');
+  // 「照常去」第十六轮起不再篇篇要求（App 已可填面试日期；篇篇都写成了套话），改为每卦限量。
   { const m = body.match(/帮到你的有限|本来很足[^。]{0,8}帮得不多/u); if (m) add(`有利条件本身足、受克后的说法「${m[0]}」：与阻碍一侧对称，写「帮到你的少了一些」`); }
   // 第十四轮（试读员两人第二次按八类读者读，2026-12-04）：
   // 判不过的原因照原书《占卦诀》「如占吉事，无生体之卦，有克体之卦，则事不谐矣」：缺有利条件和有阻碍两样一起，不说阻碍不定输赢。
@@ -232,6 +232,18 @@ for (let h = 1; h <= 64; h++) {
   if (a.chartNote) { const m = a.chartNote.match(/不足以补|仍能补接|补接|不足以/u); if (m) add(`盘面栏写了结论「${m[0]}」`); }
   { const m = String(a.title).match(/肯|含混|兼顾之中|相成|所凭|强推|换取完整|无据处|守护|根基|恃/u); if (m) add(`标题书面腔或评人「${m[0]}」：${a.title}`); }
   { const m = body.match(/就出不了错|就站得住|一定能|准能/u); if (m) add(`许诺「${m[0]}」`); }
+  // 第十六轮（试读员第四次按八类读者读，2026-12-04）：
+  if (!good && !ctl.length && !/办不成|成不了|原书/.test(c1)) add(`无阻碍的判不过，结论行要说原书说这种情形办不成，不能只写要你多准备（读成多准备就能过）：${c1}`);
+  { const m = (a.short + body).match(/只要你|单方面|只剩你在付出|只有你在付出/u); if (m) add(`「${m[0]}」会读反或读成对方不理你`); }
+  { const m = (a.short + body).match(/你这边(?:本月|这个月)?(?:偏)?弱/u); if (m) add(`「${m[0]}」少了「处境」，读来像说你本人`); }
+  { const m = (a.short + body + JSON.stringify(a.timing)).match(/没有选上你|没选上你|没有你/u); if (m) add(`落选写得针对个人「${m[0]}」`); }
+  { const m = body.match(/就不会出错|就不出错|就出不了错/u); if (m) add(`许诺「${m[0]}」（无咎写「就没有过错」）`); }
+  if (!good) { const m = body.match(/几乎不费|几乎没影响|几乎不碍事|几乎没有分量/u); if (m && ctl.length) add(`阻碍是没过的原因之一，却写「${m[0]}」`); }
+  { const m = body.match(/阻碍[^。]{0,8}(?:仍有分量|依旧不轻|不轻)/u); if (m) add(`受克的阻碍写成「${m[0]}」，写减弱了一些、仍在`); }
+  if (/成迟/.test(a.judgment) && rel.changed_use !== 'body_controls_use' && rel.use !== 'body_controls_use') add('结局不是体克用，专业说明却引「名可成，但成迟」：以结局为终应，体克用只在中段时只说中段费力');
+  if (/正文里?作(?:一句)?提醒/.test(a.judgment) && !/提醒|留心|留神/.test(body)) add('专业说明说正文里作提醒，正文却没有');
+  { const m = String(a.title).match(/须|着落|收得回|铺陈|余地|应守|分寸|化为|边界|照看|根本|谦和|虚心|所担|承担|为何/u); if (m) add(`标题书面腔「${m[0]}」：${a.title}`); }
+  if (good) for (const s of t) if (/^name-/.test(s[0])) { const m = String(s[3]).match(/仍按|仍先|仍围绕|往后也|照依据调整|按实际讲|只写已经定下|先说清你负责|先标出来/u); if (m) add(`名成那天的做法后半句没有所指「${m[0]}」：只写确认安排一类实事`); }
   const lead = a.paragraphs[0].split(/(?<=[。！？])/u).slice(0, 2).join('').replace(/「[^」]*」/gu, '');
   for (const [name, re] of TERMS) { const m = lead.match(re); if (m) { add(`详断第一段前两句有术语（${name}）「${m[0]}」，白话起头、术语后移`); break; } }
  }
@@ -281,6 +293,7 @@ for (let h = 1; h <= 64; h++) {
   [arts, /没必要|犯不着/u, 6, '「没必要、犯不着」', a => a.paragraphs.join('')],
   [arts, /成立的[^。]{0,8}留|失效的[^。]{0,6}放|留着成立|放下失效/u, 3, '「成立的留着、失效的放下」一类', a => a.paragraphs.join('')],
   [arts, /已定[^。]{0,10}待确认|已落实[^。]{0,10}待/u, 4, '「已定的和待确认的分开」一类', a => a.paragraphs.join('')],
+  [fail, /照常去|照常参加|还是去|照去|照样去/u, 12, '判不过的「还没去的照常去」', a => a.paragraphs.join('')],
   // 第十轮：按意思再收一层。
   [arts, /答应|应承|应下/u, 3, '「答应、应承」一类', a => a.short + a.paragraphs.join('')],
   [arts, /如实归属|是谁做的|出自谁|如实分开|如实归给|归给别人|别人负责的部分/u, 6, '「别人的贡献如实归属」一类', a => a.short + a.paragraphs.join('')],
