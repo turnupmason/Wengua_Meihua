@@ -151,9 +151,13 @@ function judgmentQuotes(judgment,whole=true){
 export function citedQuotes(a,row,timing,delay,reading){
  const kinds=new Set((timing.slots||[]).map(x=>x.kind));
  const base=row.decision.sourceEvidence.filter(e=>!/谒见占/.test(e.title)&&!TIMING_Q.test(e.quote)&&!(e.title==='求名占第九'&&REL_QUOTES.some(([k])=>e.quote.startsWith(k))));
- const rel=REL_QUOTES.filter(([k])=>a.judgment.includes(k)).map(([,q])=>({title:'求名占第九',quote:q}));
+ // 判不好的篇只列到专业说明引到的半句（「或因名有丧」没有解释会吓人，试读第十三轮）。
+ const fav=a.outcome==='favourable',rel=REL_QUOTES.filter(([k])=>a.judgment.includes(k)).map(([k,q])=>({title:'求名占第九',quote:fav||q===k+'。'?q:k+'……'}));
  const t=[];
- if(kinds.has('support')||kinds.has('name-support')||kinds.has('control'))t.push({title:'占卦诀',quote:'若以日期而论，看卦中有生体之卦，则事应于生体卦气之日；有克体之卦，则事败于克体卦气之日。'});
+ { const g=kinds.has('support')||kinds.has('name-support'),c=kinds.has('control');
+  if(g&&c)t.push({title:'占卦诀',quote:'若以日期而论，看卦中有生体之卦，则事应于生体卦气之日；有克体之卦，则事败于克体卦气之日。'});
+  else if(g)t.push({title:'占卦诀',quote:'若以日期而论，看卦中有生体之卦，则事应于生体卦气之日……'});
+  else if(c)t.push({title:'占卦诀',quote:'若以日期而论……有克体之卦，则事败于克体卦气之日。'}); }
  if(kinds.has('name-support'))t.push({title:'求名占第九',quote:'欲知名成之日，生体之卦气详之。'});
  if(kinds.has('name-body'))t.push({title:'求名占第九',quote:'若无克体之卦，则名易就，止看卦体时序之类，以定日期。'});
  if(kinds.has('drain'))t.push({title:'日应',quote:'日应者，以体卦为主，看所占属何卦，及体卦与本日衰旺如何。盖卦宜生体，宜比和；不宜克体，亦不宜体卦生之也。'});
@@ -169,7 +173,7 @@ export function shortBlock(a,timing,delay) {
  const [c,adv]=a.short.split('\n'),l3=shortLine3(timing,a.outcome==='favourable');
  // 阻节：第三行后补一句耽搁约几天（原书按卦数计，见 delayNote）。
  const lag=delay?(delay.match(/约耽搁(.+?)天/)||[])[1]:null;
- return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意${plainTiming(l3)}${lag?`中途有阻碍，消息可能再晚约${lag}天。`:''}`:'')];
+ return ['**简断**',`结论：${c}  \n建议：${adv}`+(l3?`  \n留意${plainTiming(l3)}${lag?`中途有阻碍，消息可能再晚约${lag}天。`:''}${a.outcome!=='favourable'?'已经面完的，看这一天。':''}`:'')];
 }
 // 阅读页演示起卦日：每个月令取该节气月中的 12 日，「本月」就是这一篇的月份。
 export const DEMO_BY_BRANCH={寅:'2027-02-12',卯:'2027-03-12',辰:'2027-04-12',巳:'2027-05-12',午:'2027-06-12',未:'2027-07-12',申:'2027-08-12',酉:'2027-09-12',戌:'2027-10-12',亥:'2027-11-12',子:'2027-12-12',丑:'2028-01-12'};
@@ -184,7 +188,7 @@ export function delayNote(reading,favourable){
  if(!favourable)return null;
  const ctl=reading.edges.filter(e=>e.type==='use_controls_body').map(e=>reading.nodes.find(n=>n.role===e.targetRole).trigram);
  if(!ctl.length)return null;
- return `中途有${ctl.length>1?'几':'一'}道阻碍，按原书以卦数计耽搁的日子，约耽搁${ctl.map(t=>CN[NUM[t]]).join('、')}天（原书「便看克体卦气阻于几日」），所以消息可能比上面的日子再晚约${ctl.map(t=>CN[NUM[t]]).join('、')}天。`;
+ return `中途有${ctl.length>1?'几':'一'}道阻碍，按原书的算法约耽搁${ctl.map(t=>CN[NUM[t]]).join('、')}天，所以消息可能比上面的日子再晚约${ctl.map(t=>CN[NUM[t]]).join('、')}天。`;
 }
 export function renderHex(ctx,bundle) {
  const id=bundle.source.primaryId,name=ctx.library.getHexagram(id).name,s=stem(id);
@@ -196,7 +200,7 @@ export function renderHex(ctx,bundle) {
   const date=DEMO_BY_BRANCH[a.monthBranch],fav=a.outcome==='favourable';
   const r=readingFor(ctx,id,a,date),row=rowFor(bundle,a),raw=orderedTiming(displayTiming(resolveTiming(r,a,date),date),fav),delay=delayNote(r,fav);
   const timing={...raw,paragraphs:raw.paragraphs.map(plainTiming)};
-  const timingReason=typeof a.timing==='string'?a.timing:timing.slots.map(s=>s.reason).join('')+(delay?'盘中有克体之卦，事有阻节，原书「便看克体卦气阻于几日」，按卦数计耽搁天数。':'')+(timing.slots.some(x=>x.kind==='name-support')&&!r.edges.some(e=>e.type==='use_controls_body')?'名成之日照原书「欲知名成之日，生体之卦气详之」，以及《占卜克应之诀》「问求名则乾为体，看卦中有坤、艮，则断其辰、戌、丑、未之土月日」一例，取生体之卦的五行日，不取体卦时序。':'');
+  const timingReason=typeof a.timing==='string'?a.timing:timing.slots.map(s=>s.reason).join('')+(delay?(()=>{const ts=r.edges.filter(e=>e.type==='use_controls_body').map(e=>r.nodes.find(n=>n.role===e.targetRole).trigram);return `盘中有克体之卦${ts.join('、')}，事有阻节。原书「便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之」，按先天卦数（乾一兑二离三震四巽五坎六艮七坤八），${ts.map(t=>t+'是'+CN[NUM[t]]).join('、')}，所以约耽搁${ts.map(t=>CN[NUM[t]]).join('、')}天。`;})():'')+(timing.slots.some(x=>x.kind==='name-support')&&!r.edges.some(e=>e.type==='use_controls_body')?'名成之日照原书「欲知名成之日，生体之卦气详之」，以及《占卜克应之诀》「问求名则乾为体，看卦中有坤、艮，则断其辰、戌、丑、未之土月日」一例，取生体之卦的五行日，不取体卦时序。':'');
   const effects=row.decision.indirectEffectsApplied||[];
   // Collate this quotation for the monthly reading page without changing chart facts.
   const xiaoguoFourth=id===62&&a.movingLine===4;
