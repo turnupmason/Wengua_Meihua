@@ -132,7 +132,7 @@ const REL_QUOTES=[['体克用，名可成','体克用，名可成，但成迟。
 const TIMING_Q=/事应于生体卦气之日|欲知名成之日|日应者|不宜体卦生之|止看卦体时序|阻于几日|细观生体之卦|事不谐矣/;
 // 专业说明引到的《梅花易数》原句，原样从底本取整句列进条文栏（试读第七轮：定判用到的条文漏列）。
 let MH=null;
-function judgmentQuotes(judgment){
+function judgmentQuotes(judgment,whole=true){
  MH??=readFileSync('sources/revised/meihua-volumes-1-3.txt','utf8').split('\n');
  const out=[];
  for(const m of String(judgment).matchAll(/「([^」]{5,})」/gu)){
@@ -142,9 +142,9 @@ function judgmentQuotes(judgment){
   const title=MH[h].trim().replace(/[【】]/g,''),line=MH[i],at=line.indexOf(q);
   let st=line.lastIndexOf('。',at-1)+1;
   if(/^[则便盖]/.test(q)&&st>0)st=line.lastIndexOf('。',st-2)+1;
-  // 列整句（懂行的人会追问后半句）；判不好不给日子的篇，应期栏已写明原书不给出结果的日子。
-  const en=line.indexOf('。',at+q.length);
-  out.push({title,core:q,quote:line.slice(st,en<0?line.length:en+1)});
+  // 判好的篇列整句（懂行的人会追问后半句）；判不好的篇只列到所引那一句，免得带出取吉期的后半句（试读第十二轮）。
+  const en=whole?line.indexOf('。',at+q.length):-1,end=at+q.length;
+  out.push({title,core:q,quote:whole?line.slice(st,en<0?line.length:en+1):line.slice(st,end)+(line[end]==='。'?'。':'……')});
  }
  return out;
 }
@@ -161,7 +161,7 @@ export function citedQuotes(a,row,timing,delay,reading){
  // 求名名成之日取土日、体为金时，补《占卜克应之诀》原书亲举的例子（用户 2026-12-04 定取期依据）。
  if(kinds.has('name-support')&&reading){const ns=(timing.slots||[]).filter(x=>x.kind==='name-support').map(x=>reading.nodes.find(n=>n.role===x.role)?.element),body=reading.nodes.find(n=>n.role==='body')?.element;
   if(body==='金'&&ns.includes('土'))t.push({title:'占卜克应之诀',quote:'如问求名则乾为体，看卦中有坤、艮，则断其辰、戌、丑、未之土月日。盖乾、兑，金体也。此为吉事生体之应。'});}
- const fixed=[...base,...rel,...t],jq=judgmentQuotes(a.judgment).filter(q=>!fixed.some(x=>x.quote.includes(q.core))),all=[...base,...rel,...jq.map(({title,quote})=>({title,quote})),...t],seen=[];
+ const fixed=[...base,...rel,...t],jq=judgmentQuotes(a.judgment,a.outcome==='favourable').filter(q=>!fixed.some(x=>x.quote.includes(q.core))),all=[...base,...rel,...jq.map(({title,quote})=>({title,quote})),...t],seen=[];
  for(const q of all)if(!seen.some(x=>x.quote.includes(q.quote.replace(/。$/,''))||q.quote.includes(x.quote.replace(/。$/,''))&&(Object.assign(x,q),true)))seen.push({...q});
  return seen;
 }
@@ -196,7 +196,7 @@ export function renderHex(ctx,bundle) {
   const date=DEMO_BY_BRANCH[a.monthBranch],fav=a.outcome==='favourable';
   const r=readingFor(ctx,id,a,date),row=rowFor(bundle,a),raw=orderedTiming(displayTiming(resolveTiming(r,a,date),date),fav),delay=delayNote(r,fav);
   const timing={...raw,paragraphs:raw.paragraphs.map(plainTiming)};
-  const timingReason=typeof a.timing==='string'?a.timing:timing.slots.map(s=>s.reason).join('')+(delay?'盘中有克体之卦，事有阻节，原书「便看克体卦气阻于几日」，按卦数计耽搁天数。':'')+(timing.slots.some(x=>x.kind==='name-support')&&!r.edges.some(e=>e.type==='use_controls_body')?'盘中虽没有克体之卦，但有生体之卦，所以名成之日取生体之卦的五行日；原书「止看卦体时序」只用在没有生体之卦的盘。':'');
+  const timingReason=typeof a.timing==='string'?a.timing:timing.slots.map(s=>s.reason).join('')+(delay?'盘中有克体之卦，事有阻节，原书「便看克体卦气阻于几日」，按卦数计耽搁天数。':'')+(timing.slots.some(x=>x.kind==='name-support')&&!r.edges.some(e=>e.type==='use_controls_body')?'名成之日照原书「欲知名成之日，生体之卦气详之」，以及《占卜克应之诀》「问求名则乾为体，看卦中有坤、艮，则断其辰、戌、丑、未之土月日」一例，取生体之卦的五行日，不取体卦时序。':'');
   const effects=row.decision.indirectEffectsApplied||[];
   // Collate this quotation for the monthly reading page without changing chart facts.
   const xiaoguoFourth=id===62&&a.movingLine===4;
@@ -207,7 +207,7 @@ export function renderHex(ctx,bundle) {
   const displayedLine=xiaoguoFourth?collatedLine:r.selectedMovingLine.text;
   const v4=a.short.includes('\n');
   out.push(`## ${r.selectedMovingLine.label}动 · ${a.monthBranch}月`,a.title,Object.values(r.stages).map(s=>s.name).join(' → '),...(v4?shortBlock(a,timing,delay):[]),...a.paragraphs,
-   '### 应期参考',...(timing.slots.length?[`以下为传统推算的参考窗口，日子按演示起卦日 ${date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日')}换算。`]:[]),...timing.paragraphs,...(!fav&&timing.slots.length&&!timing.slots.some(x=>x.kind==='control')?['原书这一卦不给出结果的日子。上面的日子只是要你多花精力准备的时候，不是结果消息。']:[]),...(delay?[delay]:[]),
+   '### 应期参考',...(timing.slots.length?[`以下为传统推算的参考窗口，日子按演示起卦日 ${date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日')}换算。`]:[]),...timing.paragraphs,...(!fav&&timing.slots.length&&!timing.slots.some(x=>x.kind==='control')?['按原书的取法，这一盘不给出结果的日子。上面的日子只是要你多花精力准备的时候，不是结果消息。']:[]),...(delay?[delay]:[]),
    '<details>\n<summary>卦理与出处</summary>',
    `判断：本轮面试${a.outcome==='favourable'?'能通过':'不能通过'}。`+r.edges.map(e=>{const n=r.nodes.find(n=>n.role===e.targetRole);return LABELS[n.role]+n.trigram+n.element+REL_LABELS[e.type];}).join('；')+'。',
    `旺衰：${a.monthBranch}月，`+r.nodes.filter(n=>n.role!=='body_inherited').map(n=>LABELS[n.role]+n.trigram+n.element+n.strength.state).join('；')+'。',
