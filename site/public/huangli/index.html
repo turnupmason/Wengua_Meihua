@@ -95,7 +95,7 @@ section.sec.alt { background: var(--bg-2); }
 .shelf h3 span { font: 13px var(--sans); letter-spacing: 0; color: var(--ya-3); }
 .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 /* 书目一个样式、等宽对齐，不分主次色 */
-.books li { padding: 8px 12px; border-radius: 8px; background: rgba(198, 177, 139, .1); border: 1px solid rgba(198, 177, 139, .18); font-size: 15px; line-height: 1.5; }
+.books li { padding: 8px 12px; border-radius: 8px; background: rgba(198, 177, 139, .1); border: 1px solid rgba(198, 177, 139, .18); font: 500 15px/1.5 var(--sans); letter-spacing: .02em; } /* 书名多生僻字，站点衬线子集字体缺字会混排；统一用系统黑体 */
 .books li small { display: block; font: 11.5px var(--sans); color: var(--ya-3); }
 .gets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
 .gets div { padding: 16px; border-radius: 12px; background: var(--bg-3); }
@@ -119,11 +119,13 @@ section.sec.alt { background: var(--bg-2); }
 .feat li { padding: 10px 0 10px 18px; border-top: 1px solid var(--line-2); position: relative; color: var(--ya-2); font-size: 15.5px; line-height: 1.85; }
 .feat li::before { content: ''; position: absolute; left: 0; top: 21px; width: 6px; height: 6px; border-radius: 50%; background: var(--jin); }
 .feat li b { color: var(--ya); font-weight: 400; }
-.go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
-/* 标签与按钮同一高度、同一条线；标签一个颜色，靠文字区分免费与会员 */
-.go a { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 10px; border: 1px solid rgba(198, 177, 139, .5); color: var(--ya); font: 500 15px var(--sans); }
-.go a:hover { border-color: var(--jin); }
-.badge { display: inline-flex; align-items: center; margin: 0; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--ya-2); font: 500 13px var(--sans); }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 20px; }
+/* 主按钮在前、金色实心（同首屏「在网页上打开」）；标签同一种金色小胶囊，靠文字区分免费与会员 */
+.go a { order: -1; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 22px; border-radius: 10px; background: var(--jin); color: #202724; font: 600 15px var(--sans); box-shadow: 0 10px 24px -14px rgba(198, 177, 139, .8); }
+.go a:hover { filter: brightness(1.06); }
+.badge { display: inline-flex; align-items: center; gap: 7px; margin: 0; height: 30px; padding: 0 12px; border-radius: 999px; background: rgba(198, 177, 139, .12); color: var(--jin-2); font: 500 13px var(--sans); }
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--jin); }
+@media (max-width: 560px) { .go a { flex: 1 1 100%; justify-content: center; } } /* 手机：按钮占一行，标签排在下面 */
 
 /* 对照表：手机上一行一张卡 */
 .cmp-wrap { margin-top: 30px; }
