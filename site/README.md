@@ -7,6 +7,12 @@ are plain pages kept here.
 - `worker.js` (the Cloudflare Worker `wengualabs`): `www.wengualabs.com` is sent on to `wengualabs.com`;
   every other request goes to the web app's Worker `wengua-app` (`apps/mobile`, `worker/index.ts`)
   through the `APP` service binding.
+- **问卦•黄历** (2026-12-07, the founder: wengualabs.com is the company's homepage, with both products):
+  `/huangli` is the static page `public/huangli/` (copied from `turnupmason/Wengua_Huangli` `site/huangli/`);
+  `/huangli/app/` (the 黄历 web app) and `/huangli/api/*` go, with the prefix taken off, to the Worker
+  `wengua-huangli` through the `HUANGLI` service binding. That Worker is deployed from the Wengua_Huangli
+  repository (`apps/huangli`) and must exist before this site can deploy. Steps: Wengua_Huangli `docs/site/INTEGRATION.md`.
+- `/` is the company homepage (both products); the 梅花易数 introduction moved to `/meihua` (`apps/mobile/src/ui/WebWelcome.tsx`).
 - `public/`: `company.html`, `privacy.html`, `support.html` (each carries its own styles, in the homepage's look) and `icon.png`. These are served first, as they are.
 - `app.wengualabs.com` stays attached to `wengua-app` only for builds made before 2026-12-02: they read
   their 断语 from `app.wengualabs.com/api/reading`. New builds read `wengualabs.com/api/reading`; any page on

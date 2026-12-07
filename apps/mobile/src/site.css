@@ -234,3 +234,33 @@
 .ww .sh-cmp-list .us { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--rule); }
 /* 点栏目跳过去时，标题不被吸顶的栏挡住 */
 .ww [id] { scroll-margin-top: 72px; }
+
+/* ---------- 公司主页（2026-12-07，创始人：wengualabs.com 是公司主页）：两款产品并列 ---------- */
+.ww .co-hero { padding-bottom: 56px; }
+.ww .co-hero-in { position: relative; }
+.ww .co-hero h1 span { white-space: normal; }
+.ww .co-prods { display: grid; gap: 16px; margin-top: 32px; }
+.ww .co-prod { display: flex; flex-direction: column; padding: 24px 22px; border: 1px solid var(--gold-rule); border-radius: 16px; background: rgba(243, 238, 228, 0.04); }
+.ww .co-prod .co-ask { margin: 0; font: 600 12px var(--sans); letter-spacing: 0.2em; color: var(--jin); }
+.ww .co-prod h2 { margin: 10px 0 0; font: 400 30px/1.3 var(--song); letter-spacing: 0.06em; color: var(--ya); }
+.ww .co-prod > p { margin: 12px 0 0; font-size: 15.5px; line-height: 1.85; color: var(--ya-2); }
+.ww .co-prod .co-meta { flex: 1; font-size: 13.5px; color: rgba(243, 238, 228, 0.6); }
+.ww .co-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.ww .co-ctas .btn { flex: 1 1 100%; height: 48px; padding: 0 20px; }
+.ww .co-more { margin: 22px 0 0; font-size: 14px; color: rgba(243, 238, 228, 0.6); }
+.ww .co-acct { display: grid; gap: 14px; margin-top: 28px; }
+.ww .co-acct > div { padding: 20px 22px; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); }
+.ww .co-acct h3 { margin: 0; font: 400 19px var(--song); color: var(--mo); }
+.ww .co-acct p { margin: 8px 0 0; font-size: 15px; line-height: 1.85; color: var(--mo-2); }
+.ww .co-acct .text-link { margin-top: 6px; font-size: 15px; }
+@media (min-width: 720px) {
+  .ww .co-prods { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ww .co-prod { padding: 30px 30px 28px; }
+  .ww .co-ctas .btn { flex: none; }
+  .ww .co-acct { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+@media (min-width: 1024px) {
+  .ww .co-hero { padding-bottom: 88px; }
+  .ww .co-prods { margin-top: 48px; }
+  .ww .co-prod h2 { font-size: 34px; }
+}

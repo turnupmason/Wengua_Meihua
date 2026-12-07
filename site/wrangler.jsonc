@@ -13,7 +13,11 @@
     // /privacy serves privacy.html. A path with no file here goes to worker.js (the web app).
     "html_handling": "auto-trailing-slash"
   },
-  "services": [{ "binding": "APP", "service": "wengua-app" }],
+  // HUANGLI：问卦•黄历的 Worker（从 Wengua_Huangli 仓库 apps/huangli 部署）。它必须先存在，这里才能部署。
+  "services": [
+    { "binding": "APP", "service": "wengua-app" },
+    { "binding": "HUANGLI", "service": "wengua-huangli" }
+  ],
   "workers_dev": true,
   "preview_urls": false,
   "routes": [

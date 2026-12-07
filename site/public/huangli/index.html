@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>问卦•黄历 — 四十余部古籍合看的择日黄历 · Wengua Labs</title>
+<meta name="description" content="问卦•黄历：选一件要办的事，日历上直接标出好日子，每一天用白话写明为什么。收录四十余部择日古籍，五部通书逐日合看；每日宜忌免费，网页上直接用。">
+<link rel="canonical" href="https://wengualabs.com/huangli">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wengua Labs">
+<meta property="og:title" content="问卦•黄历 — 四十余部古籍合看的择日黄历">
+<meta property="og:description" content="选一件要办的事，日历上直接标出好日子，每一天写明为什么。">
+<meta property="og:url" content="https://wengualabs.com/huangli">
+<meta property="og:image" content="https://wengualabs.com/huangli/img/pick.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#202724">
+<style>
+/* 问卦•黄历 介绍页（2026-12-07）：与官网首页、/company 同一套颜色、字体与版式（原仓库 site/public/company.html、apps/mobile/src/web-welcome.css）。 */
+@font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'WenguaSerif'; src: url('/fonts/wengua-serif-body.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root {
+  --lu: #202724; --jin: #c6b18b; --ya: #f3eee4; --ya-2: rgba(243, 238, 228, .7); --gold-rule: rgba(198, 177, 139, .26);
+  --xuan: #f3eedf; --paper: #f8f4ea; --mo: #17252a; --mo-2: #3d4a4e; --mo-3: #5f6a6c; --zhu: #ac5145; --tong: #8f7550; --ji: #2f7a4a; --rule: rgba(23, 37, 42, .14);
+  --song: 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', serif;
+  --song-body: 'WenguaSerif', 'Noto Serif SC', 'Songti SC', serif;
+  --sans: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--xuan); color: var(--mo); font: 16px/1.8 var(--sans); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.kicker { margin: 0; font: 13px var(--sans); letter-spacing: .28em; color: var(--tong); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 28px; border-radius: 10px; font-size: 16px; white-space: nowrap; border: 1px solid transparent; }
+.btn.gold { background: var(--jin); color: var(--lu); font-weight: 600; }
+.btn.gold:hover { filter: brightness(1.06); }
+.btn.line { border-color: rgba(198, 177, 139, .5); color: var(--ya); }
+.btn.line:hover { border-color: var(--jin); }
+.btn.ink { background: var(--mo); color: var(--xuan); }
+.btn.ghost { border-color: var(--rule); color: var(--mo); }
+.btn[aria-disabled='true'] { opacity: .5; pointer-events: none; }
+
+/* 顶栏：与官网相同 */
+.gnav { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 56px; color: var(--ya); border-bottom: 1px solid var(--gold-rule); }
+.gnav .brand { display: flex; align-items: center; gap: 12px; }
+.gnav .brand svg { width: 22px; height: auto; }
+.gnav .brand b { font: 400 15px var(--song); letter-spacing: .4em; color: var(--jin); }
+.gnav .links { display: flex; align-items: center; gap: 28px; font-size: 15px; color: var(--ya-2); }
+.gnav .links a:hover, .gnav .links .on { color: var(--jin); }
+.gnav .links .btn { min-height: 40px; padding: 0 20px; font-size: 15px; }
+
+/* 首屏 */
+.hero { background: radial-gradient(ellipse 70% 80% at 72% 45%, #2b352f 0%, #202724 55%, #1b221f 100%); color: var(--ya); }
+.hero .main { display: grid; grid-template-columns: 1fr minmax(0, 400px); gap: 64px; align-items: center; padding-top: 80px; padding-bottom: 88px; }
+.hero .kicker { color: var(--jin); }
+.hero h1 { margin: 20px 0 0; font: 400 60px/1.2 var(--song); letter-spacing: .06em; }
+.hero h1 small { display: block; margin-top: 14px; font: 400 26px/1.5 var(--song); letter-spacing: .08em; color: var(--jin); }
+.hero .lead { margin: 24px 0 0; max-width: 32em; font: 17px/1.95 var(--song-body); color: var(--ya-2); }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.hero .free { margin: 14px 0 0; font-size: 14px; color: var(--ya-2); }
+.phone { justify-self: center; width: min(360px, 100%); aspect-ratio: 390 / 640; object-fit: cover; object-position: top; border-radius: 22px; border: 1px solid var(--gold-rule); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--gold-rule); max-width: 1440px; margin: 0 auto; }
+.strip div { padding: 26px 24px 30px 40px; }
+.strip div + div { border-left: 1px solid var(--gold-rule); }
+.strip b { display: block; font: 400 36px/1.2 var(--song); color: var(--jin); }
+.strip span { font-size: 15px; color: var(--ya-2); }
+
+/* 节 */
+.sec { padding: 96px 0; }
+.sec + .sec { border-top: 1px solid var(--rule); }
+.sec h2 { margin: 12px 0 0; font: 400 36px/1.4 var(--song); letter-spacing: .05em; }
+.sec .sub { margin: 14px 0 0; max-width: 44em; font-size: 16px; line-height: 1.95; color: var(--mo-2); }
+.sec.dark { background: var(--lu); color: var(--ya); border-top: 0; }
+.sec.dark .kicker { color: var(--jin); }
+.sec.dark .sub { color: var(--ya-2); }
+
+/* 四个功能 */
+.feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.feat + .feat { margin-top: 112px; }
+.feat .shot { justify-self: center; width: min(340px, 100%); border-radius: 20px; border: 1px solid var(--rule); box-shadow: 0 24px 60px -28px rgba(23, 37, 42, .55); }
+.feat .shot.wide { width: 100%; max-width: 560px; border-radius: 12px; }
+.feat.flip .shot { order: -1; }
+.feat .tab { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 400 15px var(--song); letter-spacing: .2em; color: var(--tong); }
+.feat .tab i { font-style: normal; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mo); color: var(--xuan); font: 14px var(--sans); letter-spacing: 0; }
+.feat h3 { margin: 12px 0 0; font: 400 32px/1.4 var(--song); letter-spacing: .04em; }
+.feat > div > p { margin: 14px 0 0; color: var(--mo-2); line-height: 1.95; }
+.feat ul { margin: 18px 0 0; padding: 0; list-style: none; }
+.feat li { position: relative; padding: 9px 0 9px 22px; border-top: 1px solid var(--rule); color: var(--mo-2); font-size: 15.5px; line-height: 1.8; }
+.feat li::before { content: ''; position: absolute; left: 2px; top: 20px; width: 7px; height: 7px; border-radius: 50%; background: var(--zhu); }
+.feat li b { color: var(--mo); font-weight: 600; }
+.feat .go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 22px; }
+.badge { display: inline-block; padding: 1px 10px; border-radius: 999px; font: 600 13px/1.9 var(--sans); }
+.badge.free { background: rgba(47, 122, 74, .12); color: var(--ji); }
+.badge.vip { background: rgba(143, 117, 80, .16); color: var(--tong); }
+
+/* 对照表 */
+.cmp { width: 100%; margin-top: 40px; border-collapse: collapse; font-size: 15.5px; }
+.cmp th, .cmp td { padding: 18px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--gold-rule); line-height: 1.8; }
+.cmp thead th { font: 400 15px var(--sans); letter-spacing: .15em; color: var(--ya-2); }
+.cmp thead th:last-child { color: var(--jin); }
+.cmp tbody th { width: 16%; font: 400 17px var(--song); color: var(--ya); white-space: nowrap; }
+.cmp td { color: var(--ya-2); width: 38%; }
+.cmp td:last-child { color: var(--ya); background: rgba(198, 177, 139, .07); }
+
+/* 依据 */
+.books { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 40px; }
+.books div { padding: 22px 18px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); }
+.books b { display: block; font: 400 18px/1.5 var(--song); }
+.books span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.75; color: var(--mo-3); }
+.tiers { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.tiers span { padding: 6px 16px; border-radius: 999px; border: 1px solid var(--rule); font: 400 16px var(--song); }
+.tiers .t1 { background: var(--ji); border-color: var(--ji); color: #fff; }
+.tiers .t2 { border-color: var(--ji); color: var(--ji); }
+.tiers .t4, .tiers .t5 { color: var(--zhu); border-color: rgba(172, 81, 69, .4); }
+.tiers .t5 { background: var(--zhu); color: #fff; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+.facts div { padding-top: 16px; border-top: 2px solid var(--mo); }
+.facts h4 { margin: 0; font: 400 19px var(--song); }
+.facts p { margin: 8px 0 0; font-size: 15px; line-height: 1.85; color: var(--mo-2); }
+
+/* 价格 */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+.plan { display: flex; flex-direction: column; padding: 30px 28px; border: 1px solid var(--rule); border-radius: 16px; background: var(--paper); }
+.plan.hl { border: 2px solid var(--jin); }
+.plan h3 { margin: 0; font: 400 21px var(--song); letter-spacing: .06em; }
+.plan .p { margin: 10px 0 0; font: 400 38px/1.2 var(--song); }
+.plan .p small { font: 15px var(--sans); color: var(--mo-3); }
+.plan .per { margin: 4px 0 0; font-size: 14px; color: var(--tong); min-height: 1.8em; }
+.plan ul { margin: 16px 0 0; padding: 0; list-style: none; flex: 1; }
+.plan li { padding: 8px 0; border-top: 1px solid var(--rule); font-size: 15px; color: var(--mo-2); }
+.plan .btn { margin-top: 22px; }
+.acct { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; }
+.acct div { padding: 22px 26px; border-radius: 14px; background: var(--lu); color: var(--ya-2); font-size: 15px; line-height: 1.85; }
+.acct b { display: block; margin-bottom: 4px; font: 400 18px var(--song); color: var(--jin); }
+
+/* 常见问题 */
+.faq { margin-top: 36px; border-top: 1px solid var(--rule); }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 20px 2px; font: 400 18px/1.6 var(--song); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font: 22px/1.2 var(--sans); color: var(--tong); }
+.faq details[open] summary::after { content: '−'; }
+.faq p { margin: 0 0 20px; max-width: 46em; color: var(--mo-2); line-height: 1.95; }
+
+.closing { text-align: center; }
+.closing h2 { margin-top: 0; }
+.closing .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
+.note { margin: 28px 0 0; font-size: 13px; line-height: 1.8; color: var(--mo-3); }
+
+.gfoot { padding: 40px 56px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; background: #1b221f; color: rgba(243, 238, 228, .55); font-size: 13px; border-top: 1px solid var(--gold-rule); }
+.gfoot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.gfoot a:hover { color: var(--jin); }
+
+@media (max-width: 900px) {
+  .gnav { padding: 0 20px; }
+  .gnav .links { gap: 18px; }
+  .gnav .links .hide-narrow { display: none; }
+  .hero .main { grid-template-columns: 1fr; gap: 44px; padding-top: 52px; padding-bottom: 60px; }
+  .hero h1 { font-size: 44px; }
+  .strip { grid-template-columns: 1fr 1fr; }
+  .strip div { padding: 20px 20px 22px; }
+  .strip div:nth-child(3) { border-left: 0; }
+  .strip div:nth-child(n+3) { border-top: 1px solid var(--gold-rule); }
+  .sec { padding: 64px 0; }
+  .feat { grid-template-columns: 1fr; gap: 32px; }
+  .feat + .feat { margin-top: 72px; }
+  .feat .shot, .feat.flip .shot { order: 2; }
+  .books { grid-template-columns: 1fr 1fr; }
+  .facts, .plans, .acct { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .gnav { padding: 0 16px; height: 64px; }
+  .gnav .brand b { display: none; }
+  .gnav .links { gap: 14px; font-size: 14px; }
+  .gnav .links .btn { min-height: 38px; padding: 0 14px; font-size: 14px; }
+  .hero h1 { font-size: 40px; }
+  .hero h1 small { font-size: 20px; }
+  .hero .lead { font-size: 15.5px; }
+  .hero .ctas .btn { flex: 1 1 100%; }
+  .strip b { font-size: 28px; }
+  .strip span { font-size: 13.5px; }
+  .sec h2 { font-size: 27px; }
+  .feat h3 { font-size: 26px; }
+  .cmp, .cmp tbody, .cmp tr, .cmp td, .cmp tbody th { display: block; width: auto; }
+  .cmp thead { display: none; }
+  .cmp tr { padding: 14px 0; border-bottom: 1px solid var(--gold-rule); }
+  .cmp th, .cmp td { border: 0; padding: 4px 0; }
+  .cmp td { padding: 6px 12px; border-radius: 8px; }
+  .cmp td::before { display: block; font-size: 12px; letter-spacing: .15em; color: var(--jin); }
+  .cmp td:nth-of-type(1)::before { content: '一般黄历'; color: var(--ya-2); }
+  .cmp td:nth-of-type(2)::before { content: '问卦•黄历'; }
+  .books { grid-template-columns: 1fr; gap: 10px; }
+  .books div { padding: 14px 16px; }
+  .books span { margin-top: 2px; }
+  .gfoot { padding: 28px 16px; }
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <header class="gnav">
+    <a class="brand" href="/" aria-label="Wengua Labs 首页">
+      <svg viewBox="20 18 60 66" fill="#c6b18b" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg>
+      <b>WENGUA</b>
+    </a>
+    <nav class="links" aria-label="网站导航">
+      <a href="/">首页</a>
+      <a href="/huangli" class="on" aria-current="page">黄历</a>
+      <a href="#price" class="hide-narrow">价格</a>
+      <a class="btn gold" href="/huangli/app/">打开黄历</a>
+    </nav>
+  </header>
+  <div class="main wrap">
+    <div>
+      <p class="kicker">WENGUA LABS · 择日黄历</p>
+      <h1>问卦•黄历<small>四十余部古籍，替你挑好日子</small></h1>
+      <p class="lead">搬家、结婚、开业、签约、动土……选一件要办的事，这个月哪几天好，日历上直接标出来；哪天最好、哪天最该避开，用白话讲清楚为什么，每一句都能翻到古书原文。不用懂建除神煞，第一次用也看得懂。</p>
+      <div class="ctas">
+        <a class="btn gold" href="/huangli/app/">在网页上打开 →</a>
+        <a class="btn line" href="#features">看看能做什么</a>
+      </div>
+      <p class="free">每日宜忌免费，不用登录。iPhone 版筹备中。</p>
+    </div>
+    <img class="phone" src="/huangli/img/pick.webp" width="390" height="640" alt="问卦•黄历「选日子」选搬家入宅：2026 年 12 月月历上标出可用的日子，下面写明本月最好的一天是 12 月 8 日及理由">
+  </div>
+  <div class="strip">
+    <div><b>40+</b><span>部择日古籍收录整理</span></div>
+    <div><b>5 部</b><span>通书逐日合看，再定吉凶</span></div>
+    <div><b>106</b><span>件事可以按事选日</span></div>
+    <div><b>200 年</b><span>农历节气与香港天文台逐日比对</span></div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="wrap">
+    <p class="kicker">四个频道 · 一个账号</p>
+    <h2>看今天、选日子、出日课、读古籍</h2>
+    <p class="sub">家里要办事的人，用「今日」和「选日子」；替人择日的师傅，用「出日课」；想追根溯源的，去「典籍」。</p>
+
+    <div class="feat" style="margin-top: 64px">
+      <div>
+        <p class="tab"><i>1</i>今日</p>
+        <h3>今天宜什么、忌什么，一眼看完</h3>
+        <p>像翻一页老黄历，但每个词都有白话解释。</p>
+        <ul>
+          <li><b>公历、农历、干支、节气</b>，黄道黑道、建除、二十八宿、九星。</li>
+          <li><b>宜与忌</b>：常办的事排在前面，其余一键展开。</li>
+          <li><b>冲煞、彭祖百忌、日家紫白、旺相</b>，每一项都说清楚对你意味着什么。</li>
+          <li><b>古籍里的今天</b>：十二时辰吉凶、几部古书对今天的说法，点开看详情。</li>
+        </ul>
+        <div class="go"><span class="badge free">免费 · 不用登录</span><a class="btn ghost" href="/huangli/app/#/today">看今天的黄历</a></div>
+      </div>
+      <img class="shot" src="/huangli/img/today.webp" width="390" height="700" loading="lazy" alt="「今日」页面：大字日期、宜忌、冲煞与彭祖百忌的白话说明">
+    </div>
+
+    <div class="feat flip">
+      <div>
+        <p class="tab"><i>2</i>选日子</p>
+        <h3>选一件事，好日子直接标在日历上</h3>
+        <p>106 件事分 13 类：婚嫁家庭、居家营造、事业财务、出行学业、祭祀丧葬、农事畜牧……</p>
+        <ul>
+          <li><b>五部通书逐日合看</b>，每一天给出上吉、次吉、平、凶、大凶，同一等级再排先后。</li>
+          <li><b>本月最好的一天、最该避开的一天</b>，各附一段白话理由；为什么不是别的日子，也写明了。</li>
+          <li><b>婚嫁填双方生肖</b>，按本命冲克、行嫁利月逐条核过。</li>
+          <li><b>一键告诉家人</b>：日期、农历和理由一起发出去。</li>
+        </ul>
+        <div class="go"><span class="badge vip">会员</span><a class="btn ghost" href="/huangli/app/#/pick">挑一个日子</a></div>
+      </div>
+      <img class="shot" src="/huangli/img/pick.webp" width="390" height="800" loading="lazy" alt="「选日子」选搬家入宅：2026 年 12 月月历上标出可用的日子，下面写明本月最好的一天是 12 月 8 日及理由">
+    </div>
+
+    <div class="feat">
+      <div>
+        <p class="tab"><i>3</i>出日课</p>
+        <h3>给职业择日师：从委托到打印一条龙</h3>
+        <p>一份委托里几件事分别筛日、对比、定稿，出一张能交给客户的日课表。</p>
+        <ul>
+          <li><b>婚嫁日课</b>（纳采、安床、嫁娶）、<b>入宅日课</b>（入宅、安床）、<b>造葬日课</b>（竖造、安葬，附坐山资料）。</li>
+          <li><b>两日比较</b>：并排看两个候选日，连同一天对其他用事的结论。</li>
+          <li><b>定稿留档</b>：记下当时的判语，日后重印不变。</li>
+          <li><b>客户日课表、师傅核对单</b>，A4 打印或存 PDF，带馆号与署名。委托资料只存在你自己的设备上。</li>
+        </ul>
+        <div class="go"><span class="badge vip">筛日与比较：会员</span><span class="badge free">定稿与打印：免费</span><a class="btn ghost" href="/huangli/app/#/pro">出一份日课</a></div>
+      </div>
+      <img class="shot wide" src="/huangli/img/pro.webp" width="860" height="800" loading="lazy" alt="「出日课」打印预览：某某堂婚嫁日课，纳采、安床、嫁娶三件事的公历、农历与简要理由（示例资料，虚构）">
+    </div>
+
+    <div class="feat flip">
+      <div>
+        <p class="tab"><i>4</i>典籍</p>
+        <h3>四十余部古籍，按门类摆在书架上</h3>
+        <p>择日通书、六壬、奇门、八字合婚、天文历算、风水坐山、禽星、民俗解梦……每本附摘要、目录与全文。</p>
+        <ul>
+          <li><b>全文检索</b>：一个词搜遍所有书，如「天德」「涉害」。</li>
+          <li><b>动手工具</b>：六壬起课、奇门起局、八字合婚、解梦、古书论日、古书论年。</li>
+          <li><b>书目与摘要</b>人人可看；全文、检索与工具为会员内容。</li>
+        </ul>
+        <div class="go"><span class="badge free">书目摘要免费</span><span class="badge vip">全文与工具：会员</span><a class="btn ghost" href="/huangli/app/#/dianji">走进典籍</a></div>
+      </div>
+      <img class="shot" src="/huangli/img/dianji.webp" width="390" height="1000" loading="lazy" alt="「典籍」页面：检索框、六壬起课等工具，以及择日通书书架上的《钦定协纪辨方书》等书">
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <p class="kicker">为什么选问卦•黄历</p>
+    <h2>不只给一串宜忌词</h2>
+    <p class="sub">常见的择日软件多照一两部通书列词，看不出为什么，新手也不知道从哪儿下手。我们把这件事做细、做透，也做简单。</p>
+    <table class="cmp">
+      <thead><tr><th scope="col"></th><th scope="col">一般黄历与择日软件</th><th scope="col">问卦•黄历</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">依据</th><td>照一两部通书，少写出处</td><td>收录四十余部古籍；选日子时五部通书逐日合看，每条结论写明出自哪部书</td></tr>
+        <tr><th scope="row">结论</th><td>一串宜忌词，要自己判断</td><td>上吉、次吉、平、凶、大凶五等，同级再排先后；直接告诉你本月最好的一天</td></tr>
+        <tr><th scope="row">上手</th><td>先得懂建除、神煞才看得懂</td><td>选一件事就行，日历上直接标好；每个术语都有白话解释</td></tr>
+        <tr><th scope="row">历法</th><td>换算口径多不说明</td><td>1901–2100 年农历、节气、干支与香港天文台逐日比对</td></tr>
+        <tr><th scope="row">专业</th><td>家用与专业分开买</td><td>家用选日、职业日课表、古籍全文，一个账号全有</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="basis">
+  <div class="wrap">
+    <p class="kicker">依据</p>
+    <h2>五部通书，各投一票</h2>
+    <p class="sub">你选一件事，这五部书逐日各说「宜」「忌」或「未提」。没有一部说忌、多数说宜，才是上吉；说忌的不少于说宜的，就是凶。书里互相矛盾的地方，照实写出来，不替你含糊过去。</p>
+    <div class="books">
+      <div><b>《玉匣记》</b><span>民间流传很广的择日书，各用事吉日干支表</span></div>
+      <div><b>《钦定协纪辨方书》</b><span>乾隆朝钦定，逐月宜忌与宜忌等第</span></div>
+      <div><b>《诹吉便览》</b><span>清代通行的逐日选择便览</span></div>
+      <div><b>《鳌头通书》</b><span>明清坊间流行的综合通书，十二月逐日宜忌</span></div>
+      <div><b>《臞仙肘后神枢》</b><span>明宁献王朱权所著，逐月吉凶日</span></div>
+    </div>
+    <div class="tiers" aria-label="五个等级"><span class="t1">上吉</span><span class="t2">次吉</span><span class="t3">平</span><span class="t4">凶</span><span class="t5">大凶</span></div>
+    <div class="facts">
+      <div><h4>每一句都能翻原文</h4><p>点开任何一天，建除、二十八宿、九星、彭祖百忌、各书的说法逐条列出，并标出处。</p></div>
+      <div><h4>历法逐日核对</h4><p>1901 至 2100 年共 73,049 天，农历、闰月、节气、干支与香港天文台的数据逐日比对，差异逐条说明。</p></div>
+      <div><h4>其余古籍不闲着</h4><p>六壬、奇门、合婚、天文历算等书全部整理入「典籍」，供查阅、检索与动手推演。</p></div>
+    </div>
+    <p class="note">择日是传统民俗文化，结论供参考，不替代专业意见。</p>
+  </div>
+</section>
+
+<section class="sec" id="price">
+  <div class="wrap">
+    <p class="kicker">价格</p>
+    <h2>每天的宜忌，一直免费</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>免费</h3>
+        <p class="p">$0</p>
+        <p class="per">不用登录</p>
+        <ul><li>每日宜忌、冲煞、月历</li><li>古籍里的今天</li><li>典籍书目与摘要</li><li>日课定稿与打印</li></ul>
+        <a class="btn ghost" href="/huangli/app/">现在就用</a>
+      </div>
+      <div class="plan">
+        <h3>月度会员</h3>
+        <p class="p">$14.99 <small>/ 月</small></p>
+        <p class="per">前 3 天免费</p>
+        <ul><li>106 件事按事选日，每天写明依据</li><li>婚嫁合双方生肖</li><li>出日课的筛日与两日比较</li><li>典籍全文、检索与工具</li></ul>
+        <a class="btn ink" href="/huangli/app/#/pick">免费试 3 天</a>
+      </div>
+      <div class="plan hl">
+        <h3>年度会员</h3>
+        <p class="p">$69.99 <small>/ 年</small></p>
+        <p class="per">折合每月约 $5.83 · 前 3 天免费</p>
+        <ul><li>月度会员的全部内容</li><li>一年只付一次，省六成</li><li>3 天内取消不扣费</li><li>到期前可随时取消续订</li></ul>
+        <a class="btn gold" href="/huangli/app/#/pick">免费试 3 天</a>
+      </div>
+    </div>
+    <div class="acct">
+      <div><b>一个问卦账号</b>wengualabs.com 上的黄历与问卦 · 梅花易数用同一个问卦账号登录，登录一次两边都认。</div>
+      <div><b>会员怎么算</b>问卦 · 梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="kicker">常见问题</p>
+    <h2>你可能想问</h2>
+    <div class="faq">
+      <details><summary>完全不懂黄历，能用吗？</summary><p>能。选一件你要办的事，日历上会直接标出好日子；点哪一天，就用白话告诉你为什么好、要留意什么。术语都附解释，看不懂也不影响用。</p></details>
+      <details><summary>要下载 App 吗？</summary><p>不用。在 wengualabs.com 点「黄历」就能在网页上用，手机、电脑都可以。iPhone 版正在准备。</p></details>
+      <details><summary>免费能用什么？</summary><p>每天的宜忌、冲煞、月历、古籍里的今天、典籍的书目与摘要，都不用登录、不收费。按事选日、婚嫁合生肖、典籍全文与工具、出日课的筛日比较是会员功能。</p></details>
+      <details><summary>五部书说法不一样怎么办？</summary><p>每部书各投一票：没有一部说忌、多数说宜才算上吉；有书说忌但说宜的更多，标「平」并注明诸书有分歧；说忌的不少于说宜的，就是凶。每部书怎么说的，点开那一天都看得到。</p></details>
+      <details><summary>我已经是问卦 · 梅花易数会员了，还要再买吗？</summary><p>不用。梅花易数会员（含永久会员）用同一个问卦账号登录，黄历会员功能直接可用。反过来，只买黄历会员的，不含梅花易数的断语。</p></details>
+      <details><summary>出日课的客户资料存在哪？</summary><p>委托资料只存在你自己的设备上，不上传到我们的服务器。</p></details>
+      <details><summary>怎么取消订阅？</summary><p>前 3 天免费，期间取消不扣费；之后按月或按年自动续费，到期前随时可以在账户里取消。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark closing">
+  <div class="wrap">
+    <p class="kicker">WENGUA LABS</p>
+    <h2>下一件要办的事，先来这里看看日子</h2>
+    <div class="ctas">
+      <a class="btn gold" href="/huangli/app/">在网页上打开问卦•黄历 →</a>
+      <a class="btn line" aria-disabled="true">iPhone 版筹备中</a>
+    </div>
+  </div>
+</section>
+
+<footer class="gfoot">
+  <span>© 2026 Wengua Labs LLC · 问卦•黄历</span>
+  <nav aria-label="页脚">
+    <a href="/">问卦首页</a>
+    <a href="/huangli/app/">黄历网页版</a>
+    <a href="/company">公司介绍</a>
+    <a href="/privacy">隐私政策 Privacy</a>
+    <a href="/support">帮助 Support</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -10,6 +10,13 @@ export default {
       url.hostname = 'wengualabs.com';
       return Response.redirect(url.toString(), 301);
     }
+    // 问卦•黄历（独立仓库 turnupmason/Wengua_Huangli，Worker wengua-huangli）：网页版在 /huangli/app/，接口在 /huangli/api/*。
+    // 去掉前缀后转给黄历 Worker；/huangli 介绍页本身是 public/huangli/ 里的静态文件，到不了这里。
+    if (url.pathname === '/huangli/app') return Response.redirect(`${url.origin}/huangli/app/`, 301);
+    if (url.pathname.startsWith('/huangli/app/') || url.pathname.startsWith('/huangli/api/')) {
+      url.pathname = url.pathname.replace(/^\/huangli(\/app)?/, '');
+      return env.HUANGLI.fetch(new Request(url, request));
+    }
     return env.APP.fetch(request);
   },
 };

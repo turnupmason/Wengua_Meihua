@@ -18,7 +18,10 @@ import { AlmanacLeaf, AlmanacSheet } from './AlmanacSheet';
 import { ymd } from '../domain/almanacShared';
 import sample from '../data/webSample.json';
 
-export type WelcomePage = 'welcome' | 'about';
+// 2026-12-07（创始人：wengualabs.com 是公司主页，不是梅花易数首页）：/ 是公司主页（home，两款产品并列），
+// 梅花易数的介绍挪到 /meihua（welcome，App 里「了解问卦」仍打开它），/about 不变。
+export type WelcomePage = 'home' | 'welcome' | 'about';
+export const welcomePath = (page: WelcomePage) => (page === 'home' ? '/' : page === 'about' ? '/about' : '/meihua');
 
 /** In a browser (not the iOS app): the name in the app's top bar leads back to the homepage. */
 export const onWeb = () => {
@@ -48,7 +51,8 @@ export function initialWelcome(): WelcomePage | null {
   const { pathname, hash, search } = window.location;
   if (/access_token|refresh_token|error_description/.test(hash) || /[?&](code|error)=/.test(search)) return null;
   if (pathname === '/about' || pathname === '/about/') return 'about';
-  if (pathname === '/' || pathname === '/index.html') return 'welcome';
+  if (pathname === '/meihua' || pathname === '/meihua/') return 'welcome';
+  if (pathname === '/' || pathname === '/index.html') return 'home';
   return null;
 }
 
@@ -613,12 +617,67 @@ function AppBar() {
   );
 }
 
+/** 公司主页（2026-12-07）：Wengua Labs 与两款产品；梅花易数的长介绍在 /meihua，黄历的在 /huangli。 */
+function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void; onAbout: (e: React.MouseEvent) => void }) {
+  return (
+    <>
+      <section className="sh-hero co-hero">
+        <GoldDust />
+        <InkHills />
+        <div className="wrap co-hero-in">
+          <p className="sh-eyebrow">WENGUA LABS · 易学 × 人工智能</p>
+          <h1>
+            <span>把千年易学，</span>
+            <br />
+            <span>做成好用的工具。</span>
+          </h1>
+          <p className="sh-lead">我们校理易学与择日古籍，做成有出处、能核对的应用。现在有两款：按要办的事选日子的问卦•黄历，与起卦问事的问卦 · 梅花易数。一个问卦账号，两款通用。</p>
+          <div className="co-prods">
+            <article className="co-prod">
+              <p className="co-ask">我要选日子</p>
+              <h2>问卦•黄历</h2>
+              <p>选一件要办的事，好日子直接标在日历上，每一天用白话写明为什么。四十余部择日古籍，五部通书逐日合看。</p>
+              <p className="co-meta">每日宜忌免费 · 106 件事可选日 · 职业择日师可出日课</p>
+              <div className="co-ctas">
+                <a className="btn gold" href="/huangli/app/">打开黄历 →</a>
+                <a className="btn line" href="/huangli">了解黄历</a>
+              </div>
+            </article>
+            <article className="co-prod">
+              <p className="co-ask">我要问一件事</p>
+              <h2>问卦 · 梅花易数</h2>
+              <p>立一个具体的问题，按《梅花易数》古法起卦，读为这一盘写定的断语：成不成、卡在哪、应期在哪几天。</p>
+              <p className="co-meta">每天一卦免费 · 4,608 篇断语逐篇人工审定</p>
+              <div className="co-ctas">
+                <button type="button" className="btn gold" onClick={onStart}>开始问卦 →</button>
+                <a className="btn line" href="/meihua" onClick={onMeihua}>了解梅花易数</a>
+              </div>
+            </article>
+          </div>
+          <p className="co-more">大六壬、奇门、紫微等门类陆续推出。</p>
+        </div>
+      </section>
+      <section className="sh-sec" id="account">
+        <div className="wrap">
+          <p className="kicker">一个账号</p>
+          <h2 className="sec">一个问卦账号，两款产品通用</h2>
+          <div className="co-acct">
+            <div><h3>同一次登录</h3><p>在 wengualabs.com 登录一次，问卦•黄历与问卦 · 梅花易数都认。Apple、Google 或邮箱登录。</p></div>
+            <div><h3>会员怎么算</h3><p>问卦 · 梅花易数的会员（含永久会员）可直接使用黄历会员功能。问卦•黄历会员（$14.99 / 月或 $69.99 / 年，前 3 天免费）只含黄历。</p></div>
+            <div><h3>有据可查</h3><p>断语与择日都从古籍推出，引文逐字对照原文；不做广告与追踪，不出售任何数据。 <a className="text-link" href="/about" onClick={onAbout}>关于我们 →</a></p></div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigate, onClose }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [dark, toggleTheme] = useWebTheme();
   useEffect(() => {
     if (onClose) return;
-    document.title = page === 'about' ? '关于问卦 · Wengua' : '问卦 · 梅花易数';
+    document.title = page === 'about' ? '关于问卦 · Wengua' : page === 'home' ? 'Wengua Labs · 问卦' : '问卦 · 梅花易数';
   }, [page, onClose]);
   // Things rise into place as they scroll into view (none when motion is reduced).
   useEffect(() => {
@@ -672,7 +731,25 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
     onStart();
   };
   // 官网的栏目（2026-12-03 第二版）：电脑上一排，手机上收进右上角的菜单。
-  const SECTIONS: [string, string][] = [['method', '我们的方法'], ['reading', '一次问卦'], ['why', '为什么选问卦'], ['proof', '公开对照'], ['today', '黄历择日'], ['price', '价格'], ['faq', '常见问题']];
+  const SECTIONS: [string, string][] = [['method', '我们的方法'], ['reading', '一次问卦'], ['why', '为什么选问卦'], ['proof', '公开对照'], ['price', '价格'], ['faq', '常见问题']];
+  // 顶栏：在梅花易数页列它的栏目；在公司主页、关于我们列两款产品。App 里（onClose）不出现黄历。
+  const navLinks = (arrow: boolean) => {
+    const i = arrow ? <i aria-hidden="true">›</i> : null;
+    const items = page === 'welcome'
+      ? SECTIONS.map(([id, label]) => (
+          <a key={id} href={`/meihua#${id}`} onClick={goClose('welcome', id)}>
+            {label}
+            {i}
+          </a>
+        ))
+      : [
+          <a key="meihua" href="/meihua" onClick={goClose('welcome')}>
+            问卦 · 梅花易数
+            {i}
+          </a>,
+        ];
+    return onClose ? items : [<a key="huangli" href="/huangli">问卦•黄历{i}</a>, ...items];
+  };
   const themeBtn = (
     <button type="button" className="sn-icon" onClick={toggleTheme} aria-label={dark ? '切换到日间模式' : '切换到夜间模式'} title={dark ? '日间模式' : '夜间模式'}>
       {dark ? (
@@ -690,7 +767,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           </button>
         )}
-        <a className="sn-brand" href="/" onClick={goClose('welcome')}>
+        <a className="sn-brand" href="/" onClick={goClose(onClose ? 'welcome' : 'home')}>
           <BrandMark />
           <span>
             <b>问卦</b>
@@ -698,11 +775,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           </span>
         </a>
         <nav className="sn-links" aria-label="网页导航">
-          {SECTIONS.map(([id, label]) => (
-            <a key={id} href={`/#${id}`} onClick={goClose('welcome', id)}>
-              {label}
-            </a>
-          ))}
+          {navLinks(false)}
           <a href="/about" className={page === 'about' ? 'on' : ''} onClick={goClose('about')}>
             关于我们
           </a>
@@ -724,12 +797,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
       </div>
       {menu && (
         <nav className="sn-drop" aria-label="网页导航">
-          {SECTIONS.map(([id, label]) => (
-            <a key={id} href={`/#${id}`} onClick={goClose('welcome', id)}>
-              {label}
-              <i aria-hidden="true">›</i>
-            </a>
-          ))}
+          {navLinks(true)}
           <a href="/about" onClick={goClose('about')}>
             关于我们
             <i aria-hidden="true">›</i>
@@ -759,18 +827,25 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <BrandMark />
             <b>Wengua Labs</b>
           </p>
-          <p>易学 · 术数。第一款产品是梅花易数「问卦」，附《玉匣记》黄历择日；大六壬、奇门、紫微等门类陆续推出。</p>
+          <p>易学 · 术数。两款产品：问卦•黄历，与问卦 · 梅花易数；大六壬、奇门、紫微等门类陆续推出。</p>
           <p>
             <a href={MAIL}>support@wengualabs.com</a>
           </p>
         </div>
         <nav className="sf-links" aria-label="页脚">
+          {!onClose && (
+            <div>
+              <b>问卦•黄历</b>
+              <a href="/huangli">产品介绍</a>
+              <a href="/huangli/app/">打开黄历</a>
+            </div>
+          )}
           <div>
-            <b>问卦</b>
-            <a href="/#method" onClick={go('welcome', 'method')}>我们的方法</a>
-            <a href="/#reading" onClick={go('welcome', 'reading')}>一次问卦</a>
-            <a href="/#price" onClick={go('welcome', 'price')}>价格</a>
-            <a href="/#faq" onClick={go('welcome', 'faq')}>常见问题</a>
+            <b>问卦 · 梅花易数</b>
+            <a href="/meihua#method" onClick={go('welcome', 'method')}>我们的方法</a>
+            <a href="/meihua#reading" onClick={go('welcome', 'reading')}>一次问卦</a>
+            <a href="/meihua#price" onClick={go('welcome', 'price')}>价格</a>
+            <a href="/meihua#faq" onClick={go('welcome', 'faq')}>常见问题</a>
           </div>
           <div>
             <b>公司</b>
@@ -788,7 +863,12 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   return (
     <div className={`ww ${dark ? 'dark' : ''} ${onClose ? 'is-app' : ''}`} ref={root} {...(onClose ? swipe : {})}>
       {!onClose && <AppBar />}
-      {page === 'welcome' ? (
+      {page === 'home' ? (
+        <>
+          {nav}
+          <CompanyHome onStart={onStart} onMeihua={go('welcome')} onAbout={go('about')} />
+        </>
+      ) : page === 'welcome' ? (
         <>
           {nav}
           {/* 首屏（2026-12-03 用户：官网首页就是介绍我们公司，点「开始问卦」再去起卦）。 */}
@@ -808,7 +888,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <button type="button" className="btn gold" onClick={onStart}>
                     {signedIn ? '进入问卦 →' : '开始问卦 →'}
                   </button>
-                  <a className="btn line" href="/#method" onClick={go('welcome', 'method')}>
+                  <a className="btn line" href="/meihua#method" onClick={go('welcome', 'method')}>
                     看我们怎么做
                   </a>
                 </div>
@@ -978,7 +1058,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <div className="company">
                 <BrandMark />
                 <h3>Wengua Labs LLC</h3>
-                <p>易学 · 术数。第一款是梅花易数「问卦」，附《玉匣记》黄历择日；大六壬、奇门、紫微等门类陆续推出。</p>
+                <p>易学 · 术数。两款产品：问卦•黄历，与问卦 · 梅花易数；大六壬、奇门、紫微等门类陆续推出。</p>
                 <p><a href={COMPANY}>公司介绍 · About Wengua Labs ›</a></p>
                 <p><a href={MAIL}>support@wengualabs.com</a></p>
               </div>

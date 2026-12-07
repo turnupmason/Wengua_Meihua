@@ -53,7 +53,7 @@ import { LibraryScreen } from './ui/LibraryScreen';
 import { HistoryScreen } from './ui/HistoryScreen';
 import { DebugScreen, type ManualCast } from './ui/DebugScreen';
 import { ReferenceSheet } from './ui/ReferenceSheet';
-import { WebWelcome, initialWelcome, onWeb, type WelcomePage } from './ui/WebWelcome';
+import { WebWelcome, initialWelcome, onWeb, welcomePath, type WelcomePage } from './ui/WebWelcome';
 import { BackLayer, enableBrowserBack } from './ui/edgeSwipe';
 
 type Screen = 'temple' | 'library' | 'history' | 'debug';
@@ -95,7 +95,7 @@ export function App() {
   const [welcomePage, setWelcomePage] = useState<WelcomePage | null>(() => initialWelcome());
   useEffect(() => {
     if (!welcomePage) return;
-    window.history.replaceState({ ww: welcomePage }, '', welcomePage === 'about' ? '/about' : '/');
+    window.history.replaceState({ ww: welcomePage }, '', welcomePath(welcomePage));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // 网页版: the browser's back button steps back inside the app (ui/edgeSwipe), not straight out of it.
@@ -137,8 +137,9 @@ export function App() {
   useEffect(() => {
     const home = (e: Event) => {
       const anchor = (e as CustomEvent<string | null>).detail;
-      window.history.pushState({ ww: 'welcome' }, '', anchor ? `/#${anchor}` : '/');
-      setWelcomePage('welcome');
+      // 带栏目的（如「为什么选问卦」）去梅花易数页 /meihua，不带的回公司主页。
+      window.history.pushState({ ww: anchor ? 'welcome' : 'home' }, '', anchor ? `/meihua#${anchor}` : '/');
+      setWelcomePage(anchor ? 'welcome' : 'home');
       setSplash('gone');
       window.setTimeout(() => {
         const box = document.querySelector('.ww');
@@ -903,7 +904,7 @@ export function App() {
       <WebWelcome
         page={welcomePage}
         onNavigate={(page, anchor) => {
-          window.history.pushState({ ww: page }, '', page === 'about' ? '/about' : '/');
+          window.history.pushState({ ww: page }, '', welcomePath(page));
           setWelcomePage(page);
           window.setTimeout(() => {
             const box = document.querySelector('.ww');
