@@ -93,10 +93,10 @@ section.sec.alt { background: var(--bg-2); }
 .shelf h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font: 400 19px var(--song); letter-spacing: .06em; }
 .shelf h3 small { font: 13px var(--sans); letter-spacing: 0; color: var(--jin); }
 .shelf h3 span { font: 13px var(--sans); letter-spacing: 0; color: var(--ya-3); }
-.books { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-.books li { padding: 6px 12px; border-radius: 8px; background: rgba(198, 177, 139, .1); border: 1px solid rgba(198, 177, 139, .18); font-size: 15px; line-height: 1.5; }
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+/* 书目一个样式、等宽对齐，不分主次色 */
+.books li { padding: 8px 12px; border-radius: 8px; background: rgba(198, 177, 139, .1); border: 1px solid rgba(198, 177, 139, .18); font-size: 15px; line-height: 1.5; }
 .books li small { display: block; font: 11.5px var(--sans); color: var(--ya-3); }
-.books li.key { background: rgba(198, 177, 139, .2); border-color: rgba(198, 177, 139, .45); }
 .gets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
 .gets div { padding: 16px; border-radius: 12px; background: var(--bg-3); }
 .gets b { display: block; font: 400 26px/1.2 var(--song); color: var(--jin); }
@@ -119,11 +119,11 @@ section.sec.alt { background: var(--bg-2); }
 .feat li { padding: 10px 0 10px 18px; border-top: 1px solid var(--line-2); position: relative; color: var(--ya-2); font-size: 15.5px; line-height: 1.85; }
 .feat li::before { content: ''; position: absolute; left: 0; top: 21px; width: 6px; height: 6px; border-radius: 50%; background: var(--jin); }
 .feat li b { color: var(--ya); font-weight: 400; }
-.go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
-.go a { font: 15px var(--sans); color: var(--jin); border-bottom: 1px solid rgba(198, 177, 139, .4); padding-bottom: 2px; }
-.badge { display: inline-block; padding: 1px 10px; border-radius: 999px; font: 600 12px/1.9 var(--sans); }
-.badge.free { background: rgba(108, 192, 140, .14); color: var(--ji); }
-.badge.vip { background: rgba(198, 177, 139, .16); color: var(--jin); }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+/* 标签与按钮同一高度、同一条线；标签一个颜色，靠文字区分免费与会员 */
+.go a { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 10px; border: 1px solid rgba(198, 177, 139, .5); color: var(--ya); font: 500 15px var(--sans); }
+.go a:hover { border-color: var(--jin); }
+.badge { display: inline-flex; align-items: center; margin: 0; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--ya-2); font: 500 13px var(--sans); }
 
 /* 对照表：手机上一行一张卡 */
 .cmp-wrap { margin-top: 30px; }
@@ -251,7 +251,7 @@ section.sec.alt { background: var(--bg-2); }
       </div>
       <p class="free">每日宜忌免费，不用登录 · 手机、电脑都能用 · iPhone 版筹备中</p>
     </div>
-    <img class="phone" src="/huangli/img/pick.webp" width="390" height="640" alt="问卦•黄历「选日子」：选搬家入宅，2026 年 12 月月历上标出可用的日子，下面写明本月最好的一天及理由">
+    <img class="phone" src="/huangli/img/pick.webp" width="390" height="640" alt="问卦•黄历「选日子」：选搬家入宅，2026 年 12 月月历上标出可用的日子，盖章写明等级">
   </div>
   <div class="wrap">
     <div class="stats">
@@ -272,7 +272,7 @@ section.sec.alt { background: var(--bg-2); }
       <article><small>01</small><h3>亲自搜集底本</h3><p>每一部书都由我们自己找来版本，按书建档，记明版本、册卷与出处。找不到可靠底本的书，宁可不收。</p></article>
       <article><small>02</small><h3>逐卷整理</h3><p>规则、表格、推法、例外、注语、歌诀分门收录；能查的吉日表做成数据，标明出自哪部书。</p></article>
       <article><small>03</small><h3>五书合判</h3><p>选日子时，《玉匣记》《协纪辨方书》《诹吉便览》《鳌头通书》《臞仙肘后神枢》逐日各投一票，分上吉到大凶五等，再排先后。</p></article>
-      <article><small>04</small><h3>白话讲透</h3><p>每条结论先说人话，再附古书原句。建除、神煞、冲煞这些术语都有解释，第一次用也看得懂。</p></article>
+      <article><small>04</small><h3>译成白话</h3><p>很多古籍是一代代传抄下来的手写本，字迹难认、各本互有出入。我们逐本辨读，整理成白话，并附古书原句；建除、神煞、冲煞这些术语都有解释。</p></article>
     </div>
     <div class="loop">
       <b>历法逐日核对</b>
@@ -290,12 +290,12 @@ section.sec.alt { background: var(--bg-2); }
       <section class="wide">
         <h3>择日通书 <small>18 部</small><span>神煞、宜忌、日表</span></h3>
         <ul class="books">
-          <li class="key">钦定协纪辨方书<small>清乾隆官修 · 1739</small></li>
-          <li class="key">御定星历考原<small>清康熙官修</small></li>
-          <li class="key">玉匣记<small>题许真君</small></li>
-          <li class="key">鳌头通书大全<small>明 · 熊宗立</small></li>
-          <li class="key">臞仙肘后神枢<small>明 · 宁献王朱权</small></li>
-          <li class="key">诹吉便览<small>清嘉庆 · 1797</small></li>
+          <li>钦定协纪辨方书<small>清乾隆官修 · 1739</small></li>
+          <li>御定星历考原<small>清康熙官修</small></li>
+          <li>玉匣记<small>题许真君</small></li>
+          <li>鳌头通书大全<small>明 · 熊宗立</small></li>
+          <li>臞仙肘后神枢<small>明 · 宁献王朱权</small></li>
+          <li>诹吉便览<small>清嘉庆 · 1797</small></li>
           <li>象吉通书<small>清 · 魏明远</small></li>
           <li>永宁通书<small>清 · 王维德</small></li>
           <li>崇正辟谬永吉通书<small>清 · 李泰来</small></li>
@@ -313,9 +313,9 @@ section.sec.alt { background: var(--bg-2); }
       <section>
         <h3>天文历算 <small>6 部</small></h3>
         <ul class="books">
-          <li class="key">周髀算经<small>先秦至汉</small></li>
-          <li class="key">淮南子·天文训<small>西汉 · 刘安</small></li>
-          <li class="key">开元占经<small>唐 · 瞿昙悉达</small></li>
+          <li>周髀算经<small>先秦至汉</small></li>
+          <li>淮南子·天文训<small>西汉 · 刘安</small></li>
+          <li>开元占经<small>唐 · 瞿昙悉达</small></li>
           <li>宿曜经<small>唐 · 不空译</small></li>
           <li>大统历志<small>清 · 梅文鼎</small></li>
           <li>七政推步<small>明 · 贝琳</small></li>
@@ -324,17 +324,17 @@ section.sec.alt { background: var(--bg-2); }
       <section>
         <h3>六壬 · 奇门 <small>5 部</small></h3>
         <ul class="books">
-          <li class="key">六壬大全<small>收入四库全书</small></li>
+          <li>六壬大全<small>收入四库全书</small></li>
           <li>大六壬指南<small>明清间</small></li>
           <li>神枢经</li>
-          <li class="key">御定奇门宝鉴<small>清廷钦定</small></li>
+          <li>御定奇门宝鉴<small>清廷钦定</small></li>
           <li>奇门遁甲统宗<small>明清间</small></li>
         </ul>
       </section>
       <section>
         <h3>运气 · 民俗 · 解梦 <small>6 部</small></h3>
         <ul class="books">
-          <li class="key">黄帝内经·素问 运气篇</li>
+          <li>黄帝内经·素问 运气篇</li>
           <li>备急千金要方 时日篇<small>唐 · 孙思邈</small></li>
           <li>四民月令<small>东汉 · 崔寔</small></li>
           <li>地母经</li>
@@ -350,7 +350,7 @@ section.sec.alt { background: var(--bg-2); }
           <li>禽星易见<small>明 · 池本理</small></li>
           <li>玉管照神局<small>旧题宋齐丘</small></li>
           <li>道门定制<small>南宋 · 吕元素</small></li>
-          <li class="key">簠簋内传<small>日本 · 题安倍晴明</small></li>
+          <li>簠簋内传<small>日本 · 题安倍晴明</small></li>
         </ul>
       </section>
     </div>
@@ -406,7 +406,7 @@ section.sec.alt { background: var(--bg-2); }
         </ul>
         <div class="go"><span class="badge vip">会员</span><a href="/huangli/app/#/pick">挑一个日子 →</a></div>
       </div>
-      <img class="shot" src="/huangli/img/pick.webp" width="390" height="800" loading="lazy" alt="「选日子」选搬家入宅：2026 年 12 月月历上标出可用的日子，下面写明本月最好的一天及理由">
+      <img class="shot" src="/huangli/img/pick.webp" width="390" height="800" loading="lazy" alt="「选日子」选搬家入宅：2026 年 12 月月历上标出可用的日子，盖章写明等级">
     </div>
 
     <div class="feat">
