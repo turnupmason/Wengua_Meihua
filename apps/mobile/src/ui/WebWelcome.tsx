@@ -624,7 +624,7 @@ function CoProducts({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: 
       <article className="co-prod">
         <p className="co-ask">我要选日子</p>
         <h2>问卦•黄历</h2>
-        <p>选一件要办的事，好日子直接标在日历上，每一天用白话写明为什么。四十余部择日古籍，五部通书逐日合看。</p>
+        <p>选一件要办的事，好日子直接标在日历上，每一天用白话写明为什么。四十余部择日古籍，七部古书逐日合看，再合事主生年与住宅坐向。</p>
         <p className="co-meta">每日宜忌免费 · 106 件事可选日 · 职业择日师可出日课</p>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">打开黄历 →</a>
@@ -670,7 +670,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         </div>
         <div className="strip">
           <div><b>2</b><span>款应用：问卦•黄历、问卦 · 梅花易数</span></div>
-          <div><b>41</b><span>部择日、历法与术数古籍，整理进黄历</span></div>
+          <div><b>40+</b><span>部择日、历法与术数古籍，整理进黄历</span></div>
           <div><b>20+</b><span>部易学古籍，校理为梅花易数断语的依据</span></div>
           <div><b>0</b><span>广告与追踪，不出售任何数据</span></div>
         </div>
@@ -683,7 +683,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           <p className="sec-lead">不论是起卦断事还是择日，我们做的是同一件事：把散在古籍里的方法整理清楚，按法推算，再把依据摆在你面前。</p>
           <div className="sh-pillars">
             <article><small>01</small><h3>搜集、校理古籍</h3><p>每一部书都由我们自己找来版本，逐部整理建档；原文不改，订正处注明出处。</p></article>
-            <article><small>02</small><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日让五部通书逐日合看。规则写定，不临场编造。</p></article>
+            <article><small>02</small><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日让七部古书逐日合看，再合事主生年与住宅坐向。规则写定，不临场编造。</p></article>
             <article><small>03</small><h3>层层把关</h3><p>梅花易数的断语先经 AI 校验，再由人工逐篇审读；择日规则的每一处改动都有古籍依据与记录。</p></article>
             <article><small>04</small><h3>对错公开</h3><p>卦例对照连断错的一并列出；古书之间说法不同，照实写出来，不替你含糊。</p></article>
           </div>
