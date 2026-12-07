@@ -795,6 +795,8 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   };
 
   const [menu, setMenu] = useState(false);
+  // 公司主页与关于我们（2026-12-07 创始人）：右上角「黄历」「问卦」并列，各进各的网页版，不单放进梅花易数的「登录」。
+  const companyPage = !onClose && page !== 'welcome';
   const goClose = (target: WelcomePage, anchor?: string) => (e: React.MouseEvent) => {
     setMenu(false);
     go(target, anchor)(e);
@@ -855,14 +857,21 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         </nav>
         <div className="sn-act">
           {themeBtn}
-          {!onClose && !signedIn && (
+          {!onClose && !signedIn && !companyPage && (
             <button type="button" className="sn-login" onClick={onLogin}>
               登录
             </button>
           )}
-          <button type="button" className="sn-go" onClick={start}>
-            {signedIn ? '进入问卦' : '开始问卦'}
-          </button>
+          {companyPage ? (
+            <>
+              <a className="sn-go" href="/huangli/app/">黄历</a>
+              <button type="button" className="sn-go" onClick={start}>问卦</button>
+            </>
+          ) : (
+            <button type="button" className="sn-go" onClick={start}>
+              {signedIn ? '进入问卦' : '开始问卦'}
+            </button>
+          )}
           <button type="button" className="sn-icon sn-menu" aria-expanded={menu} aria-label={menu ? '收起菜单' : '菜单'} onClick={() => setMenu((m) => !m)}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
           </button>
@@ -875,7 +884,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             关于我们
             <i aria-hidden="true">›</i>
           </a>
-          {!onClose && !signedIn && (
+          {!onClose && !signedIn && !companyPage && (
             <button
               type="button"
               onClick={() => {

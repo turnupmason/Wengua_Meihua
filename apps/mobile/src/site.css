@@ -20,6 +20,8 @@
 .ww .sn-back { margin-left: -8px; color: var(--jin); }
 .ww .sn-login { display: none; border: 0; background: none; padding: 0 8px; color: var(--ya-2); font-size: 15px; }
 .ww .sn-login:hover { color: var(--jin); }
+.ww a.sn-go { display: inline-flex; align-items: center; }
+.ww .sn-go + .sn-go { margin-left: 2px; }
 .ww .sn-go { height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--jin); color: var(--lu); font: 600 14px var(--sans); letter-spacing: 0.04em; white-space: nowrap; }
 .ww .sn-go:hover { filter: brightness(1.06); }
 .ww .sn-drop { display: flex; flex-direction: column; padding: 4px 16px 14px; border-top: 1px solid var(--gold-rule); animation: snDrop 0.22s ease; }
