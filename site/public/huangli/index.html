@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>问卦•黄历 — 四十一部古籍，一本一本整理出来的择日黄历 · Wengua Labs</title>
-<meta name="description" content="问卦•黄历：从《周髀算经》到乾隆钦定《协纪辨方书》，四十一部择日、历法、六壬、奇门、合婚古籍逐本整理。选一件要办的事，五部通书逐日合看，好日子标在日历上，每一句理由都能翻到原文。">
+<meta name="description" content="问卦•黄历：从《周髀算经》到乾隆钦定《协纪辨方书》，四十一部择日、历法、六壬、奇门、合婚古籍逐本整理。选一件要办的事，七部古书逐日合看，好日子标在日历上，每一句理由都能翻到原文。">
 <link rel="canonical" href="https://wengualabs.com/huangli">
 <link rel="icon" href="/huangli/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/huangli/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wengua Labs">
 <meta property="og:title" content="问卦•黄历 — 四十一部古籍，一本一本整理出来的择日黄历">
-<meta property="og:description" content="选一件要办的事，五部通书逐日合看，好日子标在日历上，每一句理由都能翻到原文。">
+<meta property="og:description" content="选一件要办的事，七部古书逐日合看，好日子标在日历上，每一句理由都能翻到原文。">
 <meta property="og:url" content="https://wengualabs.com/huangli">
 <meta property="og:image" content="https://wengualabs.com/huangli/img/pick.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -220,6 +220,35 @@ section.sec.alt { background: var(--bg-2); }
   .dj, .feat { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
   .feat.flip .shot { order: -1; }
 }
+/* 四十一部古籍各用在哪里 */
+.uses { display: grid; gap: 12px; margin-top: 28px; }
+.uses article { padding: 22px 20px; border: 1px solid var(--line); border-radius: 14px; background: rgba(243, 238, 228, .03); }
+.uses small { font: 600 12px var(--sans); letter-spacing: .14em; color: var(--jin); }
+.uses h3 { margin: 8px 0 0; font: 400 20px var(--song); letter-spacing: .04em; }
+.uses p { margin: 10px 0 0; font-size: 15px; line-height: 1.9; color: var(--ya-2); }
+.uses ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.uses ul li { position: relative; padding: 6px 0 6px 16px; font-size: 15px; line-height: 1.85; color: var(--ya-2); }
+.uses ul li::before { content: ''; position: absolute; left: 2px; top: 17px; width: 5px; height: 5px; border-radius: 50%; background: var(--jin); }
+.votes { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: v; display: grid; gap: 8px; }
+.votes li { counter-increment: v; display: grid; grid-template-columns: 30px 1fr; align-items: baseline; padding: 10px 12px; border-radius: 10px; background: rgba(198, 177, 139, .1); font: 400 16px var(--song); }
+.votes li::before { content: counter(v); font: 600 13px var(--sans); color: var(--jin); }
+.votes li span { grid-column: 2; display: block; margin-top: 2px; font: 13px/1.6 var(--sans); color: var(--ya-3); }
+.src { margin: 12px 0 0; }
+.src div { display: grid; grid-template-columns: 9em 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line-2); font-size: 14.5px; }
+.src dt { color: var(--ya); }
+.src dd { margin: 0; color: var(--ya-2); }
+@media (min-width: 720px) { .uses { grid-template-columns: 1fr 1fr; gap: 16px; } .uses .wide { grid-column: 1 / -1; } .votes { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .uses { grid-template-columns: repeat(3, 1fr); } .votes { grid-template-columns: repeat(3, 1fr); } }
+/* 三才合参 */
+.sancai { display: grid; gap: 12px; margin-top: 28px; }
+.sancai article { position: relative; padding: 22px 20px 22px 76px; border: 1px solid var(--line); border-radius: 14px; background: rgba(243, 238, 228, .03); }
+.sancai article b { position: absolute; left: 20px; top: 20px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--jin); color: #202724; font: 400 20px var(--song); }
+.sancai h3 { margin: 0; font: 400 20px var(--song); letter-spacing: .04em; }
+.sancai p { margin: 6px 0 0; font-size: 15px; line-height: 1.9; color: var(--ya-2); }
+.sancai-more { margin: 18px 0 0; padding: 0; list-style: none; }
+.sancai-more li { padding: 10px 0; border-top: 1px solid var(--line-2); font-size: 15.5px; color: var(--ya-2); }
+.sancai-more li b { color: var(--ya); font-weight: 400; }
+@media (min-width: 1024px) { .sancai { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
 </style>
 </head>
 <body>
@@ -231,6 +260,8 @@ section.sec.alt { background: var(--bg-2); }
     </a>
     <nav class="sn-links" aria-label="网站导航">
       <a href="/huangli" class="on" aria-current="page">问卦•黄历</a>
+      <a href="#sancai">三才合参</a>
+      <a href="#uses">古籍怎么用</a>
       <a href="#books">四十一部古籍</a>
       <a href="#why">为什么选我们</a>
       <a href="#price">价格</a>
@@ -246,7 +277,7 @@ section.sec.alt { background: var(--bg-2); }
     <div>
       <p class="kicker">问卦•黄历 · 择日 × 古籍</p>
       <h1>四十一部古籍，<br><em>一本一本</em>整理出来。</h1>
-      <p class="lead">从先秦的《周髀算经》，到乾隆钦定的《协纪辨方书》，我们把择日、历法、六壬、奇门、合婚等四十一部古籍逐本逐卷整理成白话、表格与全文。你选一件要办的事，五部通书逐日合看，好日子标在日历上，每一句理由都能翻到古书原文。</p>
+      <p class="lead">从先秦的《周髀算经》，到乾隆钦定的《协纪辨方书》，我们把择日、历法、六壬、奇门、合婚等四十一部古籍逐本逐卷整理成白话、表格与全文。你选一件要办的事，七部古书逐日合看，好日子标在日历上，每一句理由都能翻到古书原文。</p>
       <div class="ctas">
         <a class="btn gold" href="/huangli/app/">在网页上打开 →</a>
         <a class="btn line" href="#books">看看这四十一部书</a>
@@ -259,7 +290,7 @@ section.sec.alt { background: var(--bg-2); }
     <div class="stats">
       <div><b>41</b><span>部古籍逐本整理，上起先秦</span></div>
       <div><b>164</b><span>篇白话讲解、全文与数据表</span></div>
-      <div><b>5 部</b><span>通书逐日合看，各投一票</span></div>
+      <div><b>7 部</b><span>古书逐日合看，共六票</span></div>
       <div><b>106</b><span>件事按事选日</span></div>
     </div>
   </div>
@@ -273,12 +304,101 @@ section.sec.alt { background: var(--bg-2); }
     <div class="pillars">
       <article><small>01</small><h3>亲自搜集底本</h3><p>每一部书都由我们自己找来版本，按书建档，记明版本、册卷与出处。找不到可靠底本的书，宁可不收。</p></article>
       <article><small>02</small><h3>逐卷整理</h3><p>规则、表格、推法、例外、注语、歌诀分门收录；能查的吉日表做成数据，标明出自哪部书。</p></article>
-      <article><small>03</small><h3>五书合判</h3><p>选日子时，《玉匣记》《协纪辨方书》《诹吉便览》《鳌头通书》《臞仙肘后神枢》逐日各投一票，分上吉到大凶五等，再排先后。</p></article>
+      <article><small>03</small><h3>七书合判</h3><p>选日子时，《玉匣记》、《协纪辨方书》与《诹吉便览》（同源，合一票）、《鳌头通书》《臞仙肘后神枢》《董公选择日要览》《历学会通》逐日共六票，分上吉到大凶五等，再排先后。</p></article>
       <article><small>04</small><h3>译成白话</h3><p>很多古籍是一代代传抄下来的手写本，字迹难认、各本互有出入。我们逐本辨读，整理成白话，并附古书原句；建除、神煞、冲煞这些术语都有解释。</p></article>
     </div>
     <div class="loop">
       <b>历法逐日核对</b>
       <p>1901 至 2100 年共 73,049 天的农历、闰月、节气与干支，与香港天文台公布的数据逐日比对，差异逐条说明。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="sancai">
+  <div class="wrap">
+    <p class="kicker">天 · 地 · 人，三才合参</p>
+    <h2 class="sec">好日子，还要合你的家</h2>
+    <p class="lead">同一天，对这家是好日子，对那家未必。《协纪辨方书》说「六十日亦无吉凶」，又说「精于造命，则建除与山方犹属第二义」。所以问卦•黄历在七部书合看之外，还按事主的生年、住宅的坐山逐件加判。</p>
+    <div class="sancai">
+      <article><b>天</b><h3>日子</h3><p>七部古书逐日合看，定上吉到大凶五等，再排先后。</p></article>
+      <article><b>地</b><h3>住宅坐山</h3><p>填上住宅坐向（可按大门朝向的度数自动算出坐山）。动土、修造、上梁、安门等，坐山逢岁破、三煞、年克山家的日子不取；与坐山相合的日子升一等。</p></article>
+      <article><b>人</b><h3>事主生年</h3><p>填上事主生日，婚嫁以女命为主，安床、安灶以女主人为主。日柱与本命天克地冲的日子直接排除；逢本命禄、贵人，或与本命六合、三合，升一等。</p></article>
+    </div>
+    <ul class="sancai-more">
+      <li><b>推荐时辰</b>：排除时破、时刑、五不遇，按本命与坐山挑出合用的时辰。</li>
+      <li><b>「今日」也按你家算</b>：会员的每日宜忌按「我家」资料重算。</li>
+      <li><b>只存在你的设备上</b>：生日不上传，服务器只收推出来的生年干支和坐山。</li>
+    </ul>
+    <p class="note">古籍择日看事主的生年，不看完整八字（《协纪》：「向来只论生年，不论生日」），我们照古籍的口径来。不填「我家」资料时，结果与七部书合看相同。</p>
+  </div>
+</section>
+
+<section class="sec" id="uses">
+  <div class="wrap">
+    <p class="kicker">四十一部古籍，各用在哪里</p>
+    <h2 class="sec">不只是七部书在评分</h2>
+    <p class="lead">七部书逐日投票定等级；其余的书用来校正规则、排先后，给「今日」和「出日课」提供资料，也都能在「典籍」里读到、查到、用来推演。</p>
+    <div class="uses">
+      <article class="wide">
+        <small>01 · 投票定等级</small>
+        <h3>七部书逐日表态，共六票</h3>
+        <ol class="votes">
+          <li>《玉匣记》</li>
+          <li>《钦定协纪辨方书》与《诹吉便览》<span>合算一票：《诹吉》照《协纪》逐日编成，两书说法几乎一样</span></li>
+          <li>《鳌头通书》</li>
+          <li>《臞仙肘后神枢》</li>
+          <li>《董公选择日要览》</li>
+          <li>《历学会通·中法选择部》</li>
+        </ol>
+        <p>没有一部说忌、三票以上说宜，才算上吉；有书说忌但说宜的更多，标「平」，并写明诸书有分歧。</p>
+      </article>
+      <article>
+        <small>02 · 校正规则</small>
+        <h3>各书互相核对，订正与补全</h3>
+        <ul>
+          <li>天贼日改用《永吉通书》《鳌头通书》等通书的排法。</li>
+          <li>安葬、动土、上梁、造船、开池塘等，按《永吉通书》《剋择讲义》《选择求真》补上漏判的忌日。</li>
+          <li>二十四件新的事（祭祀、扫墓、拆屋、宴客……）用《鳌头通书》吉日表；「除白蚁灭鼠」出自《选择求真》。</li>
+          <li>正四废、十恶大败等，拿《永吉通书》《董公选择日要览》《剋择讲义》互相印证。</li>
+        </ul>
+      </article>
+      <article>
+        <small>03 · 排先后</small>
+        <h3>同为上吉，谁更好</h3>
+        <p>按《协纪辨方书》卷十的「宜忌等第表」、大吉神多少、黄道、二十八宿依次比较，直接告诉你本月最好的一天。</p>
+      </article>
+      <article>
+        <small>04 · 「今日」的古籍资料</small>
+        <h3>每天翻开就有</h3>
+        <dl class="src">
+          <div><dt>黄道吉时、十二时辰吉凶</dt><dd>《选择》所录《臞仙肘后经》</dd></div>
+          <div><dt>贵人登天门时</dt><dd>《协纪辨方书》</dd></div>
+          <div><dt>日家紫白</dt><dd>《选择求真》</dd></div>
+          <div><dt>七元禽星</dt><dd>《禽星易见》</dd></div>
+          <div><dt>喜神、财神、贵神方位</dt><dd>《协纪辨方书》《董公选择日要览》</dd></div>
+          <div><dt>逐月吉凶日</dt><dd>《臞仙肘后神枢》</dd></div>
+          <div><dt>年景诗</dt><dd>《地母经》</dd></div>
+          <div><dt>五运六气</dt><dd>《黄帝内经·素问》，作文化资料</dd></div>
+        </dl>
+      </article>
+      <article>
+        <small>05 · 出日课</small>
+        <h3>给职业择日师</h3>
+        <ul>
+          <li>造葬日课选坐山后，照录《永吉通书》卷八与《剋择讲义》的二十四山表。</li>
+          <li>婚嫁日课按《剋择讲义》看六十女与主命。</li>
+        </ul>
+      </article>
+      <article>
+        <small>06 · 典籍</small>
+        <h3>读、查、推演</h3>
+        <ul>
+          <li>四十一部书都有介绍、白话与全文检索。</li>
+          <li>六壬起课据《大六壬指南》《六壬大全》；奇门起局据《奇门遁甲统宗》《御定奇门宝鉴》；八字合婚据《八字合婚》《剋择讲义》；解梦据《解梦大全》。</li>
+          <li>古书论日据《董公选择日要览》《诹吉便览》《宿曜经》《禽星易见》《千金方》；论年据《地母经》《素问》。</li>
+          <li>《周髀算经》《大统历志》《七政推步》等天文历算书，用来核对历法。</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
@@ -305,7 +425,7 @@ section.sec.alt { background: var(--bg-2); }
           <li>董公选择日要览<small>清嘉庆</small></li>
           <li>剋择讲义<small>泉州继成堂</small></li>
           <li>造命千金歌<small>托名杨筠松</small></li>
-          <li>选择<small>《古今图书集成》</small></li>
+          <li>选择<small>《古今图书集成》· 含《历学会通》</small></li>
           <li>天元乌兔经<small>民国 · 孔昭苏</small></li>
           <li>中华择吉<small>当代</small></li>
           <li>择吉术<small>当代</small></li>
@@ -401,9 +521,10 @@ section.sec.alt { background: var(--bg-2); }
         <h3>选一件事，好日子直接标在日历上</h3>
         <p>106 件事分 13 类：婚嫁家庭、居家营造、事业财务、出行学业、祭祀丧葬、农事畜牧……</p>
         <ul>
-          <li><b>五部通书逐日合看</b>，每天给出上吉、次吉、平、凶、大凶，同级再排先后。</li>
+          <li><b>七部古书逐日合看</b>，每天给出上吉、次吉、平、凶、大凶，同级再排先后。</li>
           <li><b>本月最好的一天、最该避开的一天</b>，各附一段白话理由。</li>
           <li><b>婚嫁填双方生肖</b>，按本命冲克、行嫁利月逐条核过。</li>
+          <li><b>填上「我家」</b>：按事主生年、住宅坐山逐件加判，并推荐时辰。</li>
           <li><b>一键告诉家人</b>：日期、农历和理由一起发出去。</li>
         </ul>
         <div class="go"><span class="badge vip">会员</span><a href="/huangli/app/#/pick">挑一个日子 →</a></div>
@@ -438,11 +559,12 @@ section.sec.alt { background: var(--bg-2); }
       <table class="cmp">
         <thead><tr><th scope="col"></th><th scope="col">常见黄历 App</th><th scope="col">纸本通书</th><th scope="col">择日先生</th><th scope="col" class="us">问卦•黄历</th></tr></thead>
         <tbody>
-          <tr><th scope="row">依据几部书</th><td>一两部通书</td><td>一家之书</td><td>凭师承所学</td><td class="us">四十一部古籍整理在库，五部通书逐日合看</td></tr>
+          <tr><th scope="row">依据几部书</th><td>一两部通书</td><td>一家之书</td><td>凭师承所学</td><td class="us">七部古书逐日合看定等级，三十多部用来校正规则、排先后、出资料</td></tr>
           <tr><th scope="row">出处</th><td>只列宜忌词</td><td>少写出处</td><td>多凭口授</td><td class="us">每条结论附古书原句，点开就是原文</td></tr>
-          <tr><th scope="row">书与书不一致</th><td>不提</td><td>不提</td><td>各执一家</td><td class="us">五家各投一票，分歧照实写出来</td></tr>
+          <tr><th scope="row">书与书不一致</th><td>不提</td><td>不提</td><td>各执一家</td><td class="us">六票各自表态，分歧照实写出来</td></tr>
           <tr><th scope="row">给什么结论</th><td>一串宜忌词</td><td>一串宜忌词</td><td>给日子，少讲为什么</td><td class="us">五个等级再排先后，直接告诉你本月最好的一天</td></tr>
           <tr><th scope="row">能选哪些事</th><td>少数几件</td><td>自己对照</td><td>按委托</td><td class="us">106 件事，婚嫁合双方生肖</td></tr>
+          <tr><th scope="row">看不看你家</th><td>不看</td><td>只看生肖冲煞</td><td>看，凭经验</td><td class="us">事主生年、住宅坐山逐件加判，推荐时辰</td></tr>
           <tr><th scope="row">新手看得懂吗</th><td>要懂建除神煞</td><td>要懂</td><td>要问</td><td class="us">白话讲解，每个术语都有解释</td></tr>
           <tr><th scope="row">古书原文能查吗</th><td>不能</td><td>只有本书</td><td>不公开</td><td class="us">四十一部书的介绍、白话、全文与检索</td></tr>
           <tr><th scope="row">历法核对</th><td>少有说明</td><td>各家不一</td><td>—</td><td class="us">200 年逐日与香港天文台对照</td></tr>
@@ -471,7 +593,7 @@ section.sec.alt { background: var(--bg-2); }
         <h3>月度会员</h3>
         <p class="p">$14.99 <small>/ 月</small></p>
         <p class="per">前 3 天免费</p>
-        <ul><li>106 件事按事选日，每天写明依据</li><li>婚嫁合双方生肖</li><li>出日课的筛日与两日比较</li><li>典籍全文、检索与六个工具</li></ul>
+        <ul><li>106 件事按事选日，每天写明依据</li><li>按「我家」生年、坐山加判，推荐时辰</li><li>婚嫁合双方生肖</li><li>出日课的筛日与两日比较</li><li>典籍全文、检索与六个工具</li></ul>
         <a class="btn line" href="/huangli/app/#/pick">免费试 3 天</a>
       </div>
       <div class="plan hl">
@@ -495,8 +617,8 @@ section.sec.alt { background: var(--bg-2); }
     <h2 class="sec">你可能想问</h2>
     <div class="faq">
       <details><summary>完全不懂黄历，能用吗？</summary><p>能。选一件你要办的事，日历上会直接标出好日子；点哪一天，就用白话告诉你为什么好、要留意什么。术语都附解释，看不懂也不影响用。</p></details>
-      <details><summary>四十一部书都用在择日上吗？</summary><p>选日子的结论由五部通书逐日合看得出；其余各书收在「典籍」里，供查阅、检索与推演，「今日」的古籍资料与出日课的坐山资料也取自其中。</p></details>
-      <details><summary>五部书说法不一样怎么办？</summary><p>每部书各投一票：没有一部说忌、多数说宜才算上吉；有书说忌但说宜的更多，标「平」并注明诸书有分歧；说忌的不少于说宜的，就是凶。每部书怎么说的，点开那一天都看得到。</p></details>
+      <details><summary>四十一部书都用在择日上吗？</summary><p>都有用处，但用法不同：七部古书逐日投票定等级；《永吉通书》《剋择讲义》《选择求真》等用来校正、补全规则，《协纪》的宜忌等第表用来排先后；「今日」的时辰、紫白、禽星、喜神财神、年景诗，出日课的坐山表，也都取自各书；其余收在「典籍」，供阅读、检索和六个工具推演。详见上面「四十一部古籍，各用在哪里」。</p></details>
+      <details><summary>七部书说法不一样怎么办？</summary><p>六票各自表态（《协纪》《诹吉》同源，合算一票）：没有一部说忌、三票以上说宜才算上吉；有书说忌但说宜的更多，标「平」并注明诸书有分歧；说忌的不少于说宜的，就是凶。每部书怎么说的，点开那一天都看得到。</p></details>
       <details><summary>要下载 App 吗？</summary><p>不用。在 wengualabs.com 点「黄历」就能在网页上用，手机、电脑都可以。iPhone 版正在准备。</p></details>
       <details><summary>我已经是问卦 · 梅花易数会员了，还要再买吗？</summary><p>不用。梅花易数会员（含永久会员）用同一个问卦账号登录，黄历会员功能直接可用。反过来，只买黄历会员的，不含梅花易数的断语。</p></details>
       <details><summary>出日课的客户资料存在哪？</summary><p>委托资料只存在你自己的设备上，不上传到我们的服务器。</p></details>
