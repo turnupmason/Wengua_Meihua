@@ -10,6 +10,7 @@ import '../records.css';
 import { isAsking, localDay, timingOf, type Followups } from '../domain/followup';
 import { CoachTip, coach } from './coach';
 import { placeStore } from './placeStore';
+import { MEIHUA_OPEN } from '../domain/launch';
 import { recordsHtml, recordsText } from '../domain/exportRecords';
 import { downloadText, exportFonts, nativeExport, printHtml, sharePdf, shareText } from './exportRecords';
 import type { Strings } from '../domain/i18n';
@@ -246,7 +247,7 @@ export function HistoryScreen({ history, journal, followups, canRead, remindOn =
           </span>
           <p className="muted center">{onlySaved ? t.bookEmpty : t.emptyHistory}</p>
           <p className="history-empty-hint">{onlySaved ? t.historyEmptySavedHint : t.historyEmptyHint}</p>
-          {!onlySaved && (
+          {!onlySaved && MEIHUA_OPEN && (
             <button type="button" className="history-empty-go" onClick={onBack}>
               {t.historyEmptyGo}
             </button>

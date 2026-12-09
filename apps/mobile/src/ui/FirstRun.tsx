@@ -8,6 +8,7 @@ import { BrandMark } from './BrandMark';
 import { HexagramSVG } from './HexagramSVG';
 import { EVENT_LIST } from '../domain/almanacShared';
 import '../first-run.css';
+import { MEIHUA_OPEN } from '../domain/launch';
 
 const KEY = 'wengua.firstrun.v1';
 
@@ -182,7 +183,9 @@ export function FirstRun({ start = 0, onDone, onMore, signedIn = false, opening 
     {
       kicker: '一 · 问一件具体的事',
       title: '先选方面，再选事',
-      text: '现已开放十问：面试、跳槽、升职、职场处境，表白、新桃花、恋爱、复合、婚姻，走失的宠物；其余陆续上线。一件事就是一问，问得越具体，断得越清楚。',
+      text: MEIHUA_OPEN
+        ? '现已开放十问：面试、跳槽、升职、职场处境，表白、新桃花、恋爱、复合、婚姻，走失的宠物；其余陆续上线。一件事就是一问，问得越具体，断得越清楚。'
+        : '梅花易数即将上线：断语还在逐篇修订，问卦暂未开放。上线后一件事就是一问，问得越具体，断得越清楚。',
       art: <Fields />,
     },
     {
@@ -297,7 +300,7 @@ export function FirstRun({ start = 0, onDone, onMore, signedIn = false, opening 
         {last ? (
           <>
             <button type="button" className="fr-go" onClick={onDone}>
-              {signedIn ? '知道了' : '登录，开始问卦'}
+              {signedIn ? '知道了' : MEIHUA_OPEN ? '登录，开始问卦' : '登录'}
             </button>
             <button type="button" className="fr-more" onClick={onMore}>
               看完整介绍 ›

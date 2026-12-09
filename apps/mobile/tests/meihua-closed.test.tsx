@@ -1,0 +1,73 @@
+/** 梅花易数未开放（src/domain/launch.ts 的 MEIHUA_OPEN 默认 false，2026-12-09 创始人）：官网与 App 里都不能发起问卦。 */
+import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { MEIHUA_OPEN } from '../src/domain/launch';
+import { STRINGS } from '../src/domain/i18n';
+import { defaultSettings } from '../src/domain/settings';
+import { EMPTY_FORM, HomeOverlay, askOnArrival } from '../src/ui/HomeOverlay';
+import { WebWelcome } from '../src/ui/WebWelcome';
+
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
+const t = STRINGS.zh;
+const CAST = /开始问卦|立即问卦|进入问卦|问一卦|诚心起卦|进入起卦/;
+
+function Home() {
+  return (
+    <HomeOverlay t={t} settings={{ ...defaultSettings(), lang: 'zh' }} form={{ ...EMPTY_FORM, questionId: 'career.interview.interview-pass' }} error={null} onForm={() => {}} onSettings={() => {}} onEnter={() => {}} onLibrary={() => {}} onHistory={() => {}} onTitle={() => {}} onDebug={() => {}} pace="full" />
+  );
+}
+
+describe('梅花易数即将上线', () => {
+  it('is closed by default', () => {
+    expect(MEIHUA_OPEN).toBe(false);
+  });
+
+  it('App 首页（/app 与 iPhone）: no way to ask; the coming-soon note links home and to the almanac', () => {
+    const { container } = render(<Home />);
+    expect(screen.queryByRole('button', { name: CAST })).toBeNull();
+    expect(container.querySelector('.dark-cta')).toBeNull();
+    expect(container.querySelector('button[type="submit"]')).toBeNull();
+    const note = screen.getByRole('note', { name: '梅花易数即将上线' });
+    expect(note.textContent).toContain('问事录里照常可看');
+    expect(screen.getByRole('link', { name: '去黄历 →' }).getAttribute('href')).toBe('/huangli/app/');
+    expect(screen.getByRole('link', { name: '回首页' }).getAttribute('href')).toBe('/');
+  });
+
+  it('a question handed over on arrival (深链接) does not open 确认 either', () => {
+    askOnArrival();
+    const { container } = render(<Home />);
+    expect(screen.queryByRole('region', { name: t.confirmTitle })).toBeNull();
+    expect(container.querySelector('.flow-page')).toBeNull();
+    expect(screen.getByRole('note', { name: '梅花易数即将上线' })).toBeTruthy();
+  });
+
+  it('公司主页: 梅花易数 marked 即将上线 with nothing to click; 黄历 as before', () => {
+    let started = 0;
+    const { container } = render(<WebWelcome page="home" onStart={() => (started += 1)} onLogin={() => {}} onNavigate={() => {}} />);
+    expect(screen.queryByRole('button', { name: CAST })).toBeNull();
+    expect(screen.queryByRole('button', { name: '问卦' })).toBeNull();
+    const soon = [...container.querySelectorAll('.is-soon')];
+    expect(soon.map((e) => e.textContent)).toEqual(['即将上线']);
+    expect(soon[0].tagName).toBe('SPAN');
+    expect(container.textContent).toContain('我要问一件事 · 即将上线');
+    expect(screen.getAllByRole('link', { name: /打开黄历/ })[0].getAttribute('href')).toBe('/huangli/app/');
+    expect(started).toBe(0);
+  });
+
+  it('/meihua: the hero, the nav and the end say 即将上线; signed out, 登录 stays', () => {
+    const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
+    expect(screen.queryByRole('button', { name: CAST })).toBeNull();
+    expect([...container.querySelectorAll('.is-soon')].map((e) => e.textContent)).toEqual(['即将上线', '梅花易数即将上线']);
+    expect(screen.getByRole('heading', { name: '梅花易数即将上线。' })).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: '登录' }).length).toBeGreaterThan(0);
+  });
+
+  it('/meihua signed in: one way into the app for 问事录 and the account, not to ask', () => {
+    render(<WebWelcome page="welcome" signedIn onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
+    expect(screen.queryByRole('button', { name: CAST })).toBeNull();
+    expect(screen.getByRole('button', { name: '问事录与账号' })).toBeTruthy();
+  });
+});

@@ -12,6 +12,7 @@ import { isSceneReady, onSceneReady } from '../scene/readiness';
 import type { Strings } from '../domain/i18n';
 import { WALK_IN_FILES, walkInUrl } from './walkInArt';
 import { PAPER } from './paper';
+import { MEIHUA_OPEN } from '../domain/launch';
 import type { AuthProvider, Profile, SignInMethod } from '../domain/profile';
 import { COUNTRIES, codeOf, defaultCountry, e164 } from '../domain/phone';
 
@@ -312,7 +313,8 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
             {anyProvider && (nameLine || guest) && <p className="login-or">{t.loginOr}</p>}
             {anyProvider && nameLine}
             {anyProvider && guest}
-            <p className="login-note">{anyProvider ? t.loginNoteOnline : t.loginNote}</p>
+            {/* 梅花易数未开放时不说「登录后即可起卦」。 */}
+            <p className="login-note">{anyProvider ? (MEIHUA_OPEN ? t.loginNoteOnline : t.loginNoteOnline.replace(/^(登录后即可起卦。|Sign in to cast\. )/, '')) : t.loginNote}</p>
             {/* On the web the explanation is the homepage's own section, not a popup over the sign-in. */}
             <button type="button" className="about-link" onClick={(e) => (onWeb() ? (e.stopPropagation(), goHomepage(undefined, 'why')) : onAbout?.())}>
               {t.aboutJudgments} ›

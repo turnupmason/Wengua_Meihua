@@ -4,8 +4,12 @@
  * it), the click-only home entry, the 断语 lookup through createProductRepository, and how a cast
  * carries its question and 断语 into 问事录.
  */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+
+// 这里测的是开放时的起卦流程：梅花易数总开关（src/domain/launch.ts，2026-12-09 起默认关）在本文件里打开。
+// 关着时的样子见 tests/meihua-closed.test.tsx。
+vi.mock('../src/domain/launch', () => ({ MEIHUA_OPEN: true }));
 import { placeStore } from '../src/ui/placeStore';
 import { PAPER } from '../src/ui/paper';
 import { useState } from 'react';

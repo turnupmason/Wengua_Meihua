@@ -17,6 +17,14 @@ import '../site.css';
 import { AlmanacLeaf, AlmanacSheet } from './AlmanacSheet';
 import { ymd } from '../domain/almanacShared';
 import sample from '../data/webSample.json';
+import { MEIHUA_OPEN } from '../domain/launch';
+
+/** 梅花易数未开放时代替「开始问卦」的按钮：看得见，点不了。 */
+const Soon = ({ label = '即将上线' }: { label?: string }) => (
+  <span className="btn gold is-soon" aria-disabled="true">
+    {label}
+  </span>
+);
 
 // 2026-12-07（创始人：wengualabs.com 是公司主页，不是梅花易数首页）：/ 是公司主页（home，两款产品并列），
 // 梅花易数的介绍挪到 /meihua（welcome，App 里「了解问卦」仍打开它），/about 不变。
@@ -239,7 +247,7 @@ const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
     items: [
       { q: '梅花易数是什么？', a: '相传为北宋邵雍（康节）所传的占法，收在《梅花易数》一书中。以数起卦，看本卦、互卦、变卦，以动爻分体用，凭五行生克与月令旺衰断吉凶。书里的观梅、牡丹等古例，本馆都拿来回测过断法。' },
       { q: '怎么起卦？', a: '默认用「年月日时」：按你点下起卦那一刻的年、月、日、时辰起卦，什么都不用填。也可以点「更多起卦方式」，用报数、字数、声音、物象方位、尺寸等梅花古法，心里先浮现一个数或一个字时可以用。第一反应选哪种就用哪种。' },
-      { q: '现在可以问哪些事？', a: '目前开放十问：事业工作（面试能否通过、跳槽去留、能否晋升、职场情况）；感情姻缘（新桃花、表白、能否确定关系、复合、婚后生活）；寻人失物（走失的宠物）。其余问项标着「即将上线」，写好一项开放一项。' },
+      { q: '现在可以问哪些事？', a: MEIHUA_OPEN ? '目前开放十问：事业工作（面试能否通过、跳槽去留、能否晋升、职场情况）；感情姻缘（新桃花、表白、能否确定关系、复合、婚后生活）；寻人失物（走失的宠物）。其余问项标着「即将上线」，写好一项开放一项。' : '梅花易数即将上线：断语还在逐篇修订，问卦暂未开放。上线后先开放十问：事业工作（面试能否通过、跳槽去留、能否晋升、职场情况）；感情姻缘（新桃花、表白、能否确定关系、复合、婚后生活）；寻人失物（走失的宠物）。以前问过的卦，登录后在问事录里照常可看。' },
       { q: '同一件事能反复问吗？', a: '古人讲「一事不二占，无事不乱占」：为一件具体的事、心有所动时起一卦，第一卦为准；对结果不满意再起，卦就不足为凭了。想再看，可以在问事录里打开原来那一卦，复盘不计次数。事情有了新的变化，可以另起一卦。' },
     ],
   },
@@ -633,12 +641,12 @@ function CoProducts({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: 
         </div>
       </article>
       <article className="co-prod">
-        <p className="co-ask">我要问一件事</p>
+        <p className="co-ask">{MEIHUA_OPEN ? '我要问一件事' : '我要问一件事 · 即将上线'}</p>
         <h2>问卦 · 梅花易数</h2>
         <p>立一个具体的问题，按《梅花易数》古法起卦，读为这一盘写定的断语：成不成、卡在哪、应期在哪几天。</p>
-        <p className="co-meta">每天一卦免费 · 4,608 篇断语逐篇人工审定</p>
+        <p className="co-meta">{MEIHUA_OPEN ? '每天一卦免费 · 4,608 篇断语逐篇人工审定' : '断语正在逐篇修订，写好即开放'}</p>
         <div className="co-ctas">
-          <button type="button" className="btn gold" onClick={onStart}>开始问卦 →</button>
+          {MEIHUA_OPEN ? <button type="button" className="btn gold" onClick={onStart}>开始问卦 →</button> : <Soon />}
           <a className="btn line" href="/meihua" onClick={onMeihua}>了解梅花易数</a>
         </div>
       </article>
@@ -726,7 +734,7 @@ function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMe
             <br />
             <span>做成好用的工具。</span>
           </h1>
-          <p className="sh-lead">我们校理易学与择日古籍，做成有出处、能核对的应用。现在有两款：按要办的事选日子的问卦•黄历，与起卦问事的问卦 · 梅花易数。一个问卦账号，两款通用。</p>
+          <p className="sh-lead">我们校理易学与择日古籍，做成有出处、能核对的应用。现在有两款：按要办的事选日子的问卦•黄历，与起卦问事的问卦 · 梅花易数{MEIHUA_OPEN ? '' : '（即将上线）'}。一个问卦账号，两款通用。</p>
           <CoProducts onStart={onStart} onMeihua={onMeihua} />
           <p className="co-more">大六壬、奇门、紫微等门类陆续推出。</p>
         </div>
@@ -866,12 +874,15 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           {companyPage ? (
             <>
               <a className="sn-go" href="/huangli/app/">黄历</a>
-              <button type="button" className="sn-go" onClick={start}>问卦</button>
+              {MEIHUA_OPEN && <button type="button" className="sn-go" onClick={start}>问卦</button>}
             </>
-          ) : (
+          ) : MEIHUA_OPEN || signedIn ? (
+            // 未开放时，已登录的人从这里进 App 看问事录与账号（首页是「即将上线」，不能起卦）。
             <button type="button" className="sn-go" onClick={start}>
-              {signedIn ? '进入问卦' : '开始问卦'}
+              {!MEIHUA_OPEN ? '问事录与账号' : signedIn ? '进入问卦' : '开始问卦'}
             </button>
+          ) : (
+            <span className="sn-go is-soon" aria-disabled="true">即将上线</span>
           )}
           <button type="button" className="sn-icon sn-menu" aria-expanded={menu} aria-label={menu ? '收起菜单' : '菜单'} onClick={() => setMenu((m) => !m)}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
@@ -1087,7 +1098,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <div>
                 <p>问卦给的是依循传统易学的解读，供你参考，不是对未来的保证。涉及健康、法律、钱财的事，请以实际情况和专业意见为准。遇到紧急情况，请拨打 911。</p>
                 <p className="gap">如有疑问，或愿意告诉我们事后的结果，请来信 <a href={MAIL}>support@wengualabs.com</a>。</p>
-                <div className="ctas"><button type="button" className="btn gold" onClick={onStart}>开始问卦 →</button></div>
+                {MEIHUA_OPEN && <div className="ctas"><button type="button" className="btn gold" onClick={onStart}>开始问卦 →</button></div>}
               </div>
             </div>
           </section>
@@ -1119,14 +1130,18 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 </h1>
                 <p className="sh-lead">我们校理二十余部易学古籍，训练专门的易学模型，按事、按卦、按月令写定每一篇断语，再逐篇人工审定。你问一件事，读到的是有出处、有应期、对错公开的解读。</p>
                 <div className="sh-ctas">
-                  <button type="button" className="btn gold" onClick={onStart}>
-                    {signedIn ? '进入问卦 →' : '开始问卦 →'}
-                  </button>
+                  {MEIHUA_OPEN ? (
+                    <button type="button" className="btn gold" onClick={onStart}>
+                      {signedIn ? '进入问卦 →' : '开始问卦 →'}
+                    </button>
+                  ) : (
+                    <Soon label="梅花易数即将上线" />
+                  )}
                   <a className="btn line" href="/meihua#method" onClick={go('welcome', 'method')}>
                     看我们怎么做
                   </a>
                 </div>
-                <p className="sh-free">每天一卦免费 · 新注册送 3 天会员 · Apple、Google 或邮箱登录</p>
+                <p className="sh-free">{MEIHUA_OPEN ? '每天一卦免费 · 新注册送 3 天会员 · Apple、Google 或邮箱登录' : '断语正在逐篇修订，写好即开放 · 择日可先用问卦•黄历'}</p>
               </div>
               <div className="sh-hero-shot">
                 <BaguaRing className="bagua-ring" />
@@ -1272,11 +1287,21 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           <section className="sh-end">
             <div className="wrap">
               <BrandMark />
-              <h2>心有所问，就问一卦。</h2>
-              <p>每天一卦免费；新注册送 3 天会员，不用绑卡。</p>
-              <button type="button" className="btn gold" onClick={onStart}>
-                {signedIn ? '进入问卦 →' : '开始问卦 →'}
-              </button>
+              {MEIHUA_OPEN ? (
+                <>
+                  <h2>心有所问，就问一卦。</h2>
+                  <p>每天一卦免费；新注册送 3 天会员，不用绑卡。</p>
+                  <button type="button" className="btn gold" onClick={onStart}>
+                    {signedIn ? '进入问卦 →' : '开始问卦 →'}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <h2>梅花易数即将上线。</h2>
+                  <p>断语还在逐篇修订，写好即开放。择日可以先用问卦•黄历。</p>
+                  {!onClose && <a className="btn gold" href="/huangli/app/">打开黄历 →</a>}
+                </>
+              )}
             </div>
           </section>
         </>

@@ -9,6 +9,7 @@ import type { Settings } from '../domain/settings';
 import { askReminderPermission, canRemind } from '../domain/reminders';
 import { ICONS, Row } from './MeScreen';
 import { useEdgeSwipeBack } from './edgeSwipe';
+import { MEIHUA_OPEN } from '../domain/launch';
 import { Avatar } from './ProfileSheet';
 import '../me.css';
 
@@ -157,7 +158,7 @@ export function SettingsPage({ t, settings, onSettings, onClose, account, onProf
 
         <h3 className="mx-group-title">{t.setHelp}</h3>
         <section className="mx-group">
-          <Row icon={ICONS.intro} label={t.setTour} onClick={onReplayTour} />
+          {MEIHUA_OPEN && <Row icon={ICONS.intro} label={t.setTour} onClick={onReplayTour} />}
           {onIntro && <Row icon={ICONS.study} label={t.meIntro} note={t.meIntroLine} onClick={onIntro} />}
           {onSite && <Row icon={ICONS.about} label={t.meAbout} onClick={() => onSite('about')} />}
           {onSite && <Row icon={ICONS.site} label={t.setSite} onClick={() => onSite('welcome')} />}

@@ -266,3 +266,7 @@
   .ww .co-prods { margin-top: 48px; }
   .ww .co-prod h2 { font-size: 34px; }
 }
+
+/* 梅花易数未开放（domain/launch.ts MEIHUA_OPEN）：原来「开始问卦」的位置，看得见、点不了。 */
+.ww .is-soon, .ww .btn.gold.is-soon { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px dashed rgba(198, 177, 139, 0.7); box-shadow: none; color: var(--jin); cursor: default; filter: none; }
+.ww .btn.gold.is-soon::after { display: none; }
