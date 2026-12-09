@@ -1,7 +1,7 @@
 # wengualabs.com
 
 Since 2026-12-02 wengualabs.com is the web app itself (the user's direction): the homepage, 关于我们,
-the online-case comparison and casting all live on this one address. Only `/company` (the company introduction, in Chinese and English), `/privacy` and `/support`
+the online-case comparison and casting all live on this one address. Only `/company` (the company introduction, in Chinese and English), `/privacy`, `/support` and `/terms`
 are plain pages kept here.
 
 - `worker.js` (the Cloudflare Worker `wengualabs`): `www.wengualabs.com` is sent on to `wengualabs.com`;
@@ -13,12 +13,13 @@ are plain pages kept here.
   `wengua-huangli` through the `HUANGLI` service binding. That Worker is deployed from the Wengua_Huangli
   repository (`apps/huangli`) and must exist before this site can deploy. Steps: Wengua_Huangli `docs/site/INTEGRATION.md`.
 - `/` is the company homepage (both products); the 梅花易数 introduction moved to `/meihua` (`apps/mobile/src/ui/WebWelcome.tsx`).
-- `public/`: `company.html`, `privacy.html`, `support.html` (each carries its own styles, in the homepage's look) and `icon.png`. These are served first, as they are.
+- `public/`: `company.html`, `privacy.html`, `support.html`, `terms.html` (each carries its own styles, in the homepage's look) and `icon.png`. These are served first, as they are.
 - `app.wengualabs.com` stays attached to `wengua-app` only for builds made before 2026-12-02: they read
   their 断语 from `app.wengualabs.com/api/reading`. New builds read `wengualabs.com/api/reading`; any page on
   the old address is sent on to `wengualabs.com`. Once no such build is in use, the address can be removed.
 - **Publishing**: Cloudflare builds from this repository. Every push to `main` deploys the site with
   `npx wrangler@4.156.2 deploy`, run from this folder. Builds and their logs are under the Worker's **Deployments** tab.
+- **Terms of Use** (2026-12-09, draft for the founder): `public/terms.html`, one page for every product (梅花易数 and 黄历); it has no copy in the app. The app's membership sheet still links Apple's standard EULA unless `VITE_TERMS_URL` is set.
 - **Privacy policy**: `public/privacy.html` is a copy of `apps/mobile/public/legal/privacy.html`. Edit the
   app's copy, then copy it here; `apps/mobile/tests/paywall.test.tsx` checks that the two match.
 - **DNS**: lives in Cloudflare. Keep the MX, SPF and `google._domainkey` records, or mail to support@wengualabs.com stops.
