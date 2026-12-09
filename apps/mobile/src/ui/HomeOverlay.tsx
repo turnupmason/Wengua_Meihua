@@ -10,6 +10,8 @@ import { PAPER } from './paper';
 import { goHomepage, onWeb } from './WebWelcome';
 import { BrandMark } from './BrandMark';
 import { placeStore } from './placeStore';
+import { MeihuaSoon } from './MeihuaSoon';
+import { MEIHUA_OPEN } from '../domain/launch';
 import { useDesktop } from './desktop';
 import { createPortal } from 'react-dom';
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -471,7 +473,7 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
   const [pickOpen, setPickOpen] = useState(false);
   // On paper (2026-11-15): 首页 → 立问 (the six fields, folding) → 确认 (所问之事, 起卦方式, 时辰, 诚心起卦).
   // Arrived from the web homepage with a question chosen: 确认 first, and its ← goes back to the homepage.
-  const [arrived, setArrived] = useState(() => takeArrivalAsk());
+  const [arrived, setArrived] = useState(() => takeArrivalAsk() && MEIHUA_OPEN);
   const [step, setStep] = useState<'home' | 'ask' | 'confirm'>(() => (arrived ? 'confirm' : 'home'));
   const [openDomain, setOpenDomain] = useState<string | null>(null);
   const [drawerStart, setDrawerStart] = useState<CatalogSubtype | null>(null);
@@ -743,10 +745,16 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               </div>
               <h1>{t.homeTitle}</h1>
               <p className="dark-lead">{t.homeLead2}</p>
-              <button type="button" className="dark-cta" onClick={() => setStep('ask')}>
-                {t.homeStart} <span aria-hidden="true">→</span>
-              </button>
-              <p className="dark-cta-note">{t.homeMethodsNote}</p>
+              {MEIHUA_OPEN ? (
+                <>
+                  <button type="button" className="dark-cta" onClick={() => setStep('ask')}>
+                    {t.homeStart} <span aria-hidden="true">→</span>
+                  </button>
+                  <p className="dark-cta-note">{t.homeMethodsNote}</p>
+                </>
+              ) : (
+                <MeihuaSoon lang={settings.lang} />
+              )}
             </div>
             {/* 今日一卦与今日黄历（2026-12-03：原来在页底，要往下滑才看得到）：开始问卦下面并排两块。 */}
             <div className={`today-row${settings.lang === 'zh' ? '' : ' is-one'}`}>

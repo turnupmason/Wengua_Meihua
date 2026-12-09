@@ -21,7 +21,8 @@ describe('开头介绍', () => {
     expect(screen.queryByRole('button', { name: '跳过' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: '看完整介绍 ›' }));
     expect(more).toBe(1);
-    fireEvent.click(screen.getByRole('button', { name: '登录，开始问卦' }));
+    // 梅花易数未开放（MEIHUA_OPEN=false，2026-12-09）：最后一页只说「登录」，不说「开始问卦」。
+    fireEvent.click(screen.getByRole('button', { name: '登录' }));
     expect(done).toBe(1);
   });
 
@@ -38,7 +39,7 @@ describe('开头介绍', () => {
   it('opened again from 我的 when signed in, it closes instead of asking to sign in', () => {
     let done = 0;
     render(<FirstRun signedIn start={5} onDone={() => (done += 1)} onMore={() => {}} />);
-    expect(screen.queryByRole('button', { name: '登录，开始问卦' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /登录/ })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: '关闭' }));
     fireEvent.click(screen.getByRole('button', { name: '知道了' }));
     expect(done).toBe(2);

@@ -22,6 +22,7 @@ import { ShakeCast } from './ui/ShakeCast';
 import { StudyPage, type StudyExample } from './ui/StudyPage';
 import { Exit } from './ui/Exit';
 import { sameMatterCandidate } from './domain/sameMatter';
+import { MEIHUA_OPEN } from './domain/launch';
 
 /** 今天 / 昨天 / N 天前 */
 function daysAgo(iso: string) {
@@ -542,7 +543,8 @@ export function App() {
 
   const enter = async (confirmedRepeat = false) => {
     // One cast per visit: a second tap (or a second submit) while one is made or shown does nothing.
-    if (!knowledge || busy || recordRef.current) return;
+    // 梅花易数未开放（domain/launch.ts）：哪里点进来都不起卦。
+    if (!MEIHUA_OPEN || !knowledge || busy || recordRef.current) return;
     // A reading answers a question, chosen by tapping: it comes first.
     const problem = entryProblem(form);
     if (problem) {
@@ -615,7 +617,7 @@ export function App() {
   openRecordRef.current = openRecord;
 
   const manualCast = (m: ManualCast) => {
-    if (!knowledge) return;
+    if (!knowledge || !MEIHUA_OPEN) return;
     const rec = freezeCast(knowledge.library, {
       method: 'manual',
       domainId: m.domainId,
@@ -975,7 +977,7 @@ export function App() {
           onHaptic={(ms) => haptic(settings.haptics, ms)}
         />
         {/* 新手引导（只在 App 里）：以「求职录用」为例，跟着做一次起卦。 */}
-        {splash === 'gone' && !onWeb() && !firstRunOpen && screen === 'temple' && <Tour t={t} />}
+        {MEIHUA_OPEN && splash === 'gone' && !onWeb() && !firstRunOpen && screen === 'temple' && <Tour t={t} />}
         <TempleView
           knowledge={knowledge}
           record={record}

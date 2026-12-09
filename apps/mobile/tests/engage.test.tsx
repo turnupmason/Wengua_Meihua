@@ -1,6 +1,10 @@
 /** First reading in full, 常问, 今日一卦, 卦册 and 摇签. */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+
+// 这里测的是开放时的起卦流程：梅花易数总开关（src/domain/launch.ts，2026-12-09 起默认关）在本文件里打开。
+// 关着时的样子见 tests/meihua-closed.test.tsx。
+vi.mock('../src/domain/launch', () => ({ MEIHUA_OPEN: true }));
 import { useState } from 'react';
 import { createMembership } from '../src/domain/membership';
 import { createCollection, createDaily } from '../src/domain/daily';
