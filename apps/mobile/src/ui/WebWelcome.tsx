@@ -57,6 +57,7 @@ export function initialWelcome(): WelcomePage | null {
 }
 
 const PRIVACY = 'https://wengualabs.com/privacy';
+const TERMS = 'https://wengualabs.com/terms';
 const MAIL = 'mailto:support@wengualabs.com';
 const SUPPORT = 'https://wengualabs.com/support';
 const COMPANY = 'https://wengualabs.com/company';
@@ -934,6 +935,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <a href="/about" onClick={go('about')}>关于我们</a>
             <a href={COMPANY}>公司介绍</a>
             <a href={PRIVACY}>隐私政策</a>
+            <a href={TERMS}>使用条款</a>
             <a href={SUPPORT}>帮助</a>
           </div>
         </nav>
