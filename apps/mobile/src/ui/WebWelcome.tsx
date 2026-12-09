@@ -737,7 +737,7 @@ function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMe
           <h2 className="sec">一个问卦账号，两款产品通用</h2>
           <div className="co-acct">
             <div><h3>同一次登录</h3><p>在 wengualabs.com 登录一次，问卦•黄历与问卦 · 梅花易数都认。Apple、Google 或邮箱登录。</p></div>
-            <div><h3>会员怎么算</h3><p>问卦 · 梅花易数的会员（含永久会员）可直接使用黄历会员功能。问卦•黄历会员（$5.99 / 月或 $29.99 / 年，前 3 天免费）只含黄历。</p></div>
+            <div><h3>会员怎么算</h3><p>问卦 · 梅花易数的会员（含永久会员）可直接使用黄历会员功能。问卦•黄历会员（$5.99 / 月或 $29.99 / 年，订阅先免费试用 7 天，每个账号一次）只含黄历。</p></div>
             <div><h3>有据可查</h3><p>断语与择日都从古籍推出，引文逐字对照原文；不做广告与追踪，不出售任何数据。 <a className="text-link" href="/about" onClick={onAbout}>关于我们 →</a></p></div>
           </div>
         </div>
