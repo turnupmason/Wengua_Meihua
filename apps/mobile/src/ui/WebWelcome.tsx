@@ -777,6 +777,50 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
   );
 }
 
+/** 首页「一个日子是怎么判的」（2026-12-09）：黄历的真实输出，不是编的。
+ * 取自问卦•黄历服务器 2026-12-10：搬家入宅，2027-09-11，kind=basis；黄历改判后这里要跟着换。 */
+const CASE_BOOKS: [string, string][] = [
+  ['《玉匣记》', '癸巳日在「入宅移居吉日」之列'],
+  ['《协纪辨方书》《诹吉便览》', '当日宜「移徙」'],
+  ['《鳌头通书》', '当日宜「移徙」'],
+  ['《臞仙肘后神枢》', '列为「地和」上吉日'],
+  ['《董公选择日要览》', '当日宜「入宅」'],
+  ['《历学会通》', '当日宜「移徙」'],
+];
+
+function HowJudged() {
+  return (
+    <section className="sh-sec hm-case" aria-labelledby="hm-case-h">
+      <div className="wrap hm-case-in">
+        <div className="hm-case-copy">
+          <h2 className="sec" id="hm-case-h">一个日子，是这样判的</h2>
+          <p>选好要办的事，黄历把这个月每一天都拿七部择日古书逐一对一遍：哪部书说宜、哪部说忌、哪部没提，合起来分成上吉、次吉、平、凶、大凶。</p>
+          <p>古书之间说法不同，或者有不利的地方，也照实写出来，不替你含糊。</p>
+          <a className="hm-more" href="/huangli/app/">打开黄历，挑一件自己的事<span className="hm-arrow" aria-hidden="true">›</span></a>
+        </div>
+        <figure className="hm-sheet">
+          <figcaption className="hm-sheet-head">
+            <span className="hm-sheet-ev">搬家入宅</span>
+            <span className="hm-sheet-day">2027 年 9 月 11 日</span>
+            <span className="hm-sheet-lunar">周六 · 农历八月十一 · 癸巳日 · 成日</span>
+            <span className="hm-sheet-tier">上吉</span>
+          </figcaption>
+          <ul className="hm-sheet-books">
+            {CASE_BOOKS.map(([book, why]) => (
+              <li key={book}>
+                <b>{book}</b>
+                <span className="hm-yi">宜</span>
+                <span className="hm-why">{why}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="hm-sheet-note"><b>要留意</b>这天是朱雀黑道，值日的柳宿古书说凶；各书都说宜，所以仍是上吉，但照实写给你看。</p>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 /** 公司主页（2026-12-07）：Wengua Labs 与两款产品；梅花易数的长介绍在 /meihua，黄历的在 /huangli。 */
 function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void; onAbout: (e: React.MouseEvent) => void }) {
   // 2026-12-09 改版：黄历是已上线的产品，做主角，右边放黄历「今日」页实图；梅花易数收成一行；说法不重复。
@@ -803,6 +847,7 @@ function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMe
           <p className="hm-later">大六壬、奇门、紫微等门类陆续推出。</p>
         </div>
       </section>
+      <HowJudged />
       <section className="sh-sec hm-acct" id="account">
         <div className="wrap hm-acct-in">
           <div>
