@@ -7,6 +7,9 @@ import { defaultSettings } from '../src/domain/settings';
 import { EMPTY_FORM, HomeOverlay, askOnArrival } from '../src/ui/HomeOverlay';
 import { WebWelcome } from '../src/ui/WebWelcome';
 
+/** 看得见的文字：网页版段尾用 U+2060（不可见）把最后两字连住，比较时去掉。 */
+const seen = (e: Element) => (e.textContent ?? '').replace(/\u2060/g, '');
+
 afterEach(() => {
   cleanup();
   localStorage.clear();
@@ -49,10 +52,12 @@ describe('梅花易数即将上线', () => {
     const { container } = render(<WebWelcome page="home" onStart={() => (started += 1)} onLogin={() => {}} onNavigate={() => {}} />);
     expect(screen.queryByRole('button', { name: CAST })).toBeNull();
     expect(screen.queryByRole('button', { name: '问卦' })).toBeNull();
-    const soon = [...container.querySelectorAll('.is-soon')];
-    expect(soon.map((e) => e.textContent)).toEqual(['即将上线']);
+    // 2026-12-09 首页改版：梅花易数收成一行「即将上线」，点了只去介绍页 /meihua，没有起卦按钮
+    const soon = [...container.querySelectorAll('.hm-mh-state')];
+    expect(soon.map((e) => seen(e))).toEqual(['即将上线']);
     expect(soon[0].tagName).toBe('SPAN');
-    expect(container.textContent).toContain('我要问一件事 · 即将上线');
+    expect(soon[0].closest('a')?.getAttribute('href')).toBe('/meihua');
+    expect(container.querySelector('.hm-mh-start')).toBeNull();
     expect(screen.getAllByRole('link', { name: /打开黄历/ })[0].getAttribute('href')).toBe('/huangli/app/');
     expect(started).toBe(0);
   });
@@ -60,7 +65,7 @@ describe('梅花易数即将上线', () => {
   it('/meihua: the hero, the nav and the end say 即将上线; signed out, 登录 stays', () => {
     const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
     expect(screen.queryByRole('button', { name: CAST })).toBeNull();
-    expect([...container.querySelectorAll('.is-soon')].map((e) => e.textContent)).toEqual(['即将上线', '梅花易数即将上线']);
+    expect([...container.querySelectorAll('.is-soon')].map((e) => seen(e))).toEqual(['即将上线', '梅花易数即将上线']);
     expect(screen.getByRole('heading', { name: '梅花易数即将上线。' })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: '登录' }).length).toBeGreaterThan(0);
   });
