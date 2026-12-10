@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>问卦•黄历 — 按要办的事挑日子，每一天都说清为什么 · Wengua Labs</title>
 <meta name="description" content="问卦•黄历：结婚、搬家、开业，选一件要办的事，好日子标在日历上，每一天用白话写明理由与出处。七部择日古书逐日合看，历法与香港天文台逐日比对过，每日宜忌免费。">
-<link rel="canonical" href="https://wengualabs.com/huangli">
+<link rel="canonical" href="https://wengualabs.com/huangli/">
 <link rel="icon" href="/huangli/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/huangli/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/huangli/img/apple-touch-icon.png">
@@ -13,20 +13,25 @@
 <meta property="og:site_name" content="Wengua Labs">
 <meta property="og:title" content="问卦•黄历 — 按要办的事挑日子，每一天都说清为什么">
 <meta property="og:description" content="选一件要办的事，好日子标在日历上，理由写成白话、写明出处。每日宜忌免费。">
-<meta property="og:url" content="https://wengualabs.com/huangli">
-<meta property="og:image" content="https://wengualabs.com/huangli/img/today.webp">
+<meta property="og:url" content="https://wengualabs.com/huangli/">
+<meta property="og:image" content="https://wengualabs.com/huangli/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="问卦•黄历：按要办的事挑日子，每一天都说清为什么。旁边是 2026 年 12 月 24 日的「今日」页示例。">
+<meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f1e4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151b19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4ecd6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171511" media="(prefers-color-scheme: dark)">
 <style>
-/* 问卦•黄历 介绍页（2026-12-08 第四版，第三轮试用 N 区）：配色照 App（apps/huangli/src/app.css）米纸底、朱红点缀，跟随系统深浅色；
+/* 问卦•黄历 介绍页（2026-12-08 第四版，第三轮试用 N 区；2026-12-09 配色跟 App 界面改版）：配色照 App（apps/huangli/src/app.css）纸黄底、墨黑字，
+   按钮与选中一律墨色；绿只给宜、吉，红只给忌、凶，赭色只给提醒与焦点框；圆角三档（大卡 16、卡内块 12、按钮 10）。跟随系统深浅色；
    结构：首屏 → 三个场景 → 为什么可信 → 推算 → 价格 → 给择日师 → 常见问题 → 方法与依据（折叠）。先按手机写，再往宽处展开。
    字号只用六档（--t1…--t6，大的两档随宽度放大）；能点的地方都不小于 44px。简繁切换见页尾脚本。 */
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'WenguaSerif'; src: url('/fonts/wengua-serif-body.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 :root {
-  --xuan: #f6f1e4; --card: #fbf8f0; --mo: #17252a; --mo-2: #3d4a4e; --mo-3: #5f6a6c; --rule: rgba(23, 37, 42, .1); --rule-2: rgba(23, 37, 42, .18);
-  --ji: #276a3f; --jin: #8a7243; --zhu-2: #93372d; --hong: #93372d; --hong-bg: rgba(172, 81, 69, .08);
+  --xuan: #f4ecd6; --card: #fbf6e8; --mo: #1f1c17; --mo-2: #4a453c; --mo-3: #6e675b; --rule: rgba(31, 28, 23, .1); --rule-2: rgba(31, 28, 23, .18);
+  --ji: #276a3f; --xiong: #b8261a; --jin: #7a5a22; --zhu-2: #1f1c17; --on-zhu: #f4ecd6; --hong: #1f1c17; --hong-bg: rgba(31, 28, 23, .06);
   --song: 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', serif;
   --song-body: 'WenguaSerif', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', serif;
   --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
@@ -39,9 +44,9 @@
   --sans: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'PingFang HK', 'Noto Sans TC', 'Segoe UI', 'Microsoft JhengHei', sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  /* 深色同 App；朱红按钮底 #a8483a、文字用浅朱 #e8735f，白字与正文都过 AA */
-  :root { --xuan: #151b19; --card: #1c2421; --mo: #ece6d6; --mo-2: rgba(236, 230, 214, .82); --mo-3: rgba(236, 230, 214, .66); --rule: rgba(198, 177, 139, .14); --rule-2: rgba(198, 177, 139, .26);
-    --ji: #63c487; --jin: #c6b18b; --zhu-2: #a8483a; --hong: #e8735f; --hong-bg: rgba(232, 115, 95, .12); }
+  /* 深色同 App：墨色按钮反成纸色底、深字 */
+  :root { --xuan: #171511; --card: #221f19; --mo: #ede3c8; --mo-2: #cfc4aa; --mo-3: #a39880; --rule: rgba(237, 227, 200, .12); --rule-2: rgba(237, 227, 200, .22);
+    --ji: #6db585; --xiong: #e8705f; --jin: #c9a86a; --zhu-2: #ede3c8; --on-zhu: #171511; --hong: #ede3c8; --hong-bg: rgba(237, 227, 200, .08); }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -49,12 +54,12 @@ body { background: var(--xuan); color: var(--mo); font: var(--t2)/1.85 var(--son
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-.kicker { margin: 0; font: 600 var(--t1) var(--sans); letter-spacing: .2em; color: var(--hong); }
+.kicker { margin: 0; font: 600 var(--t1) var(--sans); letter-spacing: .2em; color: var(--mo-3); }
 h2.sec { margin: 8px 0 0; font: 400 var(--t5)/1.4 var(--song); letter-spacing: .03em; }
 .lead { margin: 10px 0 0; max-width: 40em; color: var(--mo-2); }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--rule-2); font: 600 var(--t2) var(--sans); white-space: nowrap; color: var(--mo); }
-.btn.zhu { background: var(--zhu-2); border-color: var(--zhu-2); color: #fff; }
-.btn:hover { filter: brightness(1.06); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid var(--rule-2); font: 600 var(--t2) var(--sans); white-space: nowrap; color: var(--mo); }
+.btn.zhu { background: var(--zhu-2); border-color: var(--zhu-2); color: var(--on-zhu); }
+.btn:hover { border-color: var(--mo); } .btn.zhu:hover { opacity: .9; }
 a:focus-visible, summary:focus-visible, button:focus-visible, .scenes:focus-visible { outline: 3px solid var(--jin); outline-offset: 2px; }
 [id] { scroll-margin-top: 64px; }
 .nw { display: inline-block; } /* 短语不拆行（主标题） */
@@ -64,7 +69,7 @@ h1, h2, h3 { text-wrap: balance; } /* 标题不留一个字单独一行（第三
 .sn { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--xuan) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
 .sn-in { display: flex; align-items: center; gap: 4px; height: 56px; max-width: 1180px; margin: 0 auto; padding: 0 12px 0 16px; }
 .sn-brand { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: auto; font: 400 var(--t3) var(--song); letter-spacing: .04em; white-space: nowrap; }
-.sn-brand svg { flex: none; width: 20px; height: 22px; fill: var(--hong); }
+.sn-brand svg { flex: none; width: 20px; height: 22px; fill: var(--mo); }
 .sn-links { display: flex; align-items: center; font: var(--t2) var(--sans); color: var(--mo-2); white-space: nowrap; }
 .sn-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
 .sn-links a:hover { color: var(--hong); }
@@ -72,21 +77,21 @@ h1, h2, h3 { text-wrap: balance; } /* 标题不留一个字单独一行（第三
 .sn-zt { min-width: 44px; min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--mo-2); font: var(--t1) var(--sans); cursor: pointer; }
 .sn-zt span { display: inline-block; white-space: nowrap; padding: 1px 6px; border: 1px solid var(--rule-2); border-radius: 6px; }
 .sn-zt:hover { color: var(--hong); }
-.sn-go { display: inline-flex; align-items: center; min-height: 44px; margin-left: 2px; padding: 0 14px; border-radius: 999px; background: var(--zhu-2); color: #fff; font: 600 var(--t1) var(--sans); white-space: nowrap; }
+.sn-go { display: inline-flex; align-items: center; min-height: 44px; margin-left: 2px; padding: 0 14px; border-radius: 10px; background: var(--zhu-2); color: var(--on-zhu); font: 600 var(--t1) var(--sans); white-space: nowrap; }
 
 /* 首屏 */
 .hero { padding: 32px 0 36px; background: linear-gradient(180deg, var(--card), var(--xuan)); }
 .hero-in { display: grid; gap: 28px; align-items: center; }
 .hero h1 { margin: 10px 0 0; font: 400 var(--t6)/1.4 var(--song); letter-spacing: .02em; }
-.hero h1 em { font-style: normal; color: var(--hong); }
+.hero h1 em { font-style: normal; }
 .hko { display: flex; gap: 8px; margin: 14px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--hong-bg); font: var(--t1)/1.7 var(--sans); color: var(--mo-2); }
-.hko::before { content: '✓'; flex: none; color: var(--ji); font-weight: 700; }
+.hko::before { content: '✓'; flex: none; color: var(--mo); font-weight: 700; }
 .hko b { color: var(--mo); font-weight: 600; }
 .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .free { margin: 12px 0 0; font: var(--t1)/1.7 var(--sans); color: var(--mo-3); }
 .hero-fig { margin: 0; }
 .hero-fig figcaption { margin-top: 6px; text-align: center; font: var(--t1) var(--sans); color: var(--mo-3); }
-.hero .phone { width: min(280px, 80%); margin: 0 auto; aspect-ratio: 390 / 440; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid var(--rule-2); box-shadow: 0 20px 48px -24px rgba(23, 37, 42, .45); }
+.hero .phone { width: min(280px, 80%); margin: 0 auto; aspect-ratio: 390 / 520; object-fit: cover; object-position: top; border-radius: 16px; border: 1px solid var(--rule-2); box-shadow: 0 20px 48px -24px rgba(31, 28, 23, .45); }
 
 section.sec { padding: 36px 0; border-top: 1px solid var(--rule); }
 section.sec.alt { background: var(--card); }
@@ -103,7 +108,7 @@ section.sec.alt { background: var(--card); }
 .io b { color: var(--hong); font-weight: 600; }
 .scene .shot { margin-top: auto; width: 100%; border-top: 1px solid var(--rule-2); -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); } /* 截图底边渐隐，不露半行字（第四轮 N-45） */
 .tag { display: inline-flex; align-self: flex-start; margin-top: 10px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--rule-2); font: var(--t1)/1.7 var(--sans); color: var(--mo-2); }
-.tag.free { border-color: var(--ji); color: var(--ji); }
+.tag.free { border-color: var(--mo); color: var(--mo); font-weight: 600; } /* 绿只给宜、吉；免费用墨色 */
 .swipe { margin: 6px 0 0; font: var(--t1) var(--sans); color: var(--mo-3); }
 /* 还有这些：每件一行，不放图（第四轮 N-06、N-07、N-16、N-21～N-23、N-43） */
 .more-h { margin: 22px 0 0; font: 400 var(--t4) var(--song); }
@@ -114,12 +119,12 @@ section.sec.alt { background: var(--card); }
 .more b { display: block; color: var(--mo); font: 400 var(--t3)/1.4 var(--song); }
 .more a { display: block; height: 100%; min-height: 44px; padding: 8px 10px; color: inherit; } /* 整格可点（第五轮 N-08、N-27） */
 .more a:hover b { color: var(--hong); }
-.fr { font-style: normal; color: var(--ji); font-weight: 600; }
+.fr { font-style: normal; color: var(--mo); font-weight: 600; }
 
 /* 为什么可信 */
 .trust { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: t; }
-.trust li { counter-increment: t; position: relative; padding: 14px 16px 14px 56px; border-radius: 14px; background: var(--card); border: 1px solid var(--rule); color: var(--mo-2); }
-.trust li::before { content: counter(t); position: absolute; left: 14px; top: 16px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--zhu-2); color: #fff; font: 600 var(--t2) var(--sans); }
+.trust li { counter-increment: t; position: relative; padding: 14px 16px 14px 56px; border-radius: 16px; background: var(--card); border: 1px solid var(--rule); color: var(--mo-2); }
+.trust li::before { content: counter(t); position: absolute; left: 14px; top: 16px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--zhu-2); color: var(--on-zhu); font: 600 var(--t2) var(--sans); }
 .trust b { display: block; color: var(--mo); font: 400 var(--t3)/1.5 var(--song); }
 
 /* 对照表：手机上每项一张卡，左边是一般的做法，右边是问卦•黄历，并排看（第三轮 N-08） */
@@ -149,7 +154,7 @@ section.sec.alt { background: var(--card); }
 .tools a:hover b { color: var(--hong); }
 .tools .main { grid-column: 1 / -1; border-color: var(--hong); background: var(--hong-bg); }
 .tools .main b { font-size: var(--t4); color: var(--hong); }
-.tools-in .shot { width: min(340px, 100%); margin: 0 auto; aspect-ratio: 390 / 300; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid var(--rule-2); }
+.tools-in .shot { width: min(340px, 100%); margin: 0 auto; aspect-ratio: 390 / 300; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--rule-2); }
 .tools-in figure { margin: 0; }
 .tools-in figcaption { margin-top: 6px; text-align: center; font: var(--t1) var(--sans); color: var(--mo-3); }
 
@@ -214,7 +219,7 @@ section.sec.alt { background: var(--card); }
   .wrap { padding: 0 24px; }
   .hero { padding: 56px 0; }
   .hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 48px; }
-  .hero .phone { width: 100%; aspect-ratio: 390 / 560; border-radius: 22px; box-shadow: 0 24px 60px -24px rgba(23, 37, 42, .45); }
+  .hero .phone { width: 100%; aspect-ratio: 390 / 620; border-radius: 16px; box-shadow: 0 24px 60px -24px rgba(31, 28, 23, .45); }
   .scenes { margin: 20px -24px 0; padding: 0 24px 8px; scroll-padding: 0 24px; }
   .scene { flex-basis: 340px; }
   section.sec { padding: 64px 0; }
@@ -287,7 +292,7 @@ section.sec.alt { background: var(--card); }
       <p class="free">每日宜忌免费，不用登录 · 打开过一次，网络不好也能看今天 · 手机、电脑都能用 · iPhone、安卓版筹备中</p>
     </div>
     <figure class="hero-fig">
-      <img class="phone" data-fan src="/huangli/img/today.webp" width="390" height="600" alt="「今日」页面示例：2026 年 12 月 24 日，黄道日，总的来说吉利，宜祭祀拜神、宴客开席、祈福还愿等">
+      <img class="phone" data-fan src="/huangli/img/today.webp" width="390" height="705" alt="「今日」页面示例：2026 年 12 月 24 日，黄道日，成日，总的来说吉利；宜理发剃头、祭祀拜神、宴客开席等，忌开业开张、破土动工、安床等">
       <figcaption>示例：2026 年 12 月 24 日的「今日」页</figcaption>
     </figure>
   </div>
@@ -308,7 +313,7 @@ section.sec.alt { background: var(--card); }
           </div>
           <span class="tag free">免费</span>
         </div>
-        <img class="shot" data-fan src="/huangli/img/jixiong.webp" width="390" height="264" loading="lazy" alt="「今日」撕页示例：2026 年 12 月 24 日，黄道日，成日，总的来说吉利，宜理发剃头、祭祀拜神、宴客开席等">
+        <img class="shot" data-fan src="/huangli/img/jixiong.webp" width="390" height="343" loading="lazy" alt="「今日」撕页示例：2026 年 12 月 24 日，黄道日，成日，总的来说吉利，宜理发剃头、祭祀拜神、宴客开席等">
       </article>
       <article class="scene">
         <div class="scene-tx">
@@ -320,7 +325,7 @@ section.sec.alt { background: var(--card); }
           </div>
           <span class="tag">会员 · 新账号 3 天免费</span>
         </div>
-        <img class="shot" data-fan src="/huangli/img/hunjia.webp" width="390" height="261" loading="lazy" alt="「选日子」婚嫁（示例：新娘属蛇、新郎属龙）：2027 年 10 月最好的一天是 17 日（上吉），写明几部古书说可以">
+        <img class="shot" data-fan src="/huangli/img/hunjia.webp" width="390" height="252" loading="lazy" alt="「选日子」婚嫁（示例：新娘属蛇、新郎属龙）：2027 年 10 月最好的一天是 17 日（上吉），写明几部古书说可以">
       </article>
       <article class="scene">
         <div class="scene-tx">
@@ -332,7 +337,7 @@ section.sec.alt { background: var(--card); }
           </div>
           <span class="tag">会员 · 新账号 3 天免费</span>
         </div>
-        <img class="shot" data-fan src="/huangli/img/pick.webp" width="390" height="357" loading="lazy" alt="「选日子」搬家入宅：2027 年 1 月最好的一天是 14 日（上吉），写明为什么好，其余几天为什么不如它">
+        <img class="shot" data-fan src="/huangli/img/pick.webp" width="390" height="277" loading="lazy" alt="「选日子」搬家入宅：2027 年 1 月最好的一天是 14 日（上吉），写明为什么好，其余几天为什么不如它">
       </article>
     </div>
     <p class="swipe">← 左右滑动，看今日吉凶、结婚、搬家 →</p>
@@ -525,8 +530,8 @@ section.sec.alt { background: var(--card); }
 // 字表只收本页用到的字和词，由 apps/huangli/tests/site-fanti.test.ts 从 App 的 src/domain/fanti.ts 生成：
 // 改了本页文字后跑 MAKE_SITE_FANTI=1 npx vitest run tests/site-fanti.test.ts 重做；没重做的话这个测试会失败。
 // <fanti>
-var FJ = '问黄历办说为么场价给择师数开结业选标点话写书对过农节气与据万里网页费录络机电脑筹备见来个几冲谁会总评时当订动带还细条员账号诉门没克样并荐这类张签约装内宝满头厂迁车试应转运发殡坟扫恋爱论处余补规则资实项纸两讲词筛买记针况软课梦输声笔画读国传统经诗体粤语证参财绍单较现计双检币马镑汇际准货银换暂绑钱后阅间续随断职从种别户馆连档属岁谨变横竖红图级设导题吗术释响听态灵斩丧妇钉旧医学请务载简湾显胜钦协纪诹览鳌枢脉诸义长栏驹栈闰风专隐帮愿龙预虚构脚';
-var FF = '問黃曆辦說為麼場價給擇師數開結業選標點話寫書對過農節氣與據萬裡網頁費錄絡機電腦籌備見來個幾沖誰會總評時當訂動帶還細條員帳號訴門沒剋樣並薦這類張簽約裝內寶滿頭廠遷車試應轉運發殯墳掃戀愛論處餘補規則資實項紙兩講詞篩買記針況軟課夢輸聲筆畫讀國傳統經詩體粵語證參財紹單較現計雙檢幣馬鎊匯際準貨銀換暫綁錢後閱間續隨斷職從種別戶館連檔屬歲謹變橫豎紅圖級設導題嗎術釋響聽態靈斬喪婦釘舊醫學請務載簡灣顯勝欽協紀諏覽鰲樞脈諸義長欄駒棧閏風專隱幫願龍預虛構腳';
+var FJ = '问黄历办说为么场价给择师数开结业选标点话写书对过农节气与据万里网页费录络机电脑筹备见来个几冲谁会总评时当订动带还细条员账号诉门没克样并荐这类张签约装内宝满头厂迁车试应转运发殡坟扫恋爱论处余补规则资实项纸两讲词筛买记针况软课梦输声笔画读国传统经诗体粤语证参财绍单较现计双检币马镑汇际准货银换暂绑钱后阅间续随断职从种别户馆连档属岁谨变横竖红图级设导题吗术释响听态灵斩丧妇钉旧医学请务载简湾显胜钦协纪诹览鳌枢脉诸义长栏驹栈闰风专隐帮龙预虚构脚';
+var FF = '問黃曆辦說為麼場價給擇師數開結業選標點話寫書對過農節氣與據萬裡網頁費錄絡機電腦籌備見來個幾沖誰會總評時當訂動帶還細條員帳號訴門沒剋樣並薦這類張簽約裝內寶滿頭廠遷車試應轉運發殯墳掃戀愛論處餘補規則資實項紙兩講詞篩買記針況軟課夢輸聲筆畫讀國傳統經詩體粵語證參財紹單較現計雙檢幣馬鎊匯際準貨銀換暫綁錢後閱間續隨斷職從種別戶館連檔屬歲謹變橫豎紅圖級設導題嗎術釋響聽態靈斬喪婦釘舊醫學請務載簡灣顯勝欽協紀諏覽鰲樞脈諸義長欄駒棧閏風專隱幫龍預虛構腳';
 var FW = '登录 登入 理发 理髮 委托 委託 打印 列印 绑卡 綁定信用卡 设备 裝置 导出 匯出 导入 匯入 注明 註明 服务器 伺服器';
 function toFan(s) {
   var o = '', i, w, k, c, n;
