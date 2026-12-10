@@ -9,6 +9,8 @@ import './paper.css';
 import './today.css';
 import './typography.css';
 import './desktop.css';
+// 两款 App 共用的设计骨架（brand/DESIGN_SYSTEM.md）：字号、圆角、组件、吉凶色、深色底。
+import './design.css';
 // Page changes (push, back, tabs) last of all.
 import './motion.css';
 import { PAPER } from './ui/paper';

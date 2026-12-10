@@ -29,12 +29,12 @@ body.paper .me-page {
 body.paper .splash {
   --lu: #202724; --jin: #c6b18b; --ya: #f3eee4;
   justify-content: flex-start; color: var(--ya);
-  background: radial-gradient(ellipse 130% 70% at 50% 36%, #27302c 0%, #202724 58%, #1b211f 100%);
+  background: radial-gradient(ellipse 130% 70% at 50% 36%, var(--dk-raised) 0%, var(--dk-card) 58%, var(--dk-bg) 100%);
 }
 body.paper .splash-top {
   position: absolute; top: calc(var(--safe-t) + 22px); left: 24px; right: 24px;
   display: flex; justify-content: space-between; align-items: baseline;
-  font: 11px var(--serif); letter-spacing: 0.08em; color: rgba(198, 177, 139, 0.85); animation: splashIn 2s ease both;
+  font: 13px var(--serif); letter-spacing: 0.08em; color: rgba(198, 177, 139, 0.85); animation: splashIn 2s ease both;
 }
 body.paper .splash-latin { font-size: 13px; letter-spacing: 0.55em; }
 body.paper .splash-emblem {
@@ -203,7 +203,7 @@ body.paper .intro-fields { width: 86%; display: grid; grid-template-columns: 1fr
 body.paper .intro-fields span { padding: 10px 0; text-align: center; border: 1px solid rgba(173, 147, 107, 0.55); border-radius: 8px; background: #fbf8ef; font: 14px var(--serif); color: var(--mo); }
 body.paper .intro-reading > div { border-color: rgba(173, 147, 107, 0.5); background: #fbf8ef; color: var(--mo-2); }
 body.paper .intro-reading > .is-main { border-color: rgba(173, 147, 107, 0.8); background: #fbf8ef; }
-body.paper .intro-reading small { display: block; color: var(--shiqing); font-size: 12px; }
+body.paper .intro-reading small { display: block; color: var(--shiqing); font-size: 13px; }
 body.paper .intro-reading b { color: var(--mo); }
 body.paper .intro-reading > .intro-cast-btn { align-self: center; padding: 10px 36px; border-radius: 999px; background: var(--mo); border-color: var(--mo); color: var(--xuan); letter-spacing: 0.3em; }
 
@@ -225,7 +225,7 @@ body.paper .home-panel.v3.is-rising {
 }
 body.paper .home-hero { position: relative; padding: 2px 42px 20px 0; margin-bottom: 16px; border-bottom: 3px double rgba(173, 147, 107, 0.45); }
 body.paper .home-hero-kicker { margin: 0; font: 13px var(--serif); letter-spacing: 0.14em; color: var(--zhu); }
-body.paper .home-hero h1 { margin: 12px 0 0; font: 700 27px/1.35 var(--serif); letter-spacing: 0.04em; color: var(--mo); }
+body.paper .home-hero h1 { margin: 12px 0 0; font: 700 28px/1.35 var(--serif); letter-spacing: 0.04em; color: var(--mo); }
 body.paper .home-hero-lead { margin: 10px 0 0; font: 14px/1.75 var(--serif-body); color: var(--mo-2); }
 body.paper .home-hero-seal {
   position: absolute; right: 0; top: 2px; width: 30px; padding: 6px 0; display: grid; place-items: center; border-radius: 3px;
@@ -246,7 +246,7 @@ body.paper .home-panel.v3 .topic-grid button {
 }
 body.paper .home-panel.v3 .topic-grid button .domain-icon { width: 22px; height: 22px; margin-bottom: 8px; stroke: var(--zhu); opacity: 1; }
 body.paper .home-panel.v3 .topic-grid button span { font: 600 17px var(--serif); letter-spacing: 0.06em; color: var(--mo); }
-body.paper .home-panel.v3 .topic-grid .topic-blurb { font: 12px var(--serif-body); color: var(--shiqing); letter-spacing: 0.02em; }
+body.paper .home-panel.v3 .topic-grid .topic-blurb { font: 13px var(--serif-body); color: var(--shiqing); letter-spacing: 0.02em; }
 body.paper .home-panel.v3 .topic-grid button.is-on { border-color: var(--zhu); background: #fdf8f1; box-shadow: inset 0 0 0 1px rgba(172, 81, 69, 0.35); }
 body.paper .home-panel.v3 .chosen-question { margin-top: 2px; }
 body.paper .home-panel.v3 .cast-row { margin-top: 14px; }
@@ -258,7 +258,7 @@ body.paper .home-why {
 }
 body.paper .home-why-head { display: flex; align-items: center; gap: 10px; }
 body.paper .home-why-head svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--mo-2); stroke-width: 1.5; stroke-linejoin: round; }
-body.paper .home-why-head b { flex: 1; font: 600 16px var(--serif); letter-spacing: 0.04em; }
+body.paper .home-why-head b { flex: 1; font: 600 15px var(--serif); letter-spacing: 0.04em; }
 body.paper .home-why-head i { font-style: normal; color: var(--zhu); }
 body.paper .home-why-text { display: block; margin-top: 8px; font: 13px/1.6 var(--serif-body); color: var(--mo-2); }
 
@@ -267,7 +267,7 @@ body.paper .tab-bar {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 34; display: grid; grid-template-columns: repeat(4, 1fr);
   padding: 6px max(8px, var(--safe-l)) calc(var(--safe-b) + 4px); background: rgba(246, 242, 231, 0.97); border-top: 1px solid rgba(173, 147, 107, 0.4);
 }
-body.paper .tab-bar button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; padding: 4px 0; border: 0; background: none; color: var(--shiqing); font: 12px var(--serif); letter-spacing: 0.08em; }
+body.paper .tab-bar button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; padding: 4px 0; border: 0; background: none; color: var(--shiqing); font: 13px var(--serif); letter-spacing: 0.08em; }
 body.paper .tab-bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 body.paper .tab-bar button.is-on { color: var(--zhu); font-weight: 600; }
 
@@ -296,7 +296,7 @@ body.paper .jian-classic, body.paper .study-classic, body.paper .jian-classic b 
 body.paper .jian-classic { font-weight: 400; }
 
 /* 卦笺 sizes: title 21, section labels 15, reading 16.5 / 1.75, the stage words 14, 依据 13.5, buttons 15.5. */
-body.paper .jian-ask h1 { font: 600 21px/1.45 var(--sans); letter-spacing: 0.01em; }
+body.paper .jian-ask h1 { font: 600 20px/1.45 var(--sans); letter-spacing: 0.01em; }
 body.paper .jian-kicker { font: 500 15px var(--sans); letter-spacing: 0.06em; }
 body.paper .jian-brief h2 { font: 600 20px/1.5 var(--sans); letter-spacing: 0.01em; }
 body.paper .jian-brief-text { font: 17px/1.75 var(--sans); letter-spacing: 0.01em; color: var(--mo-2); }
@@ -313,8 +313,8 @@ body.paper .jian-basis b { font: 500 14px var(--sans); letter-spacing: 0.02em; c
 body.paper .jian-part.is-final { margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--rule); }
 body.paper .jian-part.is-final h3 { border-left-width: 5px; font-weight: 700; }
 body.paper .jian-part.is-final p { font-weight: 600; }
-body.paper .jian-actions button, body.paper .jian-actions .jian-share { font: 500 16px var(--sans); letter-spacing: 0.04em; }
-body.paper .jian-hex b { font: 600 16px var(--sans); }
+body.paper .jian-actions button, body.paper .jian-actions .jian-share { font: 500 15px var(--sans); letter-spacing: 0.04em; }
+body.paper .jian-hex b { font: 600 15px var(--sans); }
 body.paper .jian-tiyong { font: 14px var(--sans); }
 
 /* 问事: three quiet words under the motto, and a faint 卦 in the corner of the head (2026-11-15). */
@@ -324,7 +324,7 @@ body.paper .home-hero::after {
   font: 150px/1 'WenguaBrush', serif; color: rgba(173, 147, 107, 0.09);
 }
 body.paper .home-hero-tags { display: flex; gap: 8px; margin: 14px 0 0; flex-wrap: wrap; }
-body.paper .home-hero-tags span { padding: 3px 10px; border: 1px solid rgba(172, 81, 69, 0.35); border-radius: 3px; font: 12px var(--sans); letter-spacing: 0.08em; color: var(--zhu); background: rgba(255, 253, 247, 0.6); }
+body.paper .home-hero-tags span { padding: 3px 10px; border: 1px solid rgba(172, 81, 69, 0.35); border-radius: 3px; font: 13px var(--sans); letter-spacing: 0.08em; color: var(--zhu); background: rgba(255, 253, 247, 0.6); }
 /* 起卦方式 / 起卦时间, each on its own line. */
 body.paper .cast-facts { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 12px 14px; border: 1px solid rgba(173, 147, 107, 0.38); border-radius: 12px; background: #fbf9f2; text-align: left; color: var(--mo); }
 body.paper .cast-fact { display: flex; align-items: baseline; gap: 12px; }
@@ -344,7 +344,7 @@ body.paper.night .paper-mast-seal,
   color: #202724; animation: fadeIn 0.6s ease 0.4s both;
 }
 .jian-stamp svg { width: 26px; height: 29px; }
-.jian-stamp small { font: 600 9px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; color: currentColor; opacity: 0.7; }
+.jian-stamp small { font: 600 13px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; color: currentColor; opacity: 0.7; }
 body.paper.night .jian-stamp { color: #c6b18b; }
 body.paper.night .home-hero::after { color: rgba(198, 177, 139, 0.08); }
 
@@ -383,15 +383,15 @@ body.paper .splash .name-line { border-bottom-color: rgba(198, 177, 139, 0.35); 
    brush, everything one taps or reads in passing in the sans); each field card with a faint 白描 in its
    corner; at most three 常见问事, each one written; 研习札记; the hour and method on a page of their own.
    ====================================================================================== */
-body.paper .home-hero h1 { font: 700 25px/1.4 var(--song-head); letter-spacing: 0.02em; white-space: nowrap; }
+body.paper .home-hero h1 { font: 700 24px/1.4 var(--song-head); letter-spacing: 0.02em; white-space: nowrap; }
 body.paper .home-panel.v3 .topic-grid button { position: relative; overflow: hidden; }
-body.paper .home-panel.v3 .topic-grid button span { font: 700 18px var(--song-head); letter-spacing: 0.08em; }
+body.paper .home-panel.v3 .topic-grid button span { font: 700 17px var(--song-head); letter-spacing: 0.08em; }
 body.paper .topic-art { position: absolute; right: 8px; bottom: 6px; width: 62px; height: 62px; fill: none; stroke: var(--tong-ink); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.11; pointer-events: none; }
 
 body.paper .common-list { margin: 18px 0 0; border-top: 1px solid var(--rule); }
 body.paper .common-list h2 { margin: 14px 0 6px; font: 600 15px var(--sans); letter-spacing: 0.08em; color: var(--mo); }
 body.paper .common-list button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 46px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; }
-body.paper .common-list button span { font: 16px var(--sans); color: var(--mo); }
+body.paper .common-list button span { font: 15px var(--sans); color: var(--mo); }
 body.paper .common-list button em { flex-shrink: 0; font: 13px var(--sans); font-style: normal; color: var(--shiqing); }
 
 /* The confirm page: what is asked, how and when, then 诚心起卦. */
@@ -400,7 +400,7 @@ body.paper .cast-confirm {
   background-color: var(--xuan); background-image: var(--paper-grain); background-size: 9px 7px, 13px 11px, 100% 100%;
 }
 body.paper .cast-confirm-bar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: calc(var(--safe-t) + 8px) 12px 8px; border-bottom: 1px solid var(--rule); }
-body.paper .cast-confirm-bar span { text-align: center; font: 600 16px var(--sans); letter-spacing: 0.08em; color: var(--mo); }
+body.paper .cast-confirm-bar span { text-align: center; font: 600 15px var(--sans); letter-spacing: 0.08em; color: var(--mo); }
 body.paper .cast-confirm-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 22px 20px calc(var(--safe-b) + 24px); }
 body.paper .cast-confirm-body .cast-row, body.paper .cast-confirm-body .enter-row, body.paper .cast-confirm-body .privacy { margin-top: 0; }
 body.paper .cast-confirm-body .enter-row { margin-top: 10px; display: flex; justify-content: center; }
@@ -412,15 +412,15 @@ body.paper .study-note {
   border: 1px solid rgba(173, 147, 107, 0.38); background: #fbf9f2; color: var(--mo);
 }
 body.paper .study-note-kicker { display: block; font: 13px var(--sans); letter-spacing: 0.14em; color: var(--zhu); }
-body.paper .study-note-title { display: block; margin-top: 8px; font: 700 18px/1.45 var(--song-head); letter-spacing: 0.04em; }
+body.paper .study-note-title { display: block; margin-top: 8px; font: 700 17px/1.45 var(--song-head); letter-spacing: 0.04em; }
 body.paper .study-note-cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 16px 0 12px; }
 body.paper .study-note-case { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 body.paper .study-note-case .jian-gua { width: 34px; height: 37px; }
 body.paper .study-note-case .jian-role .jian-role-name { display: none; }
-body.paper .study-note-case .jian-role .jian-role-word { font-size: 11px; padding: 1px 2px; }
+body.paper .study-note-case .jian-role .jian-role-word { font-size: 13px; padding: 1px 2px; }
 body.paper .study-note-case .jian-dong { width: 7px; height: 7px; border-width: 1.3px; }
-body.paper .study-note-case small { font: 12px var(--sans); color: var(--mo-2); }
-body.paper .study-note-case em { font: 12px var(--sans); font-style: normal; color: var(--zhu); }
+body.paper .study-note-case small { font: 13px var(--sans); color: var(--mo-2); }
+body.paper .study-note-case em { font: 13px var(--sans); font-style: normal; color: var(--zhu); }
 body.paper .study-note-text { display: block; font: 14px/1.7 var(--sans); color: var(--mo-2); }
 body.paper .study-note-more { display: block; margin-top: 10px; text-align: right; font: 13px var(--sans); color: var(--tong-ink); }
 
@@ -435,14 +435,14 @@ body.paper { --lu: #202724; --lu-2: #2a332e; --jin: #c6b18b; --ya: #f3eee4; --ya
 /* 首页 */
 body.paper .home-panel.v3,
 body.paper .home-panel.v3.is-rising {
-  background: radial-gradient(ellipse 120% 60% at 50% 30%, #27302c 0%, #202724 60%, #1c2320 100%);
+  background: radial-gradient(ellipse 120% 60% at 50% 30%, var(--dk-raised) 0%, var(--dk-card) 60%, var(--dk-bg) 100%);
   color: var(--ya); padding: calc(var(--safe-t) + 14px) 24px 28px;
 }
 body.paper .dark-top { display: flex; align-items: flex-start; justify-content: space-between; }
 body.paper .dark-brand { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: 10px; row-gap: 4px; }
 body.paper .dark-brand .dark-mark { grid-row: span 2; width: 20px; height: 22px; color: var(--jin); }
 body.paper .dark-brand b { font: 400 13px/1 var(--song-head); letter-spacing: 0.42em; color: var(--jin); }
-body.paper .dark-brand small { font: 11px var(--sans); letter-spacing: 0.06em; color: var(--ya-2); }
+body.paper .dark-brand small { font: 13px var(--sans); letter-spacing: 0.06em; color: var(--ya-2); }
 body.paper .dark-menu { width: 40px; height: 40px; margin: -8px -10px 0 0; border: 0; background: none; color: var(--ya); }
 body.paper .dark-menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 body.paper .dark-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6vh 0 26px; }
@@ -452,21 +452,21 @@ body.paper .dark-emblem {
 }
 body.paper .dark-emblem::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; border: 1px solid rgba(198, 177, 139, 0.22); }
 body.paper .dark-emblem i { display: block; width: 52%; height: 3.8%; border-radius: 1px; background: var(--jin); }
-body.paper .dark-hero h1 { margin: 30px 0 0; font: 400 25px/1.4 var(--song-head); letter-spacing: 0.06em; color: var(--ya); }
+body.paper .dark-hero h1 { margin: 30px 0 0; font: 400 24px/1.4 var(--song-head); letter-spacing: 0.06em; color: var(--ya); }
 body.paper .dark-lead { margin: 10px 0 0; font: 14px/1.7 var(--sans); color: var(--ya-2); }
 body.paper .dark-cta {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 360px; min-height: 52px; margin-top: 26px;
-  border: 0; border-radius: 10px; background: var(--jin); color: var(--lu); font: 500 16px var(--sans); letter-spacing: 0.04em;
+  border: 0; border-radius: 10px; background: var(--jin); color: var(--lu); font: 500 15px var(--sans); letter-spacing: 0.04em;
 }
 body.paper .dark-cta:active { background: #b8a37d; }
-body.paper .dark-cta-note { margin: 12px 0 0; font: 12px var(--sans); letter-spacing: 0.04em; color: var(--ya-2); }
+body.paper .dark-cta-note { margin: 12px 0 0; font: 13px var(--sans); letter-spacing: 0.04em; color: var(--ya-2); }
 body.paper .dark-links { border-top: 1px solid var(--gold-rule); }
 body.paper .dark-links button {
   position: relative; display: grid; gap: 5px; width: 100%; padding: 18px 28px 18px 0; text-align: left;
   border: 0; border-bottom: 1px solid var(--gold-rule); background: none; color: var(--ya);
 }
-body.paper .dark-links small { font: 11px var(--sans); letter-spacing: 0.14em; color: var(--jin); }
-body.paper .dark-links b { font: 500 16px var(--song-head); letter-spacing: 0.04em; }
+body.paper .dark-links small { font: 13px var(--sans); letter-spacing: 0.14em; color: var(--jin); }
+body.paper .dark-links b { font: 500 15px var(--song-head); letter-spacing: 0.04em; }
 body.paper .dark-links span { font: 13px var(--sans); color: var(--ya-2); }
 body.paper .dark-links i { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--jin); }
 body.paper .dark-notes { margin-top: 18px; }
@@ -478,24 +478,24 @@ body.paper .dark-notes .followup-strip, body.paper .dark-notes .daily-chip, body
 /* 立问 and 确认: a page of their own over 首页, the tab bar hidden. */
 body.paper .flow-page {
   position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; color: var(--ya);
-  background: radial-gradient(ellipse 120% 60% at 50% 20%, #26302b 0%, #202724 60%, #1c2320 100%);
+  background: radial-gradient(ellipse 120% 60% at 50% 20%, var(--dk-raised) 0%, var(--dk-card) 60%, var(--dk-bg) 100%);
 }
-body.paper .flow-bar { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 6px; padding: calc(var(--safe-t) + 10px) 20px 10px 12px; font: 12px var(--sans); letter-spacing: 0.06em; color: var(--jin); }
+body.paper .flow-bar { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 6px; padding: calc(var(--safe-t) + 10px) 20px 10px 12px; font: 13px var(--sans); letter-spacing: 0.06em; color: var(--jin); }
 body.paper .flow-back { width: 40px; height: 40px; border: 0; background: none; color: var(--ya); font-size: 20px; }
 body.paper .flow-step { color: var(--ya-2); }
 body.paper .flow-body { flex: 1; overflow-y: auto; padding: 10px 24px calc(var(--safe-b) + 28px); }
-body.paper .flow-title { margin: 6px 0 0; font: 600 23px/1.4 var(--song-head); letter-spacing: 0.04em; color: var(--ya); }
+body.paper .flow-title { margin: 6px 0 0; font: 600 24px/1.4 var(--song-head); letter-spacing: 0.04em; color: var(--ya); }
 body.paper .flow-lead { margin: 8px 0 20px; font: 14px/1.7 var(--sans); color: var(--ya-2); }
 body.paper .fold-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--gold-rule); }
 body.paper .fold-list > li { border-bottom: 1px solid var(--gold-rule); }
 body.paper .fold-head { display: grid; grid-template-columns: 30px 1fr 24px; align-items: center; width: 100%; padding: 16px 0; border: 0; background: none; text-align: left; color: var(--ya); }
-body.paper .fold-head small { font: 11px var(--sans); color: var(--jin); }
+body.paper .fold-head small { font: 13px var(--sans); color: var(--jin); }
 body.paper .fold-head span { display: grid; gap: 4px; }
 body.paper .fold-head b { font: 500 17px var(--song-head); letter-spacing: 0.06em; }
-body.paper .fold-head em { font: 11px var(--sans); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ya-2); }
-body.paper .fold-head i { font-style: normal; font-size: 18px; color: var(--jin); text-align: right; }
+body.paper .fold-head em { font: 13px var(--sans); font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ya-2); }
+body.paper .fold-head i { font-style: normal; font-size: 17px; color: var(--jin); text-align: right; }
 body.paper .fold-body { margin: 0 0 14px; padding: 6px; border-radius: 10px; background: var(--lu-2); }
-body.paper .fold-caution { margin: 6px 10px 8px; font: 12px/1.6 var(--sans); color: var(--ya-2); }
+body.paper .fold-caution { margin: 6px 10px 8px; font: 13px/1.6 var(--sans); color: var(--ya-2); }
 body.paper .fold-body button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 0 12px; border: 0; border-radius: 8px; background: none; text-align: left; color: var(--ya); font: 15px var(--sans); }
 body.paper .fold-body button span { flex: 1; }
 body.paper .fold-body button.is-on { background: rgba(198, 177, 139, 0.14); }
@@ -506,7 +506,7 @@ body.paper .flow-confirm { display: flex; flex-direction: column; gap: 14px; }
 body.paper .flow-confirm .flow-title { margin-bottom: 8px; }
 body.paper .home-panel.v3 .flow-page .chosen-question { border: 0; border-top: 1px solid var(--gold-rule); border-bottom: 1px solid var(--gold-rule); border-radius: 0; background: none; padding: 16px 0; color: var(--ya); box-shadow: none; }
 body.paper .home-panel.v3 .flow-page .chosen-kicker, body.paper .home-panel.v3 .flow-page .chosen-kicker em { color: var(--jin); }
-body.paper .home-panel.v3 .flow-page .chosen-question b { color: var(--ya); font: 500 18px var(--song-head); }
+body.paper .home-panel.v3 .flow-page .chosen-question b { color: var(--ya); font: 500 17px var(--song-head); }
 body.paper .home-panel.v3 .flow-page .chosen-note { color: var(--ya-2); }
 body.paper .home-panel.v3 .flow-page .cast-row { margin: 0; }
 body.paper .home-panel.v3 .flow-page .cast-facts { border: 0; border-bottom: 1px solid var(--gold-rule); border-radius: 0; background: none; padding: 0 0 16px; color: var(--ya); }
@@ -516,12 +516,12 @@ body.paper .home-panel.v3 .flow-page .cast-facts em { color: var(--jin); }
 body.paper .home-panel.v3 .flow-page .ask-safety { background: rgba(243, 238, 228, 0.05); border-color: var(--gold-rule); color: var(--ya); }
 body.paper .home-panel.v3 .flow-page .error { color: #e3aa9e; }
 body.paper .home-panel.v3 .flow-page .enter-row { margin-top: 12px; }
-body.paper .home-panel.v3 .flow-page .enter-seal { width: 100%; min-height: 52px; border: 0; border-radius: 10px; background: var(--jin); color: var(--lu); font: 500 16px var(--sans); letter-spacing: 0.04em; box-shadow: none; text-shadow: none; }
-body.paper .home-panel.v3 .flow-page .privacy { text-align: center; font: 12px var(--sans); color: var(--ya-2); }
+body.paper .home-panel.v3 .flow-page .enter-seal { width: 100%; min-height: 52px; border: 0; border-radius: 10px; background: var(--jin); color: var(--lu); font: 500 15px var(--sans); letter-spacing: 0.04em; box-shadow: none; text-shadow: none; }
+body.paper .home-panel.v3 .flow-page .privacy { text-align: center; font: 13px var(--sans); color: var(--ya-2); }
 
 /* The tab bar: three places, dark; out of the way while asking. */
 /* 2026-12-04 用户：主页问事、黄历上面一条白色的线太丑——不要描边；整条不透明，并向上多盖 1px，免得与深色首页之间露出宣纸底色。 */
-body.paper .tab-bar { grid-template-columns: repeat(4, 1fr); background: #1b211f; border-top: 0; box-shadow: 0 -1px 0 0 #1b211f; }
+body.paper .tab-bar { grid-template-columns: repeat(4, 1fr); background: var(--dk-bar); border-top: 0; box-shadow: 0 -1px 0 0 var(--dk-bar); }
 /* 底栏的高度就是给它留的位置（--tabbar），不随字体行高变；iPhone 上字略矮时底栏矮了一两像素，
    和上面的页之间露出宣纸底色，就是那条小白线。 */
 body.paper:not(.desktop) .tab-bar { box-sizing: border-box; height: var(--tabbar); align-content: start; }
@@ -536,7 +536,7 @@ body.paper.in-flow .temple .temple-bottom { background: none; }
    问事各步里面板铺满到屏底、自己不滚，底下的纸也换成深绿，裁不裁都不再露白。 */
 body.paper.in-flow .home-panel.v3,
 body.paper.in-flow .home-panel.v3.is-rising { bottom: 0; overflow: hidden; -webkit-overflow-scrolling: auto; }
-body.paper.in-flow .temple { background: #1c2320; }
+body.paper.in-flow .temple { background: var(--dk-bg); }
 body.paper .flow-body { overscroll-behavior: contain; }
 
 /* 象: the 卦笺's head on dark green, the hexagrams in gold, the moving line and marks in a light cinnabar. */
@@ -545,11 +545,11 @@ body.paper .jian-bar:not(.study-bar) .jian-back, body.paper .jian-bar:not(.study
 body.paper .jian-bar:not(.study-bar) .jian-kind { color: var(--jin); }
 body.paper .jian-xiang {
   margin: -18px -22px 0; padding: 18px 22px 18px;
-  background: radial-gradient(ellipse 120% 80% at 50% 40%, #27302c 0%, #202724 70%); color: var(--ya);
+  background: radial-gradient(ellipse 120% 80% at 50% 40%, var(--dk-raised) 0%, var(--dk-card) 70%); color: var(--ya);
 }
 body.paper .jian-xiang .jian-field, body.paper .jian-xiang .jian-when { color: var(--ya-2); }
 body.paper .jian-xiang .jian-ask { border-bottom-color: var(--gold-rule); }
-body.paper .jian-xiang .jian-ask h1 { color: var(--ya); font: 500 21px/1.45 var(--song-head); }
+body.paper .jian-xiang .jian-ask h1 { color: var(--ya); font: 500 20px/1.45 var(--song-head); }
 body.paper .jian-xiang .jian-met { color: var(--jin); }
 body.paper .jian-xiang .jian-gua rect { fill: var(--jin); }
 body.paper .jian-xiang .jian-gua .is-moving rect { fill: #cf6f60; }
@@ -558,13 +558,13 @@ body.paper .jian-xiang .gua-role text, body.paper .jian-xiang .gua-moving text {
 body.paper .jian-xiang .gua-role .gua-role-name { fill: var(--ya-2); }
 body.paper .jian-xiang .gua-moving path { fill: #e19484; }
 body.paper .jian-xiang .gua-moving .gua-moving-stem { fill: none; stroke: #e19484; }
-body.paper .jian-xiang .jian-hex b { color: var(--ya); font: 500 16px var(--song-head); }
+body.paper .jian-xiang .jian-hex b { color: var(--ya); font: 500 15px var(--song-head); }
 body.paper .jian-xiang .jian-hex small { color: var(--jin); }
 body.paper .jian-xiang .jian-tiyong { color: var(--ya); border-bottom: 0; padding-bottom: 2px; }
 body.paper .jian-xiang .jian-tiyong i { color: var(--jin); }
 body.paper .home-panel.v3 .flow-page .enter-row { display: block; width: 100%; }
 /* 确认的按钮: as wide as the page, the words plain (「确认，进入起卦」). */
-body.paper .home-panel.v3 .flow-page .enter-row .enter-seal { flex: 1; width: 100%; max-width: none; min-width: 0; margin: 0; text-indent: 0; letter-spacing: 0.04em; font: 500 16px var(--sans); }
+body.paper .home-panel.v3 .flow-page .enter-row .enter-seal { flex: 1; width: 100%; max-width: none; min-width: 0; margin: 0; text-indent: 0; letter-spacing: 0.04em; font: 500 15px var(--sans); }
 body.paper a.dark-brand { text-decoration: none; color: inherit; }
 /* 今日一卦 in the emblem (2026-12-02): broken lines and the moving line. */
 body.paper .dark-emblem i.yin { background: linear-gradient(90deg, var(--jin) 0 43%, transparent 43% 57%, var(--jin) 57%); }
@@ -580,7 +580,7 @@ body.paper .login-side, body.paper .login-head { display: none; }
 body.paper.desktop .splash.is-login {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(440px, 1fr); grid-template-rows: 1fr auto auto 1fr;
   align-items: start; justify-items: start; padding: 0; text-align: left;
-  background: linear-gradient(90deg, transparent 0 53.5%, #f3eedf 53.5%), radial-gradient(ellipse 80% 90% at 26% 45%, #2b352f 0%, #202724 60%, #1b211f 100%);
+  background: linear-gradient(90deg, transparent 0 53.5%, #f3eedf 53.5%), radial-gradient(ellipse 80% 90% at 26% 45%, var(--dk-raised) 0%, var(--dk-card) 60%, var(--dk-bg) 100%);
 }
 body.paper.desktop .splash.is-login .splash-top { left: 56px; right: auto; top: 32px; gap: 28px; }
 body.paper.desktop .splash.is-login .splash-emblem { display: none; }
@@ -589,7 +589,7 @@ body.paper.desktop .splash.is-login .splash-title h1 { font-size: 64px; letter-s
 body.paper.desktop .splash.is-login .splash-title p { margin-right: 0; font-size: 17px; }
 body.paper.desktop .login-side { grid-column: 1; grid-row: 3; display: grid; gap: 22px; margin: 48px 0 0 calc(clamp(56px, 8vw, 128px) + 22px); padding: 0; list-style: none; max-width: 520px; }
 body.paper.desktop .login-side li { display: grid; gap: 4px; padding-left: 16px; border-left: 2px solid rgba(198, 177, 139, 0.45); }
-body.paper.desktop .login-side b { font: 400 19px var(--serif); letter-spacing: 0.1em; color: var(--jin); }
+body.paper.desktop .login-side b { font: 400 20px var(--serif); letter-spacing: 0.1em; color: var(--jin); }
 body.paper.desktop .login-side span { font: 15px/1.8 var(--sans); color: rgba(243, 238, 228, 0.72); }
 body.paper.desktop .splash.is-login .splash-foot {
   grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: center; width: min(420px, 100% - 96px); margin: 0;
@@ -601,7 +601,7 @@ body.paper.desktop .login-head h2 { margin: 0; font: 400 28px var(--serif); lett
 body.paper.desktop .login-head p { margin: 8px 0 0; font: 15px var(--sans); color: #4e5a5d; }
 body.paper.desktop .splash.is-login .login-providers.v2 { width: 100%; }
 body.paper.desktop .splash.is-login .login-providers.v2 .provider-btn {
-  width: 100%; height: 52px; background: #fff; border: 1px solid rgba(23, 37, 42, 0.18); color: #17252a; font: 16px var(--sans); letter-spacing: 0.04em; cursor: pointer;
+  width: 100%; height: 52px; background: #fff; border: 1px solid rgba(23, 37, 42, 0.18); color: #17252a; font: 15px var(--sans); letter-spacing: 0.04em; cursor: pointer;
 }
 body.paper.desktop .splash.is-login .login-providers.v2 .provider-btn:hover,
 body.paper.desktop .splash.is-login .login-providers.v2 .provider-btn.is-on { border-color: #ac5145; }
@@ -648,10 +648,10 @@ body.paper.night .member-story p { color: rgba(239, 230, 210, 0.78); }
 :root body.paper .tour-card.is-pinned {
   position: fixed; padding: 13px 16px 6px; border-radius: 14px;
   border: 1px solid rgba(198, 177, 139, 0.42);
-  background: #202724; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  background: var(--dk-raised); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
 }
 :root body.paper .tour-card.is-pinned .tour-count { color: #c6b18b; letter-spacing: 0.2em; }
-:root body.paper .tour-card.is-pinned h3 { font: 600 18px var(--song-head, var(--serif)); color: #f3eee4; margin-bottom: 4px; }
+:root body.paper .tour-card.is-pinned h3 { font: 600 17px var(--song-head, var(--serif)); color: #f3eee4; margin-bottom: 4px; }
 :root body.paper .tour-card.is-pinned .tour-text { font: 15px/1.7 var(--sans); color: rgba(243, 238, 228, 0.78); }
 :root body.paper .tour-card.is-pinned .tour-skip { font: 14px var(--sans); color: rgba(243, 238, 228, 0.5); }
 :root body.paper .tour-card.is-pinned .tour-prev { font: 500 15px var(--sans); color: #c6b18b; }
@@ -755,7 +755,7 @@ body.paper .jian-detail .jian-kicker + .jian-part.is-plain { margin-top: 4px; }
    所以正文字库改用思源宋体 Medium，颜色压深到近墨）。
    正文用思源宋体的子集（public/fonts，npm run font:subset 随稿更新），网页与 iOS 显示一致；只换中文界面，英文仍用无衬线。
    简断的标题用宋体粗一级；正文 17px、行距 2、字距略开，每段段首空两格，段与段之间空出约一行的三分之二。 */
-html:lang(zh-Hans) body.paper .jian-brief h2 { font: 600 21px/1.55 var(--song-head); letter-spacing: 0.04em; }
+html:lang(zh-Hans) body.paper .jian-brief h2 { font: 600 20px/1.55 var(--song-head); letter-spacing: 0.04em; }
 html:lang(zh-Hans) body.paper .jian-brief-text,
 html:lang(zh-Hans) body.paper .jian-part p:not(.jian-basis),
 html:lang(zh-Hans) body.paper .script-part.is-plain p {
@@ -779,9 +779,9 @@ html:lang(zh-Hans) body.paper.desktop .jian-brief-text { font-size: 20px; line-h
 /* 重复问事提醒的按钮是一句话，不用印章那样拉开的字距。 */
 body.paper .repeat-sheet .enter-seal, .repeat-sheet .enter-seal { letter-spacing: 0.04em; text-indent: 0; }
 /* 长标题（逐月稿里婚后生活、表白的标题常有三五十字）小一号，两行读完，不压成三四行的大字。 */
-html:lang(zh-Hans) body.paper .jian-brief h2.is-long { font-size: 18px; line-height: 1.6; letter-spacing: 0.02em; }
+html:lang(zh-Hans) body.paper .jian-brief h2.is-long { font-size: 17px; line-height: 1.6; letter-spacing: 0.02em; }
 /* 问事录详情的「当时解读」与卦笺同一排法：宋体、段首空两格（走查 2026-12-04）。 */
-html:lang(zh-Hans) body.paper .rd-conclusion { font-family: var(--song); font-size: 16px; line-height: 1.95; letter-spacing: 0.03em; text-indent: 2em; text-align: justify; }
+html:lang(zh-Hans) body.paper .rd-conclusion { font-family: var(--song); font-size: 15px; line-height: 1.95; letter-spacing: 0.03em; text-indent: 2em; text-align: justify; }
 /* 应期回访里「吉」「凶」小签不单独掉到下一行。 */
 .fu-then .timing-tag { white-space: nowrap; display: inline-block; }
 /* 卦笺右上角「易学解读」只是一页的名目，不是链接：颜色压淡，不像可点的字。 */
@@ -789,27 +789,27 @@ body.paper .jian-bar .jian-kind { opacity: 0.6; pointer-events: none; }
 /* 断语英文机器翻译（2026-12-04）：英文不首行缩进、两端不硬撑；一行小字说明是机器翻译，旁边可切回原文。 */
 body.paper .jian-brief-text:lang(en), body.paper .jian-part p:lang(en), .script-part.is-plain p:lang(en), .read-answer:lang(en) { text-indent: 0; text-align: left; hyphens: auto; -webkit-hyphens: auto; }
 body.paper .jian-brief h2:lang(en) { font-size: 20px; line-height: 1.4; letter-spacing: 0; }
-body.paper .jian-brief h2.is-long:lang(en) { font-size: 18px; }
+body.paper .jian-brief h2.is-long:lang(en) { font-size: 17px; }
 .jian-mt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 12px 0 0; font: 13px/1.5 var(--sans); color: #8a7f6f; }
 .jian-mt button { appearance: none; border: 0; background: none; padding: 6px 0; margin: -6px 0; font: 500 13px var(--sans); color: var(--zhu, #a8322a); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 body.paper.night .jian-mt { color: #a89d8b; }
-.jian-timing .jian-valence { display: block; margin: 1px 0 2px; font: 500 12.5px var(--sans); letter-spacing: 0.04em; color: #8a7f6f; }
+.jian-timing .jian-valence { display: block; margin: 1px 0 2px; font: 500 13px var(--sans); letter-spacing: 0.04em; color: #8a7f6f; }
 body.paper.night .jian-timing .jian-valence { color: #a89d8b; }
 .script-title.is-en { font-size: 20px; line-height: 1.4; }
 /* 同一时辰再起卦的说明（新手试用 2026-12-04）：一条朱线引着的一小段话，下面一个改用数字起卦的链接。 */
 .same-hour { margin: 12px 0 0; padding: 10px 12px 10px 14px; border-left: 2px solid #ac5145; border-radius: 0 10px 10px 0; background: rgba(172, 81, 69, 0.08); text-align: left; }
-.same-hour p { margin: 0; font: 13.5px/1.7 var(--sans); color: inherit; opacity: 0.88; }
-.same-hour button { appearance: none; border: 0; background: none; margin-top: 6px; padding: 4px 0; font: 500 13.5px var(--sans); color: #c46a5c; cursor: pointer; }
+.same-hour p { margin: 0; font: 14px/1.7 var(--sans); color: inherit; opacity: 0.88; }
+.same-hour button { appearance: none; border: 0; background: none; margin-top: 6px; padding: 4px 0; font: 500 14px var(--sans); color: #c46a5c; cursor: pointer; }
 body.paper:not(.night) .home-panel .same-hour button { color: #ac5145; }
 /* 卦象下面的「看不懂这些字？」：一行小字链接，居中，不抢卦象。 */
 .jian-howto { display: block; margin: 10px auto 0; padding: 6px 10px; appearance: none; border: 0; background: none; font: 500 13px var(--sans); letter-spacing: 0.02em; color: var(--tong, #c9a96a); cursor: pointer; text-decoration: underline; text-decoration-color: rgba(201, 169, 106, 0.45); text-underline-offset: 4px; }
 /* 23 点后起卦：时辰下面一行小字「子时按次日算」，与时辰对齐。 */
 body.paper .cast-fact:has(.zi-note) { flex-wrap: wrap; row-gap: 2px; }
-body.paper .cast-fact small.zi-note, .method-time + .zi-note, .zi-note { flex-basis: 100%; width: auto; padding-left: calc(4.5em + 12px); font: 12.5px/1.5 var(--sans); color: inherit; opacity: 0.7; }
+body.paper .cast-fact small.zi-note, .method-time + .zi-note, .zi-note { flex-basis: 100%; width: auto; padding-left: calc(4.5em + 12px); font: 13px/1.5 var(--sans); color: inherit; opacity: 0.7; }
 /* 应期窗口就在今天或明天：日期后面一枚小朱签。 */
-.jian-soon { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: #ac5145; color: #fff; font: 500 11.5px/1.6 var(--sans); font-style: normal; letter-spacing: 0.04em; vertical-align: 2px; white-space: nowrap; }
+.jian-soon { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: #ac5145; color: #fff; font: 500 13px/1.6 var(--sans); font-style: normal; letter-spacing: 0.04em; vertical-align: 2px; white-space: nowrap; }
 /* 会员页：先一句免费能得到什么，再列会员权益。 */
-.member-free-note { margin: 2px 0 10px; font: 13.5px/1.7 var(--sans); color: var(--shiqing, #6f6656); }
+.member-free-note { margin: 2px 0 10px; font: 14px/1.7 var(--sans); color: var(--shiqing, #6f6656); }
 
 /* 简断第四版 (2026-12-04)：结论、建议、留意三行，左边小标签，右边正文。Colours only through the page's
    variables, so the night page (which redefines them) needs nothing of its own. */
@@ -826,14 +826,14 @@ html:lang(zh-Hans) .brief-lines dd { font-family: var(--song, var(--sans)); }
 .brief-lines .is-watch.is-good dt { color: var(--shiqing); }
 .brief-lines .is-watch.is-bad dt { color: var(--zhu); }
 .brief-lines .is-watch .jian-soon { margin-left: 6px; }
-.brief-lines .is-locked dd { color: var(--shiqing); font-size: 14.5px; }
-.brief-lines dd:lang(en) { font-size: 16px; line-height: 1.6; hyphens: auto; -webkit-hyphens: auto; }
+.brief-lines .is-locked dd { color: var(--shiqing); font-size: 15px; }
+.brief-lines dd:lang(en) { font-size: 15px; line-height: 1.6; hyphens: auto; -webkit-hyphens: auto; }
 body.paper.desktop .brief-lines dd { font-size: 20px; }
 
 /* 梅花易数未开放（domain/launch.ts MEIHUA_OPEN）：首页「开始问卦」的位置换成「即将上线」说明（ui/MeihuaSoon）。 */
 body.paper .meihua-soon { width: 100%; max-width: 360px; margin-top: 26px; padding: 18px 18px 16px; border: 1px solid var(--gold-rule); border-radius: 10px; text-align: center; }
-body.paper .meihua-soon-tag { display: inline-block; margin: 0; padding: 2px 12px; border: 1px solid rgba(198, 177, 139, 0.6); border-radius: 999px; font: 12px var(--sans); letter-spacing: 0.16em; color: var(--jin); }
-body.paper .meihua-soon h2 { margin: 12px 0 0; font: 400 19px/1.4 var(--song-head); letter-spacing: 0.06em; color: var(--ya); }
+body.paper .meihua-soon-tag { display: inline-block; margin: 0; padding: 2px 12px; border: 1px solid rgba(198, 177, 139, 0.6); border-radius: 999px; font: 13px var(--sans); letter-spacing: 0.16em; color: var(--jin); }
+body.paper .meihua-soon h2 { margin: 12px 0 0; font: 400 20px/1.4 var(--song-head); letter-spacing: 0.06em; color: var(--ya); }
 body.paper .meihua-soon p:not(.meihua-soon-tag) { margin: 8px 0 0; font: 13px/1.7 var(--sans); color: var(--ya-2); }
 body.paper .meihua-soon-links { display: flex; gap: 10px; margin-top: 14px; }
 body.paper .meihua-soon-links a, body.paper .meihua-soon-links button { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid rgba(198, 177, 139, 0.6); border-radius: 10px; background: none; color: var(--jin); font: 500 15px var(--sans); text-decoration: none; }

@@ -11,15 +11,16 @@
   --font-text: var(--serif-body);
   --font-ui: var(--sans);
 
-  /* 字号阶梯（与 iOS 动态字体的默认档对齐） */
-  --fs-caption: 12px; /* 角标、注脚、时间 */
+  /* 字号阶梯：与问卦•黄历同一套（brand/DESIGN_SYSTEM.md，变量 --fs-xs…--fs-3xl 在 design.css）；
+     这里的旧名留作别名。卦名等展示字（34）是梅花自己的。 */
+  --fs-caption: 13px; /* 角标、注脚、时间 */
   --fs-footnote: 13px; /* 说明、次要信息 */
   --fs-sub: 15px; /* 列表副行、按钮 */
-  --fs-callout: 16px; /* 卡片正文 */
+  --fs-callout: 15px; /* 卡片正文 */
   --fs-body: 17px; /* 断语正文、主要阅读 */
   --fs-title3: 20px; /* 小节标题 */
-  --fs-title2: 22px; /* 卡片标题 */
-  --fs-title1: 28px; /* 页面标题 */
+  --fs-title2: 20px; /* 卡片标题 */
+  --fs-title1: 24px; /* 页面标题 */
   --fs-large: 34px; /* 卦名等大字 */
 
   /* 行距：界面一行、短段落、长篇阅读、古文 */

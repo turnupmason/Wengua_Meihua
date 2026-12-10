@@ -10,12 +10,12 @@ body.paper.desktop { --tabbar: 0px; --desk-nav: 64px; }
 .desk-nav {
   position: fixed; top: 0; left: 0; right: 0; height: var(--desk-nav); z-index: 35;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 40px;
-  background: #202724; border-bottom: 1px solid rgba(198, 177, 139, 0.26); color: #f3eee4;
+  background: var(--dk-bar); border-bottom: 1px solid rgba(198, 177, 139, 0.26); color: #f3eee4;
 }
 .desk-brand { display: flex; align-items: center; gap: 12px; }
 .desk-brand .desk-mark { width: 22px; height: 24px; color: #c6b18b; flex: none; }
 .desk-brand b { font: 400 14px var(--song-head); letter-spacing: 0.4em; color: #c6b18b; }
-.desk-brand small { font: 12px var(--sans); letter-spacing: 0.06em; color: rgba(243, 238, 228, 0.66); }
+.desk-brand small { font: 13px var(--sans); letter-spacing: 0.06em; color: rgba(243, 238, 228, 0.66); }
 .desk-nav nav { display: flex; gap: 44px; }
 .desk-nav nav button {
   height: var(--desk-nav); padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer;
@@ -37,7 +37,7 @@ body.paper.desktop .home-panel.v3.is-rising {
   top: var(--desk-nav); bottom: 0 !important; height: auto; padding: 0 0 72px; overflow-y: auto;
   display: grid; grid-template-columns: minmax(48px, 1fr) repeat(4, minmax(0, 285px)) minmax(48px, 1fr); column-gap: 20px;
   grid-auto-rows: max-content; align-content: safe center;
-  background: radial-gradient(ellipse 70% 60% at 72% 26%, #2a342f 0%, #202724 58%, #1b221f 100%) fixed, #1b221f;
+  background: radial-gradient(ellipse 70% 60% at 72% 26%, var(--dk-raised) 0%, var(--dk-card) 58%, var(--dk-bg) 100%) fixed, var(--dk-bg);
 }
 body.paper.desktop .dark-top { display: none; }
 body.paper.desktop .dark-hero {
@@ -66,12 +66,12 @@ body.paper.desktop .dark-links > button:nth-child(1) { grid-column: 4; }
 body.paper.desktop .dark-links > button:nth-child(2) { grid-column: 5; }
 body.paper.desktop .today-tile { padding: 18px 18px 20px; border-radius: 16px; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
 body.paper.desktop .today-tile:hover, body.paper.desktop .dark-links > button:hover { background: rgba(243, 238, 228, 0.07); border-color: rgba(198, 177, 139, 0.55); transform: translateY(-2px); }
-body.paper.desktop .today-tile > small:first-child { top: 16px; font-size: 12.5px; }
+body.paper.desktop .today-tile > small:first-child { top: 16px; font-size: 13px; }
 body.paper.desktop .today-tile::after { top: 13px; right: 16px; }
 body.paper.desktop .today-tile > :nth-child(2) { margin-top: 26px; }
 body.paper.desktop .today-bars { width: 44px; gap: 4px; }
 body.paper.desktop .today-bars i { height: 4.5px; }
-body.paper.desktop .today-tile b { font-size: 22px; }
+body.paper.desktop .today-tile b { font-size: 24px; }
 body.paper.desktop .today-sub { font-size: 13px; }
 body.paper.desktop .today-yiji { font-size: 14px; }
 body.paper.desktop .dark-links > button {
@@ -80,7 +80,7 @@ body.paper.desktop .dark-links > button {
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 body.paper.desktop .dark-links > button + button { border-left: 1px solid rgba(198, 177, 139, 0.3); padding-left: 22px; }
-body.paper.desktop .dark-links > button small { position: absolute; top: 16px; left: 0; right: 0; text-align: center; font-size: 11.5px; letter-spacing: 0.16em; }
+body.paper.desktop .dark-links > button small { position: absolute; top: 16px; left: 0; right: 0; text-align: center; font-size: 13px; letter-spacing: 0.16em; }
 body.paper.desktop .dark-links > button b { font-size: 20px; }
 body.paper.desktop .dark-links > button span { font-size: 13px; line-height: 1.7; max-width: 17em; text-wrap: balance; }
 body.paper.desktop .dark-links > button i { position: absolute; top: 13px; right: 16px; }
@@ -95,21 +95,21 @@ body.paper.desktop .dark-links > button:hover b { color: #c6b18b; }
 }
 
 /* 问事: 领域 · 具体的事 · 确认, three columns on one page under the bar. */
-body.paper.desktop .home-panel.v3 .flow-page.is-desk { top: var(--desk-nav); background: #202724; }
+body.paper.desktop .home-panel.v3 .flow-page.is-desk { top: var(--desk-nav); background: var(--dk-bg); }
 .desk-ask { display: grid; grid-template-columns: minmax(280px, 340px) 1fr minmax(360px, 420px); height: 100%; }
 .desk-col { padding: 44px 40px; overflow-y: auto; }
 .desk-col + .desk-col { border-left: 1px solid rgba(198, 177, 139, 0.26); }
-.desk-confirm { background: #1c2320; }
-.desk-step { margin: 0; font: 12px var(--sans); letter-spacing: 0.24em; color: #c6b18b; }
-body.paper.desktop .desk-col .flow-title { margin: 10px 0 24px; font: 400 26px/1.4 var(--song-head); letter-spacing: 0.06em; }
+.desk-confirm { background: var(--dk-bg); }
+.desk-step { margin: 0; font: 13px var(--sans); letter-spacing: 0.24em; color: #c6b18b; }
+body.paper.desktop .desk-col .flow-title { margin: 10px 0 24px; font: 400 28px/1.4 var(--song-head); letter-spacing: 0.06em; }
 .desk-fields { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(198, 177, 139, 0.26); }
 .desk-fields button {
   position: relative; display: grid; grid-template-columns: 34px 1fr; align-items: baseline; width: 100%; padding: 16px 0; cursor: pointer;
   border: 0; border-bottom: 1px solid rgba(198, 177, 139, 0.26); background: none; text-align: left; color: #f3eee4;
 }
-.desk-fields button small { font: 12px var(--sans); color: #c6b18b; }
-.desk-fields button b { font: 400 18px var(--song-head); letter-spacing: 0.08em; }
-.desk-fields button em { display: block; font: 11px var(--sans); font-style: normal; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 238, 228, 0.6); }
+.desk-fields button small { font: 13px var(--sans); color: #c6b18b; }
+.desk-fields button b { font: 400 17px var(--song-head); letter-spacing: 0.08em; }
+.desk-fields button em { display: block; font: 13px var(--sans); font-style: normal; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 238, 228, 0.6); }
 .desk-fields button:hover b, .desk-fields button.is-on b { color: #c6b18b; }
 .desk-fields button.is-on::before { content: ''; position: absolute; left: -40px; top: 0; bottom: 0; width: 3px; background: #c6b18b; }
 body.desktop .desk-back { margin-top: 24px; border: 0; background: none; cursor: pointer; font: 14px var(--sans); color: rgba(243, 238, 228, 0.66); }
@@ -121,9 +121,9 @@ body.desktop .desk-back:hover { color: #f3eee4; }
   background: rgba(243, 238, 228, 0.03); text-align: left; color: #f3eee4; cursor: pointer;
 }
 .desk-entry:hover { border-color: rgba(198, 177, 139, 0.6); }
-.desk-entry b { font: 400 19px var(--song-head); letter-spacing: 0.08em; }
+.desk-entry b { font: 400 20px var(--song-head); letter-spacing: 0.08em; }
 .desk-entry span { font: 14px/1.6 var(--sans); color: rgba(243, 238, 228, 0.7); }
-.desk-entry small { margin-top: auto; padding-top: 6px; font: 12px var(--sans); color: rgba(198, 177, 139, 0.8); }
+.desk-entry small { margin-top: auto; padding-top: 6px; font: 13px var(--sans); color: rgba(198, 177, 139, 0.8); }
 .desk-entry.is-on { border-color: #c6b18b; background: rgba(198, 177, 139, 0.1); }
 .desk-entry.is-on small { color: #c6b18b; }
 .desk-entry.is-pending { opacity: 0.6; }
@@ -140,7 +140,7 @@ body.paper.desktop .temple .place-panel > * { max-width: 1080px; margin-inline: 
 body.paper.desktop .jian {
   display: grid; grid-template-columns: minmax(440px, 36%) 1fr; align-content: start; align-items: start; padding: 0;
   /* The left band stays dark the whole way down while the reading scrolls past it. */
-  background: linear-gradient(90deg, #202724 0 max(440px, 36%), transparent max(440px, 36%));
+  background: linear-gradient(90deg, var(--dk-card) 0 max(440px, 36%), transparent max(440px, 36%));
 }
 body.paper.desktop .jian > * { grid-column: 2; width: min(100% - 128px, 760px); margin-inline: 72px auto; }
 body.paper.desktop .jian > .jian-xiang {
@@ -148,7 +148,7 @@ body.paper.desktop .jian > .jian-xiang {
   padding: 44px 48px; background: transparent; border-right: 1px solid rgba(198, 177, 139, 0.26); min-height: 100%;
 }
 body.paper.desktop .jian > :nth-child(2) { margin-top: 44px; }
-body.paper.desktop .jian-xiang .jian-ask h1 { font-size: 27px; }
+body.paper.desktop .jian-xiang .jian-ask h1 { font-size: 28px; }
 body.paper.desktop .jian-guas { justify-content: flex-start; gap: 28px; margin-top: 30px; }
 body.paper.desktop .jian-guas .jian-gua { width: 80px; height: 90px; }
 body.paper.desktop .jian-guas .jian-gua.has-marks { width: 162px; }

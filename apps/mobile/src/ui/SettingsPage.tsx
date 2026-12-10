@@ -103,7 +103,7 @@ export function SettingsPage({ t, settings, onSettings, onClose, account, onProf
                   <small>{t.setDataLine}</small>
                 </div>
               )}
-              {member && <Row label={t.memberTitle} note={member.line.split(' · ')[0]} onClick={member.onOpen} />}
+              {member && <Row label={t.memberTitle} note={member.line.split(/ · |，/)[0]} onClick={member.onOpen} />}
               {onDeleteAccount && <Row label={t.accountDelete} onClick={() => setAsking('delete')} />}
             </section>
           </>
@@ -170,7 +170,7 @@ export function SettingsPage({ t, settings, onSettings, onClose, account, onProf
             <Row label={t.signOut} tone="center" onClick={() => setAsking('signout')} />
           </section>
         )}
-        <p className="mx-foot">问卦 · Wengua Labs</p>
+        <p className="mx-foot">问卦 Wengua Labs</p>
       </main>
 
       {asking && (

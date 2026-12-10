@@ -15,7 +15,7 @@ export function MeihuaSoon({ lang }: { lang: 'zh' | 'en' }) {
       <p>
         {en
           ? 'The readings are still being revised, so new questions are closed for now. Casts you made before stay in your records.'
-          : '断语还在逐篇修订，问卦暂未开放，写好即开放。以前问过的卦，在问事录里照常可看。'}
+          : '问卦暂未开放。以前问过的卦，在问事录里照常可看。'}
       </p>
       <div className="meihua-soon-links">
         {web && (
@@ -25,11 +25,11 @@ export function MeihuaSoon({ lang }: { lang: 'zh' | 'en' }) {
         )}
         {web ? (
           <a className="is-main" href="/huangli/app/">
-            {en ? 'Open the Almanac →' : '去黄历 →'}
+            {en ? 'Open the Almanac' : '去黄历'}
           </a>
         ) : (
           <button type="button" className="is-main" onClick={() => placeStore.set('almanac')}>
-            {en ? 'Open the Almanac →' : '去黄历 →'}
+            {en ? 'Open the Almanac' : '去黄历'}
           </button>
         )}
       </div>

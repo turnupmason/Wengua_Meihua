@@ -29,7 +29,7 @@ describe('卦笺', () => {
     const heads = [...document.querySelectorAll('.jian-source h4')].map((h) => h.textContent);
     expect(heads).toEqual(expect.arrayContaining([t.jianStages, t.jianClassic, t.jianVernacular, t.jianWorking]));
     // The 校订 line and the way to 研习与校订.
-    expect(document.querySelector('.jian-version')?.textContent).toBe('专家审定 · 依《梅花易数》体用之法');
+    expect(document.querySelector('.jian-version')?.textContent).toBe('依《梅花易数》体用之法');
     expect(screen.getByRole('button', { name: t.jianWhy })).toBeTruthy();
   });
 

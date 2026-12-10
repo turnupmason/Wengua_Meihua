@@ -17,3 +17,19 @@ export function BrandMark({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/**
+ * 产品名「问卦•梅花易数」（brand/DESIGN_SYSTEM.md）：U+2022，前后不空格；宋体里「•」字面全角，
+ * 包一层 .nm-dot 两边各收 .27em。
+ */
+export function BrandName({ name }: { name: string }) {
+  const [a, b] = name.split('•');
+  if (b === undefined) return <>{name}</>;
+  return (
+    <>
+      {a}
+      <span className="nm-dot">•</span>
+      {b}
+    </>
+  );
+}

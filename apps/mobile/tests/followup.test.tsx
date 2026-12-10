@@ -92,7 +92,7 @@ describe('应期回访', () => {
   it('says on the morning what the reading said to watch for, in English when the reading has it', () => {
     const zh = STRINGS.zh;
     const en = STRINGS.en;
-    expect(zh.notifyStartTitle('吉')).toBe('应期到了 · 吉应');
+    expect(zh.notifyStartTitle('吉')).toBe('应期到了：吉应');
     expect(zh.notifyStartBody('12月12–13日', '末后生扶承接本轮求名。', true)).toBe('12月12–13日前后，留意：末后生扶承接本轮求名。');
     expect(en.notifyStartTitle('凶')).toMatch(/careful/);
     expect(en.notifyStartBody('Dec 12–13', 'Support arrives late.', true)).toBe('Around Dec 12–13, watch for this: Support arrives late.');
@@ -129,7 +129,7 @@ describe('应期回访', () => {
     fireEvent.click(screen.getByRole('button', { name: '没应' }));
     expect(f.answerOf('a', 0)?.outcome).toBe('not');
     expect(changed).toHaveBeenCalled();
-    expect(rows[0].querySelector('.fu-outcome')!.textContent).toMatch(/^没应 · \d+月\d+日记下$/);
+    expect(rows[0].querySelector('.fu-outcome')!.textContent).toMatch(/^没应，\d+月\d+日记下$/);
     // Without the 详断 (its 应期 are part of it), nothing is asked.
     cleanup();
     render(<RecordDetail record={r} journal={createJournal(memoryStore())} followups={null} t={t} onOpen={() => {}} onBack={() => {}} onChanged={() => {}} />);

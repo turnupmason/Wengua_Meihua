@@ -15,7 +15,7 @@ describe('Sign-in screen', () => {
     expect(screen.queryByText(t.modelStory[0])).toBeNull();
     // Nothing over the face: the title keeps only the name and 三清殿 · 梅花易数.
     expect(container.querySelector('.splash-title .model-badge, .splash-title .about-link')).toBeNull();
-    expect(container.querySelector('.splash-foot .about-link')!.textContent).toMatch(/人工审查/);
+    expect(container.querySelector('.splash-foot .about-link')!.textContent).toMatch(/断语的来源/);
     // In the browser (as here) it leads to the homepage's 「为什么选问卦」, not a popup over the sign-in (2026-12-03).
     let asked: string | null = null;
     const listen = (e: Event) => (asked = (e as CustomEvent<string | null>).detail);
