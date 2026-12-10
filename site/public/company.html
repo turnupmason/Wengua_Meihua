@@ -36,7 +36,7 @@ html, body { margin: 0; }
 body { background: var(--xuan); color: var(--mo); font: 15px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.kicker { margin: 0; font: 12px var(--sans); letter-spacing: .28em; color: var(--tong); }
+.kicker { margin: 0; font: 13px var(--sans); letter-spacing: .06em; color: var(--tong); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 10px; border: 1px solid transparent; font: 500 16px var(--sans); white-space: nowrap; }
 .btn.gold { background: var(--jin); color: var(--lu); }
 .btn.gold:hover { filter: brightness(1.06); }
@@ -132,6 +132,7 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
   .sn-brand small { margin-top: 3px; font: 600 9px var(--sans); letter-spacing: .24em; color: var(--jin); }
   html { background: #1b221f; }  /* Safari 状态栏与上下回弹处取这个色：与顶栏、页脚同色 */
   h1, h2, h3, .kicker { text-wrap: balance; }
+  p, li { text-wrap: pretty; } @supports (font: -apple-system-body) { p, li { text-wrap: wrap; } } /* 段尾不剩一个字；Safari 的 pretty 会整段重排、右边空一截，故只在 Chrome 等用 */
   .sn-links { display: none; }
   .sn .sn-go { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--jin); color: var(--lu); font: 600 14px var(--sans); letter-spacing: .04em; white-space: nowrap; }
   .sn .sn-go:hover { filter: brightness(1.06); }
@@ -167,7 +168,7 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
   .sf-links div { display: flex; flex-direction: column; gap: 2px; }
   .sf-links b { margin-bottom: 6px; }
   .sf-links a { padding: 5px 0; } /* 能点的地方不小于 32px 高 */
-  .sf-links b { font: 600 12px var(--sans); letter-spacing: .18em; color: var(--jin); }
+  .sf-links b { font: 400 15px/1.6 var(--song); letter-spacing: .06em; color: var(--jin); }
   .sf-links a:hover { color: var(--ya); }
   .sf .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(198, 177, 139, .14); font-size: 12px; color: rgba(243, 238, 228, .45); }
   @media (min-width: 720px) {
@@ -187,7 +188,7 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
 <section class="hero">
   <div class="main wrap">
     <div>
-      <p class="kicker">公司介绍 · ABOUT THE COMPANY</p>
+      <p class="kicker">公司介绍 · About the company</p>
       <h1>Wengua Labs<small>易学 · 术数</small></h1>
       <p class="lead">Wengua Labs 做易学与择日的应用：每个结论都从古籍推出，写明出处，经得起核对。现在有两款产品：问卦•黄历已上线，问卦 · 梅花易数即将上线；大六壬、奇门、紫微等门类陆续推出。</p>
       <p class="lead en" lang="en">We build apps for the <i>I Ching</i> and traditional Chinese date selection. Every result is worked out from the classical texts, with its source shown so you can check it. Wengua Almanac (问卦•黄历) is available now; Wengua · Plum Blossom I Ching (问卦 · 梅花易数) is coming soon. More traditions are on the way.</p>
@@ -203,7 +204,7 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
 <main>
 <section class="sec" id="apps">
   <div class="wrap">
-    <p class="kicker">我们的产品 · OUR APPS</p>
+    <p class="kicker">我们的产品 · Our apps</p>
     <h2>两款产品，一个问卦账号</h2>
     <p class="sub">在 wengualabs.com 登录一次，两款都认。<span lang="en">One Wengua account works in both apps.</span></p>
     <div class="prods">
@@ -253,7 +254,7 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
 
 <section class="sec" id="method">
   <div class="wrap">
-    <p class="kicker">断语怎么来的 · HOW THE READINGS ARE MADE</p>
+    <p class="kicker">断语怎么来的 · How the readings are made</p>
     <h2>自研易学模型，人工逐篇审核</h2>
     <div class="method">
       <p>梅花易数的断语出自我们自研的易学大模型：以开源大模型为基础，用我们收集整理的二三十部术数古籍（梅花易数、大小六壬、奇门、紫微等）专门训练而成，配合自建的断语库。每一篇生成后先经 AI 校验，再由人工逐篇审核，通过后才上线。上线之后，我们仍在网上和身边持续收集真实卦例，追踪准确率，并用新卦例继续训练、完善模型。</p>

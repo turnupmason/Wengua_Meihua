@@ -202,7 +202,7 @@
 .ww .sf-links div { display: flex; flex-direction: column; gap: 2px; }
 .ww .sf-links b { margin-bottom: 6px; }
 .ww .sf-links a { padding: 5px 0; } /* 能点的地方不小于 32px 高 */
-.ww .sf-links b { font: 600 12px var(--sans); letter-spacing: 0.18em; color: var(--jin); }
+.ww .sf-links b { font: 400 15px/1.6 var(--song); letter-spacing: .06em; color: var(--jin); }
 .ww .sf-links a:hover { color: var(--ya); }
 .ww .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(198, 177, 139, 0.14); font-size: 12px; color: rgba(243, 238, 228, 0.45); }
 @media (min-width: 720px) {
@@ -375,3 +375,30 @@
 }
 .ww.dark .hm-sheet-tier { color: #10201a; }
 .ww .hm-case + .hm-acct { padding-top: 8px; }
+
+/* Safari（WebKit）的 text-wrap: pretty 会整段重排，中文段落右边空一截；网页版在 WebKit 上改回普通换行，Chrome 仍用 pretty（只调最后几行）。App 内（.is-app）不动。 */
+@supports (font: -apple-system-body) {
+  .ww:not(.is-app) p, .ww:not(.is-app) li, .ww:not(.is-app) dd, .ww:not(.is-app) td, .ww:not(.is-app) span { text-wrap: wrap; }
+}
+
+/* 网页版配色规矩（2026-12-10）：红只给忌、凶；原来当点缀用的朱红（--zhu）在网页版一律改墨色，红的浅底改墨的浅底。
+   「凶」标签与卦例对照里断错的一行仍用红（--xiong）。App 内（.is-app）不动。 */
+.ww.ww:not(.is-app) { --zhu: var(--mo); }
+.ww:not(.is-app) .tag.xiong { background: var(--xiong-bg, rgba(184, 50, 42, .1)); color: var(--xiong); }
+.ww:not(.is-app) .ltable .miss { color: var(--xiong); }
+.ww:not(.is-app) .text-link { border-bottom-color: color-mix(in srgb, var(--mo) 30%, transparent); }
+.ww:not(.is-app) .sh-part span, .ww:not(.is-app) .rd-note { background: color-mix(in srgb, var(--mo) 7%, transparent); }
+.ww:not(.is-app) .rd-short, .ww.dark:not(.is-app) .rd-short, .ww:not(.is-app) .ltable tr.hl td { background: color-mix(in srgb, var(--mo) 5%, transparent); }
+.ww:not(.is-app) .ww-band.price .ww-plan.hl::before, .ww:not(.is-app) .story-step i { color: var(--xuan); }
+.ww:not(.is-app) .sh-pillars small { color: var(--mo-3); }
+/* 网页版小标不再拉宽字距（模板味）；导语不用 balance（手机上右边空一截） */
+.ww:not(.is-app) .kicker, .ww:not(.is-app) .sh-sec .kicker, .ww:not(.is-app) .sh-eyebrow { letter-spacing: .08em; }
+.ww:not(.is-app) .sec-lead { text-wrap: pretty; }
+@supports (font: -apple-system-body) { .ww:not(.is-app) .sec-lead { text-wrap: wrap; } }
+/* 动爻原来是朱红，网页版改纸色（红只给凶），在深色卦板上一眼看得出 */
+.ww:not(.is-app) .gua i.mv::before, .ww:not(.is-app) .gua i.mv::after { background: var(--ya); }
+/* 手机上 /meihua 首屏标题「写成可以核对的断语。」一行放得下，不剩「语。」 */
+@media (max-width: 419px) { .ww .sh-hero h1 { font-size: 31px; } }
+/* 网页版各处中文小标的拉宽字距收到 .08em（品牌字标 sn-brand 不动） */
+.ww:not(.is-app) .sh-label, .ww:not(.is-app) .card-jian .xiang small, .ww:not(.is-app) .card-jian .tiny, .ww:not(.is-app) .step .no,
+.ww:not(.is-app) .pipe small, .ww:not(.is-app) .rd-label, .ww:not(.is-app) .grow-steps small, .ww:not(.is-app) .sh-pillars small { letter-spacing: .08em; }

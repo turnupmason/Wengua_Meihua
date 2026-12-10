@@ -25,7 +25,7 @@ body { background: var(--xuan); color: var(--mo); font: 15px/1.7 var(--sans); -w
 a { color: inherit; text-decoration: none; }
 .lost { background: radial-gradient(ellipse 70% 80% at 72% 45%, #2b352f 0%, #202724 55%, #1b221f 100%); color: var(--ya); }
 .lost-in { max-width: 760px; margin: 0 auto; padding: 96px 24px 104px; }
-.lost .code { margin: 0; font: 12px var(--sans); letter-spacing: .28em; color: var(--jin); }
+.lost .code { margin: 0; font: 13px var(--sans); letter-spacing: .06em; color: var(--jin); }
 .lost h1 { margin: 18px 0 0; font: 400 44px/1.3 var(--song); letter-spacing: .04em; text-wrap: balance; }
 .lost p.lead { margin: 18px 0 0; max-width: 32em; font-size: 16px; line-height: 1.9; color: var(--ya-2); }
 .go { display: grid; gap: 12px; margin: 40px 0 0; padding: 0; list-style: none; }
@@ -54,6 +54,7 @@ a { color: inherit; text-decoration: none; }
   .sn-brand small { margin-top: 3px; font: 600 9px var(--sans); letter-spacing: .24em; color: var(--jin); }
   html { background: #1b221f; }  /* Safari 状态栏与上下回弹处取这个色：与顶栏、页脚同色 */
   h1, h2, h3, .kicker { text-wrap: balance; }
+  p, li { text-wrap: pretty; } @supports (font: -apple-system-body) { p, li { text-wrap: wrap; } } /* 段尾不剩一个字；Safari 的 pretty 会整段重排、右边空一截，故只在 Chrome 等用 */
   .sn-links { display: none; }
   .sn .sn-go { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--jin); color: var(--lu); font: 600 14px var(--sans); letter-spacing: .04em; white-space: nowrap; }
   .sn .sn-go:hover { filter: brightness(1.06); }
@@ -89,7 +90,7 @@ a { color: inherit; text-decoration: none; }
   .sf-links div { display: flex; flex-direction: column; gap: 2px; }
   .sf-links b { margin-bottom: 6px; }
   .sf-links a { padding: 5px 0; } /* 能点的地方不小于 32px 高 */
-  .sf-links b { font: 600 12px var(--sans); letter-spacing: .18em; color: var(--jin); }
+  .sf-links b { font: 400 15px/1.6 var(--song); letter-spacing: .06em; color: var(--jin); }
   .sf-links a:hover { color: var(--ya); }
   .sf .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(198, 177, 139, .14); font-size: 12px; color: rgba(243, 238, 228, .45); }
   @media (min-width: 720px) {

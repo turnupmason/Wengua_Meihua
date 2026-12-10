@@ -54,7 +54,7 @@ body { background: var(--xuan); color: var(--mo); font: var(--t2)/1.85 var(--son
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-.kicker { margin: 0; font: 600 var(--t1) var(--sans); letter-spacing: .2em; color: var(--mo-3); }
+.kicker { margin: 0; font: 600 var(--t1) var(--sans); letter-spacing: .08em; color: var(--mo-3); }
 h2.sec { margin: 8px 0 0; font: 400 var(--t5)/1.4 var(--song); letter-spacing: .03em; }
 .lead { margin: 10px 0 0; max-width: 40em; color: var(--mo-2); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid var(--rule-2); font: 600 var(--t2) var(--sans); white-space: nowrap; color: var(--mo); }
@@ -64,6 +64,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible, .scenes:focus-visi
 [id] { scroll-margin-top: 64px; }
 .nw { display: inline-block; } /* 短语不拆行（主标题） */
 h1, h2, h3 { text-wrap: balance; } /* 标题不留一个字单独一行（第三轮 N-10） */
+p, li { text-wrap: pretty; } @supports (font: -apple-system-body) { p, li { text-wrap: wrap; } } /* 段尾不剩一个字；Safari 的 pretty 整段重排、右边空一截，只在 Chrome 等用 */
 
 /* 顶栏：吸顶；手机留「价格、问答」两个锚点和简繁切换 */
 .sn { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--xuan) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
@@ -286,7 +287,7 @@ section.sec.alt { background: var(--card); }
       <p class="lead">结婚、搬家、开业……选一件要办的事，好日子直接标在日历上。点开哪一天，都用白话写明为什么好、要留意什么，出自哪部古书。</p>
       <p class="hko"><span><b>历法核对过</b>：1901 至 2099 年每一天的农历、节气、干支，都与香港天文台的数据逐日比对过；7 万多天里只有 42 天不同，原因都已查清。</span></p>
       <div class="ctas">
-        <a class="btn zhu" href="/huangli/app/">打开网页版 →</a>
+        <a class="btn zhu" href="/huangli/app/">打开网页版</a>
         <a class="btn" href="#price">看价格</a>
       </div>
       <p class="free">每日宜忌免费，不用登录 · 打开过一次，网络不好也能看今天 · 手机、电脑都能用 · iPhone、安卓版筹备中</p>
@@ -389,12 +390,12 @@ section.sec.alt { background: var(--card); }
     <span class="tag">会员 · 新账号 3 天免费</span>
     <div class="tools-in">
       <div class="tools">
-        <a class="main" href="/huangli/app/#/tuisuan/qiming"><b>给孩子起名 ›</b>输入姓和生日，按五部起名书配出名字，同声母、笔画不吉的先剔掉；每个名字的笔画、读音、五行都说清楚。已想好的名字，也能看。</a>
-        <a href="/huangli/app/#/tuisuan/hehun"><b>八字合婚 ›</b>恋爱、订婚前，填两人的生日，看合不合、哪年哪月宜婚。</a>
-        <a href="/huangli/app/#/tuisuan/jiemeng"><b>解梦 ›</b>梦见什么，先查中国传统《周公解梦》的吉凶，再看当代西方《解梦大全》的说法。</a>
-        <a href="/huangli/app/#/tuisuan/zuoxiang"><b>房子朝向配日子 ›</b>按房子朝向，找本月最合的日子。</a>
-        <a href="/huangli/app/#/tuisuan/riqi"><b>古书论日、论年 ›</b>选一天，看五部古书对这天的原话（只照录；选日子是七部古书合看）；选一年，看《地母经》的年景诗。</a>
-        <a href="/huangli/app/#/tuisuan/zuoqi"><b>做七排期 ›</b>填过世的日子，排出头七到七七、百日、周年和三周年的日期；只排日期，不论吉凶。</a>
+        <a class="main" href="/huangli/app/#/tuisuan/qiming"><b>给孩子起名&nbsp;›</b>输入姓和生日，按五部起名书配出名字，同声母、笔画不吉的先剔掉；每个名字的笔画、读音、五行都说清楚。已想好的名字，也能看。</a>
+        <a href="/huangli/app/#/tuisuan/hehun"><b>八字合婚&nbsp;›</b>恋爱、订婚前，填两人的生日，看合不合、哪年哪月宜婚。</a>
+        <a href="/huangli/app/#/tuisuan/jiemeng"><b>解梦&nbsp;›</b>梦见什么，先查中国传统《周公解梦》的吉凶，再看当代西方《解梦大全》的说法。</a>
+        <a href="/huangli/app/#/tuisuan/zuoxiang"><b>房子朝向配日子&nbsp;›</b>按房子朝向，找本月最合的日子。</a>
+        <a href="/huangli/app/#/tuisuan/riqi"><b>古书论日、论年&nbsp;›</b>选一天，看五部古书对这天的原话（只照录；选日子是七部古书合看）；选一年，看《地母经》的年景诗。</a>
+        <a href="/huangli/app/#/tuisuan/zuoqi"><b>做七排期&nbsp;›</b>填过世的日子，排出头七到七七、百日、周年和三周年的日期；只排日期，不论吉凶。</a>
       </div>
       <figure>
         <img class="shot" data-fan src="/huangli/img/qiming.webp" width="390" height="440" loading="lazy" alt="「推算 · 起名」：林姓女孩（示例）配出的名字，附拼音、字义、三才五格与补五行">
@@ -507,7 +508,7 @@ section.sec.alt { background: var(--card); }
 <section class="sec alt closing">
   <div class="wrap">
     <h2 class="sec">下一件要办的事，先来这里看看日子</h2>
-    <div class="ctas"><a class="btn zhu" href="/huangli/app/">打开网页版 →</a></div>
+    <div class="ctas"><a class="btn zhu" href="/huangli/app/">打开网页版</a></div>
     <p class="fine">择日是传统民俗文化，结论供参考，不替代专业意见。</p>
   </div>
 </section>

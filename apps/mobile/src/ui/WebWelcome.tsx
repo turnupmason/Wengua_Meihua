@@ -194,7 +194,7 @@ function TodayAlmanac({ about = false, web = false, onStart }: { about?: boolean
           <li><b>历法逐日核对</b><span>1901 至 2099 年每一天的农历、节气、干支，都与香港天文台比对过</span></li>
         </ul>
         <div className="hl-cta">
-          <a className="btn gold" href="/huangli/app/">打开黄历 →</a>
+          <a className="btn gold" href="/huangli/app/">打开黄历</a>
           <span>每日宜忌免费；梅花易数会员可直接用黄历会员功能</span>
         </div>
       </div>
@@ -499,7 +499,7 @@ function ProofCases({ onMore }: { onMore: (e: React.MouseEvent) => void }) {
           </article>
         ))}
       </div>
-      <a className="text-link" href="/meihua#online" onClick={onMore}>看全部 {data.total} 例对照 →</a>
+      <a className="text-link" href="/meihua#online" onClick={onMore}>看全部 {data.total} 例对照 ›</a>
     </>
   );
 }
@@ -633,7 +633,8 @@ function iosBrowser() {
  */
 function AppBar() {
   const [show, setShow] = useState(() => {
-    if (!iosBrowser()) return false;
+    // 2026-12-10：App 还没上架时不显示（原来写「iPhone 版即将上架」，和黄历网页版主推不符）；有了 App Store 链接再出来
+    if (!iosBrowser() || !CLOUD.appStoreUrl) return false;
     try {
       return localStorage.getItem('wengua.appbar.closed') !== (CLOUD.appStoreUrl || 'soon');
     } catch {
@@ -654,7 +655,7 @@ function AppBar() {
       <BrandMark />
       <p>
         <b>问卦 App</b>
-        <small>{CLOUD.appStoreUrl ? '手机上用 App，起卦更顺手' : 'iPhone 版即将上架 App Store'}</small>
+        <small>手机上用 App，起卦更顺手</small>
       </p>
       {CLOUD.appStoreUrl && (
         <a className="appbar-go" href={CLOUD.appStoreUrl} target="_blank" rel="noopener noreferrer">
@@ -1233,7 +1234,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <InkHills />
             <div className="wrap sh-hero-in">
               <div className="sh-hero-copy">
-                <p className="sh-eyebrow">WENGUA LABS · 易学 × 人工智能</p>
+                <p className="sh-eyebrow">Wengua Labs · 易学 × 人工智能</p>
                 <h1>
                   <span>把千年易学，</span>
                   <br />
@@ -1307,7 +1308,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <li><b>继续训练</b><span>新卦例回到训练数据，断错的地方逐条修正</span></li>
                 </ol>
               </div>
-              <a className="text-link" href="/meihua#model" onClick={go('welcome', 'model')}>成稿过程与古籍卦例回测 →</a>
+              <a className="text-link" href="/meihua#model" onClick={go('welcome', 'model')}>成稿过程与古籍卦例回测 ›</a>
             </div>
           </section>
 
@@ -1410,7 +1411,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <>
                   <h2>梅花易数即将上线。</h2>
                   <p>断语还在逐篇修订，写好即开放。择日可以先用问卦•黄历。</p>
-                  {!onClose && <a className="btn gold" href="/huangli/app/">打开黄历 →</a>}
+                  {!onClose && <a className="btn gold" href="/huangli/app/">打开黄历</a>}
                 </>
               )}
             </div>

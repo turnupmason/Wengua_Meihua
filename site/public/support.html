@@ -28,15 +28,15 @@
     --song: 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif; --sans: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--xuan); color: var(--mo); font: 16px/1.85 var(--sans); }
-  a { color: var(--zhu); text-underline-offset: 3px; }
+  a { color: var(--mo); text-decoration-color: var(--jin); text-underline-offset: 3px; }
   .head { background: radial-gradient(ellipse 70% 80% at 72% 45%, #2b352f 0%, #202724 55%, #1b221f 100%); color: var(--ya); }
   .head div { max-width: 820px; margin: 0 auto; padding: 64px 24px 56px; }
-  .head p { margin: 0; font-size: 14px; letter-spacing: .28em; color: var(--jin); }
+  .head p { margin: 0; font-size: 14px; letter-spacing: .06em; color: var(--jin); }
   .head h1 { margin: 14px 0 0; font: 400 44px/1.3 var(--song); letter-spacing: .05em; }
   .head .sub { margin-top: 12px; font-size: 15px; letter-spacing: .02em; color: var(--ya-2); }
   main { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
   main h1 { font: 400 30px/1.35 var(--song); margin: 0 0 6px; letter-spacing: .04em; }
-  main h2 { font: 400 22px/1.4 var(--song); margin: 40px 0 10px; padding-left: 12px; border-left: 3px solid var(--zhu); letter-spacing: .04em; }
+  main h2 { font: 400 22px/1.4 var(--song); margin: 40px 0 10px; padding-left: 12px; border-left: 3px solid var(--jin); letter-spacing: .04em; }
   main h3 { font: 600 17px/1.5 var(--sans); margin: 24px 0 6px; }
   p, li { margin: 8px 0; color: var(--mo-2); }
   .date { color: var(--mo-3); font-size: 15px; }
@@ -61,6 +61,7 @@
   .sn-brand small { margin-top: 3px; font: 600 9px var(--sans); letter-spacing: .24em; color: var(--jin); }
   html { background: #1b221f; }  /* Safari 状态栏与上下回弹处取这个色：与顶栏、页脚同色 */
   h1, h2, h3, .kicker { text-wrap: balance; }
+  p, li { text-wrap: pretty; } @supports (font: -apple-system-body) { p, li { text-wrap: wrap; } } /* 段尾不剩一个字；Safari 的 pretty 会整段重排、右边空一截，故只在 Chrome 等用 */
   .sn-links { display: none; }
   .sn .sn-go { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--jin); color: var(--lu); font: 600 14px var(--sans); letter-spacing: .04em; white-space: nowrap; }
   .sn .sn-go:hover { filter: brightness(1.06); }
@@ -96,7 +97,7 @@
   .sf-links div { display: flex; flex-direction: column; gap: 2px; }
   .sf-links b { margin-bottom: 6px; }
   .sf-links a { padding: 5px 0; } /* 能点的地方不小于 32px 高 */
-  .sf-links b { font: 600 12px var(--sans); letter-spacing: .18em; color: var(--jin); }
+  .sf-links b { font: 400 15px/1.6 var(--song); letter-spacing: .06em; color: var(--jin); }
   .sf-links a:hover { color: var(--ya); }
   .sf .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(198, 177, 139, .14); font-size: 12px; color: rgba(243, 238, 228, .45); }
   @media (min-width: 720px) {
@@ -113,7 +114,7 @@
 </head>
 <body>
 <header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">问卦•黄历</a><a href="/meihua">问卦 · 梅花易数</a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">问卦•黄历</a><a href="/meihua">问卦 · 梅花易数</a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support" aria-current="page">帮助</a></nav></details></div></header>
-<section class="head"><div><p>帮助 · SUPPORT</p><h1>帮助</h1><p class="sub">问卦•黄历与问卦 · 梅花易数：购买与订阅、账号与记录。没找到答案，请来信。</p></div></section>
+<section class="head"><div><p>帮助 · Support</p><h1>帮助</h1><p class="sub">问卦•黄历与问卦 · 梅花易数：购买与订阅、账号与记录。没找到答案，请来信。</p></div></section>
 
 <main class="page">
   <div class="contact">
