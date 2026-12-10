@@ -675,7 +675,7 @@ function HuangliBlock() {
       <div className="hm-hl-head">
         <img src="/huangli/img/apple-touch-icon.png" width={56} height={56} alt="" />
         <div>
-          <h2 id="hm-hl-name">问卦•黄历</h2>
+          <h2 id="hm-hl-name">问卦<span className="nm-dot">•</span>黄历</h2>
           <p className="hm-state">已上线 · 手机、电脑都能用，不用登录</p>
         </div>
       </div>
@@ -1041,7 +1041,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         <nav className="sf-links" aria-label="页脚">
           {!onClose && (
             <div>
-              <b>问卦•黄历</b>
+              <b>问卦<span className="nm-dot">•</span>黄历</b>
               <a href="/huangli">产品介绍</a>
               <a href="/huangli/app/">打开黄历</a>
             </div>

@@ -132,7 +132,8 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
   .sn-brand small { margin-top: 3px; font: 600 9px var(--sans); letter-spacing: .24em; color: var(--jin); }
   html { background: #1b221f; }  /* Safari 状态栏与上下回弹处取这个色：与顶栏、页脚同色 */
   h1, h2, h3, .kicker { text-wrap: balance; }
-  p, li { text-wrap: pretty; } @supports (font: -apple-system-body) { p, li { text-wrap: wrap; } } /* 段尾不剩一个字；Safari 的 pretty 会整段重排、右边空一截，故只在 Chrome 等用 */
+  p, li, dd, summary { text-wrap: pretty; } @supports (font: -apple-system-body) { p, li, dd, summary { text-wrap: wrap; } } /* Chrome 的 pretty 防段尾剩一个字；Safari 的 pretty 整段重排、右边空一截，不用 */
+  .nm-dot { margin-inline: -.27em; } /* 「问卦•黄历」的「•」宋体里是全角宽，标题里两边收紧；字仍是 U+2022 */
   .sn-links { display: none; }
   .sn .sn-go { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--jin); color: var(--lu); font: 600 14px var(--sans); letter-spacing: .04em; white-space: nowrap; }
   .sn .sn-go:hover { filter: brightness(1.06); }
@@ -211,7 +212,7 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
       <article class="prod">
         <img src="/huangli/img/apple-touch-icon.png" width="88" height="88" alt="">
         <div>
-          <h3>问卦•黄历<span class="state">已上线 · Available now</span></h3>
+          <h3>问卦<span class="nm-dot">•</span>黄历<span class="state">已上线 · Available now</span></h3>
           <p class="en-name" lang="en">Wengua Almanac — 网页版，手机、电脑都能用；iPhone、安卓版筹备中</p>
         </div>
         <div class="body">
@@ -269,6 +270,6 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
 </section>
 </main>
 
-<footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>易学 · 术数。两款产品：问卦•黄历，与问卦 · 梅花易数；大六壬、奇门、紫微等门类陆续推出。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦•黄历</b><a href="/huangli">产品介绍</a><a href="/huangli/app/">打开黄历</a></div><div><b>问卦 · 梅花易数</b><a href="/meihua#method">我们的方法</a><a href="/meihua#reading">一次问卦</a><a href="/meihua#price">价格</a><a href="/meihua#faq">常见问题</a></div><div><b>公司</b><a href="/about">关于我们</a><a href="/company">公司介绍 Company</a><a href="/privacy">隐私政策 Privacy</a><a href="/terms">使用条款 Terms</a><a href="/support">帮助 Support</a></div></nav></div><p class="sf-legal">© 2026 Wengua Labs LLC · 依传统易学所作的解读，供参考，不是对未来的保证。</p></footer>
+<footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>易学 · 术数。两款产品：问卦•黄历，与问卦 · 梅花易数；大六壬、奇门、紫微等门类陆续推出。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦<span class="nm-dot">•</span>黄历</b><a href="/huangli">产品介绍</a><a href="/huangli/app/">打开黄历</a></div><div><b>问卦 · 梅花易数</b><a href="/meihua#method">我们的方法</a><a href="/meihua#reading">一次问卦</a><a href="/meihua#price">价格</a><a href="/meihua#faq">常见问题</a></div><div><b>公司</b><a href="/about">关于我们</a><a href="/company">公司介绍 Company</a><a href="/privacy">隐私政策 Privacy</a><a href="/terms">使用条款 Terms</a><a href="/support">帮助 Support</a></div></nav></div><p class="sf-legal">© 2026 Wengua Labs LLC · 依传统易学所作的解读，供参考，不是对未来的保证。</p></footer>
 </body>
 </html>

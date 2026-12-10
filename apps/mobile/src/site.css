@@ -322,11 +322,11 @@
   .ww .hm-lead { font-size: 17px; }
   .ww .hm-hl { padding: 28px 28px 26px; }
   .ww .hm-ctas .btn { flex: none; }
-  .ww .hm-acct-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
 }
 @media (min-width: 1024px) {
   .ww .hm-hero { padding-top: 88px; }
   .ww .hm-in { grid-template-columns: minmax(0, 1fr) 380px; gap: 72px; align-items: center; }
+  .ww .hm-acct-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; } /* 平板竖屏标题栏太窄，「账号」会拆开，1024 起才两栏 */
   .ww .hm-hero h1 { font-size: clamp(44px, 4vw, 58px); }
   .ww .hm-shot { width: 380px; aspect-ratio: 390 / 640; transform: rotate(1.2deg); transition: transform .3s ease; }
   .ww .hm-shot:hover { transform: rotate(0) translateY(-4px); }
@@ -376,9 +376,11 @@
 .ww.dark .hm-sheet-tier { color: #10201a; }
 .ww .hm-case + .hm-acct { padding-top: 8px; }
 
-/* Safari（WebKit）的 text-wrap: pretty 会整段重排，中文段落右边空一截；网页版在 WebKit 上改回普通换行，Chrome 仍用 pretty（只调最后几行）。App 内（.is-app）不动。 */
-@supports (font: -apple-system-body) {
-  .ww:not(.is-app) p, .ww:not(.is-app) li, .ww:not(.is-app) dd, .ww:not(.is-app) td, .ww:not(.is-app) span { text-wrap: wrap; }
+/* 网页版正文：Safari（WebKit）不用 text-wrap: pretty——它整段重排，中文段落右边空一截（黄历 App 同样去掉了）；
+   Chrome（含安卓）的 pretty 只调最后几行、不留空，留着防段尾剩一个字。App 内（.is-app）不动。 */
+.ww:not(.is-app) p, .ww:not(.is-app) li, .ww:not(.is-app) dd, .ww:not(.is-app) td, .ww:not(.is-app) span, .ww:not(.is-app) .sec-lead { text-wrap: wrap; }
+@supports not (font: -apple-system-body) {
+  .ww.ww:not(.is-app) p, .ww.ww:not(.is-app) li, .ww.ww:not(.is-app) dd, .ww.ww:not(.is-app) td, .ww.ww:not(.is-app) span, .ww.ww:not(.is-app) .sec-lead { text-wrap: pretty; }
 }
 
 /* 网页版配色规矩（2026-12-10）：红只给忌、凶；原来当点缀用的朱红（--zhu）在网页版一律改墨色，红的浅底改墨的浅底。
@@ -393,8 +395,6 @@
 .ww:not(.is-app) .sh-pillars small { color: var(--mo-3); }
 /* 网页版小标不再拉宽字距（模板味）；导语不用 balance（手机上右边空一截） */
 .ww:not(.is-app) .kicker, .ww:not(.is-app) .sh-sec .kicker, .ww:not(.is-app) .sh-eyebrow { letter-spacing: .08em; }
-.ww:not(.is-app) .sec-lead { text-wrap: pretty; }
-@supports (font: -apple-system-body) { .ww:not(.is-app) .sec-lead { text-wrap: wrap; } }
 /* 动爻原来是朱红，网页版改纸色（红只给凶），在深色卦板上一眼看得出 */
 .ww:not(.is-app) .gua i.mv::before, .ww:not(.is-app) .gua i.mv::after { background: var(--ya); }
 /* 手机上 /meihua 首屏标题「写成可以核对的断语。」一行放得下，不剩「语。」 */
@@ -402,3 +402,16 @@
 /* 网页版各处中文小标的拉宽字距收到 .08em（品牌字标 sn-brand 不动） */
 .ww:not(.is-app) .sh-label, .ww:not(.is-app) .card-jian .xiang small, .ww:not(.is-app) .card-jian .tiny, .ww:not(.is-app) .step .no,
 .ww:not(.is-app) .pipe small, .ww:not(.is-app) .rd-label, .ww:not(.is-app) .grow-steps small, .ww:not(.is-app) .sh-pillars small { letter-spacing: .08em; }
+/* 「问卦•黄历」的「•」在宋体里是全角宽（字面 1000、墨只占中间 140），标题里两边各收 .3em；字仍是 U+2022 */
+.ww .nm-dot { margin-inline: -.27em; }
+/* 关于我们数字条：平板竖屏原来一列四行太长，600 起两列 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .ww:not(.is-app) .strip { grid-template-columns: 1fr 1fr; }
+  .ww:not(.is-app) .strip div + div { border-top: 0; border-left: 0; }
+  .ww:not(.is-app) .strip div:nth-child(even) { border-left: 1px solid var(--gold-rule); }
+  .ww:not(.is-app) .strip div:nth-child(n+3) { border-top: 1px solid var(--gold-rule); }
+}
+/* 「越断越准」三步：平板竖屏一栏太窄（一行四五字），1024 以下标题在上、三步并排 */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .ww .sh-loop { grid-template-columns: 1fr; gap: 14px; }
+}
