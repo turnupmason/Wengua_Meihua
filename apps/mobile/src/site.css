@@ -281,13 +281,13 @@
 .ww .hm-hero { padding: 36px 0 0; }
 .ww .hm-in { position: relative; display: grid; gap: 32px; }
 .ww .hm-hero h1 { margin: 0; font: 400 34px/1.35 var(--song); letter-spacing: .04em; color: var(--ya); text-wrap: balance; }
-.ww .hm-lead { margin: 14px 0 0; max-width: 30em; font-size: 16px; line-height: 1.85; color: var(--ya-2); text-wrap: pretty; }
+.ww .hm-lead { margin: 14px 0 0; max-width: 30em; font-size: 16px; line-height: 1.85; color: var(--ya-2); }
 .ww .hm-hl { margin-top: 28px; padding: 22px 20px 20px; border: 1px solid var(--gold-rule); border-radius: 16px; background: rgba(243, 238, 228, .045); }
 .ww .hm-hl-head { display: flex; align-items: center; gap: 14px; }
 .ww .hm-hl-head img { flex: none; width: 52px; height: 52px; border-radius: 12px; }
 .ww .hm-hl h2 { margin: 0; font: 400 28px/1.2 var(--song); letter-spacing: .06em; color: var(--ya); }
 .ww .hm-state { margin: 4px 0 0; font-size: 13.5px; color: var(--jin); }
-.ww .hm-hl-desc { margin: 16px 0 0; font-size: 15.5px; line-height: 1.85; color: var(--ya-2); text-wrap: pretty; }
+.ww .hm-hl-desc { margin: 16px 0 0; font-size: 15.5px; line-height: 1.85; color: var(--ya-2); }
 .ww .hm-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.6; color: rgba(243, 238, 228, .72); }
 .ww .hm-facts li { position: relative; padding-left: 14px; }
 .ww .hm-facts li::before { content: ''; position: absolute; left: 0; top: .66em; width: 5px; height: 5px; border-radius: 1px; background: var(--jin); opacity: .8; }
@@ -324,11 +324,11 @@
   .ww .hm-ctas .btn { flex: none; }
 }
 @media (min-width: 1024px) {
-  .ww .hm-hero { padding-top: 88px; }
+  .ww .hm-hero { --hero-pt: clamp(40px, calc(100svh - 720px), 88px); padding-top: var(--hero-pt); } /* 矮屏（笔记本浏览器约 700 高）首屏上留白收紧 */
   .ww .hm-in { grid-template-columns: minmax(0, 1fr) 380px; gap: 72px; align-items: center; }
   .ww .hm-acct-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; } /* 平板竖屏标题栏太窄，「账号」会拆开，1024 起才两栏 */
   .ww .hm-hero h1 { font-size: clamp(44px, 4vw, 58px); }
-  .ww .hm-shot { width: 380px; aspect-ratio: 390 / 640; transform: rotate(1.2deg); transition: transform .3s ease; }
+  .ww .hm-shot { align-self: start; width: 380px; aspect-ratio: auto; height: clamp(440px, calc(100svh - 68px - var(--hero-pt) - 40px), 623px); transform: rotate(1.2deg); transition: transform .3s ease; } /* 整张卡留在首屏里：矮屏只露到好时辰、宜忌开头，底边渐隐 */
   .ww .hm-shot:hover { transform: rotate(0) translateY(-4px); }
   .ww .hm-next { display: flex; align-items: center; gap: 24px; padding-top: 48px; padding-bottom: 72px; }
   .ww .hm-mh { flex: 1; max-width: 760px; }
@@ -347,7 +347,7 @@
 .ww .hm-case { padding: 64px 0; }
 .ww .hm-case-in { display: grid; gap: 32px; }
 .ww .hm-case h2.sec { margin: 0; }
-.ww .hm-case-copy p { margin: 14px 0 0; max-width: 30em; font-size: 15.5px; line-height: 1.9; color: var(--mo-2); text-wrap: pretty; }
+.ww .hm-case-copy p { margin: 14px 0 0; max-width: 30em; font-size: 15.5px; line-height: 1.9; color: var(--mo-2); }
 .ww .hm-case-copy .hm-more { margin-top: 12px; color: var(--mo); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 5px; }
 .ww .hm-sheet { margin: 0; padding: 22px 20px 20px; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); box-shadow: 0 24px 48px -32px rgba(23, 37, 42, .35); }
 .ww .hm-sheet-head { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
@@ -357,7 +357,7 @@
 .ww .hm-sheet-tier { grid-column: 2; grid-row: 1 / 4; align-self: center; padding: 6px 12px; border-radius: 10px; background: var(--ji); color: #fff; font: 600 17px var(--song); letter-spacing: .1em; }
 .ww .hm-sheet-books { margin: 0; padding: 0; list-style: none; }
 .ww .hm-sheet-books li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; padding: 12px 0; border-bottom: 1px dashed var(--rule); }
-.ww .hm-sheet-books b { font: 400 16px/1.5 var(--song); color: var(--mo); }
+.ww .hm-sheet-books b { font: 400 16px/1.5 var(--song); color: var(--mo); text-indent: -.5em; } /* 书名开头的「《」左半是空白，往左收半字，与下一行对齐 */
 .ww .hm-yi { grid-column: 2; grid-row: 1; font: 600 14px var(--song); color: var(--ji); }
 .ww .hm-why { grid-column: 1 / 3; font-size: 14px; line-height: 1.6; color: var(--mo-2); }
 .ww .hm-sheet-note { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--tong); border-radius: 4px; background: rgba(173, 147, 107, .1); font-size: 14px; line-height: 1.75; color: var(--mo-2); }
@@ -376,11 +376,23 @@
 .ww.dark .hm-sheet-tier { color: #10201a; }
 .ww .hm-case + .hm-acct { padding-top: 8px; }
 
-/* 网页版正文：Safari（WebKit）不用 text-wrap: pretty——它整段重排，中文段落右边空一截（黄历 App 同样去掉了）；
-   Chrome（含安卓）的 pretty 只调最后几行、不留空，留着防段尾剩一个字。App 内（.is-app）不动。 */
-.ww:not(.is-app) p, .ww:not(.is-app) li, .ww:not(.is-app) dd, .ww:not(.is-app) td, .ww:not(.is-app) span, .ww:not(.is-app) .sec-lead { text-wrap: wrap; }
+/* 网页版换行（App 内 .is-app 不动）：
+   正文——按字断，Safari（WebKit）普通换行（它的 pretty 整段重排、右边空一截），其余浏览器用 pretty 防段尾剩一个字；
+   短标签（价目、表格、数字说明等）——按词组断、各行匀开，保持原设计；
+   句末「。，、」可悬在行外（只 Safari 支持），免得前一个字被带到下一行、右边空一截。
+   选择器叠 .ww 只为压过 web-welcome.css 里更具体的旧规则（text-wrap 会继承）。
+   只改 text-wrap-style，不用 text-wrap 简写——简写会把 white-space: nowrap 一并改回可换行。 */
+.ww:not(.is-app) { hanging-punctuation: allow-end; text-wrap-style: auto; } /* styles.css 给 body 的 pretty 会继承下来 */
+@supports not (font: -apple-system-body) { .ww.ww:not(.is-app) { text-wrap-style: pretty; } }
+.ww.ww.ww:not(.is-app) :is(p, li, dd, td, span, b, .sec-lead) { word-break: normal; text-wrap-style: auto; }
 @supports not (font: -apple-system-body) {
-  .ww.ww:not(.is-app) p, .ww.ww:not(.is-app) li, .ww.ww:not(.is-app) dd, .ww.ww:not(.is-app) td, .ww.ww:not(.is-app) span, .ww.ww:not(.is-app) .sec-lead { text-wrap: pretty; }
+  .ww.ww.ww.ww:not(.is-app) :is(p, li, dd, td, span, b, .sec-lead) { text-wrap-style: pretty; }
+}
+.ww.ww.ww.ww.ww:not(.is-app) :is(.ww-plan li, .why-stats span, .grow-steps span, .strip span, .card-jian .rows div, .ltable td, .faq summary, .rd-date span, .proof-nums span) {
+  word-break: keep-all; overflow-wrap: break-word; text-wrap-style: balance;
+}
+@media (min-width: 761px) {
+  .ww.ww.ww.ww.ww:not(.is-app) :is(.vs th, .vs td) { word-break: keep-all; overflow-wrap: break-word; text-wrap-style: balance; }
 }
 
 /* 网页版配色规矩（2026-12-10）：红只给忌、凶；原来当点缀用的朱红（--zhu）在网页版一律改墨色，红的浅底改墨的浅底。
@@ -402,8 +414,15 @@
 /* 网页版各处中文小标的拉宽字距收到 .08em（品牌字标 sn-brand 不动） */
 .ww:not(.is-app) .sh-label, .ww:not(.is-app) .card-jian .xiang small, .ww:not(.is-app) .card-jian .tiny, .ww:not(.is-app) .step .no,
 .ww:not(.is-app) .pipe small, .ww:not(.is-app) .rd-label, .ww:not(.is-app) .grow-steps small, .ww:not(.is-app) .sh-pillars small { letter-spacing: .08em; }
-/* 「问卦•黄历」的「•」在宋体里是全角宽（字面 1000、墨只占中间 140），标题里两边各收 .3em；字仍是 U+2022 */
-.ww .nm-dot { margin-inline: -.27em; }
+/* 「问卦•黄历」的「•」（U+2022）在宋体里是全角宽：字面 1000、墨只占中间 140，两边空得像两个空格。
+   网页版在宋体前垫一个只含这一个字的小字体（由同一宋体抽出、字宽改 460、居中，见 site/make-dot-font.py），
+   所有宋体里的「•」自动收紧，文案不必加标记。App 内（.is-app）不动。 */
+@font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
+@font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
+.ww:not(.is-app) {
+  --song: 'WenguaDotHeading', 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif;
+  --song-body: 'WenguaDotBody', 'WenguaSerif', 'Noto Serif SC', 'Songti SC', serif;
+}
 /* 关于我们数字条：平板竖屏原来一列四行太长，600 起两列 */
 @media (min-width: 600px) and (max-width: 1023px) {
   .ww:not(.is-app) .strip { grid-template-columns: 1fr 1fr; }
@@ -414,4 +433,28 @@
 /* 「越断越准」三步：平板竖屏一栏太窄（一行四五字），1024 以下标题在上、三步并排 */
 @media (min-width: 720px) and (max-width: 1023px) {
   .ww .sh-loop { grid-template-columns: 1fr; gap: 14px; }
+}
+/* 卦例对照表第一栏：别的栏按词组断、把表撑宽后，这一栏被挤到两个字宽，「观梅占」「泽火革 · 初爻动」断成几行；卦名与卦象各占一行不断 */
+.ww .ltable td:first-child b, .ww .ltable td:first-child small { white-space: nowrap; }
+/* 横屏 iPhone 的刘海、灵动岛：内容容器左右让出安全区（竖屏、iPad、电脑上 env() 为 0，不变）。
+   用透明边框而不是改 padding，免得压掉各断点自己的留白；底色带子仍铺满整宽。 */
+.ww:not(.is-app) :is(.wrap, .sn-in, .sn-drop, .strip) { border-left: env(safe-area-inset-left) solid transparent; border-right: env(safe-area-inset-right) solid transparent; }
+/* 导航与正文同一条左边线：导航原来 1240 宽、留白 16／32，正文 1200 宽、留白 16／24，平板差 8px、电脑差 12px。各页一致，换页时标志不跳。 */
+.ww:not(.is-app) .sn-in { max-width: 1200px; }
+@media (min-width: 720px) {
+  .ww:not(.is-app) .sn-in { padding: 0 24px; }
+  .ww:not(.is-app) .sn-drop { padding-left: 24px; padding-right: 24px; }
+}
+/* 产品名「问卦•梅花易数」整块不断行（正文、页脚、菜单里都套 .nw） */
+.ww .nw { white-space: nowrap; }
+
+.ww .k-en { margin-left: .6em; letter-spacing: 0; } /* 中英并列：英文跟在中文后，空开，不用「·」串 */
+@media (max-width: 359px) { /* 320 宽（老款 iPhone SE）：顶栏「即将上线」与菜单按钮挤出屏幕，收紧间距 */
+  .ww .sn-in { gap: 6px; }
+  .ww .sn-brand { gap: 7px; }
+  .ww .sn-act { gap: 2px; }
+  .ww .sn-icon { width: 36px; }
+  .ww .proof-nums { grid-template-columns: 1fr; } /* 三栏太窄，说明会顶出屏幕或拆碎：改三行，数字在左 */
+  .ww .proof-nums div { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px; }
+  .ww .proof-nums b { min-width: 1.4em; font-size: 30px; }
 }

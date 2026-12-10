@@ -29,17 +29,19 @@
    字号只用六档（--t1…--t6，大的两档随宽度放大）；能点的地方都不小于 44px。简繁切换见页尾脚本。 */
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'WenguaSerif'; src: url('/fonts/wengua-serif-body.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; } /* 宋体里「•」是全角宽；只含这一个字、字宽 460 的小字体垫在前面（site/make-dot-font.py） */
+@font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 :root {
   --xuan: #f4ecd6; --card: #fbf6e8; --mo: #1f1c17; --mo-2: #4a453c; --mo-3: #6e675b; --rule: rgba(31, 28, 23, .1); --rule-2: rgba(31, 28, 23, .18);
   --ji: #276a3f; --xiong: #b8261a; --jin: #7a5a22; --zhu-2: #1f1c17; --on-zhu: #f4ecd6; --hong: #1f1c17; --hong-bg: rgba(31, 28, 23, .06);
-  --song: 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', serif;
-  --song-body: 'WenguaSerif', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', serif;
+  --song: 'WenguaDotHeading', 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', serif;
+  --song-body: 'WenguaDotBody', 'WenguaSerif', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', serif;
   --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
   --t1: 15px; --t2: 16px; --t3: 18px; --t4: 22px; --t5: 28px; --t6: 32px;
 }
 /* 繁体：自带的两款衬线字体只有简体字形，换成繁体字体（第三轮 K-05） */
 :root:lang(zh-Hant) {
-  --song: 'Noto Serif TC', 'Songti TC', 'Source Han Serif TC', 'PMingLiU', serif;
+  --song: 'WenguaDotHeading', 'Noto Serif TC', 'Songti TC', 'Source Han Serif TC', 'PMingLiU', serif;
   --song-body: 'Noto Serif TC', 'Songti TC', 'Source Han Serif TC', 'PMingLiU', serif;
   --sans: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'PingFang HK', 'Noto Sans TC', 'Segoe UI', 'Microsoft JhengHei', sans-serif;
 }
@@ -64,7 +66,8 @@ a:focus-visible, summary:focus-visible, button:focus-visible, .scenes:focus-visi
 [id] { scroll-margin-top: 64px; }
 .nw { display: inline-block; } /* 短语不拆行（主标题） */
 h1, h2, h3 { text-wrap: balance; } /* 标题不留一个字单独一行（第三轮 N-10） */
-p, li { text-wrap: pretty; } @supports (font: -apple-system-body) { p, li { text-wrap: wrap; } } /* 段尾不剩一个字；Safari 的 pretty 整段重排、右边空一截，只在 Chrome 等用 */
+body { hanging-punctuation: allow-end; } /* 句末「。，、」可悬在行外（只 Safari），免得前一字被带到下一行 */
+p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-body) { p, li, dd, summary { text-wrap-style: auto; } } /* 段尾不剩一个字；Safari 的 pretty 整段重排、右边空一截，只在 Chrome 等用 */
 
 /* 顶栏：吸顶；手机留「价格、问答」两个锚点和简繁切换 */
 .sn { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--xuan) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
@@ -98,7 +101,7 @@ section.sec { padding: 36px 0; border-top: 1px solid var(--rule); }
 section.sec.alt { background: var(--card); }
 
 /* 三个场景：手机、平板左右滑；桌面三栏。截图贴满卡片宽，不再缩成小图（第三轮 N-02） */
-.scenes { display: flex; gap: 12px; margin: 20px -16px 0; padding: 0 16px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; overscroll-behavior-x: contain; }
+.scenes { display: flex; align-items: flex-start; gap: 12px; margin: 20px -16px 0; padding: 0 16px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; overscroll-behavior-x: contain; }
 .scene { flex: 0 0 min(280px, calc(100vw - 104px)); scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--rule-2); border-radius: 16px; background: var(--xuan); }
 .scene-tx { padding: 18px 16px 14px; }
 .scene h3 { margin: 0; font: 400 var(--t4)/1.4 var(--song); }
@@ -107,7 +110,7 @@ section.sec.alt { background: var(--card); }
 .io div { display: grid; grid-template-columns: 3.6em 1fr; gap: 6px; }
 .io div + div { margin-top: 4px; }
 .io b { color: var(--hong); font-weight: 600; }
-.scene .shot { margin-top: auto; width: 100%; border-top: 1px solid var(--rule-2); -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); } /* 截图底边渐隐，不露半行字（第四轮 N-45） */
+.scene .shot { width: 100%; border-top: 1px solid var(--rule-2); -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); } /* 截图底边渐隐，不露半行字（第四轮 N-45） */
 .tag { display: inline-flex; align-self: flex-start; margin-top: 10px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--rule-2); font: var(--t1)/1.7 var(--sans); color: var(--mo-2); }
 .tag.free { border-color: var(--mo); color: var(--mo); font-weight: 600; } /* 绿只给宜、吉；免费用墨色 */
 .swipe { margin: 6px 0 0; font: var(--t1) var(--sans); color: var(--mo-3); }
@@ -176,7 +179,7 @@ section.sec.alt { background: var(--card); }
 .plan li small { display: block; font: var(--t1)/1.6 var(--sans); color: var(--mo-3); }
 .plan .btn { margin-top: 14px; }
 .note { margin: 14px 0 0; font: var(--t1)/1.8 var(--sans); color: var(--mo-2); }
-.fx-d summary { cursor: pointer; padding: 10px 0; } .fx-d summary span { margin-left: 6px; color: var(--hong); } .fx-d[open] summary span { display: none; } .fx-d p { margin: 4px 0 0; } /* 约合各地货币折起（第五轮 N-05、N-12） */
+.fx-d summary { position: relative; cursor: pointer; padding: 10px 28px 10px 0; list-style: none; } .fx-d summary::-webkit-details-marker { display: none; } .fx-d summary::after { content: '+'; position: absolute; right: 2px; top: 10px; font: var(--t4)/1 var(--sans); color: var(--hong); } .fx-d[open] summary::after { content: '−'; } .fx-d summary span { margin-left: 6px; color: var(--hong); } .fx-d[open] summary span { display: none; } .fx-d p { margin: 4px 0 0; } /* 约合各地货币折起（第五轮 N-05、N-12） */
 
 /* 给择日师 */
 .pro { display: grid; gap: 20px; margin-top: 18px; align-items: center; }
@@ -253,7 +256,7 @@ section.sec.alt { background: var(--card); }
   .hero { padding: 72px 0 64px; }
   .hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: 72px; }
   .hero h1 { line-height: 1.3; }
-  .scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 22px 0 0; padding: 0; overflow: visible; }
+  .scenes { display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 18px; margin: 22px 0 0; padding: 0; overflow: visible; }
   .swipe { display: none; }
   .tools-in { grid-template-columns: minmax(0, 1fr) 340px; }
 }
@@ -272,7 +275,7 @@ section.sec.alt { background: var(--card); }
       <a href="#price">价格</a>
       <a class="d" href="#pro">给择日师</a>
       <a class="q" href="#faq">问答</a>
-      <a class="d" href="/meihua">问卦 · 梅花易数</a>
+      <a class="d" href="/meihua"><span class="nw">问卦•梅花易数</span></a>
     </nav>
     <button class="sn-zt" type="button" id="zt" hidden></button>
     <a class="sn-go" href="/huangli/app/">打开</a>
@@ -290,7 +293,7 @@ section.sec.alt { background: var(--card); }
         <a class="btn zhu" href="/huangli/app/">打开网页版</a>
         <a class="btn" href="#price">看价格</a>
       </div>
-      <p class="free">每日宜忌免费，不用登录 · 打开过一次，网络不好也能看今天 · 手机、电脑都能用 · iPhone、安卓版筹备中</p>
+      <p class="free">每日宜忌免费，不用登录；打开过一次，网络不好也能看今天。<br>手机、电脑都能用，iPhone、安卓版正在筹备。</p>
     </div>
     <figure class="hero-fig">
       <img class="phone" data-fan src="/huangli/img/today.webp" width="390" height="705" alt="「今日」页面示例：2026 年 12 月 24 日，黄道日，成日，总的来说吉利；宜理发剃头、祭祀拜神、宴客开席等，忌开业开张、破土动工、安床等">
@@ -324,7 +327,7 @@ section.sec.alt { background: var(--card); }
             <div><b>你填</b><span>新郎、新娘的生肖（只知道一方也行）；「我家」填过生日的自动带出，还能按出生年再细看</span></div>
             <div><b>你看到</b><span>本月最好的一天和理由；冲到谁、哪个月不宜嫁娶，一条条写明</span></div>
           </div>
-          <span class="tag">会员 · 新账号 3 天免费</span>
+          <span class="tag">会员，新账号前 3 天免费</span>
         </div>
         <img class="shot" data-fan src="/huangli/img/hunjia.webp" width="390" height="252" loading="lazy" alt="「选日子」婚嫁（示例：新娘属蛇、新郎属龙）：2027 年 10 月最好的一天是 17 日（上吉），写明几部古书说可以">
       </article>
@@ -336,7 +339,7 @@ section.sec.alt { background: var(--card); }
             <div><b>你填</b><span>家人的生日、新房大门的朝向（还没定的，可选「不知道朝向／住宿舍、合租／不看房子」）</span></div>
             <div><b>你看到</b><span>和主事的那位正冲的日子不选，冲到另一位降一等（天干相克、地支又相冲的，最多算凶）；同样是好日子，和你家更合的排前面，并推荐当天的时辰</span></div>
           </div>
-          <span class="tag">会员 · 新账号 3 天免费</span>
+          <span class="tag">会员，新账号前 3 天免费</span>
         </div>
         <img class="shot" data-fan src="/huangli/img/pick.webp" width="390" height="277" loading="lazy" alt="「选日子」搬家入宅：2027 年 1 月最好的一天是 14 日（上吉），写明为什么好，其余几天为什么不如它">
       </article>
@@ -387,7 +390,7 @@ section.sec.alt { background: var(--card); }
     <p class="kicker">推算 · 会员</p>
     <h2 class="sec">起名、合婚，也能在这里算</h2>
     <p class="lead">按书中的方法推出来，附白话讲解。都在网页版的「推算」里，是会员功能；每项可以免费试 1 次，解梦每天免费 1 次。</p>
-    <span class="tag">会员 · 新账号 3 天免费</span>
+    <span class="tag">会员，新账号前 3 天免费</span>
     <div class="tools-in">
       <div class="tools">
         <a class="main" href="/huangli/app/#/tuisuan/qiming"><b>给孩子起名&nbsp;›</b>输入姓和生日，按五部起名书配出名字，同声母、笔画不吉的先剔掉；每个名字的笔画、读音、五行都说清楚。已想好的名字，也能看。</a>
@@ -409,7 +412,7 @@ section.sec.alt { background: var(--card); }
   <div class="wrap">
     <p class="kicker">价格</p>
     <h2 class="sec">每天的宜忌，一直免费</h2>
-    <p class="plans-sum">免费 US$0 · 月度 US$5.99 · 年度 US$29.99（约合每月 US$2.50）</p>
+    <p class="plans-sum">免费版 US$0；会员按月 US$5.99，或按年 US$29.99（约合每月 US$2.50）。</p>
     <div class="plans" tabindex="0" role="region" aria-label="三种方案，可左右滑动">
       <div class="plan">
         <h3>免费</h3>
@@ -427,14 +430,14 @@ section.sec.alt { background: var(--card); }
       <div class="plan">
         <h3>月度会员</h3>
         <p class="p">US$5.99 <small>/ 月</small></p>
-        <p class="per">美元计价 · 前 3 天免费</p>
+        <p class="per">美元计价，前 3 天免费</p>
         <ul><li>105 件事按事选日，每天写明依据</li><li>按「我家」生年、房子朝向加判，推荐时辰</li><li>婚嫁合双方生肖</li><li>出日课的筛日、两日比较、定日与定稿</li><li>典籍其余篇目（各书第二篇起）与全文检索</li><li>推算：八字合婚、起名、解梦、房子朝向配日子、古书论日、古书论年、做七排期</li></ul>
         <a class="btn" href="/huangli/app/#/pick?join=1">开通会员</a>
       </div>
       <div class="plan hl">
         <h3>年度会员</h3>
         <p class="p">US$29.99 <small>/ 年</small></p>
-        <p class="per">美元计价 · <span data-fx="CN">约合人民币 ¥201</span><span data-fx="HK" hidden>约合港币 HK$235</span><span data-fx="MO" hidden>约合澳门币 MOP$242</span><span data-fx="TW" hidden>约合新台币 NT$948</span><span data-fx="SG" hidden>约合新币 S$39</span><span data-fx="MY" hidden>约合马币（令吉） RM125</span><span data-fx="CA" hidden>约合加元 CA$41</span><span data-fx="AU" hidden>约合澳元 A$46</span><span data-fx="GB" hidden>约合英镑 £22</span> · 折合每月约 US$2.50 · 前 3 天免费</p>
+        <p class="per">美元计价，<span data-fx="CN">约合人民币 ¥201</span><span data-fx="HK" hidden>约合港币 HK$235</span><span data-fx="MO" hidden>约合澳门币 MOP$242</span><span data-fx="TW" hidden>约合新台币 NT$948</span><span data-fx="SG" hidden>约合新币 S$39</span><span data-fx="MY" hidden>约合马币（令吉） RM125</span><span data-fx="CA" hidden>约合加元 CA$41</span><span data-fx="AU" hidden>约合澳元 A$46</span><span data-fx="GB" hidden>约合英镑 £22</span> · 折合每月约 US$2.50 · 前 3 天免费</p>
         <ul><li>月度会员的全部内容</li><li>一年只付一次，比按月约省 58%</li></ul>
         <a class="btn zhu" href="/huangli/app/#/pick?join=1">开通会员</a>
       </div>
@@ -443,7 +446,7 @@ section.sec.alt { background: var(--card); }
     <details class="note fx-d"><summary>价格以美元（USD）计；约合人民币、港币、新台币、马币、加元等是多少<span>点开看</span></summary><p>约合人民币 ¥201／年、¥40／月，港币 HK$235／年、HK$47／月，澳门币 MOP$242／年、MOP$48／月，新台币 NT$948／年、NT$189／月，新币 S$39／年、S$8／月，马币（令吉） RM125／年、RM25／月，加元 CA$41／年、CA$8／月，澳元 A$46／年、A$9／月，英镑 £22／年、£4／月（按 2026 年 12 月汇率估算，只作参考，以实际扣款为准；其他货币由银行按当天汇率换算）。</p></details>
     <p class="note">网页版用银行卡（信用卡、借记卡）或 Apple Pay、Google Pay 付款；暂时不能用微信支付、支付宝。</p>
     <p class="note">新账号登录先送 3 天会员：不用绑卡，到期自动结束，不扣钱。之后订阅再送 3 天免费期，期间取消不扣钱；不取消就按月或按年自动续费，随时可在账号页「管理订阅」里取消。</p>
-    <p class="note">黄历与问卦 · 梅花易数用同一个问卦账号。梅花易数的会员（含永久会员）可直接使用黄历会员功能；黄历会员只含黄历，不含梅花易数的断语。</p>
+    <p class="note">黄历与<span class="nw">问卦•梅花易数</span>用同一个问卦账号。梅花易数的会员（含永久会员）可直接使用黄历会员功能；黄历会员只含黄历，不含梅花易数的断语。</p>
   </div>
 </section>
 
@@ -460,7 +463,7 @@ section.sec.alt { background: var(--card); }
           <li><b>客户日课表（横排或竖排红单）、师傅核对单</b>，A4 打印或存 PDF，客户单也能存成图片发微信；客户单不印等级。</li>
           <li><b>委托资料只存在你自己的设备上</b>，换手机可导出、再导入。</li>
         </ul>
-        <div class="go"><span class="tag">筛日、比较、定日与定稿：会员</span><span class="tag free">委托资料先填好、已定稿的单子照常打印：免费</span><a class="btn zhu" href="/huangli/app/#/pro">出一份日课 →</a></div>
+        <div class="go"><span class="tag">筛日、比较、定日与定稿：会员</span><span class="tag free">委托资料先填好、已定稿的单子照常打印：免费</span><a class="btn zhu" href="/huangli/app/#/pro">出一份日课</a></div>
       </div>
       <img class="shot" data-fan src="/huangli/img/pro.webp" width="794" height="1123" loading="lazy" alt="「出日课」竖排红单打印预览：某某堂开业日课，开业开张的日期、农历、四柱、时辰、冲煞与理由，不印等级（示例资料，虚构）">
     </div>
@@ -480,7 +483,7 @@ section.sec.alt { background: var(--card); }
       <details><summary>家里人的生日会上传吗？</summary><p>不会。「我家」填的生日只存在你的设备上；挑日子时只把算出来的出生年干支和房子坐向发给服务器。出日课的委托资料也只存在你自己的设备上。</p></details>
       <details><summary>要下载 App 吗？</summary><p>不用。在 wengualabs.com 点「黄历」就能在网页上用，手机、电脑都可以。iPhone、安卓版正在准备。</p></details>
       <details><summary>有繁体吗？</summary><p>有。页面右上角可以切换简体、繁体；手机或电脑的语言设成香港、台湾、澳门的中文时，自动显示繁体。网页版里也一样。台湾的农民历、香港的通胜，讲的也是每天的宜忌与择日。</p></details>
-      <details><summary>我已经是问卦 · 梅花易数会员了，还要再买吗？</summary><p>不用。梅花易数会员（含永久会员）用同一个问卦账号登录，黄历会员功能直接可用。反过来，只买黄历会员的，不含梅花易数的断语。</p></details>
+      <details><summary>我已经是<span class="nw">问卦•梅花易数</span>会员了，还要再买吗？</summary><p>不用。梅花易数会员（含永久会员）用同一个问卦账号登录，黄历会员功能直接可用。反过来，只买黄历会员的，不含梅花易数的断语。</p></details>
       <details id="method"><summary>方法与依据</summary>
         <div class="method">
           <h4>等级怎么定</h4>
@@ -509,16 +512,16 @@ section.sec.alt { background: var(--card); }
   <div class="wrap">
     <h2 class="sec">下一件要办的事，先来这里看看日子</h2>
     <div class="ctas"><a class="btn zhu" href="/huangli/app/">打开网页版</a></div>
-    <p class="fine">择日是传统民俗文化，结论供参考，不替代专业意见。</p>
+    <p class="fine">择日是传统民俗文化，结论供参考，<span class="nw">不替代专业意见。</span></p>
   </div>
 </section>
 
 <footer class="gfoot">
-  <span>© 2026 Wengua Labs LLC · 问卦•黄历</span>
+  <span>© 2026 Wengua Labs LLC</span>
   <nav aria-label="页脚">
     <a href="/">Wengua Labs 首页</a>
     <a href="/huangli/app/">黄历网页版</a>
-    <a href="/meihua">问卦 · 梅花易数</a>
+    <a href="/meihua"><span class="nw">问卦•梅花易数</span></a>
     <a href="/company">公司介绍</a>
     <a href="/privacy">隐私政策 Privacy</a>
     <a href="/terms">使用条款 Terms</a>
@@ -595,5 +598,6 @@ var FWL = [];
 // 手机上（窄于 720）先折起标了 data-mfold 的段落，点标题展开；没有脚本时照旧展开（第三轮 N-04）
 if (window.matchMedia && matchMedia('(max-width: 719px)').matches) document.querySelectorAll('details[data-mfold]').forEach(function (d) { d.open = false; });
 </script>
+<script>/* 段尾不剩一个字：每段最后两个字用 U+2060 连起来（Safari 没有可用的 pretty）；与 apps/mobile/src/keepTail.ts 同一段 */(function(){var T=/([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;document.querySelectorAll('p,li,dd,summary,figcaption,span,b').forEach(function(el){if((el.textContent||'').trim().length<3)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,l=null;while((n=w.nextNode()))if(/[^\s，。、；：！？）」』》”’.,;:!?)]/.test(n.data))l=n;if(l&&T.test(l.data))l.data=l.data.replace(T,'$1\u2060$2')})})();</script>
 </body>
 </html>

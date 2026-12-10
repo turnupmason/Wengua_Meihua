@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>问卦 · 使用条款 / Wengua Labs Terms of Use</title>
-<meta name="description" content="Wengua Labs LLC 全部产品（问卦 · 梅花易数、问卦•黄历）的使用条款。Terms of Use for all Wengua Labs products.">
+<title>使用条款 · Wengua Labs Terms of Use</title>
+<meta name="description" content="Wengua Labs LLC 全部产品（问卦•梅花易数、问卦•黄历）的使用条款。Terms of Use for all Wengua Labs products.">
 <link rel="canonical" href="https://wengualabs.com/terms">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon.png" type="image/png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wengua Labs">
 <meta property="og:title" content="使用条款 · Wengua Labs Terms of Use">
-<meta property="og:description" content="Wengua Labs LLC 全部产品（问卦 · 梅花易数、问卦•黄历）的使用条款。Terms of Use for all Wengua Labs products.">
+<meta property="og:description" content="Wengua Labs LLC 全部产品（问卦•梅花易数、问卦•黄历）的使用条款。Terms of Use for all Wengua Labs products.">
 <meta property="og:url" content="https://wengualabs.com/terms">
 <meta property="og:image" content="https://wengualabs.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,9 +23,10 @@
 <style>
   /* 与 wengualabs.com 首页同一风格（2026-12-02）。 */
   @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; } /* 宋体里「•」是全角宽；只含这一个字、字宽 460 的小字体垫在前面（site/make-dot-font.py） */
   :root { --lu: #202724; --jin: #c6b18b; --ya: #f3eee4; --ya-2: rgba(243, 238, 228, .8); --gold-rule: rgba(198, 177, 139, .26);
     --xuan: #f3eedf; --mo: #17252a; --mo-2: #2f3b3f; --mo-3: #4e5a5d; --zhu: #ac5145; --tong: #ad936b; --rule: rgba(23, 37, 42, .14);
-    --song: 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif; --sans: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif; }
+    --song: 'WenguaDotHeading', 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif; --sans: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--xuan); color: var(--mo); font: 16px/1.85 var(--sans); }
   a { color: var(--mo); text-decoration-color: var(--jin); text-underline-offset: 3px; }
@@ -61,8 +62,9 @@
   .sn-brand small { margin-top: 3px; font: 600 9px var(--sans); letter-spacing: .24em; color: var(--jin); }
   html { background: #1b221f; }  /* Safari 状态栏与上下回弹处取这个色：与顶栏、页脚同色 */
   h1, h2, h3, .kicker { text-wrap: balance; }
-  p, li, dd, summary { text-wrap: pretty; } @supports (font: -apple-system-body) { p, li, dd, summary { text-wrap: wrap; } } /* Chrome 的 pretty 防段尾剩一个字；Safari 的 pretty 整段重排、右边空一截，不用 */
-  .nm-dot { margin-inline: -.27em; } /* 「问卦•黄历」的「•」宋体里是全角宽，标题里两边收紧；字仍是 U+2022 */
+  body { hanging-punctuation: allow-end; } /* 句末「。，、」可悬在行外（只 Safari），免得前一字被带到下一行 */
+  :is(.sn-in, .sn-menu nav, .sf-in, .sf-legal, .head div, main) { border-left: env(safe-area-inset-left) solid transparent; border-right: env(safe-area-inset-right) solid transparent; } /* 横屏 iPhone 的刘海、灵动岛：内容让出安全区；竖屏、iPad、电脑上为 0 */
+  p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-body) { p, li, dd, summary { text-wrap-style: auto; } } /* Chrome 的 pretty 防段尾剩一个字；Safari 的 pretty 整段重排、右边空一截，不用 */
   .sn-links { display: none; }
   .sn .sn-go { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--jin); color: var(--lu); font: 600 14px var(--sans); letter-spacing: .04em; white-space: nowrap; }
   .sn .sn-go:hover { filter: brightness(1.06); }
@@ -111,12 +113,17 @@
   html.dark { --xuan: #151b19; --mo: #ece6d6; --mo-2: rgba(236, 230, 214, .8); --mo-3: rgba(236, 230, 214, .6); --rule: rgba(198, 177, 139, .2); --zhu: #d77b69; --tong: #c9ad7f; --card: #1d2522; color-scheme: dark; }
   html.dark body { background: var(--xuan); }
   html.dark .contact { border: 1px solid var(--gold-rule); }
+  /* 导航、页脚与正文同一条左边线（与首页、关于我们一致：1200 宽，留白 16／24），换页时标志不跳 */
+  .sn-in { max-width: 1200px; }
+  @media (min-width: 720px) { .sn-in { padding: 0 20px 0 24px; } .sn-menu nav { padding-left: 24px; padding-right: 24px; } }
+  @media (max-width: 719px) { .sf-in, .sf-legal { padding: 0 16px; } }
+  .nw { white-space: nowrap; } /* 产品名整块不断行 */
 </style>
 </head>
 <body>
-<header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">问卦•黄历</a><a href="/meihua">问卦 · 梅花易数</a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">问卦•黄历</a><a href="/meihua">问卦 · 梅花易数</a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support">帮助</a></nav></details></div></header>
+<header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">问卦•黄历</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">问卦•黄历</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support">帮助</a></nav></details></div></header>
 <main>
-<h1>问卦 · 使用条款</h1>
+<h1>使用条款</h1>
 <p class="date">生效日期：2026 年 12 月 9 日</p>
 
 <p>本条款是你与 Wengua Labs LLC（下称“我们”或“公司”）之间关于使用我们全部产品的约定。使用任何一款产品，即表示你同意本条款；不同意，请不要使用。我们如何处理你的个人信息，见<a href="https://wengualabs.com/privacy">隐私政策</a>。本条款中文版与英文版不一致时，以中文版为准。</p>
@@ -124,8 +131,8 @@
 <h2>一、适用范围</h2>
 <p>本条款适用于公司提供的以下产品，包括它们的 App、网页版和相关服务（下称“本服务”）：</p>
 <ul>
-  <li><b>问卦 · 梅花易数</b>：梅花易数起卦、断语、问事录、卦册、收藏、笔记、应期回访与会员。</li>
-  <li><b>问卦<span class="nm-dot">•</span>黄历</b>：今日宜忌、按要办的事选日子、出日课与打印、起名、解梦等工具与会员；网页版在 <a href="https://wengualabs.com/huangli/app/">wengualabs.com/huangli/app/</a>。</li>
+  <li><b><span class="nw">问卦•梅花易数</span></b>：梅花易数起卦、断语、问事录、卦册、收藏、笔记、应期回访与会员。</li>
+  <li><b>问卦•黄历</b>：今日宜忌、按要办的事选日子、出日课与打印、起名、解梦等工具与会员；网页版在 <a href="https://wengualabs.com/huangli/app/">wengualabs.com/huangli/app/</a>。</li>
   <li>公司网站 wengualabs.com。</li>
 </ul>
 <p>第一至第九条适用于全部产品；第十、十一条是各产品特有的约定。在 App Store 下载的 App，同时适用 Apple 的<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">标准最终用户许可协议（EULA）</a>；两者不一致时，就你与我们之间的关系以本条款为准，但不影响 Apple 依其协议享有的权利。</p>
@@ -171,16 +178,16 @@
 <p>本服务按“现状”提供。我们会尽力保证内容准确、服务稳定，但不保证本服务不中断、没有错误，也不保证任何结果。在法律允许的最大范围内：我们不对因使用或无法使用本服务、或依本服务内容作出的决定所造成的间接、附带或后果性损失负责；我们对你承担的全部责任，以你在事件发生前十二个月内为本服务实际支付的金额为限。法律不允许排除或限制的责任，不受本条影响。</p>
 <p>我们可能调整、暂停或停止某项功能。停止付费功能的，会提前告知，并按适用规则处理已付费用。</p>
 
-<h2>十、问卦 · 梅花易数的特别约定</h2>
+<h2>十、<span class="nw">问卦•梅花易数</span>的特别约定</h2>
 <ul>
   <li>免费用户每天可问的事数、看到的断语范围有限，会员与解锁次数可看更多；具体以 App 内说明为准。解锁次数用于打开单次断语，用过不退。</li>
   <li>同一件事在短期内重复起卦，App 会先提醒你；断语以第一次为准。</li>
   <li>应期回访是供你自己记录与对照的工具，不代表我们对应期的保证。</li>
 </ul>
 
-<h2>十一、问卦<span class="nm-dot">•</span>黄历的特别约定</h2>
+<h2>十一、问卦•黄历的特别约定</h2>
 <ul>
-  <li><b>会员</b>：黄历会员现有包月与包年两种方案（目前为包月 US$5.99、包年 US$29.99，各含 3 天免费试用，以购买页面为准）。问卦 · 梅花易数的会员同样可以使用黄历的会员功能。</li>
+  <li><b>会员</b>：黄历会员现有包月与包年两种方案（目前为包月 US$5.99、包年 US$29.99，各含 3 天免费试用，以购买页面为准）。<span class="nw">问卦•梅花易数</span>的会员同样可以使用黄历的会员功能。</li>
   <li><b>择日结论</b>：每天的宜忌、等级与候选日，是按古籍所载规则推算并合看的结果，不同书、不同流派的说法可能不同。我们可能依古籍整理的进展调整规则，同一天的结论因此可能与以前查到的不同。</li>
   <li><b>出日课（职业择日师）</b>：择日师用「出日课」为委托人出具的日课表，所定日期、时辰与署名意见由择日师本人决定并负责；本服务只提供推算与排版工具，不是日课的出具方，也不对择日师与委托人之间的约定承担责任。委托资料只存在择日师自己的设备上，择日师应事先取得委托人同意，并自行妥善保管。</li>
   <li><b>存在你设备上的资料</b>：「我家」、出日课的委托资料、起名收藏等只存在你设备的浏览器里，不随账号同步。清除浏览器数据或换设备会使其丢失，请自行导出备份；我们无法替你找回。</li>
@@ -205,7 +212,7 @@
 <h2>1. Scope</h2>
 <p>These terms cover the following products, including their apps, web versions and related services (“the Service”):</p>
 <ul>
-  <li><b>Wengua · Plum Blossom I Ching (问卦 · 梅花易数)</b>: casting, readings, records, the hexagram book, saved readings, notes, follow-ups and membership.</li>
+  <li><b>Wengua · Plum Blossom I Ching (<span class="nw">问卦•梅花易数</span>)</b>: casting, readings, records, the hexagram book, saved readings, notes, follow-ups and membership.</li>
   <li><b>Wengua Almanac (问卦•黄历)</b>: daily dos and don’ts, picking a day for a task, practitioner date reports and printing, baby naming, dream reading and other tools, and membership; the web version is at <a href="https://wengualabs.com/huangli/app/">wengualabs.com/huangli/app/</a>.</li>
   <li>The company website wengualabs.com.</li>
 </ul>
@@ -259,7 +266,7 @@
   <li>Follow-ups are a tool for your own records and comparison, not a guarantee of timing.</li>
 </ul>
 
-<h2>11. Wengua Almanac (问卦<span class="nm-dot">•</span>黄历)</h2>
+<h2>11. Wengua Almanac (问卦•黄历)</h2>
 <ul>
   <li><b>Membership</b>: Almanac membership is offered monthly or yearly (currently US$5.99 a month or US$29.99 a year, each with a 3-day free trial; the purchase page governs). A Wengua · Plum Blossom membership also gives access to Almanac member features.</li>
   <li><b>Date results</b>: each day’s dos and don’ts, grade and candidate days are worked out by the rules recorded in the classics and weighed together; different books and schools can disagree. We may adjust the rules as our work on the classics continues, so a day’s result may differ from what you saw before.</li>
@@ -277,6 +284,7 @@
 <div class="contact">Questions and suggestions: <a href="mailto:support@wengualabs.com">support@wengualabs.com</a><br><span>Wengua Labs LLC</span></div>
 </div>
 </main>
-<footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>易学 · 术数。两款产品：问卦•黄历，与问卦 · 梅花易数；大六壬、奇门、紫微等门类陆续推出。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦<span class="nm-dot">•</span>黄历</b><a href="/huangli">产品介绍</a><a href="/huangli/app/">打开黄历</a></div><div><b>问卦 · 梅花易数</b><a href="/meihua#method">我们的方法</a><a href="/meihua#reading">一次问卦</a><a href="/meihua#price">价格</a><a href="/meihua#faq">常见问题</a></div><div><b>公司</b><a href="/about">关于我们</a><a href="/company">公司介绍 Company</a><a href="/privacy">隐私政策 Privacy</a><a href="/terms">使用条款 Terms</a><a href="/support">帮助 Support</a></div></nav></div><p class="sf-legal">© 2026 Wengua Labs LLC · 依传统易学所作的解读，供参考，不是对未来的保证。</p></footer>
+<footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>做易学与术数的应用。两款产品：问卦•黄历，与<span class="nw">问卦•梅花易数</span>；大六壬、奇门、紫微等门类陆续推出。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦•黄历</b><a href="/huangli">产品介绍</a><a href="/huangli/app/">打开黄历</a></div><div><b><span class="nw">问卦•梅花易数</span></b><a href="/meihua#method">我们的方法</a><a href="/meihua#reading">一次问卦</a><a href="/meihua#price">价格</a><a href="/meihua#faq">常见问题</a></div><div><b>公司</b><a href="/about">关于我们</a><a href="/company">公司介绍 Company</a><a href="/privacy">隐私政策 Privacy</a><a href="/terms">使用条款 Terms</a><a href="/support">帮助 Support</a></div></nav></div><p class="sf-legal">依传统易学所作的解读，供参考，不是对未来的保证。<span class="nw">© 2026 Wengua Labs LLC</span></p></footer>
+<script>/* 段尾不剩一个字：每段最后两个字用 U+2060 连起来（Safari 没有可用的 pretty）；与 apps/mobile/src/keepTail.ts 同一段 */(function(){var T=/([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;document.querySelectorAll('p,li,dd,summary,figcaption,span,b').forEach(function(el){if((el.textContent||'').trim().length<3)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,l=null;while((n=w.nextNode()))if(/[^\s，。、；：！？）」』》”’.,;:!?)]/.test(n.data))l=n;if(l&&T.test(l.data))l.data=l.data.replace(T,'$1\u2060$2')})})();</script>
 </body>
 </html>

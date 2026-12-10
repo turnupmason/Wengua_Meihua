@@ -8,6 +8,7 @@
  * the about page also names the model and the AI check, as on wengualabs.com.
  */
 import { useEffect, useRef, useState } from 'react';
+import { keepTail } from '../keepTail';
 import { Capacitor } from '@capacitor/core';
 import { CLOUD, native } from '../services/cloud';
 import { BrandMark } from './BrandMark';
@@ -206,7 +207,7 @@ function TodayAlmanac({ about = false, web = false, onStart }: { about?: boolean
   return (
     <div className={`hl-promo ${about ? 'is-about' : ''}`}>
       <div className="hl-copy">
-        <p className="kicker">{about ? '黄历择日' : '今日黄历 · 吉日查询'}</p>
+        <p className="kicker">{about ? '黄历择日' : '今日黄历与吉日查询'}</p>
         <h2 className="sec">好日子，一眼看到</h2>
         <p className="sec-lead">依许真君《玉匣记》原文推算。选一件要办的事，整月日历上的吉日标成绿色；点任何一天，都说得出为什么宜、为什么忌。</p>
       </div>
@@ -264,7 +265,7 @@ const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
     { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 105 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
     { q: '黄历的宜忌依据什么？', a: '七部择日古书逐日合看，定上吉、次吉、平、凶、大凶五等；书与书说法不一，照实写出来，各书当天的原话可以点开看。1901 至 2099 年每一天的农历、节气、干支，都与香港天文台的数据比对过。' },
     { q: '黄历要付费吗？', a: '每天的宜忌、冲煞与好时辰免费看，不用登录。选一件事看本月的好日子与依据、按「我家」排除、婚嫁合双方、出日课，是会员功能：问卦•黄历会员 $5.99 / 月或 $29.99 / 年，前 3 天免费。择日是传统民俗参考。' },
-    { q: '梅花易数会员能用黄历吗？', a: '能。黄历与问卦 · 梅花易数用同一个问卦账号；梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。' },
+    { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
   ],
 };
 
@@ -491,9 +492,9 @@ function ProofCases({ onMore }: { onMore: (e: React.MouseEvent) => void }) {
             </header>
             <h3>{c.question}</h3>
             <p className="chart">{c.chart} · {c.line}动 · {c.month}月</p>
-            <h4>本馆断语 · <em>{c.ourVerdict}</em></h4>
+            <h4>本馆断语：<em>{c.ourVerdict}</em></h4>
             <p>{clip(c.ourShort, 70)}</p>
-            <h4>后来 · {OUTCOME[c.outcomeType]}</h4>
+            <h4>后来：{OUTCOME[c.outcomeType]}</h4>
             <p>{clip(c.outcome, 70)}</p>
             {c.wrongReason && <p className="why-wrong"><b>为什么错：</b>{clip(c.wrongReason, 80)}</p>}
           </article>
@@ -539,7 +540,7 @@ function OnlineCases() {
           <article key={c.id} className={`ocase ${c.match}`}>
             <header>
               <span className="dom">{c.domain}</span>
-              <span className={`badge ${c.match}`}>{c.wrongKind ? `断错了 · ${WRONG[c.wrongKind]}` : MATCH[c.match]}</span>
+              <span className={`badge ${c.match}`}>{c.wrongKind ? `断错了：${WRONG[c.wrongKind]}` : MATCH[c.match]}</span>
             </header>
             <h3>{c.question}</h3>
             <p className="chart">{c.chart} · {c.line}动 · {c.month}月</p>
@@ -550,14 +551,14 @@ function OnlineCases() {
                 <a className="src" href={c.source} target="_blank" rel="noopener noreferrer">{c.author || '出处'} ↗</a>
               </div>
               <div className="ours">
-                <h4>本馆断语 · <em>{c.ourVerdict}</em></h4>
+                <h4>本馆断语：<em>{c.ourVerdict}</em></h4>
                 <p className="ttl">{c.ourTitle}</p>
                 <p>{c.ourShort}</p>
                 {!c.exactQuestion && <p className="note">按本馆最接近的一问：{c.ourQuestion}</p>}
                 {c.latest === false && <p className="note">这一问的逐月新稿还在写，暂用现行断语。</p>}
               </div>
               <div>
-                <h4>后来 · {OUTCOME[c.outcomeType]}</h4>
+                <h4>后来：{OUTCOME[c.outcomeType]}</h4>
                 <p>{c.outcome}</p>
               </div>
             </div>
@@ -675,8 +676,8 @@ function HuangliBlock() {
       <div className="hm-hl-head">
         <img src="/huangli/img/apple-touch-icon.png" width={56} height={56} alt="" />
         <div>
-          <h2 id="hm-hl-name">问卦<span className="nm-dot">•</span>黄历</h2>
-          <p className="hm-state">已上线 · 手机、电脑都能用，不用登录</p>
+          <h2 id="hm-hl-name">问卦•黄历</h2>
+          <p className="hm-state">已上线。手机、电脑都能用，<span className="nw">每日宜忌不用登录。</span></p>
         </div>
       </div>
       <p className="hm-hl-desc">选一件要办的事——结婚、搬家、开业……好日子直接标在日历上，每一天都用白话写明为什么好、要留意什么、出自哪部古书。</p>
@@ -699,7 +700,7 @@ function MeihuaStrip({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
   return (
     <>
       <a className="hm-mh" href="/meihua" onClick={onMeihua}>
-        <b>问卦 · 梅花易数</b>
+        <b className="nw">问卦•梅花易数</b>
         <span className="hm-mh-state">{MEIHUA_OPEN ? '已开放' : '即将上线'}</span>
         <span className="hm-mh-desc">立一个具体的问题，按《梅花易数》古法起卦，读为这一盘写定的断语。</span>
         <span className="hm-mh-go" aria-hidden="true">›</span>
@@ -727,9 +728,9 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           <div className="company">
             <BrandMark />
             <h3>Wengua Labs LLC</h3>
-            <p>易学 · 术数</p>
+            <p>易学与术数的应用</p>
             <p><a href={MAIL}>support@wengualabs.com</a></p>
-            <p><a href={COMPANY}>公司介绍 · About Wengua Labs ›</a></p>
+            <p><a href={COMPANY}>公司介绍<span className="k-en" lang="en">About Wengua Labs</span> ›</a></p>
           </div>
         </div>
         <div className="strip">
@@ -871,8 +872,33 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   const [dark, toggleTheme] = useWebTheme();
   useEffect(() => {
     if (onClose) return;
-    document.title = page === 'about' ? '关于我们 · Wengua Labs' : page === 'home' ? 'Wengua Labs · 问卦' : '问卦 · 梅花易数';
+    document.title = page === 'about' ? '关于我们 · Wengua Labs' : page === 'home' ? 'Wengua Labs · 问卦' : '问卦•梅花易数';
   }, [page, onClose]);
+  // 网页版：.ww 是盖在 body 上的固定层，body 自己的底色会在橡皮筋回弹和 Safari 底栏露出来——跟着日／夜换；
+  // 状态栏色取顶栏（日夜都是深色 #1b221f）。离开时还原（index.html 与 App 共用，不改文件）。
+  useEffect(() => {
+    if (onClose) return;
+    const html = document.documentElement;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const prev = [html.style.backgroundColor, document.body.style.backgroundColor, meta?.content ?? ''] as const;
+    html.style.backgroundColor = document.body.style.backgroundColor = dark ? '#151b19' : '#f3eedf';
+    if (meta) meta.content = '#1b221f';
+    return () => {
+      html.style.backgroundColor = prev[0];
+      document.body.style.backgroundColor = prev[1];
+      if (meta) meta.content = prev[2];
+    };
+  }, [dark, onClose]);
+  // 网页版：段尾不剩一个字（Safari 没有可用的 pretty）。内容会后到（卦例等），有变动再补一次。App 内不动。
+  useEffect(() => {
+    const box = root.current;
+    if (onClose || !box) return;
+    keepTail(box);
+    let raf = 0;
+    const mo = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => keepTail(box)); });
+    mo.observe(box, { childList: true, subtree: true, characterData: true });
+    return () => { mo.disconnect(); cancelAnimationFrame(raf); };
+  }, [onClose]);
   // Things rise into place as they scroll into view (none when motion is reduced).
   useEffect(() => {
     const box = root.current;
@@ -940,7 +966,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         ))
       : [
           <a key="meihua" href="/meihua" onClick={goClose('welcome')}>
-            问卦 · 梅花易数
+            <span className="nw">问卦•梅花易数</span>
             {i}
           </a>,
         ];
@@ -1033,7 +1059,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <BrandMark />
             <b>Wengua Labs</b>
           </p>
-          <p>易学 · 术数。两款产品：问卦•黄历，与问卦 · 梅花易数；大六壬、奇门、紫微等门类陆续推出。</p>
+          <p>做易学与术数的应用。两款产品：问卦•黄历，与<span className="nw">问卦•梅花易数</span>；大六壬、奇门、紫微等门类陆续推出。</p>
           <p>
             <a href={MAIL}>support@wengualabs.com</a>
           </p>
@@ -1041,13 +1067,13 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         <nav className="sf-links" aria-label="页脚">
           {!onClose && (
             <div>
-              <b>问卦<span className="nm-dot">•</span>黄历</b>
+              <b>问卦•黄历</b>
               <a href="/huangli">产品介绍</a>
               <a href="/huangli/app/">打开黄历</a>
             </div>
           )}
           <div>
-            <b>问卦 · 梅花易数</b>
+            <b className="nw">问卦•梅花易数</b>
             <a href="/meihua#method" onClick={go('welcome', 'method')}>我们的方法</a>
             <a href="/meihua#reading" onClick={go('welcome', 'reading')}>一次问卦</a>
             <a href="/meihua#price" onClick={go('welcome', 'price')}>价格</a>
@@ -1063,7 +1089,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           </div>
         </nav>
       </div>
-      <p className="wrap sf-legal">© 2026 Wengua Labs LLC · 依传统易学所作的解读，供参考，不是对未来的保证。</p>
+      <p className="wrap sf-legal">依传统易学所作的解读，供参考，不是对未来的保证。<span className="nw">© 2026 Wengua Labs LLC</span></p>
     </footer>
   );
 
@@ -1085,8 +1111,8 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <div className="company">
                 <BrandMark />
                 <h3>Wengua Labs LLC</h3>
-                <p>易学 · 术数。两款产品：问卦•黄历，与问卦 · 梅花易数；大六壬、奇门、紫微等门类陆续推出。</p>
-                <p><a href={COMPANY}>公司介绍 · About Wengua Labs ›</a></p>
+                <p>做易学与术数的应用。两款产品：问卦•黄历，与<span className="nw">问卦•梅花易数</span>；大六壬、奇门、紫微等门类陆续推出。</p>
+                <p><a href={COMPANY}>公司介绍<span className="k-en" lang="en">About Wengua Labs</span> ›</a></p>
                 <p><a href={MAIL}>support@wengualabs.com</a></p>
               </div>
             </div>
@@ -1144,7 +1170,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
     <>
           <section className="ledger" id="ledger">
             <div className="wrap">
-              <p className="kicker">古籍对照 · 全表</p>
+              <p className="kicker">古籍对照全表</p>
               <h2 className="sec">四个书里的真实卦例</h2>
               <p className="sec-lead">原断和结果照录《梅花易数》。「本馆推演」是同一卦象按本馆的体用之法排出来的结论。最后一例单看体用会推错，我们照实列出来。</p>
               <div className="cmp">
@@ -1234,7 +1260,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <InkHills />
             <div className="wrap sh-hero-in">
               <div className="sh-hero-copy">
-                <p className="sh-eyebrow">Wengua Labs · 易学 × 人工智能</p>
+                <p className="sh-eyebrow">易学古籍与人工智能</p>
                 <h1>
                   <span>把千年易学，</span>
                   <br />
@@ -1253,7 +1279,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                     看我们怎么做
                   </a>
                 </div>
-                <p className="sh-free">{MEIHUA_OPEN ? '每天一卦免费 · 新注册送 3 天会员 · Apple、Google 或邮箱登录' : '断语正在逐篇修订，写好即开放 · 择日可先用问卦•黄历'}</p>
+                <p className="sh-free">{MEIHUA_OPEN ? '每天一卦免费，新注册送 3 天会员；可用 Apple、Google 或邮箱登录。' : '断语正在逐篇修订，写好即开放。择日可先用问卦•黄历。'}</p>
               </div>
               <div className="sh-hero-shot">
                 <BaguaRing className="bagua-ring" />
@@ -1319,14 +1345,14 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="sec-lead">假设你 {sample.castingLabel} 下午刚面完一家公司，在等通知。在问卦里选「这次面试能通过吗？」，按起卦时刻得 {sample.names[0]}，九五动，当时是{sample.monthBranch}月。</p>
               <div className="sh-demo">
                 <article className="sh-read">
-                  <p className="sh-label">简断 · 一句话结论</p>
+                  <p className="sh-label">简断（一句话结论）</p>
                   <p className="sh-short">{sample.brief}</p>
-                  <p className="sh-label">详断 · 全文</p>
+                  <p className="sh-label">详断（全文）</p>
                   <ReadingParts paragraphs={sample.paragraphs} />
                 </article>
                 <aside className="sh-side">
                   <div className="sh-box">
-                    <p className="sh-label">应期 · 哪天有消息</p>
+                    <p className="sh-label">应期（哪天有消息）</p>
                     {sample.timing.map((t) => (
                       <div key={t.event} className="sh-date">
                         <b>{t.dates}前后</b>
@@ -1337,7 +1363,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                     <p className="sh-note">从起卦那天往后推算。日期跟着起卦日走，日后翻看不会变。</p>
                   </div>
                   <div className="sh-box">
-                    <p className="sh-label">判断依据 · 可以逐条核对</p>
+                    <p className="sh-label">判断依据（可以逐条核对）</p>
                     <p className="sh-basis">{sample.judgment}</p>
                   </div>
                 </aside>

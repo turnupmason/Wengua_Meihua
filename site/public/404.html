@@ -13,10 +13,11 @@
 <style>
 /* 找不到页面（2026-12-09）：site/worker.js 对不认识的地址回这一页，状态 404。顶栏、页脚与 company 等四页同一套。 */
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; } /* 宋体里「•」是全角宽；只含这一个字、字宽 460 的小字体垫在前面（site/make-dot-font.py） */
 :root {
   --lu: #202724; --jin: #c6b18b; --ya: #f3eee4; --ya-2: rgba(243, 238, 228, .72); --gold-rule: rgba(198, 177, 139, .26);
   --xuan: #f3eedf; --card: #f8f4ea; --mo: #17252a; --mo-2: #3d4a4e; --mo-3: #5f6a6c; --zhu: #ac5145; --tong: #8f7650; --rule: rgba(23, 37, 42, .14);
-  --song: 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif;
+  --song: 'WenguaDotHeading', 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif;
   --sans: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif;
 }
 * { box-sizing: border-box; }
@@ -54,8 +55,9 @@ a { color: inherit; text-decoration: none; }
   .sn-brand small { margin-top: 3px; font: 600 9px var(--sans); letter-spacing: .24em; color: var(--jin); }
   html { background: #1b221f; }  /* Safari 状态栏与上下回弹处取这个色：与顶栏、页脚同色 */
   h1, h2, h3, .kicker { text-wrap: balance; }
-  p, li, dd, summary { text-wrap: pretty; } @supports (font: -apple-system-body) { p, li, dd, summary { text-wrap: wrap; } } /* Chrome 的 pretty 防段尾剩一个字；Safari 的 pretty 整段重排、右边空一截，不用 */
-  .nm-dot { margin-inline: -.27em; } /* 「问卦•黄历」的「•」宋体里是全角宽，标题里两边收紧；字仍是 U+2022 */
+  body { hanging-punctuation: allow-end; } /* 句末「。，、」可悬在行外（只 Safari），免得前一字被带到下一行 */
+  :is(.sn-in, .sn-menu nav, .sf-in, .sf-legal, .lost-in) { border-left: env(safe-area-inset-left) solid transparent; border-right: env(safe-area-inset-right) solid transparent; } /* 横屏 iPhone 的刘海、灵动岛：内容让出安全区；竖屏、iPad、电脑上为 0 */
+  p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-body) { p, li, dd, summary { text-wrap-style: auto; } } /* Chrome 的 pretty 防段尾剩一个字；Safari 的 pretty 整段重排、右边空一截，不用 */
   .sn-links { display: none; }
   .sn .sn-go { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--jin); color: var(--lu); font: 600 14px var(--sans); letter-spacing: .04em; white-space: nowrap; }
   .sn .sn-go:hover { filter: brightness(1.06); }
@@ -105,22 +107,28 @@ a { color: inherit; text-decoration: none; }
   html.dark body { background: var(--xuan); }
   html.dark .contact { border: 1px solid var(--gold-rule); }
 
+  /* 导航、页脚与正文同一条左边线（与首页、关于我们一致：1200 宽，留白 16／24），换页时标志不跳 */
+  .sn-in { max-width: 1200px; }
+  @media (min-width: 720px) { .sn-in { padding: 0 20px 0 24px; } .sn-menu nav { padding-left: 24px; padding-right: 24px; } }
+  @media (max-width: 719px) { .sf-in, .sf-legal { padding: 0 16px; } }
+  .nw { white-space: nowrap; } /* 产品名整块不断行 */
 </style>
 </head>
 <body>
-<header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">问卦•黄历</a><a href="/meihua">问卦 · 梅花易数</a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">问卦•黄历</a><a href="/meihua">问卦 · 梅花易数</a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support">帮助</a></nav></details></div></header>
+<header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">问卦•黄历</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">问卦•黄历</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support">帮助</a></nav></details></div></header>
 <main class="lost">
   <div class="lost-in">
-    <p class="code">404 · 找不到这一页</p>
+    <p class="code">404</p>
     <h1>这个地址没有页面。</h1>
     <p class="lead">可能是地址打错了，或者这一页已经搬走。下面是常去的地方；仍然找不到，请来信 <a href="mailto:support@wengualabs.com" style="color:var(--jin)">support@wengualabs.com</a>。</p>
     <ul class="go">
       <li><a href="/huangli/app/"><b>打开黄历</b><span>今日宜忌，按要办的事选日子</span><i aria-hidden="true">›</i></a></li>
-      <li><a href="/meihua"><b>问卦 · 梅花易数</b><span>即将上线，先看看断语怎么写</span><i aria-hidden="true">›</i></a></li>
+      <li><a href="/meihua"><b><span class="nw">问卦•梅花易数</span></b><span>即将上线，先看看断语怎么写</span><i aria-hidden="true">›</i></a></li>
       <li><a href="/"><b>Wengua Labs 首页</b><span>两款产品与公司介绍</span><i aria-hidden="true">›</i></a></li>
     </ul>
   </div>
 </main>
-<footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>易学 · 术数。两款产品：问卦•黄历，与问卦 · 梅花易数；大六壬、奇门、紫微等门类陆续推出。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦<span class="nm-dot">•</span>黄历</b><a href="/huangli">产品介绍</a><a href="/huangli/app/">打开黄历</a></div><div><b>问卦 · 梅花易数</b><a href="/meihua#method">我们的方法</a><a href="/meihua#reading">一次问卦</a><a href="/meihua#price">价格</a><a href="/meihua#faq">常见问题</a></div><div><b>公司</b><a href="/about">关于我们</a><a href="/company">公司介绍 Company</a><a href="/privacy">隐私政策 Privacy</a><a href="/terms">使用条款 Terms</a><a href="/support">帮助 Support</a></div></nav></div><p class="sf-legal">© 2026 Wengua Labs LLC · 依传统易学所作的解读，供参考，不是对未来的保证。</p></footer>
+<footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>做易学与术数的应用。两款产品：问卦•黄历，与<span class="nw">问卦•梅花易数</span>；大六壬、奇门、紫微等门类陆续推出。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦•黄历</b><a href="/huangli">产品介绍</a><a href="/huangli/app/">打开黄历</a></div><div><b><span class="nw">问卦•梅花易数</span></b><a href="/meihua#method">我们的方法</a><a href="/meihua#reading">一次问卦</a><a href="/meihua#price">价格</a><a href="/meihua#faq">常见问题</a></div><div><b>公司</b><a href="/about">关于我们</a><a href="/company">公司介绍 Company</a><a href="/privacy">隐私政策 Privacy</a><a href="/terms">使用条款 Terms</a><a href="/support">帮助 Support</a></div></nav></div><p class="sf-legal">依传统易学所作的解读，供参考，不是对未来的保证。<span class="nw">© 2026 Wengua Labs LLC</span></p></footer>
+<script>/* 段尾不剩一个字：每段最后两个字用 U+2060 连起来（Safari 没有可用的 pretty）；与 apps/mobile/src/keepTail.ts 同一段 */(function(){var T=/([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;document.querySelectorAll('p,li,dd,summary,figcaption,span,b').forEach(function(el){if((el.textContent||'').trim().length<3)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,l=null;while((n=w.nextNode()))if(/[^\s，。、；：！？）」』》”’.,;:!?)]/.test(n.data))l=n;if(l&&T.test(l.data))l.data=l.data.replace(T,'$1\u2060$2')})})();</script>
 </body>
 </html>
