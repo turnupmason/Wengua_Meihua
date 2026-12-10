@@ -633,8 +633,8 @@ function CoProducts({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: 
       <article className="co-prod">
         <p className="co-ask">我要选日子</p>
         <h2>问卦•黄历</h2>
-        <p>选一件要办的事，好日子直接标在日历上，每一天用白话写明为什么。四十余部择日古籍，七部古书逐日合看，再合事主生年与住宅坐向。</p>
-        <p className="co-meta">每日宜忌免费 · 106 件事可选日 · 职业择日师可出日课</p>
+        <p>选一件要办的事，好日子直接标在日历上，每一天用白话写明为什么。七部择日古书逐日合看，再合事主生年与住宅坐向。</p>
+        <p className="co-meta">每日宜忌免费 · 105 件事可选日 · 职业择日师可出日课</p>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">打开黄历 →</a>
           <a className="btn line" href="/huangli">了解黄历</a>

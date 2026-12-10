@@ -19,6 +19,16 @@ are plain pages kept here.
   the old address is sent on to `wengualabs.com`. Once no such build is in use, the address can be removed.
 - **Publishing**: Cloudflare builds from this repository. Every push to `main` deploys the site with
   `npx wrangler@4.156.2 deploy`, run from this folder. Builds and their logs are under the Worker's **Deployments** tab.
+- **Site polish (2026-12-09, branch `claude/site-redesign`)**: `robots.txt`, `sitemap.xml`, `favicon.ico`,
+  `apple-touch-icon.png` and the share card `og.png` (1200×630; `/`, `/about` and `/meihua` use it through
+  `apps/mobile/index.html`) live in `public/`. The four plain pages (`company`, `support`, `privacy`, `terms`) share one
+  header and footer, copied into each page: the same as the homepage's (`.sn`, `.sf` in `apps/mobile/src/site.css`).
+  Change one, change all four (and copy `privacy.html` to the app, below). They follow the homepage's day/night choice
+  (`localStorage` `wengua.web.theme`), else the system.
+- **/huangli** is a copy of `turnupmason/Wengua_Huangli` `site/huangli/`. On 2026-12-09 it was recoloured here to the
+  黄历 app's redesign (ink buttons; green only for 宜/吉, red only for 忌/凶), its screenshots retaken from that redesign,
+  and given its own share card `huangli/img/og.png`. Copy these back to Wengua_Huangli before the next copy from there,
+  or they are lost.
 - **Terms of Use** (2026-12-09, draft for the founder): `public/terms.html`, one page for every product (梅花易数 and 黄历); it has no copy in the app. The app's membership sheet still links Apple's standard EULA unless `VITE_TERMS_URL` is set.
 - **Privacy policy**: `public/privacy.html` is a copy of `apps/mobile/public/legal/privacy.html`. Edit the
   app's copy, then copy it here; `apps/mobile/tests/paywall.test.tsx` checks that the two match.

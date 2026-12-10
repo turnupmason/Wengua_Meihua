@@ -199,11 +199,17 @@
 .ww .sf-co p { margin: 0 0 8px; line-height: 1.8; max-width: 30em; }
 .ww .sf-co a { color: var(--jin); }
 .ww .sf-links { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.ww .sf-links div { display: flex; flex-direction: column; gap: 10px; }
+.ww .sf-links div { display: flex; flex-direction: column; gap: 2px; }
+.ww .sf-links b { margin-bottom: 6px; }
+.ww .sf-links a { padding: 5px 0; } /* 能点的地方不小于 32px 高 */
 .ww .sf-links b { font: 600 12px var(--sans); letter-spacing: 0.18em; color: var(--jin); }
 .ww .sf-links a:hover { color: var(--ya); }
 .ww .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(198, 177, 139, 0.14); font-size: 12px; color: rgba(243, 238, 228, 0.45); }
-@media (min-width: 720px) { .ww .sf { padding: 56px 0 32px; } .ww .sf-in { grid-template-columns: 1fr 360px; } }
+@media (min-width: 720px) {
+  .ww .sf { padding: 56px 0 32px; }
+  .ww .sf-in { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; }
+  .ww .sf-links { grid-template-columns: repeat(3, auto); gap: 20px 56px; } /* 黄历、梅花易数、公司三栏并排（原 2 栏，「公司」掉到下一行） */
+}
 
 /* 段里沿用的旧部件，在手机上收紧 */
 @media (max-width: 719px) {
