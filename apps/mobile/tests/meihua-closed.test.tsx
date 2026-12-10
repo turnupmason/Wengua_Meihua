@@ -49,10 +49,12 @@ describe('梅花易数即将上线', () => {
     const { container } = render(<WebWelcome page="home" onStart={() => (started += 1)} onLogin={() => {}} onNavigate={() => {}} />);
     expect(screen.queryByRole('button', { name: CAST })).toBeNull();
     expect(screen.queryByRole('button', { name: '问卦' })).toBeNull();
-    const soon = [...container.querySelectorAll('.is-soon')];
+    // 2026-12-09 首页改版：梅花易数收成一行「即将上线」，点了只去介绍页 /meihua，没有起卦按钮
+    const soon = [...container.querySelectorAll('.hm-mh-state')];
     expect(soon.map((e) => e.textContent)).toEqual(['即将上线']);
     expect(soon[0].tagName).toBe('SPAN');
-    expect(container.textContent).toContain('我要问一件事 · 即将上线');
+    expect(soon[0].closest('a')?.getAttribute('href')).toBe('/meihua');
+    expect(container.querySelector('.hm-mh-start')).toBeNull();
     expect(screen.getAllByRole('link', { name: /打开黄历/ })[0].getAttribute('href')).toBe('/huangli/app/');
     expect(started).toBe(0);
   });

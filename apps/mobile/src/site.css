@@ -276,3 +276,69 @@
 /* 梅花易数未开放（domain/launch.ts MEIHUA_OPEN）：原来「开始问卦」的位置，看得见、点不了。 */
 .ww .is-soon, .ww .btn.gold.is-soon { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px dashed rgba(198, 177, 139, 0.7); box-shadow: none; color: var(--jin); cursor: default; filter: none; }
 .ww .btn.gold.is-soon::after { display: none; }
+
+/* ---------- 公司主页改版（2026-12-09）：黄历做主角，右边是黄历「今日」页实图；梅花易数一行；账号一张分隔线清单 ---------- */
+.ww .hm-hero { padding: 36px 0 0; }
+.ww .hm-in { position: relative; display: grid; gap: 32px; }
+.ww .hm-hero h1 { margin: 0; font: 400 34px/1.35 var(--song); letter-spacing: .04em; color: var(--ya); text-wrap: balance; }
+.ww .hm-lead { margin: 14px 0 0; max-width: 30em; font-size: 16px; line-height: 1.85; color: var(--ya-2); text-wrap: pretty; }
+.ww .hm-hl { margin-top: 28px; padding: 22px 20px 20px; border: 1px solid var(--gold-rule); border-radius: 16px; background: rgba(243, 238, 228, .045); }
+.ww .hm-hl-head { display: flex; align-items: center; gap: 14px; }
+.ww .hm-hl-head img { flex: none; width: 52px; height: 52px; border-radius: 12px; }
+.ww .hm-hl h2 { margin: 0; font: 400 28px/1.2 var(--song); letter-spacing: .06em; color: var(--ya); }
+.ww .hm-state { margin: 4px 0 0; font-size: 13.5px; color: var(--jin); }
+.ww .hm-hl-desc { margin: 16px 0 0; font-size: 15.5px; line-height: 1.85; color: var(--ya-2); text-wrap: pretty; }
+.ww .hm-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.6; color: rgba(243, 238, 228, .72); }
+.ww .hm-facts li { position: relative; padding-left: 14px; }
+.ww .hm-facts li::before { content: ''; position: absolute; left: 0; top: .66em; width: 5px; height: 5px; border-radius: 1px; background: var(--jin); opacity: .8; }
+.ww .hm-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 22px; }
+.ww .hm-ctas .btn { flex: 1 1 100%; height: 50px; padding: 0 28px; font-size: 16px; }
+.ww .hm-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--jin); font-size: 15px; text-decoration: none; }
+.ww .hm-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ww .hm-shot { display: block; justify-self: center; width: min(100%, 360px); aspect-ratio: 390 / 520; border-radius: 16px; overflow: hidden; background: #f4ecd6; box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .7); }
+.ww .hm-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent); mask-image: linear-gradient(to bottom, #000 84%, transparent); }
+.ww .hm-shot:focus-visible, .ww .hm-mh:focus-visible, .ww .hm-more:focus-visible { outline: 2px solid var(--jin); outline-offset: 4px; }
+.ww .hm-next { position: relative; padding-top: 36px; padding-bottom: 44px; }
+.ww .hm-mh { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; padding: 16px 18px; border: 1px solid var(--gold-rule); border-radius: 12px; color: var(--ya); text-decoration: none; background: rgba(27, 34, 31, .55); }
+.ww .hm-mh:hover { border-color: var(--jin); }
+.ww .hm-mh b { font: 400 19px var(--song); letter-spacing: .06em; }
+.ww .hm-mh-state { justify-self: start; padding: 1px 8px; border: 1px dashed rgba(198, 177, 139, .7); border-radius: 4px; font-size: 12.5px; color: var(--jin); }
+.ww .hm-mh-desc { grid-column: 1 / 3; font-size: 14px; line-height: 1.7; color: rgba(243, 238, 228, .7); }
+.ww .hm-mh-go { grid-row: 1 / 3; grid-column: 3; font-size: 22px; color: var(--jin); }
+.ww .hm-mh-start { margin-top: 12px; }
+.ww .hm-later { margin: 14px 0 0; font-size: 13.5px; color: rgba(243, 238, 228, .55); }
+.ww .hm-acct-in { display: grid; gap: 24px; }
+.ww .hm-acct h2.sec { margin: 0; }
+.ww .hm-acct-lead { margin: 12px 0 0; font-size: 15.5px; line-height: 1.85; color: var(--mo-2); }
+.ww .hm-acct dl { margin: 0; border-top: 1px solid var(--rule); }
+.ww .hm-acct dl > div { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.ww .hm-acct dt { font: 400 18px/1.6 var(--song); letter-spacing: .08em; color: var(--mo); }
+.ww .hm-acct dd { margin: 0; font-size: 15.5px; line-height: 1.85; color: var(--mo-2); }
+.ww .hm-acct dd .hm-more { margin-left: 10px; min-height: 0; color: var(--mo); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+.ww .hm-arrow { margin-left: 6px; }
+@media (min-width: 720px) {
+  .ww .hm-hero { padding-top: 64px; }
+  .ww .hm-hero h1 { font-size: 46px; }
+  .ww .hm-lead { font-size: 17px; }
+  .ww .hm-hl { padding: 28px 28px 26px; }
+  .ww .hm-ctas .btn { flex: none; }
+  .ww .hm-acct-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+}
+@media (min-width: 1024px) {
+  .ww .hm-hero { padding-top: 88px; }
+  .ww .hm-in { grid-template-columns: minmax(0, 1fr) 380px; gap: 72px; align-items: center; }
+  .ww .hm-hero h1 { font-size: clamp(44px, 4vw, 58px); }
+  .ww .hm-shot { width: 380px; aspect-ratio: 390 / 640; transform: rotate(1.2deg); transition: transform .3s ease; }
+  .ww .hm-shot:hover { transform: rotate(0) translateY(-4px); }
+  .ww .hm-next { display: flex; align-items: center; gap: 24px; padding-top: 48px; padding-bottom: 72px; }
+  .ww .hm-mh { flex: 1; max-width: 760px; }
+  .ww .hm-later { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ww .hm-shot, .ww .hm-shot:hover { transform: none; transition: none; } }
+/* 关于我们「我们的产品」：与首页同一张黄历卡和梅花易数一行 */
+.ww .hm-prod { padding-top: 56px; }
+.ww .hm-prod-h { margin: 0; font: 400 28px/1.3 var(--song); letter-spacing: .05em; color: var(--ya); }
+.ww .hm-prod .hm-hl { max-width: 760px; }
+@media (min-width: 1024px) { .ww .hm-prod { padding-top: 96px; } .ww .hm-prod-h { font-size: 36px; } }
+/* 标题不剩一两个字一行（2026-12-09） */
+.ww h1, .ww h2, .ww h3 { text-wrap: balance; }

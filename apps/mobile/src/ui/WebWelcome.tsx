@@ -667,30 +667,44 @@ function AppBar() {
 }
 
 /** 两款产品卡（公司主页、关于我们）。 */
-function CoProducts({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void }) {
+/** 黄历主卡（首页与关于我们共用，2026-12-09）：已上线的产品做主角。 */
+function HuangliBlock() {
   return (
-    <div className="co-prods">
-      <article className="co-prod">
-        <p className="co-ask">我要选日子</p>
-        <h2>问卦•黄历</h2>
-        <p>选一件要办的事，好日子直接标在日历上，每一天用白话写明为什么。七部择日古书逐日合看，再合事主生年与住宅坐向。</p>
-        <p className="co-meta">每日宜忌免费 · 105 件事可选日 · 职业择日师可出日课</p>
-        <div className="co-ctas">
-          <a className="btn gold" href="/huangli/app/">打开黄历 →</a>
-          <a className="btn line" href="/huangli">了解黄历</a>
+    <article className="hm-hl" aria-labelledby="hm-hl-name">
+      <div className="hm-hl-head">
+        <img src="/huangli/img/apple-touch-icon.png" width={56} height={56} alt="" />
+        <div>
+          <h2 id="hm-hl-name">问卦•黄历</h2>
+          <p className="hm-state">已上线 · 手机、电脑都能用，不用登录</p>
         </div>
-      </article>
-      <article className="co-prod">
-        <p className="co-ask">{MEIHUA_OPEN ? '我要问一件事' : '我要问一件事 · 即将上线'}</p>
-        <h2>问卦 · 梅花易数</h2>
-        <p>立一个具体的问题，按《梅花易数》古法起卦，读为这一盘写定的断语：成不成、卡在哪、应期在哪几天。</p>
-        <p className="co-meta">{MEIHUA_OPEN ? '每天一卦免费 · 4,608 篇断语逐篇人工审定' : '断语正在逐篇修订，写好即开放'}</p>
-        <div className="co-ctas">
-          {MEIHUA_OPEN ? <button type="button" className="btn gold" onClick={onStart}>开始问卦 →</button> : <Soon />}
-          <a className="btn line" href="/meihua" onClick={onMeihua}>了解梅花易数</a>
-        </div>
-      </article>
-    </div>
+      </div>
+      <p className="hm-hl-desc">选一件要办的事——结婚、搬家、开业……好日子直接标在日历上，每一天都用白话写明为什么好、要留意什么、出自哪部古书。</p>
+      <ul className="hm-facts">
+        <li>每日宜忌免费</li>
+        <li>105 件事可挑日子</li>
+        <li>七部古书逐日合看</li>
+        <li>择日师可出日课</li>
+      </ul>
+      <div className="hm-ctas">
+        <a className="btn gold" href="/huangli/app/">打开黄历</a>
+        <a className="hm-more" href="/huangli">了解黄历与价格<span className="hm-arrow" aria-hidden="true">›</span></a>
+      </div>
+    </article>
+  );
+}
+
+/** 梅花易数一行（首页与关于我们共用）：未开放时只是一行「即将上线」，不跟黄历抢位置。 */
+function MeihuaStrip({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void }) {
+  return (
+    <>
+      <a className="hm-mh" href="/meihua" onClick={onMeihua}>
+        <b>问卦 · 梅花易数</b>
+        <span className="hm-mh-state">{MEIHUA_OPEN ? '已开放' : '即将上线'}</span>
+        <span className="hm-mh-desc">立一个具体的问题，按《梅花易数》古法起卦，读为这一盘写定的断语。</span>
+        <span className="hm-mh-go" aria-hidden="true">›</span>
+      </a>
+      {MEIHUA_OPEN && <button type="button" className="btn line hm-mh-start" onClick={onStart}>开始问卦</button>}
+    </>
   );
 }
 
@@ -701,7 +715,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
       <section className="about-hero">
         <div className="main wrap">
           <div>
-            <p className="kicker">关于我们 · ABOUT WENGUA LABS</p>
+            <p className="kicker">关于我们</p>
             <h1>
               整理古籍，
               <br />
@@ -718,7 +732,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           </div>
         </div>
         <div className="strip">
-          <div><b>2</b><span>款应用：问卦•黄历、问卦 · 梅花易数</span></div>
+          <div><b>105</b><span>件事可挑日子，七部择日古书逐日合看</span></div>
           <div><b>40+</b><span>部择日、历法与术数古籍，整理进黄历</span></div>
           <div><b>20+</b><span>部易学古籍，校理为梅花易数断语的依据</span></div>
           <div><b>0</b><span>广告与追踪，不出售任何数据</span></div>
@@ -739,11 +753,14 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         </div>
       </section>
 
-      <section className="sh-hero co-hero" id="products">
-        <div className="wrap co-hero-in">
-          <p className="sh-eyebrow">我们的产品</p>
-          <CoProducts onStart={onStart} onMeihua={onMeihua} />
-          <p className="co-more">一个问卦账号，两款通用。大六壬、奇门、紫微等门类陆续推出。</p>
+      <section className="sh-hero hm-hero hm-prod" id="products">
+        <div className="wrap">
+          <h2 className="hm-prod-h">我们的产品</h2>
+          <HuangliBlock />
+        </div>
+        <div className="wrap hm-next">
+          <MeihuaStrip onStart={onStart} onMeihua={onMeihua} />
+          <p className="hm-later">一个问卦账号，两款通用。大六壬、奇门、紫微等门类陆续推出。</p>
         </div>
       </section>
 
@@ -762,32 +779,41 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
 
 /** 公司主页（2026-12-07）：Wengua Labs 与两款产品；梅花易数的长介绍在 /meihua，黄历的在 /huangli。 */
 function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void; onAbout: (e: React.MouseEvent) => void }) {
+  // 2026-12-09 改版：黄历是已上线的产品，做主角，右边放黄历「今日」页实图；梅花易数收成一行；说法不重复。
   return (
     <>
-      <section className="sh-hero co-hero">
-        <GoldDust />
+      <section className="sh-hero hm-hero">
         <InkHills />
-        <div className="wrap co-hero-in">
-          <p className="sh-eyebrow">WENGUA LABS · 易学 × 人工智能</p>
-          <h1>
-            <span>把千年易学，</span>
-            <br />
-            <span>做成好用的工具。</span>
-          </h1>
-          <p className="sh-lead">我们校理易学与择日古籍，做成有出处、能核对的应用。现在有两款：按要办的事选日子的问卦•黄历，与起卦问事的问卦 · 梅花易数{MEIHUA_OPEN ? '' : '（即将上线）'}。一个问卦账号，两款通用。</p>
-          <CoProducts onStart={onStart} onMeihua={onMeihua} />
-          <p className="co-more">大六壬、奇门、紫微等门类陆续推出。</p>
+        <div className="wrap hm-in">
+          <div className="hm-copy">
+            <h1>
+              <span>把千年易学，</span>
+              <br />
+              <span>做成好用的工具。</span>
+            </h1>
+            <p className="hm-lead">Wengua Labs 校理择日与易学古籍，做成每个结论都写明出处、经得起核对的应用。</p>
+            <HuangliBlock />
+          </div>
+          <a className="hm-shot" href="/huangli/app/" aria-label="打开问卦•黄历">
+            <img src="/huangli/img/today.webp" width={390} height={705} alt="问卦•黄历的「今日」页（示例 2026 年 12 月 24 日）：黄道日、成日，总的来说吉利；宜理发剃头、祭祀拜神、宴客开席，忌开业开张、破土动工" />
+          </a>
+        </div>
+        <div className="wrap hm-next">
+          <MeihuaStrip onStart={onStart} onMeihua={onMeihua} />
+          <p className="hm-later">大六壬、奇门、紫微等门类陆续推出。</p>
         </div>
       </section>
-      <section className="sh-sec" id="account">
-        <div className="wrap">
-          <p className="kicker">一个账号</p>
-          <h2 className="sec">一个问卦账号，两款产品通用</h2>
-          <div className="co-acct">
-            <div><h3>同一次登录</h3><p>在 wengualabs.com 登录一次，问卦•黄历与问卦 · 梅花易数都认。Apple、Google 或邮箱登录。</p></div>
-            <div><h3>会员怎么算</h3><p>问卦 · 梅花易数的会员（含永久会员）可直接使用黄历会员功能。问卦•黄历会员（$5.99 / 月或 $29.99 / 年，前 3 天免费）只含黄历。</p></div>
-            <div><h3>有据可查</h3><p>断语与择日都从古籍推出，引文逐字对照原文；不做广告与追踪，不出售任何数据。 <a className="text-link" href="/about" onClick={onAbout}>关于我们 →</a></p></div>
+      <section className="sh-sec hm-acct" id="account">
+        <div className="wrap hm-acct-in">
+          <div>
+            <h2 className="sec">一个问卦账号，两款通用</h2>
+            <p className="hm-acct-lead">黄历与梅花易数用同一个账号登录，记录跟着账号走。</p>
           </div>
+          <dl>
+            <div><dt>登录</dt><dd>在 wengualabs.com 登录一次，两款都认；Apple、Google 或邮箱验证码，不用另设密码。</dd></div>
+            <div><dt>会员</dt><dd>梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员 $5.99 / 月或 $29.99 / 年，前 3 天免费，只含黄历。</dd></div>
+            <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据。<a className="hm-more" href="/about" onClick={onAbout}>关于我们<span className="hm-arrow" aria-hidden="true">›</span></a></dd></div>
+          </dl>
         </div>
       </section>
     </>
