@@ -104,7 +104,7 @@
 
 <h3>发给服务器推算的内容</h3>
 <p>为了算出每天的宜忌、按事挑日子和时辰，网页会把这些发给我们的服务器：要查的日期或月份、要办的事；从「我家」或委托资料推出的生年干支（如「甲子」，按立春分年）；房子、店铺或坟的朝向（二十四山之一）；婚嫁等事填的双方生肖、选填的生年干支和父母是否健在的勾选；你的设备所在时区与北京时间的时差（在海外时按当地钟点排时辰）。生日、出生时刻、称呼、处所名、委托人资料、长辈的出生年都不发出。生年干支和朝向放在加密传送的请求正文里，不写进网址。服务器只用这些算出这一次的结果，不保存。</p>
-<p>八字合婚、起名、解梦等推算在你的设备上算，只从服务器取公用的古书数据表，你填的姓名、生日不发出。在「典籍」里检索时，检索词会发到服务器查找。</p>
+<p>八字合婚、起名、解梦等推算在你的设备上算，只从服务器取公用的古书数据表，你填的姓名、生日不发出；只有八字合婚查婚期的好日子时，会把两人的生肖发给服务器，点了「用我家的生日」的，另带「我家」两人的出生年干支和房子朝向（和选日子同一套），服务器算完不保存。在「典籍」里检索时，检索词会发到服务器查找。</p>
 
 <h3>分享</h3>
 <p>分享的图片和文字在你的设备上生成，由你自己发出。分享链接带：要办的事、月份与日期；这一天的等级（按家里情况升降过的，另带没升降时的等级）与好时辰；这一天「要留意」的一句提醒（每件事都带，可能写到冲谁、属什么，如「这个月和我（属马）的生肖相冲」）；婚嫁等事的双方生肖和父母是否健在的勾选；为谁办（为孩子办事时只带孩子的生肖，不带出生年）。会员分享的链接另带一段服务器签名，防止别人改动等级：签名时服务器按你交来的生年干支、坐山和双方生肖把这一天再算一次，对得上才签，算完不保存。链接不带生日、称呼和处所名。</p>
@@ -173,7 +173,7 @@
 
 <h3>What is sent to our server for calculation</h3>
 <p>To work out each day’s suitable and unsuitable activities and to pick days and hours for a task, the page sends our server: the date or month and the task; the birth-year stem-branch (such as 甲子, counted from the Start of Spring) derived from My family or a commission; the facing direction (one of the 24 mountains) of a home, shop or grave; for weddings and similar tasks, both people’s zodiac animals, optional birth-year stem-branches and whether their parents are living; and your device’s time-zone offset from Beijing time (so hours follow local clock time abroad). Birth dates, birth times, names, place names, client details and elders’ birth years are not sent. Stem-branches and facing directions travel in the body of an encrypted request, never in the web address. The server uses them only to compute that answer and does not keep them.</p>
-<p>Tools such as marriage compatibility, baby naming and dream reading run on your device; they only download shared tables from the classical texts, and the names and birth dates you enter are not sent. When you search the Classics, your search words are sent to our server to find matches.</p>
+<p>Tools such as marriage compatibility, baby naming and dream reading run on your device; they only download shared tables from the classical texts, and the names and birth dates you enter are not sent. The one exception: when marriage compatibility looks up good wedding days, both people’s zodiac animals are sent to our server, and if you used “用我家的生日” (use My family’s birth dates), also the two birth-year stem-branches and the home’s facing direction from My family (the same as when picking a day); the server keeps nothing. When you search the Classics, your search words are sent to our server to find matches.</p>
 
 <h3>Sharing</h3>
 <p>Share images and text are made on your device and sent by you. A share link carries the task, month and date; the day’s grade (and, where your family details moved it up or down, the grade without them) and good hours; the day’s one-line “take note” reminder (carried for every task, and it may mention who clashes and their zodiac animal, such as “this month clashes with my sign (Horse)”); for weddings and similar tasks both zodiac animals and the parents-living choices; and whom it is for (for a child, only the child’s zodiac animal, not the birth year). A link shared by a member also carries a server signature so the grade cannot be altered: to sign, the server recomputes that day from the birth-year stem-branches, facing direction and zodiac animals you send, signs only if the result matches, and keeps nothing. It does not carry birth dates, names or place names.</p>
