@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>找不到这一页 · Wengua Labs</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1b221f">
+<script>try{var t=localStorage.getItem('wengua.web.theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
+<style>
+/* 找不到页面（2026-12-09）：site/worker.js 对不认识的地址回这一页，状态 404。顶栏、页脚与 company 等四页同一套。 */
+@font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+:root {
+  --lu: #202724; --jin: #c6b18b; --ya: #f3eee4; --ya-2: rgba(243, 238, 228, .72); --gold-rule: rgba(198, 177, 139, .26);
+  --xuan: #f3eedf; --card: #f8f4ea; --mo: #17252a; --mo-2: #3d4a4e; --mo-3: #5f6a6c; --zhu: #ac5145; --tong: #8f7650; --rule: rgba(23, 37, 42, .14);
+  --song: 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif;
+  --sans: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--xuan); color: var(--mo); font: 15px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+.lost { background: radial-gradient(ellipse 70% 80% at 72% 45%, #2b352f 0%, #202724 55%, #1b221f 100%); color: var(--ya); }
+.lost-in { max-width: 760px; margin: 0 auto; padding: 96px 24px 104px; }
+.lost .code { margin: 0; font: 12px var(--sans); letter-spacing: .28em; color: var(--jin); }
+.lost h1 { margin: 18px 0 0; font: 400 44px/1.3 var(--song); letter-spacing: .04em; text-wrap: balance; }
+.lost p.lead { margin: 18px 0 0; max-width: 32em; font-size: 16px; line-height: 1.9; color: var(--ya-2); }
+.go { display: grid; gap: 12px; margin: 40px 0 0; padding: 0; list-style: none; }
+.go a { display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 14px 20px; border: 1px solid var(--gold-rule); border-radius: 12px; background: rgba(243, 238, 228, .04); }
+.go a:hover { border-color: var(--jin); }
+.go a:focus-visible { outline: 2px solid var(--jin); outline-offset: 3px; }
+.go b { font: 400 19px var(--song); letter-spacing: .06em; color: var(--ya); }
+.go span { flex: 1; font-size: 14px; color: var(--ya-2); }
+.go i { font-style: normal; font-size: 20px; color: var(--jin); }
+@media (max-width: 560px) {
+  .lost-in { padding: 64px 20px 72px; }
+  .lost h1 { font-size: 32px; }
+  .go a { flex-wrap: wrap; gap: 2px 12px; }
+  .go span { order: 3; flex-basis: 100%; }
+  .go b { flex: 1; }
+}
+
+  /* 顶栏、页脚、夜间（2026-12-09）：与首页同一套（apps/mobile/src/site.css 的 .sn、.sf）；四个静态页（company、support、privacy、terms）各带一份，改一处要四处同改。 */
+  .sn { position: sticky; top: 0; z-index: 20; background: #1b221f; border-bottom: 1px solid var(--gold-rule); color: var(--ya); }
+  .sn a, .sf a { text-decoration: none; color: inherit; }
+  .sn-in { display: flex; align-items: center; gap: 8px; height: 60px; max-width: 1240px; margin: 0 auto; padding: 0 12px 0 16px; }
+  .sn-brand { display: flex; align-items: center; gap: 10px; flex: none; min-height: 44px; margin-right: auto; }
+  .sn-brand svg { width: 22px; height: 24px; fill: var(--jin); }
+  .sn-brand span { display: flex; flex-direction: column; line-height: 1.1; }
+  .sn-brand b { font: 400 18px var(--song); letter-spacing: .18em; color: var(--ya); }
+  .sn-brand small { margin-top: 3px; font: 600 9px var(--sans); letter-spacing: .24em; color: var(--jin); }
+  html { background: #1b221f; }  /* Safari 状态栏与上下回弹处取这个色：与顶栏、页脚同色 */
+  h1, h2, h3, .kicker { text-wrap: balance; }
+  .sn-links { display: none; }
+  .sn .sn-go { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--jin); color: var(--lu); font: 600 14px var(--sans); letter-spacing: .04em; white-space: nowrap; }
+  .sn .sn-go:hover { filter: brightness(1.06); }
+  .sn-menu > summary { list-style: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; color: var(--ya-2); cursor: pointer; }
+  .sn-menu > summary::-webkit-details-marker { display: none; }
+  .sn-menu > summary:hover { color: var(--jin); }
+  .sn-menu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  .sn-menu .x, .sn-menu[open] .bars { display: none; }
+  .sn-menu[open] .x { display: block; }
+  .sn-menu nav { position: absolute; left: 0; right: 0; top: 100%; display: flex; flex-direction: column; padding: 4px 16px 14px; background: #1b221f; border-bottom: 1px solid var(--gold-rule); }
+  .sn-menu nav a { display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 4px; border-bottom: 1px solid rgba(198, 177, 139, .12); font: 16px var(--sans); color: var(--ya); }
+  .sn-menu nav a::after { content: '›'; color: var(--jin); font-size: 20px; }
+  .sn-menu nav a[aria-current] { color: var(--jin); }
+  .sn a:focus-visible, .sn summary:focus-visible, .sf a:focus-visible { outline: 2px solid var(--jin); outline-offset: 3px; border-radius: 4px; }
+  @media (min-width: 1080px) {
+    .sn-in { height: 68px; padding: 0 32px; gap: 28px; }
+    .sn-links { display: flex; align-items: center; gap: 22px; font: 15px var(--sans); color: var(--ya-2); white-space: nowrap; }
+    .sn-links a { padding: 10px 0; }
+    .sn-links a:hover, .sn-links a[aria-current] { color: var(--jin); }
+    .sn .sn-go { height: 40px; padding: 0 22px; font-size: 15px; }
+    .sn-menu { display: none; }
+  }
+  .sf { padding: 40px 0 28px; background: #171d1b; color: rgba(243, 238, 228, .7); font: 14px/1.7 var(--sans); }
+  .sf-in, .sf-legal { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .sf-in { display: grid; gap: 28px; }
+  .sf p { margin: 0 0 8px; color: inherit; }
+  .sf-brand { display: flex; align-items: center; gap: 10px; }
+  .sf-brand svg { width: 22px; height: 24px; fill: var(--jin); }
+  .sf-brand b { font: 400 18px var(--song); letter-spacing: .12em; color: var(--ya); }
+  .sf-co p { line-height: 1.8; max-width: 30em; }
+  .sf-co a { color: var(--jin); }
+  .sf-links { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .sf-links div { display: flex; flex-direction: column; gap: 2px; }
+  .sf-links b { margin-bottom: 6px; }
+  .sf-links a { padding: 5px 0; } /* 能点的地方不小于 32px 高 */
+  .sf-links b { font: 600 12px var(--sans); letter-spacing: .18em; color: var(--jin); }
+  .sf-links a:hover { color: var(--ya); }
+  .sf .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(198, 177, 139, .14); font-size: 12px; color: rgba(243, 238, 228, .45); }
+  @media (min-width: 720px) {
+    .sf { padding: 56px 0 32px; }
+    .sf-in { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; }
+    .sf-links { grid-template-columns: repeat(3, auto); gap: 20px 56px; }
+    .sf .sf-legal { margin-top: 32px; }
+  }
+  /* 夜间：首页右上角选过就跟着它（localStorage wengua.web.theme），没选过跟系统 */
+  html.dark { --xuan: #151b19; --mo: #ece6d6; --mo-2: rgba(236, 230, 214, .8); --mo-3: rgba(236, 230, 214, .6); --rule: rgba(198, 177, 139, .2); --zhu: #d77b69; --tong: #c9ad7f; --card: #1d2522; color-scheme: dark; }
+  html.dark body { background: var(--xuan); }
+  html.dark .contact { border: 1px solid var(--gold-rule); }
+
+</style>
+</head>
+<body>
+<header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">问卦•黄历</a><a href="/meihua">问卦 · 梅花易数</a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">问卦•黄历</a><a href="/meihua">问卦 · 梅花易数</a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support">帮助</a></nav></details></div></header>
+<main class="lost">
+  <div class="lost-in">
+    <p class="code">404 · 找不到这一页</p>
+    <h1>这个地址没有页面。</h1>
+    <p class="lead">可能是地址打错了，或者这一页已经搬走。下面是常去的地方；仍然找不到，请来信 <a href="mailto:support@wengualabs.com" style="color:var(--jin)">support@wengualabs.com</a>。</p>
+    <ul class="go">
+      <li><a href="/huangli/app/"><b>打开黄历</b><span>今日宜忌，按要办的事选日子</span><i aria-hidden="true">›</i></a></li>
+      <li><a href="/meihua"><b>问卦 · 梅花易数</b><span>即将上线，先看看断语怎么写</span><i aria-hidden="true">›</i></a></li>
+      <li><a href="/"><b>Wengua Labs 首页</b><span>两款产品与公司介绍</span><i aria-hidden="true">›</i></a></li>
+    </ul>
+  </div>
+</main>
+<footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>易学 · 术数。两款产品：问卦•黄历，与问卦 · 梅花易数；大六壬、奇门、紫微等门类陆续推出。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦•黄历</b><a href="/huangli">产品介绍</a><a href="/huangli/app/">打开黄历</a></div><div><b>问卦 · 梅花易数</b><a href="/meihua#method">我们的方法</a><a href="/meihua#reading">一次问卦</a><a href="/meihua#price">价格</a><a href="/meihua#faq">常见问题</a></div><div><b>公司</b><a href="/about">关于我们</a><a href="/company">公司介绍 Company</a><a href="/privacy">隐私政策 Privacy</a><a href="/terms">使用条款 Terms</a><a href="/support">帮助 Support</a></div></nav></div><p class="sf-legal">© 2026 Wengua Labs LLC · 依传统易学所作的解读，供参考，不是对未来的保证。</p></footer>
+</body>
+</html>

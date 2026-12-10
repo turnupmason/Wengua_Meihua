@@ -10,6 +10,8 @@
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
+    // ASSETS：worker.js 用它回 404.html（不认识的网页地址）。
+    "binding": "ASSETS",
     // /privacy serves privacy.html. A path with no file here goes to worker.js (the web app).
     "html_handling": "auto-trailing-slash"
   },

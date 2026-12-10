@@ -728,3 +728,8 @@
 .ww .gnav .ww-close { flex: none; width: 40px; height: 40px; margin-right: -6px; border: 0; background: none; color: var(--jin); font: 22px var(--sans); cursor: pointer; }
 .ww .gnav .links a.ww-switch { display: inline; color: var(--jin); font-size: 15px; letter-spacing: 0.08em; }
 .ww.is-app .gnav .brand b { display: inline; }
+/* 网页 /meihua 的问卦•黄历：黄历 App 截图（2026-12-09） */
+.ww .hl-shot { transform: none; border-radius: 16px; overflow: hidden; aspect-ratio: 390 / 560; background: #f4ecd6; }
+.ww .hl-shot:hover { transform: translateY(-4px); }
+.ww .hl-promo.is-web .hl-points span { text-wrap: pretty; }
+.ww .hl-shot img { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }

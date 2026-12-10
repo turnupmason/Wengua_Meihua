@@ -51,7 +51,7 @@
   }
 
   /* 顶栏、页脚、夜间（2026-12-09）：与首页同一套（apps/mobile/src/site.css 的 .sn、.sf）；四个静态页（company、support、privacy、terms）各带一份，改一处要四处同改。 */
-  .sn { position: sticky; top: 0; z-index: 20; background: rgba(27, 34, 31, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--gold-rule); color: var(--ya); }
+  .sn { position: sticky; top: 0; z-index: 20; background: #1b221f; border-bottom: 1px solid var(--gold-rule); color: var(--ya); }
   .sn a, .sf a { text-decoration: none; color: inherit; }
   .sn-in { display: flex; align-items: center; gap: 8px; height: 60px; max-width: 1240px; margin: 0 auto; padding: 0 12px 0 16px; }
   .sn-brand { display: flex; align-items: center; gap: 10px; flex: none; min-height: 44px; margin-right: auto; }
@@ -59,6 +59,8 @@
   .sn-brand span { display: flex; flex-direction: column; line-height: 1.1; }
   .sn-brand b { font: 400 18px var(--song); letter-spacing: .18em; color: var(--ya); }
   .sn-brand small { margin-top: 3px; font: 600 9px var(--sans); letter-spacing: .24em; color: var(--jin); }
+  html { background: #1b221f; }  /* Safari 状态栏与上下回弹处取这个色：与顶栏、页脚同色 */
+  h1, h2, h3, .kicker { text-wrap: balance; }
   .sn-links { display: none; }
   .sn .sn-go { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--jin); color: var(--lu); font: 600 14px var(--sans); letter-spacing: .04em; white-space: nowrap; }
   .sn .sn-go:hover { filter: brightness(1.06); }
@@ -76,6 +78,7 @@
   @media (min-width: 1080px) {
     .sn-in { height: 68px; padding: 0 32px; gap: 28px; }
     .sn-links { display: flex; align-items: center; gap: 22px; font: 15px var(--sans); color: var(--ya-2); white-space: nowrap; }
+    .sn-links a { padding: 10px 0; }
     .sn-links a:hover, .sn-links a[aria-current] { color: var(--jin); }
     .sn .sn-go { height: 40px; padding: 0 22px; font-size: 15px; }
     .sn-menu { display: none; }

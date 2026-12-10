@@ -23,12 +23,17 @@ are plain pages kept here.
   `apple-touch-icon.png` and the share card `og.png` (1200×630; `/`, `/about` and `/meihua` use it through
   `apps/mobile/index.html`) live in `public/`. The four plain pages (`company`, `support`, `privacy`, `terms`) share one
   header and footer, copied into each page: the same as the homepage's (`.sn`, `.sf` in `apps/mobile/src/site.css`).
-  Change one, change all four (and copy `privacy.html` to the app, below). They follow the homepage's day/night choice
-  (`localStorage` `wengua.web.theme`), else the system.
+  Change one, change all five with `404.html` (and copy `privacy.html` to the app, below). They follow the homepage's
+  day/night choice (`localStorage` `wengua.web.theme`), else the system. The header is opaque on purpose: iPhone Safari
+  takes the status-bar colour from it (a see-through header left a cream strip above it).
+- **404**: `worker.js` answers an address that is no page with `public/404.html` and status 404 (through the `ASSETS`
+  binding in `wrangler.jsonc`). The web app's own pages are `/`, `/about`, `/meihua` and `/app`; files with an extension
+  and `/api/*` still go to the web app. Add a new web-app page to `APP_PAGES` in `worker.js`, or it will 404.
+  Check: `node site/worker-check.mjs`.
 - **/huangli** is a copy of `turnupmason/Wengua_Huangli` `site/huangli/`. On 2026-12-09 it was recoloured here to the
   黄历 app's redesign (ink buttons; green only for 宜/吉, red only for 忌/凶), its screenshots retaken from that redesign,
-  and given its own share card `huangli/img/og.png`. Copy these back to Wengua_Huangli before the next copy from there,
-  or they are lost.
+  and given its own share card `huangli/img/og.png`. The same files are on Wengua_Huangli branch
+  `claude/site-huangli-sync` (commit `112fccc`, local only): merge both together, or the next copy from there undoes this.
 - **Terms of Use** (2026-12-09, draft for the founder): `public/terms.html`, one page for every product (梅花易数 and 黄历); it has no copy in the app. The app's membership sheet still links Apple's standard EULA unless `VITE_TERMS_URL` is set.
 - **Privacy policy**: `public/privacy.html` is a copy of `apps/mobile/public/legal/privacy.html`. Edit the
   app's copy, then copy it here; `apps/mobile/tests/paywall.test.tsx` checks that the two match.

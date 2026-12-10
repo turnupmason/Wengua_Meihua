@@ -175,9 +175,34 @@ function CountUp({ value }: { value: number }) {
 
 
 /** 首页与关于页的「黄历择日」：左边说清楚做什么，右边是今天这一页黄历。 */
-function TodayAlmanac({ about = false, onStart }: { about?: boolean; onStart: () => void }) {
+function TodayAlmanac({ about = false, web = false, onStart }: { about?: boolean; web?: boolean; onStart: () => void }) {
   const [open, setOpen] = useState(false);
   const date = ymd(new Date());
+  // 网页 /meihua（2026-12-09）：介绍独立的问卦•黄历，图用黄历 App 截图；App 里仍是自带的黄历。
+  if (web) return (
+    <div className="hl-promo is-web">
+      <div className="hl-copy">
+        <p className="kicker">问卦•黄历</p>
+        <h2 className="sec">好日子，一眼看到</h2>
+        <p className="sec-lead">选一件要办的事，好日子直接标在日历上；点开哪一天，都用白话写明为什么好、要留意什么、出自哪部古书。</p>
+      </div>
+      <div className="hl-more">
+        <ul className="hl-points">
+          <li><b>105 件事</b><span>结婚、搬家、开业、动土、出行、入学……分 12 类，一件一件分开挑</span></li>
+          <li><b>七部古书合看</b><span>七部择日古书逐日合看，定上吉到大凶五等；说法不一，照实写出</span></li>
+          <li><b>看家里人</b><span>填了「我家」，当天冲到家里谁会点名；婚嫁看两位新人</span></li>
+          <li><b>历法逐日核对</b><span>1901 至 2099 年每一天的农历、节气、干支，都与香港天文台比对过</span></li>
+        </ul>
+        <div className="hl-cta">
+          <a className="btn gold" href="/huangli/app/">打开黄历 →</a>
+          <span>每日宜忌免费；梅花易数会员可直接用黄历会员功能</span>
+        </div>
+      </div>
+      <a className="hl-leaf hl-shot" href="/huangli">
+        <img src="/huangli/img/today.webp" width={390} height={705} alt="问卦•黄历的「今日」页：日期、总的来说、宜与忌" loading="lazy" />
+      </a>
+    </div>
+  );
   return (
     <div className={`hl-promo ${about ? 'is-about' : ''}`}>
       <div className="hl-copy">
@@ -229,8 +254,22 @@ const VS_ROWS: [string, string, string, string, string][] = [
   ['价格', '免费或低价', '通用服务订阅', '按次收费，价格不一', '每天一卦免费；会员年付折合每月约 $5.83'],
 ];
 
+/** 网页上「黄历择日」一行讲问卦•黄历；App 里讲自带的黄历。 */
+const vsRows = (web: boolean) => (web ? VS_ROWS.map((r) => (r[0] === '黄历择日' ? ([...r.slice(0, 4), '问卦•黄历：七部择日古书逐日合看，105 件事整月标出吉日'] as typeof r) : r)) : VS_ROWS);
+
+/** 网页上的「黄历」问答：讲问卦•黄历（与 /huangli 页、使用条款一致）。 */
+const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
+  group: '黄历',
+  items: [
+    { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 105 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
+    { q: '黄历的宜忌依据什么？', a: '七部择日古书逐日合看，定上吉、次吉、平、凶、大凶五等；书与书说法不一，照实写出来，各书当天的原话可以点开看。1901 至 2099 年每一天的农历、节气、干支，都与香港天文台的数据比对过。' },
+    { q: '黄历要付费吗？', a: '每天的宜忌、冲煞与好时辰免费看，不用登录。选一件事看本月的好日子与依据、按「我家」排除、婚嫁合双方、出日课，是会员功能：问卦•黄历会员 $5.99 / 月或 $29.99 / 年，前 3 天免费。择日是传统民俗参考。' },
+    { q: '梅花易数会员能用黄历吗？', a: '能。黄历与问卦 · 梅花易数用同一个问卦账号；梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。' },
+  ],
+};
+
 /** 常见问题，分五组。每一条都与 App、隐私政策和价格一致。 */
-const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
+const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
   {
     group: '断语',
     items: [
@@ -282,7 +321,8 @@ const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
 ];
 
 /** 常见问题：一次只展开一条，点开另一条时前一条自动收起，页面不会越拉越长（2026-12-03 用户要求）。 */
-function Faq() {
+function Faq({ web = false }: { web?: boolean }) {
+  const FAQ = web ? FAQ_ALL.map((g) => (g.group === '黄历' ? FAQ_HL_WEB : g)) : FAQ_ALL;
   const [group, setGroup] = useState(FAQ[0].group);
   const [open, setOpen] = useState<string | null>(FAQ[0].items[0].q);
   const current = FAQ.find((g) => g.group === group) ?? FAQ[0];
@@ -348,7 +388,7 @@ const RIVALS = ['常见起卦 App', '通用 AI 聊天', '网上真人测算'] as
  * 对比（2026-12-03 用户：手机上那个对比列表是乱的）。电脑上一张表；手机上先选跟谁比，再一行一行看
  * 「他们」与「问卦」两句，不再把四列挤成一堆。
  */
-function Compare() {
+function Compare({ web = false }: { web?: boolean }) {
   const [rival, setRival] = useState(0);
   return (
     <div className="sh-cmp">
@@ -364,7 +404,7 @@ function Compare() {
             </tr>
           </thead>
           <tbody>
-            {VS_ROWS.map(([k, a, b, c, us]) => (
+            {vsRows(web).map(([k, a, b, c, us]) => (
               <tr key={k}>
                 <th scope="row">{k}</th>
                 <td>{a}</td>
@@ -385,7 +425,7 @@ function Compare() {
           ))}
         </div>
         <ul>
-          {VS_ROWS.map(([k, ...v]) => (
+          {vsRows(web).map(([k, ...v]) => (
             <li key={k}>
               <h4>{k}</h4>
               <p className="them"><small>{RIVALS[rival]}</small>{v[rival]}</p>
@@ -1238,7 +1278,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="kicker">为什么选问卦</p>
               <h2 className="sec">同样起一卦，差在哪里</h2>
               <p className="sec-lead">常见的起卦 App 一卦一段通用解释；通用 AI 是你问一句、它临场编一段；网上真人测算全凭个人经验。问卦把断法落到每一种情形上，提前写好、逐篇审过，对错公开。</p>
-              <Compare />
+              <Compare web={!onClose} />
             </div>
           </section>
 
@@ -1256,7 +1296,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
 
           <section className="sh-sec" id="today">
             <div className="wrap">
-              <TodayAlmanac onStart={onStart} />
+              <TodayAlmanac web={!onClose} onStart={onStart} />
             </div>
           </section>
 
@@ -1278,7 +1318,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <div className="wrap">
               <p className="kicker">常见问题</p>
               <h2 className="sec">问之前，你可能想知道</h2>
-              <Faq />
+              <Faq web={!onClose} />
             </div>
           </section>
 
