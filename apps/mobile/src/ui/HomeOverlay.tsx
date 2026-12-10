@@ -8,7 +8,7 @@
  */
 import { PAPER } from './paper';
 import { goHomepage, onWeb } from './WebWelcome';
-import { BrandMark } from './BrandMark';
+import { BrandMark, BrandName } from './BrandMark';
 import { placeStore } from './placeStore';
 import { MeihuaSoon } from './MeihuaSoon';
 import { MEIHUA_OPEN } from '../domain/launch';
@@ -713,14 +713,12 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
               {onWeb() ? (
                 <a className="dark-brand" href="/" onClick={goHomepage} aria-label="问卦首页">
                 <BrandMark className="dark-mark" />
-                <b>{t.appLatin}</b>
-                <small>{t.homeBrandSub}</small>
+                <b><BrandName name={t.productName} /></b>
               </a>
               ) : (
                 <span className="dark-brand">
                 <BrandMark className="dark-mark" />
-                <b>{t.appLatin}</b>
-                <small>{t.homeBrandSub}</small>
+                <b><BrandName name={t.productName} /></b>
               </span>
               )}
               {onWeb() && (
@@ -767,14 +765,12 @@ export const HomeOverlay = memo(function HomeOverlay({ t, settings, form, error,
             <nav className="dark-links" aria-label={t.homeLinksLabel}>
               {me?.onStudy && (
                 <button type="button" onClick={me.onStudy}>
-                  <small>01 / THE METHOD</small>
                   <b>{t.homeWhyTitle}</b>
                   <span>{t.homeWhyText2}</span>
                   <i aria-hidden="true">↗</i>
                 </button>
               )}
               <button type="button" onClick={() => placeStore.set('records')}>
-                <small>02 / YOUR ARCHIVE</small>
                 <b>{t.homeArchiveTitle}</b>
                 <span>{t.homeArchiveText}</span>
                 <i aria-hidden="true">↗</i>

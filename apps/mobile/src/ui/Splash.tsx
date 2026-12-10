@@ -6,7 +6,7 @@
  * the tap dissolves this screen and the camera walks from the forecourt into the hall.
  */
 import { useEffect, useState } from 'react';
-import { BrandMark } from './BrandMark';
+import { BrandMark, BrandName } from './BrandMark';
 import { goHomepage, onWeb } from './WebWelcome';
 import { isSceneReady, onSceneReady } from '../scene/readiness';
 import type { Strings } from '../domain/i18n';
@@ -151,7 +151,7 @@ export function Splash({ t, progress, error, leaving, onEnter, onRetry, onSwitch
         <>
           <div className="splash-top" aria-hidden="true">
             <span className="splash-latin">{t.appLatin}</span>
-            <span>{t.brandMethodLatin}</span>
+            <span><BrandName name={t.productName} /></span>
           </div>
           <div className="splash-emblem" aria-hidden="true">
             <BrandMark />

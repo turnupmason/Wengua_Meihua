@@ -150,7 +150,7 @@ function Opening({ leaving, onSkip }: { leaving: boolean; onSkip: () => void }) 
         ))}
       </svg>
       <p className="fr-open-name">问卦</p>
-      <p className="fr-open-motto">观象知变 · 以理明心</p>
+      <p className="fr-open-motto">观象知变，以理明心</p>
       <p className="fr-open-latin">WENGUA LABS</p>
     </div>
   );
@@ -240,7 +240,7 @@ export function FirstRun({ start = 0, onDone, onMore, signedIn = false, opening 
     <div className={`fr${open !== 'off' ? ' is-opening' : ''}${open === 'leaving' ? ' is-revealing' : ''}`} role="dialog" aria-modal="true" aria-label="了解问卦" onClick={(e) => e.stopPropagation()}>
       {open !== 'off' && <Opening leaving={open === 'leaving'} onSkip={() => open === 'on' && setOpen('leaving')} />}
       <header className="fr-top">
-        <span className="fr-brand">WENGUA · 问卦</span>
+        <span className="fr-brand">问卦•梅花易数</span>
         {(!last || signedIn) && (
           <button type="button" className="fr-skip" onClick={onDone}>
             {signedIn ? '关闭' : '跳过'}

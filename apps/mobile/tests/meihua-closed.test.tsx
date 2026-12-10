@@ -35,7 +35,7 @@ describe('梅花易数即将上线', () => {
     expect(container.querySelector('button[type="submit"]')).toBeNull();
     const note = screen.getByRole('note', { name: '梅花易数即将上线' });
     expect(note.textContent).toContain('问事录里照常可看');
-    expect(screen.getByRole('link', { name: '去黄历 →' }).getAttribute('href')).toBe('/huangli/app/');
+    expect(screen.getByRole('link', { name: '去黄历' }).getAttribute('href')).toBe('/huangli/app/');
     expect(screen.getByRole('link', { name: '回首页' }).getAttribute('href')).toBe('/');
   });
 

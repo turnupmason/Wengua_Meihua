@@ -1,6 +1,6 @@
 # Wengua Labs 品牌标志
 
-2026-12-01 定稿：D · 问象，内为兑卦。总览图见 [wengua-brand-sheet.png](wengua-brand-sheet.png)。
+2026-12-01 定稿：D · 问象，内为兑卦。总览图见 [wengua-brand-sheet.png](wengua-brand-sheet.png)。两款 App 与官网共用的字号、组件、吉凶色、深色底与文案标准见 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)。
 
 ## 含义
 

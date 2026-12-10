@@ -1,0 +1,154 @@
+/*
+ * 问卦共用设计骨架（2026-12-10，规范见 brand/DESIGN_SYSTEM.md）：问卦•黄历与问卦•梅花易数用同一套
+ * 字号、间距、圆角、组件手感、吉凶颜色与深色底；梅花保留自己的金色、乾卦首页、毛笔字与深色仪式感。
+ * 本文件在其他样式之后、motion.css 之前载入（main.tsx），只统一形状、尺寸与语义色，不改版式。
+ */
+
+/* ---------- 变量（两款 App 同名同值） ---------- */
+:root {
+  /* 字号：13 注脚、14 小字、15 正文、17 标题／长读正文、20 小节标题、24 页标题；28 以上只给卦名等展示字 */
+  --fs-xs: 13px; --fs-sm: 14px; --fs-md: 15px; --fs-lg: 17px; --fs-xl: 20px; --fs-2xl: 24px; --fs-3xl: 28px;
+  --fs-input: 16px; /* 输入框不小于 16，iPhone 才不会点进去就放大 */
+  /* 间距 4 的倍数 */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  /* 圆角三档：页面大卡 16、卡内块 12、按钮与输入 10；印章式小标 4；只有可切换的标签用胶囊 */
+  --r-card: 16px; --r-block: 12px; --r-btn: 10px; --r-tag: 4px; --r-pill: 999px;
+  /* 点按区与控件高度 */
+  --hit: 44px; --h-input: 48px; --h-btn: 48px; --h-btn-lg: 52px;
+  /* 共用深色底（两款 App 与官网同一套）：页面、顶底栏、卡片、浮起的弹层 */
+  --dk-bg: #151b19; --dk-bar: #1b221f; --dk-card: #1d2522; --dk-raised: #232c29;
+  --dk-text: #ece6d6; --dk-text-2: rgba(236, 230, 214, 0.78); --dk-text-3: rgba(236, 230, 214, 0.58);
+  --dk-rule: rgba(236, 230, 214, 0.12); --dk-rule-2: rgba(236, 230, 214, 0.22);
+  /* 吉凶：绿只给吉／宜，红只给凶／忌，其余提醒用赭 */
+  --ji: #276a3f; --ji-bg: rgba(39, 106, 63, 0.12); --xiong: #b8261a; --xiong-bg: rgba(184, 38, 26, 0.1);
+  --amber: #7a5a22; --amber-bg: rgba(122, 90, 34, 0.1); --on-ji: #fffaf0;
+}
+body.paper.night {
+  --ji: #6db585; --ji-bg: rgba(109, 181, 133, 0.16); --xiong: #e8705f; --xiong-bg: rgba(232, 112, 95, 0.14);
+  --amber: #c9a86a; --amber-bg: rgba(201, 168, 106, 0.14); --on-ji: #151b19;
+}
+/* 深色页（首页、问事各步、开头页）上的提醒色 */
+body.paper :is(.home-panel.v3, .flow-page, .splash) { --amber: #c9a86a; }
+
+/* ---------- 品牌：「问卦•梅花易数」，宋体里「•」两边各收 .27em ---------- */
+.nm-dot { margin-inline: -0.27em; }
+body.paper :is(.dark-brand, .desk-brand) b {
+  font: 600 var(--fs-lg)/1.2 var(--song-head); letter-spacing: 0.08em; color: var(--ya); white-space: nowrap;
+}
+body.paper :is(.dark-brand, .desk-brand) { grid-template-columns: auto auto; row-gap: 0; min-height: var(--hit); }
+body.paper .dark-brand .dark-mark { grid-row: auto; }
+
+/* ---------- 焦点：键盘焦点一律 2px 实线框；纸上墨色，深色页金色 ---------- */
+body.paper :focus-visible { outline: 2px solid var(--mo); outline-offset: 2px; }
+body.paper :is(.home-panel.v3, .flow-page, .splash, .tab-bar, .desk-nav, .today-row) :focus-visible { outline-color: var(--jin); }
+body.paper [tabindex='-1']:focus-visible { outline: none; }
+
+/* ---------- 点按区不小于 44px ---------- */
+body.paper :is(.about-link, .dark-home, .text-btn, .alm-today-btn) { min-height: var(--hit); display: inline-flex; align-items: center; }
+body.paper .dark-menu { width: var(--hit); height: var(--hit); margin: -10px -12px 0 0; }
+body.paper .alm-nav { width: var(--hit); height: var(--hit); }
+body.paper .alm-page select { min-height: var(--hit); }
+body.paper .history-tabs button { min-height: var(--hit); }
+body.paper .mx-seg button { min-height: 40px; } /* 分段在 2px 的槽里：整槽 44 */
+body.paper .mx-member-btn { min-height: var(--hit); }
+body.paper .mx-row select, body.paper .mx-select { min-height: var(--hit); }
+body.paper details.member-story > summary { min-height: var(--hit); display: flex; align-items: center; }
+body.paper .dark-brand { padding-block: 4px; }
+
+/* ---------- 按钮：主按钮实色、次按钮描边，圆角 10，高 48（页面主操作 52） ---------- */
+body.paper :is(.primary-btn, .ghost-btn, .provider-btn, .login-guest, .dark-cta, .meihua-soon-links a, .meihua-soon-links button,
+  .history-empty-go, .daily-ok, .fr-next, .fr-go, .tour-next, .coach-ok, .alm-lock button, .single-unlock, .member-test,
+  .intro-next, .mx-alert-btns button, .mx-photo-btn, .splash-enter, .enter-seal) { border-radius: var(--r-btn); }
+body.paper :is(.primary-btn, .ghost-btn, .provider-btn, .login-guest, .history-empty-go, .alm-lock button) { min-height: var(--h-btn); }
+body.paper .primary-btn { background: var(--mo); border: 1px solid var(--mo); color: var(--xuan); box-shadow: none; letter-spacing: 0.04em; font: 600 var(--fs-md) var(--sans); }
+body.paper .primary-btn:active { transform: none; opacity: 0.88; }
+body.paper .ghost-btn { background: none; border: 1px solid var(--rule); color: var(--mo); font: 500 var(--fs-md) var(--sans); }
+body.paper .ghost-btn:hover { border-color: var(--mo); }
+body.paper.night .primary-btn { background: var(--dk-text); border-color: var(--dk-text); color: var(--dk-bg); }
+/* 深色页上的主按钮：金色实底、深字（梅花的主题色） */
+body.paper :is(.home-panel.v3, .flow-page, .splash) .primary-btn { background: var(--jin); border-color: var(--jin); color: var(--dk-bg); }
+body.paper .dark-cta { border-radius: var(--r-btn); min-height: var(--h-btn-lg); box-shadow: none; }
+body.paper .meihua-soon-links :is(a, button) { min-height: var(--h-btn); font: 600 var(--fs-md) var(--sans); }
+body.paper .mx-member-btn { border-radius: var(--r-btn); padding: 0 18px; letter-spacing: 0.04em; }
+body.paper .history-empty-go { padding: 0 28px; letter-spacing: 0.04em; font-weight: 600; }
+/* 网页版登录：Apple 实底、其余描边，三颗同形 */
+body.paper .login-providers.v2 .provider-btn { border-radius: var(--r-btn); }
+
+/* ---------- 输入框、下拉、复选框 ---------- */
+body.paper :is(.search, .email-row input, .pw-field input, .tel-row input, .code-row input, .mx-field input, .mx-field textarea) {
+  min-height: var(--h-input); border-radius: var(--r-btn); font-size: var(--fs-input);
+}
+body.paper :is(.search, .email-row input, .mx-field input, .mx-field textarea):focus { outline: none; border-color: var(--mo); box-shadow: 0 0 0 3px rgba(23, 37, 42, 0.12); }
+body.paper.night :is(.search, .mx-field input, .mx-field textarea):focus { border-color: var(--dk-text); box-shadow: 0 0 0 3px var(--dk-rule); }
+body.paper select { border-radius: var(--r-btn); }
+body.paper input[type='checkbox'], body.paper input[type='radio'] { width: 20px; height: 20px; accent-color: var(--mo); }
+body.paper.night input[type='checkbox'], body.paper.night input[type='radio'] { accent-color: var(--jin); }
+
+/* ---------- 卡片、块、弹层 ---------- */
+body.paper :is(.today-tile, .mx-card, .mx-group, .mx-member, .history-list > li, .hs-summary, .plan, .meihua-soon, .alm-cal, .alm-rank, .alm-list, .leaf, .alm-basis) { border-radius: var(--r-card); }
+body.paper :is(.hex-grid > button, .hs-gua, .alm-lock, .alm-picked, .alm-teaser, .member-story, .daily-strip, .followup-strip, .desk-caution) { border-radius: var(--r-block); }
+body.paper .sheet { border-radius: var(--r-card) var(--r-card) 0 0; }
+body.paper :is(.followup-pop, .daily-pop, .tour-card.is-pinned, .mx-alert > div) { border-radius: var(--r-card); }
+@media (min-width: 681px) { body.paper .sheet { border-radius: var(--r-card); } }
+
+/* 分段（设置里语言、外观）：一条浅底槽，选中的那格浮起 */
+body.paper .mx-seg { padding: 2px; border-radius: var(--r-btn); }
+body.paper .mx-seg button { border-radius: 8px; padding: 0 14px; font-size: var(--fs-sm); }
+
+/* ---------- 顶栏与底栏 ---------- */
+body.paper .tab-bar button { font: var(--fs-sm) var(--sans); letter-spacing: 0.04em; gap: 2px; }
+body.paper .tab-bar button.is-on { font-weight: 600; }
+body.paper .mx-bar :is(h1, h2, b) { font-size: var(--fs-lg); }
+
+/* ---------- 吉凶颜色 ---------- */
+/* 首页「今日黄历」的宜、忌方章 */
+.today-yiji em.is-yi { color: var(--on-ji); background: var(--ji); border-radius: var(--r-tag); }
+.today-yiji em.is-ji { color: var(--on-ji); background: var(--xiong); border-radius: var(--r-tag); }
+body.paper .today-tile .today-yiji em { --ji: #6db585; --xiong: #e8705f; --on-ji: #151b19; }
+/* 卦笺吉凶章与应期标签 */
+body.paper .jian-seal.is-good, body.paper.night .jian-seal.is-good { background: var(--ji); color: var(--on-ji); }
+body.paper .jian-seal.is-bad, body.paper.night .jian-seal.is-bad { background: var(--xiong); color: var(--on-ji); }
+body.paper.night .timing-list li.is-good .timing-tag { background: var(--ji-bg); color: var(--ji); }
+body.paper.night .timing-list li.is-bad .timing-tag { background: var(--xiong-bg); color: var(--xiong); }
+/* 「前 3 天免费」不是凶：赭色 */
+body.paper .plan-sub.plan-trial, body.paper.night .plan-sub.plan-trial { color: var(--amber); }
+body.paper :is(.plan-tag, .mx-member-tag, .me-member-title em) { background: var(--amber); color: #fffaf0; border-radius: var(--r-tag); }
+body.paper.night :is(.plan-tag, .mx-member-tag) { background: var(--amber); color: var(--dk-bg); border: 0; }
+/* 表单出错、提醒：赭色，不用红 */
+body.paper :is(.error, .splash .error, .mx-note-strong, .login-notice) { color: var(--amber); }
+/* 选中态用墨，不用朱 */
+body.paper .place-tabs button.is-on { box-shadow: inset 0 -2px 0 var(--mo); }
+body.paper .home-panel.v3 .topic-grid button.is-on { border-color: var(--mo); background: rgba(23, 37, 42, 0.06); }
+body.paper .home-panel.v3 .topic-grid button.is-on .domain-icon { color: var(--mo); }
+body.paper .mx-row.is-center > span { color: var(--mx-ink); }
+
+/* 黄历（App 内）：与问卦•黄历同一套——按钮、选中、抬头一律墨；周末、节日不标红；绿只给吉，红只给凶。
+   官网首页里的黄历预览（.ww）由官网自己管，这里不动。 */
+body.paper .alm-page:not(.ww *) {
+  --ji: #276a3f; --ji-bg: rgba(39, 106, 63, 0.12); --xiong: #b8261a; --xiong-bg: rgba(184, 38, 26, 0.1); --jin: #7a5a22;
+  --zhu: var(--mo); --zhu-bg: #17252a; --on-zhu: #f6f1e4;
+}
+body.paper.night .alm-page:not(.ww *) {
+  --ji: #6db585; --ji-bg: rgba(109, 181, 133, 0.16); --xiong: #e8705f; --xiong-bg: rgba(232, 112, 95, 0.14); --jin: #c9a86a;
+  --xuan: var(--dk-bg); --card: var(--dk-card); --leaf: var(--dk-raised);
+  --zhu: var(--mo); --zhu-bg: #ece6d6; --on-zhu: #151b19;
+}
+body.paper .alm-page:not(.ww *) :is(.alm-wk.is-weekend, .alm-cell.is-weekend b, .leaf-day.is-weekend) { color: var(--mo); }
+body.paper .alm-page:not(.ww *) .alm-cell small.is-fest { color: var(--jin); }
+body.paper .alm-page:not(.ww *) .leaf-gz b { color: var(--jin); }
+body.paper .alm-page:not(.ww *) :is(.alm-cell.is-today b, .sq-today) { background: var(--zhu-bg); color: var(--on-zhu); box-shadow: none; }
+body.paper .alm-page:not(.ww *) .leaf-top { background: var(--zhu-bg); color: var(--on-zhu); }
+body.paper .alm-page:not(.ww *) .leaf-fest { background: none; border: 1px solid currentColor; color: var(--on-zhu); border-radius: var(--r-tag); }
+body.paper .alm-page:not(.ww *) .alm-events button { min-height: var(--hit); height: auto; border-radius: var(--r-btn); }
+body.paper .alm-page:not(.ww *) .alm-events button.on { background: var(--zhu-bg); border-color: var(--zhu-bg); color: var(--on-zhu); box-shadow: none; }
+body.paper .alm-page:not(.ww *) :is(.alm-events button, .alm-nav):hover { border-color: var(--mo); color: var(--mo); }
+body.paper .alm-page:not(.ww *) .alm-events button.on:hover { color: var(--on-zhu); }
+body.paper .alm-page:not(.ww *) .alm-today-btn { height: var(--hit); border-radius: var(--r-btn); border-color: var(--rule-2); color: var(--mo); }
+body.paper .alm-page:not(.ww *) .alm-lock button { border-radius: var(--r-btn); background: var(--zhu-bg); color: var(--on-zhu); }
+body.paper .alm-page:not(.ww *) :is(.alm-tag, .seal) { border-radius: var(--r-tag); }
+body.paper .alm-page:not(.ww *) .alm-today-btn { flex: none; white-space: nowrap; padding: 0 14px; }
+/* 登录按钮：字不拉开（按钮上不加字距），与问卦•黄历一致 */
+body.paper .login-providers.v2 .provider-btn, body.paper .login-guest.v2 { letter-spacing: 0.04em; font-weight: 500; }
+/* 状态小标（即将上线、会员）：印章式方角 4，不用胶囊 */
+body.paper :is(.meihua-soon-tag, .badge, .mx-pill) { border-radius: var(--r-tag); }
+body.paper .meihua-soon { border-radius: var(--r-card); }

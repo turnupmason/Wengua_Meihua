@@ -56,7 +56,7 @@ export function AlmanacStrip({ onOpen, tile = false }: { onOpen: () => void; til
         <small>今日黄历</small>
         {/* 取到之前先占着位置（灰条），不先写公历日子再跳成农历。 */}
         {t ? <b>{t.lunarLabel}</b> : <b className="today-wait" aria-label={`${d.getMonth() + 1}月${d.getDate()}日`} />}
-        {t ? <span className="today-sub">{`${t.ganzhi}日 · ${t.jianchu}日`}</span> : <span className="today-wait is-short" aria-hidden="true" />}
+        {t ? <span className="today-sub">{`${t.ganzhi}日，${t.jianchu}日`}</span> : <span className="today-wait is-short" aria-hidden="true" />}
         {!t && <span className="today-wait is-line" aria-hidden="true" />}
         {t && (
           <span className="today-yiji">
@@ -288,7 +288,7 @@ export function AlmanacPage({ onClose, member = false, onUpgrade, cta = '开通�
     <div className="alm-page">
       <header className="alm-pagehead">
         <div>
-          <p className="alm-kicker">许真君《玉匣记》 · 择吉</p>
+          <p className="alm-kicker">依许真君《玉匣记》择吉</p>
           <h2>黄历</h2>
         </div>
         {onClose && <button type="button" className="alm-close" onClick={onClose} aria-label="关闭">✕</button>}

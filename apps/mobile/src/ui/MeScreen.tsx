@@ -270,7 +270,7 @@ export function MeScreen({ t, lang, data, onClose, onSettings, onProfile }: { t:
           <Row icon={ICONS.gear} label={t.settings} note={t.meSettingsLine} onClick={onSettings} />
         </section>
 
-        <p className="mx-foot">问卦 · Wengua Labs</p>
+        <p className="mx-foot">问卦 Wengua Labs</p>
       </main>
     </div>
   );

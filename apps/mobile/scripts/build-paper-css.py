@@ -119,6 +119,9 @@ def scope(selectors):
         sel = sel.strip()
         if not sel or SKIP.search(sel):
             continue
+        # Already a paper rule written by hand in styles.css: it applies as it is (no body.paper.paper).
+        if sel.startswith('body.paper'):
+            continue
         if sel.startswith(':root'):
             out.append('body.paper' + sel[len(':root'):])
         elif sel.startswith('html'):
@@ -218,9 +221,11 @@ def night(r, g, b, a, shadow=False):
     if (hue < 22 or hue > 335) and s > 0.3 and 0.25 < l < 0.78:
         nr, ng, nb = colorsys.hls_to_rgb(h, max(l, 0.6), min(1, s * 0.85))
     elif l >= 0.78:
-        nr, ng, nb = colorsys.hls_to_rgb(150 / 360, max(0.08, 0.125 + (l - 0.86) * 0.45), 0.1)
+        # Paper grounds become the shared dark (brand/DESIGN_SYSTEM.md, 2026-12-10): the page #151b19,
+        # cards #1d2522, raised #232c29 — paper l .91 / .94 / .98 land on those three.
+        nr, ng, nb = colorsys.hls_to_rgb(158 / 360, max(0.075, 0.093 + (l - 0.912) * 1.05), 0.125)
     elif l <= 0.32:
-        nr, ng, nb = colorsys.hls_to_rgb(42 / 360, 0.9 - l * 0.35, 0.28)
+        nr, ng, nb = colorsys.hls_to_rgb(44 / 360, 0.92 - l * 0.32, 0.34)  # ink → the shared dark text #ece6d6
     else:
         nr, ng, nb = colorsys.hls_to_rgb(h, min(0.84, l * 1.22 + 0.06), min(1, s * 1.05))
     return fmt(nr * 255, ng * 255, nb * 255, a)

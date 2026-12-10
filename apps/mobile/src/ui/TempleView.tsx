@@ -1,6 +1,6 @@
 import { Component, Suspense, cloneElement, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type ReactElement, type ReactNode } from 'react';
 import { goHomepage, onWeb } from './WebWelcome';
-import { BrandMark } from './BrandMark';
+import { BrandMark, BrandName } from './BrandMark';
 import { questionById, shownQuestion } from '../domain/questionCatalog';
 import { topicById } from '../domain/topics';
 import type { Knowledge } from '../knowledge/knowledge';
@@ -484,14 +484,12 @@ export function TempleView({ knowledge, record, ritual, dispatch, settings, t, o
           {onWeb() ? (
             <a className="desk-brand" href="/" onClick={goHomepage} aria-label="问卦首页">
             <BrandMark className="desk-mark" />
-            <b>{t.appLatin}</b>
-            <small>{t.homeBrandSub}</small>
+            <b><BrandName name={t.productName} /></b>
           </a>
           ) : (
             <span className="desk-brand">
             <BrandMark className="desk-mark" />
-            <b>{t.appLatin}</b>
-            <small>{t.homeBrandSub}</small>
+            <b><BrandName name={t.productName} /></b>
           </span>
           )}
           <nav aria-label={t.placesLabel}>

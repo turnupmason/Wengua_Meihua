@@ -637,9 +637,10 @@ export function App() {
   };
 
   void memberRev;
+  const sep = settings.lang === 'en' ? ' · ' : '，';
   const memberLine = membership.isMember()
-    ? (membership.entitlement().permanent ? `${t.memberPermanent} · ` : membership.entitlement().plan === 'yearly' ? `${t.memberPlanYearly} · ` : membership.entitlement().plan === 'monthly' ? `${t.memberPlanMonthly} · ` : '') + t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))
-    : `${t.memberFree} · ${t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))}`;
+    ? (membership.entitlement().permanent ? `${t.memberPermanent}${sep}` : membership.entitlement().plan === 'yearly' ? `${t.memberPlanYearly}${sep}` : membership.entitlement().plan === 'monthly' ? `${t.memberPlanMonthly}${sep}` : '') + t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))
+    : `${t.memberFree}${sep}${t.memberToday.replace('{n}', String(membership.castsToday())).replace('{max}', String(membership.dailyLimit()))}`;
   // 应期回访 in the hall: the most recent 应期 that has come and is not yet answered.
   const followAsk = useMemo(() => {
     if (!knowledge) return null;
