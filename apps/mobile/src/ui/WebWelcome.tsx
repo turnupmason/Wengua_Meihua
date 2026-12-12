@@ -852,7 +852,7 @@ function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMe
         <div className="wrap hm-acct-in">
           <div>
             <h2 className="sec">一个问卦账号，两款通用</h2>
-            <p className="hm-acct-lead">两款产品可以共用账号。黄历里的「我家」、日课单和起名收藏只保存在当前设备的浏览器里，换机前请先备份。梅花易数的问事录、笔记和收藏登录后随账号同步。</p>
+            <p className="hm-acct-lead">两款产品可以共用账号。黄历的「我家」和日课单的完整记录、起名收藏保存在当前浏览器里，换机前请先备份。选日会向服务器发送部分推算条件。梅花易数的问事录、笔记和收藏登录后随账号同步。</p>
           </div>
           <dl>
             <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱验证码登录。<a className="hm-more" href="/support#login">登录帮助</a></dd></div>
