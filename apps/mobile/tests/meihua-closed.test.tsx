@@ -1,6 +1,6 @@
 /** 梅花易数未开放（src/domain/launch.ts 的 MEIHUA_OPEN 默认 false，2026-12-09 创始人）：官网与 App 里都不能发起问卦。 */
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MEIHUA_OPEN } from '../src/domain/launch';
 import { STRINGS } from '../src/domain/i18n';
 import { defaultSettings } from '../src/domain/settings';
@@ -62,12 +62,44 @@ describe('梅花易数即将上线', () => {
     expect(started).toBe(0);
   });
 
-  it('/meihua: the hero, the nav and the end say 即将上线; signed out, 登录 stays', () => {
+  it('/meihua: show launch status and reading links; signed out, 梅花登录 stays', () => {
     const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
     expect(screen.queryByRole('button', { name: CAST })).toBeNull();
-    expect([...container.querySelectorAll('.is-soon')].map((e) => seen(e))).toEqual(['即将上线', '梅花易数即将上线']);
+    expect(seen(container.querySelector('.sh-eyebrow')!)).toContain('梅花易数 · 即将上线');
+    expect(container.querySelector('.btn.is-soon')).toBeNull();
+    expect(container.querySelector('.sh-ctas a.gold')?.getAttribute('href')).toBe('/meihua#reading');
+    expect(container.querySelector('.sh-ctas a.line')?.getAttribute('href')).toBe('/meihua#online');
+    expect(seen(container)).not.toContain('85%');
     expect(screen.getByRole('heading', { name: '梅花易数即将上线。' })).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: '登录' }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('button', { name: '梅花登录' }).length).toBeGreaterThan(0);
+  });
+
+  it('官网菜单可用 Escape 返回入口，介绍和工具分开', () => {
+    const { container } = render(<WebWelcome page="home" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
+    const button = screen.getByRole('button', { name: '菜单' });
+    fireEvent.click(button);
+    const link = container.querySelector<HTMLAnchorElement>('#site-menu a')!;
+    expect(seen(link)).toContain('黄历介绍');
+    expect(link.getAttribute('href')).toBe('/huangli');
+    link.focus();
+    fireEvent.keyDown(link, { key: 'Escape' });
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(button);
+  });
+
+  it('公开复盘支持领域与错例组合筛选，说明部分应验及账号同步', async () => {
+    const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
+    const wrong = await screen.findByRole('button', { name: '只看断错的' });
+    fireEvent.click(wrong);
+    const data = (await import('../src/data/webCases.json')).default;
+    const status = container.querySelector('.modern [role="status"]')!;
+    expect(seen(status)).toContain('共 ' + data.opposite + ' 例');
+    fireEvent.click(screen.getByRole('button', { name: '转正' }));
+    expect(seen(status)).toContain('共 ' + data.cases.filter(c => c.domain === '转正' && c.match === 'opposite').length + ' 例');
+    expect(container.querySelector('.ocases .same')).toBeNull();
+    expect(seen(container.querySelector('.tally')!)).toContain('含部分应验');
+    fireEvent.click(screen.getByRole('tab', { name: /账号与隐私/ }));
+    expect(seen(container.querySelector('.faq')!)).toContain('联网后随账号同步');
   });
 
   it('/meihua signed in: one way into the app for 问事录 and the account, not to ask', () => {

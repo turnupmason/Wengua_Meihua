@@ -24,7 +24,7 @@
 html, body { margin: 0; }
 body { background: var(--xuan); color: var(--mo); font: 15px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-.lost { background: radial-gradient(ellipse 70% 80% at 72% 45%, #2b352f 0%, #202724 55%, #1b221f 100%); color: var(--ya); }
+.lost { overflow-wrap: anywhere; background: radial-gradient(ellipse 70% 80% at 72% 45%, #2b352f 0%, #202724 55%, #1b221f 100%); color: var(--ya); }
 .lost-in { max-width: 760px; margin: 0 auto; padding: 96px 24px 104px; }
 .lost .code { margin: 0; font: 13px var(--sans); letter-spacing: .06em; color: var(--jin); }
 .lost h1 { margin: 18px 0 0; font: 400 44px/1.3 var(--song); letter-spacing: .04em; text-wrap: balance; }
@@ -38,7 +38,7 @@ a { color: inherit; text-decoration: none; }
 .go i { font-style: normal; font-size: 20px; color: var(--jin); }
 @media (max-width: 560px) {
   .lost-in { padding: 64px 20px 72px; }
-  .lost h1 { font-size: 32px; }
+  .lost h1 { font-size: clamp(26px, 8vw, 32px); }
   .go a { flex-wrap: wrap; gap: 2px 12px; }
   .go span { order: 3; flex-basis: 100%; }
   .go b { flex: 1; }
@@ -92,7 +92,7 @@ a { color: inherit; text-decoration: none; }
   .sf-links { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .sf-links div { display: flex; flex-direction: column; gap: 2px; }
   .sf-links b { margin-bottom: 6px; }
-  .sf-links a { padding: 5px 0; } /* 能点的地方不小于 32px 高 */
+  .sf-links a { padding: 5px 0; }
   .sf-links b { font: 400 15px/1.6 var(--song); letter-spacing: .06em; color: var(--jin); }
   .sf-links a:hover { color: var(--ya); }
   .sf .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(198, 177, 139, .14); font-size: 12px; color: rgba(243, 238, 228, .45); }
@@ -112,10 +112,23 @@ a { color: inherit; text-decoration: none; }
   @media (min-width: 720px) { .sn-in { padding: 0 20px 0 24px; } .sn-menu nav { padding-left: 24px; padding-right: 24px; } }
   @media (max-width: 719px) { .sf-in, .sf-legal { padding: 0 16px; } }
   .nw { white-space: nowrap; } /* 产品名整块不断行 */
+  .sn .sn-go, .sn-brand, .sn-links a, .sf-links a, .back-top { display: inline-flex; min-height: 44px; align-items: center; }
+  .sn-menu nav { max-height: calc(100dvh - 64px); overflow-y: auto; }
+  .sn-menu[open] summary { background: rgba(198, 177, 139, .16); }
+  :is(.sn, .sf) :focus-visible { outline: 2px solid var(--jin); outline-offset: 2px; }
 </style>
 </head>
 <body>
-<header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">问卦•黄历</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">问卦•黄历</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support">帮助</a></nav></details></div></header>
+<header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">黄历介绍</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">打开黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">黄历介绍</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support">帮助</a></nav></details></div></header>
+<script>
+var menu = document.querySelector('.sn-menu');
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+});
+function dismiss(e) { if (!menu.contains(e.target)) menu.open = false; }
+document.addEventListener('focusin', dismiss);
+document.addEventListener('click', dismiss);
+</script>
 <main class="lost">
   <div class="lost-in">
     <p class="code">404</p>

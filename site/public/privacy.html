@@ -99,7 +99,7 @@
   .sf-links { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .sf-links div { display: flex; flex-direction: column; gap: 2px; }
   .sf-links b { margin-bottom: 6px; }
-  .sf-links a { padding: 5px 0; } /* 能点的地方不小于 32px 高 */
+  .sf-links a { padding: 5px 0; }
   .sf-links b { font: 400 15px/1.6 var(--song); letter-spacing: .06em; color: var(--jin); }
   .sf-links a:hover { color: var(--ya); }
   .sf .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(198, 177, 139, .14); font-size: 12px; color: rgba(243, 238, 228, .45); }
@@ -120,24 +120,37 @@
   .nw { white-space: nowrap; } /* 产品名整块不断行 */
   .page-index { display:flex; flex-wrap:wrap; gap:0 18px; margin:12px 0 20px; border-bottom:1px solid var(--rule); }
   .page-index a { display:inline-flex; min-height:44px; align-items:center; font-size:16px; text-underline-offset:4px; }
-  main :is(h1,h2)[id] { scroll-margin-top:88px; }
+  main :is(h1,h2,h3)[id] { scroll-margin-top:88px; }
   main { overflow-wrap:anywhere; }
   a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+  .sn .sn-go, .sn-brand, .sn-links a, .sf-links a, .back-top { display: inline-flex; min-height: 44px; align-items: center; }
+  .sn-menu nav { max-height: calc(100dvh - 64px); overflow-y: auto; }
+  .sn-menu[open] summary { background: rgba(198, 177, 139, .16); }
+  :is(.sn, .sf) :focus-visible { outline: 2px solid var(--jin); outline-offset: 2px; }
 </style>
 </head>
-<body>
-<header class="sn"><div class="sn-in"><a class="sn-brand" href="https://wengualabs.com/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="https://wengualabs.com/huangli">问卦•黄历</a><a href="https://wengualabs.com/meihua"><span class="nw">问卦•梅花易数</span></a><a href="https://wengualabs.com/about">关于我们</a></nav><a class="sn-go" href="https://wengualabs.com/huangli/app/">黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="https://wengualabs.com/huangli">问卦•黄历</a><a href="https://wengualabs.com/meihua"><span class="nw">问卦•梅花易数</span></a><a href="https://wengualabs.com/about">关于我们</a><a href="https://wengualabs.com/company">公司介绍</a><a href="https://wengualabs.com/support">帮助</a></nav></details></div></header>
+<body id="top">
+<header class="sn"><div class="sn-in"><a class="sn-brand" href="https://wengualabs.com/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="https://wengualabs.com/huangli">黄历介绍</a><a href="https://wengualabs.com/meihua"><span class="nw">问卦•梅花易数</span></a><a href="https://wengualabs.com/about">关于我们</a></nav><a class="sn-go" href="https://wengualabs.com/huangli/app/">打开黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="https://wengualabs.com/huangli">黄历介绍</a><a href="https://wengualabs.com/meihua"><span class="nw">问卦•梅花易数</span></a><a href="https://wengualabs.com/about">关于我们</a><a href="https://wengualabs.com/company">公司介绍</a><a href="https://wengualabs.com/support">帮助</a></nav></details></div></header>
+<script>
+var menu = document.querySelector('.sn-menu');
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+});
+function dismiss(e) { if (!menu.contains(e.target)) menu.open = false; }
+document.addEventListener('focusin', dismiss);
+document.addEventListener('click', dismiss);
+</script>
 <main>
-  <nav class="page-index" aria-label="本页目录"><a href="#account">账号资料</a><a href="#delete">删除账号</a><a href="#almanac">黄历隐私</a><a href="#english">English</a></nav>
+  <nav class="page-index" aria-label="本页目录"><a href="#casts">问事录同步</a><a href="#account">账号资料</a><a href="#delete">删除账号</a><a href="#almanac">黄历隐私</a><a href="#english">English</a></nav>
 <h1>隐私政策</h1>
-<p class="date">生效日期：2026 年 12 月 3 日；2026 年 12 月 9 日加「问卦•黄历」一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明</p>
+<p class="date">生效日期：2026 年 12 月 3 日；2026 年 12 月 9 日加「问卦•黄历」一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026 年 12 月 12 日补充未同步资料和取消订阅的说明。</p>
 
 <p>「<span class="nw">问卦•梅花易数</span>」（下称“本应用”）由 Wengua Labs LLC 提供。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。同一公司的「问卦•黄历」见第六条。</p>
 
-<h2>一、起卦记录</h2>
+<h2 id="casts">一、起卦记录</h2>
 <p>为了给你断语、计算每日次数和会员权限，并让你登录后（包括换了手机）随时查看以前起过的卦，我们的服务器会把每次起卦记在你的账号下：所问问题在目录里的编号、你选的条件（如年份等选项）、本卦、动爻、月令、起卦日期和起卦方式。断语由服务器按这些信息从我们的断语库取出。</p>
-<p>登录后，你的问事录（包括你在问题框里自己写的文字和当时的断语）、收藏、笔记和应期回访的答复，也随账号保存在服务器上，这样手机丢了、换了或删了应用，登录同一账号就能全部找回。它们先存在你的设备上，有网络时再同步，传输全程加密（HTTPS），服务器上的存储也是加密的。</p>
-<p>服务器上的这些记录只有你本人的账号能读写（数据库按账号逐行隔离），我们不读取、不分析、不用于其他用途。退出登录时，会先把改动同步上去，再从这台设备上清掉，下一个用这台设备的人看不到；删除账号时，服务器上的一并删除（见第五条）。</p>
+<p>登录后，你的问事录（包括你在问题框里自己写的文字和当时的断语）、收藏、笔记和应期回访的答复，也随账号保存在服务器上，这样手机丢了、换了或删了应用，登录同一账号就能找回已同步的资料。它们先存在你的设备上，有网络时再同步，传输全程加密（HTTPS），服务器上的存储也是加密的。</p>
+<p>服务器上的这些记录只有你本人的账号能读写（数据库按账号逐行隔离），我们不读取、不分析、不用于其他用途。退出登录时，会先尝试同步再清除本机记录。离线、同步失败或单条记录过大时，改动可能没有上传。同步失败时，资料可能留在设备上。删除账号时，服务器上的记录一并删除（见第五条）。</p>
 
 <h2 id="account">二、登录时我们保存的信息</h2>
 <ul>
@@ -161,7 +174,7 @@
 <p>我们不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
 <h2 id="delete">五、删除账号</h2>
-<p>在应用「我的 → 设置 → 账号与安全」里点「删除账号」，即可删除账号以及服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录。会员订阅由 Apple 管理，请另到 Apple 账户设置的「订阅」中取消。</p>
+<p>在应用「我的 → 设置 → 账号与安全」里点「删除账号」，即可删除账号以及服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录。请先通过购买渠道<a href="https://wengualabs.com/terms#renew">取消订阅</a>。</p>
 
 <h2 id="almanac">六、问卦•黄历</h2>
 <p>「问卦•黄历」（网页版在 wengualabs.com/huangli/app/）同样由 Wengua Labs LLC 提供，与本应用共用同一个问卦账号：登录方式和登录时保存的信息与第二条相同，用到的服务与第四条相同（Cloudflare 同样托管黄历网页版和推算服务）。和本应用不同，黄历不在服务器上保存你的查询记录。</p>
@@ -174,7 +187,7 @@
   <li>起名收藏、分享图片上加的一行字、推算免费试用那一次填的内容。</li>
   <li>为了断网时也能看：最近看过的日子、月历和选日子结果，以及上次查到的会员状态；简繁、字号等显示设置。</li>
 </ul>
-<p>退出登录或删除账号不会清掉这些资料（只有会员才能看的选日子结果，会员状态一变就从设备上清掉）。要删除，可在「我家」里点「清除我家资料」（存了几套的，逐套点「删去这一套」），在「出日课」里逐份删除委托，或在浏览器设置里清除 wengualabs.com 的网站数据。</p>
+<p>退出登录或删除账号不会清掉这些资料（只有会员才能看的选日子结果，会员状态一变就从设备上清掉）。要删除，可在「我家」里点「清除我家资料」（存了几套的，逐套点「删去这一套」），在「日课单」里逐份删除委托，或在浏览器设置里清除 wengualabs.com 的网站数据。</p>
 
 <h3>发给服务器推算的内容</h3>
 <p>为了算出每天的宜忌、按事挑日子和时辰，网页会把这些发给我们的服务器：要查的日期或月份、要办的事；从「我家」或委托资料推出的生年干支（如「甲子」，按立春分年）；房子、店铺或坟的朝向（二十四山之一）；婚嫁等事填的双方生肖、选填的生年干支和父母是否健在的勾选；你的设备所在时区与北京时间的时差（在海外时按当地钟点排时辰）。生日、出生时刻、称呼、处所名、委托人资料、长辈的出生年都不发出。生年干支和朝向放在加密传送的请求正文里，不写进网址。服务器只用这些算出这一次的结果，不保存。</p>
@@ -184,7 +197,7 @@
 <p>分享的图片和文字在你的设备上生成，由你自己发出。分享链接带：要办的事、月份与日期；这一天的等级（按家里情况升降过的，另带没升降时的等级）与好时辰；这一天「要留意」的一句提醒（每件事都带，可能写到冲谁、属什么，如「这个月和我（属马）的生肖相冲」）；婚嫁等事的双方生肖和父母是否健在的勾选；为谁办（为孩子办事时只带孩子的生肖，不带出生年）。会员分享的链接另带一段服务器签名，防止别人改动等级：签名时服务器按你交来的生年干支、坐山和双方生肖把这一天再算一次，对得上才签，算完不保存。链接不带生日、称呼和处所名。</p>
 
 <h3>会员查询与购买</h3>
-<p>打开网页版时，服务器用你的登录凭证查询会员状态：这个账号的问卦会员记录、是否为赠送会员，以及 RevenueCat 里这个账号的黄历会员（订阅月付或年付时先免费试用 7 天，每个账号一次；黄历不按注册时间另送会员）。查询只读，不写入。登录后，账号页会读取你在问卦里设的名字和头像来显示。黄历会员在网页上用银行卡、Apple Pay 或 Google Pay 购买，由 Stripe 经 RevenueCat 处理，我们拿不到你的银行卡信息；订阅可在「我的账号」里点「管理订阅」更换付款方式或取消。</p>
+<p>打开网页版时，服务器用你的登录凭证查询会员状态：这个账号的问卦会员记录、是否为赠送会员，以及 RevenueCat 里这个账号的黄历会员（符合条件的账号可免费试用 7 天，每个账号一次；黄历不按注册时间另送会员）。查询只读，不写入。登录后，账号页会读取你在问卦里设的名字和头像来显示。黄历会员在网页上用银行卡、Apple Pay 或 Google Pay 购买，由 Stripe 经 RevenueCat 处理，我们拿不到你的银行卡信息；订阅可在「我的账号」里点「管理订阅」更换付款方式或取消。</p>
 
 <h3>删除账号</h3>
 <p>在黄历的「我的账号」里点「删除账号」，与第五条相同：问卦账号及我们服务器上与之相关的记录一并删除，梅花易数与黄历同时生效。开着的订阅请先在「管理订阅」里取消。设备上的资料按上面的方法另行清除。</p>
@@ -196,17 +209,18 @@
 <h2>八、变更与联系</h2>
 <p>政策如有变更，会在本页更新并注明日期。有任何问题，请写信至 <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
 
+<a class="back-top" href="#top">回到顶部 ↑</a>
 <hr>
 
 <h1 id="english" lang="en">Wengua Privacy Policy</h1>
 <div lang="en">
-<p class="date">Effective December 3, 2026; section 6 on Wengua Almanac (问卦•黄历) added December 9, 2026, and sign-in, payment, Almanac membership and share-link details updated the same day</p>
+<p class="date">Effective December 3, 2026; section 6 on Wengua Almanac (问卦•黄历) added December 9, 2026, and sign-in, payment, Almanac membership and share-link details updated the same day. Clarified unsynced records and cancellation on December 12, 2026.</p>
 <p>Wengua (“the app”) is provided by Wengua Labs LLC. This policy explains what we collect, how we use it, where it is kept, and how you can delete it. For our other product, Wengua Almanac (问卦•黄历), see section 6.</p>
 
 <h2>1. Your casts</h2>
 <p>To give you a reading, apply the daily limits and your membership, and let you see your earlier casts whenever you sign in (also on a new phone), our server records each cast under your account: the catalog number of the question, the options you chose (such as a year), the primary hexagram, the moving line, the month, and the date and method of the cast. The server takes the reading from our library using these.</p>
-<p>When you are signed in, your records (including anything you typed into the question box and the reading you were given), saved readings, notes and follow-up answers are also kept with your account on our server, so if your phone is lost, replaced or the app is deleted, signing in to the same account brings them all back. They are saved on your device first and synced when online, always over an encrypted connection (HTTPS), and stored encrypted on the server.</p>
-<p>Only your own account can read or change them (the database keeps each account’s rows apart); we do not read, analyse or use them for anything else. When you sign out, changes are synced first and then removed from the device, so the next person using it cannot see them; deleting your account deletes them from the server (see section 5).</p>
+<p>When you are signed in, your records (including anything you typed into the question box and the reading you were given), saved readings, notes and follow-up answers are also kept with your account on our server, so if your phone is lost, replaced or the app is deleted, signing in to the same account restores synced records. They are saved on your device first and synced when online, always over an encrypted connection (HTTPS), and stored encrypted on the server.</p>
+<p>Only your own account can read or change them (the database keeps each account’s rows apart); we do not read, analyse or use them for anything else. On sign-out, the app attempts to sync before clearing local records. Offline changes, failed uploads and oversized records may not reach the server. If syncing fails, records may remain on this device. Deleting your account deletes the server records (see section 5).</p>
 
 <h2>2. What we keep when you sign in</h2>
 <ul>
@@ -230,7 +244,7 @@
 <p>We show no ads, do not track you across other apps or websites, and do not sell personal information.</p>
 
 <h2>5. Deleting your account</h2>
-<p>Tap “Delete account” under Me → Settings → Account to delete your account and the records, saved readings, notes, follow-ups, purchase and credit records kept with it. Subscriptions are managed by Apple; cancel them under Subscriptions in your Apple Account settings.</p>
+<p>Tap “Delete account” under Me → Settings → Account to delete your account and the records, saved readings, notes, follow-ups, purchase and credit records kept with it. First cancel any subscriptions through the original purchase channel.</p>
 
 <h2>6. Wengua Almanac (问卦•黄历)</h2>
 <p>Wengua Almanac (web version at wengualabs.com/huangli/app/) is also provided by Wengua Labs LLC and uses the same Wengua account: sign-in and what we keep when you sign in are as in section 2, and it uses the services in section 4 (Cloudflare also hosts the Almanac web version and its calculation service). Unlike the app, the Almanac does not keep your lookups on our server.</p>
@@ -253,7 +267,7 @@
 <p>Share images and text are made on your device and sent by you. A share link carries the task, month and date; the day’s grade (and, where your family details moved it up or down, the grade without them) and good hours; the day’s one-line “take note” reminder (carried for every task, and it may mention who clashes and their zodiac animal, such as “this month clashes with my sign (Horse)”); for weddings and similar tasks both zodiac animals and the parents-living choices; and whom it is for (for a child, only the child’s zodiac animal, not the birth year). A link shared by a member also carries a server signature so the grade cannot be altered: to sign, the server recomputes that day from the birth-year stem-branches, facing direction and zodiac animals you send, signs only if the result matches, and keeps nothing. It does not carry birth dates, names or place names.</p>
 
 <h3>Membership and purchases</h3>
-<p>When you open the web version, our server uses your sign-in credential to check your membership: your Wengua membership record, whether you have a complimentary membership, and your Almanac membership in RevenueCat (a monthly or yearly subscription starts with a 7-day free trial, once per account; the Almanac gives no free member days based on when an account was created). It only reads; it writes nothing. When you are signed in, the account page reads the name and picture you set in Wengua to show them. Almanac memberships are bought on the web by card, Apple Pay or Google Pay; Stripe processes payment through RevenueCat, and we never see your card details. You can change your payment method or cancel under “管理订阅” (manage subscription) in “我的账号” (My account).</p>
+<p>When you open the web version, our server uses your sign-in credential to check your membership: your Wengua membership record, whether you have a complimentary membership, and your Almanac membership in RevenueCat (eligible accounts get one 7-day free trial across monthly and yearly plans; the Almanac gives no free member days based on when an account was created). It only reads; it writes nothing. When you are signed in, the account page reads the name and picture you set in Wengua to show them. Almanac memberships are bought on the web by card, Apple Pay or Google Pay; Stripe processes payment through RevenueCat, and we never see your card details. You can change your payment method or cancel under “管理订阅” (manage subscription) in “我的账号” (My account).</p>
 
 <h3>Deleting your account</h3>
 <p>“删除账号” (delete account) in the Almanac’s “我的账号” (My account) works as in section 5: your Wengua account and the records kept with it on our server are deleted, for both Meihua and the Almanac. Cancel any running subscription under “管理订阅” first. Data on your device is cleared as described above.</p>
@@ -265,6 +279,7 @@
 <h2>8. Changes and contact</h2>
 <p>If this policy changes, we will update this page and its date. Questions: <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>.</p>
 </div>
+  <a class="back-top" href="#top">回到顶部 · Back to top ↑</a>
 </main>
 <footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>做易学与术数的应用。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦•黄历</b><a href="https://wengualabs.com/huangli">产品介绍</a><a href="https://wengualabs.com/huangli/app/">打开黄历</a></div><div><b><span class="nw">问卦•梅花易数</span></b><a href="https://wengualabs.com/meihua#method">我们的方法</a><a href="https://wengualabs.com/meihua#reading">一次问卦</a><a href="https://wengualabs.com/meihua#price">价格</a><a href="https://wengualabs.com/meihua#faq">常见问题</a></div><div><b>公司</b><a href="https://wengualabs.com/about">关于我们</a><a href="https://wengualabs.com/company">公司介绍 Company</a><a href="https://wengualabs.com/privacy">隐私政策 Privacy</a><a href="https://wengualabs.com/terms">使用条款 Terms</a><a href="https://wengualabs.com/support">帮助 Support</a></div></nav></div><p class="sf-legal">依传统易学所作的解读，供参考，不是对未来的保证。<span class="nw">© 2026 Wengua Labs LLC</span></p></footer>
 <script>/* 段尾不剩一个字：每段最后两个字用 U+2060 连起来（Safari 没有可用的 pretty）；与 apps/mobile/src/keepTail.ts 同一段 */(function(){var T=/([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;document.querySelectorAll('p,li,dd,summary,figcaption,span,b').forEach(function(el){if((el.textContent||'').trim().length<3)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,l=null;while((n=w.nextNode()))if(/[^\s，。、；：！？）」』》”’.,;:!?)]/.test(n.data))l=n;if(l&&T.test(l.data))l.data=l.data.replace(T,'$1\u2060$2')})})();</script>
