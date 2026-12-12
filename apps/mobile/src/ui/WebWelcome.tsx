@@ -795,7 +795,7 @@ function HowJudged() {
         <div className="hm-case-copy">
           <h2 className="sec" id="hm-case-h">同一天，搬家和开业一样吗？</h2>
           <p>古书里说的「移徙」，就是搬家。选搬家时，黄历会核对七部古书对移徙、入宅的说法。换成开业，就要另查开市的条目。</p>
-          <p>以 2027 年 9 月 11 日为例，七部书对搬家都有利。有两部说法相同，合在一行。当天也有需要留意的地方，另列在下方。</p>
+          <p>以 2027 年 9 月 11 日为例，七部书对搬家都有利。《协纪》和《诹吉》一脉相承，合计一票。当天也有需要留意的地方，另列在下方。</p>
           <a className="hm-more" href="/huangli/app/#/pick?e=banjia&amp;m=2027-09&amp;d=2027-09-11">查看示例当天的搬家结果<span className="hm-arrow" aria-hidden="true">›</span></a>
         </div>
         <figure className="hm-sheet">

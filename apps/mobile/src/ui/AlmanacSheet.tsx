@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { EVENT_LIST, YUXIAJI_SOURCE, ZODIAC, ymd, type AlmanacBasisAnswer, type AlmanacCellData, type AlmanacEventAnswer, type AlmanacJudgedData, type AlmanacLeafData, type Couple, type EventId } from '../domain/almanacShared';
 import { AlmanacLocked, fetchBasis, fetchEvent, fetchLeaf, fetchMonth, peekLeaf } from '../services/almanac';
+import { native } from '../services/cloud';
 import '../almanac.css';
 
 type Judged = AlmanacJudgedData;
@@ -53,7 +54,7 @@ export function AlmanacStrip({ onOpen, tile = false }: { onOpen: () => void; til
     const d = new Date();
     return (
       <button type="button" className="today-tile today-alm" onClick={onOpen}>
-        <small>今日黄历</small>
+        <small>玉匣记黄历</small>
         {/* 取到之前先占着位置（灰条），不先写公历日子再跳成农历。 */}
         {t ? <b>{t.lunarLabel}</b> : <b className="today-wait" aria-label={`${d.getMonth() + 1}月${d.getDate()}日`} />}
         {t ? <span className="today-sub">{`${t.ganzhi}日 · ${t.jianchu}日`}</span> : <span className="today-wait is-short" aria-hidden="true" />}
@@ -75,7 +76,7 @@ export function AlmanacStrip({ onOpen, tile = false }: { onOpen: () => void; til
   }
   return (
     <button type="button" className="followup-strip alm-strip" onClick={onOpen}>
-      <b>今日黄历</b>
+      <b>玉匣记黄历</b>
       <span>
         {t ? (
           <>
@@ -288,12 +289,22 @@ export function AlmanacPage({ onClose, member = false, onUpgrade, cta = '开通�
     <div className="alm-page">
       <header className="alm-pagehead">
         <div>
-          <p className="alm-kicker">许真君《玉匣记》 · 择吉</p>
-          <h2>黄历</h2>
+          <p className="alm-kicker">许真君《玉匣记》 · 14 项</p>
+          <h2>黄历 · 单书版</h2>
         </div>
         {onClose && <button type="button" className="alm-close" onClick={onClose} aria-label="关闭">✕</button>}
       </header>
 
+      {!native() && (
+        <p className="alm-label">
+          这里按《玉匣记》单书判断，和七书综合的结果可能不同。
+          <a className="alm-compare-link" href={event === 'all'
+            ? `/huangli/app/#/today?d=${selected}`
+            : `/huangli/app/#/pick?e=${event}&m=${selected.slice(0, 7)}&d=${selected}`}>
+            去七书版看同一天 ›
+          </a>
+        </p>
+      )}
       <div className="alm-pick">
         <p className="alm-label"><b>要看什么事？{!member && <span className="alm-member-tag">会员</span>}</b>选一件要办的事，日历上就标出宜办的好日子；只看黄历，就看每天的宜忌。</p>
         <div className="alm-events" role="radiogroup" aria-label="要办的事">
