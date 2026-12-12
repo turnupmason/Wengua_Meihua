@@ -99,7 +99,7 @@
   .sf-links { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .sf-links div { display: flex; flex-direction: column; gap: 2px; }
   .sf-links b { margin-bottom: 6px; }
-  .sf-links a { padding: 5px 0; } /* 能点的地方不小于 32px 高 */
+  .sf-links a { padding: 5px 0; }
   .sf-links b { font: 400 15px/1.6 var(--song); letter-spacing: .06em; color: var(--jin); }
   .sf-links a:hover { color: var(--ya); }
   .sf .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(198, 177, 139, .14); font-size: 12px; color: rgba(243, 238, 228, .45); }
@@ -119,67 +119,94 @@
   @media (max-width: 719px) { .sf-in, .sf-legal { padding: 0 16px; } }
   .nw { white-space: nowrap; } /* 产品名整块不断行 */
 .k-en { margin-left: .6em; letter-spacing: 0; } /* 中英并列：英文跟在中文后，空开，不用「·」串 */
+  .page-index { display:flex; flex-wrap:wrap; gap:0 18px; margin:12px 0 20px; border-bottom:1px solid var(--rule); }
+  .page-index a { display:inline-flex; min-height:44px; align-items:center; font-size:16px; text-underline-offset:4px; }
+  main :is(h1,h2,h3)[id] { scroll-margin-top:88px; }
+  main { overflow-wrap:anywhere; }
+  a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+  .sn .sn-go, .sn-brand, .sn-links a, .sf-links a, .back-top { display: inline-flex; min-height: 44px; align-items: center; }
+  .sn-menu nav { max-height: calc(100dvh - 64px); overflow-y: auto; }
+  .sn-menu[open] summary { background: rgba(198, 177, 139, .16); }
+  :is(.sn, .sf) :focus-visible { outline: 2px solid var(--jin); outline-offset: 2px; }
 </style>
 </head>
-<body>
-<header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">问卦•黄历</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">问卦•黄历</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support" aria-current="page">帮助</a></nav></details></div></header>
+<body id="top">
+<header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">黄历介绍</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">打开黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">黄历介绍</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support" aria-current="page">帮助</a></nav></details></div></header>
+<script>
+var menu = document.querySelector('.sn-menu');
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+});
+function dismiss(e) { if (!menu.contains(e.target)) menu.open = false; }
+document.addEventListener('focusin', dismiss);
+document.addEventListener('click', dismiss);
+</script>
 <section class="head"><div><p>帮助<span class="k-en" lang="en">Support</span></p><h1>帮助</h1><p class="sub">问卦•黄历与<span class="nw">问卦•梅花易数</span>：购买与订阅、账号与记录。没找到答案，请来信。</p></div></section>
 
 <main class="page">
+  <nav class="page-index" aria-label="本页目录"><a href="#login">登录帮助</a><a href="#almanac">黄历会员与换机</a><a href="#purchase">梅花易数与购买</a><a href="#cancel">取消订阅</a><a href="#refund">退款</a><a href="#records">账号与记录</a><a href="#english">English</a></nav>
   <div class="contact">
     来信请寄：<a href="mailto:support@wengualabs.com">support@wengualabs.com</a><br>
     <span style="opacity:.75"><span lang="en">Write to us. We reply within two business days.</span> 我们会在两个工作日内回复。</span>
   </div>
 
-  <h2>Purchases and subscriptions</h2>
+  <h2 id="login">登录帮助</h2>
+  <p>在<a href="/huangli/app/">黄历</a>点「登录」，或在<a href="/meihua">梅花易数</a>点「梅花登录」。使用原来的 Apple、Google 或邮箱账号。登录后没看到会员或问事录，先确认登录方式与购买时相同。</p>
+  <p>邮箱验证码没收到？检查邮箱地址、垃圾邮件和广告邮件。仍有问题，请告诉我们使用的产品、设备和出错步骤。请勿发送密码、验证码或银行卡资料。</p>
+  <h2 id="purchase" lang="zh-CN">梅花易数与购买</h2>
+  <div lang="zh-CN">
+    <h3>换手机后找回购买</h3>
+    <p>用原来的账号（Apple、Google 或邮箱）登录，打开「会员」，点<b>恢复购买</b>。剩余的解锁次数跟着账号走，登录后自动回来。</p>
+    <h3 id="cancel">取消订阅</h3>
+    <p>在 iPhone 上买的：订阅由 Apple 管理，在 iPhone 上打开<b>设置 → 你的名字 → 订阅</b>，选「问卦」，点<b>取消订阅</b>。请在本期结束前 24 小时以上取消，以免自动续费。</p>
+    <p>网页订阅黄历，打开「我的账号」。网页订阅梅花易数，打开「会员」。点<b>管理订阅</b>取消，或用付款后收到的邮件里的链接。已付的这一期结束前仍可使用。</p>
+    <h3 id="refund">申请退款</h3>
+    <p>App Store 的退款由 Apple 处理，请到 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 申请。网页上的购买，请写信到 <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
+
+    <h2 id="records">账号与问事记录</h2>
+    <h3>删除账号</h3>
+    <p>在应用或网页 wengualabs.com 上打开<b>我的</b>，点<b>删除账号</b>，账号以及其中的起卦、购买与解锁记录会一并删除。请先按购买渠道<a href="#cancel">取消订阅</a>。<a href="/privacy#delete">查看删除范围</a></p>
+    <h3>问事记录存在哪里？</h3>
+    <p>记在你的账号下。得到断语的每一卦都保存在我们的服务器上，换手机或在网页上用同一账号登录，问事录会自动取回。登录后，问题框里的文字、收藏、笔记和应期回访答复也会随账号保存在服务器上。离线或同步失败时，新改动可能只在本机。<a href="/privacy#casts">查看隐私政策</a></p>
+
+    <h2 id="almanac">问卦•黄历</h2>
+    <h3>要登录吗？</h3>
+    <p>不用。每天的宜忌在 <a href="https://wengualabs.com/huangli/app/">wengualabs.com/huangli/app/</a> 免费看，不用账号；用会员功能时再登录。本月首选日、另有合适周末时的最近备选日、填写日课资料和打印已定稿的单子也免费。查看每日依据、筛日和定稿需要会员。详见产品介绍页的<a href="https://wengualabs.com/huangli/#price">「价格」</a>一节。</p>
+    <h3>会员与免费试用</h3>
+    <p>黄历会员有包月、包年两种，价格以购买页为准。符合条件的账号可先免费试用 7 天，每个账号限一次。试用资格与首次扣款日以付款确认页为准。试用期间取消不扣费。网页上买的，在「我的账号」里点<b>管理订阅</b>取消，或用付款后收到的邮件里的链接。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。</p>
+    <h3>「我家」的资料存在哪里？</h3>
+    <p>「我家」和日课单的完整记录、起名收藏等保存在当前设备的浏览器里，不随账号同步。选日时会向服务器发送部分推算条件。清除浏览器数据或换设备会丢失，请先导出「我家」和委托资料，另行记下收藏的名字。退出账号不会清掉这些资料。<a href="/privacy#almanac">查看清除方法</a></p>
+  </div>
+  <a class="back-top" href="#top">回到顶部 ↑</a>
+<hr>
+  <div lang="en">
+  <h2 id="english">Sign-in help</h2>
+  <p>Use the same Apple, Google or email account you used for the original purchase. If an email code is missing, check the address and your spam folder. Never send support your password, sign-in code or card details.</p>
+  <h2>Plum Blossom and purchases</h2>
   <h3>Restore a purchase on a new phone</h3>
   <p>Sign in with the same account (Apple, Google or email), then open Membership and tap <b>Restore purchases</b>. Readings left to open are kept with your account and come back when you sign in.</p>
   <h3>Cancel a subscription</h3>
   <p>Bought on iPhone: subscriptions are managed by Apple. On your iPhone, open <b>Settings → your name → Subscriptions</b>, choose Wengua and tap <b>Cancel Subscription</b>. Cancel at least 24 hours before the period ends to avoid renewal.</p>
-  <p>Bought on the web with a card: open Wengua on the web, go to <b>Membership</b> and tap <b>Manage subscription</b>, or use the link in the receipt email. You keep access until the end of the period you paid for.</p>
+  <p>For a web subscription, go to <b>My account</b> in Almanac or <b>Membership</b> in Plum Blossom, then tap <b>Manage subscription</b>, or use the link in the receipt email. You keep access until the end of the period you paid for.</p>
   <h3>Ask for a refund</h3>
-  <p>Apple handles refunds for App Store purchases. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. For a purchase made on the web, write to us from the support address below.</p>
+  <p>Apple handles refunds for App Store purchases. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. For a purchase made on the web, email <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>.</p>
 
   <h2>Your account and readings</h2>
   <h3>Delete your account</h3>
-  <p>In the app or on wengualabs.com, open <b>Me</b> and tap <b>Delete account</b>. Your account and the casts, purchase and credit records kept with it are removed. Cancel any subscription with Apple separately.</p>
+  <p>In the app or on wengualabs.com, open <b>Me</b> and tap <b>Delete account</b>. Your account and the casts, purchase and credit records kept with it are removed. Cancel your subscription through the original purchase channel before deleting your account.</p>
   <h3>Where are my readings kept?</h3>
-  <p>With your account. Each cast that was given a reading is kept on our server under your account; sign in with the same account on a new phone or on the web and they come back to your history. What you type in the question box and your notes stay on your phone only.</p>
+  <p>With your account. Each cast that was given a reading is kept on our server under your account; sign in with the same account on a new phone or on the web and they come back to your history. When signed in, your question text, saved readings, notes and follow-up answers are also stored with your account. Changes may remain on this device while offline or if syncing fails.</p>
 
   <h2>Wengua Almanac (问卦•黄历)</h2>
   <h3>Do I need to sign in?</h3>
   <p>No. Each day’s dos and don’ts are free at <a href="https://wengualabs.com/huangli/app/">wengualabs.com/huangli/app/</a> without an account. Sign in when you use member features; which features are free and which need a membership is listed under <a href="https://wengualabs.com/huangli/#price">Pricing</a> on the product page.</p>
   <h3>Membership and the free trial</h3>
-  <p>Almanac membership is monthly or yearly, with a 7-day free trial, once per account; the purchase page shows the current price. Cancel during the trial and nothing is charged. On the web, cancel under <b>Manage subscription</b> in My account, or with the link in your receipt email. If you are already a Wengua · Plum Blossom member, sign in with the same account: Almanac member features are included.</p>
+  <p>Almanac membership is monthly or yearly. Eligible accounts get one 7-day free trial. Check the payment confirmation page for eligibility, price and the first charge date. Cancel during the trial and nothing is charged. On the web, cancel under <b>Manage subscription</b> in My account, or with the link in your receipt email. If you are already a Wengua · Plum Blossom member, sign in with the same account: Almanac member features are included.</p>
   <h3>Where is “My family” kept?</h3>
-  <p>My family, practitioners’ commission details and saved names stay only in the browser on your device; they are not synced with your account. Clearing browser data or changing devices loses them, so export a backup first.</p>
+  <p>Complete My family and commission records, along with saved names, stay in this browser and do not sync with your account. Date queries send selected details to the server. Clearing browser data or changing devices loses them, so export your family and commission data and keep a copy of any saved names first.</p>
 
-  <hr>
-
-  <h2 lang="zh-CN">购买与订阅</h2>
-  <div lang="zh-CN">
-    <h3>换手机后找回购买</h3>
-    <p>用原来的账号（Apple、Google 或邮箱）登录，打开「会员」，点<b>恢复购买</b>。剩余的解锁次数跟着账号走，登录后自动回来。</p>
-    <h3>取消订阅</h3>
-    <p>在 iPhone 上买的：订阅由 Apple 管理，在 iPhone 上打开<b>设置 → 你的名字 → 订阅</b>，选「问卦」，点<b>取消订阅</b>。请在本期结束前 24 小时以上取消，以免自动续费。</p>
-    <p>在网页上用银行卡买的：在问卦网页版打开「会员」，点<b>管理订阅</b>取消，或用付款后收到的邮件里的链接。已付的这一期结束前仍可使用。</p>
-    <h3>申请退款</h3>
-    <p>App Store 的退款由 Apple 处理，请到 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 申请。网页上的购买，请写信到下面的客服邮箱。</p>
-
-    <h2>账号与问事记录</h2>
-    <h3>删除账号</h3>
-    <p>在应用或网页 wengualabs.com 上打开<b>我的</b>，点<b>删除账号</b>，账号以及其中的起卦、购买与解锁记录会一并删除。会员订阅请另到 Apple 账户中取消。</p>
-    <h3>问事记录存在哪里？</h3>
-    <p>记在你的账号下。得到断语的每一卦都保存在我们的服务器上，换手机或在网页上用同一账号登录，问事录会自动取回。你在问题框里输入的文字和笔记只保存在手机上。</p>
-
-    <h2>问卦•黄历</h2>
-    <h3>要登录吗？</h3>
-    <p>不用。每天的宜忌在 <a href="https://wengualabs.com/huangli/app/">wengualabs.com/huangli/app/</a> 免费看，不用账号；用会员功能时再登录。哪些免费、哪些要会员，见产品介绍页的<a href="https://wengualabs.com/huangli/#price">「价格」</a>一节。</p>
-    <h3>会员与免费试用</h3>
-    <p>黄历会员有包月、包年两种，价格以购买页为准。订阅先免费试用 7 天，7 天后开始扣费，期间随时可取消；每个账号限试用一次。网页上买的，在「我的账号」里点<b>管理订阅</b>取消，或用付款后收到的邮件里的链接。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。</p>
-    <h3>「我家」的资料存在哪里？</h3>
-    <p>「我家」、日课单的委托资料、起名收藏等只存在你这台设备的浏览器里，不随账号同步。清除浏览器数据或换设备会丢失，请先导出备份。</p>
   </div>
+  <a class="back-top" href="#top">回到顶部 · Back to top ↑</a>
 </main>
 
 <footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>做易学与术数的应用。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦•黄历</b><a href="/huangli">产品介绍</a><a href="/huangli/app/">打开黄历</a></div><div><b><span class="nw">问卦•梅花易数</span></b><a href="/meihua#method">我们的方法</a><a href="/meihua#reading">一次问卦</a><a href="/meihua#price">价格</a><a href="/meihua#faq">常见问题</a></div><div><b>公司</b><a href="/about">关于我们</a><a href="/company">公司介绍 Company</a><a href="/privacy">隐私政策 Privacy</a><a href="/terms">使用条款 Terms</a><a href="/support">帮助 Support</a></div></nav></div><p class="sf-legal">依传统易学所作的解读，供参考，不是对未来的保证。<span class="nw">© 2026 Wengua Labs LLC</span></p></footer>

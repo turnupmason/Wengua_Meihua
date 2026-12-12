@@ -96,7 +96,9 @@ export function App() {
   const [welcomePage, setWelcomePage] = useState<WelcomePage | null>(() => initialWelcome());
   useEffect(() => {
     if (!welcomePage) return;
-    window.history.replaceState({ ww: welcomePage }, '', welcomePath(welcomePage));
+    const section = document.getElementById(window.location.hash.slice(1));
+    window.history.replaceState({ ww: welcomePage }, '', welcomePath(welcomePage) + (section ? window.location.hash : ''));
+    if (section) void document.fonts?.ready.then(() => section.scrollIntoView({ block: 'start' }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // 网页版: the browser's back button steps back inside the app (ui/edgeSwipe), not straight out of it.
@@ -906,7 +908,7 @@ export function App() {
       <WebWelcome
         page={welcomePage}
         onNavigate={(page, anchor) => {
-          window.history.pushState({ ww: page }, '', welcomePath(page));
+          window.history.pushState({ ww: page }, '', welcomePath(page) + (anchor ? '#' + anchor : ''));
           setWelcomePage(page);
           window.setTimeout(() => {
             const box = document.querySelector('.ww');

@@ -20,12 +20,7 @@ import { ymd } from '../domain/almanacShared';
 import sample from '../data/webSample.json';
 import { MEIHUA_OPEN } from '../domain/launch';
 
-/** 梅花易数未开放时代替「开始问卦」的按钮：看得见，点不了。 */
-const Soon = ({ label = '即将上线' }: { label?: string }) => (
-  <span className="btn gold is-soon" aria-disabled="true">
-    {label}
-  </span>
-);
+const TRIAL_NOTE = '符合条件的账号可先免费试用 7 天，每个账号限一次。试用资格与首次扣款日以付款确认页为准。';
 
 // 2026-12-07（创始人：wengualabs.com 是公司主页，不是梅花易数首页）：/ 是公司主页（home，两款产品并列），
 // 梅花易数的介绍挪到 /meihua（welcome，App 里「了解问卦」仍打开它），/about 不变。
@@ -196,11 +191,11 @@ function TodayAlmanac({ about = false, web = false, onStart }: { about?: boolean
         </ul>
         <div className="hl-cta">
           <a className="btn gold" href="/huangli/app/">打开黄历</a>
-          <span>每日宜忌免费；梅花易数会员可直接用黄历会员功能</span>
+          <span>每日宜忌和本月首选日免费。梅花易数会员可直接用黄历会员功能。图为 2026 年 12 月 24 日的示例。</span>
         </div>
       </div>
       <a className="hl-leaf hl-shot" href="/huangli">
-        <img src="/huangli/img/today.webp" width={390} height={705} alt="问卦•黄历的「今日」页：日期、总的来说、宜与忌" loading="lazy" />
+        <img src="/huangli/img/today.webp" width={390} height={705} alt="问卦•黄历示例，2026 年 12 月 24 日的宜与忌" loading="lazy" />
       </a>
     </div>
   );
@@ -252,7 +247,7 @@ const VS_ROWS: [string, string, string, string, string][] = [
   ['准不准，敢不敢公开', '少见公开', '少见公开', '多只展示好评', '网上公开卦例逐一对照，断错的写明原因'],
   ['会不会越来越准', '多为固定文本', '不专为易学训练', '靠个人经验', '持续收集真实卦例，追踪准确率，继续训练模型'],
   ['黄历择日', '一串宜忌词，少有出处', '常凭印象作答', '多另行收费', '依《玉匣记》原文，十四件事整月标出吉日'],
-  ['价格', '免费或低价', '通用服务订阅', '按次收费，价格不一', '每天一卦免费；会员年付折合每月约 $5.83'],
+  ['价格', '免费或低价', '通用服务订阅', '按次收费，价格不一', '梅花易数上线后每天一卦免费，会员年付折合每月约 $5.83'],
 ];
 
 /** 网页上「黄历择日」一行讲问卦•黄历；App 里讲自带的黄历。 */
@@ -264,7 +259,7 @@ const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   items: [
     { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 105 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
     { q: '黄历的宜忌依据什么？', a: '七部择日古书逐日合看，定上吉、次吉、平、凶、大凶五等；各书当天的原话可以点开看。1901 至 2099 年每一天的农历、节气、干支，都与香港天文台的数据逐日比对过。' },
-    { q: '黄历要付费吗？', a: '每天的宜忌、冲煞与好时辰免费看，不用登录。选一件事看本月的好日子与依据、按「我家」排除、婚嫁合双方、日课单，是会员功能：问卦•黄历会员 $5.99 / 月或 $29.99 / 年，先免费试用 7 天。' },
+    { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时和本月首选日免费。另有合适的周末时，也会给出最近的一天。日课单可先填资料，已定稿的单子仍能免费打印。会员可看逐日依据与办事时辰，也能筛日、比较和定稿。<a href="/huangli/#price">黄历会员</a>月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
   ],
 };
@@ -275,7 +270,7 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
     group: '断语',
     items: [
       { q: '断语是起卦时由 AI 临时生成的吗？', a: '不是。每一种卦象情形的断语都在上线前写定，经 AI 校验、人工逐篇审定；你起卦时，读到的是为这一盘写定的那一篇。' },
-      { q: '准不准？', a: <><TallyText />新的卦例会继续收集，准确率定期更新。</> },
+      { q: '准不准？', a: <><TallyText />结果来自原帖自述，样本有限，仅供核对。</> },
       { q: '断语专业吗？', a: '每一问都按六十四卦、六爻、十二月令分为 4,608 种情形，各写一篇，同一卦在不同月份轻重各别。断语的依据与引文出处都列在详断里。' },
       { q: '同一卦，为什么不同月份断语不一样？', a: '梅花易数既看体用生克，也看月令旺衰。同一个体卦，当令时有力，休囚时无力，受生受克的轻重就不同，结论也可能不同。所以每一问都按十二个月令分写，起卦时按当时所在的节气月，取对应的那一篇。' },
       { q: '断语说「不成」，就没希望了吗？', a: '断语会把这一卦的来龙去脉讲清楚，并说明该怎么做；有条件的盘会写明在什么条件下能转好、什么情况下会落空。卦理是一种参考，不是定数，请结合实际情况判断。' },
@@ -303,8 +298,8 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
   {
     group: '会员与付费',
     items: [
-      { q: '免费能用什么？', a: '每天起一卦，看简断；每天的黄历宜忌、藏经阁、问事录都免费。想看某一卦的全文与应期，可以单篇解锁，$1.99 一篇。以前起过的卦随时打开复盘，不计次数。' },
-      { q: '会员怎么收费？', a: '月度会员 $14.99 / 月，每天三卦；年度会员 $69.99 / 年，每天五卦，折合每月约 $5.83。两种会员都先免费试用 7 天，7 天后开始扣费，期间随时可取消；每个账号限试用一次。会员看断语全文与应期，黄历择日与依据也一直可用。不想订阅，可以单买一篇 $1.99，或买「5 次香火包」$7.99，不过期。' },
+      { q: '免费能用什么？', a: (MEIHUA_OPEN ? '' : '梅花易数尚未开放起卦。上线后，') + '每天起一卦，看简断；每天的黄历宜忌、藏经阁、问事录都免费。想看某一卦的全文与应期，可以单篇解锁，$1.99 一篇。以前起过的卦随时打开复盘，不计次数。' },
+      { q: '会员怎么收费？', a: '月度会员 $14.99 / 月，每天三卦；年度会员 $69.99 / 年，每天五卦，折合每月约 $5.83。' + TRIAL_NOTE + '会员看断语全文与应期，黄历择日与依据也一直可用。不想订阅，可以单买一篇 $1.99，或买「5 次香火包」$7.99，不过期。' },
       { q: '怎么取消订阅？', a: '在 iPhone 上买的：在 iPhone 的「设置」里点你的名字，进「订阅」，选问卦取消。在网页上用银行卡买的：在问卦网页版打开「会员」，点「管理订阅」取消，或用付款后收到的邮件里的链接。取消后本期结束前仍可使用。' },
       { q: '网页上能付款吗？', a: '能。网页上用银行卡付款（由 Stripe 处理），iPhone 上在问卦 App 里购买；会员和单次解锁跟着账号走，用同一账号登录，网页和 App 两边通用。' },
     ],
@@ -313,8 +308,8 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
     group: '账号与隐私',
     items: [
       { q: '要注册吗？', a: '需要登录才能起卦，用 Apple、Google 或邮箱验证码都可以，不用另设密码。网页和 App 用同一个账号，起过的卦随账号保存，换手机或换到网页登录，问事录会自动取回。' },
-      { q: '我问的事别人看得到吗？', a: '服务器上的起卦记录只有你本人的账号能读取。你在问题框里自己输入的文字、写的笔记和收藏只存在你的设备上，不上传。我们不投放广告，不追踪你在别处的行为，也不出售任何个人信息。详见隐私政策。' },
-      { q: '怎么删除账号？', a: '在「我的」页面点「删除账号」，账号以及服务器上的起卦、购买与解锁记录会一并删除，无法恢复。若开着会员订阅，请另到 Apple 账户的「订阅」里取消。' },
+      { q: '我问的事别人看得到吗？', a: '服务器上的起卦记录只有你本人的账号能读取。登录后，问题框里的文字、笔记、收藏和应期回访答复先保存在本机，联网后随账号同步。离线或同步失败时，新改动可能只在本机。我们不投放广告，不追踪你在别处的行为，也不出售任何个人信息。详见隐私政策。' },
+      { q: '怎么删除账号？', a: '在「我的」页面点「删除账号」，账号以及服务器上的起卦、购买与解锁记录会一并删除，无法恢复。删除账号前，请先在购买渠道取消订阅。' },
       { q: '健康、法律、钱财的大事能只看卦吗？', a: '不能。请以实际情况和专业意见为准；遇到紧急情况，请拨打 911。' },
     ],
   },
@@ -439,8 +434,8 @@ function Compare({ web = false }: { web?: boolean }) {
   );
 }
 
-/** 「79 例……断对 67 例，约 85%」 from the same data as the cases (kept current with every build). */
-function TallyText() {
+/** 按公开卦例原有口径展示，不把部分应验折算成准确率。 */
+function TallyText({ count = false }: { count?: boolean }) {
   const [d, setD] = useState<{ total: number; same: number; opposite: number } | null>(null);
   useEffect(() => {
     let live = true;
@@ -449,10 +444,11 @@ function TallyText() {
       live = false;
     };
   }, []);
+  if (count) return <>{d?.total ?? '…'}</>;
   if (!d) return <>我们收集了一批网上公开、有当事人自述结果的梅花易数卦例，逐一与本馆断语对照。</>;
   return (
     <>
-      我们收集了 {d.total} 例网上公开、有当事人自述结果的梅花易数卦例，把同一盘交给本馆断语对照：断对 {d.same} 例，约 {Math.round((d.same / d.total) * 100)}%。断错的 {d.opposite} 例也全部公开，逐一写明原因。
+      我们收集了 {d.total} 例网上公开、有当事人自述结果的梅花易数卦例，按本站口径，{d.same}/{d.total} 例算断对，含部分应验。断错的 {d.opposite} 例也全部公开，逐一写明原因。
     </>
   );
 }
@@ -479,7 +475,7 @@ function ProofCases({ onMore }: { onMore: (e: React.MouseEvent) => void }) {
     <>
       <div className="proof-nums">
         <div><CountUp value={data.total} /><span>例公开卦例</span></div>
-        <div className="same"><CountUp value={data.same} /><span>例断对，约{Math.round((data.same / data.total) * 100)}%</span></div>
+        <div className="same"><CountUp value={data.same} /><span>例按本站口径算断对，含部分应验</span></div>
         <div className="opp"><CountUp value={data.opposite} /><span>例断错，原因逐一写明</span></div>
       </div>
       <div className="pcases">
@@ -508,6 +504,7 @@ function ProofCases({ onMore }: { onMore: (e: React.MouseEvent) => void }) {
 function OnlineCases() {
   const [data, setData] = useState<WebCases | null>(null);
   const [domain, setDomain] = useState('全部');
+  const [wrongOnly, setWrongOnly] = useState(false);
   const [all, setAll] = useState(false);
   useEffect(() => {
     let live = true;
@@ -517,29 +514,31 @@ function OnlineCases() {
     };
   }, []);
   if (!data) return <p className="sec-lead">载入中……</p>;
-  const domains = ['全部', '只看断错的', ...Array.from(new Set(data.cases.map((c) => c.domain)))];
-  const list = data.cases.filter((c) => domain === '全部' || (domain === '只看断错的' ? c.match === 'opposite' : c.domain === domain));
+  const domains = ['全部', ...Array.from(new Set(data.cases.map((c) => c.domain)))];
+  const list = data.cases.filter((c) => (domain === '全部' || c.domain === domain) && (!wrongOnly || c.match === 'opposite'));
   const shown = all ? list : list.slice(0, 6);
   return (
     <>
       <div className="tally">
         <div><b>{data.total}</b><span>例公开卦例，都有当事人自述的结果</span></div>
-        <div className="same"><b>{data.same}</b><span>例断对了</span></div>
+        <div className="same"><b>{data.same}/{data.total}</b><span>按本站口径算断对，含部分应验</span></div>
         <div className="opp"><b>{data.opposite}</b><span>例断错了：本馆断错 {data.miss} 例，问事或结果对不上 {data.mismatch} 例，盘外因素 {data.external} 例</span></div>
       </div>
-      <div className="filters" role="tablist" aria-label="按领域筛选">
+      <div className="filters" role="group" aria-label="按领域筛选">
         {domains.map((d) => (
-          <button key={d} type="button" role="tab" aria-selected={d === domain} className={d === domain ? 'on' : ''} onClick={() => { setDomain(d); setAll(false); }}>
+          <button key={d} type="button" aria-pressed={d === domain} className={d === domain ? 'on' : ''} onClick={() => { setDomain(d); setAll(false); }}>
             {d}
           </button>
         ))}
+        <button type="button" aria-pressed={wrongOnly} className={wrongOnly ? 'on' : ''} onClick={() => { setWrongOnly(!wrongOnly); setAll(false); }}>只看断错的</button>
       </div>
+      <p role="status">{domain}{wrongOnly ? ' · 只看断错的' : ''}，共 {list.length} 例{list.length === 0 ? '。可换个领域，或关闭「只看断错的」。' : ''}</p>
       <div className="ocases">
         {shown.map((c) => (
           <article key={c.id} className={`ocase ${c.match}`}>
             <header>
               <span className="dom">{c.domain}</span>
-              <span className={`badge ${c.match}`}>{c.wrongKind ? `断错了：${WRONG[c.wrongKind]}` : MATCH[c.match]}</span>
+              <span className={`badge ${c.match}`}>{c.wrongKind ? `断错了：${WRONG[c.wrongKind]}` : c.outcomeType === 'partial' ? '部分应验（计入断对）' : MATCH[c.match]}</span>
             </header>
             <h3>{c.question}</h3>
             <p className="chart">{c.chart} · {c.line}动 · {c.month}月</p>
@@ -676,20 +675,21 @@ function HuangliBlock() {
         <img src="/huangli/img/apple-touch-icon.png" width={56} height={56} alt="" />
         <div>
           <h2 id="hm-hl-name">问卦•黄历</h2>
-          <p className="hm-state">已上线。手机、电脑都能用，<span className="nw">每日宜忌不用登录。</span></p>
+          <p className="hm-state">每日宜忌免费查，无需登录</p>
         </div>
       </div>
-      <p className="hm-hl-desc">选一件要办的事——结婚、搬家、开业……好日子直接标在日历上，每一天都用白话写明为什么好、要留意什么、出自哪部古书。</p>
-      <ul className="hm-facts">
-        <li>每日宜忌免费</li>
-        <li>105 件事可挑日子</li>
-        <li>七部古书逐日合看</li>
-        <li>择日师可出日课</li>
-      </ul>
       <div className="hm-ctas">
-        <a className="btn gold" href="/huangli/app/">打开黄历</a>
-        <a className="hm-more" href="/huangli">了解黄历与价格<span className="hm-arrow" aria-hidden="true">›</span></a>
+        <a className="btn gold" href="/huangli/app/" aria-label="打开黄历，查看今日宜忌">今日宜忌</a>
+        <a className="btn hm-pick" href="/huangli/app/#/pick">按事选日子</a>
       </div>
+      <nav className="hm-shortcuts" aria-label="常用事项">
+        <a href="/huangli/app/#/pick?e=jiaqu">结婚</a>
+        <a href="/huangli/app/#/pick?e=banjia">搬家</a>
+        <a href="/huangli/app/#/pick?e=kaiye">开业</a>
+        <a href="/huangli/app/#/pick">全部 105 项<span aria-hidden="true"> ›</span></a>
+      </nav>
+      <p className="hm-hl-desc">免费查本月首选日。另有合适的周末时，也会列出最近的一天。会员可比较每天的宜忌、查看古书依据和推荐时辰，还能排日课单。</p>
+      <a className="hm-more" href="/huangli">了解黄历与价格<span className="hm-arrow" aria-hidden="true">›</span></a>
     </article>
   );
 }
@@ -733,7 +733,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         </div>
         <div className="strip">
           <div><b>105</b><span>件事可挑日子，七部择日古书逐日合看</span></div>
-          <div><b>40+</b><span>部择日、历法与术数古籍，整理进黄历</span></div>
+          <div><b>52</b><span>部典籍，收录在问卦•黄历</span></div>
           <div><b>20+</b><span>部易学古籍，校理为梅花易数断语的依据</span></div>
           <div><b>0</b><span>广告与追踪，不出售任何数据</span></div>
         </div>
@@ -743,7 +743,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         <div className="wrap">
           <p className="kicker">我们怎么做</p>
           <h2 className="sec">古籍为本，有据可查</h2>
-          <p className="sec-lead">起卦和择日都一样：按古籍的方法推算，把依据给你看。</p>
+          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/#hm-case-h">看一例搬家择日</a>，对照七部书的原话和当天的提醒。</p>
           <div className="sh-pillars">
             <article><small>01</small><h3>古籍原文</h3><p>引用的原文不改字，订正的地方注明出处。</p></article>
             <article><small>02</small><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日由七部古书逐日合看，再看事主生年与住宅朝向。</p></article>
@@ -792,14 +792,14 @@ function HowJudged() {
     <section className="sh-sec hm-case" aria-labelledby="hm-case-h">
       <div className="wrap hm-case-in">
         <div className="hm-case-copy">
-          <h2 className="sec" id="hm-case-h">一个日子，是这样判的</h2>
-          <p>选好要办的事，黄历把这个月每一天都拿七部择日古书逐一对一遍：哪部书说宜、哪部说忌、哪部没提，合起来分成上吉、次吉、平、凶、大凶。</p>
-          <p>有不利的地方，会单独写明要留意什么。</p>
-          <a className="hm-more" href="/huangli/app/">打开黄历，挑一件自己的事<span className="hm-arrow" aria-hidden="true">›</span></a>
+          <h2 className="sec" id="hm-case-h">同一天，搬家和开业一样吗？</h2>
+          <p>古书里说的「移徙」，就是搬家。选搬家时，黄历会核对七部古书对移徙、入宅的说法。换成开业，就要另查开市的条目。</p>
+          <p>以 2027 年 9 月 11 日为例，七部书对搬家都有利。《协纪》和《诹吉》一脉相承，合计一票。当天也有需要留意的地方，另列在下方。</p>
+          <a className="hm-more" href="/huangli/app/#/pick?e=banjia&amp;m=2027-09&amp;d=2027-09-11">查看示例当天的搬家结果<span className="hm-arrow" aria-hidden="true">›</span></a>
         </div>
         <figure className="hm-sheet">
           <figcaption className="hm-sheet-head">
-            <span className="hm-sheet-ev">搬家入宅</span>
+            <span className="hm-sheet-ev">选日示例 · 搬家入宅</span>
             <span className="hm-sheet-day">2027 年 9 月 11 日</span>
             <span className="hm-sheet-lunar">周六 · 农历八月十一 · 癸巳日 · 成日</span>
             <span className="hm-sheet-tier">上吉</span>
@@ -830,14 +830,15 @@ function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMe
         <div className="wrap hm-in">
           <div className="hm-copy">
             <h1>
-              <span>把千年易学，</span>
+              <span>挑一个好日子，</span>
               <br />
-              <span>做成好用的工具。</span>
+              <span>看懂古书的依据。</span>
             </h1>
-            <p className="hm-lead">Wengua Labs 做择日与易学的应用，每个结论都写明出自哪部古书。</p>
+            <p className="hm-lead">Wengua Labs 把古书里的择日方法，做成每天都能查的黄历。</p>
             <HuangliBlock />
           </div>
-          <a className="hm-shot" href="/huangli/app/" aria-label="打开问卦•黄历">
+          <a className="hm-shot" href="/huangli/app/#/today?d=2026-12-24" aria-label="查看 2026 年 12 月 24 日的黄历示例">
+            <span>示例 · 2026 年 12 月 24 日</span>
             <img src="/huangli/img/today.webp" width={390} height={705} alt="问卦•黄历的「今日」页（示例 2026 年 12 月 24 日）：黄道日、成日，总的来说吉利；宜理发剃头、祭祀拜神、宴客开席，忌开业开张、破土动工" />
           </a>
         </div>
@@ -851,11 +852,11 @@ function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMe
         <div className="wrap hm-acct-in">
           <div>
             <h2 className="sec">一个问卦账号，两款通用</h2>
-            <p className="hm-acct-lead">黄历与梅花易数用同一个账号登录，记录跟着账号走。</p>
+            <p className="hm-acct-lead">两款产品可以共用账号。黄历的「我家」和日课单的完整记录、起名收藏保存在当前浏览器里，换机前请先备份。选日会向服务器发送部分推算条件。梅花易数的问事录、笔记和收藏登录后随账号同步。</p>
           </div>
           <dl>
-            <div><dt>登录</dt><dd>在 wengualabs.com 登录一次，两款都认；Apple、Google 或邮箱验证码，不用另设密码。</dd></div>
-            <div><dt>会员</dt><dd>梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员 $5.99 / 月或 $29.99 / 年，先免费试用 7 天，只含黄历。</dd></div>
+            <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱验证码登录。<a className="hm-more" href="/support#login">登录帮助</a></dd></div>
+            <div><dt>会员</dt><dd>梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员仅限黄历。月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}未取消会自动续费。<a className="hm-more" href="/support#almanac">如何取消订阅</a></dd></div>
             <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据。<a className="hm-more" href="/about" onClick={onAbout}>关于我们<span className="hm-arrow" aria-hidden="true">›</span></a></dd></div>
           </dl>
         </div>
@@ -932,13 +933,44 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   const go = (target: WelcomePage, anchor?: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     if (target === page && anchor) {
-      root.current?.querySelector(`#${anchor}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const section = root.current?.querySelector<HTMLElement>(`#${anchor}`);
+      if (section) {
+        if (!onClose) window.history.replaceState(window.history.state, '', '#' + anchor);
+        section.tabIndex = -1;
+        section.focus({ preventScroll: true });
+        section.scrollIntoView({ block: 'start' });
+      }
       return;
     }
     onNavigate(target, anchor);
   };
 
   const [menu, setMenu] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menu) return;
+    const close = () => setMenu(false);
+    const outside = (e: Event) => {
+      if (!menuButton.current?.closest('header')?.contains(e.target as Node)) close();
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        close();
+        menuButton.current?.focus();
+      }
+    };
+    const desktop = window.matchMedia?.('(min-width: 1080px)');
+    desktop?.addEventListener('change', close);
+    document.addEventListener('keydown', escape);
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    return () => {
+      desktop?.removeEventListener('change', close);
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+    };
+  }, [menu]);
   // 公司主页与关于我们（2026-12-07 创始人）：右上角「黄历」「问卦」并列，各进各的网页版，不单放进梅花易数的「登录」。
   const companyPage = !onClose && page !== 'welcome';
   const goClose = (target: WelcomePage, anchor?: string) => (e: React.MouseEvent) => {
@@ -967,7 +999,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             {i}
           </a>,
         ];
-    return onClose ? items : [<a key="huangli" href="/huangli">问卦•黄历{i}</a>, ...items];
+    return onClose ? items : [<a key="huangli" href="/huangli">黄历介绍{i}</a>, ...items];
   };
   const themeBtn = (
     <button type="button" className="sn-icon" onClick={toggleTheme} aria-label={dark ? '切换到日间模式' : '切换到夜间模式'} title={dark ? '日间模式' : '夜间模式'}>
@@ -1003,12 +1035,12 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           {themeBtn}
           {!onClose && !signedIn && !companyPage && (
             <button type="button" className="sn-login" onClick={onLogin}>
-              登录
+              梅花登录
             </button>
           )}
           {companyPage ? (
             <>
-              <a className="sn-go" href="/huangli/app/">黄历</a>
+              <a className="sn-go" href="/huangli/app/">打开黄历</a>
               {MEIHUA_OPEN && <button type="button" className="sn-go" onClick={start}>问卦</button>}
             </>
           ) : MEIHUA_OPEN || signedIn ? (
@@ -1016,33 +1048,20 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <button type="button" className="sn-go" onClick={start}>
               {!MEIHUA_OPEN ? '问事录与账号' : signedIn ? '进入问卦' : '开始问卦'}
             </button>
-          ) : (
-            <span className="sn-go is-soon" aria-disabled="true">即将上线</span>
-          )}
-          <button type="button" className="sn-icon sn-menu" aria-expanded={menu} aria-label={menu ? '收起菜单' : '菜单'} onClick={() => setMenu((m) => !m)}>
+          ) : null}
+          <button type="button" ref={menuButton} aria-controls={menu ? 'site-menu' : undefined} className="sn-icon sn-menu" aria-expanded={menu} aria-label={menu ? '收起菜单' : '菜单'} onClick={() => setMenu((m) => !m)}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
           </button>
         </div>
       </div>
       {menu && (
-        <nav className="sn-drop" aria-label="网页导航">
+        <nav id="site-menu" className="sn-drop" aria-label="网页导航">
           {navLinks(true)}
           <a href="/about" onClick={goClose('about')}>
             关于我们
             <i aria-hidden="true">›</i>
           </a>
-          {!onClose && !signedIn && !companyPage && (
-            <button
-              type="button"
-              onClick={() => {
-                setMenu(false);
-                onLogin();
-              }}
-            >
-              登录
-              <i aria-hidden="true">›</i>
-            </button>
-          )}
+          {!onClose && <a href="/support">帮助<i aria-hidden="true">›</i></a>}
         </nav>
       )}
     </header>
@@ -1257,11 +1276,11 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <InkHills />
             <div className="wrap sh-hero-in">
               <div className="sh-hero-copy">
-                <p className="sh-eyebrow">易学古籍与人工智能</p>
+                <p className="sh-eyebrow">问卦•梅花易数{!MEIHUA_OPEN && <span className="is-soon"> · 即将上线</span>}</p>
                 <h1>
-                  <span>把千年易学，</span>
+                  <span>一件事，一卦，</span>
                   <br />
-                  <span>写成可以核对的断语。</span>
+                  <span>读懂断语的来由。</span>
                 </h1>
                 <p className="sh-lead">你问一件事，读到的是按卦、按月令写定的断语：有出处，有应期，对错公开。</p>
                 <div className="sh-ctas">
@@ -1270,10 +1289,10 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                       {signedIn ? '进入问卦 →' : '开始问卦 →'}
                     </button>
                   ) : (
-                    <Soon label="梅花易数即将上线" />
+                    <a className="btn gold" href="/meihua#reading" onClick={go('welcome', 'reading')}>读一篇完整断语</a>
                   )}
-                  <a className="btn line" href="/meihua#method" onClick={go('welcome', 'method')}>
-                    看我们怎么做
+                  <a className="btn line" href="/meihua#online" onClick={go('welcome', 'online')}>
+                    看公开对照
                   </a>
                 </div>
                 <p className="sh-free">{MEIHUA_OPEN ? '每天一卦免费；可用 Apple、Google 或邮箱登录。' : '择日可先用问卦•黄历。'}</p>
@@ -1306,7 +1325,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <div className="sh-stats">
                 <div><b>20+</b><span>部易学古籍，人工校理</span></div>
                 <div><b>4,608</b><span>篇断语，每一问逐情形写定</span></div>
-                <div><b>{'≈'}85%</b><span>公开卦例断对，错的也公开</span></div>
+                <div><b><TallyText count /></b><span>例公开复盘，含部分应验和错例</span></div>
                 <div><b>到日</b><span>应期换算成具体日子</span></div>
               </div>
             </div>
@@ -1396,14 +1415,16 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           <section className="sh-sec alt sh-price" id="price">
             <div className="wrap">
               <p className="kicker">价格</p>
-              <h2 className="sec">免费起卦，按需解锁</h2>
+              <h2 className="sec">{MEIHUA_OPEN ? '免费起卦，按需解锁' : '梅花易数上线后的方案'}</h2>
+              {!MEIHUA_OPEN && <p className="sec-lead">目前不能起新卦。已有账号的用户仍可登录查看问事录和管理会员。</p>}
               <div className="ww-plans">
                 <div className="ww-plan"><h3>免费</h3><p className="p">$0</p><ul><li>每天一卦，看简断</li><li>每天的黄历宜忌</li><li>某一卦想看全文，可单买</li><li>问事录、卦册、藏经阁</li></ul></div>
-                <div className="ww-plan"><h3>月度会员</h3><p className="p">$14.99<small> / 月</small></p><ul><li>每天三卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>先免费试用 7 天</li><li>7 天后开始扣费，随时可取消</li></ul></div>
-                <div className="ww-plan hl"><h3>年度会员</h3><p className="p">$69.99<small> / 年</small></p><ul><li>每天五卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>折合每月 $5.83，省六成</li><li>先免费试用 7 天</li></ul></div>
-                <div className="ww-plan"><h3>单次</h3><p className="p">$1.99<small> / 篇</small></p><ul><li>解锁一篇断语全文</li><li>5 次香火包 $7.99</li><li>折合每次 $1.59，不过期</li><li>不用订阅</li></ul></div>
+                <div className="ww-plan"><h3>月度会员</h3><p className="p">$14.99<small> / 月</small></p><ul><li>每天三卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>按月自动续费，可随时取消</li></ul></div>
+                <div className="ww-plan hl"><h3>年度会员</h3><p className="p">$69.99<small> / 年</small></p><ul><li>每天五卦，断语全文与应期</li><li>黄历择日，依据原文全看</li><li>折合每月 $5.83，省六成</li><li>按年自动续费，可随时取消</li></ul></div>
+                <div className="ww-plan"><h3>单次</h3><p className="p">$1.99<small> / 篇</small></p><ul><li>解锁一篇断语全文</li><li>5 次香火包 $7.99</li><li>折合每次约 $1.60，不过期</li><li>不用订阅</li></ul></div>
               </div>
-              {onClose ? <p className="price-note">在「我的 · 会员」里开通或购买；同一账号登录网页，也能读全文。</p> : <p className="price-note">在 iPhone 的问卦 App 或网页上购买；同一账号两边通用。</p>}
+              <p className="price-note">{TRIAL_NOTE}</p>
+              {onClose ? <p className="price-note">在「我的 · 会员」里开通或购买；同一账号登录网页，也能读全文。</p> : <p className="price-note">同一账号的会员权益在网页和问卦 App 通用。</p>}
             </div>
           </section>
 
