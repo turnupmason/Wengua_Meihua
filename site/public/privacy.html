@@ -118,11 +118,17 @@
   @media (min-width: 720px) { .sn-in { padding: 0 20px 0 24px; } .sn-menu nav { padding-left: 24px; padding-right: 24px; } }
   @media (max-width: 719px) { .sf-in, .sf-legal { padding: 0 16px; } }
   .nw { white-space: nowrap; } /* 产品名整块不断行 */
+  .page-index { display:flex; flex-wrap:wrap; gap:0 18px; margin:12px 0 20px; border-bottom:1px solid var(--rule); }
+  .page-index a { display:inline-flex; min-height:44px; align-items:center; font-size:16px; text-underline-offset:4px; }
+  main :is(h1,h2)[id] { scroll-margin-top:88px; }
+  main { overflow-wrap:anywhere; }
+  a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 </style>
 </head>
 <body>
 <header class="sn"><div class="sn-in"><a class="sn-brand" href="https://wengualabs.com/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="https://wengualabs.com/huangli">问卦•黄历</a><a href="https://wengualabs.com/meihua"><span class="nw">问卦•梅花易数</span></a><a href="https://wengualabs.com/about">关于我们</a></nav><a class="sn-go" href="https://wengualabs.com/huangli/app/">黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="https://wengualabs.com/huangli">问卦•黄历</a><a href="https://wengualabs.com/meihua"><span class="nw">问卦•梅花易数</span></a><a href="https://wengualabs.com/about">关于我们</a><a href="https://wengualabs.com/company">公司介绍</a><a href="https://wengualabs.com/support">帮助</a></nav></details></div></header>
 <main>
+  <nav class="page-index" aria-label="本页目录"><a href="#account">账号资料</a><a href="#delete">删除账号</a><a href="#almanac">黄历隐私</a><a href="#english">English</a></nav>
 <h1>隐私政策</h1>
 <p class="date">生效日期：2026 年 12 月 3 日；2026 年 12 月 9 日加「问卦•黄历」一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明</p>
 
@@ -133,7 +139,7 @@
 <p>登录后，你的问事录（包括你在问题框里自己写的文字和当时的断语）、收藏、笔记和应期回访的答复，也随账号保存在服务器上，这样手机丢了、换了或删了应用，登录同一账号就能全部找回。它们先存在你的设备上，有网络时再同步，传输全程加密（HTTPS），服务器上的存储也是加密的。</p>
 <p>服务器上的这些记录只有你本人的账号能读写（数据库按账号逐行隔离），我们不读取、不分析、不用于其他用途。退出登录时，会先把改动同步上去，再从这台设备上清掉，下一个用这台设备的人看不到；删除账号时，服务器上的一并删除（见第五条）。</p>
 
-<h2>二、登录时我们保存的信息</h2>
+<h2 id="account">二、登录时我们保存的信息</h2>
 <ul>
   <li>用 Apple 登录：Apple 提供的账号标识，以及你同意提供的邮箱（可能是 Apple 的隐藏转发邮箱）和姓名。</li>
   <li>用 Google 登录：Google 提供的账号标识、邮箱和姓名。</li>
@@ -154,10 +160,10 @@
 </ul>
 <p>我们不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
-<h2>五、删除账号</h2>
+<h2 id="delete">五、删除账号</h2>
 <p>在应用「我的 → 设置 → 账号与安全」里点「删除账号」，即可删除账号以及服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录。会员订阅由 Apple 管理，请另到 Apple 账户设置的「订阅」中取消。</p>
 
-<h2>六、问卦•黄历</h2>
+<h2 id="almanac">六、问卦•黄历</h2>
 <p>「问卦•黄历」（网页版在 wengualabs.com/huangli/app/）同样由 Wengua Labs LLC 提供，与本应用共用同一个问卦账号：登录方式和登录时保存的信息与第二条相同，用到的服务与第四条相同（Cloudflare 同样托管黄历网页版和推算服务）。和本应用不同，黄历不在服务器上保存你的查询记录。</p>
 
 <h3>只存在你设备上的资料</h3>
@@ -192,7 +198,7 @@
 
 <hr>
 
-<h1 lang="en">Wengua Privacy Policy</h1>
+<h1 id="english" lang="en">Wengua Privacy Policy</h1>
 <div lang="en">
 <p class="date">Effective December 3, 2026; section 6 on Wengua Almanac (问卦•黄历) added December 9, 2026, and sign-in, payment, Almanac membership and share-link details updated the same day</p>
 <p>Wengua (“the app”) is provided by Wengua Labs LLC. This policy explains what we collect, how we use it, where it is kept, and how you can delete it. For our other product, Wengua Almanac (问卦•黄历), see section 6.</p>

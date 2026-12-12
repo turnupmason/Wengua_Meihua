@@ -118,11 +118,17 @@
   @media (min-width: 720px) { .sn-in { padding: 0 20px 0 24px; } .sn-menu nav { padding-left: 24px; padding-right: 24px; } }
   @media (max-width: 719px) { .sf-in, .sf-legal { padding: 0 16px; } }
   .nw { white-space: nowrap; } /* 产品名整块不断行 */
+  .page-index { display:flex; flex-wrap:wrap; gap:0 18px; margin:12px 0 20px; border-bottom:1px solid var(--rule); }
+  .page-index a { display:inline-flex; min-height:44px; align-items:center; font-size:16px; text-underline-offset:4px; }
+  main :is(h1,h2)[id] { scroll-margin-top:88px; }
+  main { overflow-wrap:anywhere; }
+  a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 </style>
 </head>
 <body>
 <header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">问卦•黄历</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">问卦•黄历</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support">帮助</a></nav></details></div></header>
 <main>
+  <nav class="page-index" aria-label="本页目录"><a href="#membership">会员与试用</a><a href="#renew">取消续费</a><a href="#refund">退款</a><a href="#almanac">黄历条款</a><a href="#english">English</a></nav>
 <h1>使用条款</h1>
 <p class="date">生效日期：2026 年 12 月 9 日（同日更新：登录方式、问卦•黄历的免费试用、管理订阅的位置、家人共用账号）</p>
 
@@ -143,18 +149,18 @@
 <p>本服务不面向 13 岁以下儿童。未成年人请在父母或监护人同意后使用。</p>
 <p>你可以随时在 App 或网页版里删除账号，删除的范围见隐私政策。删除账号不会自动取消在 Apple 的订阅，请另行取消。</p>
 
-<h2>三、会员订阅与免费试用</h2>
+<h2 id="membership">三、会员订阅与免费试用</h2>
 <p>部分功能需要会员。各产品的会员内容、价格和周期，以购买页面显示的为准；购买前请看清。会员只供你本人及按第二条在你账号上一起使用的家人使用，不得转让、出租或转售。</p>
 <p>免费试用：页面标明有免费试用的方案，试用期内随时取消不收费；试用结束时未取消，即自动转为付费订阅并开始扣款。每个账号（在 App 内购买时为每个 Apple 账户）限试用一次。问卦•黄历的试用见第十一条。</p>
 
-<h2>四、自动续费与取消</h2>
+<h2 id="renew">四、自动续费与取消</h2>
 <ul>
   <li><b>在 App 内购买</b>：付款从你的 Apple 账户扣除。订阅到期前 24 小时内自动续费，除非你在此之前关闭自动续费。可在 Apple 账户设置的「订阅」中管理或取消。</li>
   <li><b>在网页上购买</b>：用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 经 RevenueCat 处理。订阅到期自动续费，可随时在网页版的「管理订阅」里取消（<span class="nw">问卦•梅花易数</span>在「会员」页，问卦•黄历在「我的账号」里），或用付款后收到的邮件里的链接取消。</li>
 </ul>
 <p>取消后，已付的这一期结束前仍可使用会员功能，到期后不再续费。价格如有调整，会依法律和 Apple 的规则事先告知；你不同意的，可在下次续费前取消。</p>
 
-<h2>五、退款</h2>
+<h2 id="refund">五、退款</h2>
 <p>在 App Store 购买的，退款由 Apple 按其规则处理，我们无权直接退款，请到 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 申请。在网页上购买的，请写信到下面的客服邮箱；网页订阅可随时按第四条在「管理订阅」里取消，取消后用到本期结束，不再续费；免费试用期内取消不收费。已开始的计费周期一般不按剩余天数退款；重复扣款、误扣款，或因我们的原因无法使用的，请在扣款后 30 天内来信，核实后原路退回。法律规定你享有的退款权利不受本条影响。</p>
 
 <h2>六、内容的性质</h2>
@@ -186,7 +192,7 @@
   <li>应期回访是供你自己记录与对照的工具，不代表我们对应期的保证。</li>
 </ul>
 
-<h2>十一、问卦•黄历的特别约定</h2>
+<h2 id="almanac">十一、问卦•黄历的特别约定</h2>
 <ul>
   <li><b>会员</b>：黄历会员现有包月与包年两种方案（目前为包月 US$5.99、包年 US$29.99，以购买页面为准）。<span class="nw">问卦•梅花易数</span>的会员同样可以使用黄历的会员功能。</li>
   <li><b>免费试用</b>：订阅月付或年付，先免费试用 7 天，7 天后开始扣费，期间随时可取消；每个账号限试用一次（月付、年付合计一次；在 App 内购买时为每个 Apple 账户一次）。黄历不另送新账号会员天数。</li>
@@ -206,7 +212,7 @@
 
 <hr>
 
-<h1 lang="en">Wengua Labs Terms of Use</h1>
+<h1 id="english" lang="en">Wengua Labs Terms of Use</h1>
 <div lang="en">
 <p class="date">Effective date: December 9, 2026 (updated the same day: sign-in methods, the Almanac free trial, where to manage a subscription, family use of an account)</p>
 <p>These terms are an agreement between you and Wengua Labs LLC (“we”, “us”) about using all of our products. By using any of them you agree to these terms; if you do not agree, please do not use them. How we handle personal information is set out in our <a href="https://wengualabs.com/privacy">Privacy Policy</a>. If the Chinese and English versions differ, the Chinese version prevails.</p>

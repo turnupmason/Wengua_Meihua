@@ -676,20 +676,21 @@ function HuangliBlock() {
         <img src="/huangli/img/apple-touch-icon.png" width={56} height={56} alt="" />
         <div>
           <h2 id="hm-hl-name">问卦•黄历</h2>
-          <p className="hm-state">已上线。手机、电脑都能用，<span className="nw">每日宜忌不用登录。</span></p>
+          <p className="hm-state">每日宜忌免费查，无需登录</p>
         </div>
       </div>
-      <p className="hm-hl-desc">选一件要办的事——结婚、搬家、开业……好日子直接标在日历上，每一天都用白话写明为什么好、要留意什么、出自哪部古书。</p>
-      <ul className="hm-facts">
-        <li>每日宜忌免费</li>
-        <li>105 件事可挑日子</li>
-        <li>七部古书逐日合看</li>
-        <li>择日师可出日课</li>
-      </ul>
       <div className="hm-ctas">
-        <a className="btn gold" href="/huangli/app/">打开黄历</a>
-        <a className="hm-more" href="/huangli">了解黄历与价格<span className="hm-arrow" aria-hidden="true">›</span></a>
+        <a className="btn gold" href="/huangli/app/" aria-label="打开黄历，查看今日宜忌">今日宜忌</a>
+        <a className="btn hm-pick" href="/huangli/app/#/pick">按事选日子</a>
       </div>
+      <nav className="hm-shortcuts" aria-label="常用事项">
+        <a href="/huangli/app/#/pick?e=jiaqu">结婚</a>
+        <a href="/huangli/app/#/pick?e=banjia">搬家</a>
+        <a href="/huangli/app/#/pick?e=kaiye">开业</a>
+        <a href="/huangli/app/#/pick">全部 105 项<span aria-hidden="true"> ›</span></a>
+      </nav>
+      <p className="hm-hl-desc">免费查看本月首选日和周末建议。会员可比较每天的宜忌、查看古书依据和推荐时辰，还能排日课单。</p>
+      <a className="hm-more" href="/huangli">了解黄历与价格<span className="hm-arrow" aria-hidden="true">›</span></a>
     </article>
   );
 }
@@ -792,14 +793,14 @@ function HowJudged() {
     <section className="sh-sec hm-case" aria-labelledby="hm-case-h">
       <div className="wrap hm-case-in">
         <div className="hm-case-copy">
-          <h2 className="sec" id="hm-case-h">一个日子，是这样判的</h2>
-          <p>选好要办的事，黄历把这个月每一天都拿七部择日古书逐一对一遍：哪部书说宜、哪部说忌、哪部没提，合起来分成上吉、次吉、平、凶、大凶。</p>
-          <p>有不利的地方，会单独写明要留意什么。</p>
-          <a className="hm-more" href="/huangli/app/">打开黄历，挑一件自己的事<span className="hm-arrow" aria-hidden="true">›</span></a>
+          <h2 className="sec" id="hm-case-h">同一天，搬家和开业一样吗？</h2>
+          <p>古书里说的「移徙」，就是搬家。选搬家时，黄历会核对七部古书对移徙、入宅的说法。换成开业，就要另查开市的条目。</p>
+          <p>以 2027 年 9 月 11 日为例，七部书对搬家都有利。有两部说法相同，合在一行。当天也有需要留意的地方，另列在下方。</p>
+          <a className="hm-more" href="/huangli/app/#/pick?e=banjia&amp;m=2027-09&amp;d=2027-09-11">查看示例当天的搬家结果<span className="hm-arrow" aria-hidden="true">›</span></a>
         </div>
         <figure className="hm-sheet">
           <figcaption className="hm-sheet-head">
-            <span className="hm-sheet-ev">搬家入宅</span>
+            <span className="hm-sheet-ev">选日示例 · 搬家入宅</span>
             <span className="hm-sheet-day">2027 年 9 月 11 日</span>
             <span className="hm-sheet-lunar">周六 · 农历八月十一 · 癸巳日 · 成日</span>
             <span className="hm-sheet-tier">上吉</span>
@@ -830,14 +831,15 @@ function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMe
         <div className="wrap hm-in">
           <div className="hm-copy">
             <h1>
-              <span>把千年易学，</span>
+              <span>挑一个好日子，</span>
               <br />
-              <span>做成好用的工具。</span>
+              <span>看懂古书的依据。</span>
             </h1>
-            <p className="hm-lead">Wengua Labs 做择日与易学的应用，每个结论都写明出自哪部古书。</p>
+            <p className="hm-lead">Wengua Labs 把古书里的择日方法，做成每天都能查的黄历。</p>
             <HuangliBlock />
           </div>
-          <a className="hm-shot" href="/huangli/app/" aria-label="打开问卦•黄历">
+          <a className="hm-shot" href="/huangli/app/#/today?d=2026-12-24" aria-label="查看 2026 年 12 月 24 日的黄历示例">
+            <span>示例 · 2026 年 12 月 24 日</span>
             <img src="/huangli/img/today.webp" width={390} height={705} alt="问卦•黄历的「今日」页（示例 2026 年 12 月 24 日）：黄道日、成日，总的来说吉利；宜理发剃头、祭祀拜神、宴客开席，忌开业开张、破土动工" />
           </a>
         </div>
@@ -851,11 +853,11 @@ function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMe
         <div className="wrap hm-acct-in">
           <div>
             <h2 className="sec">一个问卦账号，两款通用</h2>
-            <p className="hm-acct-lead">黄历与梅花易数用同一个账号登录，记录跟着账号走。</p>
+            <p className="hm-acct-lead">两款产品可以共用账号。黄历里的「我家」、日课单和起名收藏只保存在当前设备，换机前请先备份。</p>
           </div>
           <dl>
-            <div><dt>登录</dt><dd>在 wengualabs.com 登录一次，两款都认；Apple、Google 或邮箱验证码，不用另设密码。</dd></div>
-            <div><dt>会员</dt><dd>梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员 $5.99 / 月或 $29.99 / 年，先免费试用 7 天，只含黄历。</dd></div>
+            <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱验证码登录。</dd></div>
+            <div><dt>会员</dt><dd>梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员仅限黄历。月付 US$5.99，年付 US$29.99。符合条件的账号可免费试用 7 天，到期自动续费。<a className="hm-more" href="/support#almanac">如何取消订阅</a></dd></div>
             <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据。<a className="hm-more" href="/about" onClick={onAbout}>关于我们<span className="hm-arrow" aria-hidden="true">›</span></a></dd></div>
           </dl>
         </div>
@@ -1259,7 +1261,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <div className="sh-hero-copy">
                 <p className="sh-eyebrow">易学古籍与人工智能</p>
                 <h1>
-                  <span>把千年易学，</span>
+                  <span>挑一个好日子，</span>
                   <br />
                   <span>写成可以核对的断语。</span>
                 </h1>
