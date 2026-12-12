@@ -684,7 +684,7 @@ function HuangliBlock() {
         <li>每日宜忌免费</li>
         <li>105 件事可挑日子</li>
         <li>七部古书逐日合看</li>
-        <li>择日师可出日课</li>
+        <li>择日师、自家都能出日课单</li>
       </ul>
       <div className="hm-ctas">
         <a className="btn gold" href="/huangli/app/">打开黄历</a>
