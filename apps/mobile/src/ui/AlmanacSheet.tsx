@@ -295,16 +295,6 @@ export function AlmanacPage({ onClose, member = false, onUpgrade, cta = '开通�
         {onClose && <button type="button" className="alm-close" onClick={onClose} aria-label="关闭">✕</button>}
       </header>
 
-      {!native() && (
-        <p className="alm-label">
-          这里按《玉匣记》单书判断，和七书综合的结果可能不同。
-          <a className="alm-compare-link" href={event === 'all'
-            ? `/huangli/app/#/today?d=${selected}`
-            : `/huangli/app/#/pick?e=${event}&m=${selected.slice(0, 7)}&d=${selected}`}>
-            去七书版看同一天 ›
-          </a>
-        </p>
-      )}
       <div className="alm-pick">
         <p className="alm-label"><b>要看什么事？{!member && <span className="alm-member-tag">会员</span>}</b>选一件要办的事，日历上就标出宜办的好日子；只看黄历，就看每天的宜忌。</p>
         <div className="alm-events" role="radiogroup" aria-label="要办的事">
@@ -335,6 +325,18 @@ export function AlmanacPage({ onClose, member = false, onUpgrade, cta = '开通�
           </div>
         )}
         {yearWarn.map((w) => <p key={w} className="alm-warnline">⚠ {w}</p>)}
+        {!native() && (
+          <p className="alm-compare">
+            这里按《玉匣记》单书判断，和七书综合的结果可能不同。
+            {event === 'jiaqu' && '链接不带生肖，请在七书版重新核对双方生肖。'}
+            {event === 'dongtu' && '七书版将「破土动工」和「室内装修」分开。链接打开「破土动工」，装修请改选「室内装修」。'}
+            <a className="alm-compare-link" href={event === 'all'
+              ? `/huangli/app/#/today?d=${selected}`
+              : `/huangli/app/#/pick?e=${event}&m=${selected.slice(0, 7)}&d=${selected}`}>
+              去七书版看 {selected} ›
+            </a>
+          </p>
+        )}
       </div>
 
       <div className="alm-calwrap">
