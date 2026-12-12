@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MEIHUA_OPEN } from '../src/domain/launch';
 import { STRINGS } from '../src/domain/i18n';
+import { PRODUCTS } from '../src/domain/membership';
 import { defaultSettings } from '../src/domain/settings';
 import { EMPTY_FORM, HomeOverlay, askOnArrival } from '../src/ui/HomeOverlay';
 import { WebWelcome } from '../src/ui/WebWelcome';
@@ -72,6 +73,17 @@ describe('梅花易数即将上线', () => {
     expect(seen(container)).not.toContain('85%');
     expect(screen.getByRole('heading', { name: '梅花易数即将上线。' })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: '梅花登录' }).length).toBeGreaterThan(0);
+  });
+
+  it('梅花官网和中英文香火包单价都按总价除以次数后四舍五入到美分', () => {
+    const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
+    const pack = PRODUCTS['wengua.reading.pack5'];
+    const unit = '$' + (Number(pack.price.zh.slice(1)) / pack.credits!).toFixed(2);
+    const price = seen(container.querySelector('#price')!);
+    expect(price).toContain(`${pack.credits} 次香火包 ${pack.price.zh}`);
+    expect(price).toContain(`折合每次约 ${unit}，不过期`);
+    expect(STRINGS.zh.memberPack5Tag).toContain(unit);
+    expect(STRINGS.en.memberPack5Tag).toContain(unit);
   });
 
   it('官网菜单可用 Escape 返回入口，介绍和工具分开', () => {
