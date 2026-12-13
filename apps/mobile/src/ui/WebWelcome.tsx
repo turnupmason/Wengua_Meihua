@@ -869,6 +869,10 @@ const BOOK_SOURCES = [
 const JADE_TABLE = '/huangli/app/#/dianji/book?b=B018&d=dianji%2FB018.md';
 const JADE_ROWS = { banjia: '&l=434&h=入宅移居%20癸巳', kaiye: '&l=385&h=开张店肆' };
 
+function voteLabel(vote: string) {
+  return vote === '忌' ? '计忌' : vote;
+}
+
 function BookVotes({ value }: { value: Example }) {
   const [active, setActive] = useState<number | null>(() => window.history.state?.hmJade === value ? 0 : null);
   const { books } = EXAMPLES[value];
@@ -892,7 +896,7 @@ function BookVotes({ value }: { value: Example }) {
               e.currentTarget.focus({ preventScroll: true });
               show(active === index ? null : index);
             }}>
-            <span data-mark={vote}>{vote === '忌' ? '计忌' : vote}</span>
+            <span data-mark={vote}>{voteLabel(vote)}</span>
             {BOOK_SOURCES[index][0]}
           </button>
         ))}
@@ -934,7 +938,7 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
           </figcaption>
           <ul className="hm-sheet-books">
             {item.books.map(([book, why, vote]) => (
-              <li key={book}><b>{book}</b><span className="hm-yi" data-vote={vote}>{vote}</span><span className="hm-why">{why}</span></li>
+              <li key={book}><b>{book}</b><span className="hm-yi" data-vote={vote}>{voteLabel(vote)}</span><span className="hm-why">{why}</span></li>
             ))}
           </ul>
           <p className="hm-votes">《协纪辨方书》和《诹吉便览》合计一票。{value === 'kaiye'
