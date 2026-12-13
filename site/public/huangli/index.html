@@ -72,21 +72,20 @@ img { display: block; max-width: 100%; height: auto; }
 .kicker { margin: 0; font: 600 var(--t1) var(--sans); letter-spacing: .08em; color: var(--mo-3); }
 h2.sec { margin: 8px 0 0; font: 400 var(--t5)/1.4 var(--song); letter-spacing: .03em; }
 .lead { margin: 10px 0 0; max-width: 40em; color: var(--mo-2); }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid var(--rule-2); font: 600 var(--t2) var(--sans); white-space: nowrap; color: var(--mo); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid var(--rule-2); font: 600 var(--t2) var(--sans); white-space: normal; text-align: center; max-width: 100%; color: var(--mo); }
 .btn.zhu { background: var(--zhu-2); border-color: var(--zhu-2); color: var(--on-zhu); }
 .btn:hover { border-color: var(--mo); } .btn.zhu:hover { opacity: .9; }
-a:focus-visible, summary:focus-visible, button:focus-visible, .scenes:focus-visible { outline: 3px solid var(--jin); outline-offset: 2px; }
+a:focus-visible, select:focus-visible, summary:focus-visible, button:focus-visible, .scenes:focus-visible { outline: 3px solid var(--jin); outline-offset: 2px; }
 [id], a, summary, button, [tabindex] { scroll-margin-top: 68px; }
 .skip { position: fixed; top: 8px; left: 12px; z-index: 30; transform: translateY(-160%); }
 .skip:focus { transform: none; }
 .nw { display: inline-block; } /* 短语不拆行（主标题） */
 h1, h2, h3 { text-wrap: balance; } /* 标题不留一个字单独一行（第三轮 N-10） */
-body { hanging-punctuation: allow-end; } /* 句末「。，、」可悬在行外（只 Safari），免得前一字被带到下一行 */
 p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-body) { p, li, dd, summary { text-wrap-style: auto; } } /* 段尾不剩一个字；Safari 的 pretty 整段重排、右边空一截，只在 Chrome 等用 */
 
 /* 顶栏：吸顶；手机保留「价格、打开黄历」，更多入口与简繁切换放进菜单 */
-.sn { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--xuan) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
-.sn-in { display: flex; align-items: center; gap: 4px; height: 56px; max-width: 1180px; margin: 0 auto; padding: 0 12px 0 16px; }
+.sn { container: almanac-nav / inline-size; position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--xuan) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+.sn-in { display: flex; align-items: center; gap: 4px; min-height: 56px; max-width: 1180px; margin: 0 auto; padding: 0 12px 0 16px; }
 .sn-brand { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: auto; font: 400 var(--t3) var(--song); letter-spacing: .04em; white-space: nowrap; }
 .sn-brand svg { flex: none; width: 20px; height: 23px; fill: var(--mo); } /* 黄历自己的「历本坤」标志 */
 .sn-links { display: flex; align-items: center; font: var(--t2) var(--sans); color: var(--mo-2); white-space: nowrap; }
@@ -95,7 +94,7 @@ p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-b
 .sn-menu { min-width: 44px; border: 0; background: transparent; font: var(--t1) var(--sans); color: var(--mo); padding: 0 6px; min-height: 44px; cursor: pointer; }
 .sn-menu[aria-expanded="true"] { background: var(--hong-bg); border-radius: 8px; }
 @media (max-width: 1023px) {
-  .sn-links { position: absolute; top: 100%; right: 8px; display: grid; max-height: calc(100dvh - 64px); overflow-y: auto; min-width: 12em; padding: 6px 12px; background: var(--card); border: 1px solid var(--rule-2); border-radius: 12px; box-shadow: 0 8px 18px #0002; }
+  .sn-links { position: absolute; top: 100%; right: 8px; display: grid; max-height: calc(100dvh - 64px); overflow-y: auto; width: min(12em, 100% - 16px); white-space: normal; padding: 6px 12px; background: var(--card); border: 1px solid var(--rule-2); border-radius: 12px; box-shadow: 0 8px 18px #0002; }
   .sn-menu[aria-expanded="false"] + .sn-links { display: none; }
   .sn-links a, .sn-zt { justify-content: flex-start; text-align: left; }
 }
@@ -194,7 +193,7 @@ section.sec.alt { background: var(--card); }
 .scene h3 { margin: 0; font: 400 var(--t4)/1.4 var(--song); }
 .scene-tx > p { margin: 4px 0 0; color: var(--mo-2); }
 .io { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--hong-bg); font: var(--t1)/1.7 var(--sans); color: var(--mo-2); }
-.io div { display: grid; grid-template-columns: 4em 1fr; gap: 6px; }
+.io div { display: grid; grid-template-columns: min(4em, 38%) minmax(0, 1fr); gap: 6px; }
 .io div + div { margin-top: 4px; }
 .io b { color: var(--hong); font-weight: 600; }
 .example { border-top: 1px solid var(--rule-2); background: var(--card); padding: 14px 16px; color: var(--mo-2); font: var(--t1)/1.7 var(--song-body); }
@@ -258,7 +257,7 @@ section.sec.alt { background: var(--card); }
 
 /* 价格 */
 /* 手机上纵向对比，详情可展开，价格与试用规则始终可见。 */
-.plans-sum { display: grid; grid-template-columns: repeat(3, 1fr); margin: 16px 0 0; padding: 12px 0; border-block: 1px solid var(--rule-2); font: var(--t1)/1.6 var(--sans); text-align: center; }
+.plans-sum { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin: 16px 0 0; padding: 12px 0; border-block: 1px solid var(--rule-2); font: var(--t1)/1.6 var(--sans); text-align: center; }
 .plans-sum div + div { border-left: 1px solid var(--rule-2); }
 .plans-sum dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .plans { display: grid; gap: 12px; margin-top: 18px; }
@@ -314,7 +313,7 @@ section.sec.alt { background: var(--card); }
 .gfoot a:hover { color: var(--hong); }
 
 @media (max-width: 719px) {
-  .ctas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ctas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr)); }
   .ctas .btn { padding: 0 6px; }
   .plan { padding: 14px 16px; }
 }
@@ -401,7 +400,7 @@ section.sec.alt { background: var(--card); }
   #why .trust b { margin-bottom: 6px; }
   .hero { padding: 76px 0 84px; }
   .hero .lead, .hero .quick { font-size: var(--t2); }
-  .hero .btn { min-width: 10em; min-height: 52px; }
+  .hero .btn { min-width: min(100%, 10em); min-height: 52px; }
   .sample figcaption { padding-block: 14px; font-size: var(--t1); }
   .sample-day b { font-size: 96px; }
   .sample-day div { font-size: 22px; }
@@ -429,13 +428,44 @@ section.sec.alt { background: var(--card); }
   .hero .lead { line-height: 1.55; }
   .hero .ctas { margin-top: 12px; }
 }
+/* 文字放大后按实际能用的行宽折叠导航，价格与主入口仍可直达。 */
+@container almanac-nav (max-width: 42em) {
+  .sn-menu { display: block; }
+  .sn-links { position: absolute; top: 100%; right: 8px; display: grid; max-height: calc(100dvh - 64px); overflow-y: auto; width: min(12em, 100% - 16px); white-space: normal; padding: 6px 12px; background: var(--card); border: 1px solid var(--rule-2); border-radius: 12px; box-shadow: 0 8px 18px #0002; }
+  .sn-menu[aria-expanded="false"] + .sn-links { display: none; }
+  .sn-links a, .sn-zt { justify-content: flex-start; text-align: left; }
+}
+@container almanac-nav (max-width: 18em) {
+  .sn-brand { min-width: 44px; justify-content: center; }
+  .sn-brand span { display: none; }
+  .sn-go { padding-inline: 6px; }
+  .sn-menu { padding-inline: 3px; }
+  .sn-in { padding-inline: 8px; gap: 2px; }
+  .sn-price, .sn-menu { white-space: nowrap; }
+}
+@container almanac-nav (max-width: 11em) {
+  .sn-brand { min-width: 44px; }
+  .sn-in { padding-inline: 4px; }
+}
+.sec:focus-visible, #method:focus-visible { outline: 2px solid var(--jin); outline-offset: -2px; }
+#fx-readout { display: inline-block; max-width: 100%; color: var(--mo); font-weight: 600; margin-inline-start: 4px; }
+#price { container: price-area / inline-size; }
+@container price-area (max-width: 38em) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+}
+@container price-area (max-width: 18em) {
+  .plans-sum { display: none; }
+}
+
+.hero-in, .tools, .more, .plans, .pro, .faq { overflow-wrap: anywhere; }
+.hero-in > *, .plan, .tools-in > * { min-width: 0; }
 </style>
 </head>
 <body>
 <a class="btn zhu skip" href="#start">跳到主要内容</a>
 <header class="sn">
   <div class="sn-in">
-    <a class="sn-brand" href="/" aria-label="Wengua Labs 首页">
+    <a class="sn-brand" href="/" aria-label="问卦•黄历，返回 Wengua Labs 首页">
       <svg viewBox="20 18 60 68" aria-hidden="true"><rect x="20" y="26" width="7" height="60"/><rect x="73" y="26" width="7" height="60"/><rect x="20" y="26" width="60" height="11"/><rect x="20" y="79" width="60" height="7"/><rect x="33" y="18" width="7" height="14"/><rect x="60" y="18" width="7" height="14"/><rect x="35" y="43" width="12" height="6"/><rect x="35" y="56" width="12" height="6"/><rect x="35" y="69" width="12" height="6"/><rect x="53" y="43" width="12" height="6"/><rect x="53" y="56" width="12" height="6"/><rect x="53" y="69" width="12" height="6"/></svg>
       <span>问卦•黄历</span>
     </a>
@@ -699,6 +729,7 @@ section.sec.alt { background: var(--card); }
     </div>
     <p class="note"><label for="currency">年费参考币种（2026 年 12 月估算）</label>
       <select id="currency"><option value="">USD</option><option value="CN">CNY</option><option value="HK">HKD</option><option value="MO">MOP</option><option value="TW">TWD</option><option value="SG">SGD</option><option value="MY">MYR</option><option value="CA">CAD</option><option value="AU">AUD</option><option value="GB">GBP</option></select>
+      <output for="currency" id="fx-readout" aria-live="polite"></output>
     </p>
     <details class="note fx-d"><summary>价格以美元（USD）计；约合人民币、港币、新台币、马币、加元等是多少<span>点开看</span></summary><p>约合人民币 ¥201／年、¥40／月，港币 HK$235／年、HK$47／月，澳门币 MOP$242／年、MOP$48／月，新台币 NT$948／年、NT$189／月，新币 S$39／年、S$8／月，马币（令吉） RM125／年、RM25／月，加元 CA$41／年、CA$8／月，澳元 A$46／年、A$9／月，英镑 £22／年、£4／月。换算仅供参考，实际扣款金额以银行或卡组织为准。</p></details>
     <p class="note">网页版用银行卡（信用卡、借记卡）或 Apple Pay、Google Pay 付款，按美元扣款；Visa、Mastercard 及只有「银联」标志的卡是否可用，以付款页和发卡行为准；暂时不能用微信支付、支付宝。</p>
@@ -741,7 +772,7 @@ section.sec.alt { background: var(--card); }
       <details><summary>分享给别人时，会带上家人的资料吗？</summary><p>图片和文字可能写有家人称呼、生肖或生年干支，发送前请先核对。「今日」的二维码和链接只带日期和时差。选日链接还会带上事项和选日结果，婚嫁等事项可能带双方生肖、父母是否健在的选项。</p></details>
       <details><summary>支持哪些设备？需要下载吗？</summary><p>不用。网页版手机、电脑都能用。iPhone 版将先在美区 App Store 上架，其他地区的 Apple 账号装不到，请用网页版；安卓版正在筹备。</p></details>
       <details><summary>有繁体吗？</summary><p>有。电脑在顶栏、手机在右上角「菜单」里切换简体、繁体；手机或电脑的语言设成香港、台湾、澳门的中文时，自动显示繁体。网页版里也一样。</p></details>
-      <details><summary>我已经是<span class="nw">问卦•梅花易数</span>会员了，还要再买吗？</summary><p>不用。梅花易数会员（含永久会员）用同一个问卦账号登录，黄历会员功能直接可用。反过来，只买黄历会员的，不含梅花易数的断语。</p></details>
+      <details><summary><span>我已经是<span class="nw">问卦•梅花易数</span>会员了，还要再买吗？</span></summary><p>不用。梅花易数会员（含永久会员）用同一个问卦账号登录，黄历会员功能直接可用。反过来，只买黄历会员的，不含梅花易数的断语。</p></details>
       <details id="method"><summary>方法与依据</summary>
         <div class="method">
           <h4>等级怎么定</h4>
@@ -837,6 +868,7 @@ var FWL = [];
     btn.setAttribute('lang', fan ? 'zh-CN' : 'zh-Hant');
     btn.hidden = false;
     cur = l;
+    if (save) showEstimate();
     if (save) try { localStorage.setItem(KEY, l); } catch (e) { /* 私密窗口：只在本页生效 */ }
   }
   var cur = 'jian', saved = null;
@@ -909,10 +941,13 @@ var FWL = [];
 // 折算只用来参考，切换字形不改变用户选择的币种。
 var currency = document.getElementById('currency');
 function showEstimate() {
+  var converted = document.querySelector('[data-fx="' + currency.value + '"]');
+  document.getElementById('fx-readout').textContent = converted ? converted.textContent : '';
   document.getElementById('estimate').hidden = !currency.value;
   document.querySelectorAll('[data-fx]').forEach(function (x) { x.hidden = x.dataset.fx !== currency.value; });
 }
 currency.addEventListener('change', showEstimate);
+window.addEventListener('pageshow', showEstimate);
 showEstimate();
 var menu = document.querySelector('.sn-menu'), sections = document.getElementById('sections');
 function closeMenu() { menu.setAttribute('aria-expanded', 'false'); }
@@ -927,19 +962,26 @@ function dismiss(e) {
 }
 document.addEventListener('click', dismiss);
 document.addEventListener('focusin', dismiss);
-sections.addEventListener('click', function (e) {
-  var link = e.target.closest('a');
-  if (!link) return;
+// 目录和正文的同页链接按相同方式处理，焦点随用户移到目标。
+function reveal(hash) {
+  var target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  if (target.tagName === 'DETAILS') target.open = true;
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+}
+document.addEventListener('click', function (e) {
+  var link = e.target.closest('a[href^="#"]');
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
   closeMenu();
-  if (link.hash) {
-    var target = document.getElementById(link.hash.slice(1));
-    target.tabIndex = -1;
-    target.focus({ preventScroll: true });
-  }
+  reveal(link.hash);
 });
 matchMedia('(max-width: 1023px)').addEventListener('change', closeMenu);
-// 点「方法与依据」的链接时把那一节展开（第五轮 N-17）
-[].forEach.call(document.querySelectorAll('a[href="#method"]'), function (a) { a.addEventListener('click', function () { document.getElementById('method').open = true; }); });
+// 分享或刷新方法链接时也要展开，保留浏览器默认滚动。
+if (location.hash === '#method') reveal(location.hash);
+window.addEventListener('hashchange', function () {
+  if (location.hash === '#method') reveal(location.hash);
+});
 // 手机上（窄于 720）先折起标了 data-mfold 的段落，点标题展开；没有脚本时照旧展开（第三轮 N-04）
 if (window.matchMedia && matchMedia('(max-width: 719px)').matches) document.querySelectorAll('details[data-mfold]').forEach(function (d) { d.open = false; });
 </script>

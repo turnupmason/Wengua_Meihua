@@ -315,17 +315,37 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
   },
 ];
 
+/** 只把选中项留在 Tab 顺序里。切换标签时同步按钮焦点和面板内容。 */
+function moveTab(e: React.KeyboardEvent<HTMLDivElement>) {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const tabs = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const index = tabs.indexOf(e.target as HTMLButtonElement);
+  if (index < 0) return;
+  const vertical = getComputedStyle(e.currentTarget).display === 'grid';
+  let next: number;
+  if (e.key === 'ArrowRight' || (vertical && e.key === 'ArrowDown')) next = (index + 1) % tabs.length;
+  else if (e.key === 'ArrowLeft' || (vertical && e.key === 'ArrowUp')) next = (index + tabs.length - 1) % tabs.length;
+  else if (e.key === 'Home') next = 0;
+  else if (e.key === 'End') next = tabs.length - 1;
+  else return;
+  e.preventDefault();
+  tabs[next].focus();
+  tabs[next].click();
+}
+
 /** 常见问题：一次只展开一条，点开另一条时前一条自动收起，页面不会越拉越长（2026-12-03 用户要求）。 */
 function Faq({ web = false }: { web?: boolean }) {
   const FAQ = web ? FAQ_ALL.map((g) => (g.group === '黄历' ? FAQ_HL_WEB : g)) : FAQ_ALL;
   const [group, setGroup] = useState(FAQ[0].group);
   const [open, setOpen] = useState<string | null>(FAQ[0].items[0].q);
+  const panel = web ? 'site-questions' : 'app-questions';
   const current = FAQ.find((g) => g.group === group) ?? FAQ[0];
   return (
     <div className="faq2">
-      <div className="faq2-tabs" role="tablist" aria-label="问题分类">
-        {FAQ.map((g) => (
-          <button key={g.group} type="button" role="tab" aria-selected={g.group === current.group} className={g.group === current.group ? 'on' : ''} onClick={() => {
+      <div className="faq2-tabs" role="tablist" aria-label="问题分类" onKeyDown={moveTab}>
+        {FAQ.map((g, i) => (
+          <button key={g.group} type="button" role="tab" id={`${panel}-${i}`} aria-controls={panel}
+            tabIndex={g === current ? 0 : -1} aria-selected={g.group === current.group} className={g.group === current.group ? 'on' : ''} onClick={() => {
               setGroup(g.group);
               setOpen(g.items[0]?.q ?? null);
             }}>
@@ -334,7 +354,7 @@ function Faq({ web = false }: { web?: boolean }) {
           </button>
         ))}
       </div>
-      <div className="faq" role="tabpanel">
+      <div className="faq" role="tabpanel" id={panel} aria-labelledby={`${panel}-${FAQ.indexOf(current)}`}>
         {current.items.map((it) => (
           <details key={it.q} open={open === it.q}>
             <summary
@@ -385,6 +405,7 @@ const RIVALS = ['常见起卦 App', '通用 AI 聊天', '网上真人测算'] as
  */
 function Compare({ web = false }: { web?: boolean }) {
   const [rival, setRival] = useState(0);
+  const group = web ? 'site-rival' : 'app-rival';
   return (
     <div className="sh-cmp">
       <div className="sh-cmp-table">
@@ -412,22 +433,26 @@ function Compare({ web = false }: { web?: boolean }) {
         </table>
       </div>
       <div className="sh-cmp-list">
-        <div className="sh-cmp-tabs" role="tablist" aria-label="跟谁比">
+        <div className="sh-cmp-tabs" role="tablist" aria-label="跟谁比" onKeyDown={moveTab}>
           {RIVALS.map((r, i) => (
-            <button key={r} type="button" role="tab" aria-selected={rival === i} className={rival === i ? 'on' : ''} onClick={() => setRival(i)}>
+            <button key={r} type="button" role="tab" id={`${group}-${i}`} aria-controls={group}
+              aria-selected={rival === i} tabIndex={rival === i ? 0 : -1}
+              className={rival === i ? 'on' : ''} onClick={() => setRival(i)}>
               {r}
             </button>
           ))}
         </div>
-        <ul>
-          {vsRows(web).map(([k, ...v]) => (
-            <li key={k}>
-              <h4>{k}</h4>
-              <p className="them"><small>{RIVALS[rival]}</small>{v[rival]}</p>
-              <p className="us"><small>问卦</small>{v[3]}</p>
-            </li>
-          ))}
-        </ul>
+        <div role="tabpanel" id={group} aria-labelledby={`${group}-${rival}`} tabIndex={0}>
+          <ul>
+            {vsRows(web).map(([k, ...v]) => (
+              <li key={k}>
+                <h4>{k}</h4>
+                <p className="them"><small>{RIVALS[rival]}</small>{v[rival]}</p>
+                <p className="us"><small>问卦</small>{v[3]}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <p className="sh-cmp-note">「常见起卦 App」「通用 AI 聊天」「网上真人测算」指的是这几类产品的常见做法，不针对某一家。</p>
     </div>
@@ -738,7 +763,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         <div className="wrap">
           <p className="kicker">我们怎么做</p>
           <h2 className="sec">古籍为本，有据可查</h2>
-          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/#hm-case-h">看一例搬家择日</a>，对照七部书的原话和当天的提醒。</p>
+          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/#books">看一例搬家择日</a>，对照七部书的说法和当天的提醒。</p>
           <div className="sh-pillars">
             <article><small>01</small><h3>古籍原文</h3><p>引用的原文不改字，订正的地方注明出处。</p></article>
             <article><small>02</small><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日由七部古书逐日合看，再看事主生年与住宅朝向。</p></article>
@@ -792,7 +817,7 @@ const MOVING = [
   ['《历学会通》', '宜「移徙」', '宜'],
 ];
 const OPENING = [
-  ['《玉匣记》', '癸巳日未列入「开张店肆吉日」', '忌'],
+  ['《玉匣记》', '癸巳日未列入「开张店肆吉日」，问卦按此计忌', '忌'],
   ['《协纪辨方书》《诹吉便览》', '宜「开市」', '宜'],
   ['《鳌头通书》', '未提及开市', '未提'],
   ['《臞仙肘后神枢》', '列为「地和」上吉日', '宜'],
@@ -832,6 +857,54 @@ function SampleSwitch({ value, choose }: { value: Example; choose: (id: Example)
   );
 }
 
+// 书名、表名与黄历的逐日对照一致。月表按八月、癸巳日查。
+const BOOK_SOURCES = [
+  ['玉匣', ''],
+  ['协纪', '查《钦定协纪辨方书》卷二十至三十一月表与《诹吉便览》逐日条。两书同源，合计一票。'],
+  ['鳌头', '查《鳌头通书大全》十二月逐日宜忌，八月癸巳日。'],
+  ['臞仙', '查明朱权《臞仙肘后神枢》逐月吉凶日。这里用的是当天总评。'],
+  ['董公', '查《董公选择日要览》十二月建除逐日，八月癸巳成日。'],
+  ['历学', '查《历学会通·中法选择部》逐日宜忌，八月癸巳日。'],
+];
+const JADE_TABLE = '/huangli/app/#/dianji/book?b=B018&d=dianji%2FB018.md';
+const JADE_ROWS = { banjia: '&l=434&h=入宅移居', kaiye: '&l=385&h=开张店肆' };
+
+function BookVotes({ value }: { value: Example }) {
+  const [active, setActive] = useState<number | null>(null);
+  const { books } = EXAMPLES[value];
+  const selected = active === null ? null : books[active];
+  return (
+    <div onKeyDown={e => {
+      if (e.key !== 'Escape' || active === null) return;
+      e.currentTarget.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
+      setActive(null);
+    }}>
+      <div className="hm-tally" role="group" aria-label="按书查看依据">
+        {books.map(([book, , vote], index) => (
+          <button type="button" key={book} aria-label={BOOK_SOURCES[index][0] + '，' + book + '，' + vote}
+            aria-expanded={active === index} aria-controls="hm-evidence"
+            onClick={e => {
+              e.currentTarget.focus({ preventScroll: true });
+              setActive(active === index ? null : index);
+            }}>
+            <span data-mark={vote}>{vote}</span>
+            {BOOK_SOURCES[index][0]}
+          </button>
+        ))}
+      </div>
+      <div id="hm-evidence" hidden={!selected}>
+        {selected && active !== null && <>
+          <b>{selected[0]}</b> {selected[1]}。{BOOK_SOURCES[active][1]}
+          {active === 0 && <>
+            {value === 'kaiye' && '原书另说「宜成、满、开日」，没有明说忌开业。'}
+            <div><a className="hm-more" href={JADE_TABLE + JADE_ROWS[value]}>免费核对{value === 'banjia' ? '入宅' : '开张'}吉日表<span aria-hidden="true"> →</span></a></div>
+          </>}
+        </>}
+      </div>
+    </div>
+  );
+}
+
 function HowJudged({ value, choose }: { value: Example; choose: (id: Example) => void }) {
   const item = EXAMPLES[value];
   return (
@@ -840,13 +913,11 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
         <div className="hm-case-copy">
           <p className="kicker">七书合看 · <time dateTime="2027-09-11">2027 年 9 月 11 日</time></p>
           <h2 className="sec" id="hm-case-h">同一天，为什么<br />搬家上吉，开业却平？</h2>
-          <p>七部书里有两部同源，合算一票。</p>
+          <p>两书同源，合算一票。点书名查出处。</p>
           <SampleSwitch value={value} choose={choose} />
-          <div className="hm-finding" role="status" aria-atomic="true">
-            <div className="hm-tally" aria-hidden="true">
-              {item.books.map(([book, , vote]) => <span key={book + vote} data-mark={vote}>{vote}</span>)}
-            </div>
-            <p className="hm-verdict">{item.detail}</p>
+          <div className="hm-finding">
+            <BookVotes key={value} value={value} />
+            <p className="hm-verdict" role="status">{item.detail}</p>
           </div>
         </div>
         <figure className="hm-sheet">
@@ -862,7 +933,7 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
             ))}
           </ul>
           <p className="hm-votes">《协纪辨方书》和《诹吉便览》合计一票。{value === 'kaiye'
-            ? '《玉匣记》未明言忌开业。问卦按开张吉日名单，将未入选的这天计作忌。另两书未提开市，不计票。'
+            ? '《玉匣记》原文未明言忌开业。另两书未提开市，不计票。'
             : '《玉匣记》列入宅吉日，另几部书用「移徙」一词。问卦查搬家时会对照这两种说法。'}</p>
           <p className="hm-sheet-note"><b>怎么看</b>先看{item.name}的等级。同等级再比较值日。这天是朱雀黑道，柳宿值日，古书说凶。</p>
           <a className="hm-more" href={exampleUrl(value)}>查示例当天的{item.name}日历<span className="hm-arrow" aria-hidden="true">→</span></a>
@@ -1132,13 +1203,16 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         menuButton.current?.focus();
       }
     };
-    const desktop = window.matchMedia?.('(min-width: 1080px)');
-    desktop?.addEventListener('change', close);
+    // 放大字体也会改变导航布局，观察菜单按钮本身。
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(([entry]) => {
+      if (!entry.contentRect.width) close();
+    });
+    if (menuButton.current) observer?.observe(menuButton.current);
     document.addEventListener('keydown', escape);
     document.addEventListener('pointerdown', outside);
     document.addEventListener('focusin', outside);
     return () => {
-      desktop?.removeEventListener('change', close);
+      observer?.disconnect();
       document.removeEventListener('keydown', escape);
       document.removeEventListener('pointerdown', outside);
       document.removeEventListener('focusin', outside);
@@ -1207,8 +1281,8 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         <div className="sn-act">
           {themeBtn}
           {!onClose && !signedIn && !companyPage && (
-            <button type="button" className="sn-login" onClick={onLogin}>
-              梅花登录
+            <button type="button" className="sn-login" aria-label="梅花登录" onClick={onLogin}>
+              <span>梅花</span>登录
             </button>
           )}
           {companyPage ? (

@@ -82,3 +82,29 @@ it('同日对照支持方向键和首尾键，焦点留在操作的那组，两�
     }
   }
 });
+
+it('逐票展开书名和依据，关闭、切换事项后不沿用上一条说明', () => {
+  const view = render(<WebWelcome {...props} page="home" />);
+  const votes = () => view.container.querySelectorAll<HTMLButtonElement>('.hm-tally button');
+  const evidence = () => view.container.querySelector<HTMLElement>('#hm-evidence')!;
+  for (let i = 0; i < 6; i++) {
+    fireEvent.click(votes()[i]);
+    expect(evidence().hidden).toBe(false);
+    // keepTail 仅在排版时加入不可见的连接符。
+    const why = view.container.querySelectorAll('.hm-why')[i].textContent!.replace(/\u2060/g, '');
+    expect(evidence().textContent?.replace(/\u2060/g, '')).toContain(why);
+    expect(view.container.querySelectorAll('.hm-tally [aria-expanded=true]')).toHaveLength(1);
+    if (i === 1) expect(evidence().textContent).toContain('合计一票');
+    if (i === 0) expect(evidence().querySelector('a')?.getAttribute('href')).toContain('&l=434&h=入宅移居');
+  }
+  fireEvent.keyDown(votes()[5], { key: 'Escape' });
+  expect(evidence().hidden).toBe(true);
+  fireEvent.click(votes()[0]);
+  fireEvent.click(view.container.querySelectorAll('.hm-case .hm-switch button')[1]);
+  expect(evidence().hidden).toBe(true);
+  fireEvent.click(votes()[0]);
+  expect(evidence().textContent).toContain('开张店肆吉日」，问卦按此计忌');
+  expect(evidence().querySelector('a')?.getAttribute('href')).toContain('&l=385&h=开张店肆');
+  fireEvent.click(votes()[0]);
+  expect(evidence().hidden).toBe(true);
+});

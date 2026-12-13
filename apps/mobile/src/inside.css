@@ -153,3 +153,46 @@
 @media (min-width: 541px) {
   #site-content #proof .proof-nums span { display: block; }
 }
+
+/* 大字模式下正文仍按屏宽重排，保留古例表格内部横向滚动。 */
+#site-content :is(.sh-demo, .sh-sec, .about-hero, .sh-hero-in, .sh-stats, .sh-price) { hanging-punctuation: none; }
+#site-content :is(.sh-hero-copy, .sh-hero-shot, .sh-demo > *, .sh-pillars article) { min-width: 0; }
+#site-content :is(.sh-hero-in, .sh-sec, .about-hero) { overflow-wrap: anywhere; }
+#site-content .sh-hero-in .sh-ctas .btn { max-width: 100%; white-space: normal; text-align: center; }
+#site-content .sh-cmp-tabs { overflow: visible; flex-wrap: wrap; }
+#site-content .sh-cmp-tabs button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  white-space: normal;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#site-content .sh-cmp-tabs button:focus-visible,
+#site-content .sh-cmp-list [role="tabpanel"]:focus-visible {
+  outline: 2px solid var(--mo);
+  outline-offset: 2px;
+}
+#site-content .sh-cmp-list :is(.them, .us) { font-size: 16px; }
+#site-content .sh-cmp-list small, #site-content .sh-cmp-note { font-size: 14px; }
+
+#site-content :is(.honest, .sh-end, .faq-band) { hanging-punctuation: none; overflow-wrap: anywhere; }
+#site-content .honest .cols > div { min-width: 0; }
+#site-content .faq2-tabs button { height: auto; min-height: 48px; padding-block: 8px; }
+#site-content .faq2-tabs button:focus-visible { outline: 2px solid var(--mo); outline-offset: 2px; }
+@media (max-width: 900px) {
+  #site-content .faq2-tabs { flex-wrap: wrap; overflow: visible; }
+  #site-content .faq2-tabs button {
+    flex: 1 1 auto; min-height: 44px; border-radius: 10px;
+    justify-content: center; padding-inline: 9px;
+  }
+}
+#site-content :is(#ledger, #online) { hanging-punctuation: none; overflow-wrap: anywhere; }
+#site-content #online :is(.ocase, .three > *) { min-width: 0; }
+#site-content #online .ocase header { flex-wrap: wrap; gap: 6px; }
+#site-content #online .filters button { height: auto; padding-block: 7px; }
+#site-content .sh-hero-in h1 span { white-space: normal; text-wrap: balance; }
+#site-content #proof .proof-nums span { overflow-wrap: anywhere; }

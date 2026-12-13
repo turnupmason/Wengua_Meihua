@@ -151,11 +151,36 @@
     .page-index a { text-decoration: none; }
     .page-index a:hover, .page-index a:focus-visible { text-decoration: underline; }
   }
+
+  /* 顶栏始终保留菜单和黄历入口。只在品牌字标放不下时收起副标。 */
+  .sn-in { min-height: 60px; height: auto; }
+  .sn-brand { flex: 0 1 126px; min-width: 44px; container: wordmark / inline-size; }
+  .sn-brand svg, .sn-menu { flex: none; }
+  @container wordmark (width < 7.5em) { .sn-brand small { display: none; } }
+  @container wordmark (width < 4.5em) { .sn-brand svg { display: none; } }
+  @container wordmark (width < 3em) {
+    .sn-brand svg { display: block; }
+    .sn-brand span { display: none; }
+  }
+  @media (min-width: 1080px) { .sn-in { min-height: 68px; } }
+  .sf-in { overflow-wrap: anywhere; }
+  .sf-links .nw, .sf-legal .nw { white-space: normal; }
+  .sf, .head, .lost, .hero, .sec { hanging-punctuation: none; }
+  h2 .nw, .prod .nw { display: inline-block; max-width: 100%; white-space: normal; }
+  .sf-co, .sf-brand b { min-width: 0; }
+  .sf-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5em), 1fr)); }
+  @media (min-width: 720px) {
+    .sf-in { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; }
+    .sf-links { gap: 20px; }
+  }
+
+  .page-index a { max-width: 100%; }
+  .doc-body { hanging-punctuation: none; }
 </style>
 </head>
 <body id="top">
 <a class="sn-skip" href="#site-content">跳到正文</a>
-<header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">黄历介绍</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">打开黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">黄历介绍</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support" aria-current="page">帮助</a></nav></details></div></header>
+<header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="问卦 Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">黄历介绍</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">打开黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">黄历介绍</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/support" aria-current="page">帮助</a></nav></details></div></header>
 <script>
 var menu = document.querySelector('.sn-menu');
 document.addEventListener('keydown', function (e) {
