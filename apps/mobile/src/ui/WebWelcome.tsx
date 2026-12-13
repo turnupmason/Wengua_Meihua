@@ -7,12 +7,12 @@
  * as slots). Readings are described as written in advance and reviewed by hand (the user, 2026-12-01);
  * the about page also names the model and the AI check, as on wengualabs.com.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { keepTail } from '../keepTail';
 import { Capacitor } from '@capacitor/core';
 import { CLOUD, native } from '../services/cloud';
 import { BrandMark } from './BrandMark';
-import { useEdgeSwipeBack } from './edgeSwipe';
+import { useBackLayer } from './edgeSwipe';
 import '../web-welcome.css';
 import '../site.css';
 import { AlmanacLeaf, AlmanacSheet } from './AlmanacSheet';
@@ -792,7 +792,7 @@ const MOVING = [
   ['《历学会通》', '宜「移徙」', '宜'],
 ];
 const OPENING = [
-  ['《玉匣记》', '不在「开张店肆吉日」之列', '忌'],
+  ['《玉匣记》', '癸巳日未列入「开张店肆吉日」', '忌'],
   ['《协纪辨方书》《诹吉便览》', '宜「开市」', '宜'],
   ['《鳌头通书》', '未提及开市', '未提'],
   ['《臞仙肘后神枢》', '列为「地和」上吉日', '宜'],
@@ -800,17 +800,34 @@ const OPENING = [
   ['《历学会通》', '未提及开市', '未提'],
 ];
 const EXAMPLES = {
-  banjia: { name: '搬家入宅', tier: '上吉', books: MOVING, why: '六票宜，没有忌票。', detail: '搬家的六组依据都说宜，且没有忌票，综合为上吉。' },
-  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '开业有三票宜、一票忌，另两组未提。宜票虽多，仍有书说忌，所以综合为平。' },
+  banjia: { name: '搬家入宅', tier: '上吉', books: MOVING, why: '六票宜，没有忌票。', detail: '搬家入宅，六组依据都说宜，没有忌票，综合为上吉。' },
+  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '开业三票宜、一票忌，两组未提。宜票虽多，仍有一票忌，所以综合为平。' },
 };
 type Example = keyof typeof EXAMPLES;
 const exampleUrl = (id: Example) => `/huangli/app/#/pick?e=${id}&m=2027-09&d=2027-09-11`;
 
 function SampleSwitch({ value, choose }: { value: Example; choose: (id: Example) => void }) {
+  const options = ['banjia', 'kaiye'] as const;
+  const step = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const buttons = [...e.currentTarget.querySelectorAll('button')];
+    const at = buttons.indexOf(e.target as HTMLButtonElement);
+    if (at < 0) return;
+    let next: number;
+    if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = buttons.length - 1;
+    else if (e.key === 'ArrowRight') next = (at + 1) % buttons.length;
+    else if (e.key === 'ArrowLeft') next = (at + buttons.length - 1) % buttons.length;
+    else return;
+    e.preventDefault();
+    buttons[next].focus();
+    choose(options[next]);
+  };
   return (
-    <div className="hm-switch" role="group" aria-label="切换示例事项">
-      <button type="button" aria-pressed={value === 'banjia'} onClick={() => choose('banjia')}>搬家入宅</button>
-      <button type="button" aria-pressed={value === 'kaiye'} onClick={() => choose('kaiye')}>开业开张</button>
+    <div className="hm-switch" role="group" aria-label="切换示例事项" onKeyDown={step}>
+      {options.map(id => (
+        <button key={id} type="button" aria-pressed={value === id} onClick={() => choose(id)}>{EXAMPLES[id].name}</button>
+      ))}
     </div>
   );
 }
@@ -821,37 +838,62 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
     <section className="sh-sec hm-case" id="books" aria-labelledby="hm-case-h">
       <div className="wrap hm-case-in">
         <div className="hm-case-copy">
-          <p className="kicker">七书合看</p>
-          <h2 className="sec" id="hm-case-h">同一天，<br />搬家和开业一样吗？</h2>
-          <p>搬家查<span className="nw">「移徙」</span><span className="nw">「入宅」</span>，开业查<span className="nw">「开市」</span><span className="nw">「开张」</span>。同是 <span className="nw">9 月 11 日</span>，搬家是上吉，开业却是平。</p>
+          <p className="kicker">七书合看 · <time dateTime="2027-09-11">2027 年 9 月 11 日</time></p>
+          <h2 className="sec" id="hm-case-h">同一天，为什么<br />搬家上吉，开业却平？</h2>
+          <p>七部书里有两部同源，合算一票。</p>
           <SampleSwitch value={value} choose={choose} />
-          <p className="hm-scope">这份示例可直接读。查自己的日子时，每日宜忌免费，逐日古书详解需会员。</p>
-          <a className="hm-more" href="/huangli">了解黄历的功能与价格<span className="hm-arrow" aria-hidden="true">→</span></a>
+          <div className="hm-finding" role="status" aria-atomic="true">
+            <div className="hm-tally" aria-hidden="true">
+              {item.books.map(([book, , vote]) => <span key={book + vote} data-mark={vote}>{vote}</span>)}
+            </div>
+            <p className="hm-verdict">{item.detail}</p>
+          </div>
         </div>
         <figure className="hm-sheet">
-          <figcaption className="hm-sheet-head" aria-live="polite" aria-atomic="true">
+          <figcaption className="hm-sheet-head">
             <span className="hm-sheet-ev">选日示例 · {item.name}</span>
             <span className="hm-sheet-day">2027 年 9 月 11 日</span>
             <span className="hm-sheet-lunar">周六 · 农历八月十一 · 癸巳日 · 成日</span>
             <span className="hm-sheet-tier" data-tier={item.tier}>{item.tier}</span>
           </figcaption>
-          <p className="hm-votes">七部书，六组依据。《协纪》和《诹吉》一脉相承，合计一票。</p>
-          <p className="hm-verdict">{item.detail}</p>
           <ul className="hm-sheet-books">
             {item.books.map(([book, why, vote]) => (
               <li key={book}><b>{book}</b><span className="hm-yi" data-vote={vote}>{vote}</span><span className="hm-why">{why}</span></li>
             ))}
           </ul>
-          <p className="hm-sheet-note"><b>要留意</b>这天是朱雀黑道，值日的柳宿古书说凶。</p>
-          <a className="hm-more" href={exampleUrl(value)}>查看当天的{item.name}结果<span className="hm-arrow" aria-hidden="true">→</span></a>
+          <p className="hm-votes">《协纪辨方书》和《诹吉便览》合计一票。{value === 'kaiye'
+            ? '《玉匣记》未明言忌开业。问卦按开张吉日名单，将未入选的这天计作忌。另两书未提开市，不计票。'
+            : '《玉匣记》列入宅吉日，另几部书用「移徙」一词。问卦查搬家时会对照这两种说法。'}</p>
+          <p className="hm-sheet-note"><b>怎么看</b>先看{item.name}的等级。同等级再比较值日。这天是朱雀黑道，柳宿值日，古书说凶。</p>
+          <a className="hm-more" href={exampleUrl(value)}>查示例当天的{item.name}日历<span className="hm-arrow" aria-hidden="true">→</span></a>
         </figure>
+        <div className="hm-own">
+          <a className="btn" href={`/huangli/app/#/pick?e=${value}`}>{value === 'banjia' ? '给我家选搬家日' : '为店铺选开业日'}<span className="hm-arrow" aria-hidden="true">→</span></a>
+          <p className="hm-scope">本月首选日免费，个人资料可选填。逐日古书详解需会员。</p>
+          <a className="hm-more" href="/huangli/#price">查看黄历价格<span className="hm-arrow" aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
   );
 }
 
+function readExample(): Example {
+  return window.history.state?.hmExample === 'kaiye' ? 'kaiye' : 'banjia';
+}
+
 function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: React.MouseEvent) => void; onStart: () => void; onMeihua: (e: React.MouseEvent) => void; onAbout: (e: React.MouseEvent) => void }) {
-  const [example, choose] = useState<Example>('banjia');
+  // 只把示例记在当前历史条目，分享链接和真正的选日资料不受影响。
+  const [example, setExample] = useState(readExample);
+  useEffect(() => {
+    const restore = () => setExample(readExample());
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, []);
+  function choose(next: Example) {
+    if (next === example) return;
+    setExample(next);
+    window.history.replaceState({ ...window.history.state, hmExample: next }, '');
+  }
   const item = EXAMPLES[example];
   return (
     <>
@@ -859,27 +901,34 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
         <div className="wrap hm-in">
           <div className="hm-copy">
             <p className="hm-label">问卦 <span>·</span> 黄历</p>
-            <h1>挑一个好日子，<br />看懂古书的依据。</h1>
+            <h1>挑一个好日子，<br />看七部古书怎么说。</h1>
             <p className="hm-lead">查宜忌，为结婚、搬家、开业选日子。</p>
             <div className="hm-ctas">
               <a className="btn gold" href="/huangli/app/">查看今日黄历</a>
               <a className="btn hm-pick" href="/huangli/app/#/pick">按事选日子</a>
             </div>
-            <p className="hm-free">每日宜忌免费，无需登录</p>
+            <p className="hm-free">每日宜忌和本月首选日免费，无需登录</p>
             <HomeShortcuts />
           </div>
           <div className="hm-almanac">
-            <div className="hm-orbit" aria-hidden="true" />
+            <div className="hm-orbit" aria-hidden="true">
+              <svg viewBox="-260 -260 520 520">
+                <circle r="252" /><circle r="232" />
+                {Array.from({ length: 24 }, (_, i) => (
+                  <path key={i} transform={`rotate(${15 * i})`} d={i % 6 ? 'M0 -252v11' : 'M0 -259l4 7-4 7-4-7zM0 -245v19'} />
+                ))}
+              </svg>
+            </div>
             <div className="hm-paper">
-              <div className="hm-month"><span>选日示例</span><span>2027 年 9 月</span></div>
+              <div className="hm-month"><span><BrandMark />选日示例</span><span>2027 年 9 月</span></div>
               <div className="hm-date">
                 <time dateTime="2027-09-11">11</time>
                 <div><b>星期六</b><span>农历八月十一</span><span>癸巳日 · 成日</span></div>
               </div>
               <SampleSwitch value={example} choose={choose} />
-              <a className="hm-answer" href={exampleUrl(example)} aria-label={`查看 2027 年 9 月 11 日的${item.name}结果`}>
-                <span aria-live="polite" aria-atomic="true"><b data-tier={item.tier}>{item.tier}</b>{item.why}</span>
-                <span aria-hidden="true">→</span>
+              <a className="hm-answer" href={exampleUrl(example)} aria-label={`查看 2027 年 9 月 11 日的${item.name}结果，${item.tier}，${item.why}`}>
+                <span><b key={example} data-tier={item.tier}>{item.tier}</b>{item.why}</span>
+                <span aria-hidden="true">查这天 ›</span>
               </a>
               <div className="hm-basis"><span>北京时间 · 未填个人资料</span><a href="#books" onClick={onBooks}>看七书依据 ↓</a></div>
             </div>
@@ -887,6 +936,22 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
         </div>
       </section>
       <HowJudged value={example} choose={choose} />
+      <section className="hm-other" aria-labelledby="hm-labs">
+        <div className="wrap hm-next">
+          <div className="hm-signature">
+            <BrandMark />
+            <div>
+              <h2 id="hm-labs">问卦的「问」</h2>
+              <p>《说卦》说「兑为口」。把兑卦放进门里，就成了问卦的标记。</p>
+              <a className="hm-more" href="/about" onClick={onAbout}>关于问卦<span className="hm-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div>
+            <MeihuaStrip onStart={onStart} onMeihua={onMeihua} />
+            <p className="hm-later">大六壬、奇门、紫微等门类陆续推出。</p>
+          </div>
+        </div>
+      </section>
       <section className="sh-sec hm-acct" id="account">
         <div className="wrap hm-acct-in">
           <div>
@@ -898,12 +963,6 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
             <div><dt>会员</dt><dd>梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员仅限黄历。月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}未取消会自动续费。<a className="hm-more" href="/support#almanac">如何取消订阅</a></dd></div>
             <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据。<a className="hm-more" href="/about" onClick={onAbout}>关于我们<span className="hm-arrow" aria-hidden="true">›</span></a></dd></div>
           </dl>
-        </div>
-      </section>
-      <section className="hm-other" aria-label="其他产品">
-        <div className="wrap hm-next">
-          <MeihuaStrip onStart={onStart} onMeihua={onMeihua} />
-          <p className="hm-later">大六壬、奇门、紫微等门类陆续推出。</p>
         </div>
       </section>
     </>
@@ -919,14 +978,57 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   const root = useRef<HTMLDivElement>(null);
   const [dark, toggleTheme] = useWebTheme();
   const previousPage = useRef(page);
+  useLayoutEffect(() => {
+    if (onClose) return;
+    const box = root.current;
+    if (!box) return;
+    // .ww 自己滚动，浏览器只会自动还原文档滚动。跨页要等 React 提交新的正文。
+    const restore = () => {
+      const main = box.querySelector('main');
+      if (!main) return;
+      const from = window.history.state?.wwReturn;
+      if (from) {
+        const link = box.querySelectorAll('a')[from.index];
+        const origin = link?.getAttribute('href') === from.href && link.getClientRects().length
+          ? link : box.querySelector<HTMLButtonElement>('.sn-menu');
+        box.scrollTop = from.top;
+        if (origin && origin.getClientRects().length) {
+          const focusOrigin = () => {
+            origin.focus({ preventScroll: true });
+            const rect = origin.getBoundingClientRect();
+            const inset = origin.closest('header') ? 0 : box.querySelector('header')?.offsetHeight ?? 0;
+            if (rect.top < inset || rect.bottom > box.clientHeight) origin.scrollIntoView?.({ block: 'center' });
+          };
+          focusOrigin();
+          // Chromium 可能在 popstate 之后执行原生锚点滚动，撤销刚才的焦点。
+          if (window.location.hash) requestAnimationFrame(() => {
+            if (origin.isConnected && document.activeElement === document.body && window.history.state?.wwReturn === from) {
+              box.scrollTop = from.top;
+              focusOrigin();
+            }
+          });
+        } else focusSection(main);
+        return;
+      }
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target && main.contains(target)) {
+        focusSection(target);
+        target.scrollIntoView?.({ block: 'start' });
+      } else {
+        box.scrollTop = 0;
+        focusSection(main);
+      }
+    };
+    if (previousPage.current !== page) restore();
+    previousPage.current = page;
+    const pop = () => {
+      if (initialWelcome() === page) restore();
+    };
+    window.addEventListener('popstate', pop);
+    return () => window.removeEventListener('popstate', pop);
+  }, [page, onClose]);
   useEffect(() => {
     if (onClose) return;
-    if (previousPage.current !== page) {
-      const main = root.current?.querySelector('main');
-      const target = document.getElementById(window.location.hash.slice(1));
-      if (main) focusSection(target && main.contains(target) ? target : main);
-    }
-    previousPage.current = page;
     document.title = page === 'about' ? '关于我们 · Wengua Labs' : page === 'home' ? 'Wengua Labs · 问卦' : '问卦•梅花易数';
   }, [page, onClose]);
   // 网页版：.ww 是盖在 body 上的固定层，body 自己的底色会在橡皮筋回弹和 Safari 底栏露出来——跟着日／夜换；
@@ -986,15 +1088,30 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
     };
   }, [page]);
 
-  const swipe = useEdgeSwipeBack(() => onClose?.());
+  // 仅应用内的介绍层拦截返回。官网若注册空回调，会不断补入空历史项，吞掉前进。
+  useBackLayer(() => onClose?.(), 2, !!onClose);
   const go = (target: WelcomePage, anchor?: string) => (e: React.MouseEvent) => {
+    if (!onClose && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
     e.preventDefault();
-    if (target === page && anchor) {
-      const section = root.current?.querySelector<HTMLElement>(`#${anchor}`);
+    const box = root.current;
+    const same = target === page;
+    const hash = anchor ? '#' + anchor : '';
+    if (!onClose && box && (!same || window.location.hash !== hash)) {
+      const wwReturn = {
+        top: box.scrollTop,
+        index: [...box.querySelectorAll('a')].indexOf(e.currentTarget as HTMLAnchorElement),
+        href: e.currentTarget.getAttribute('href'),
+      };
+      const state = window.history.state;
+      window.history.replaceState({ ...state, wwReturn }, '');
+      if (same) window.history.pushState({ ...state, wwReturn: undefined }, '', welcomePath(page) + hash);
+    }
+    if (same && (!onClose || anchor)) {
+      const section = box?.querySelector<HTMLElement>(anchor ? '#' + anchor : 'main');
       if (section) {
-        if (!onClose) window.history.replaceState(window.history.state, '', '#' + anchor);
         focusSection(section);
-        section.scrollIntoView({ block: 'start' });
+        if (anchor) section.scrollIntoView({ block: 'start' });
+        else if (box) box.scrollTop = 0;
       }
       return;
     }
@@ -1074,7 +1191,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           </button>
         )}
-        <a className="sn-brand" href="/" onClick={goClose(onClose ? 'welcome' : 'home')}>
+        <a className="sn-brand" aria-label="问卦 Wengua Labs" href="/" onClick={goClose(onClose ? 'welcome' : 'home')}>
           <BrandMark />
           <span>
             <b>问卦</b>
@@ -1521,7 +1638,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   );
 
   return (
-    <div className={`ww ${dark ? 'dark' : ''} ${onClose ? 'is-app' : ''}`} ref={root} {...(onClose ? swipe : {})}>
+    <div className={`ww ${dark ? 'dark' : ''} ${onClose ? 'is-app' : ''}`} ref={root}>
       {!onClose && <a className="sn-skip" href="#site-content" onClick={go(page, 'site-content')}>跳到主要内容</a>}
       {!onClose && <AppBar />}
       {nav}

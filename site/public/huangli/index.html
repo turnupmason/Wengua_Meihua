@@ -110,7 +110,7 @@ p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-b
 /* 日签与正文用同一套纸、墨和字形。浅山线只留在下沿，日签使用实底。 */
 .hero { position: relative; isolation: isolate; padding: 24px 0 36px; background: linear-gradient(140deg, var(--card), var(--xuan)); }
 .ridges { position: absolute; width: 100%; height: clamp(128px, 16vw, 250px); bottom: 0; z-index: -1; color: var(--jin); pointer-events: none; }
-.hero-in { display: grid; gap: 16px; align-items: center; }
+.hero-in { display: grid; gap: 16px; align-items: start; }
 .hero h1 { margin: 0; font: 400 clamp(30px, 8.8vw, 38px)/1.32 var(--song); letter-spacing: .012em; }
 .hero .lead { color: var(--mo-2); font-size: var(--t1); line-height: 1.75; }
 .hero .lead strong { font-weight: 600; color: var(--mo); }
@@ -120,7 +120,7 @@ p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-b
 .quick a:last-child { color: var(--mo-2); }
 .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .free { margin: 12px 0 0; font: var(--t1)/1.7 var(--sans); color: var(--mo-3); }
-.sample { --inset: clamp(14px, 2.4vw, 30px); margin: 0; background: var(--card); border: 1px solid var(--rule-2); border-radius: 16px; box-shadow: 0 22px 50px -28px #231b0d52, 0 2px 5px #231b0d0a; }
+.sample { hanging-punctuation: none; --inset: clamp(14px, 2.4vw, 30px); margin: 0; background: var(--card); border: 1px solid var(--rule-2); border-radius: 16px; box-shadow: 0 22px 50px -28px #231b0d52, 0 2px 5px #231b0d0a; }
 .sample figcaption { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: #faf5e7; background: #20352f; border-radius: 15px 15px 0 0; padding: 10px var(--inset); font: 500 14px/1.5 var(--sans); }
 .sample figcaption span:first-child { font-family: var(--song); letter-spacing: .08em; color: #ecd4a3; }
 .sample-day { display: flex; align-items: center; justify-content: center; gap: 5%; padding: 18px 8px; }
@@ -144,13 +144,40 @@ p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-b
 @media (prefers-reduced-motion: no-preference) {
   .sample-switch button, .btn, .scene, .tools a { transition: border-color .15s, transform .15s; }
   .sample-switch button:active, .btn:active { transform: translateY(1px); }
-  .verdict:not([hidden]) { animation: reveal .16s ease-out; }
-  @keyframes reveal { from { opacity: .72; transform: translateY(2px); } }
+  .sample.changed .verdict:not([hidden]) { animation: turn .22s cubic-bezier(.2,.7,.3,1); }
+  .sample.changed .verdict:not([hidden]) b { animation: stamp .22s ease-out; }
+  .votes[open] > div, .sn-menu[aria-expanded="true"] + .sn-links { animation: unfold .18s ease-out; }
+  .votes summary::after { transition: transform .18s ease-out; }
+  @keyframes turn { from { transform: translateX(var(--step)); opacity: .8; } }
+  @keyframes stamp { from { transform: scale(1.1); } }
+  @keyframes unfold { from { transform: translateY(-4px); opacity: .8; } }
+}
+.signature { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font: 500 var(--t1)/1.4 var(--sans); letter-spacing: .05em; color: var(--jin); }
+.signature::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+.votes { margin: 0 var(--inset) 4px; border-top: 1px solid var(--rule-2); }
+.votes summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; list-style: none; font: 500 var(--t1)/1.5 var(--sans); cursor: pointer; }
+.votes summary::-webkit-details-marker { display: none; }
+.votes summary::after { content: ""; width: 7px; height: 7px; margin-right: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.votes[open] summary::after { transform: rotate(225deg); }
+.votes summary:hover { color: var(--jin); }
+.votes table { width: 100%; border-collapse: collapse; font: var(--t1)/1.5 var(--sans); }
+.votes :is(th,td) { text-align: center; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+.votes th:first-child { text-align: left; width: 46%; }
+.votes tbody th { font: 400 var(--t1)/1.5 var(--song-body); }
+.votes tbody td { color: var(--mo-2); }
+.votes td.avoid { color: var(--xiong); }
+.votes td.favor { color: var(--ji); }
+.votes tfoot { font-weight: 600; }
+.sample[data-choice="move"] tr > :nth-child(2),
+.sample[data-choice="travel"] tr > :nth-child(3),
+.sample[data-choice="open-shop"] tr > :nth-child(4) { background: var(--hong-bg); }
+.votes p { margin: 12px 0 16px; color: var(--mo-2); font: 14px/1.7 var(--sans); }
+@media (min-width: 720px) and (min-height: 441px) {
+  .signature { margin: 52px 0 16px; font-size: var(--t2); }
 }
 section.sec .kicker { display: flex; align-items: center; gap: 10px; color: var(--jin); }
 section.sec .kicker::before { content: ""; width: 24px; height: 1px; background: currentColor; }
 @media (min-width: 720px) and (max-width: 910px) {
-  .hero .lead br { display: none; }
   .hero .lead { max-width: 25em; }
 }
 
@@ -167,7 +194,7 @@ section.sec.alt { background: var(--card); }
 .scene h3 { margin: 0; font: 400 var(--t4)/1.4 var(--song); }
 .scene-tx > p { margin: 4px 0 0; color: var(--mo-2); }
 .io { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--hong-bg); font: var(--t1)/1.7 var(--sans); color: var(--mo-2); }
-.io div { display: grid; grid-template-columns: 3.6em 1fr; gap: 6px; }
+.io div { display: grid; grid-template-columns: 4em 1fr; gap: 6px; }
 .io div + div { margin-top: 4px; }
 .io b { color: var(--hong); font-weight: 600; }
 .example { border-top: 1px solid var(--rule-2); background: var(--card); padding: 14px 16px; color: var(--mo-2); font: var(--t1)/1.7 var(--song-body); }
@@ -299,7 +326,7 @@ section.sec.alt { background: var(--card); }
   .hero-in { gap: 10px; }
   .hero h1 { font-size: 31px; }
   .hero .lead { margin-top: 8px; }
-  .hero .lead br { display: none; }
+  .hero .lead { line-height: 1.58; }
   .hero .ctas { margin-top: 10px; }
   .quick { margin-top: 0; }
   .sample-day { padding: 10px 4px; gap: 10px; }
@@ -307,6 +334,20 @@ section.sec.alt { background: var(--card); }
   .sample-day b { font-size: 56px; }
   .sample-day time span { font-size: 14px; }
   .verdict p + p { min-height: 5.1em; }
+}
+@media (max-width: 719px) and (max-height: 740px) {
+  .hero { padding-top: 14px; }
+  .hero-in { gap: 8px; }
+  .hero .lead { line-height: 1.55; margin-top: 8px; }
+  .hero .ctas { margin-top: 12px; }
+  .sample-day { padding-block: 10px; }
+  .signature { margin-bottom: 5px; }
+  .results { padding-top: 10px; }
+}
+@media (max-width: 359px) and (max-height: 590px) {
+  .hero h1 { font-size: 29px; }
+  .hero .ctas { margin-top: 8px; }
+  .sample-day { padding-block: 6px; }
 }
 /* 手机上收起起名、红单两张长图。 */
 @media (max-width: 719px) { .tools-in figure, .pro .shot { display: none; } }
@@ -424,6 +465,7 @@ section.sec.alt { background: var(--card); }
   </svg>
   <div class="wrap hero-in">
     <div>
+      <p class="signature">七部古书合看 · 可选 105 件事</p>
       <h1>查今天的宜忌，<br>按要办的事挑日子。</h1>
       <p class="lead"><strong>免费</strong>查宜忌、吉时和本月首选，无需登录。<br><strong>会员</strong>可看更多日期、办事时辰和古书依据。</p>
       <div class="ctas">
@@ -438,7 +480,7 @@ section.sec.alt { background: var(--card); }
       </nav>
     </div>
     <!-- 2027-01-23，按北京时间、未填我家。与 eventMonth 三项的 zonghe 及 leafOf 对照。 -->
-    <figure class="sample">
+    <figure class="sample" data-choice="move">
       <figcaption><span>选日示例</span><span>北京时间 · 未填个人资料</span></figcaption>
       <div class="sample-day">
         <time datetime="2027-01-23"><span>2027 年 1 月</span><b>23</b></time>
@@ -457,15 +499,34 @@ section.sec.alt { background: var(--card); }
         </div>
         <div class="verdict" id="travel" hidden>
           <p><b>平</b>出行远行</p>
-          <p>两票宜，一票忌。《玉匣记》说宜出行，《协纪辨方书》却说忌。</p>
+          <p>两票宜，一票忌。宜票虽多，《协纪辨方书》仍说忌，所以判平。</p>
           <a href="/huangli/app/#/pick?e=chuxing&amp;m=2027-01&amp;d=2027-01-23">查看这天的出行日历 ›</a>
         </div>
         <div class="verdict" id="open-shop" hidden>
           <p><b>凶</b>开业开张</p>
-          <p>一票宜，一票忌。《董公选择日要览》说宜开业，《玉匣记》说忌。</p>
+          <p>《玉匣记》未列壬寅为开业吉日，问卦计一票忌。一宜一忌，谨慎取忌。</p>
           <a href="/huangli/app/#/pick?e=kaiye&amp;m=2027-01&amp;d=2027-01-23">查看这天的开业日历 ›</a>
         </div>
       </div>
+      <details class="votes">
+        <summary>同一天，七部古书怎样计票？</summary>
+        <div>
+          <table aria-label="2027 年 1 月 23 日，搬家、出行和开业的七书计票对照">
+            <thead><tr><th scope="col">古书</th><th scope="col">搬家</th><th scope="col">出行</th><th scope="col">开业</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">玉匣记</th><td class="favor">宜</td><td class="favor">宜</td><td class="avoid" aria-describedby="vote-note">忌*</td></tr>
+              <tr><th scope="row">协纪辨方书<br>诹吉便览</th><td>—</td><td class="avoid">忌</td><td>—</td></tr>
+              <tr><th scope="row">鳌头通书</th><td class="favor">宜</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">臞仙肘后神枢</th><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th scope="row">董公选择日要览</th><td class="favor">宜</td><td class="favor">宜</td><td class="favor">宜</td></tr>
+              <tr><th scope="row">历学会通</th><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">综合</th><td>上吉</td><td>平</td><td>凶</td></tr></tfoot>
+          </table>
+          <p id="vote-note">* 《玉匣记》的「开张店肆吉日」未列壬寅日，原文未明言忌开业。问卦按这份名单计一票忌。</p>
+          <p>「—」表示这项不计票。《协纪》和《诹吉》同源，合算一票。两书都有说法时，以《协纪》为准。</p>
+        </div>
+      </details>
     </figure>
   </div>
 </section>
@@ -481,8 +542,8 @@ section.sec.alt { background: var(--card); }
           <h3><a href="/huangli/app/">今日吉凶 ›</a></h3>
           <p>今天宜什么、忌什么，几点好。打开过一次，网络不好也能看今天。</p>
           <div class="io">
-            <div><b>你填</b><span>什么都不用填；「我家」填了生日的，冲到谁、是不是本命年、犯不犯太岁，都会写明</span></div>
-            <div><b>你看到</b><span>一句总评、宜忌、好时辰、冲煞、胎神；节日、节气当天写明节俗</span></div>
+            <div><b>所需资料</b><span>无需填写。若在「我家」填过生日，可查看相冲、本命年、犯不犯太岁</span></div>
+            <div><b>查询结果</b><span>今日总评、宜忌、吉时、冲煞与胎神方位。遇节日、节气，还可查节俗</span></div>
           </div>
           <span class="tag free">免费</span>
         </div>
@@ -497,8 +558,8 @@ section.sec.alt { background: var(--card); }
           <h3><a href="/huangli/app/#/pick?e=jiaqu">结婚 ›</a></h3>
           <p>订婚、安床、结婚，各挑各的日子。</p>
           <div class="io">
-            <div><b>你填</b><span>可选填新郎、新娘的生肖（只知道一方也行）；「我家」填过生日的自动带出，还能按出生年再细看</span></div>
-            <div><b>你看到</b><span>本月最好的一天和理由；冲到谁、哪个月不宜嫁娶，一条条写明</span></div>
+            <div><b>所需资料</b><span>双方生肖可选填，也可只填一方。「我家」已存的生日会自动带入</span></div>
+            <div><b>查询结果</b><span>本月首选日。会员还可查看择日理由、生肖相冲和不宜嫁娶的月份</span></div>
           </div>
           <span class="tag">首选日免费，详解需会员</span>
         </div>
@@ -511,10 +572,10 @@ section.sec.alt { background: var(--card); }
       <article class="scene">
         <div class="scene-tx">
           <h3><a href="/huangli/app/#/pick?e=banjia">搬家 ›</a></h3>
-          <p>选「搬家入宅」（入伙、入厝），本月最好的一天直接告诉你；租房、合租搬家也算。</p>
+          <p>租房、合租或搬进新家，都选「搬家入宅」（入伙、入厝）。</p>
           <div class="io">
-            <div><b>你填</b><span>家人的生日、新房大门的朝向，都可选填</span></div>
-            <div><b>你看到</b><span>和主事那位正冲的日子不选，冲到其他家人的会提醒；同样是好日子，和你家更合的排前面，并推荐时辰</span></div>
+            <div><b>所需资料</b><span>家人的生日、新房大门的朝向，都可选填</span></div>
+            <div><b>查询结果</b><span>本月首选日。会员可按家人生年和朝向再筛选，查看相冲提醒和推荐时辰</span></div>
           </div>
           <span class="tag">首选日免费，详解需会员</span>
         </div>
@@ -734,8 +795,8 @@ section.sec.alt { background: var(--card); }
 // 字表只收本页用到的字和词，由 apps/huangli/tests/site-fanti.test.ts 从 App 的 src/domain/fanti.ts 生成：
 // 改了本页文字后跑 MAKE_SITE_FANTI=1 npx vitest run tests/site-fanti.test.ts 重做；没重做的话这个测试会失败。
 // <fanti>
-var FJ = '问黄历办说为么内价开单场给择师数费时选无录会员书据业间个资农腊没记鳌头览赞这远两协纪却张见里来几点过网络冲谁岁写总评节气当发结订动带还细条详属龙诉门样并荐类页与装铺营签约宝满请亲厂车户试应殡愿庙宫观扫论处诹组项话对参范围纸余补规则讲词筛买针梦输声笔画读恋爱国传统经诗体粤语证区别权账号确认准财绍课较双检币马镑种计换仅实际额银织联标暂阅续断职从馆连档谨后变横竖红图级设备机导专题吗术释听态灵斩坟丧妇显钉旧医学询称务识预隐维码链载电脑将筹顶栏简湾钦枢脉础终义长辈现驹栈运风转帮虚构脚';
-var FF = '問黃曆辦說為麼內價開單場給擇師數費時選無錄會員書據業間個資農臘沒記鰲頭覽贊這遠兩協紀卻張見裡來幾點過網絡沖誰歲寫總評節氣當發結訂動帶還細條詳屬龍訴門樣並薦類頁與裝鋪營簽約寶滿請親廠車戶試應殯願廟宮觀掃論處諏組項話對參範圍紙餘補規則講詞篩買針夢輸聲筆畫讀戀愛國傳統經詩體粵語證區別權帳號確認準財紹課較雙檢幣馬鎊種計換僅實際額銀織聯標暫閱續斷職從館連檔謹後變橫豎紅圖級設備機導專題嗎術釋聽態靈斬墳喪婦顯釘舊醫學詢稱務識預隱維碼鏈載電腦將籌頂欄簡灣欽樞脈礎終義長輩現駒棧運風轉幫虛構腳';
+var FJ = '问黄历办说为么内价开单场给择师数书选费时无录会员据业间个资农腊没记鳌头览赞这远两虽协纪张计谨样诹后枢学综项准见里来几点过网络写冲岁询结总评与节气还发订双动带详属龙进门筛荐类页装铺营签约宝满请亲厂车户试应殡愿庙宫观扫论处组条话当对参范围纸余补规则讲词买针梦输声笔画读恋爱国传统经诗体粤语证区别权账号确认财绍课较检币马镑种换仅实际额银织联标暂阅续断职从馆并连档变横竖红图级设备机导专题吗术释听谁态细灵斩坟丧妇显钉旧医称务识预隐维码链载电脑将筹顶栏简湾钦脉础终义长辈现驹栈运风转帮虚构脚';
+var FF = '問黃曆辦說為麼內價開單場給擇師數書選費時無錄會員據業間個資農臘沒記鰲頭覽贊這遠兩雖協紀張計謹樣諏後樞學綜項準見裡來幾點過網絡寫沖歲詢結總評與節氣還發訂雙動帶詳屬龍進門篩薦類頁裝鋪營簽約寶滿請親廠車戶試應殯願廟宮觀掃論處組條話當對參範圍紙餘補規則講詞買針夢輸聲筆畫讀戀愛國傳統經詩體粵語證區別權帳號確認財紹課較檢幣馬鎊種換僅實際額銀織聯標暫閱續斷職從館並連檔變橫豎紅圖級設備機導專題嗎術釋聽誰態細靈斬墳喪婦顯釘舊醫稱務識預隱維碼鏈載電腦將籌頂欄簡灣欽脈礎終義長輩現駒棧運風轉幫虛構腳';
 var FW = '登录 登入 腊月 十二月 周四 週四 理发 理髮 周日 週日 周六 週六 周末 週末 委托 委託 打印 列印 标志 標誌 设备 裝置 导出 匯出 导入 匯入 链接 連結 注明 註明 合伙 合夥 服务器 伺服器';
 function toFan(s) {
   var o = '', i, w, k, c, n;
@@ -786,8 +847,27 @@ var FWL = [];
 (function () {
   var group = document.querySelector('.sample-switch');
   var buttons = group.querySelectorAll('button');
-  buttons.forEach(function (button) {
+  var sample = group.closest('.sample');
+  var selected = 0;
+  buttons.forEach(function (button, index) {
+    button.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return;
+      var next;
+      if (e.key === 'ArrowRight') next = (index + 1) % buttons.length;
+      else if (e.key === 'ArrowLeft') next = (index + buttons.length - 1) % buttons.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = buttons.length - 1;
+      else return;
+      e.preventDefault();
+      buttons[next].focus({preventScroll: true});
+      buttons[next].click();
+    });
     button.addEventListener('click', function () {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      sample.style.setProperty('--step', index > selected ? '7px' : '-7px');
+      selected = index;
+      sample.classList.add('changed');
+      sample.dataset.choice = button.getAttribute('aria-controls');
       buttons.forEach(function (item) {
         item.setAttribute('aria-pressed', String(item === button));
         document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;

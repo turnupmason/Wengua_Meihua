@@ -97,8 +97,10 @@ export function App() {
   useEffect(() => {
     if (!welcomePage) return;
     const section = document.getElementById(window.location.hash.slice(1));
-    window.history.replaceState({ ww: welcomePage }, '', welcomePath(welcomePage) + (section ? window.location.hash : ''));
-    if (section) void document.fonts?.ready.then(() => section.scrollIntoView({ block: 'start' }));
+    window.history.replaceState({ ...window.history.state, ww: welcomePage }, '', welcomePath(welcomePage) + (section ? window.location.hash : ''));
+    if (section) void document.fonts?.ready.then(() => {
+      if (section.isConnected && window.location.hash === '#' + section.id) section.scrollIntoView({ block: 'start' });
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // 网页版: the browser's back button steps back inside the app (ui/edgeSwipe), not straight out of it.
@@ -910,12 +912,6 @@ export function App() {
         onNavigate={(page, anchor) => {
           window.history.pushState({ ww: page }, '', welcomePath(page) + (anchor ? '#' + anchor : ''));
           setWelcomePage(page);
-          window.setTimeout(() => {
-            const box = document.querySelector('.ww');
-            const target = anchor ? box?.querySelector(`#${anchor}`) : null;
-            if (target) target.scrollIntoView({ block: 'start' });
-            else if (box) box.scrollTop = 0;
-          }, 0);
         }}
         onStart={() => {
           leaveWelcome();

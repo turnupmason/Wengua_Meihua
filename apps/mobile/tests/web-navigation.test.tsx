@@ -50,6 +50,10 @@ it('官网纸历和七书依据共用同一天、同一事项，切换后入口�
     expect(seen(paper.querySelector('[data-tier]'))).toBe(tier);
     expect(seen(sheet.querySelector('[data-tier]'))).toBe(tier);
     expect([...sheet.querySelectorAll('[data-vote]')].map(seen)).toEqual(votes);
+    expect([...view.container.querySelectorAll('.hm-tally [data-mark]')].map(seen)).toEqual(votes);
+    expect(paper.querySelector('.hm-answer')?.getAttribute('aria-label')).toContain(tier);
+    expect(view.container.querySelector('.hm-own .btn')?.getAttribute('href')).toBe('/huangli/app/#/pick?e=' + event);
+    expect(view.container.querySelector('.hm-own .hm-more')?.getAttribute('href')).toBe('/huangli/#price');
     expect(seen(sheet)).toContain('合计一票');
     expect(seen(sheet)).toContain('朱雀黑道');
     expect(view.container.querySelectorAll('.hm-switch button[aria-pressed=true]')).toHaveLength(2);
@@ -57,9 +61,24 @@ it('官网纸历和七书依据共用同一天、同一事项，切换后入口�
   verify('banjia', '上吉', Array(6).fill('宜'));
   fireEvent.click(paper.querySelectorAll('button')[1]);
   verify('kaiye', '平', ['忌', '宜', '未提', '宜', '宜', '未提']);
-  expect(seen(sheet)).toContain('宜票虽多，仍有书说忌，所以综合为平');
+  expect(seen(view.container.querySelector('.hm-verdict'))).toContain('宜票虽多，仍有一票忌，所以综合为平');
   fireEvent.click(view.container.querySelector('.hm-case button')!);
   verify('banjia', '上吉', Array(6).fill('宜'));
   expect(view.container.querySelector('.hm-hero .btn.gold')?.getAttribute('href')).toBe('/huangli/app/');
   expect(view.container.querySelector('.hm-hero .hm-pick')?.getAttribute('href')).toBe('/huangli/app/#/pick');
+});
+
+it('同日对照支持方向键和首尾键，焦点留在操作的那组，两个区域同步结果', () => {
+  const { container } = render(<WebWelcome {...props} page="home" />);
+  for (const group of container.querySelectorAll('.hm-switch')) {
+    const [left, right] = group.querySelectorAll('button');
+    left.focus();
+    for (const [key, target] of [['ArrowLeft', right], ['ArrowRight', left], ['End', right], ['Home', left]] as const) {
+      fireEvent.keyDown(document.activeElement!, { key });
+      expect(document.activeElement).toBe(target);
+      expect(target.getAttribute('aria-pressed')).toBe('true');
+      expect([...container.querySelectorAll('.hm-switch [aria-pressed=true]')].every(el => el.textContent === target.textContent)).toBe(true);
+      expect(container.querySelector('.hm-sheet-tier')?.getAttribute('data-tier')).toBe(target === left ? '上吉' : '平');
+    }
+  }
 });
