@@ -826,7 +826,7 @@ const OPENING = [
 ];
 const EXAMPLES = {
   banjia: { name: '搬家入宅', tier: '上吉', books: MOVING, why: '六票宜，没有忌票。', detail: '搬家入宅，六组依据都说宜，没有忌票，综合为上吉。' },
-  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '开业三票宜、一票忌，两组未提。宜票虽多，仍有一票忌，所以综合为平。' },
+  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '《玉匣记》没把这天列为开张吉日，原书没有明说忌开业。问卦据此计忌。三票宜、一票忌，两组未提，所以综合为平。' },
 };
 type Example = keyof typeof EXAMPLES;
 const exampleUrl = (id: Example) => `/huangli/app/#/pick?e=${id}&m=2027-09&d=2027-09-11`;
@@ -918,7 +918,7 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
         <div className="hm-case-copy">
           <p className="kicker">七书合看 · <time dateTime="2027-09-11">2027 年 9 月 11 日</time></p>
           <h2 className="sec" id="hm-case-h">同一天，为什么<br />搬家上吉，开业却平？</h2>
-          <p>{value === 'kaiye' ? '「计忌」是问卦的计票规则。《玉匣记》未列这天为开张吉日，原书没有明说忌开业。' : '两书同源，合算一票。点书名查出处。'}</p>
+          <p>《协纪》《诹吉》同源，合算一票。点书名查出处。</p>
           <SampleSwitch value={value} choose={choose} />
           <div className="hm-finding">
             <BookVotes key={value} value={value} />
