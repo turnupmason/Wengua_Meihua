@@ -4,6 +4,8 @@
    ====================================================================================== */
 
 /* ---------- 顶栏：吸在顶上；电脑一排栏目，手机收进菜单 ---------- */
+.ww .sn-skip { position: fixed; z-index: 21; top: 6px; left: max(8px, env(safe-area-inset-left)); transform: translateY(-150%); padding: 0 16px; line-height: 48px; border-radius: 8px; background: var(--ya); color: var(--lu); }
+.ww .sn-skip:focus { transform: none; outline: 2px solid var(--jin); }
 .ww .sn { position: sticky; top: 0; z-index: 20; background: #1b221f; /* 不透明：iPhone Safari 状态栏取顶栏色 */ border-bottom: 1px solid var(--gold-rule); color: var(--ya); }
 .ww.is-app .sn { top: calc(-1 * var(--safe-t, 0px)); padding-top: var(--safe-t, 0px); margin-top: calc(-1 * var(--safe-t, 0px)); }
 .ww .sn-in { display: flex; align-items: center; gap: 12px; height: 60px; max-width: 1240px; margin: 0 auto; padding: 0 16px; }

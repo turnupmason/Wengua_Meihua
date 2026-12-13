@@ -865,11 +865,23 @@ function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMe
   );
 }
 
+function focusSection(section: HTMLElement) {
+  section.tabIndex = -1;
+  section.focus({ preventScroll: true });
+}
+
 export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigate, onClose }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [dark, toggleTheme] = useWebTheme();
+  const previousPage = useRef(page);
   useEffect(() => {
     if (onClose) return;
+    if (previousPage.current !== page) {
+      const main = root.current?.querySelector('main');
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (main) focusSection(target && main.contains(target) ? target : main);
+    }
+    previousPage.current = page;
     document.title = page === 'about' ? '关于我们 · Wengua Labs' : page === 'home' ? 'Wengua Labs · 问卦' : '问卦•梅花易数';
   }, [page, onClose]);
   // 网页版：.ww 是盖在 body 上的固定层，body 自己的底色会在橡皮筋回弹和 Safari 底栏露出来——跟着日／夜换；
@@ -936,8 +948,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
       const section = root.current?.querySelector<HTMLElement>(`#${anchor}`);
       if (section) {
         if (!onClose) window.history.replaceState(window.history.state, '', '#' + anchor);
-        section.tabIndex = -1;
-        section.focus({ preventScroll: true });
+        focusSection(section);
         section.scrollIntoView({ block: 'start' });
       }
       return;
@@ -1259,17 +1270,10 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
     </>
   );
 
-  return (
-    <div className={`ww ${dark ? 'dark' : ''} ${onClose ? 'is-app' : ''}`} ref={root} {...(onClose ? swipe : {})}>
-      {!onClose && <AppBar />}
-      {page === 'home' ? (
+  const content = page === 'home' ? (
+    <CompanyHome onStart={onStart} onMeihua={go('welcome')} onAbout={go('about')} />
+  ) : page === 'welcome' ? (
         <>
-          {nav}
-          <CompanyHome onStart={onStart} onMeihua={go('welcome')} onAbout={go('about')} />
-        </>
-      ) : page === 'welcome' ? (
-        <>
-          {nav}
           {/* 首屏（2026-12-03 用户：官网首页就是介绍我们公司，点「开始问卦」再去起卦）。 */}
           <section className="sh-hero">
             <GoldDust />
@@ -1459,22 +1463,24 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             </div>
           </section>
         </>
-      ) : (
-        <>
-          {nav}
-          {onClose ? (
-            <>
-              {aboutHero}
-              {methodSecs}
-              {almanacAbout}
-              {caseSecs}
-              {honestSec}
-            </>
-          ) : (
-            <CompanyAbout onStart={onStart} onMeihua={go('welcome')} />
-          )}
-        </>
-      )}
+  ) : onClose ? (
+    <>
+      {aboutHero}
+      {methodSecs}
+      {almanacAbout}
+      {caseSecs}
+      {honestSec}
+    </>
+  ) : (
+    <CompanyAbout onStart={onStart} onMeihua={go('welcome')} />
+  );
+
+  return (
+    <div className={`ww ${dark ? 'dark' : ''} ${onClose ? 'is-app' : ''}`} ref={root} {...(onClose ? swipe : {})}>
+      {!onClose && <a className="sn-skip" href="#site-content" onClick={go(page, 'site-content')}>跳到主要内容</a>}
+      {!onClose && <AppBar />}
+      {nav}
+      {onClose ? content : <main id="site-content" tabIndex={-1}>{content}</main>}
       {foot}
     </div>
   );
