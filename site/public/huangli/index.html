@@ -848,7 +848,41 @@ var FWL = [];
   var group = document.querySelector('.sample-switch');
   var buttons = group.querySelectorAll('button');
   var sample = group.closest('.sample');
+  var votes = sample.querySelector('.votes');
   var selected = 0;
+  function show(index) {
+    selected = index;
+    sample.dataset.choice = buttons[index].getAttribute('aria-controls');
+    buttons.forEach(function (item, i) {
+      item.setAttribute('aria-pressed', String(i === index));
+      document.getElementById(item.getAttribute('aria-controls')).hidden = i !== index;
+    });
+  }
+  // 仅保留本条浏览记录里的示例，不改网址，不把选择带到新开的页面。
+  function remember() {
+    var state = history.state || {};
+    var saved = state.almanacSample;
+    if (saved && saved.choice === sample.dataset.choice && saved.open === votes.open) return;
+    try {
+      history.replaceState(Object.assign({}, state, {
+        almanacSample: { choice: sample.dataset.choice, open: votes.open }
+      }), '');
+    } catch (e) { /* 浏览器限制历史写入时，仍可在本页切换示例。 */ }
+  }
+  function restore() {
+    var saved = history.state && history.state.almanacSample;
+    if (!saved) return;
+    buttons.forEach(function (button, index) {
+      if (button.getAttribute('aria-controls') !== saved.choice) return;
+      sample.classList.remove('changed');
+      show(index);
+      votes.open = saved.open === true;
+    });
+  }
+  restore();
+  window.addEventListener('popstate', restore);
+  window.addEventListener('hashchange', remember);
+  votes.addEventListener('toggle', remember);
   buttons.forEach(function (button, index) {
     button.addEventListener('keydown', function (e) {
       if (e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return;
@@ -865,13 +899,9 @@ var FWL = [];
     button.addEventListener('click', function () {
       if (button.getAttribute('aria-pressed') === 'true') return;
       sample.style.setProperty('--step', index > selected ? '7px' : '-7px');
-      selected = index;
       sample.classList.add('changed');
-      sample.dataset.choice = button.getAttribute('aria-controls');
-      buttons.forEach(function (item) {
-        item.setAttribute('aria-pressed', String(item === button));
-        document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
-      });
+      show(index);
+      remember();
     });
   });
   group.hidden = false;
