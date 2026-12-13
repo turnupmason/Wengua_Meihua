@@ -667,7 +667,7 @@ function AppBar() {
 }
 
 /** 两款产品卡（公司主页、关于我们）。 */
-/** 黄历主卡（首页与关于我们共用，2026-12-09）：已上线的产品做主角。 */
+/** 关于我们的黄历主卡：已上线的产品做主角。 */
 function HuangliBlock() {
   return (
     <article className="hm-hl" aria-labelledby="hm-hl-name">
@@ -682,12 +682,7 @@ function HuangliBlock() {
         <a className="btn gold" href="/huangli/app/" aria-label="打开黄历，查看今日宜忌">今日宜忌</a>
         <a className="btn hm-pick" href="/huangli/app/#/pick">按事选日子</a>
       </div>
-      <nav className="hm-shortcuts" aria-label="常用事项">
-        <a href="/huangli/app/#/pick?e=jiaqu">结婚</a>
-        <a href="/huangli/app/#/pick?e=banjia">搬家</a>
-        <a href="/huangli/app/#/pick?e=kaiye">开业</a>
-        <a href="/huangli/app/#/pick">全部 105 项<span aria-hidden="true"> ›</span></a>
-      </nav>
+      <HomeShortcuts />
       <p className="hm-hl-desc">免费查本月首选日。另有合适的周末时，也会列出最近的一天。会员可比较每天的宜忌、查看古书依据和推荐时辰，还能排日课单。</p>
       <a className="hm-more" href="/huangli">了解黄历与价格<span className="hm-arrow" aria-hidden="true">›</span></a>
     </article>
@@ -776,78 +771,122 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
   );
 }
 
-/** 首页「一个日子是怎么判的」（2026-12-09）：黄历的真实输出，不是编的。
- * 取自问卦•黄历服务器 2026-12-10：搬家入宅，2027-09-11，kind=basis；黄历改判后这里要跟着换。 */
-const CASE_BOOKS: [string, string][] = [
-  ['《玉匣记》', '癸巳日在「入宅移居吉日」之列'],
-  ['《协纪辨方书》《诹吉便览》', '当日宜「移徙」'],
-  ['《鳌头通书》', '当日宜「移徙」'],
-  ['《臞仙肘后神枢》', '列为「地和」上吉日'],
-  ['《董公选择日要览》', '当日宜「入宅」'],
-  ['《历学会通》', '当日宜「移徙」'],
-];
-
-function HowJudged() {
+function HomeShortcuts() {
   return (
-    <section className="sh-sec hm-case" aria-labelledby="hm-case-h">
+    <nav className="hm-shortcuts" aria-label="常用事项">
+      <a href="/huangli/app/#/pick?e=jiaqu">结婚</a>
+      <a href="/huangli/app/#/pick?e=banjia">搬家</a>
+      <a href="/huangli/app/#/pick?e=kaiye">开业</a>
+      <a href="/huangli/app/#/pick">全部 105 项<span aria-hidden="true"> ›</span></a>
+    </nav>
+  );
+}
+
+// 2027-09-11，北京时间，未填个人资料。与黄历 basisOf 的六组依据及 judged.zonghe 对照。
+const MOVING = [
+  ['《玉匣记》', '在「入宅移居吉日」之列', '宜'],
+  ['《协纪辨方书》《诹吉便览》', '宜「移徙」', '宜'],
+  ['《鳌头通书》', '宜「移徙」', '宜'],
+  ['《臞仙肘后神枢》', '列为「地和」上吉日', '宜'],
+  ['《董公选择日要览》', '宜「入宅」', '宜'],
+  ['《历学会通》', '宜「移徙」', '宜'],
+];
+const OPENING = [
+  ['《玉匣记》', '不在「开张店肆吉日」之列', '忌'],
+  ['《协纪辨方书》《诹吉便览》', '宜「开市」', '宜'],
+  ['《鳌头通书》', '未提及开市', '未提'],
+  ['《臞仙肘后神枢》', '列为「地和」上吉日', '宜'],
+  ['《董公选择日要览》', '宜「开张」', '宜'],
+  ['《历学会通》', '未提及开市', '未提'],
+];
+const EXAMPLES = {
+  banjia: { name: '搬家入宅', tier: '上吉', books: MOVING, why: '六票宜，没有忌票。', detail: '搬家的六组依据都说宜，且没有忌票，综合为上吉。' },
+  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '开业有三票宜、一票忌，另两组未提。宜票虽多，仍有书说忌，所以综合为平。' },
+};
+type Example = keyof typeof EXAMPLES;
+const exampleUrl = (id: Example) => `/huangli/app/#/pick?e=${id}&m=2027-09&d=2027-09-11`;
+
+function SampleSwitch({ value, choose }: { value: Example; choose: (id: Example) => void }) {
+  return (
+    <div className="hm-switch" role="group" aria-label="切换示例事项">
+      <button type="button" aria-pressed={value === 'banjia'} onClick={() => choose('banjia')}>搬家入宅</button>
+      <button type="button" aria-pressed={value === 'kaiye'} onClick={() => choose('kaiye')}>开业开张</button>
+    </div>
+  );
+}
+
+function HowJudged({ value, choose }: { value: Example; choose: (id: Example) => void }) {
+  const item = EXAMPLES[value];
+  return (
+    <section className="sh-sec hm-case" id="books" aria-labelledby="hm-case-h">
       <div className="wrap hm-case-in">
         <div className="hm-case-copy">
-          <h2 className="sec" id="hm-case-h">同一天，搬家和开业一样吗？</h2>
-          <p>古书里说的「移徙」，就是搬家。选搬家时，黄历会核对七部古书对移徙、入宅的说法。换成开业，就要另查开市的条目。</p>
-          <p>以 2027 年 9 月 11 日为例，七部书对搬家都有利。《协纪》和《诹吉》一脉相承，合计一票。当天也有需要留意的地方，另列在下方。</p>
-          <a className="hm-more" href="/huangli/app/#/pick?e=banjia&amp;m=2027-09&amp;d=2027-09-11">查看示例当天的搬家结果<span className="hm-arrow" aria-hidden="true">›</span></a>
+          <p className="kicker">七书合看</p>
+          <h2 className="sec" id="hm-case-h">同一天，<br />搬家和开业一样吗？</h2>
+          <p>搬家查<span className="nw">「移徙」</span><span className="nw">「入宅」</span>，开业查<span className="nw">「开市」</span><span className="nw">「开张」</span>。同是 <span className="nw">9 月 11 日</span>，搬家是上吉，开业却是平。</p>
+          <SampleSwitch value={value} choose={choose} />
+          <p className="hm-scope">这份示例可直接读。查自己的日子时，每日宜忌免费，逐日古书详解需会员。</p>
+          <a className="hm-more" href="/huangli">了解黄历的功能与价格<span className="hm-arrow" aria-hidden="true">→</span></a>
         </div>
         <figure className="hm-sheet">
-          <figcaption className="hm-sheet-head">
-            <span className="hm-sheet-ev">选日示例 · 搬家入宅</span>
+          <figcaption className="hm-sheet-head" aria-live="polite" aria-atomic="true">
+            <span className="hm-sheet-ev">选日示例 · {item.name}</span>
             <span className="hm-sheet-day">2027 年 9 月 11 日</span>
             <span className="hm-sheet-lunar">周六 · 农历八月十一 · 癸巳日 · 成日</span>
-            <span className="hm-sheet-tier">上吉</span>
+            <span className="hm-sheet-tier" data-tier={item.tier}>{item.tier}</span>
           </figcaption>
+          <p className="hm-votes">七部书，六组依据。《协纪》和《诹吉》一脉相承，合计一票。</p>
+          <p className="hm-verdict">{item.detail}</p>
           <ul className="hm-sheet-books">
-            {CASE_BOOKS.map(([book, why]) => (
-              <li key={book}>
-                <b>{book}</b>
-                <span className="hm-yi">宜</span>
-                <span className="hm-why">{why}</span>
-              </li>
+            {item.books.map(([book, why, vote]) => (
+              <li key={book}><b>{book}</b><span className="hm-yi" data-vote={vote}>{vote}</span><span className="hm-why">{why}</span></li>
             ))}
           </ul>
           <p className="hm-sheet-note"><b>要留意</b>这天是朱雀黑道，值日的柳宿古书说凶。</p>
+          <a className="hm-more" href={exampleUrl(value)}>查看当天的{item.name}结果<span className="hm-arrow" aria-hidden="true">→</span></a>
         </figure>
       </div>
     </section>
   );
 }
 
-/** 公司主页（2026-12-07）：Wengua Labs 与两款产品；梅花易数的长介绍在 /meihua，黄历的在 /huangli。 */
-function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void; onAbout: (e: React.MouseEvent) => void }) {
-  // 2026-12-09 改版：黄历是已上线的产品，做主角，右边放黄历「今日」页实图；梅花易数收成一行；说法不重复。
+function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: React.MouseEvent) => void; onStart: () => void; onMeihua: (e: React.MouseEvent) => void; onAbout: (e: React.MouseEvent) => void }) {
+  const [example, choose] = useState<Example>('banjia');
+  const item = EXAMPLES[example];
   return (
     <>
       <section className="sh-hero hm-hero">
-        <InkHills />
         <div className="wrap hm-in">
           <div className="hm-copy">
-            <h1>
-              <span>挑一个好日子，</span>
-              <br />
-              <span>看懂古书的依据。</span>
-            </h1>
-            <p className="hm-lead">Wengua Labs 把古书里的择日方法，做成每天都能查的黄历。</p>
-            <HuangliBlock />
+            <p className="hm-label">问卦 <span>·</span> 黄历</p>
+            <h1>挑一个好日子，<br />看懂古书的依据。</h1>
+            <p className="hm-lead">查宜忌，为结婚、搬家、开业选日子。</p>
+            <div className="hm-ctas">
+              <a className="btn gold" href="/huangli/app/">查看今日黄历</a>
+              <a className="btn hm-pick" href="/huangli/app/#/pick">按事选日子</a>
+            </div>
+            <p className="hm-free">每日宜忌免费，无需登录</p>
+            <HomeShortcuts />
           </div>
-          <a className="hm-shot" href="/huangli/app/#/today?d=2026-12-24" aria-label="查看 2026 年 12 月 24 日的黄历示例">
-            <span>示例 · 2026 年 12 月 24 日</span>
-            <img src="/huangli/img/today.webp" width={390} height={705} alt="问卦•黄历的「今日」页（示例 2026 年 12 月 24 日）：黄道日、成日，总的来说吉利；宜理发剃头、祭祀拜神、宴客开席，忌开业开张、破土动工" />
-          </a>
-        </div>
-        <div className="wrap hm-next">
-          <MeihuaStrip onStart={onStart} onMeihua={onMeihua} />
-          <p className="hm-later">大六壬、奇门、紫微等门类陆续推出。</p>
+          <div className="hm-almanac">
+            <div className="hm-orbit" aria-hidden="true" />
+            <div className="hm-paper">
+              <div className="hm-month"><span>选日示例</span><span>2027 年 9 月</span></div>
+              <div className="hm-date">
+                <time dateTime="2027-09-11">11</time>
+                <div><b>星期六</b><span>农历八月十一</span><span>癸巳日 · 成日</span></div>
+              </div>
+              <SampleSwitch value={example} choose={choose} />
+              <a className="hm-answer" href={exampleUrl(example)} aria-label={`查看 2027 年 9 月 11 日的${item.name}结果`}>
+                <span aria-live="polite" aria-atomic="true"><b data-tier={item.tier}>{item.tier}</b>{item.why}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <div className="hm-basis"><span>北京时间 · 未填个人资料</span><a href="#books" onClick={onBooks}>看七书依据 ↓</a></div>
+            </div>
+          </div>
         </div>
       </section>
-      <HowJudged />
+      <HowJudged value={example} choose={choose} />
       <section className="sh-sec hm-acct" id="account">
         <div className="wrap hm-acct-in">
           <div>
@@ -859,6 +898,12 @@ function CompanyHome({ onStart, onMeihua, onAbout }: { onStart: () => void; onMe
             <div><dt>会员</dt><dd>梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员仅限黄历。月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}未取消会自动续费。<a className="hm-more" href="/support#almanac">如何取消订阅</a></dd></div>
             <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据。<a className="hm-more" href="/about" onClick={onAbout}>关于我们<span className="hm-arrow" aria-hidden="true">›</span></a></dd></div>
           </dl>
+        </div>
+      </section>
+      <section className="hm-other" aria-label="其他产品">
+        <div className="wrap hm-next">
+          <MeihuaStrip onStart={onStart} onMeihua={onMeihua} />
+          <p className="hm-later">大六壬、奇门、紫微等门类陆续推出。</p>
         </div>
       </section>
     </>
@@ -1271,7 +1316,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   );
 
   const content = page === 'home' ? (
-    <CompanyHome onStart={onStart} onMeihua={go('welcome')} onAbout={go('about')} />
+    <CompanyHome onBooks={go('home', 'books')} onStart={onStart} onMeihua={go('welcome')} onAbout={go('about')} />
   ) : page === 'welcome' ? (
         <>
           {/* 首屏（2026-12-03 用户：官网首页就是介绍我们公司，点「开始问卦」再去起卦）。 */}

@@ -38,7 +38,7 @@ html, body { margin: 0; }
 body { background: var(--xuan); color: var(--mo); font: 15px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.kicker { margin: 0; font: 13px var(--sans); letter-spacing: .06em; color: var(--tong); }
+.kicker { margin: 0; font: 14px var(--sans); letter-spacing: .06em; color: var(--tong); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 10px; border: 1px solid transparent; font: 500 16px var(--sans); white-space: nowrap; }
 .btn.gold { background: var(--jin); color: var(--lu); }
 .btn.gold:hover { filter: brightness(1.06); }
@@ -62,7 +62,7 @@ a { color: inherit; text-decoration: none; }
 .sec { padding: 88px 0; }
 .sec + .sec { border-top: 1px solid var(--rule); }
 .sec h2 { margin: 12px 0 0; font: 400 36px/1.35 var(--song); letter-spacing: .05em; }
-.sec .sub { margin: 14px 0 0; max-width: 46em; font-size: 15.5px; line-height: 1.9; color: var(--mo-2); }
+.sec .sub { margin: 14px 0 0; max-width: 46em; font-size: 16px; line-height: 1.9; color: var(--mo-2); }
 
 /* 两款产品：一款一张大卡（圆角 16），卡里图标、名称、状态、介绍、按钮 */
 .prods { display: grid; gap: 20px; margin-top: 40px; }
@@ -72,28 +72,28 @@ a { color: inherit; text-decoration: none; }
 .prod .en-name { margin: 4px 0 0; font-size: 14px; color: var(--mo-3); }
 .prod .state { display: inline-block; margin-left: 10px; padding: 1px 10px; border: 1px solid var(--rule); border-radius: 4px; font: 13px/1.7 var(--sans); vertical-align: 5px; letter-spacing: .02em; color: var(--mo-2); }
 .prod .body { grid-column: 2; }
-.prod .body p { margin: 10px 0 0; max-width: 44em; font-size: 15.5px; line-height: 1.85; color: var(--mo-2); }
+.prod .body p { margin: 10px 0 0; max-width: 44em; font-size: 16px; line-height: 1.85; color: var(--mo-2); }
 .prod .body p.en { font-size: 14px; line-height: 1.75; color: var(--mo-3); }
 .prod .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
-.link { font-size: 15px; color: var(--mo); border-bottom: 1px solid var(--rule); padding-bottom: 1px; }
+.link { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--mo); border-bottom: 1px solid var(--rule); padding-bottom: 1px; }
 .link:hover { border-color: var(--mo); }
 
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
 .card { padding: 24px 26px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); }
 .card h4 { margin: 0; font: 400 19px var(--song); letter-spacing: .05em; }
-.card h4 span { display: block; margin-top: 4px; font: 13px var(--sans); letter-spacing: .02em; color: var(--tong); }
+.card h4 span { display: block; margin-top: 4px; font: 14px var(--sans); letter-spacing: .02em; color: var(--tong); }
 .card p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.85; color: var(--mo-2); }
 .card p.en { font-size: 13.5px; color: var(--mo-3); }
 .cards-h { margin: 48px 0 0; font: 400 22px var(--song); letter-spacing: .05em; }
 
 .method { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 36px; }
-.method p { margin: 0; font-size: 15.5px; line-height: 1.95; color: var(--mo-2); }
+.method p { margin: 0; font-size: 16px; line-height: 1.95; color: var(--mo-2); }
 .method p:first-child { font: 16px/2 var(--song-body); color: var(--mo); }
 
 .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin-top: 40px; padding: 26px 32px; border-radius: 16px; background: var(--lu); color: var(--ya); }
 .contact b { font: 400 20px var(--song); letter-spacing: .05em; }
-.contact a { color: var(--jin); }
-.note { margin: 28px 0 0; font-size: 13px; line-height: 1.8; color: var(--mo-3); }
+.contact a { color: var(--jin); text-decoration: underline; text-underline-offset: 4px; }
+.note { margin: 28px 0 0; font-size: 14px; line-height: 1.8; color: var(--mo-3); }
 
 html.dark { --card: #1d2522; }
 html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule); }
@@ -108,9 +108,11 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 16px; }
-  .hero h1 { font-size: 38px; }
-  .hero .lead { font-size: 16px; }
-  .hero .ctas .btn { flex: 1 1 100%; }
+  .hero h1 { font-size: clamp(32px, 9vw, 36px); margin-top: 12px; }
+  .hero .lead { font-size: 16px; margin-top: 18px; }
+  .hero .main { padding-block: 32px 40px; }
+  .hero .ctas { margin-top: 24px; }
+  .hero .ctas .btn { flex: 1 1 8em; padding-inline: 10px; }
   .sec h2 { font-size: 27px; }
   .prod { grid-template-columns: 64px 1fr; gap: 4px 16px; padding: 22px 18px; }
   .prod img { grid-row: auto; width: 64px; height: 64px; border-radius: 15px; }
@@ -174,7 +176,7 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
   .sf-links a { padding: 5px 0; }
   .sf-links b { font: 400 15px/1.6 var(--song); letter-spacing: .06em; color: var(--jin); }
   .sf-links a:hover { color: var(--ya); }
-  .sf .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(198, 177, 139, .14); font-size: 12px; color: rgba(243, 238, 228, .55); }
+  .sf .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(198, 177, 139, .14); font-size: 14px; color: rgba(243, 238, 228, .72); }
   @media (min-width: 720px) {
     .sf { padding: 56px 0 32px; }
     .sf-in { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; }
@@ -195,9 +197,21 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
   .sn-menu nav { max-height: calc(100dvh - 64px); overflow-y: auto; }
   .sn-menu[open] summary { background: rgba(198, 177, 139, .16); }
   :is(.sn, .sf) :focus-visible { outline: 2px solid var(--jin); outline-offset: 2px; }
+
+  .sn-skip { position: fixed; z-index: 21; top: 6px; left: max(8px, env(safe-area-inset-left)); transform: translateY(-150%); padding: 0 16px; line-height: 48px; border-radius: 8px; background: var(--ya); color: var(--lu); }
+  .sn-skip:focus { transform: none; outline: 2px solid var(--jin); }
+  :is(main, .hero, .head) a { scroll-margin-top: 88px; }
+  #site-content { scroll-margin-top: 104px; }
+  #site-content:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+  @media (max-width: 359px) { .sn .sn-go { padding-inline: 12px; } }
+
+  .prod .acts .link:focus-visible { outline-color: currentColor; }
+  .sec .btn.ink:focus-visible { outline-color: var(--mo); }
+  @media (max-width: 600px) { .sec { padding-block: 44px; } .prods { margin-top: 24px; } }
 </style>
 </head>
 <body>
+<a class="sn-skip" href="#site-content">跳到正文</a>
 <header class="sn"><div class="sn-in"><a class="sn-brand" href="/" aria-label="Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="/huangli">黄历介绍</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a></nav><a class="sn-go" href="/huangli/app/">打开黄历</a><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">黄历介绍</a><a href="/meihua"><span class="nw">问卦•梅花易数</span></a><a href="/about">关于我们</a><a href="/company" aria-current="page">公司介绍</a><a href="/support">帮助</a></nav></details></div></header>
 <script>
 var menu = document.querySelector('.sn-menu');
@@ -207,14 +221,15 @@ document.addEventListener('keydown', function (e) {
 function dismiss(e) { if (!menu.contains(e.target)) menu.open = false; }
 document.addEventListener('focusin', dismiss);
 document.addEventListener('click', dismiss);
+matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.open = false; });
 </script>
 <section class="hero">
   <div class="main wrap">
     <div>
       <p class="kicker">公司介绍<span class="k-en" lang="en">About the company</span></p>
-      <h1>Wengua Labs<small>易学与术数</small></h1>
+      <h1 id="site-content" tabindex="-1">Wengua Labs<small>易学与术数</small></h1>
       <p class="lead">Wengua Labs LLC 开发和运营两款易学与择日应用。问卦•黄历已上线，<span class="nw">问卦•梅花易数</span>即将上线；大六壬、奇门、紫微等门类陆续推出。</p>
-      <p class="lead en" lang="en">We build apps for the <i>I Ching</i> and traditional Chinese date selection. Every result shows the classical text it comes from. Wengua Almanac (问卦•黄历) is available now; Wengua · Plum Blossom I Ching (<span class="nw">问卦•梅花易数</span>) is coming soon. More traditions are on the way.</p>
+      <p class="lead en" lang="en">We build apps for the <i>I Ching</i> and traditional Chinese date selection. Every result shows the classical text it comes from. Wengua Almanac <span class="nw">(问卦•黄历)</span> is available now; Wengua · Plum Blossom I Ching <span class="nw">(问卦•梅花易数)</span> is coming soon. More traditions are on the way.</p>
       <div class="ctas">
         <a class="btn gold" href="/huangli/app/">打开黄历</a>
         <a class="btn line" href="/about#how">了解整理方法</a>

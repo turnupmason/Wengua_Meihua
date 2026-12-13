@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, fireEvent, render } from '@testing-library/react';
 import { WebWelcome } from '../src/ui/WebWelcome';
 
 afterEach(() => { cleanup(); localStorage.clear(); });
@@ -34,4 +34,32 @@ it('从页脚跨页打开方法时，焦点直接落在指定章节', () => {
   } finally {
     history.replaceState(null, '', previous);
   }
+});
+
+
+it('官网纸历和七书依据共用同一天、同一事项，切换后入口和反例一起变', () => {
+  const view = render(<WebWelcome {...props} page="home" />);
+  const paper = view.container.querySelector('.hm-paper')!;
+  const sheet = view.container.querySelector('.hm-sheet')!;
+  // 与浏览器可见文字比较，忽略 keepTail 连接段尾两字的排版符。
+  const seen = (node: Element | null) => node?.textContent?.replace(/\u2060/g, '');
+  const verify = (event: string, tier: string, votes: string[]) => {
+    const url = '/huangli/app/#/pick?e=' + event + '&m=2027-09&d=2027-09-11';
+    expect(paper.querySelector('.hm-answer')?.getAttribute('href')).toBe(url);
+    expect(sheet.querySelector('a')?.getAttribute('href')).toBe(url);
+    expect(seen(paper.querySelector('[data-tier]'))).toBe(tier);
+    expect(seen(sheet.querySelector('[data-tier]'))).toBe(tier);
+    expect([...sheet.querySelectorAll('[data-vote]')].map(seen)).toEqual(votes);
+    expect(seen(sheet)).toContain('合计一票');
+    expect(seen(sheet)).toContain('朱雀黑道');
+    expect(view.container.querySelectorAll('.hm-switch button[aria-pressed=true]')).toHaveLength(2);
+  };
+  verify('banjia', '上吉', Array(6).fill('宜'));
+  fireEvent.click(paper.querySelectorAll('button')[1]);
+  verify('kaiye', '平', ['忌', '宜', '未提', '宜', '宜', '未提']);
+  expect(seen(sheet)).toContain('宜票虽多，仍有书说忌，所以综合为平');
+  fireEvent.click(view.container.querySelector('.hm-case button')!);
+  verify('banjia', '上吉', Array(6).fill('宜'));
+  expect(view.container.querySelector('.hm-hero .btn.gold')?.getAttribute('href')).toBe('/huangli/app/');
+  expect(view.container.querySelector('.hm-hero .hm-pick')?.getAttribute('href')).toBe('/huangli/app/#/pick');
 });
