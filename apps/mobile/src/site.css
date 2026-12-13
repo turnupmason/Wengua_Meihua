@@ -564,7 +564,7 @@
 .ww #hm-evidence { font-size: 16px; line-height: 1.7; margin-top: 12px; padding-left: .75em; border-left: 2px solid var(--tong); color: var(--mo-2); }
 .ww .hm-tally span { border: 1px solid currentColor; border-radius: 4px; color: var(--book-yes); display: grid; place-items: center; min-width: 37px; min-height: 35px; padding: 2px; font: 600 16px/1.4 var(--song); }
 .ww .hm-tally [data-mark="未提"] { color: var(--mo-3); border-style: dashed; font: 14px/1.4 var(--sans); }
-.ww .hm-tally [data-mark="忌"] { color: var(--book-no); }
+.ww .hm-tally [data-mark="忌"] { color: var(--book-no); font-size: 14px; border-style: dashed; }
 .ww .hm-own .btn { display: inline-flex; max-width: 100%; white-space: normal; justify-content: center; align-items: center; background: #224336; color: #fff9eb; border: 1px solid #93ae99; border-radius: 8px; padding: 10px 24px; min-height: 48px; height: auto; font: 500 16px/1.5 var(--sans); }
 .ww .hm-own .btn:hover { background: #305945; }
 .ww .hm-own .btn:focus-visible { outline: 3px solid var(--mo); outline-offset: 3px; }
@@ -652,6 +652,12 @@
   .ww .hm-date div { grid-template-columns: auto auto; column-gap: 8px; }
   .ww .hm-date div b { grid-column: 1/-1; font-size: 16px; }
   .ww .hm-date { gap: 12px; }
+}
+@media (max-width: 480px) and (max-height: 530px) {
+  .ww .hm-in { padding-top: 6px; }
+  .ww .hm-month { min-height: 34px; }
+  .ww .hm-date { margin-block: 5px; }
+  .ww .hm-date time { font-size: 58px; }
 }
 @media (max-width: 359px) {
   .ww .hm-answer span:first-child { gap: 6px; font-size: 15px; }

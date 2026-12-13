@@ -50,7 +50,7 @@ it('官网纸历和七书依据共用同一天、同一事项，切换后入口�
     expect(seen(paper.querySelector('[data-tier]'))).toBe(tier);
     expect(seen(sheet.querySelector('[data-tier]'))).toBe(tier);
     expect([...sheet.querySelectorAll('[data-vote]')].map(seen)).toEqual(votes);
-    expect([...view.container.querySelectorAll('.hm-tally [data-mark]')].map(seen)).toEqual(votes);
+    expect([...view.container.querySelectorAll('.hm-tally [data-mark]')].map(seen)).toEqual(votes.map(v => v === '忌' ? '计忌' : v));
     expect(paper.querySelector('.hm-answer')?.getAttribute('aria-label')).toContain(tier);
     expect(view.container.querySelector('.hm-own .btn')?.getAttribute('href')).toBe('/huangli/app/#/pick?e=' + event);
     expect(view.container.querySelector('.hm-own .hm-more')?.getAttribute('href')).toBe('/huangli/#price');
@@ -61,6 +61,7 @@ it('官网纸历和七书依据共用同一天、同一事项，切换后入口�
   verify('banjia', '上吉', Array(6).fill('宜'));
   fireEvent.click(paper.querySelectorAll('button')[1]);
   verify('kaiye', '平', ['忌', '宜', '未提', '宜', '宜', '未提']);
+  expect(seen(view.container.querySelector('.hm-case-copy'))).toContain('原书没有明说忌开业');
   expect(seen(view.container.querySelector('.hm-verdict'))).toContain('宜票虽多，仍有一票忌，所以综合为平');
   fireEvent.click(view.container.querySelector('.hm-case button')!);
   verify('banjia', '上吉', Array(6).fill('宜'));
@@ -95,7 +96,7 @@ it('逐票展开书名和依据，关闭、切换事项后不沿用上一条说�
     expect(evidence().textContent?.replace(/\u2060/g, '')).toContain(why);
     expect(view.container.querySelectorAll('.hm-tally [aria-expanded=true]')).toHaveLength(1);
     if (i === 1) expect(evidence().textContent).toContain('合计一票');
-    if (i === 0) expect(evidence().querySelector('a')?.getAttribute('href')).toContain('&l=434&h=入宅移居');
+    if (i === 0) expect(evidence().querySelector('a')?.getAttribute('href')).toContain('&l=434&h=入宅移居%20癸巳');
   }
   fireEvent.keyDown(votes()[5], { key: 'Escape' });
   expect(evidence().hidden).toBe(true);

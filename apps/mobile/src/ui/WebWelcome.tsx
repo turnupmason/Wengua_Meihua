@@ -826,7 +826,7 @@ const OPENING = [
 ];
 const EXAMPLES = {
   banjia: { name: '搬家入宅', tier: '上吉', books: MOVING, why: '六票宜，没有忌票。', detail: '搬家入宅，六组依据都说宜，没有忌票，综合为上吉。' },
-  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '开业三票宜、一票忌，两组未提。《玉匣记》没把这天列入开张吉日，问卦据此计忌。宜票虽多，仍有一票忌，所以综合为平。' },
+  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '开业三票宜、一票忌，两组未提。宜票虽多，仍有一票忌，所以综合为平。' },
 };
 type Example = keyof typeof EXAMPLES;
 const exampleUrl = (id: Example) => `/huangli/app/#/pick?e=${id}&m=2027-09&d=2027-09-11`;
@@ -867,27 +867,32 @@ const BOOK_SOURCES = [
   ['历学', '查《历学会通·中法选择部》逐日宜忌，八月癸巳日。'],
 ];
 const JADE_TABLE = '/huangli/app/#/dianji/book?b=B018&d=dianji%2FB018.md';
-const JADE_ROWS = { banjia: '&l=434&h=入宅移居', kaiye: '&l=385&h=开张店肆' };
+const JADE_ROWS = { banjia: '&l=434&h=入宅移居%20癸巳', kaiye: '&l=385&h=开张店肆' };
 
 function BookVotes({ value }: { value: Example }) {
-  const [active, setActive] = useState<number | null>(null);
+  const [active, setActive] = useState<number | null>(() => window.history.state?.hmJade === value ? 0 : null);
   const { books } = EXAMPLES[value];
+  function show(index: number | null) {
+    setActive(index);
+    // 核对原书后返回这个历史条目时，仍能看到刚才的说明。
+    window.history.replaceState({ ...window.history.state, hmJade: index === 0 ? value : null }, '');
+  }
   const selected = active === null ? null : books[active];
   return (
     <div onKeyDown={e => {
       if (e.key !== 'Escape' || active === null) return;
       e.currentTarget.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
-      setActive(null);
+      show(null);
     }}>
       <div className="hm-tally" role="group" aria-label="按书查看依据">
         {books.map(([book, , vote], index) => (
-          <button type="button" key={book} aria-label={BOOK_SOURCES[index][0] + '，' + book + '，' + vote}
+          <button type="button" key={book} aria-label={BOOK_SOURCES[index][0] + '，' + book + '，' + (vote === '忌' ? '问卦计忌，原书未明言忌开业' : vote)}
             aria-expanded={active === index} aria-controls="hm-evidence"
             onClick={e => {
               e.currentTarget.focus({ preventScroll: true });
-              setActive(active === index ? null : index);
+              show(active === index ? null : index);
             }}>
-            <span data-mark={vote}>{vote}</span>
+            <span data-mark={vote}>{vote === '忌' ? '计忌' : vote}</span>
             {BOOK_SOURCES[index][0]}
           </button>
         ))}
@@ -913,7 +918,7 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
         <div className="hm-case-copy">
           <p className="kicker">七书合看 · <time dateTime="2027-09-11">2027 年 9 月 11 日</time></p>
           <h2 className="sec" id="hm-case-h">同一天，为什么<br />搬家上吉，开业却平？</h2>
-          <p>两书同源，合算一票。点书名查出处。</p>
+          <p>{value === 'kaiye' ? '「计忌」是问卦的计票规则。《玉匣记》未列这天为开张吉日，原书没有明说忌开业。' : '两书同源，合算一票。点书名查出处。'}</p>
           <SampleSwitch value={value} choose={choose} />
           <div className="hm-finding">
             <BookVotes key={value} value={value} />
@@ -963,7 +968,7 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
   function choose(next: Example) {
     if (next === example) return;
     setExample(next);
-    window.history.replaceState({ ...window.history.state, hmExample: next }, '');
+    window.history.replaceState({ ...window.history.state, hmExample: next, hmJade: null }, '');
   }
   const item = EXAMPLES[example];
   return (
