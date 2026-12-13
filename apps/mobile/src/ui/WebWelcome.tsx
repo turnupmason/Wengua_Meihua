@@ -184,14 +184,14 @@ function TodayAlmanac({ about = false, web = false, onStart }: { about?: boolean
       </div>
       <div className="hl-more">
         <ul className="hl-points">
-          <li><b>105 件事</b><span>结婚、搬家、开业、动土、出行、入学……分 12 类，一件一件分开挑</span></li>
+          <li><b>108 件事</b><span>结婚、搬家、开业、动土、出行、入学……分 12 类，一件一件分开挑</span></li>
           <li><b>七部古书合看</b><span>七部择日古书逐日合看，定上吉到大凶五等；各书原话可以点开看</span></li>
           <li><b>看家里人</b><span>填了「我家」，当天冲到家里谁会点名；婚嫁看两位新人</span></li>
           <li><b>历法逐日比对</b><span>1901 至 2099 年每一天的农历、节气、干支，都与香港天文台比对过</span></li>
         </ul>
         <div className="hl-cta">
           <a className="btn gold" href="/huangli/app/">打开黄历</a>
-          <span>每日宜忌和本月首选日免费。梅花易数会员可直接用黄历会员功能。图为 2026 年 12 月 24 日的示例。</span>
+          <span>每日宜忌和选日预告免费。梅花易数会员可直接用黄历会员功能。图为 2026 年 12 月 24 日的示例。</span>
         </div>
       </div>
       <a className="hl-leaf hl-shot" href="/huangli">
@@ -251,15 +251,15 @@ const VS_ROWS: [string, string, string, string, string][] = [
 ];
 
 /** 网页上「黄历择日」一行讲问卦•黄历；App 里讲自带的黄历。 */
-const vsRows = (web: boolean) => (web ? VS_ROWS.map((r) => (r[0] === '黄历择日' ? ([...r.slice(0, 4), '问卦•黄历：七部择日古书逐日合看，105 件事整月标出吉日'] as typeof r) : r)) : VS_ROWS);
+const vsRows = (web: boolean) => (web ? VS_ROWS.map((r) => (r[0] === '黄历择日' ? ([...r.slice(0, 4), '问卦•黄历：七部择日古书逐日合看，108 件事整月标出吉日'] as typeof r) : r)) : VS_ROWS);
 
 /** 网页上的「黄历」问答：讲问卦•黄历（与 /huangli 页、使用条款一致）。 */
 const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   group: '黄历',
   items: [
-    { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 105 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
+    { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 108 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
     { q: '黄历的宜忌依据什么？', a: '七部择日古书逐日合看，定上吉、次吉、平、凶、大凶五等；各书当天的原话可以点开看。1901 至 2099 年每一天的农历、节气、干支，都与香港天文台的数据逐日比对过。' },
-    { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时和本月首选日免费。另有合适的周末时，也会给出最近的一天。日课单可先填资料，已定稿的单子仍能免费打印。会员可看逐日依据与办事时辰，也能筛日、比较和定稿。<a href="/huangli/#price">黄历会员</a>月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}</> },
+    { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时和选日预告免费。有吉日会标明本月首选，只有「平」时会列出可考虑的日期。另有合适的周末时，也会给出最近的一天。日课单可先填资料，已定稿的单子仍能免费打印。会员可看逐日依据与办事时辰，也能筛日、比较和定稿。<a href="/huangli/#price">黄历会员</a>月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
   ],
 };
@@ -708,7 +708,7 @@ function HuangliBlock() {
         <a className="btn hm-pick" href="/huangli/app/#/pick">按事选日子</a>
       </div>
       <HomeShortcuts />
-      <p className="hm-hl-desc">免费查本月首选日。另有合适的周末时，也会列出最近的一天。会员可比较每天的宜忌、查看古书依据和推荐时辰，还能排日课单。</p>
+      <p className="hm-hl-desc">免费查选日预告，有吉日会标出本月首选。另有合适的周末时，也会列出最近的一天。会员可比较每天的宜忌、查看古书依据和推荐时辰，还能排日课单。</p>
       <a className="hm-more" href="/huangli">了解黄历与价格<span className="hm-arrow" aria-hidden="true">›</span></a>
     </article>
   );
@@ -752,7 +752,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           </div>
         </div>
         <div className="strip">
-          <div><b>105</b><span>件事可挑日子，七部择日古书逐日合看</span></div>
+          <div><b>108</b><span>件事可挑日子，七部择日古书逐日合看</span></div>
           <div><b>52</b><span>部典籍，收录在问卦•黄历</span></div>
           <div><b>20+</b><span>部易学古籍，校理为梅花易数断语的依据</span></div>
           <div><b>0</b><span>广告与追踪，不出售任何数据</span></div>
@@ -802,7 +802,7 @@ function HomeShortcuts() {
       <a href="/huangli/app/#/pick?e=jiaqu">结婚</a>
       <a href="/huangli/app/#/pick?e=banjia">搬家</a>
       <a href="/huangli/app/#/pick?e=kaiye">开业</a>
-      <a href="/huangli/app/#/pick">全部 105 项<span aria-hidden="true"> ›</span></a>
+      <a href="/huangli/app/#/pick">全部 108 项<span aria-hidden="true"> ›</span></a>
     </nav>
   );
 }
@@ -826,7 +826,7 @@ const OPENING = [
 ];
 const EXAMPLES = {
   banjia: { name: '搬家入宅', tier: '上吉', books: MOVING, why: '六票宜，没有忌票。', detail: '搬家入宅，六组依据都说宜，没有忌票，综合为上吉。' },
-  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '开业三票宜、一票忌，两组未提。宜票虽多，仍有一票忌，所以综合为平。' },
+  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '开业三票宜、一票忌，两组未提。《玉匣记》没把这天列入开张吉日，问卦据此计忌。宜票虽多，仍有一票忌，所以综合为平。' },
 };
 type Example = keyof typeof EXAMPLES;
 const exampleUrl = (id: Example) => `/huangli/app/#/pick?e=${id}&m=2027-09&d=2027-09-11`;
@@ -940,7 +940,7 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
         </figure>
         <div className="hm-own">
           <a className="btn" href={`/huangli/app/#/pick?e=${value}`}>{value === 'banjia' ? '给我家选搬家日' : '为店铺选开业日'}<span className="hm-arrow" aria-hidden="true">→</span></a>
-          <p className="hm-scope">本月首选日免费，个人资料可选填。逐日古书详解需会员。</p>
+          <p className="hm-scope">选日预告免费，家人资料可选填。逐日古书详解需会员。</p>
           <a className="hm-more" href="/huangli/#price">查看黄历价格<span className="hm-arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -978,7 +978,7 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
               <a className="btn gold" href="/huangli/app/">查看今日黄历</a>
               <a className="btn hm-pick" href="/huangli/app/#/pick">按事选日子</a>
             </div>
-            <p className="hm-free">每日宜忌和本月首选日免费，无需登录</p>
+            <p className="hm-free">每日宜忌和选日预告免费，无需登录</p>
             <HomeShortcuts />
           </div>
           <div className="hm-almanac">
