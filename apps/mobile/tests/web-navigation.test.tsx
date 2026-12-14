@@ -142,3 +142,12 @@ it('账号区直达取消步骤和黄历数据说明', () => {
     expect(container.querySelector(`.hm-acct a[href="${href}"]`)).not.toBeNull();
   }
 });
+
+it('黄历介绍和问答区分天文台对照表与日干支算法', () => {
+  const view = render(<WebWelcome {...props} page="welcome" />);
+  fireEvent.click(view.getByRole('tab', { name: /^黄历/ }));
+  fireEvent.click(view.getByText('黄历的宜忌依据什么？'));
+  const answer = view.container.querySelector('.faq details[open] p')!;
+  expect(answer.textContent).toContain('日干支另用儒略日算法核对');
+  expect(view.container.textContent).not.toMatch(/农历、节气、干支，都与香港天文台/);
+});

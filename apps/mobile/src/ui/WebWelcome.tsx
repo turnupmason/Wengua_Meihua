@@ -167,6 +167,8 @@ function CountUp({ value }: { value: number }) {
 }
 
 
+const CALENDAR_CHECK = '1901 至 2099 年的农历和节气按香港天文台《公历与农历对照表》逐日核对，日干支另用儒略日算法核对';
+
 /** 首页与关于页的「黄历择日」：左边说清楚做什么，右边是今天这一页黄历。 */
 function TodayAlmanac({ about = false, web = false, onStart }: { about?: boolean; web?: boolean; onStart: () => void }) {
   const [open, setOpen] = useState(false);
@@ -184,7 +186,7 @@ function TodayAlmanac({ about = false, web = false, onStart }: { about?: boolean
           <li><b>112 件事</b><span>结婚、搬家、开业、动土、出行、入学……分 12 类，一件一件分开挑</span></li>
           <li><b>八部古书合看</b><span>七部书计票，再按《剋择讲义》复核。点开可看原文</span></li>
           <li><b>看家里人</b><span>填了「我家」，当天冲到家里谁会点名；婚嫁看两位新人</span></li>
-          <li><b>历法逐日比对</b><span>1901 至 2099 年每一天的农历、节气、干支，都与香港天文台比对过</span></li>
+          <li><b>历法逐日比对</b><span>{CALENDAR_CHECK}</span></li>
         </ul>
         <div className="hl-cta">
           <a className="btn gold" href="/huangli/app/">打开黄历</a>
@@ -255,7 +257,7 @@ const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   group: '黄历',
   items: [
     { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 112 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
-    { q: '黄历的宜忌依据什么？', a: '七部书分六组计票，再按第八部《剋择讲义》复核，分上吉、次吉、平、凶、大凶五等。点开可看各书原文。1901 至 2099 年每一天的农历、节气、干支，都与香港天文台的数据逐日比对过。' },
+    { q: '黄历的宜忌依据什么？', a: `七部书分六组计票，再按第八部《剋择讲义》复核，分上吉、次吉、平、凶、大凶五等。点开可看各书原文。${CALENDAR_CHECK}。` },
     { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时和选日预告免费。有吉日会标明本月首选，只有「平」时会列出可考虑的日期。另有合适的周末时，也会给出最近的一天。日课单可先填资料，已定稿的单子仍能免费打印。会员可看逐日依据与办事时辰，也能筛日、比较和定稿。<a href="/huangli/#price">黄历会员</a>月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
   ],
