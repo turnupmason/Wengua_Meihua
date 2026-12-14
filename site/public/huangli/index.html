@@ -171,6 +171,8 @@ p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-b
 .sample[data-choice="move"] tr > :nth-child(2),
 .sample[data-choice="travel"] tr > :nth-child(3),
 .sample[data-choice="open-shop"] tr > :nth-child(4) { background: var(--hong-bg); }
+.vote-source { display: inline-flex; align-items: center; min-height: 44px; color: var(--ji); text-decoration: underline; text-underline-offset: .24em; }
+.vote-source:hover { color: var(--hong); }
 .votes p { margin: 12px 0 16px; color: var(--mo-2); font: 14px/1.7 var(--sans); }
 @media (min-width: 720px) and (min-height: 441px) {
   .signature { margin: 52px 0 16px; font-size: var(--t2); }
@@ -582,7 +584,9 @@ section.sec.alt { background: var(--card); }
             </tbody>
             <tfoot><tr><th scope="row">综合</th><td>上吉</td><td>平</td><td>凶</td></tr></tfoot>
           </table>
-          <p id="vote-note">* 《玉匣记》的「开张店肆吉日」未列壬寅日，原文未明言忌开业。问卦按这份名单计一票忌。</p>
+          <p id="vote-note">* 《玉匣记》的「开张店肆吉日」未列壬寅日，原文未明言忌开业。问卦按这份名单计一票忌。<br>
+            <a class="vote-source" href="/huangli/app/#/dianji/book?b=B018&amp;d=dianji%2FB018.md&amp;l=385&amp;h=开张店肆">核对《玉匣记》开张吉日表 ›</a>
+          </p>
           <p>「—」表示这项不计票。《协纪》和《诹吉》同源，合算一票。两书都有说法时，以《协纪》为准。</p>
         </div>
       </details>
