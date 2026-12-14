@@ -107,6 +107,8 @@ p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-b
 
 /* 首屏 */
 /* 日签与正文用同一套纸、墨和字形。浅山线只留在下沿，日签使用实底。 */
+/* 展开计票表时，避免浏览器把下方场景卡当成滚动锚点，带走表头。 */
+.hero, #scenes { overflow-anchor: none; }
 .hero { position: relative; isolation: isolate; padding: 24px 0 36px; background: linear-gradient(140deg, var(--card), var(--xuan)); }
 .ridges { position: absolute; width: 100%; height: clamp(128px, 16vw, 250px); bottom: 0; z-index: -1; color: var(--jin); pointer-events: none; }
 .hero-in { display: grid; gap: 16px; align-items: start; }
