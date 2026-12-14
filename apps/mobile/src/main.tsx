@@ -11,6 +11,7 @@ import './typography.css';
 import './desktop.css';
 // Page changes (push, back, tabs) last of all.
 import './motion.css';
+import { initialWelcome } from './ui/WebWelcome';
 import { PAPER } from './ui/paper';
 import { loadCarveFont } from './scene/engrave';
 import { preloadShrine } from './scene/Sanqing';
@@ -28,8 +29,8 @@ else preloadShrine();
 watchKeyboard();
 // iPhone: tapping the status bar scrolls the page being read back to the top.
 installStatusTap();
-// 今日黄历: asked for while the title shows, so 首页 has it when it opens.
-void fetchLeaf(ymd(new Date())).catch(() => undefined);
+// 只有应用首页用到今日黄历，官网介绍页无需预取。
+if (!initialWelcome()) void fetchLeaf(ymd(new Date())).catch(() => undefined);
 // Build the sound engine in idle time while the title screen shows (see TempleAudio.prepare).
 setTimeout(() => templeAudio.prepare(), 1200);
 
