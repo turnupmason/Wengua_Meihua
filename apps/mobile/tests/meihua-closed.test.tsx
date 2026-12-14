@@ -66,12 +66,13 @@ describe('梅花易数即将上线', () => {
   it('/meihua: show launch status and reading links; signed out, 梅花登录 stays', () => {
     const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
     expect(screen.queryByRole('button', { name: CAST })).toBeNull();
-    expect(seen(container.querySelector('.sh-eyebrow')!)).toContain('梅花易数 · 即将上线');
+    expect(seen(container.querySelector('.sh-eyebrow')!)).toContain('梅花易数 · 起卦即将上线');
     expect(container.querySelector('.btn.is-soon')).toBeNull();
     expect(container.querySelector('.sh-ctas a.gold')?.getAttribute('href')).toBe('/meihua#reading');
     expect(container.querySelector('.sh-ctas a.line')?.getAttribute('href')).toBe('/meihua#online');
     expect(seen(container)).not.toContain('85%');
     expect(screen.getByRole('heading', { name: '梅花易数即将上线。' })).toBeTruthy();
+    expect(seen(container.querySelector('.sh-hero .sh-free')!)).toBe('示例可直接读，登录可查以前的问事录。');
     expect(screen.getAllByRole('button', { name: '梅花登录' }).length).toBeGreaterThan(0);
   });
 

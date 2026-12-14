@@ -1524,7 +1524,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <InkHills />
             <div className="wrap sh-hero-in">
               <div className="sh-hero-copy">
-                <p className="sh-eyebrow">问卦•梅花易数{!MEIHUA_OPEN && <span className="is-soon"> · 即将上线</span>}</p>
+                <p className="sh-eyebrow">问卦•梅花易数{!MEIHUA_OPEN && <span className="is-soon"> · 起卦即将上线</span>}</p>
                 <h1>
                   <span>一件事，一卦，</span>
                   <br />
@@ -1543,7 +1543,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                     看公开对照
                   </a>
                 </div>
-                <p className="sh-free">{MEIHUA_OPEN ? '每天一卦免费；可用 Apple、Google 或邮箱登录。' : '择日可先用问卦•黄历。'}</p>
+                <p className="sh-free">{MEIHUA_OPEN ? '每天一卦免费；可用 Apple、Google 或邮箱登录。' : signedIn ? '现在可看示例和以前的问事录。' : '示例可直接读，登录可查以前的问事录。'}</p>
               </div>
               <div className="sh-hero-shot">
                 <BaguaRing className="bagua-ring" />
@@ -1604,7 +1604,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           <section className="sh-sec alt" id="reading">
             <div className="wrap">
               <p className="kicker">你会读到什么</p>
-              <h2 className="sec">一次完整的问卦，长这样</h2>
+              <h2 className="sec">问卦示例</h2>
               <p className="sec-lead">假设你 {sample.castingLabel} 下午刚面完一家公司，在等通知。在问卦里选「这次面试能通过吗？」，按起卦时刻得 {sample.names[0]}，九五动，当时是{sample.monthBranch}月。</p>
               <div className="sh-demo">
                 <article className="sh-read">

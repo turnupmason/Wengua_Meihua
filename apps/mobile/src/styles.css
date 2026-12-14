@@ -762,7 +762,7 @@ a { color: var(--gold); }
 }
 .login-providers.v2 .provider-btn:first-child { border-color: rgba(226, 196, 140, 0.6); color: #f6e7c6; }
 .name-line { display: flex; align-items: center; border-bottom: 1px solid rgba(233, 222, 200, 0.28); }
-.name-line input { flex: 1; min-height: 44px; border: 0; background: none; text-align: left; font: 16px var(--serif-body); color: #f3e9d4; padding: 0 4px; }
+.name-line input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; text-align: left; font: 16px var(--serif-body); color: #f3e9d4; padding: 0 4px; }
 .name-line input::placeholder { color: rgba(233, 222, 200, 0.38); }
 .name-line input:focus { outline: none; }
 .name-line button { border: 0; background: none; font: 15px var(--serif); letter-spacing: 0.2em; color: #e2c487; padding: 8px 4px; }
@@ -1501,7 +1501,7 @@ input, textarea, select { font-size: max(16px, 1em); }
 .splash.is-login .name-line input::placeholder { color: rgba(233, 222, 200, 0.62); }
 .splash.is-login .login-or { color: rgba(233, 222, 200, 0.6); }
 .splash.is-login .login-note, .splash .login-note { color: rgba(233, 222, 200, 0.74); }
-.login-v2 .about-link { margin: -2px auto 0; font-size: 13px; letter-spacing: 0.12em; }
+.login-v2 .about-link { display: inline-flex; align-items: center; min-height: 44px; margin: -2px auto 0; font-size: 14px; letter-spacing: 0.12em; }
 
 /* 专业依据: the folded 体用 summary (its own heading moves into the summary line). */
 .read-judge-fold { margin: 12px 0; border: 1px solid rgba(173, 147, 107, 0.18); border-radius: 14px; padding: 0 14px; background: rgba(255, 240, 210, 0.02); }

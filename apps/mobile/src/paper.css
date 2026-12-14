@@ -351,6 +351,8 @@ body.paper.night .home-hero::after { color: rgba(198, 177, 139, 0.08); }
 /* ---------- The opening screen, in a Chinese manner (2026-11-15) ----------
    A thin double frame in 香槟金 with squared corner brackets, as a mounted page is framed; the
    buttons squared off like seal frames; at sign-in the ring stays, smaller, so the page is not empty. */
+/* 登录表单会随键盘、屏高滚动，画框只用于不滚动的开屏。 */
+body.paper .splash.is-login::before, body.paper .splash.is-login::after { display: none; }
 body.paper .splash::before {
   content: ''; position: absolute; inset: calc(var(--safe-t) + 10px) 10px calc(var(--safe-b) + 10px); pointer-events: none;
   border: 1px solid rgba(198, 177, 139, 0.32); outline: 1px solid rgba(198, 177, 139, 0.16); outline-offset: -6px;
