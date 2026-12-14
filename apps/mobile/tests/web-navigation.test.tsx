@@ -19,6 +19,15 @@ it('官网三页可跳过导航，跨页后焦点落在新正文，首次打开�
   }
 });
 
+it('古籍卦例对照表可从键盘进入横向滚动区', () => {
+  const view = render(<WebWelcome {...props} page="welcome" />);
+  const region = view.getByRole('region', { name: '古籍卦例对照表' });
+  expect(region.tabIndex).toBe(0);
+  region.focus();
+  expect(document.activeElement).toBe(region);
+  expect(region.querySelector('table')).toBeTruthy();
+});
+
 it('App 内的介绍层不会出现网页跳转链接或重复的正文地标', () => {
   const view = render(<WebWelcome {...props} page="welcome" onClose={() => {}} />);
   expect(view.container.querySelector('[href="#site-content"],main')).toBeNull();
@@ -51,7 +60,11 @@ it('官网纸历和七书依据共用同一天、同一事项，切换后入口�
     expect(seen(sheet.querySelector('[data-tier]'))).toBe(tier);
     expect([...sheet.querySelectorAll('[data-vote]')].map(seen)).toEqual(votes);
     expect([...view.container.querySelectorAll('.hm-tally [data-mark]')].map(seen)).toEqual(votes);
-    expect(paper.querySelector('.hm-answer')?.getAttribute('aria-label')).toContain(tier);
+    const answer = paper.querySelector('.hm-answer')!;
+    const label = event === 'banjia' ? '搬家入宅' : '开业开张';
+    expect(view.getByRole('link', { name: (name) =>
+      name.replace(/[\s\u2060]/g, '') === seen(answer.firstElementChild) + '查这天，2027年9月11日的' + label + '结果',
+    })).toBe(answer);
     expect(view.container.querySelector('.hm-own .btn')?.getAttribute('href')).toBe('/huangli/app/#/pick?e=' + event);
     expect(view.container.querySelector('.hm-own .hm-more')?.getAttribute('href')).toBe('/huangli/#price');
     expect(seen(sheet)).toContain('合计一票');

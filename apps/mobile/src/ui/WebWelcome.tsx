@@ -1005,9 +1005,9 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
                 <div><b>星期六</b><span>农历八月十一</span><span>癸巳日 · 成日</span></div>
               </div>
               <SampleSwitch value={example} choose={choose} />
-              <a className="hm-answer" href={exampleUrl(example)} aria-label={`查看 2027 年 9 月 11 日的${item.name}结果，${item.tier}，${item.why}`}>
+              <a className="hm-answer" href={exampleUrl(example)}>
                 <span><b key={example} data-tier={item.tier}>{item.tier}</b>{item.why}</span>
-                <span aria-hidden="true">查这天 ›</span>
+                <span>查这天<small className="sr-only">，2027 年 9 月 11 日的{item.name}结果</small> <bdi aria-hidden="true">›</bdi></span>
               </a>
               <div className="hm-basis"><span>北京时间 · 未填个人资料</span><a href="#books" onClick={onBooks}>看七书依据 ↓</a></div>
             </div>
@@ -1472,7 +1472,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 </div>
                 <div className="match"><b>● 推演与原断一致</b>　体受克而终得生：有伤，不重。</div>
               </div>
-              <div className="ltable-wrap">
+              <div className="ltable-wrap" role="region" aria-label="古籍卦例对照表" tabIndex={0}>
                 <table className="ltable">
                   <thead>
                     <tr><th>卦例</th><th>邵康节原断</th><th>本馆推演</th><th>书中所记结果</th><th>对照</th></tr>

@@ -611,7 +611,16 @@ body.paper.desktop .splash.is-login .login-providers.v2 .provider-btn:first-chil
 body.paper.desktop .splash.is-login .email-row input { background: #fff; border: 1px solid rgba(23, 37, 42, 0.18); color: #17252a; }
 body.paper.desktop .splash.is-login .email-row .ghost-btn { border-color: #17252a; color: #17252a; }
 body.paper.desktop .splash.is-login .login-note { color: #4e5a5d; text-shadow: none; text-align: left; }
-body.paper.desktop .splash.is-login .about-link { color: #ac5145; text-shadow: none; }
+body.paper.desktop .splash.is-login .name-line { border-bottom-color: #687472; }
+body.paper.desktop .splash.is-login .name-line:focus-within { outline: 2px solid #934238; outline-offset: 2px; }
+body.paper.desktop .splash.is-login .name-line input { color: #17252a; }
+body.paper.desktop .splash.is-login .name-line input::placeholder,
+body.paper.desktop .splash.is-login .name-line button:disabled,
+body.paper.desktop .splash.is-login .login-or { color: #4e5a5d; opacity: 1; }
+body.paper.desktop .splash.is-login .login-or::before,
+body.paper.desktop .splash.is-login .login-or::after { background: rgba(23, 37, 42, 0.18); }
+body.paper.desktop .splash.is-login .name-line button,
+body.paper.desktop .splash.is-login .about-link { color: #934238; text-shadow: none; }
 body.paper.desktop .splash.is-login .login-notice { color: #b8322a; text-shadow: none; }
 body.paper.desktop .splash.is-login::before, body.paper.desktop .splash.is-login::after { display: none; }
 body.paper.desktop .splash.is-login .email-row { display: grid; gap: 10px; width: 100%; margin-top: 12px; }

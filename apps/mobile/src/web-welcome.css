@@ -159,12 +159,14 @@
 .ww .pipe h3 { margin: 8px 0 8px; font: 400 20px var(--song); letter-spacing: .06em; }
 .ww .pipe p { margin: 0; font-size: 16px; line-height: 1.85; color: var(--mo-2); }
 .ww .ledger { background: var(--xuan-2); padding: 110px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.ww .ltable-wrap { margin-top: 44px; overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; }
-.ww .ltable { width: 100%; min-width: 760px; border-collapse: collapse; background: var(--card); }
+.ww .ltable-wrap { margin-top: 44px; scroll-margin-top: 240px; overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; }
+.ww .ltable-wrap:focus-visible { outline: 2px solid var(--mo); outline-offset: 3px; }
+.ww .ltable { width: 100%; min-width: 960px; table-layout: fixed; border-collapse: collapse; background: var(--card); }
+.ww .ltable th:first-child, .ww .ltable th:last-child { width: 160px; }
+.ww .ltable th:nth-child(3) { width: 240px; }
 .ww .ltable th { text-align: left; font: 500 13px var(--sans); letter-spacing: .14em; color: var(--mo-3); padding: 16px 20px; border-bottom: 1px solid var(--rule); background: var(--xuan); }
 .ww .ltable td { padding: 18px 20px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 16px; line-height: 1.8; color: var(--mo-2); }
 .ww .ltable tr:last-child td { border-bottom: 0; }
-.ww .ltable td:first-child { width: 170px; }
 .ww .ltable td:first-child b { display: block; font: 400 18px var(--song); color: var(--mo); letter-spacing: .06em; }
 .ww .ltable small { display: block; color: var(--mo-3); font-weight: 400; }
 .ww .ltable .q { font-family: var(--song-body); color: var(--mo); }
