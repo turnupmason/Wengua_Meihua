@@ -66,3 +66,32 @@ it('跨页返回时在新正文挂载后恢复原阅读位置', () => {
   view.rerender(<WebWelcome {...props} page="home" />);
   expect(box.scrollTop).toBe(1880);
 });
+
+it('从官网示例查看黄历后，重建首页仍回到原链接，另开标签不改记录', () => {
+  history.replaceState({ ww: 'home', hmExample: 'kaiye' }, '', '/#books');
+  const view = render(<WebWelcome {...props} page="home" />);
+  const box = view.container.querySelector<HTMLElement>('.ww')!;
+  const selector = '.hm-sheet a.hm-more';
+  const link = box.querySelector<HTMLAnchorElement>(selector)!;
+  // 只取消 jsdom 在事件冒泡结束后的跨文档导航。
+  const stay = (e: Event) => e.preventDefault();
+  document.addEventListener('click', stay);
+  try {
+    box.scrollTop = 1680;
+    fireEvent.click(link, { ctrlKey: true });
+    expect(history.state.wwReturn).toBeUndefined();
+    fireEvent.click(link.querySelector('span')!);
+    expect(history.state).toMatchObject({ hmExample: 'kaiye', wwReturn: { top: 1680, href: link.getAttribute('href') } });
+  } finally {
+    document.removeEventListener('click', stay);
+  }
+  view.unmount();
+  const frames: FrameRequestCallback[] = [];
+  vi.spyOn(window, 'requestAnimationFrame').mockImplementation(cb => frames.push(cb));
+  const next = render(<WebWelcome {...props} page="home" />);
+  const restored = next.container.querySelector<HTMLAnchorElement>(selector)!;
+  vi.spyOn(restored, 'getClientRects').mockReturnValue([new DOMRect()] as unknown as DOMRectList);
+  frames.forEach(cb => cb(0));
+  expect(next.container.querySelector('.ww')!.scrollTop).toBe(1680);
+  expect(document.activeElement).toBe(restored);
+});

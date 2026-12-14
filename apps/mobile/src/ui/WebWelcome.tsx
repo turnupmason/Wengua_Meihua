@@ -875,11 +875,15 @@ function returnPoint(box: HTMLElement, link: HTMLAnchorElement) {
   return { top: box.scrollTop, index: [...box.querySelectorAll('a')].indexOf(link), href: link.getAttribute('href') };
 }
 
-function rememberSource(e: React.MouseEvent<HTMLAnchorElement>) {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  const link = e.currentTarget;
-  const box = link.closest<HTMLElement>('.ww:not(.is-app)');
-  if (box) window.history.replaceState({ ...window.history.state, wwReturn: returnPoint(box, link) }, '');
+function isAlmanacLink(path?: string) {
+  return path === '/huangli' || path?.startsWith('/huangli/');
+}
+
+function rememberSource(e: React.MouseEvent<HTMLDivElement>) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href]') : null;
+  if (!link || link.target || link.hasAttribute('download') || link.origin !== location.origin || !isAlmanacLink(link.pathname)) return;
+  window.history.replaceState({ ...window.history.state, wwReturn: returnPoint(e.currentTarget, link) }, '');
 }
 
 function BookVotes({ value }: { value: Example }) {
@@ -915,7 +919,7 @@ function BookVotes({ value }: { value: Example }) {
           <b>{selected[0]}</b> {selected[1]}。{BOOK_SOURCES[active][1]}
           {active === 0 && <>
             {value === 'kaiye' && '虽是成日，计票以开张吉日表为准。原书说「宜成、满、开日」，没有明说忌开业。'}
-            <div><a className="hm-more" onClick={rememberSource} href={JADE_TABLE + JADE_ROWS[value]}>免费核对{value === 'banjia' ? '入宅' : '开张'}吉日表<span aria-hidden="true"> →</span></a></div>
+            <div><a className="hm-more" href={JADE_TABLE + JADE_ROWS[value]}>免费核对{value === 'banjia' ? '入宅' : '开张'}吉日表<span aria-hidden="true"> →</span></a></div>
           </>}
         </>}
       </div>
@@ -1125,10 +1129,10 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         focusSection(main);
       }
     };
-    // 从外部典籍返回时页面可能重建，也可能由 WebKit 从页面缓存恢复。
+    // 从黄历介绍、选日或典籍返回时页面可能重建，也可能由 WebKit 从页面缓存恢复。
     const fromSource = () => {
       const state = window.history.state;
-      if (!state?.hmJade || !state.wwReturn?.href?.startsWith(JADE_TABLE)) return;
+      if (!isAlmanacLink(state?.wwReturn?.href)) return;
       requestAnimationFrame(() => {
         if (box.isConnected && window.history.state?.wwReturn?.href === state.wwReturn.href) restore();
       });
@@ -1756,7 +1760,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   );
 
   return (
-    <div className={`ww ${dark ? 'dark' : ''} ${onClose ? 'is-app' : ''}`} ref={root}>
+    <div className={`ww ${dark ? 'dark' : ''} ${onClose ? 'is-app' : ''}`} ref={root} onClick={onClose ? undefined : rememberSource}>
       {!onClose && <a className="sn-skip" href="#site-content" onClick={go(page, 'site-content')}>跳到主要内容</a>}
       {!onClose && <AppBar />}
       {nav}
