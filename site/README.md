@@ -30,6 +30,10 @@ are plain pages kept here.
   binding in `wrangler.jsonc`). The web app's own pages are `/`, `/about`, `/meihua` and `/app`; files with an extension
   and `/api/*` still go to the web app. Add a new web-app page to `APP_PAGES` in `worker.js`, or it will 404.
   Check: `node site/worker-check.mjs`.
+- **Trailing slash** (2026-12-14): the web app's `index.html` uses relative paths (`./assets/…`, shared with the iOS
+  bundle), so `/meihua/` or `/app/x` used to fetch `/meihua/assets/…` and get HTML back — a blank page. `worker.js`
+  now sends `/meihua/` and `/about/` to the slash-less address (301) and serves `assets/…` and `icon.svg` asked for
+  under `/about/`, `/meihua/` or `/app/…` from the root.
 - **/huangli** is a copy of `turnupmason/Wengua_Huangli` `site/huangli/`. On 2026-12-09 it was recoloured here to the
   黄历 app's redesign (ink buttons; green only for 宜/吉, red only for 忌/凶), its screenshots retaken from that redesign,
   and given its own share card `huangli/img/og.png`. The same files are on Wengua_Huangli branch

@@ -17,6 +17,18 @@ export default {
       url.pathname = url.pathname.replace(/^\/huangli(\/app)?/, '');
       return env.HUANGLI.fetch(new Request(url, request));
     }
+    // 网页版 index.html 用相对路径（./assets/…、./icon.svg，iOS App 内用同一份）：从 /meihua/、/about/、/app/x 打开时，
+    // 浏览器会到 /meihua/assets/… 取脚本，原来回的是网页 HTML，整页空白（2026-12-14 自查）。
+    // /meihua/、/about/ 跳到不带斜杠的正式地址；/app/ 下面的路由照旧，相对路径取的文件改从根目录给。
+    if (url.pathname === '/meihua/' || url.pathname === '/about/') {
+      url.pathname = url.pathname.slice(0, -1);
+      return Response.redirect(url.toString(), 301);
+    }
+    const rel = /^\/(?:about|meihua|app)\/(?:.*\/)?(assets\/[^/]+|icon\.svg)$/.exec(url.pathname);
+    if (rel) {
+      url.pathname = `/${rel[1]}`;
+      return env.APP.fetch(new Request(url, request));
+    }
     // 不认识的网页地址（2026-12-09）：回 public/404.html，状态 404，不再落到网页版登录页。
     // 网页版的页面只有 / 、/about、/meihua、/app；带扩展名的文件与 /api/* 照旧交给网页版。
     if (isUnknownPage(request, url.pathname)) {
