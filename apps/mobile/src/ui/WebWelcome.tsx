@@ -764,7 +764,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/#books">看一例搬家择日</a>，对照七部书的说法和当天的提醒。</p>
           <div className="sh-pillars">
             <article><small>01</small><h3>古籍原文</h3><p>引用的原文不改字，订正的地方注明出处。</p></article>
-            <article><small>02</small><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日综合八部古书，再看事主生年与住宅朝向。</p></article>
+            <article><small>02</small><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日综合八部古书，再按事项和已填资料考虑事主生年、住宅朝向。</p></article>
             <article><small>03</small><h3>人工审读</h3><p>梅花易数的断语经人工逐篇审读；择日规则每一条都有古籍依据。</p></article>
             <article><small>04</small><h3>对错公开</h3><p>卦例对照连断错的一并列出；古书说法不同的，各书原话都看得到。</p></article>
           </div>
@@ -947,7 +947,7 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
     <section className="sh-sec hm-case" id="books" aria-labelledby="hm-case-h">
       <div className="wrap hm-case-in">
         <div className="hm-case-copy">
-          <p className="kicker">七书合看 · <time dateTime="2027-09-11">2027 年 9 月 11 日</time></p>
+          <p className="kicker">七书计票 · <time dateTime="2027-09-11">2027 年 9 月 11 日</time></p>
           <h2 className="sec" id="hm-case-h">同一天，为什么<br />搬家上吉，开业却平？</h2>
           <p>《协纪》《诹吉》同源，合算一票。七书计票后，再按《剋择讲义》复核。点书名查出处。</p>
           <SampleSwitch value={value} choose={choose} />
@@ -1036,7 +1036,7 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
                 <span><b key={example} data-tier={item.tier}>{item.tier}</b>{item.why}</span>
                 <span>查这天<small className="sr-only">，2027 年 9 月 11 日的{item.name}结果</small> <bdi aria-hidden="true">›</bdi></span>
               </a>
-              <div className="hm-basis"><span>北京时间 · 未填个人资料</span><a href="#books" onClick={onBooks}>看七书依据 ↓</a></div>
+              <div className="hm-basis"><span>北京时间 · 未填个人资料</span><a href="#books" onClick={onBooks}>看择日依据 ↓</a></div>
             </div>
           </div>
         </div>
