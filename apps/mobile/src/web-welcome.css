@@ -266,7 +266,7 @@
 .ww .ocase .why-wrong { margin: 16px 0 0; padding: 12px 16px; border-radius: 10px; background: rgba(184, 50, 42, .07); font-size: 16px; line-height: 1.85; color: var(--mo-2); }
 .ww .ocase .why-wrong b { color: #b8322a; font-weight: 600; }
 .ww .ocase .why-right { margin: 16px 0 0; padding: 12px 16px; border-radius: 10px; background: rgba(47, 122, 74, .08); font-size: 16px; line-height: 1.85; color: var(--mo-2); }
-.ww .ocase .why-right b { color: #2f7a4a; font-weight: 600; }
+.ww .ocase .why-right b, .ww .pcase .why-right b { color: var(--ji); font-weight: 600; }
 
 /* 自研模型（关于我们） */
 .ww .model-sec { padding: 110px 0 0; }
@@ -320,6 +320,7 @@
 .ww .pcase h4 { margin: 12px 0 4px; font: 400 15px var(--song); letter-spacing: .06em; color: var(--mo-3); }
 .ww .pcase h4 em { font-style: normal; color: var(--mo); font-weight: 600; }
 .ww .pcase p { margin: 0; font-size: 16px; line-height: 1.85; color: var(--mo-2); }
+.ww .pcase .why-right { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: rgba(47, 122, 74, .07); }
 .ww .pcase .why-wrong { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: rgba(184, 50, 42, .07); }
 .ww .pcase .why-wrong b { color: #b8322a; font-weight: 600; }
 
@@ -570,7 +571,7 @@
 .ww.dark .filters button { color: var(--mo-2); border-color: var(--rule); }
 .ww.dark .ocase .why-wrong, .ww.dark .pcase .why-wrong { background: rgba(226, 112, 95, .1); }
 .ww.dark .ocase .why-wrong b, .ww.dark .pcase .why-wrong b { color: #f19380; }
-.ww.dark .ocase .why-right { background: rgba(95, 191, 131, .1); }
+.ww.dark .ocase .why-right, .ww.dark .pcase .why-right { background: rgba(95, 191, 131, .1); }
 @media (max-width: 600px) {
   .ww .why-stats { gap: 10px; }
   .ww .why-stats div { padding: 16px; }

@@ -513,6 +513,7 @@ function ProofCases({ onMore }: { onMore: (e: React.MouseEvent) => void }) {
             <p>{clip(c.ourShort, 70)}</p>
             <h4>后来：{OUTCOME[c.outcomeType]}</h4>
             <p>{clip(c.outcome, 70)}</p>
+            {c.rightReason && <p className="why-right"><b>为什么算对：</b>{c.rightReason}</p>}
             {c.wrongReason && <p className="why-wrong"><b>为什么错：</b>{clip(c.wrongReason, 80)}</p>}
           </article>
         ))}
@@ -777,7 +778,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         </div>
         <div className="wrap hm-next">
           <MeihuaStrip onStart={onStart} onMeihua={onMeihua} />
-          <p className="hm-later">一个问卦账号，两款通用。大六壬、奇门、紫微等门类陆续推出。</p>
+          <p className="hm-later">一个问卦账号，两款通用。<span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
         </div>
       </section>
 
@@ -1053,7 +1054,7 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
           </div>
           <div>
             <MeihuaStrip onStart={onStart} onMeihua={onMeihua} />
-            <p className="hm-later">大六壬、奇门、紫微等门类陆续推出。</p>
+            <p className="hm-later"><span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
           </div>
         </div>
       </section>
