@@ -219,7 +219,6 @@ section.sec.alt { background: var(--card); }
 .more a { display: block; text-wrap: balance; flex: 1; border-radius: 12px; min-height: 44px; padding: 8px 10px; color: inherit; } /* 整格可点（第五轮 N-08、N-27） */
 .more a:hover, .more a:focus-visible { background: var(--hong-bg); }
 .more-h small a.ml { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; } /* 点按区 44px */
-.more a.more-2 { flex: none; padding-top: 0; color: var(--mo); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 4px; }
 .note a.ul, .faq a.ul { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .fr { font-style: normal; color: var(--mo); font-weight: 600; }
 
@@ -290,7 +289,7 @@ section.sec.alt { background: var(--card); }
 .pro li { padding: 8px 0 8px 16px; position: relative; border-top: 1px solid var(--rule); color: var(--mo-2); }
 .pro li::before { content: ''; position: absolute; left: 0; top: 20px; width: 6px; height: 6px; border-radius: 50%; background: var(--hong); }
 .pro li b { color: var(--mo); font-weight: 400; }
-.pro .shot { width: 100%; aspect-ratio: 794 / 520; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--rule-2); }
+.pro .shot { width: min(100%, 440px); height: auto; justify-self: center; border-radius: 12px; border: 1px solid var(--rule-2); } /* 红单整张露出：竖排每一行都从上写到下，裁掉下半截每行都断（2026-12-14） */
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
 .go .tag { margin: 0; }
 
@@ -376,7 +375,6 @@ section.sec.alt { background: var(--card); }
   .trust { grid-template-columns: repeat(3, 1fr); }
   .tools-in { grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
   .tools-in .shot { aspect-ratio: auto; }
-  .pro .shot { aspect-ratio: 794 / 760; } /* 红单下半张是空白，不全露 */
   .tools { grid-template-columns: repeat(2, 1fr); }
   .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .plans-sum { display: none; }
@@ -565,20 +563,20 @@ section.sec.alt { background: var(--card); }
         </div>
         <div class="verdict" id="travel" hidden>
           <p><b>平</b>出行远行</p>
-          <p>两票宜，一票忌。宜票虽多，《协纪辨方书》仍说忌，所以判平。</p>
+          <p>两票宜、一票忌（《协纪辨方书》）。只要有一部书说忌，就到不了吉，所以是平。</p>
           <a href="/huangli/app/#/pick?e=chuxing&amp;m=2027-01&amp;d=2027-01-23">查看 1 月 23 日的出行日历 ›</a>
         </div>
         <div class="verdict" id="open-shop" hidden>
           <p><b>凶</b>开业开张</p>
-          <p>《玉匣记》未列壬寅为开业吉日，问卦计一票忌。一宜一忌，谨慎取忌。</p>
+          <p>一票宜、一票忌。宜忌一样多时从忌，所以是凶。说忌的是《玉匣记》：它的开张吉日名单里没有这一天（壬寅日）。</p>
           <a href="/huangli/app/#/pick?e=kaiye&amp;m=2027-01&amp;d=2027-01-23">查看 1 月 23 日的开业日历 ›</a>
         </div>
       </div>
       <p class="sample-zone">打开日历后，时辰按办事地时间显示。</p>
       <details class="votes">
-        <summary>1 月 23 日，七书怎样计票？</summary>
+        <summary>1 月 23 日，每部书怎么说？</summary>
         <div>
-          <table aria-label="2027 年 1 月 23 日，搬家、出行和开业的七书计票对照">
+          <table aria-label="2027 年 1 月 23 日，搬家、出行和开业各书怎么说">
             <thead><tr><th scope="col">古书</th><th scope="col">搬家</th><th scope="col">出行</th><th scope="col">开业</th></tr></thead>
             <tbody>
               <tr><th scope="row">玉匣记</th><td class="favor">宜</td><td class="favor">宜</td><td class="avoid" aria-describedby="vote-note">忌*</td></tr>
@@ -590,10 +588,10 @@ section.sec.alt { background: var(--card); }
             </tbody>
             <tfoot><tr><th scope="row">综合</th><td>上吉</td><td>平</td><td>凶</td></tr></tfoot>
           </table>
-          <p id="vote-note">* 《玉匣记》的「开张店肆吉日」未列壬寅日，原文未明言忌开业。问卦按这份名单计一票忌。<br>
+          <p id="vote-note">* 《玉匣记》的「开张店肆吉日」名单里没有壬寅日，原文并没有直说这天忌开业；问卦按这份名单算它一票忌。<br>
             <a class="vote-source" href="/huangli/app/#/dianji/book?b=B018&amp;d=dianji%2FB018.md&amp;l=385&amp;h=开张店肆">核对《玉匣记》开张吉日表 ›</a>
           </p>
-          <p>「—」表示这项不计票。七书计票后，再按《剋择讲义》复核，不另加一票。《协纪》和《诹吉》同源，合算一票。两书都有说法时，以《协纪》为准。</p>
+          <p>表里七部书投六票：《协纪》和《诹吉》同源，合算一票，两书说法不同时以《协纪》为准。「—」表示这部书当天对这件事没说宜也没说忌，不计票。计票之后，第八部《剋择讲义》再复核忌日，不另加一票。</p>
         </div>
       </details>
     </figure>
@@ -656,16 +654,20 @@ section.sec.alt { background: var(--card); }
       </article>
     </div>
     <p class="swipe">← 左右滑动，看今日吉凶、结婚、搬家 →</p>
-    <h3 class="more-h">还有这些<small>选日子里共 112 件事，分 12 类（怎么数见页底<a class="ml" href="#method">方法与依据 ›</a>）</small></h3>
+    <h3 class="more-h">其他常办的事<small>选日子里共 112 件事，分 12 类；怎么数，见页底<a class="ml" href="#method">方法与依据 ›</a></small></h3>
     <ul class="more">
-      <li><a href="/huangli/app/#/pick?e=zhuangxiu"><b>室内装修</b>室内装修只看日子</a><a class="more-2" href="/huangli/app/#/pick?e=shangliang">上梁 ›</a></li>
-      <li><a href="/huangli/app/#/pick?e=kaiye"><b>开业开张</b>店铺、公司开门营业</a><a class="more-2" href="/huangli/app/#/pick?e=qiyue">签约交易 ›</a></li>
-      <li><a href="/huangli/app/#/pick?e=manyue"><b>宝宝满月酒</b>请亲友吃酒</a><a class="more-2" href="/huangli/app/#/pick?e=titai">剃胎头 ›</a></li>
-      <li><a href="/huangli/app/#/pick?e=dongtu"><b>破土动工</b>建房、厂房开工</a><a class="more-2" href="/huangli/app/#/pick?e=banjia">搬家入宅 ›</a></li>
-      <li><a href="/huangli/app/#/pick?e=qiyue"><b>提车签单</b>付款、过户按签约交易看</a><a class="more-2" href="/huangli/app/#/pick?e=chuxing">开远路看出行远行 ›</a></li>
-      <li><a href="/huangli/app/#/pick?e=kaoshi"><b>考试、面试</b>面试参照应试赴考</a><a class="more-2" href="/huangli/app/#/pick?e=titou">理发剃头 ›</a></li>
-      <li><a href="/huangli/app/#/pick?e=anzang"><b>出殡安葬</b>选择下葬的日子</a><a class="more-2" href="/huangli/app/#/tuisuan/zuoqi">做七排期 ›</a></li>
-      <li><a href="/huangli/app/#/pick?e=qifu"><b>祈福还愿</b>去寺庙、宫观求福</a><a class="more-2" href="/huangli/app/#/pick?e=saomu">扫墓祭墓 ›</a></li>
+      <li><a href="/huangli/app/#/pick?e=zhuangxiu"><b>室内装修</b>刷墙、铺地板，不看房子朝向</a></li>
+      <li><a href="/huangli/app/#/pick?e=shangliang"><b>上梁</b>自建房封顶上大梁</a></li>
+      <li><a href="/huangli/app/#/pick?e=kaiye"><b>开业开张</b>店铺、公司开门营业</a></li>
+      <li><a href="/huangli/app/#/pick?e=qiyue"><b>签约交易</b>签合同、<span class="nw">提车、过户付款</span></a></li>
+      <li><a href="/huangli/app/#/pick?e=manyue"><b>宝宝满月酒</b>满月请亲友吃酒</a></li>
+      <li><a href="/huangli/app/#/pick?e=dongtu"><b>破土动工</b>建房、厂房开工</a></li>
+      <li><a href="/huangli/app/#/pick?e=chuxing"><b>出行远行</b>出远门、开车跑长途</a></li>
+      <li><a href="/huangli/app/#/pick?e=kaoshi"><b>考试、面试</b>都按「应试赴考」看</a></li>
+      <li><a href="/huangli/app/#/pick?e=titou"><b>理发剃头</b>剪发、烫发、染发</a></li>
+      <li><a href="/huangli/app/#/pick?e=anzang"><b>出殡安葬</b>选下葬的日子</a></li>
+      <li><a href="/huangli/app/#/pick?e=qifu"><b>祈福还愿</b>去寺庙、宫观求福</a></li>
+      <li><a href="/huangli/app/#/pick?e=saomu"><b>扫墓祭墓</b>上坟祭拜、整修坟头</a></li>
     </ul>
   </div>
 </section>
@@ -675,7 +677,7 @@ section.sec.alt { background: var(--card); }
     <p class="kicker">为什么可信</p>
     <h2 class="sec">每个结论都有出处</h2>
     <ol class="trust">
-      <li><b>综合八部择日古书</b>七部书分六组计票，再按《剋择讲义》复核。结合事项和时辰等条件，定出上吉到大凶五等。</li>
+      <li><b>八部择日古书合看</b>七部书投票，第八部《剋择讲义》复核忌日；再看所办的事和家人资料，定出上吉到大凶五等。</li>
       <li><b>理由写明出处</b>哪部书说宜、哪部书说忌，用白话写明；各书当天的原话可以点开看。</li>
       <li><b>历法逐日比对过</b>农历、节气参照香港天文台公历与农历对照表，日干支另用儒略日算法核对。可查范围见页底。</li>
     </ol>
@@ -731,7 +733,7 @@ section.sec.alt { background: var(--card); }
     </dl>
     <p class="note">每天的宜忌和选日预告一直免费。会员可看更多日期、办事时辰和逐日依据。</p>
     <p class="note">月付和年付权益相同。符合条件的账号可先免费试用 7 天，每个账号限一次。试用资格与首次扣款日以付款确认页为准。试用期内取消不扣费。未取消的订阅按月或按年自动续费。已是会员？用原账号登录即可。</p>
-    <p class="note"><label for="currency">月费和年费参考币种（2026 年 12 月估算）</label>
+    <p class="note"><label for="currency">月费和年费参考币种<span class="nw">（2026 年 12 月估算）</span></label>
       <span class="currency-select"><select id="currency"><option value="">USD</option><option value="CN">CNY</option><option value="HK">HKD</option><option value="MO">MOP</option><option value="TW">TWD</option><option value="SG">SGD</option><option value="MY">MYR</option><option value="CA">CAD</option><option value="AU">AUD</option><option value="GB">GBP</option></select></span>
       <output for="currency" id="fx-readout" aria-live="polite"></output>
     </p>
@@ -747,7 +749,7 @@ section.sec.alt { background: var(--card); }
             <li>今天哪个时辰好<small>照古书排出当天的吉时、凶时和喜神财神方位</small></li>
             <li>有吉日时，看本月最好的一天；本月另有周末好日子的，也给最近的一个。只有「平」时，列出可考虑的日子供参考<small>为什么是这天、哪个时辰好、其余几天，要会员</small></li>
             <li>「典籍」里的书目与介绍，<b>《玉匣记》全书和其他各书第一篇免费</b></li>
-            <li>日课单：委托资料可以先填好，已定稿的单子照常能打印<small>筛日、比较、定日与定稿，要会员</small></li>
+            <li>日课单：委托资料可以先填好，已定稿的单子<span class="nw">照常能打印</span><small>筛日、比较、定日与定稿，要会员</small></li>
           </ul>
         </details>
         <a class="btn" href="/huangli/app/#/pick">免费选日子</a>
@@ -806,7 +808,7 @@ section.sec.alt { background: var(--card); }
       <details><summary>完全不懂黄历，能用吗？</summary><p>能。点「按事选日子」，选一件要办的事，就能免费看选日预告。以搬家为例，有上吉或次吉的日子时，会标出「本月首选」。只有「平」时，会标明「可考虑」。没有合适的日子也会说明。会员还能看逐日理由，术语附白话解释。</p></details>
       <details><summary>几部书说法不一样，听谁的？</summary><p>各书各自表态，合起来定等级：说宜的书越多、说忌的越少，等级越高（详见<a class="ul" href="#method">等级怎么定</a>）。填了「我家」，和你家生年相合的日子可能升一等。会员点开那一天，能看到每部书怎么说。</p></details>
       <details><summary>「典籍」里那么多书，都用在择日上吗？</summary><p>不全是。择日主要用八部古书。其他书有的补充时辰、方位，有的用于起名。收在「典籍」里的书都能读、能查。</p></details>
-      <details><summary>家里办白事，能用吗？</summary><p>能。入殓、出殡（移柩）、安葬可分别选日。除灵、成服戴孝、斩草破土、修坟改葬、拾骨（启攒）、立碑、安灵、做寿材、修生基、扫墓祭墓，也在「选日子」的「丧葬」「祭祀」两类里。</p><p>做七按过世的日子往后数，「专项推算」里的「做七排期」能排出头七到七七、百日、周年和三周年的日期。</p><p>择日师傅还可以为建房、安葬排日课。</p></details>
+      <details><summary>家里办白事，能用吗？</summary><p>能。入殓、出殡（移柩）、安葬可分别选日。除灵、成服戴孝、斩草破土、修坟改葬、拾骨（启攒）、立碑、安灵、做寿材、修生基、扫墓祭墓，也在「选日子」的「丧葬」「祭祀」两类里。</p><p>做七按过世的日子往后数，「推算」里的「做七排期」能排出头七到七七、百日、周年和三周年的日期。</p><p>择日师傅还可以为建房、安葬排日课。</p></details>
       <details><summary>家里有孕妇，能看胎神吗？</summary><p>能，免费。「今日」每天写明当天胎神在哪一处、哪个方位；在「我家」勾上家有孕妇，这一行会放到上面显眼处。家里有孕妇的，那一处少动土、少钉钉子、少搬动重物。这是旧时的讲究，没有医学依据；孕期身体上的事，请听医生的。</p></details>
       <details><summary>家里人的生日会上传吗？</summary><p>选日查询不会上传完整生日、出生时刻或称呼。「我家」和日课单的完整资料保存在当前设备。</p><p>服务器会按需要收到生年干支、房屋或墓地朝向、生肖、父母是否健在的选项，以及办事地的时区标识或与 UTC 的时差。勾选「家有孕妇」时，免费选日预告也会发送这个选项。<a class="ul" href="/privacy#almanac">查看隐私说明</a></p></details>
       <details><summary>分享给别人时，会带上家人的资料吗？</summary><p>图片和文字可能写有家人称呼、生肖或生年干支，发送前请先核对。「今日」的二维码和链接只带日期和时差。选日链接还会带上事项和选日结果，婚嫁等事项可能带双方生肖、父母是否健在的选项。</p></details>
@@ -817,7 +819,7 @@ section.sec.alt { background: var(--card); }
         <div class="method">
           <h4>等级怎么定</h4>
           <p>《玉匣记》《钦定协纪辨方书》《诹吉便览》《鳌头通书》《臞仙肘后神枢》《董公选择日要览》《历学会通》七部古书逐日合看（《协纪》《诹吉》一脉相承，算一票）。两书都有说法时，以《协纪》为准。</p>
-          <p>以七书合看为例，三票宜、一票忌，基础等级为「平」。一票宜、一票忌，或零票宜、零票忌，都先按「凶」处理。没有忌票时，一至两票宜通常为「次吉」，三票宜起通常为「上吉」。</p>
+          <p>先数票：说忌的不少于说宜的（包括哪部书都没表态），先定为「凶」；说宜的更多、但有忌票，先定为「平」；没有忌票，一两票宜通常是「次吉」，三票以上通常是「上吉」。</p>
           <p>第八部《剋择讲义》不单独计票，按具体事项复核忌日，可能调整等级。遇到大忌，避开当天。俗忌只有这本书提到时降一等，其他书也提到时避开当天。标为「可制」的只作提醒。</p>
           <p>其他规则也会影响等级。比如《协纪辨方书》的宜忌等第为「下下」，或没有宜票且至少三票忌，先按「大凶」处理。事项专条、家人资料和可用时辰也可能改变最终等级，请以所选事项当天的说明为准。</p>
           <h4>其余的书做什么</h4>
@@ -867,9 +869,9 @@ section.sec.alt { background: var(--card); }
 // 字表只收本页用到的字和词，由 apps/huangli/tests/site-fanti.test.ts 从 App 的 src/domain/fanti.ts 生成：
 // 改了本页文字后跑 MAKE_SITE_FANTI=1 npx vitest run tests/site-fanti.test.ts 重做；没重做的话这个测试会失败。
 // <fanti>
-var FJ = '问黄历办说为么内价开单场给择师帮数书选费时预无录会员据业间个资农腊没记鳌头览赞远两虽协纪张计谨后显样诹枢学综这对项讲义复准见里来几点过网络写冲岁询结总评与节气还发订双动带详属龙进门筛荐变级类页装铺营签约宝满请亲厂车户试参应殡愿庙宫观扫论处组条话当范围纸词买针梦输声笔画读恋爱国传统经诗体粤语证区别权账号确认阅续币种财虑余绍课较检马镑换仅实际额银织暂规则断职从馆并连档横竖红图设备机导专题吗标适术释听谁态补于殓灵斩坟启攒寿丧妇钉旧医称务识隐维码链载电脑将筹顶栏简湾钦脉础独调响终长辈现驹栈运风转虚构脚';
-var FF = '問黃曆辦說為麼內價開單場給擇師幫數書選費時預無錄會員據業間個資農臘沒記鰲頭覽贊遠兩雖協紀張計謹後顯樣諏樞學綜這對項講義復準見裡來幾點過網絡寫沖歲詢結總評與節氣還發訂雙動帶詳屬龍進門篩薦變級類頁裝鋪營簽約寶滿請親廠車戶試參應殯願廟宮觀掃論處組條話當範圍紙詞買針夢輸聲筆畫讀戀愛國傳統經詩體粵語證區別權帳號確認閱續幣種財慮餘紹課較檢馬鎊換僅實際額銀織暫規則斷職從館並連檔橫豎紅圖設備機導專題嗎標適術釋聽誰態補於殮靈斬墳啟攢壽喪婦釘舊醫稱務識隱維碼鏈載電腦將籌頂欄簡灣欽脈礎獨調響終長輩現駒棧運風轉虛構腳';
-var FW = '登录 登入 腊月 十二月 复核 複核 周四 週四 理发 理髮 周日 週日 周六 週六 周末 週末 委托 委託 打印 列印 设备 裝置 导出 匯出 导入 匯入 链接 連結 注明 註明 合伙 合夥 服务器 伺服器';
+var FJ = '问黄历办说为么内价开单场给择师帮数书选费时预无录会员据业间个资农腊没记鳌头览赞远两协纪张样从里这后显诹枢学综并对准当计讲义复见来几点过网络写冲岁询结总评与节气还发订双动带详属龙进门筛荐变级类页装墙铺顶营签约车户宝满请亲厂长试应烫殡愿庙宫观扫坟论处话参范围项纸词买针梦输声笔画读恋爱国传统经诗体粤语证区别权条账号确认阅续币种财虑余绍课较检马镑换仅实际额银组织暂规则断职馆连档谨横竖红图设备机导专题吗标适术释听谁态补于殓灵斩启攒寿丧妇钉旧医称务识隐维码链载电脑将筹栏简湾钦脉独调响终辈现驹栈运风转虚构脚';
+var FF = '問黃曆辦說為麼內價開單場給擇師幫數書選費時預無錄會員據業間個資農臘沒記鰲頭覽贊遠兩協紀張樣從裡這後顯諏樞學綜並對準當計講義復見來幾點過網絡寫沖歲詢結總評與節氣還發訂雙動帶詳屬龍進門篩薦變級類頁裝牆鋪頂營簽約車戶寶滿請親廠長試應燙殯願廟宮觀掃墳論處話參範圍項紙詞買針夢輸聲筆畫讀戀愛國傳統經詩體粵語證區別權條帳號確認閱續幣種財慮餘紹課較檢馬鎊換僅實際額銀組織暫規則斷職館連檔謹橫豎紅圖設備機導專題嗎標適術釋聽誰態補於殮靈斬啟攢壽喪婦釘舊醫稱務識隱維碼鏈載電腦將籌欄簡灣欽脈獨調響終輩現駒棧運風轉虛構腳';
+var FW = '登录 登入 腊月 十二月 复核 複核 周四 週四 理发 理髮 周日 週日 周六 週六 剪发 剪髮 周末 週末 委托 委託 打印 列印 设备 裝置 导出 匯出 导入 匯入 链接 連結 注明 註明 合伙 合夥 服务器 伺服器';
 function toFan(s) {
   var o = '', i, w, k, c, n;
   for (i = 0; i < s.length; ) {
@@ -909,6 +911,7 @@ var FWL = [];
     btn.setAttribute('lang', fan ? 'zh-CN' : 'zh-Hant');
     btn.hidden = false;
     cur = l;
+    if (window.keepTail) window.keepTail(); // 换字后重新连段尾（原文不带连字符）
     if (save) showEstimate();
     if (save) try { localStorage.setItem(KEY, l); } catch (e) { /* 私密窗口：只在本页生效 */ }
   }
@@ -1064,6 +1067,6 @@ window.addEventListener('hashchange', function () {
 // 手机上（窄于 720）先折起标了 data-mfold 的段落，点标题展开；没有脚本时照旧展开（第三轮 N-04）
 if (window.matchMedia && matchMedia('(max-width: 719px)').matches) document.querySelectorAll('details[data-mfold]').forEach(function (d) { d.open = false; });
 </script>
-<script>/* 段尾不剩一个字：每段最后两个字用 U+2060 连起来（Safari 没有可用的 pretty）；与 apps/mobile/src/keepTail.ts 同一段 */(function(){var T=/([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;document.querySelectorAll('p,li,dd,summary,figcaption,span,b').forEach(function(el){if((el.textContent||'').trim().length<3)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,l=null;while((n=w.nextNode()))if(/[^\s，。、；：！？）」』》”’.,;:!?)]/.test(n.data))l=n;if(l&&T.test(l.data))l.data=l.data.replace(T,'$1\u2060$2')})})();</script>
+<script>/* 段尾不剩一两个字：每段最后三个汉字用 U+2060 连起来（不足三个汉字时连最后两个；Safari 没有可用的 pretty）。2026-12-14 由两字改三字，并加 a、small */(window.keepTail=function(){var P='[\\s，。、；：！？）」』》”’.,;:!?)]*',H='[\\u3400-\\u9fff\\uf900-\\ufaff]',T3=new RegExp('([^\\s\\u2060])('+H+')('+H+P+')$'),T=new RegExp('([^\\s\\u2060])('+H+P+')$');document.querySelectorAll('p,li,dd,summary,figcaption,span,b,a,small').forEach(function(el){if((el.textContent||'').trim().length<6)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,l=null;while((n=w.nextNode()))if(/[^\s，。、；：！？）」』》”’.,;:!?)\u2060]/.test(n.data))l=n;if(!l||/\u2060/.test(l.data.slice(-6)))return;if(T3.test(l.data))l.data=l.data.replace(T3,'$1\u2060$2\u2060$3');else if(T.test(l.data))l.data=l.data.replace(T,'$1\u2060$2')})})();</script>
 </body>
 </html>
