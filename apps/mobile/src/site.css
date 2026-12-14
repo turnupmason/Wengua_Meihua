@@ -14,7 +14,7 @@
 .ww .sn-brand svg { width: 22px; height: 24px; color: var(--jin); }
 .ww .sn-brand span { display: flex; flex-direction: column; line-height: 1.1; }
 .ww .sn-brand b { font: 400 18px var(--song); letter-spacing: 0.18em; color: var(--ya); }
-.ww .sn-brand small { white-space: nowrap; margin-top: 3px; font: 600 11px var(--sans); letter-spacing: 0.14em; color: var(--jin); }
+.ww .sn-brand small { white-space: nowrap; margin-top: 3px; font: 600 12px var(--sans); letter-spacing: .12em; color: var(--jin); }
 .ww .sn-links { display: none; }
 .ww .sn-act { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .ww .sn-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ya-2); }
@@ -647,6 +647,11 @@
   .ww .hm-date { margin-block: 8px; }
   .ww .hm-answer { min-height: 58px; }
 }
+@media (max-width: 480px) and (min-height: 660px) and (max-height: 690px) {
+  .ww .hm-label { margin-bottom: 4px; }
+  .ww .hm-answer { min-height: 52px; }
+  .ww .hm-basis { padding-top: 0; }
+}
 @media (max-width: 480px) and (max-height: 659px) {
   .ww .hm-label { display: none; }
   .ww .hm-month { min-height: 38px; }
@@ -729,6 +734,10 @@
   .ww .sn-login span { display: none; }
   .ww .sn-act { gap: 2px; }
   .ww .sn-go, .ww .sn-login { padding-inline: 9px; }
+}
+@container site-nav (width >= 64em) {
+  .ww .sn-links a[href="/huangli"]:has(+ a[href^="/meihua#"]) { color: var(--jin); gap: 20px; }
+  .ww .sn-links a[href="/huangli"]:has(+ a[href^="/meihua#"])::after { content: ""; width: 1px; height: 1em; background: currentColor; opacity: .55; }
 }
 @container site-nav (width < 58em) {
   .ww .sn-links { display: none; }

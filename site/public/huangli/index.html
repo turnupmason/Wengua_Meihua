@@ -394,6 +394,10 @@ section.sec.alt { background: var(--card); }
   .cmp td.us { width: 36%; padding: 12px 16px; border-radius: 0; }
   .gfoot { padding: 28px 48px; }
 }
+/* 展开七书计票表后，阅读时仍能看到左栏的选日入口。 */
+@media screen and (min-width: 1024px) and (min-height: 680px) {
+  .hero-in > div:first-child { position: sticky; top: 108px; }
+}
 @media (min-width: 1024px) {
   :root { --t6: 48px; }
   .sn-menu { display: none; }
