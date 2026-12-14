@@ -14,7 +14,7 @@
 .ww .sn-brand svg { width: 22px; height: 24px; color: var(--jin); }
 .ww .sn-brand span { display: flex; flex-direction: column; line-height: 1.1; }
 .ww .sn-brand b { font: 400 18px var(--song); letter-spacing: 0.18em; color: var(--ya); }
-.ww .sn-brand small { margin-top: 3px; font: 600 9px var(--sans); letter-spacing: 0.24em; color: var(--jin); }
+.ww .sn-brand small { white-space: nowrap; margin-top: 3px; font: 600 11px var(--sans); letter-spacing: 0.14em; color: var(--jin); }
 .ww .sn-links { display: none; }
 .ww .sn-act { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .ww .sn-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ya-2); }
@@ -344,7 +344,13 @@
 .ww .hm-sheet-tier { grid-column: 2; grid-row: 1 / 4; align-self: center; padding: 6px 12px; border-radius: 10px; background: var(--ji); color: #fff; font: 600 17px var(--song); letter-spacing: .1em; }
 .ww .hm-sheet-books { margin: 0; padding: 0; list-style: none; }
 .ww .hm-sheet-books li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: 2px 12px; padding: 12px 0; border-bottom: 1px dashed var(--rule); }
-.ww .hm-sheet-books b { font: 400 16px/1.5 var(--song); color: var(--mo); text-indent: -.5em; } /* 书名开头的「《」左半是空白，往左收半字，与下一行对齐 */
+.ww .hm-sheet-books button {
+  justify-self: start; text-align: left; cursor: pointer; min-height: 44px; padding: 0; margin: -10px 0;
+  border: 0; background: transparent; color: var(--mo); font: 400 16px/1.5 var(--song);
+  text-decoration: underline dotted var(--mo-3); text-underline-offset: 4px; text-indent: -.5em;
+}
+.ww .hm-sheet-books button:hover, .ww .hm-sheet-books button:focus-visible { text-decoration-style: solid; color: var(--book-yes); }
+.ww .hm-tally button { scroll-margin-top: 80px; }
 .ww .hm-yi { grid-column: 2; grid-row: 1; font: 600 14px var(--song); color: var(--book-yes); }
 .ww .hm-why { grid-column: 1 / 3; font-size: 15px; line-height: 1.6; color: var(--mo-2); }
 .ww .hm-sheet-note { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--tong); border-radius: 4px; background: rgba(173, 147, 107, .1); font-size: 14px; line-height: 1.75; color: var(--mo-2); }
@@ -704,9 +710,9 @@
 }
 
 /* 放大文本时先让英文副标让位，给右侧按钮和汉字留足空间。 */
-.ww:not(.is-app) .sn-brand { flex: 0 1 126px; min-width: 44px; container: wordmark / inline-size; justify-content: flex-start; }
+.ww:not(.is-app) .sn-brand { flex: 0 1 142px; min-width: 44px; container: wordmark / inline-size; justify-content: flex-start; }
 .ww:not(.is-app) .sn-brand svg { flex: none; }
-@container wordmark (width < 7.5em) {
+@container wordmark (width < 8.5em) {
   .ww .sn-brand small { display: none; }
 }
 @container wordmark (width < 4.5em) {

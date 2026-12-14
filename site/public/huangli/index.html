@@ -84,7 +84,7 @@ h1, h2, h3 { text-wrap: balance; } /* 标题不留一个字单独一行（第三
 p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-body) { p, li, dd, summary { text-wrap-style: auto; } } /* 段尾不剩一个字；Safari 的 pretty 整段重排、右边空一截，只在 Chrome 等用 */
 
 /* 顶栏：吸顶；手机保留「价格、打开黄历」，更多入口与简繁切换放进菜单 */
-.sn { container: almanac-nav / inline-size; position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--xuan) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+.sn { container: almanac-nav / inline-size; position: sticky; top: 0; z-index: 20; background: var(--xuan); border-bottom: 1px solid var(--rule); }
 .sn-in { display: flex; align-items: center; gap: 4px; min-height: 56px; max-width: 1180px; margin: 0 auto; padding: 0 12px 0 16px; }
 .sn-brand { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: auto; font: 400 var(--t3) var(--song); letter-spacing: .04em; white-space: nowrap; }
 .sn-brand svg { flex: none; width: 20px; height: 23px; fill: var(--mo); } /* 黄历自己的「历本坤」标志 */
@@ -153,6 +153,7 @@ p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-b
 }
 .signature { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font: 500 var(--t1)/1.4 var(--sans); letter-spacing: .05em; color: var(--jin); }
 .signature::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+.sample-zone { margin: 0 var(--inset) 12px; font: 14px/1.5 var(--sans); color: var(--mo-2); }
 .votes { margin: 0 var(--inset) 4px; border-top: 1px solid var(--rule-2); }
 .votes summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; list-style: none; font: 500 var(--t1)/1.5 var(--sans); cursor: pointer; }
 .votes summary::-webkit-details-marker { display: none; }
@@ -503,6 +504,7 @@ section.sec.alt { background: var(--card); }
       <a href="#tools">起名合婚</a>
       <a href="#pro">给择日师</a>
       <a href="#faq">问答</a>
+      <a href="/support#almanac">帮助</a>
       <a href="/meihua">问卦•梅花易数</a>
       <button class="sn-zt" type="button" id="zt" hidden></button>
     </nav>
@@ -564,6 +566,7 @@ section.sec.alt { background: var(--card); }
           <a href="/huangli/app/#/pick?e=kaiye&amp;m=2027-01&amp;d=2027-01-23">查看这天的开业日历 ›</a>
         </div>
       </div>
+      <p class="sample-zone">打开日历后，时辰按办事地时间显示。</p>
       <details class="votes">
         <summary>同一天，七部古书怎样计票？</summary>
         <div>
@@ -940,6 +943,17 @@ var FWL = [];
   restore();
   window.addEventListener('popstate', restore);
   window.addEventListener('hashchange', remember);
+  // 只在访客主动展开时定位。后退恢复展开状态时保留原阅读位置。
+  var summary = votes.querySelector('summary');
+  summary.addEventListener('click', function () {
+    requestAnimationFrame(function () {
+      var top = summary.getBoundingClientRect().top;
+      if (top < document.querySelector('.sn').getBoundingClientRect().bottom ||
+          (votes.open && votes.querySelector('tbody tr').getBoundingClientRect().bottom > innerHeight)) {
+        summary.scrollIntoView({ block: 'start' });
+      }
+    });
+  });
   votes.addEventListener('toggle', remember);
   buttons.forEach(function (button, index) {
     button.addEventListener('keydown', function (e) {

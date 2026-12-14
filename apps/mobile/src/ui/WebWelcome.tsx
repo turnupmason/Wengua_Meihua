@@ -902,7 +902,7 @@ function BookVotes({ value }: { value: Example }) {
         {selected && active !== null && <>
           <b>{selected[0]}</b> {selected[1]}。{BOOK_SOURCES[active][1]}
           {active === 0 && <>
-            {value === 'kaiye' && '原书另说「宜成、满、开日」，没有明说忌开业。'}
+            {value === 'kaiye' && '虽是成日，计票以开张吉日表为准。原书说「宜成、满、开日」，没有明说忌开业。'}
             <div><a className="hm-more" href={JADE_TABLE + JADE_ROWS[value]}>免费核对{value === 'banjia' ? '入宅' : '开张'}吉日表<span aria-hidden="true"> →</span></a></div>
           </>}
         </>}
@@ -916,6 +916,14 @@ function BookVotes({ value }: { value: Example }) {
 
 function HowJudged({ value, choose }: { value: Example; choose: (id: Example) => void }) {
   const item = EXAMPLES[value];
+  const finding = useRef<HTMLDivElement>(null);
+  function readBook(index: number) {
+    const stamp = finding.current?.querySelectorAll<HTMLButtonElement>('.hm-tally button')[index];
+    if (!stamp) return;
+    if (stamp.getAttribute('aria-expanded') !== 'true') stamp.click();
+    stamp.focus({ preventScroll: true });
+    stamp.scrollIntoView({ block: 'start' });
+  }
   return (
     <section className="sh-sec hm-case" id="books" aria-labelledby="hm-case-h">
       <div className="wrap hm-case-in">
@@ -924,7 +932,7 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
           <h2 className="sec" id="hm-case-h">同一天，为什么<br />搬家上吉，开业却平？</h2>
           <p>《协纪》《诹吉》同源，合算一票。点书名查出处。</p>
           <SampleSwitch value={value} choose={choose} />
-          <div className="hm-finding">
+          <div ref={finding} className="hm-finding">
             <BookVotes key={value} value={value} />
           </div>
         </div>
@@ -936,12 +944,12 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
             <span className="hm-sheet-tier" data-tier={item.tier}>{item.tier}</span>
           </figcaption>
           <ul className="hm-sheet-books">
-            {item.books.map(([book, why, vote]) => (
-              <li key={book}><b>{book}</b><span className="hm-yi" data-vote={vote}>{voteLabel(vote)}</span><span className="hm-why">{why}</span></li>
+            {item.books.map(([book, why, vote], index) => (
+              <li key={book}><button type="button" aria-controls="hm-evidence" onClick={() => readBook(index)}>{book}</button><span className="hm-yi" data-vote={vote}>{voteLabel(vote)}</span><span className="hm-why">{why}</span></li>
             ))}
           </ul>
           <p className="hm-votes">《协纪辨方书》和《诹吉便览》合计一票。{value === 'kaiye'
-            ? '《玉匣记》原文未明言忌开业。另两书未提开市，不计票。'
+            ? '这天虽是成日，问卦按开张吉日表计忌。《玉匣记》未明言忌开业。另两书未提开市，不计票。'
             : '《玉匣记》列入宅吉日，另几部书用「移徙」一词。问卦查搬家时会对照这两种说法。'}</p>
           <p className="hm-sheet-note"><b>怎么看</b>先看{item.name}的等级。同等级再比较值日。这天是朱雀黑道，柳宿值日，古书说凶。</p>
           <a className="hm-more" href={exampleUrl(value)}>查示例当天的{item.name}日历<span className="hm-arrow" aria-hidden="true">→</span></a>
@@ -1108,7 +1116,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   }, [page, onClose]);
   useEffect(() => {
     if (onClose) return;
-    document.title = page === 'about' ? '关于我们 · Wengua Labs' : page === 'home' ? 'Wengua Labs · 问卦' : '问卦•梅花易数';
+    document.title = page === 'about' ? '关于我们 · Wengua Labs' : page === 'home' ? '问卦 · 黄历与梅花易数 | Wengua Labs' : '问卦•梅花易数';
   }, [page, onClose]);
   // 网页版：.ww 是盖在 body 上的固定层，body 自己的底色会在橡皮筋回弹和 Safari 底栏露出来——跟着日／夜换；
   // 状态栏色取顶栏（日夜都是深色 #1b221f）。离开时还原（index.html 与 App 共用，不改文件）。

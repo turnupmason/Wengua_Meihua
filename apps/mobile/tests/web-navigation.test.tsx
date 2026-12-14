@@ -107,7 +107,12 @@ it('逐票展开书名和依据，关闭、切换事项后不沿用上一条说�
   const evidence = () => view.container.querySelector<HTMLElement>('#hm-evidence')!;
   for (let i = 0; i < 6; i++) {
     expect(votes()[i].getAttribute('aria-label')?.replace(/\s/g, '')).toContain(votes()[i].textContent!.replace(/[\s\u2060]/g, ''));
-    fireEvent.click(votes()[i]);
+    const name = view.container.querySelectorAll<HTMLButtonElement>('.hm-sheet-books button')[i];
+    votes()[i].scrollIntoView = () => {};
+    fireEvent.click(name);
+    expect(document.activeElement).toBe(votes()[i]);
+    fireEvent.click(name);
+    expect(votes()[i].getAttribute('aria-expanded')).toBe('true');
     expect(evidence().hidden).toBe(false);
     // keepTail 仅在排版时加入不可见的连接符。
     const why = view.container.querySelectorAll('.hm-why')[i].textContent!.replace(/\u2060/g, '');
