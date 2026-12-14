@@ -181,7 +181,7 @@ function TodayAlmanac({ about = false, web = false, onStart }: { about?: boolean
       </div>
       <div className="hl-more">
         <ul className="hl-points">
-          <li><b>108 件事</b><span>结婚、搬家、开业、动土、出行、入学……分 12 类，一件一件分开挑</span></li>
+          <li><b>112 件事</b><span>结婚、搬家、开业、动土、出行、入学……分 12 类，一件一件分开挑</span></li>
           <li><b>七部古书合看</b><span>七部择日古书逐日合看，定上吉到大凶五等；各书原话可以点开看</span></li>
           <li><b>看家里人</b><span>填了「我家」，当天冲到家里谁会点名；婚嫁看两位新人</span></li>
           <li><b>历法逐日比对</b><span>1901 至 2099 年每一天的农历、节气、干支，都与香港天文台比对过</span></li>
@@ -248,13 +248,13 @@ const VS_ROWS: [string, string, string, string, string][] = [
 ];
 
 /** 网页上「黄历择日」一行讲问卦•黄历；App 里讲自带的黄历。 */
-const vsRows = (web: boolean) => (web ? VS_ROWS.map((r) => (r[0] === '黄历择日' ? ([...r.slice(0, 4), '问卦•黄历：七部择日古书逐日合看，108 件事整月标出吉日'] as typeof r) : r)) : VS_ROWS);
+const vsRows = (web: boolean) => (web ? VS_ROWS.map((r) => (r[0] === '黄历择日' ? ([...r.slice(0, 4), '问卦•黄历：七部择日古书逐日合看，112 件事整月标出吉日'] as typeof r) : r)) : VS_ROWS);
 
 /** 网页上的「黄历」问答：讲问卦•黄历（与 /huangli 页、使用条款一致）。 */
 const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   group: '黄历',
   items: [
-    { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 108 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
+    { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 112 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
     { q: '黄历的宜忌依据什么？', a: '七部择日古书逐日合看，定上吉、次吉、平、凶、大凶五等；各书当天的原话可以点开看。1901 至 2099 年每一天的农历、节气、干支，都与香港天文台的数据逐日比对过。' },
     { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时和选日预告免费。有吉日会标明本月首选，只有「平」时会列出可考虑的日期。另有合适的周末时，也会给出最近的一天。日课单可先填资料，已定稿的单子仍能免费打印。会员可看逐日依据与办事时辰，也能筛日、比较和定稿。<a href="/huangli/#price">黄历会员</a>月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
@@ -750,7 +750,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           </div>
         </div>
         <div className="strip">
-          <div><b>108</b><span>件事可挑日子，七部择日古书逐日合看</span></div>
+          <div><b>112</b><span>件事可挑日子，七部择日古书逐日合看</span></div>
           <div><b>52</b><span>部典籍，收录在问卦•黄历</span></div>
           <div><b>20+</b><span>部易学古籍，校理为梅花易数断语的依据</span></div>
           <div><b>0</b><span>广告与追踪，不出售任何数据</span></div>
@@ -800,7 +800,7 @@ function HomeShortcuts() {
       <a href="/huangli/app/#/pick?e=jiaqu">结婚</a>
       <a href="/huangli/app/#/pick?e=banjia">搬家</a>
       <a href="/huangli/app/#/pick?e=kaiye">开业</a>
-      <a href="/huangli/app/#/pick">全部 108 项<span aria-hidden="true"> ›</span></a>
+      <a href="/huangli/app/#/pick">全部 112 项<span aria-hidden="true"> ›</span></a>
     </nav>
   );
 }
