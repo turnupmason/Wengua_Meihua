@@ -99,7 +99,7 @@ export function App() {
     const section = document.getElementById(window.location.hash.slice(1));
     window.history.replaceState({ ...window.history.state, ww: welcomePage }, '', welcomePath(welcomePage) + (section ? window.location.hash : ''));
     if (section) void document.fonts?.ready.then(() => {
-      if (section.isConnected && window.location.hash === '#' + section.id) section.scrollIntoView({ block: 'start' });
+      if (!window.history.state?.wwReturn && section.isConnected && window.location.hash === '#' + section.id) section.scrollIntoView({ block: 'start' });
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

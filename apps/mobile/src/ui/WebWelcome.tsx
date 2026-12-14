@@ -870,6 +870,17 @@ function voteLabel(vote: string) {
   return vote === '忌' ? '计忌' : vote;
 }
 
+function returnPoint(box: HTMLElement, link: HTMLAnchorElement) {
+  return { top: box.scrollTop, index: [...box.querySelectorAll('a')].indexOf(link), href: link.getAttribute('href') };
+}
+
+function rememberSource(e: React.MouseEvent<HTMLAnchorElement>) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = e.currentTarget;
+  const box = link.closest<HTMLElement>('.ww:not(.is-app)');
+  if (box) window.history.replaceState({ ...window.history.state, wwReturn: returnPoint(box, link) }, '');
+}
+
 function BookVotes({ value }: { value: Example }) {
   const [active, setActive] = useState<number | null>(() => window.history.state?.hmJade === value ? 0 : null);
   const { books, detail } = EXAMPLES[value];
@@ -903,7 +914,7 @@ function BookVotes({ value }: { value: Example }) {
           <b>{selected[0]}</b> {selected[1]}。{BOOK_SOURCES[active][1]}
           {active === 0 && <>
             {value === 'kaiye' && '虽是成日，计票以开张吉日表为准。原书说「宜成、满、开日」，没有明说忌开业。'}
-            <div><a className="hm-more" href={JADE_TABLE + JADE_ROWS[value]}>免费核对{value === 'banjia' ? '入宅' : '开张'}吉日表<span aria-hidden="true"> →</span></a></div>
+            <div><a className="hm-more" onClick={rememberSource} href={JADE_TABLE + JADE_ROWS[value]}>免费核对{value === 'banjia' ? '入宅' : '开张'}吉日表<span aria-hidden="true"> →</span></a></div>
           </>}
         </>}
       </div>
@@ -1113,13 +1124,26 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         focusSection(main);
       }
     };
+    // 从外部典籍返回时页面可能重建，也可能由 WebKit 从页面缓存恢复。
+    const fromSource = () => {
+      const state = window.history.state;
+      if (!state?.hmJade || !state.wwReturn?.href?.startsWith(JADE_TABLE)) return;
+      requestAnimationFrame(() => {
+        if (box.isConnected && window.history.state?.wwReturn?.href === state.wwReturn.href) restore();
+      });
+    };
     if (previousPage.current !== page) restore();
+    else fromSource();
     previousPage.current = page;
     const pop = () => {
       if (initialWelcome() === page) restore();
     };
     window.addEventListener('popstate', pop);
-    return () => window.removeEventListener('popstate', pop);
+    window.addEventListener('pageshow', fromSource);
+    return () => {
+      window.removeEventListener('popstate', pop);
+      window.removeEventListener('pageshow', fromSource);
+    };
   }, [page, onClose]);
   useEffect(() => {
     if (onClose) return;
@@ -1191,11 +1215,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
     const same = target === page;
     const hash = anchor ? '#' + anchor : '';
     if (!onClose && box && (!same || window.location.hash !== hash)) {
-      const wwReturn = {
-        top: box.scrollTop,
-        index: [...box.querySelectorAll('a')].indexOf(e.currentTarget as HTMLAnchorElement),
-        href: e.currentTarget.getAttribute('href'),
-      };
+      const wwReturn = returnPoint(box, e.currentTarget as HTMLAnchorElement);
       const state = window.history.state;
       window.history.replaceState({ ...state, wwReturn }, '');
       if (same) window.history.pushState({ ...state, wwReturn: undefined }, '', welcomePath(page) + hash);
