@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -176,6 +176,13 @@
 
   .page-index a { max-width: 100%; }
   .doc-body { hanging-punctuation: none; }
+  @media (max-height: 480px) {
+    .head div { padding-block: 14px; }
+    .head h1 { font-size: 32px; }
+    .head .sub { margin-top: 4px; line-height: 1.55; }
+    .page { padding-top: 8px; }
+    .page-index { margin-bottom: 10px; }
+  }
 </style>
 </head>
 <body id="top">
@@ -258,7 +265,7 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
   <p>Complete My family and commission records, along with saved names, stay in this browser and do not sync with your account. Date queries send selected details to the server. Clearing browser data or changing devices loses them, so export your family and commission data and keep a copy of any saved names first.</p>
 
   </div>
-  <a class="back-top" href="#top">回到顶部 · Back to top ↑</a>
+  <a class="back-top" href="#top">回到顶部 · <span lang="en">Back to top</span> ↑</a>
   </div>
 </main>
 

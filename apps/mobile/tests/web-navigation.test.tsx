@@ -109,7 +109,15 @@ it('逐票展开书名和依据，关闭、切换事项后不沿用上一条说�
   expect(evidence().hidden).toBe(true);
   fireEvent.click(votes()[0]);
   expect(evidence().textContent).toContain('开张店肆吉日」，问卦按此计忌');
+  expect(view.container.querySelector('.hm-verdict')?.textContent).toBe('三票宜、一票忌，两组未提，所以综合为平。');
   expect(evidence().querySelector('a')?.getAttribute('href')).toContain('&l=385&h=开张店肆');
   fireEvent.click(votes()[0]);
   expect(evidence().hidden).toBe(true);
+});
+
+it('账号区直达取消步骤和黄历数据说明', () => {
+  const { container } = render(<WebWelcome {...props} page="home" />);
+  for (const href of ['/support#cancel', '/privacy#almanac']) {
+    expect(container.querySelector(`.hm-acct a[href="${href}"]`)).not.toBeNull();
+  }
 });

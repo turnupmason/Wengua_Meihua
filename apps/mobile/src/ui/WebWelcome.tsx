@@ -60,10 +60,7 @@ export function initialWelcome(): WelcomePage | null {
   return null;
 }
 
-const PRIVACY = 'https://wengualabs.com/privacy';
-const TERMS = 'https://wengualabs.com/terms';
 const MAIL = 'mailto:support@wengualabs.com';
-const SUPPORT = 'https://wengualabs.com/support';
 const COMPANY = 'https://wengualabs.com/company';
 
 /** Six lines, bottom first ('1' whole, '0' broken); `mv` is the moving line (1–6). */
@@ -748,7 +745,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
             <BrandMark />
             <h3>Wengua Labs LLC</h3>
             <p><a href={MAIL}>support@wengualabs.com</a></p>
-            <p><a href={COMPANY}>公司介绍<span className="k-en" lang="en">About Wengua Labs</span> ›</a></p>
+            <p><a href="/company">公司介绍<span className="k-en" lang="en">About Wengua Labs</span> ›</a></p>
           </div>
         </div>
         <div className="strip">
@@ -809,7 +806,7 @@ function HomeShortcuts() {
 
 // 2027-09-11，北京时间，未填个人资料。与黄历 basisOf 的六组依据及 judged.zonghe 对照。
 const MOVING = [
-  ['《玉匣记》', '在「入宅移居吉日」之列', '宜'],
+  ['《玉匣记》', '列为「入宅移居吉日」', '宜'],
   ['《协纪辨方书》《诹吉便览》', '宜「移徙」', '宜'],
   ['《鳌头通书》', '宜「移徙」', '宜'],
   ['《臞仙肘后神枢》', '列为「地和」上吉日', '宜'],
@@ -826,7 +823,7 @@ const OPENING = [
 ];
 const EXAMPLES = {
   banjia: { name: '搬家入宅', tier: '上吉', books: MOVING, why: '六票宜，没有忌票。', detail: '搬家入宅，六组依据都说宜，没有忌票，综合为上吉。' },
-  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '《玉匣记》没把这天列为开张吉日，原书没有明说忌开业。问卦据此计忌。三票宜、一票忌，两组未提，所以综合为平。' },
+  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '三票宜、一票忌，两组未提，所以综合为平。' },
 };
 type Example = keyof typeof EXAMPLES;
 const exampleUrl = (id: Example) => `/huangli/app/#/pick?e=${id}&m=2027-09&d=2027-09-11`;
@@ -875,7 +872,7 @@ function voteLabel(vote: string) {
 
 function BookVotes({ value }: { value: Example }) {
   const [active, setActive] = useState<number | null>(() => window.history.state?.hmJade === value ? 0 : null);
-  const { books } = EXAMPLES[value];
+  const { books, detail } = EXAMPLES[value];
   function show(index: number | null) {
     setActive(index);
     // 核对原书后返回这个历史条目时，仍能看到刚才的说明。
@@ -910,6 +907,9 @@ function BookVotes({ value }: { value: Example }) {
           </>}
         </>}
       </div>
+      <p className="hm-verdict" role="status">
+        {value === 'kaiye' && active !== 0 && '《玉匣记》没把这天列为开张吉日，原书没有明说忌开业。问卦据此计忌。'}{detail}
+      </p>
     </div>
   );
 }
@@ -926,7 +926,6 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
           <SampleSwitch value={value} choose={choose} />
           <div className="hm-finding">
             <BookVotes key={value} value={value} />
-            <p className="hm-verdict" role="status">{item.detail}</p>
           </div>
         </div>
         <figure className="hm-sheet">
@@ -1000,7 +999,7 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
               </svg>
             </div>
             <div className="hm-paper">
-              <div className="hm-month"><span><BrandMark />选日示例</span><span>2027 年 9 月</span></div>
+              <div className="hm-month"><span><BrandMark />选日示例</span><time dateTime="2027-09-11">2027 年 9 月<span className="hm-inline-day"> 11 日</span></time></div>
               <div className="hm-date">
                 <time dateTime="2027-09-11">11</time>
                 <div><b>星期六</b><span>农历八月十一</span><span>癸巳日 · 成日</span></div>
@@ -1040,8 +1039,8 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
           </div>
           <dl>
             <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱验证码登录。<a className="hm-more" href="/support#login">登录帮助</a></dd></div>
-            <div><dt>会员</dt><dd>梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员仅限黄历。月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}未取消会自动续费。<a className="hm-more" href="/support#almanac">如何取消订阅</a></dd></div>
-            <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据。<a className="hm-more" href="/about" onClick={onAbout}>关于我们<span className="hm-arrow" aria-hidden="true">›</span></a></dd></div>
+            <div><dt>会员</dt><dd>梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员仅限黄历。月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}未取消会自动续费。<a className="hm-more" href="/support#cancel">如何取消订阅</a></dd></div>
+            <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据。<a className="hm-more" href="/privacy#almanac">黄历隐私说明</a><a className="hm-more" href="/about" onClick={onAbout}>关于我们<span className="hm-arrow" aria-hidden="true">›</span></a></dd></div>
           </dl>
         </div>
       </section>
@@ -1354,10 +1353,10 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           <div>
             <b>公司</b>
             <a href="/about" onClick={go('about')}>关于我们</a>
-            <a href={COMPANY}>公司介绍</a>
-            <a href={PRIVACY}>隐私政策</a>
-            <a href={TERMS}>使用条款</a>
-            <a href={SUPPORT}>帮助</a>
+            <a href="/company">公司介绍</a>
+            <a href="/privacy">隐私政策</a>
+            <a href="/terms">使用条款</a>
+            <a href="/support">帮助</a>
           </div>
         </nav>
       </div>

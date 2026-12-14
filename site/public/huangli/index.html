@@ -461,6 +461,30 @@ section.sec.alt { background: var(--card); }
 
 .hero-in, .tools, .more, .plans, .pro, .faq { overflow-wrap: anywhere; }
 .hero-in > *, .plan, .tools-in > * { min-width: 0; }
+@media (max-height: 610px) {
+  .sample figcaption { padding-block: 6px; }
+  .sample-day { padding-block: 8px; }
+  .sample-day b { font-size: 48px; }
+  .sample-day div { font-size: 16px; line-height: 1.46; }
+  .results { padding-top: 8px; }
+}
+@media (max-width: 719px) and (max-height: 540px) {
+  .hero { padding-top: 8px; }
+  .hero-in { gap: 4px; }
+  .hero .btn { min-height: 44px; }
+  .hero h1 { font-size: 28px; }
+  .sample-day { padding-block: 5px; }
+  .sample-day time { gap: 0; }
+  .sample-day b { font-size: 32px; }
+  .sample-day div br:first-of-type { display: none; }
+  .sample-day div { font-size: 15px; }
+  .results { padding-top: 5px; }
+}
+@media (min-width: 720px) and (max-height: 610px) {
+  .hero { padding-block: 14px 24px; }
+  .signature { margin-block: 0 6px; }
+  .hero .lead, .hero .ctas { margin-top: 10px; }
+}
 </style>
 </head>
 <body>
@@ -516,7 +540,7 @@ section.sec.alt { background: var(--card); }
       <figcaption><span>选日示例</span><span>北京时间 · 未填个人资料</span></figcaption>
       <div class="sample-day">
         <time datetime="2027-01-23"><span>2027 年 1 月</span><b>23</b></time>
-        <div>星期六<br>农历腊月十六<br><span>丙午年　辛丑月　壬寅日</span></div>
+        <div>星期六 <br>农历腊月十六<br><span>丙午年　辛丑月　壬寅日</span></div>
       </div>
       <div class="sample-switch" role="group" aria-label="切换事项，比较同一天的结果" hidden>
         <button type="button" aria-pressed="true" aria-controls="move">搬家</button>
@@ -733,7 +757,7 @@ section.sec.alt { background: var(--card); }
         <a class="btn zhu" href="/huangli/app/#/pick?join=1&amp;plan=year">选年付</a>
       </div>
     </div>
-    <details class="note fx-d"><summary>价格以美元（USD）计；约合人民币、港币、新台币、马币、加元等是多少<span>点开看</span></summary><p>约合人民币 ¥201／年、¥40／月，港币 HK$235／年、HK$47／月，澳门币 MOP$242／年、MOP$48／月，新台币 NT$948／年、NT$189／月，新币 S$39／年、S$8／月，马币（令吉） RM125／年、RM25／月，加元 CA$41／年、CA$8／月，澳元 A$46／年、A$9／月，英镑 £22／年、£4／月。换算仅供参考，实际扣款金额以银行或卡组织为准。</p></details>
+    <details class="note fx-d"><summary>价格以美元（USD）计；约合人民币、港币、新台币、马币、加元等是多少<span>点开看</span></summary><p>约合人民币 ¥40／月、¥201／年，港币 HK$47／月、HK$235／年，澳门币 MOP$48／月、MOP$242／年，新台币 NT$189／月、NT$948／年，新币 S$8／月、S$39／年，马币（令吉） RM25／月、RM125／年，加元 CA$8／月、CA$41／年，澳元 A$9／月、A$46／年，英镑 £4／月、£22／年。换算仅供参考，实际扣款金额以银行或卡组织为准。</p></details>
     <p class="note">网页版用银行卡（信用卡、借记卡）或 Apple Pay、Google Pay 付款，按美元扣款；Visa、Mastercard 及只有「银联」标志的卡是否可用，以付款页和发卡行为准；暂时不能用微信支付、支付宝。</p>
     <p class="note">可在「我的账号」的「管理订阅」里取消。退款规则见<a class="ul" href="/terms#almanac">使用条款</a>。</p>
     <p class="note">黄历与<span class="nw">问卦•梅花易数</span>用同一个问卦账号。梅花易数的会员（含永久会员）可直接使用黄历会员功能；黄历会员只含黄历，不含梅花易数的断语。</p>
@@ -947,7 +971,11 @@ function showEstimate() {
   var monthly = converted ? converted.dataset.month : '';
   document.getElementById('month-estimate').hidden = !converted;
   document.querySelector('#month-estimate span').textContent = monthly;
-  document.getElementById('fx-readout').textContent = converted ? converted.textContent + '／年、' + monthly + '／月' : '';
+  // 币种名称随简繁切换，月、年金额与下方方案卡片顺序一致。
+  var annual = converted ? converted.textContent : '';
+  var split = annual.lastIndexOf(' ') + 1;
+  document.getElementById('fx-readout').textContent = converted
+    ? annual.slice(0, split) + monthly + '／月、' + annual.slice(split) + '／年' : '';
   document.getElementById('estimate').hidden = !currency.value;
   document.querySelectorAll('[data-fx]').forEach(function (x) { x.hidden = x.dataset.fx !== currency.value; });
 }
