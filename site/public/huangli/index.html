@@ -216,7 +216,7 @@ section.sec.alt { background: var(--card); }
 .more li { display: flex; flex-direction: column; border: 1px solid var(--rule-2); border-radius: 12px; background: var(--xuan); font: var(--t1)/1.6 var(--sans); color: var(--mo-2); }
 .more b::after { content: "›"; margin-left: .35em; color: var(--mo-3); }
 .more b { display: block; color: var(--mo); font: 400 var(--t3)/1.4 var(--song); }
-.more a { display: block; flex: 1; border-radius: 12px; min-height: 44px; padding: 8px 10px; color: inherit; } /* 整格可点（第五轮 N-08、N-27） */
+.more a { display: block; text-wrap: balance; flex: 1; border-radius: 12px; min-height: 44px; padding: 8px 10px; color: inherit; } /* 整格可点（第五轮 N-08、N-27） */
 .more a:hover, .more a:focus-visible { background: var(--hong-bg); }
 .more-h small a.ml { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; } /* 点按区 44px */
 .more a.more-2 { flex: none; padding-top: 0; color: var(--mo); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 4px; }
@@ -663,7 +663,7 @@ section.sec.alt { background: var(--card); }
       <li><a href="/huangli/app/#/pick?e=manyue"><b>宝宝满月酒</b>请亲友吃酒</a><a class="more-2" href="/huangli/app/#/pick?e=titai">剃胎头 ›</a></li>
       <li><a href="/huangli/app/#/pick?e=dongtu"><b>破土动工</b>建房、厂房开工</a><a class="more-2" href="/huangli/app/#/pick?e=banjia">搬家入宅 ›</a></li>
       <li><a href="/huangli/app/#/pick?e=qiyue"><b>提车签单</b>付款、过户按签约交易看</a><a class="more-2" href="/huangli/app/#/pick?e=chuxing">开远路看出行远行 ›</a></li>
-      <li><a href="/huangli/app/#/pick?e=kaoshi"><b>考试、面试</b>面试按应试赴考类比</a><a class="more-2" href="/huangli/app/#/pick?e=titou">理发剃头 ›</a></li>
+      <li><a href="/huangli/app/#/pick?e=kaoshi"><b>考试、面试</b>面试参照应试赴考</a><a class="more-2" href="/huangli/app/#/pick?e=titou">理发剃头 ›</a></li>
       <li><a href="/huangli/app/#/pick?e=anzang"><b>出殡安葬</b>选择下葬的日子</a><a class="more-2" href="/huangli/app/#/tuisuan/zuoqi">做七排期 ›</a></li>
       <li><a href="/huangli/app/#/pick?e=qifu"><b>祈福还愿</b>去寺庙、宫观求福</a><a class="more-2" href="/huangli/app/#/pick?e=saomu">扫墓祭墓 ›</a></li>
     </ul>
@@ -866,8 +866,8 @@ section.sec.alt { background: var(--card); }
 // 字表只收本页用到的字和词，由 apps/huangli/tests/site-fanti.test.ts 从 App 的 src/domain/fanti.ts 生成：
 // 改了本页文字后跑 MAKE_SITE_FANTI=1 npx vitest run tests/site-fanti.test.ts 重做；没重做的话这个测试会失败。
 // <fanti>
-var FJ = '问黄历办说为么内价开单场给择师帮数书选费时预无录会员据业间个资农腊没记鳌头览赞远两虽协纪张计谨后显样诹枢学综这对项讲义复准见里来几点过网络写冲岁询结总评与节气还发订双动带详属龙进门筛荐变级类页装铺营签约宝满请亲厂车户试应殡愿庙宫观扫论处组条话当参范围纸词买针梦输声笔画读恋爱国传统经诗体粤语证区别权账号确认阅续币种财虑余绍课较检马镑换仅实际额银织联标暂规则断职从馆并连档横竖红图设备机导专题吗适术释听谁态补于殓灵斩坟启攒寿丧妇钉旧医称务识隐维码链载电脑将筹顶栏简湾钦脉础独调响终长辈现驹栈运风转虚构脚';
-var FF = '問黃曆辦說為麼內價開單場給擇師幫數書選費時預無錄會員據業間個資農臘沒記鰲頭覽贊遠兩雖協紀張計謹後顯樣諏樞學綜這對項講義復準見裡來幾點過網絡寫沖歲詢結總評與節氣還發訂雙動帶詳屬龍進門篩薦變級類頁裝鋪營簽約寶滿請親廠車戶試應殯願廟宮觀掃論處組條話當參範圍紙詞買針夢輸聲筆畫讀戀愛國傳統經詩體粵語證區別權帳號確認閱續幣種財慮餘紹課較檢馬鎊換僅實際額銀織聯標暫規則斷職從館並連檔橫豎紅圖設備機導專題嗎適術釋聽誰態補於殮靈斬墳啟攢壽喪婦釘舊醫稱務識隱維碼鏈載電腦將籌頂欄簡灣欽脈礎獨調響終長輩現駒棧運風轉虛構腳';
+var FJ = '问黄历办说为么内价开单场给择师帮数书选费时预无录会员据业间个资农腊没记鳌头览赞远两虽协纪张计谨后显样诹枢学综这对项讲义复准见里来几点过网络写冲岁询结总评与节气还发订双动带详属龙进门筛荐变级类页装铺营签约宝满请亲厂车户试参应殡愿庙宫观扫论处组条话当范围纸词买针梦输声笔画读恋爱国传统经诗体粤语证区别权账号确认阅续币种财虑余绍课较检马镑换仅实际额银织联标暂规则断职从馆并连档横竖红图设备机导专题吗适术释听谁态补于殓灵斩坟启攒寿丧妇钉旧医称务识隐维码链载电脑将筹顶栏简湾钦脉础独调响终长辈现驹栈运风转虚构脚';
+var FF = '問黃曆辦說為麼內價開單場給擇師幫數書選費時預無錄會員據業間個資農臘沒記鰲頭覽贊遠兩雖協紀張計謹後顯樣諏樞學綜這對項講義復準見裡來幾點過網絡寫沖歲詢結總評與節氣還發訂雙動帶詳屬龍進門篩薦變級類頁裝鋪營簽約寶滿請親廠車戶試參應殯願廟宮觀掃論處組條話當範圍紙詞買針夢輸聲筆畫讀戀愛國傳統經詩體粵語證區別權帳號確認閱續幣種財慮餘紹課較檢馬鎊換僅實際額銀織聯標暫規則斷職從館並連檔橫豎紅圖設備機導專題嗎適術釋聽誰態補於殮靈斬墳啟攢壽喪婦釘舊醫稱務識隱維碼鏈載電腦將籌頂欄簡灣欽脈礎獨調響終長輩現駒棧運風轉虛構腳';
 var FW = '登录 登入 腊月 十二月 复核 複核 周四 週四 理发 理髮 周日 週日 周六 週六 周末 週末 委托 委託 打印 列印 标志 標誌 设备 裝置 导出 匯出 导入 匯入 链接 連結 注明 註明 合伙 合夥 服务器 伺服器';
 function toFan(s) {
   var o = '', i, w, k, c, n;
