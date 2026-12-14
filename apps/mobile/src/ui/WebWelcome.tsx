@@ -182,7 +182,7 @@ function TodayAlmanac({ about = false, web = false, onStart }: { about?: boolean
       <div className="hl-more">
         <ul className="hl-points">
           <li><b>112 件事</b><span>结婚、搬家、开业、动土、出行、入学……分 12 类，一件一件分开挑</span></li>
-          <li><b>七部古书合看</b><span>七部择日古书逐日合看，定上吉到大凶五等；各书原话可以点开看</span></li>
+          <li><b>八部古书合看</b><span>七部书计票，再按《剋择讲义》复核。点开可看原文</span></li>
           <li><b>看家里人</b><span>填了「我家」，当天冲到家里谁会点名；婚嫁看两位新人</span></li>
           <li><b>历法逐日比对</b><span>1901 至 2099 年每一天的农历、节气、干支，都与香港天文台比对过</span></li>
         </ul>
@@ -248,14 +248,14 @@ const VS_ROWS: [string, string, string, string, string][] = [
 ];
 
 /** 网页上「黄历择日」一行讲问卦•黄历；App 里讲自带的黄历。 */
-const vsRows = (web: boolean) => (web ? VS_ROWS.map((r) => (r[0] === '黄历择日' ? ([...r.slice(0, 4), '问卦•黄历：七部择日古书逐日合看，112 件事整月标出吉日'] as typeof r) : r)) : VS_ROWS);
+const vsRows = (web: boolean) => (web ? VS_ROWS.map((r) => (r[0] === '黄历择日' ? ([...r.slice(0, 4), '问卦•黄历：综合八部择日古书，112 件事整月标出吉日'] as typeof r) : r)) : VS_ROWS);
 
 /** 网页上的「黄历」问答：讲问卦•黄历（与 /huangli 页、使用条款一致）。 */
 const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   group: '黄历',
   items: [
     { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 112 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
-    { q: '黄历的宜忌依据什么？', a: '七部择日古书逐日合看，定上吉、次吉、平、凶、大凶五等；各书当天的原话可以点开看。1901 至 2099 年每一天的农历、节气、干支，都与香港天文台的数据逐日比对过。' },
+    { q: '黄历的宜忌依据什么？', a: '七部书分六组计票，再按第八部《剋择讲义》复核，分上吉、次吉、平、凶、大凶五等。点开可看各书原文。1901 至 2099 年每一天的农历、节气、干支，都与香港天文台的数据逐日比对过。' },
     { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时和选日预告免费。有吉日会标明本月首选，只有「平」时会列出可考虑的日期。另有合适的周末时，也会给出最近的一天。日课单可先填资料，已定稿的单子仍能免费打印。会员可看逐日依据与办事时辰，也能筛日、比较和定稿。<a href="/huangli/#price">黄历会员</a>月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
   ],
@@ -750,7 +750,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           </div>
         </div>
         <div className="strip">
-          <div><b>112</b><span>件事可挑日子，七部择日古书逐日合看</span></div>
+          <div><b>112</b><span>件事可挑日子，综合八部择日古书</span></div>
           <div><b>52</b><span>部典籍，收录在问卦•黄历</span></div>
           <div><b>20+</b><span>部易学古籍，校理为梅花易数断语的依据</span></div>
           <div><b>0</b><span>广告与追踪，不出售任何数据</span></div>
@@ -764,7 +764,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/#books">看一例搬家择日</a>，对照七部书的说法和当天的提醒。</p>
           <div className="sh-pillars">
             <article><small>01</small><h3>古籍原文</h3><p>引用的原文不改字，订正的地方注明出处。</p></article>
-            <article><small>02</small><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日由七部古书逐日合看，再看事主生年与住宅朝向。</p></article>
+            <article><small>02</small><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日综合八部古书，再看事主生年与住宅朝向。</p></article>
             <article><small>03</small><h3>人工审读</h3><p>梅花易数的断语经人工逐篇审读；择日规则每一条都有古籍依据。</p></article>
             <article><small>04</small><h3>对错公开</h3><p>卦例对照连断错的一并列出；古书说法不同的，各书原话都看得到。</p></article>
           </div>
@@ -949,7 +949,7 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
         <div className="hm-case-copy">
           <p className="kicker">七书合看 · <time dateTime="2027-09-11">2027 年 9 月 11 日</time></p>
           <h2 className="sec" id="hm-case-h">同一天，为什么<br />搬家上吉，开业却平？</h2>
-          <p>《协纪》《诹吉》同源，合算一票。点书名查出处。</p>
+          <p>《协纪》《诹吉》同源，合算一票。七书计票后，再按《剋择讲义》复核。点书名查出处。</p>
           <SampleSwitch value={value} choose={choose} />
           <div ref={finding} className="hm-finding">
             <BookVotes key={value} value={value} />
@@ -1007,7 +1007,7 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
         <div className="wrap hm-in">
           <div className="hm-copy">
             <p className="hm-label">问卦 <span>·</span> 黄历</p>
-            <h1>挑一个好日子，<br />看七部古书怎么说。</h1>
+            <h1>挑一个好日子，<br />看八部古书怎么说。</h1>
             <p className="hm-lead">查宜忌，为结婚、搬家、开业选日子。</p>
             <div className="hm-ctas">
               <a className="btn gold" href="/huangli/app/">查看今日黄历</a>

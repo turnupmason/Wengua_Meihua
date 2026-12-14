@@ -78,7 +78,7 @@ it('官网纸历和七书依据共用同一天、同一事项，切换后入口�
   expect(seen(view.container.querySelector('.hm-verdict'))).toContain('三票宜、一票忌，两组未提，所以综合为平');
   for (const button of view.container.querySelectorAll<HTMLButtonElement>('.hm-case .hm-switch button')) {
     fireEvent.click(button);
-    expect(seen(view.container.querySelector('.hm-case-copy'))).toContain('《协纪》《诹吉》同源，合算一票。点书名查出处');
+    expect(seen(view.container.querySelector('.hm-case-copy'))).toContain('《协纪》《诹吉》同源，合算一票。七书计票后，再按《剋择讲义》复核。点书名查出处');
   }
   fireEvent.click(view.container.querySelector('.hm-case button')!);
   verify('banjia', '上吉', Array(6).fill('宜'));

@@ -327,13 +327,13 @@ export function AlmanacPage({ onClose, member = false, onUpgrade, cta = '开通�
         {yearWarn.map((w) => <p key={w} className="alm-warnline">⚠ {w}</p>)}
         {!native() && (
           <p className="alm-compare">
-            这里按《玉匣记》单书判断，和七书综合的结果可能不同。
-            {event === 'jiaqu' && '链接不带生肖，请在七书版重新核对双方生肖。'}
-            {event === 'dongtu' && '七书版将「破土动工」和「室内装修」分开。链接打开「破土动工」，装修请改选「室内装修」。'}
+            这里按《玉匣记》单书判断，和八书综合的结果可能不同。
+            {event === 'jiaqu' && '链接不带生肖，请在问卦黄历重新核对双方生肖。'}
+            {event === 'dongtu' && '问卦黄历将「破土动工」和「室内装修」分开。链接打开「破土动工」，装修请改选「室内装修」。'}
             <a className="alm-compare-link" href={event === 'all'
               ? `/huangli/app/#/today?d=${selected}`
               : `/huangli/app/#/pick?e=${event}&m=${selected.slice(0, 7)}&d=${selected}`}>
-              去七书版看 {selected} ›
+              去问卦黄历看 {selected} ›
             </a>
           </p>
         )}

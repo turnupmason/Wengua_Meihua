@@ -19,11 +19,11 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-it('七书链接显示所选日，提醒核对生肖和装修事项，不带走新人资料', async () => {
+it('黄历链接显示所选日，提醒核对生肖和装修事项，不带走新人资料', async () => {
   vi.setSystemTime(new Date(2026, 11, 12, 12));
   render(<AlmanacPage member />);
   fireEvent.click(await screen.findByRole('button', { name: '2026-12-24' }));
-  const link = screen.getByRole('link', { name: /七书版看 2026-12-24/ });
+  const link = screen.getByRole('link', { name: /问卦黄历看 2026-12-24/ });
   expect(link.getAttribute('href')).toBe('/huangli/app/#/today?d=2026-12-24');
 
   fireEvent.click(screen.getByRole('radio', { name: '婚嫁' }));
