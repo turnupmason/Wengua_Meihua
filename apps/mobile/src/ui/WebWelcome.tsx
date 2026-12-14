@@ -1014,7 +1014,7 @@ function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: Rea
           <div className="hm-copy">
             <p className="hm-label">问卦 <span>·</span> 黄历</p>
             <h1>挑一个好日子，<br />看八部古书怎么说。</h1>
-            <p className="hm-lead">查宜忌，为结婚、搬家、开业选日子。</p>
+            <p className="hm-lead">七部书分六组计票，第八部复核。</p>
             <div className="hm-ctas">
               <a className="btn gold" href="/huangli/app/">查看今日黄历</a>
               <a className="btn hm-pick" href="/huangli/app/#/pick">按事选日子</a>
