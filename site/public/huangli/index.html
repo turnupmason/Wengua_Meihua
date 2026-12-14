@@ -1006,6 +1006,26 @@ function showEstimate() {
 }
 currency.addEventListener('change', showEstimate);
 window.addEventListener('pageshow', showEstimate);
+// 跨页时浏览器会恢复滚动位置，但重新加载的页面未必能找回原链接。
+document.addEventListener('click', function (e) {
+  var link = e.target.closest('a[href^="/huangli/app/"]');
+  if (!link || link.target || e.button !== 0 || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+  try {
+    history.replaceState(Object.assign({}, history.state, {
+      almanacReturn: { index: Array.prototype.indexOf.call(document.links, link), href: link.href }
+    }), '');
+  } catch (err) { /* 无法写入历史时保留原生跳转。 */ }
+});
+window.addEventListener('pageshow', function (event) {
+  var saved = history.state && history.state.almanacReturn;
+  if (!saved) return;
+  var nav = performance.getEntriesByType('navigation')[0];
+  if (!event.persisted && nav && nav.type !== 'back_forward') return;
+  var link = document.links[saved.index];
+  if (link && link.href === saved.href && link.getClientRects().length) {
+    link.focus({ preventScroll: true });
+  }
+});
 showEstimate();
 var menu = document.querySelector('.sn-menu'), sections = document.getElementById('sections');
 function closeMenu() { menu.setAttribute('aria-expanded', 'false'); }
