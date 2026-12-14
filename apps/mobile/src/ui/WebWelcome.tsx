@@ -1597,7 +1597,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                     <p className="brief">{sample.brief}</p>
                     <div className="rows">
                       {sample.timing.map((t) => (
-                        <div key={t.event}><b>应期</b><span>{t.dates}前后，{t.event}　<span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span></span></div>
+                        <div key={t.event}><b>应期</b><span>{t.dates}前后，<span className="timing-event">{t.event}　<span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span></span></span></div>
                       ))}
                     </div>
                   </div>
