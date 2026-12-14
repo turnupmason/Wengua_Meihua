@@ -52,7 +52,7 @@
 会员与解锁
 · 免费：每天起卦一次，看简断；每天的黄历宜忌。
 · 会员：断语全文与应期，黄历择日与原文依据。年度 $69.99，每天起卦五次；月度 $14.99（首次订阅首月 $4.99），每天起卦三次。新注册账号送 3 天会员体验（同月度），不用绑卡，到期不扣费。
-· 也可以单次解锁一卦（$1.99），或购买 5 次香火包（$7.99，折合 $1.59/次，不会过期）。
+· 也可以单次解锁一卦（$1.99），或购买 5 次香火包（$7.99，折合每次约 $1.60，不会过期）。
 · 以前起过的卦随时可以打开复盘，不计次数。一事不二占，无事不乱占。
 
 订阅会自动续期。可随时在 iPhone「设置 › Apple 账户 › 订阅」中取消；在当期结束前 24 小时内未取消，将自动续订并扣费。
@@ -141,7 +141,7 @@ MEMBERSHIP
 • Monthly, $14.99 (first month $4.99 for new subscribers): three casts a day, full readings with timing, almanac day selection with sources.
 • Yearly, $69.99: five casts a day, and everything in the monthly plan.
 • New accounts get 3 days of membership free: no card, nothing renews.
-• Or unlock a single reading for $1.99, or buy a 5-reading pack for $7.99 (about $1.59 each, never expires).
+• Or unlock a single reading for $1.99, or buy a 5-reading pack for $7.99 (about $1.60 each, never expires).
 • Opening a past cast again is always free.
 
 Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel them any time in Settings › Apple Account › Subscriptions.

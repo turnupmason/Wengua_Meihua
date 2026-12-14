@@ -52,7 +52,7 @@
 | 类型 | 商品 ID | 价格 | 说明 |
 | --- | --- | --- | --- |
 | 消耗型 Consumable | `wengua.reading.single` | $1.99 | 单次解锁本卦断语 |
-| 消耗型 Consumable | `wengua.reading.pack5` | $7.99 | 5 次香火包（折合 $1.59/次，随用随开，不过期） |
+| 消耗型 Consumable | `wengua.reading.pack5` | $7.99 | 5 次香火包（折合每次约 $1.60，随用随开，不过期） |
 | 自动续期订阅 | `wengua.member.monthly` | $14.99 / 1 个月 | 月度会员，每天三卦（前 3 天免费试用） |
 | 自动续期订阅 | `wengua.member.yearly` | $69.99 / 1 年 | 年度会员，每天五卦（前 3 天免费试用） |
 

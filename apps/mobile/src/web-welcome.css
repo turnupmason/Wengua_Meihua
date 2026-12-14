@@ -5,7 +5,7 @@
    ====================================================================================== */
 .ww {
   --lu: #202724; --lu-2: #2a332e; --jin: #c6b18b; --ya: #f3eee4; --ya-2: rgba(243, 238, 228, 0.8); --gold-rule: rgba(198, 177, 139, 0.26);
-  --xuan: #f3eedf; --xuan-2: #ece5d2; --mo: #17252a; --mo-2: #2f3b3f; --mo-3: #4e5a5d; --zhu: #ac5145; --tong: #ad936b; --rule: rgba(23, 37, 42, 0.14);
+  --xuan: #f3eedf; --xuan-2: #ece5d2; --mo: #17252a; --mo-2: #2f3b3f; --mo-3: #4e5a5d; --zhu: #ac5145; --tong: #765f3f; --rule: rgba(23, 37, 42, 0.14);
   --song: 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif;
   --song-body: 'WenguaSerif', 'Noto Serif SC', 'Songti SC', serif;
   --sans: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif;
@@ -159,12 +159,14 @@
 .ww .pipe h3 { margin: 8px 0 8px; font: 400 20px var(--song); letter-spacing: .06em; }
 .ww .pipe p { margin: 0; font-size: 16px; line-height: 1.85; color: var(--mo-2); }
 .ww .ledger { background: var(--xuan-2); padding: 110px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.ww .ltable-wrap { margin-top: 44px; overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; }
-.ww .ltable { width: 100%; min-width: 760px; border-collapse: collapse; background: var(--card); }
+.ww .ltable-wrap { margin-top: 44px; scroll-margin-top: 240px; overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; }
+.ww .ltable-wrap:focus-visible { outline: 2px solid var(--mo); outline-offset: 3px; }
+.ww .ltable { width: 100%; min-width: 960px; table-layout: fixed; border-collapse: collapse; background: var(--card); }
+.ww .ltable th:first-child, .ww .ltable th:last-child { width: 160px; }
+.ww .ltable th:nth-child(3) { width: 240px; }
 .ww .ltable th { text-align: left; font: 500 13px var(--sans); letter-spacing: .14em; color: var(--mo-3); padding: 16px 20px; border-bottom: 1px solid var(--rule); background: var(--xuan); }
 .ww .ltable td { padding: 18px 20px; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 16px; line-height: 1.8; color: var(--mo-2); }
 .ww .ltable tr:last-child td { border-bottom: 0; }
-.ww .ltable td:first-child { width: 170px; }
 .ww .ltable td:first-child b { display: block; font: 400 18px var(--song); color: var(--mo); letter-spacing: .06em; }
 .ww .ltable small { display: block; color: var(--mo-3); font-weight: 400; }
 .ww .ltable .q { font-family: var(--song-body); color: var(--mo); }
@@ -177,7 +179,7 @@
 .ww .honest .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
 .ww .honest p { margin: 0; font: 16px/2 var(--song-body); color: var(--ya-2); }
 .ww .honest p.gap { margin-top: 18px; }
-.ww .honest a { color: var(--jin); }
+.ww .honest a { color: var(--jin); text-decoration: underline; text-underline-offset: .2em; }
 .ww .honest h2.sec { color: var(--ya); }
 .ww .honest .ctas { margin-top: 30px; }
 
@@ -264,7 +266,7 @@
 .ww .ocase .why-wrong { margin: 16px 0 0; padding: 12px 16px; border-radius: 10px; background: rgba(184, 50, 42, .07); font-size: 16px; line-height: 1.85; color: var(--mo-2); }
 .ww .ocase .why-wrong b { color: #b8322a; font-weight: 600; }
 .ww .ocase .why-right { margin: 16px 0 0; padding: 12px 16px; border-radius: 10px; background: rgba(47, 122, 74, .08); font-size: 16px; line-height: 1.85; color: var(--mo-2); }
-.ww .ocase .why-right b { color: #2f7a4a; font-weight: 600; }
+.ww .ocase .why-right b, .ww .pcase .why-right b { color: #23603c; font-weight: 600; }
 
 /* 自研模型（关于我们） */
 .ww .model-sec { padding: 110px 0 0; }
@@ -318,6 +320,7 @@
 .ww .pcase h4 { margin: 12px 0 4px; font: 400 15px var(--song); letter-spacing: .06em; color: var(--mo-3); }
 .ww .pcase h4 em { font-style: normal; color: var(--mo); font-weight: 600; }
 .ww .pcase p { margin: 0; font-size: 16px; line-height: 1.85; color: var(--mo-2); }
+.ww .pcase .why-right { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: rgba(47, 122, 74, .07); }
 .ww .pcase .why-wrong { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: rgba(184, 50, 42, .07); }
 .ww .pcase .why-wrong b { color: #b8322a; font-weight: 600; }
 
@@ -567,7 +570,9 @@
 .ww.dark .tally div { background: var(--card); }
 .ww.dark .filters button { color: var(--mo-2); border-color: var(--rule); }
 .ww.dark .ocase .why-wrong, .ww.dark .pcase .why-wrong { background: rgba(226, 112, 95, .1); }
-.ww.dark .ocase .why-right { background: rgba(95, 191, 131, .1); }
+.ww.dark .ocase .why-wrong b, .ww.dark .pcase .why-wrong b { color: #f19380; }
+.ww.dark .ocase .why-right b, .ww.dark .pcase .why-right b { color: var(--ji); }
+.ww.dark .ocase .why-right, .ww.dark .pcase .why-right { background: rgba(95, 191, 131, .1); }
 @media (max-width: 600px) {
   .ww .why-stats { gap: 10px; }
   .ww .why-stats div { padding: 16px; }
@@ -671,7 +676,7 @@
 .ww p, .ww li, .ww dd, .ww td, .ww span { text-wrap: pretty; }
 .ww h1, .ww h2, .ww h3, .ww h4, .ww .sec-lead { text-wrap: balance; }
 .ww .vs th, .ww .vs td, .ww .ww-plan li, .ww .why-stats span, .ww .hl-points span, .ww .grow-steps span, .ww .model-points span,
-.ww .strip span, .ww .pipe p, .ww .card-jian .rows div, .ww .ltable td, .ww .faq summary, .ww .rd-date span, .ww .proof-nums span {
+.ww .strip span, .ww .pipe p, .ww .card-jian .rows div, .ww .ltable td, .ww .rd-date span, .ww .proof-nums span {
   word-break: keep-all; overflow-wrap: break-word; text-wrap: balance;
 }
 /* 越断越准：标题在上，三步在下 */
