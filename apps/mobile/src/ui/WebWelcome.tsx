@@ -922,7 +922,14 @@ function HowJudged({ value, choose }: { value: Example; choose: (id: Example) =>
     if (!stamp) return;
     if (stamp.getAttribute('aria-expanded') !== 'true') stamp.click();
     stamp.focus({ preventScroll: true });
-    stamp.scrollIntoView({ block: 'start' });
+    // 展开后再量高度。能同时看见书名和说明时，保留对照位置。
+    requestAnimationFrame(() => {
+      if (document.activeElement !== stamp) return;
+      const evidence = finding.current?.querySelector('#hm-evidence');
+      if (evidence && (stamp.getBoundingClientRect().top < 80 || evidence.getBoundingClientRect().bottom > window.innerHeight)) {
+        stamp.scrollIntoView({ block: 'start' });
+      }
+    });
   }
   return (
     <section className="sh-sec hm-case" id="books" aria-labelledby="hm-case-h">
