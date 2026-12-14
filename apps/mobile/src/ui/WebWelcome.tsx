@@ -887,7 +887,7 @@ function BookVotes({ value }: { value: Example }) {
     }}>
       <div className="hm-tally" role="group" aria-label="按书查看依据">
         {books.map(([book, , vote], index) => (
-          <button type="button" key={book} aria-label={BOOK_SOURCES[index][0] + '，' + book + '，' + (vote === '忌' ? '问卦计忌，原书未明言忌开业' : vote)}
+          <button type="button" key={book} aria-label={voteLabel(vote) + ' ' + BOOK_SOURCES[index][0] + '，' + book + (vote === '忌' ? '，问卦计忌，原书未明言忌开业' : '')}
             aria-expanded={active === index} aria-controls="hm-evidence"
             onClick={e => {
               e.currentTarget.focus({ preventScroll: true });
