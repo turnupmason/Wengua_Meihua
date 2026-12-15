@@ -89,7 +89,9 @@ export async function signInWith(method: 'apple' | 'google'): Promise<CloudUser 
   const sb = await supabase();
   const guest = await guestToken();
   if (!nativeSignIn()) {
-    const { error } = await sb.auth.signInWithOAuth({ provider: method, options: { redirectTo: window.location.origin } });
+    // Google: always show the account chooser instead of silently reusing the one Google account in the browser.
+    const queryParams = method === 'google' ? { prompt: 'select_account' } : undefined;
+    const { error } = await sb.auth.signInWithOAuth({ provider: method, options: { redirectTo: window.location.origin, queryParams } });
     if (error) throw error;
     return null;
   }
