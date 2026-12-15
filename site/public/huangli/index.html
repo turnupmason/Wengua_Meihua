@@ -6,6 +6,9 @@
 <title>问卦•黄历 — 按要办的事挑日子，每一天都说清为什么 · Wengua Labs</title>
 <meta name="description" content="问卦•黄历综合八部择日古书，免费查每日宜忌和选日预告。结婚、搬家、开业等 112 件事都能选，会员可看逐日依据和推荐时辰。">
 <link rel="canonical" href="https://wengualabs.com/huangli/">
+<link rel="alternate" hreflang="zh-Hans" href="https://wengualabs.com/huangli/">
+<link rel="alternate" hreflang="zh-Hant" href="https://wengualabs.com/huangli/?lang=zh-Hant">
+<link rel="alternate" hreflang="x-default" href="https://wengualabs.com/huangli/">
 <link rel="icon" href="/huangli/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/huangli/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/huangli/img/apple-touch-icon.png">
@@ -212,6 +215,8 @@ section.sec.alt { background: var(--card); }
 .more-h { margin: 22px 0 0; font: 400 var(--t4) var(--song); }
 .more-h small { display: block; font: var(--t1)/1.6 var(--sans); color: var(--mo-3); }
 .more-h small a { color: var(--hong); text-decoration: underline; text-underline-offset: 3px; }
+.more-all { margin: 12px 0 0; font-size: var(--t2); }
+.more-all a { display: inline-block; padding: 10px 0; color: var(--hong); text-decoration: underline; text-underline-offset: 3px; }
 .more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
 .more li { display: flex; flex-direction: column; border: 1px solid var(--rule-2); border-radius: 12px; background: var(--xuan); font: var(--t1)/1.6 var(--sans); color: var(--mo-2); }
 .more b::after { content: "›"; margin-left: .35em; color: var(--mo-3); }
@@ -669,6 +674,7 @@ section.sec.alt { background: var(--card); }
       <li><a href="/huangli/app/#/pick?e=qifu"><b>祈福还愿</b>去寺庙、宫观求福</a></li>
       <li><a href="/huangli/app/#/pick?e=saomu"><b>扫墓祭墓</b>上坟祭拜、整修坟头</a></li>
     </ul>
+    <p class="more-all"><a href="/huangli/zeri/">不打开黄历，先看 112 件事各自哪天好 ›</a></p>
   </div>
 </section>
 
@@ -805,6 +811,8 @@ section.sec.alt { background: var(--card); }
     <p class="kicker">常见问题</p>
     <h2 class="sec">你可能想问</h2>
     <div class="faq">
+      <details><summary>这是算命软件吗？</summary><p>主要不是。问卦•黄历是挑日子用的：查每天的宜忌，给结婚、搬家、开业等要办的事选日子，每个结论写明出自哪部古书。另有起名、八字合婚、解梦等几项「推算」，也照古书一步一步推，每一步写明出处。择日和推算都是传统民俗文化，结论供参考。</p></details>
+      <details><summary>有广告吗？</summary><p>没有。不放广告，也不推送新闻资讯。</p></details>
       <details><summary>完全不懂黄历，能用吗？</summary><p>能。点「按事选日子」，选一件要办的事，就能免费看选日预告。以搬家为例，有上吉或次吉的日子时，会标出「本月首选」。只有「平」时，会标明「可考虑」。没有合适的日子也会说明。会员还能看逐日理由，术语附白话解释。</p></details>
       <details><summary>几部书说法不一样，听谁的？</summary><p>各书各自表态，合起来定等级：说宜的书越多、说忌的越少，等级越高（详见<a class="ul" href="#method">等级怎么定</a>）。填了「我家」，和你家生年相合的日子可能升一等。会员点开那一天，能看到每部书怎么说。</p></details>
       <details><summary>「典籍」里那么多书，都用在择日上吗？</summary><p>不全是。择日主要用八部古书。其他书有的补充时辰、方位，有的用于起名。收在「典籍」里的书都能读、能查。</p></details>
@@ -856,6 +864,7 @@ section.sec.alt { background: var(--card); }
   <nav aria-label="页脚">
     <a href="/">Wengua Labs 首页</a>
     <a href="/huangli/app/">黄历网页版</a>
+    <a href="/huangli/zeri/">按事看吉日</a>
     <a href="/meihua"><span class="nw">问卦•梅花易数</span></a>
     <a href="/company">公司介绍</a>
     <a href="/privacy#almanac">隐私政策 Privacy</a>
@@ -869,8 +878,8 @@ section.sec.alt { background: var(--card); }
 // 字表只收本页用到的字和词，由 apps/huangli/tests/site-fanti.test.ts 从 App 的 src/domain/fanti.ts 生成：
 // 改了本页文字后跑 MAKE_SITE_FANTI=1 npx vitest run tests/site-fanti.test.ts 重做；没重做的话这个测试会失败。
 // <fanti>
-var FJ = '问黄历办说为么内价开单场给择师帮数书选费时预无录会员据业间个资农腊没记鳌头览赞远两协纪张样从里这后显诹枢学综并对准当计讲义复见来几点过网络写冲岁询结总评与节气还发订双动带详属龙进门筛荐变级类页装墙铺顶营签约车户宝满请亲厂长试应烫殡愿庙宫观扫坟论处话参范围项纸词买针梦输声笔画读恋爱国传统经诗体粤语证区别权条账号确认阅续币种财虑余绍课较检马镑换仅实际额银组织暂规则断职馆连档谨横竖红图设备机导专题吗标适术释听谁态补于殓灵斩启攒寿丧妇钉旧医称务识隐维码链载电脑将筹栏简湾钦脉独调响终辈现驹栈运风转虚构脚';
-var FF = '問黃曆辦說為麼內價開單場給擇師幫數書選費時預無錄會員據業間個資農臘沒記鰲頭覽贊遠兩協紀張樣從裡這後顯諏樞學綜並對準當計講義復見來幾點過網絡寫沖歲詢結總評與節氣還發訂雙動帶詳屬龍進門篩薦變級類頁裝牆鋪頂營簽約車戶寶滿請親廠長試應燙殯願廟宮觀掃墳論處話參範圍項紙詞買針夢輸聲筆畫讀戀愛國傳統經詩體粵語證區別權條帳號確認閱續幣種財慮餘紹課較檢馬鎊換僅實際額銀組織暫規則斷職館連檔謹橫豎紅圖設備機導專題嗎標適術釋聽誰態補於殮靈斬啟攢壽喪婦釘舊醫稱務識隱維碼鏈載電腦將籌欄簡灣欽脈獨調響終輩現駒棧運風轉虛構腳';
+var FJ = '问黄历办说为么内价开单场给择师帮数书选费时预无录会员据业间个资农腊没记鳌头览赞远两协纪张样从里这后显诹枢学综并对准当计讲义复见来几点过网络写冲岁询结总评与节气还发订双动带详属龙进门筛荐变级类页装墙铺顶营签约车户宝满请亲厂长试应烫殡愿庙宫观扫坟论处话参范围项纸词买针梦输声笔画读恋爱国传统经诗体粤语证区别权条账号确认阅续币种财虑余绍课较检马镑换仅实际额银组织暂规则断职馆连档谨横竖红图设备机导专题软吗广闻讯标适术释听谁态补于殓灵斩启攒寿丧妇钉旧医称务识隐维码链载电脑将筹栏简湾钦脉独调响终辈现驹栈运风转虚构脚';
+var FF = '問黃曆辦說為麼內價開單場給擇師幫數書選費時預無錄會員據業間個資農臘沒記鰲頭覽贊遠兩協紀張樣從裡這後顯諏樞學綜並對準當計講義復見來幾點過網絡寫沖歲詢結總評與節氣還發訂雙動帶詳屬龍進門篩薦變級類頁裝牆鋪頂營簽約車戶寶滿請親廠長試應燙殯願廟宮觀掃墳論處話參範圍項紙詞買針夢輸聲筆畫讀戀愛國傳統經詩體粵語證區別權條帳號確認閱續幣種財慮餘紹課較檢馬鎊換僅實際額銀組織暫規則斷職館連檔謹橫豎紅圖設備機導專題軟嗎廣聞訊標適術釋聽誰態補於殮靈斬啟攢壽喪婦釘舊醫稱務識隱維碼鏈載電腦將籌欄簡灣欽脈獨調響終輩現駒棧運風轉虛構腳';
 var FW = '登录 登入 腊月 十二月 复核 複核 周四 週四 理发 理髮 周日 週日 周六 週六 剪发 剪髮 周末 週末 委托 委託 打印 列印 设备 裝置 导出 匯出 导入 匯入 链接 連結 注明 註明 合伙 合夥 服务器 伺服器';
 function toFan(s) {
   var o = '', i, w, k, c, n;
@@ -917,7 +926,10 @@ var FWL = [];
   }
   var cur = 'jian', saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { /* 私密窗口：按浏览器语言 */ }
-  set(saved === 'fan' || saved === 'jian' ? saved : /^zh-(hk|tw|mo|hant)\b/i.test(navigator.language || '') ? 'fan' : 'jian', false);
+  // 网址带 ?lang=zh-Hant（繁体页的固定地址，搜索引擎按 hreflang 收）时先按它显示，不记进偏好；规范地址也改成这个
+  var asked = /[?&]lang=zh-Hant\b/.test(location.search);
+  if (asked) { var cn = document.querySelector('link[rel=canonical]'); if (cn) cn.href = 'https://wengualabs.com/huangli/?lang=zh-Hant'; }
+  set(asked ? 'fan' : saved === 'fan' || saved === 'jian' ? saved : /^zh-(hk|tw|mo|hant)\b/i.test(navigator.language || '') ? 'fan' : 'jian', false);
   btn.addEventListener('click', function () { set(cur === 'fan' ? 'jian' : 'fan', true); });
 })();
 (function () {

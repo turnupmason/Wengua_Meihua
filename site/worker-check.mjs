@@ -24,4 +24,8 @@ for (const [from, to] of [['/meihua/assets/index-a.js', '/assets/index-a.js'], [
 }
 assert.equal(await go('/huangli/app/assets/d.js'), 200); // 黄历网页版自己的 assets 照旧转黄历 Worker
 assert.ok(seen.includes('HL /api/almanac'));
+// 黄历「按事看吉日」专题页与它的站点地图转黄历 Worker（2026-12-14）
+for (const [from, to] of [['/huangli/zeri/', '/zeri/'], ['/huangli/zeri/banjia', '/zeri/banjia'], ['/huangli/zeri', '/zeri'], ['/huangli/zeri/sitemap.xml', '/zeri/sitemap.xml']]) {
+  assert.equal(await go(from), 200, from); assert.equal(seen.at(-1), 'HL ' + to, from);
+}
 console.log('worker 404 check ok', isUnknownPage(new Request('https://x/a'), '/a'));
