@@ -17,6 +17,11 @@ export default {
       url.pathname = url.pathname.replace(/^\/huangli(\/app)?/, '');
       return env.HUANGLI.fetch(new Request(url, request));
     }
+    // 黄历「按事看吉日」专题页（2026-12-14）：/huangli/zeri/… 由黄历 Worker 按当天算好出页面（去掉 /huangli 转过去）；它的站点地图在 /huangli/zeri/sitemap.xml
+    if (url.pathname === '/huangli/zeri' || url.pathname.startsWith('/huangli/zeri/')) {
+      url.pathname = url.pathname.slice('/huangli'.length);
+      return env.HUANGLI.fetch(new Request(url, request));
+    }
     // 网页版 index.html 用相对路径（./assets/…、./icon.svg，iOS App 内用同一份）：从 /meihua/、/about/、/app/x 打开时，
     // 浏览器会到 /meihua/assets/… 取脚本，原来回的是网页 HTML，整页空白（2026-12-14 自查）。
     // /meihua/、/about/ 跳到不带斜杠的正式地址；/app/ 下面的路由照旧，相对路径取的文件改从根目录给。
