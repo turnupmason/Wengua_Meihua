@@ -10,6 +10,11 @@ export default {
       url.hostname = 'wengualabs.com';
       return Response.redirect(url.toString(), 301);
     }
+    // 苹果 Universal Links 验证（2026-12-15，黄历 D-0032）：微信登录完跳回问卦•黄历 App 用 https://wengualabs.com/huangli/wx/…
+    // 苹果要的是 JSON、不能跳转；以后梅花易数 App 要 Universal Link 也在 AASA 里加一项。
+    if (url.pathname === '/.well-known/apple-app-site-association') {
+      return new Response(JSON.stringify(AASA), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' } });
+    }
     // 问卦•黄历（独立仓库 turnupmason/Wengua_Huangli，Worker wengua-huangli）：网页版在 /huangli/app/，接口在 /huangli/api/*。
     // 去掉前缀后转给黄历 Worker；/huangli 介绍页本身是 public/huangli/ 里的静态文件，到不了这里。
     if (url.pathname === '/huangli/app') return Response.redirect(`${url.origin}/huangli/app/`, 301);
@@ -43,6 +48,9 @@ export default {
     return env.APP.fetch(request);
   },
 };
+
+// Team ID MQCLK7GGD2（Wengua Labs 的 Apple 开发者账号，公开值）
+const AASA = { applinks: { details: [{ appIDs: ['MQCLK7GGD2.com.wengualabs.huangli'], components: [{ '/': '/huangli/wx/*', comment: '微信登录回到问卦•黄历' }] }] } };
 
 const APP_PAGES = /^\/(index\.html|about\/?|meihua\/?|app(\/.*)?)?$/;
 

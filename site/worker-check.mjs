@@ -28,4 +28,10 @@ assert.ok(seen.includes('HL /api/almanac'));
 for (const [from, to] of [['/huangli/zeri/', '/zeri/'], ['/huangli/zeri/banjia', '/zeri/banjia'], ['/huangli/zeri', '/zeri'], ['/huangli/zeri/sitemap.xml', '/zeri/sitemap.xml']]) {
   assert.equal(await go(from), 200, from); assert.equal(seen.at(-1), 'HL ' + to, from);
 }
+// 苹果 Universal Links 验证文件（黄历微信登录，2026-12-15）：JSON、不跳转、认 /huangli/wx/*
+{
+  const r = await worker.fetch(new Request('https://wengualabs.com/.well-known/apple-app-site-association'), env);
+  assert.equal(r.status, 200); assert.equal(r.headers.get('Content-Type'), 'application/json');
+  assert.deepEqual((await r.json()).applinks.details[0], { appIDs: ['MQCLK7GGD2.com.wengualabs.huangli'], components: [{ '/': '/huangli/wx/*', comment: '微信登录回到问卦•黄历' }] });
+}
 console.log('worker 404 check ok', isUnknownPage(new Request('https://x/a'), '/a'));
