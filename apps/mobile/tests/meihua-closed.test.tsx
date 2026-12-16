@@ -53,12 +53,11 @@ describe('梅花易数即将上线', () => {
     const { container } = render(<WebWelcome page="home" onStart={() => (started += 1)} onLogin={() => {}} onNavigate={() => {}} />);
     expect(screen.queryByRole('button', { name: CAST })).toBeNull();
     expect(screen.queryByRole('button', { name: '问卦' })).toBeNull();
-    // 2026-12-09 首页改版：梅花易数收成一行「即将上线」，点了只去介绍页 /meihua，没有起卦按钮
-    const soon = [...container.querySelectorAll('.hm-mh-state')];
-    expect(soon.map((e) => seen(e))).toEqual(['即将上线']);
-    expect(soon[0].tagName).toBe('SPAN');
-    expect(soon[0].closest('a')?.getAttribute('href')).toBe('/meihua');
-    expect(container.querySelector('.hm-mh-start')).toBeNull();
+    // 2026-12-16 公司首页：两张产品卡并排；梅花易数标「即将上线」，只有「了解梅花易数」去 /meihua，没有起卦按钮
+    const cards = [...container.querySelectorAll('.co-card')];
+    expect(cards.map((c) => seen(c.querySelector('h2')!))).toEqual(['问卦•黄历', '问卦•梅花易数']);
+    expect(seen(cards[1].querySelector('.co-state')!)).toBe('即将上线');
+    expect([...cards[1].querySelectorAll('a, button')].map((e) => [seen(e), e.getAttribute('href')])).toEqual([['了解梅花易数', '/meihua']]);
     expect(screen.getAllByRole('link', { name: /打开黄历/ })[0].getAttribute('href')).toBe('/huangli/app/');
     expect(started).toBe(0);
   });
@@ -66,7 +65,8 @@ describe('梅花易数即将上线', () => {
   it('/meihua: show launch status and reading links; signed out, 梅花登录 stays', () => {
     const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
     expect(screen.queryByRole('button', { name: CAST })).toBeNull();
-    expect(seen(container.querySelector('.sh-eyebrow')!)).toContain('梅花易数 · 起卦即将上线');
+    expect(seen(container.querySelector('.sh-eyebrow')!)).toBe('起卦即将上线');
+    expect(seen(container.querySelector('.sn-brand')!)).toContain('问卦•梅花易数');
     expect(container.querySelector('.btn.is-soon')).toBeNull();
     expect(container.querySelector('.sh-ctas a.gold')?.getAttribute('href')).toBe('/meihua#reading');
     expect(container.querySelector('.sh-ctas a.line')?.getAttribute('href')).toBe('/meihua#online');
@@ -92,7 +92,7 @@ describe('梅花易数即将上线', () => {
     const button = screen.getByRole('button', { name: '菜单' });
     fireEvent.click(button);
     const link = container.querySelector<HTMLAnchorElement>('#site-menu a')!;
-    expect(seen(link)).toContain('黄历介绍');
+    expect(seen(link)).toContain('问卦•黄历');
     expect(link.getAttribute('href')).toBe('/huangli');
     link.focus();
     fireEvent.keyDown(link, { key: 'Escape' });

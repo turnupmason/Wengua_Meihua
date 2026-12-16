@@ -11,7 +11,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { keepTail } from '../keepTail';
 import { Capacitor } from '@capacitor/core';
 import { CLOUD, native } from '../services/cloud';
-import { BrandMark } from './BrandMark';
+import { BrandMark, HuangliMark, MeihuaMark } from './BrandMark';
 import { useBackLayer } from './edgeSwipe';
 import '../web-welcome.css';
 import '../site.css';
@@ -183,7 +183,7 @@ function TodayAlmanac({ about = false, web = false, onStart }: { about?: boolean
       </div>
       <div className="hl-more">
         <ul className="hl-points">
-          <li><b>112 件事</b><span>结婚、搬家、开业、动土、出行、入学……分 12 类，一件一件分开挑</span></li>
+          <li><b>117 件事</b><span>结婚、搬家、开业、动土、出行、入学……分 13 类，一件一件分开挑</span></li>
           <li><b>八部古书合看</b><span>七部书计票，再按《剋择讲义》复核。点开可看原文</span></li>
           <li><b>看家里人</b><span>填了「我家」，当天冲到家里谁会点名；婚嫁看两位新人</span></li>
           <li><b>历法逐日比对</b><span>{CALENDAR_CHECK}</span></li>
@@ -250,13 +250,13 @@ const VS_ROWS: [string, string, string, string, string][] = [
 ];
 
 /** 网页上「黄历择日」一行讲问卦•黄历；App 里讲自带的黄历。 */
-const vsRows = (web: boolean) => (web ? VS_ROWS.map((r) => (r[0] === '黄历择日' ? ([...r.slice(0, 4), '问卦•黄历：综合八部择日古书，112 件事整月标出吉日'] as typeof r) : r)) : VS_ROWS);
+const vsRows = (web: boolean) => (web ? VS_ROWS.map((r) => (r[0] === '黄历择日' ? ([...r.slice(0, 4), '问卦•黄历：综合八部择日古书，117 件事整月标出吉日'] as typeof r) : r)) : VS_ROWS);
 
 /** 网页上的「黄历」问答：讲问卦•黄历（与 /huangli 页、使用条款一致）。 */
 const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   group: '黄历',
   items: [
-    { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 112 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
+    { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 117 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
     { q: '黄历的宜忌依据什么？', a: `七部书分六组计票，再按第八部《剋择讲义》复核，分上吉、次吉、平、凶、大凶五等。点开可看各书原文。${CALENDAR_CHECK}。` },
     { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时和选日预告免费。有吉日会标明本月首选，只有「平」时会列出可考虑的日期。另有合适的周末时，也会给出最近的一天。日课单可先填资料，已定稿的单子仍能免费打印。会员可看逐日依据与办事时辰，也能筛日、比较和定稿。<a href="/huangli/#price">黄历会员</a>月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
@@ -691,41 +691,49 @@ function AppBar() {
   );
 }
 
-/** 两款产品卡（公司主页、关于我们）。 */
-/** 关于我们的黄历主卡：已上线的产品做主角。 */
-function HuangliBlock() {
+/** 两款产品并排（2026-12-16 创始人：首页是公司首页，两款产品并列）：首页与关于我们共用。各用自己的标志，名字写全。 */
+function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void }) {
   return (
-    <article className="hm-hl" aria-labelledby="hm-hl-name">
-      <div className="hm-hl-head">
-        <img src="/huangli/img/apple-touch-icon.png" width={56} height={56} alt="" />
-        <div>
-          <h2 id="hm-hl-name">问卦•黄历</h2>
-          <p className="hm-state">每日宜忌免费查，无需登录</p>
+    <div className="co-prods">
+      <article className="co-card is-live" aria-labelledby="co-hl">
+        <div className="co-card-head">
+          <HuangliMark className="co-pmark" />
+          <div>
+            <h2 id="co-hl">问卦•黄历</h2>
+            <p className="co-state">已上线</p>
+          </div>
         </div>
-      </div>
-      <div className="hm-ctas">
-        <a className="btn gold" href="/huangli/app/" aria-label="打开黄历，查看今日宜忌">今日宜忌</a>
-        <a className="btn hm-pick" href="/huangli/app/#/pick">按事选日子</a>
-      </div>
-      <HomeShortcuts />
-      <p className="hm-hl-desc">免费查选日预告，有吉日会标出本月首选。另有合适的周末时，也会列出最近的一天。会员可比较每天的宜忌、查看古书依据和推荐时辰，还能排日课单。</p>
-      <a className="hm-more" href="/huangli">了解黄历与价格<span className="hm-arrow" aria-hidden="true">›</span></a>
-    </article>
-  );
-}
-
-/** 梅花易数一行（首页与关于我们共用）：未开放时只是一行「即将上线」，不跟黄历抢位置。 */
-function MeihuaStrip({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void }) {
-  return (
-    <>
-      <a className="hm-mh" href="/meihua" onClick={onMeihua}>
-        <b className="nw">问卦•梅花易数</b>
-        <span className="hm-mh-state">{MEIHUA_OPEN ? '已开放' : '即将上线'}</span>
-        <span className="hm-mh-desc">立一个具体的问题，按《梅花易数》古法起卦，读为这一盘写定的断语。</span>
-        <span className="hm-mh-go" aria-hidden="true">›</span>
-      </a>
-      {MEIHUA_OPEN && <button type="button" className="btn line hm-mh-start" onClick={onStart}>开始问卦</button>}
-    </>
+        <p className="co-what">按要办的事挑日子。八部择日古书合看，定出上吉到大凶五等，每个结论都写明出自哪部书。</p>
+        <ul className="co-facts">
+          <li><b>117</b>件事可挑日子</li>
+          <li><b>8</b>部择日古书合看</li>
+          <li><b>免费</b>每日宜忌，无需登录</li>
+        </ul>
+        <div className="co-ctas">
+          <a className="btn gold" href="/huangli/app/">打开黄历</a>
+          <a className="btn line" href="/huangli">了解黄历</a>
+        </div>
+      </article>
+      <article className="co-card" aria-labelledby="co-mh">
+        <div className="co-card-head">
+          <MeihuaMark className="co-pmark" />
+          <div>
+            <h2 id="co-mh">问卦•梅花易数</h2>
+            <p className={`co-state${MEIHUA_OPEN ? '' : ' is-soon'}`}>{MEIHUA_OPEN ? '已开放' : '即将上线'}</p>
+          </div>
+        </div>
+        <p className="co-what">问一件具体的事，按《梅花易数》古法起卦，读为这一盘写定的断语：有出处，有应期，对错公开。</p>
+        <ul className="co-facts">
+          <li><b>4,608</b>篇断语，逐情形写定</li>
+          <li><b>到日</b>应期换算成具体日子</li>
+          <li><b>公开</b>网上卦例逐一对照，断错的也列出</li>
+        </ul>
+        <div className="co-ctas">
+          {MEIHUA_OPEN && <button type="button" className="btn gold" onClick={onStart}>开始问卦</button>}
+          <a className="btn line" href="/meihua" onClick={onMeihua}>了解梅花易数</a>
+        </div>
+      </article>
+    </div>
   );
 }
 
@@ -752,7 +760,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           </div>
         </div>
         <div className="strip">
-          <div><b>112</b><span>件事可挑日子，综合八部择日古书</span></div>
+          <div><b>117</b><span>件事可挑日子，综合八部择日古书</span></div>
           <div><b>52</b><span>部典籍，收录在问卦•黄历</span></div>
           <div><b>20+</b><span>部易学古籍，校理为梅花易数断语的依据</span></div>
           <div><b>0</b><span>广告与追踪，不出售任何数据</span></div>
@@ -763,7 +771,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         <div className="wrap">
           <p className="kicker">我们怎么做</p>
           <h2 className="sec">古籍为本，有据可查</h2>
-          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/#books">看一例搬家择日</a>，对照七部书的说法和当天的提醒。</p>
+          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/huangli/#start">看一例搬家择日</a>，对照七部书的说法和当天的提醒。</p>
           <div className="sh-pillars">
             <article><small>01</small><h3>古籍原文</h3><p>引用的原文不改字，订正的地方注明出处。</p></article>
             <article><small>02</small><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日综合八部古书，再按事项和已填资料考虑事主生年、住宅朝向。</p></article>
@@ -773,14 +781,11 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         </div>
       </section>
 
-      <section className="sh-hero hm-hero hm-prod" id="products">
+      <section className="sh-hero co-band" id="products">
         <div className="wrap">
-          <h2 className="hm-prod-h">我们的产品</h2>
-          <HuangliBlock />
-        </div>
-        <div className="wrap hm-next">
-          <MeihuaStrip onStart={onStart} onMeihua={onMeihua} />
-          <p className="hm-later">一个问卦账号，两款通用。<span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
+          <h2 className="co-band-h">我们的产品</h2>
+          <Products onStart={onStart} onMeihua={onMeihua} />
+          <p className="co-later">一个问卦账号，两款通用。<span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
         </div>
       </section>
 
@@ -794,83 +799,6 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
       </section>
     </>
   );
-}
-
-function HomeShortcuts() {
-  return (
-    <nav className="hm-shortcuts" aria-label="常用事项">
-      <a href="/huangli/app/#/pick?e=jiaqu">结婚</a>
-      <a href="/huangli/app/#/pick?e=banjia">搬家</a>
-      <a href="/huangli/app/#/pick?e=kaiye">开业</a>
-      <a href="/huangli/app/#/pick">全部 112 项<span aria-hidden="true"> ›</span></a>
-    </nav>
-  );
-}
-
-// 2027-09-11，北京时间，未填个人资料。与黄历 basisOf 的六组依据及 judged.zonghe 对照。
-const MOVING = [
-  ['《玉匣记》', '列为「入宅移居吉日」', '宜'],
-  ['《协纪辨方书》《诹吉便览》', '宜「移徙」', '宜'],
-  ['《鳌头通书》', '宜「移徙」', '宜'],
-  ['《臞仙肘后神枢》', '列为「地和」上吉日', '宜'],
-  ['《董公选择日要览》', '宜「入宅」', '宜'],
-  ['《历学会通》', '宜「移徙」', '宜'],
-];
-const OPENING = [
-  ['《玉匣记》', '癸巳日未列入「开张店肆吉日」，问卦按此计忌', '忌'],
-  ['《协纪辨方书》《诹吉便览》', '宜「开市」', '宜'],
-  ['《鳌头通书》', '未提及开市', '未提'],
-  ['《臞仙肘后神枢》', '列为「地和」上吉日', '宜'],
-  ['《董公选择日要览》', '宜「开张」', '宜'],
-  ['《历学会通》', '未提及开市', '未提'],
-];
-const EXAMPLES = {
-  banjia: { name: '搬家入宅', tier: '上吉', books: MOVING, why: '六票宜，没有忌票。', detail: '搬家入宅，六组依据都说宜，没有忌票，综合为上吉。' },
-  kaiye: { name: '开业开张', tier: '平', books: OPENING, why: '三票宜，一票忌。', detail: '三票宜、一票忌，两组未提，所以综合为平。' },
-};
-type Example = keyof typeof EXAMPLES;
-const exampleUrl = (id: Example) => `/huangli/app/#/pick?e=${id}&m=2027-09&d=2027-09-11`;
-
-function SampleSwitch({ value, choose }: { value: Example; choose: (id: Example) => void }) {
-  const options = ['banjia', 'kaiye'] as const;
-  const step = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
-    const buttons = [...e.currentTarget.querySelectorAll('button')];
-    const at = buttons.indexOf(e.target as HTMLButtonElement);
-    if (at < 0) return;
-    let next: number;
-    if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = buttons.length - 1;
-    else if (e.key === 'ArrowRight') next = (at + 1) % buttons.length;
-    else if (e.key === 'ArrowLeft') next = (at + buttons.length - 1) % buttons.length;
-    else return;
-    e.preventDefault();
-    buttons[next].focus();
-    choose(options[next]);
-  };
-  return (
-    <div className="hm-switch" role="group" aria-label="切换示例事项" onKeyDown={step}>
-      {options.map(id => (
-        <button key={id} type="button" aria-pressed={value === id} onClick={() => choose(id)}>{EXAMPLES[id].name}</button>
-      ))}
-    </div>
-  );
-}
-
-// 书名、表名与黄历的逐日对照一致。月表按八月、癸巳日查。
-const BOOK_SOURCES = [
-  ['玉匣', ''],
-  ['协纪', '查《钦定协纪辨方书》卷二十至三十一月表与《诹吉便览》逐日条。两书同源，合计一票。'],
-  ['鳌头', '查《鳌头通书大全》十二月逐日宜忌，八月癸巳日。'],
-  ['臞仙', '查明朱权《臞仙肘后神枢》逐月吉凶日。这里用的是当天总评。'],
-  ['董公', '查《董公选择日要览》十二月建除逐日，八月癸巳成日。'],
-  ['历学', '查《历学会通·中法选择部》逐日宜忌，八月癸巳日。'],
-];
-const JADE_TABLE = '/huangli/app/#/dianji/book?b=B018&d=dianji%2FB018.md';
-const JADE_ROWS = { banjia: '&l=434&h=入宅移居%20癸巳', kaiye: '&l=385&h=开张店肆' };
-
-function voteLabel(vote: string) {
-  return vote === '忌' ? '计忌' : vote;
 }
 
 function returnPoint(box: HTMLElement, link: HTMLAnchorElement) {
@@ -888,192 +816,35 @@ function rememberSource(e: React.MouseEvent<HTMLDivElement>) {
   window.history.replaceState({ ...window.history.state, wwReturn: returnPoint(e.currentTarget, link) }, '');
 }
 
-function BookVotes({ value }: { value: Example }) {
-  const [active, setActive] = useState<number | null>(() => window.history.state?.hmJade === value ? 0 : null);
-  const { books, detail } = EXAMPLES[value];
-  function show(index: number | null) {
-    setActive(index);
-    // 核对原书后返回这个历史条目时，仍能看到刚才的说明。
-    window.history.replaceState({ ...window.history.state, hmJade: index === 0 ? value : null }, '');
-  }
-  const selected = active === null ? null : books[active];
-  return (
-    <div onKeyDown={e => {
-      if (e.key !== 'Escape' || active === null) return;
-      e.currentTarget.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
-      show(null);
-    }}>
-      <div className="hm-tally" role="group" aria-label="按书查看依据">
-        {books.map(([book, , vote], index) => (
-          <button type="button" key={book} aria-label={voteLabel(vote) + ' ' + BOOK_SOURCES[index][0] + '，' + book + (vote === '忌' ? '，问卦计忌，原书未明言忌开业' : '')}
-            aria-expanded={active === index} aria-controls="hm-evidence"
-            onClick={e => {
-              e.currentTarget.focus({ preventScroll: true });
-              show(active === index ? null : index);
-            }}>
-            <span data-mark={vote}>{voteLabel(vote)}</span>
-            {BOOK_SOURCES[index][0]}
-          </button>
-        ))}
-      </div>
-      <div id="hm-evidence" hidden={!selected}>
-        {selected && active !== null && <>
-          <b>{selected[0]}</b> {selected[1]}。{BOOK_SOURCES[active][1]}
-          {active === 0 && <>
-            {value === 'kaiye' && '虽是成日，计票以开张吉日表为准。原书说「宜成、满、开日」，没有明说忌开业。'}
-            <div><a className="hm-more" href={JADE_TABLE + JADE_ROWS[value]}>免费核对{value === 'banjia' ? '入宅' : '开张'}吉日表<span aria-hidden="true"> →</span></a></div>
-          </>}
-        </>}
-      </div>
-      <p className="hm-verdict" role="status">
-        {value === 'kaiye' && active !== 0 && '《玉匣记》没把这天列为开张吉日，原书没有明说忌开业。问卦据此计忌。'}{detail}
-      </p>
-    </div>
-  );
-}
-
-function HowJudged({ value, choose }: { value: Example; choose: (id: Example) => void }) {
-  const item = EXAMPLES[value];
-  const finding = useRef<HTMLDivElement>(null);
-  function readBook(index: number) {
-    const stamp = finding.current?.querySelectorAll<HTMLButtonElement>('.hm-tally button')[index];
-    if (!stamp) return;
-    if (stamp.getAttribute('aria-expanded') !== 'true') stamp.click();
-    stamp.focus({ preventScroll: true });
-    // 展开后再量高度。能同时看见书名和说明时，保留对照位置。
-    requestAnimationFrame(() => {
-      if (document.activeElement !== stamp) return;
-      const evidence = finding.current?.querySelector('#hm-evidence');
-      if (evidence && (stamp.getBoundingClientRect().top < 80 || evidence.getBoundingClientRect().bottom > window.innerHeight)) {
-        stamp.scrollIntoView({ block: 'start' });
-      }
-    });
-  }
-  return (
-    <section className="sh-sec hm-case" id="books" aria-labelledby="hm-case-h">
-      <div className="wrap hm-case-in">
-        <div className="hm-case-copy">
-          <p className="kicker">七书计票 · <time dateTime="2027-09-11">2027 年 9 月 11 日</time></p>
-          <h2 className="sec" id="hm-case-h">同一天，为什么<br />搬家上吉，开业却平？</h2>
-          <p>《协纪》《诹吉》同源，合算一票。七书计票后，再按《剋择讲义》复核。点书名查出处。</p>
-          <SampleSwitch value={value} choose={choose} />
-          <div ref={finding} className="hm-finding">
-            <BookVotes key={value} value={value} />
-          </div>
-        </div>
-        <figure className="hm-sheet">
-          <figcaption className="hm-sheet-head">
-            <span className="hm-sheet-ev">选日示例 · {item.name}</span>
-            <span className="hm-sheet-day">2027 年 9 月 11 日</span>
-            <span className="hm-sheet-lunar">周六 · 农历八月十一 · 癸巳日 · 成日</span>
-            <span className="hm-sheet-tier" data-tier={item.tier}>{item.tier}</span>
-          </figcaption>
-          <ul className="hm-sheet-books">
-            {item.books.map(([book, why, vote], index) => (
-              <li key={book}><button type="button" aria-controls="hm-evidence" onClick={() => readBook(index)}>{book}</button><span className="hm-yi" data-vote={vote}>{voteLabel(vote)}</span><span className="hm-why">{why}</span></li>
-            ))}
-          </ul>
-          <p className="hm-votes">《协纪辨方书》和《诹吉便览》合计一票。{value === 'kaiye'
-            ? '这天虽是成日，问卦按开张吉日表计忌。《玉匣记》未明言忌开业。另两书未提开市，不计票。'
-            : '《玉匣记》列入宅吉日，另几部书用「移徙」一词。问卦查搬家时会对照这两种说法。'}</p>
-          <p className="hm-sheet-note"><b>怎么看</b>先看{item.name}的等级。同等级再比较值日。这天是朱雀黑道，柳宿值日，古书说凶。</p>
-          <a className="hm-more" href={exampleUrl(value)}>查示例当天的{item.name}日历<span className="hm-arrow" aria-hidden="true">→</span></a>
-        </figure>
-        <div className="hm-own">
-          <a className="btn" href={`/huangli/app/#/pick?e=${value}`}>{value === 'banjia' ? '给我家选搬家日' : '为店铺选开业日'}<span className="hm-arrow" aria-hidden="true">→</span></a>
-          <p className="hm-scope">选日预告免费，家人资料可选填。逐日古书详解需会员。</p>
-          <a className="hm-more" href="/huangli/#price">查看黄历价格<span className="hm-arrow" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function readExample(): Example {
-  return window.history.state?.hmExample === 'kaiye' ? 'kaiye' : 'banjia';
-}
-
-function CompanyHome({ onStart, onMeihua, onAbout, onBooks }: { onBooks: (e: React.MouseEvent) => void; onStart: () => void; onMeihua: (e: React.MouseEvent) => void; onAbout: (e: React.MouseEvent) => void }) {
-  // 只把示例记在当前历史条目，分享链接和真正的选日资料不受影响。
-  const [example, setExample] = useState(readExample);
-  useEffect(() => {
-    const restore = () => setExample(readExample());
-    window.addEventListener('popstate', restore);
-    return () => window.removeEventListener('popstate', restore);
-  }, []);
-  function choose(next: Example) {
-    if (next === example) return;
-    setExample(next);
-    window.history.replaceState({ ...window.history.state, hmExample: next, hmJade: null }, '');
-  }
-  const item = EXAMPLES[example];
+function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void }) {
   return (
     <>
-      <section className="sh-hero hm-hero">
-        <div className="wrap hm-in">
-          <div className="hm-copy">
-            <p className="hm-label">问卦 <span>·</span> 黄历</p>
-            <h1>挑一个好日子，<br />看八部古书怎么说。</h1>
-            <p className="hm-lead">七部书分六组计票，第八部复核。</p>
-            <div className="hm-ctas">
-              <a className="btn gold" href="/huangli/app/">查看今日黄历</a>
-              <a className="btn hm-pick" href="/huangli/app/#/pick">按事选日子</a>
-            </div>
-            <p className="hm-free">每日宜忌和选日预告免费，无需登录</p>
-            <HomeShortcuts />
-          </div>
-          <div className="hm-almanac">
-            <div className="hm-orbit" aria-hidden="true">
-              <svg viewBox="-260 -260 520 520">
-                <circle r="252" /><circle r="232" />
-                {Array.from({ length: 24 }, (_, i) => (
-                  <path key={i} transform={`rotate(${15 * i})`} d={i % 6 ? 'M0 -252v11' : 'M0 -259l4 7-4 7-4-7zM0 -245v19'} />
-                ))}
-              </svg>
-            </div>
-            <div className="hm-paper">
-              <div className="hm-month"><span><BrandMark />选日示例</span><time dateTime="2027-09-11">2027 年 9 月<span className="hm-inline-day"> 11 日</span></time></div>
-              <div className="hm-date">
-                <time dateTime="2027-09-11">11</time>
-                <div><b>星期六</b><span>农历八月十一</span><span>癸巳日 · 成日</span></div>
-              </div>
-              <SampleSwitch value={example} choose={choose} />
-              <a className="hm-answer" href={exampleUrl(example)}>
-                <span><b key={example} data-tier={item.tier}>{item.tier}</b>{item.why}</span>
-                <span>查这天<small className="sr-only">，2027 年 9 月 11 日的{item.name}结果</small> <bdi aria-hidden="true">›</bdi></span>
-              </a>
-              <div className="hm-basis"><span>北京时间 · 未填个人资料</span><a href="#books" onClick={onBooks}>看择日依据 ↓</a></div>
-            </div>
+      <section className="sh-hero co-hero">
+        <div className="wrap co-in">
+          <figure className="co-sign">
+            <BrandMark className="co-mark" />
+            <figcaption>门里一个兑卦。《说卦》说「兑为口」，门中有口，就是「问」。</figcaption>
+          </figure>
+          <div className="co-copy">
+            <h1><span className="nw">按古籍择日、起卦，</span><br /><span className="nw">每个结论都有出处。</span></h1>
+            <p className="co-lead">问卦把择日和易学古籍一部一部整理出来，做成普通人用得上的工具。</p>
           </div>
         </div>
-      </section>
-      <HowJudged value={example} choose={choose} />
-      <section className="hm-other" aria-labelledby="hm-labs">
-        <div className="wrap hm-next">
-          <div className="hm-signature">
-            <BrandMark />
-            <div>
-              <h2 id="hm-labs">问卦的「问」</h2>
-              <p>《说卦》说「兑为口」。把兑卦放进门里，就成了问卦的标记。</p>
-              <a className="hm-more" href="/about" onClick={onAbout}>关于问卦<span className="hm-arrow" aria-hidden="true">→</span></a>
-            </div>
-          </div>
-          <div>
-            <MeihuaStrip onStart={onStart} onMeihua={onMeihua} />
-            <p className="hm-later"><span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
-          </div>
+        <div className="wrap">
+          <Products onStart={onStart} onMeihua={onMeihua} />
+          <p className="co-later"><span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
         </div>
       </section>
       <section className="sh-sec hm-acct" id="account">
         <div className="wrap hm-acct-in">
           <div>
             <h2 className="sec"><span className="nw">一个问卦账号，</span><span className="nw">两款通用</span></h2>
-            <p className="hm-acct-lead">两款产品可以共用账号。黄历的「我家」和日课单的完整记录、起名收藏保存在当前浏览器里，换机前请先备份。选日会向服务器发送部分推算条件。梅花易数的问事录、笔记和收藏登录后随账号同步。</p>
+            <p className="hm-acct-lead">梅花易数的问事录、笔记和收藏登录后随账号同步。黄历的「我家」、日课单和起名收藏只存在当前浏览器里，换设备前请先备份。</p>
           </div>
           <dl>
             <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱验证码登录。<a className="hm-more" href="/support#login">登录帮助</a></dd></div>
-            <div><dt>会员</dt><dd>梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员仅限黄历。月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}未取消会自动续费。<a className="hm-more" href="/support#cancel">如何取消订阅</a></dd></div>
-            <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据。<a className="hm-more" href="/privacy#almanac">黄历隐私说明</a><a className="hm-more" href="/about" onClick={onAbout}>关于我们<span className="hm-arrow" aria-hidden="true">›</span></a></dd></div>
+            <div><dt>会员</dt><dd>黄历会员月付 US$5.99、年付 US$29.99，只含黄历；梅花易数会员（含永久会员）也能用黄历会员功能。{TRIAL_NOTE}未取消会自动续费。<a className="hm-more" href="/support#cancel">如何取消订阅</a></dd></div>
+            <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据；选日子只把推算要用的条件发给服务器。<a className="hm-more" href="/privacy#almanac">黄历隐私说明</a></dd></div>
           </dl>
         </div>
       </section>
@@ -1296,7 +1067,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             {i}
           </a>,
         ];
-    return onClose ? items : [<a key="huangli" href="/huangli">黄历介绍{i}</a>, ...items];
+    return onClose ? items : [<a key="huangli" href="/huangli"><span className="nw">问卦•黄历</span>{i}</a>, ...items];
   };
   const themeBtn = (
     <button type="button" className="sn-icon" onClick={toggleTheme} aria-label={dark ? '切换到日间模式' : '切换到夜间模式'} title={dark ? '日间模式' : '夜间模式'}>
@@ -1315,13 +1086,24 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           </button>
         )}
-        <a className="sn-brand" aria-label="问卦 Wengua Labs" href="/" onClick={goClose(onClose ? 'welcome' : 'home')}>
-          <BrandMark />
-          <span>
-            <b>问卦</b>
-            <small>WENGUA LABS</small>
-          </span>
-        </a>
+        {/* 2026-12-16 创始人：梅花易数页用梅花易数自己的标志和全名；首页、关于我们用公司标志 */}
+        {page === 'welcome' ? (
+          <a className="sn-brand is-product" aria-label="问卦•梅花易数" href="/meihua" onClick={goClose('welcome')}>
+            <MeihuaMark />
+            <span>
+              <b>问卦•梅花易数</b>
+              <small>WENGUA LABS</small>
+            </span>
+          </a>
+        ) : (
+          <a className="sn-brand" aria-label="问卦 Wengua Labs" href="/" onClick={goClose(onClose ? 'welcome' : 'home')}>
+            <BrandMark />
+            <span>
+              <b>问卦</b>
+              <small>WENGUA LABS</small>
+            </span>
+          </a>
+        )}
         <nav className="sn-links" aria-label="网页导航">
           {navLinks(false)}
           <a href="/about" className={page === 'about' ? 'on' : ''} onClick={goClose('about')}>
@@ -1557,7 +1339,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   );
 
   const content = page === 'home' ? (
-    <CompanyHome onBooks={go('home', 'books')} onStart={onStart} onMeihua={go('welcome')} onAbout={go('about')} />
+    <CompanyHome onStart={onStart} onMeihua={go('welcome')} />
   ) : page === 'welcome' ? (
         <>
           {/* 首屏（2026-12-03 用户：官网首页就是介绍我们公司，点「开始问卦」再去起卦）。 */}
@@ -1566,7 +1348,8 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <InkHills />
             <div className="wrap sh-hero-in">
               <div className="sh-hero-copy">
-                <p className="sh-eyebrow">问卦•梅花易数{!MEIHUA_OPEN && <span className="is-soon"> · 起卦即将上线</span>}</p>
+                {/* 顶栏已写全名，这里只说状态 */}
+                {!MEIHUA_OPEN && <p className="sh-eyebrow is-soon">起卦即将上线</p>}
                 <h1>
                   <span>一件事，一卦，</span>
                   <br />
