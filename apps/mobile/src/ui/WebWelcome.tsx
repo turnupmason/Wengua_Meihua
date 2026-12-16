@@ -760,8 +760,9 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           </div>
         </div>
         <div className="strip">
-          <div><b>117</b><span>件事可挑日子，综合八部择日古书</span></div>
-          <div><b>52</b><span>部典籍，收录在问卦•黄历</span></div>
+          {/* 117 件事、八部书写在下面的产品卡里，这里不重复 */}
+          <div><b>57</b><span>部典籍，在问卦•黄历里能读原文</span></div>
+          <div><b>2</b><span>款产品，一个问卦账号通用</span></div>
           <div><b>20+</b><span>部易学古籍，校理为梅花易数断语的依据</span></div>
           <div><b>0</b><span>广告与追踪，不出售任何数据</span></div>
         </div>
@@ -771,7 +772,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         <div className="wrap">
           <p className="kicker">我们怎么做</p>
           <h2 className="sec">古籍为本，有据可查</h2>
-          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/huangli/#start">看一例搬家择日</a>，对照七部书的说法和当天的提醒。</p>
+          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/huangli/#start">看一例搬家择日</a>，对照八部书的说法和当天的提醒。</p>
           <div className="sh-pillars">
             <article><small>01</small><h3>古籍原文</h3><p>引用的原文不改字，订正的地方注明出处。</p></article>
             <article><small>02</small><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日综合八部古书，再按事项和已填资料考虑事主生年、住宅朝向。</p></article>
@@ -785,7 +786,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         <div className="wrap">
           <h2 className="co-band-h">我们的产品</h2>
           <Products onStart={onStart} onMeihua={onMeihua} />
-          <p className="co-later">一个问卦账号，两款通用。<span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
+          <p className="co-later"><span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
         </div>
       </section>
 
