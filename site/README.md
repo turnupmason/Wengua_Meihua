@@ -8,7 +8,8 @@ are plain pages kept here.
   every other request goes to the web app's Worker `wengua-app` (`apps/mobile`, `worker/index.ts`)
   through the `APP` service binding.
 - **问卦•黄历** (2026-12-07, the founder: wengualabs.com is the company's homepage, with both products):
-  `/huangli` is the static page `public/huangli/` (copied from `turnupmason/Wengua_Huangli` `site/huangli/`);
+  `/huangli/` (the introduction page) and `/huangli/img/*` are forwarded to the same Worker as `/intro/…` (since 2026-12-16 the
+  page is built from Wengua_Huangli `site/huangli/`; this repository no longer keeps a copy, and `/huangli` redirects to `/huangli/`);
   `/huangli/app/` (the 黄历 web app) and `/huangli/api/*` go, with the prefix taken off, to the Worker
   `wengua-huangli` through the `HUANGLI` service binding. That Worker is deployed from the Wengua_Huangli
   repository (`apps/huangli`) and must exist before this site can deploy. Steps: Wengua_Huangli `docs/site/INTEGRATION.md`.
@@ -34,10 +35,8 @@ are plain pages kept here.
   bundle), so `/meihua/` or `/app/x` used to fetch `/meihua/assets/…` and get HTML back — a blank page. `worker.js`
   now sends `/meihua/` and `/about/` to the slash-less address (301) and serves `assets/…` and `icon.svg` asked for
   under `/about/`, `/meihua/` or `/app/…` from the root.
-- **/huangli** is a copy of `turnupmason/Wengua_Huangli` `site/huangli/`. On 2026-12-09 it was recoloured here to the
-  黄历 app's redesign (ink buttons; green only for 宜/吉, red only for 忌/凶), its screenshots retaken from that redesign,
-  and given its own share card `huangli/img/og.png`. The same files are on Wengua_Huangli branch
-  `claude/site-huangli-sync` (commit `112fccc`, local only): merge both together, or the next copy from there undoes this.
+- **/huangli/** (2026-12-16, the founder: the 黄历 introduction does not belong in this repository) is served by the Worker
+  `wengua-huangli` from Wengua_Huangli `site/huangli/`; edit it there. The copy that used to live in `public/huangli/` is gone.
 - **Terms of Use** (2026-12-09, draft for the founder): `public/terms.html`, one page for every product (梅花易数 and 黄历); it has no copy in the app. The app's membership sheet still links Apple's standard EULA unless `VITE_TERMS_URL` is set.
 - **Privacy policy**: `public/privacy.html` is a copy of `apps/mobile/public/legal/privacy.html`. Edit the
   app's copy, then copy it here; `apps/mobile/tests/paywall.test.tsx` checks that the two match.

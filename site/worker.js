@@ -16,7 +16,17 @@ export default {
       return new Response(JSON.stringify(AASA), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' } });
     }
     // 问卦•黄历（独立仓库 turnupmason/Wengua_Huangli，Worker wengua-huangli）：网页版在 /huangli/app/，接口在 /huangli/api/*。
-    // 去掉前缀后转给黄历 Worker；/huangli 介绍页本身是 public/huangli/ 里的静态文件，到不了这里。
+    // 去掉前缀后转给黄历 Worker。
+    // 介绍页 /huangli/ 与它的图片 /huangli/img/*（2026-12-16 创始人：黄历的介绍不放在梅花易数仓库）：黄历 Worker 从它自己仓库的
+    // site/huangli/ 构建成 /intro/，这里只转发；本仓库不再有 public/huangli/。
+    if (url.pathname === '/huangli' || url.pathname === '/huangli/index.html') {
+      url.pathname = '/huangli/';
+      return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname === '/huangli/' || url.pathname.startsWith('/huangli/img/')) {
+      url.pathname = '/intro' + url.pathname.slice('/huangli'.length);
+      return env.HUANGLI.fetch(new Request(url, request));
+    }
     if (url.pathname === '/huangli/app') return Response.redirect(`${url.origin}/huangli/app/`, 301);
     if (url.pathname.startsWith('/huangli/app/') || url.pathname.startsWith('/huangli/api/')) {
       url.pathname = url.pathname.replace(/^\/huangli(\/app)?/, '');
