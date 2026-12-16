@@ -475,8 +475,9 @@
 .ww .co-card-head { display: flex; align-items: center; gap: 14px; }
 .ww .co-pmark { flex: none; width: 44px; height: 44px; color: var(--jin); }
 .ww .co-card h2 { margin: 0; font: 400 24px/1.25 var(--song); letter-spacing: .05em; color: var(--ya); white-space: nowrap; }
-.ww .co-state { margin: 5px 0 0; font-size: 13.5px; color: var(--jin); }
-.ww .co-state.is-soon { display: inline-block; padding: 0 8px; border: 1px dashed rgba(198, 177, 139, .7); border-radius: 4px; line-height: 22px; }
+/* 两张卡的状态签同高，下面的说明才对齐：已上线实线框，即将上线虚线框 */
+.ww .co-state { display: inline-block; margin: 5px 0 0; padding: 0 8px; border: 1px solid rgba(198, 177, 139, .55); border-radius: 4px; font-size: 13.5px; line-height: 22px; color: var(--jin); }
+.ww .co-state.is-soon { border-style: dashed; border-color: rgba(198, 177, 139, .7); }
 .ww .co-what { margin: 16px 0 0; font-size: 15.5px; line-height: 1.85; color: var(--ya-2); }
 .ww .co-facts { display: grid; margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--gold-rule); }
 .ww .co-facts li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gold-rule); font-size: 14.5px; line-height: 1.6; color: var(--ya-2); }
