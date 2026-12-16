@@ -28,4 +28,12 @@ assert.ok(seen.includes('HL /api/almanac'));
 for (const [from, to] of [['/huangli/zeri/', '/zeri/'], ['/huangli/zeri/banjia', '/zeri/banjia'], ['/huangli/zeri', '/zeri'], ['/huangli/zeri/sitemap.xml', '/zeri/sitemap.xml']]) {
   assert.equal(await go(from), 200, from); assert.equal(seen.at(-1), 'HL ' + to, from);
 }
+// 黄历介绍页由黄历 Worker 出（2026-12-16）：/huangli/ 与 /huangli/img/* 转成 /intro/…；/huangli、/huangli/index.html 跳到 /huangli/
+for (const [from, to] of [['/huangli/', '/intro/'], ['/huangli/img/today.webp', '/intro/img/today.webp'], ['/huangli/?lang=hant', '/intro/']]) {
+  assert.equal(await go(from), 200, from); assert.equal(seen.at(-1), 'HL ' + to, from);
+}
+for (const [from, to] of [['/huangli', '/huangli/'], ['/huangli?x=1', '/huangli/?x=1'], ['/huangli/index.html', '/huangli/']]) {
+  const r = await worker.fetch(new Request('https://wengualabs.com' + from), env);
+  assert.equal(r.status, 301, from); assert.equal(r.headers.get('Location'), 'https://wengualabs.com' + to, from);
+}
 console.log('worker 404 check ok', isUnknownPage(new Request('https://x/a'), '/a'));
