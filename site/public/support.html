@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>帮助 · Wengua Labs Support</title>
+<title>帮助 · Wengua Labs</title>
 <meta name="description" content="Help with Wengua Labs apps (问卦•黄历 and 问卦•梅花易数): purchases, subscriptions, refunds, your account and your data.">
 <link rel="canonical" href="https://wengualabs.com/support">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#1b221f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wengua Labs">
-<meta property="og:title" content="帮助 · Wengua Labs Support">
+<meta property="og:title" content="帮助 · Wengua Labs">
 <meta property="og:description" content="问卦•黄历与问卦•梅花易数的帮助：购买与订阅、退款、账号与记录。Help with purchases, subscriptions, refunds and your account.">
 <meta property="og:url" content="https://wengualabs.com/support">
 <meta property="og:image" content="https://wengualabs.com/og.png">
@@ -122,7 +122,7 @@
 .k-en { margin-left: .6em; letter-spacing: 0; } /* 中英并列：英文跟在中文后，空开，不用「·」串 */
   .page-index { display:flex; flex-wrap:wrap; gap:0 16px; margin:8px 0 20px; border-bottom:1px solid var(--rule); }
   .page-index a { display:inline-flex; min-height:44px; align-items:center; min-width:44px; font-size:16px; text-underline-offset:4px; }
-  main :is(h1,h2,h3)[id] { scroll-margin-top:88px; }
+  main :is(h1,h2,h3)[id], #english { scroll-margin-top:88px; }
   main { overflow-wrap:anywhere; }
   a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
   .sn .sn-go, .sn-brand, .sn-links a, .sf-links a, .back-top { display: inline-flex; min-height: 44px; align-items: center; }
@@ -198,7 +198,7 @@ document.addEventListener('focusin', dismiss);
 document.addEventListener('click', dismiss);
 matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.open = false; });
 </script>
-<section class="head"><div><p lang="en">Support</p><h1 id="site-content" tabindex="-1">帮助</h1><p class="sub">问卦•黄历与<span class="nw">问卦•梅花易数</span>：购买与订阅、<span class="nw">账号与记录。</span>没找到答案，请来信。</p></div></section>
+<section class="head"><div><h1 id="site-content" tabindex="-1">帮助</h1><p class="sub">问卦•黄历与<span class="nw">问卦•梅花易数</span>：购买与订阅、<span class="nw">账号与记录。</span>没找到答案，请来信。</p></div></section>
 
 <main class="page">
   <nav class="page-index" aria-label="本页目录"><a href="#login">登录帮助</a><a href="#almanac">黄历会员与换机</a><a href="#purchase">梅花易数与购买</a><a href="#cancel">取消订阅</a><a href="#refund">退款</a><a href="#records">账号与记录</a><a href="#english" lang="en">English</a></nav>
@@ -206,7 +206,6 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
   <div class="contact">
     来信请寄：<a href="mailto:support@wengualabs.com">support@wengualabs.com</a><br>
     <span>我们会在两个工作日内回复。</span>
-    <span lang="en">Write to us. We reply within two business days.</span>
   </div>
 
   <h2 id="login" tabindex="-1">登录帮助</h2>
@@ -239,7 +238,8 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
   <a class="back-top" href="#top">回到顶部 ↑</a>
 <hr>
   <div lang="en">
-  <h2 id="english" tabindex="-1">Sign-in help</h2>
+  <p id="english" tabindex="-1">Write to <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>. We reply within two business days.</p>
+  <h2>Sign-in help</h2>
   <p>Use the same Apple, Google or email account you used for the original purchase. If an email code is missing, check the address and your spam folder. Never send support your password, sign-in code or card details.</p>
   <h2>Plum Blossom and purchases</h2>
   <h3>Restore a purchase on a new phone</h3>
@@ -265,7 +265,7 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
   <p>Complete My family and commission records, along with saved names, stay in this browser and do not sync with your account. Date queries send selected details to the server. Clearing browser data or changing devices loses them, so export your family and commission data and keep a copy of any saved names first.</p>
 
   </div>
-  <a class="back-top" href="#top">回到顶部 · <span lang="en">Back to top</span> ↑</a>
+  <a class="back-top" href="#top">回到顶部 ↑</a>
   </div>
 </main>
 

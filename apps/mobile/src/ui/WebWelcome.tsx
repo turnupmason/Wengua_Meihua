@@ -843,9 +843,9 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             <p className="hm-acct-lead">梅花易数的问事录、笔记和收藏登录后随账号同步。黄历的「我家」、日课单和起名收藏只存在当前浏览器里，换设备前请先备份。</p>
           </div>
           <dl>
-            <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱验证码登录。<a className="hm-more" href="/support#login">登录帮助</a></dd></div>
-            <div><dt>会员</dt><dd>黄历会员月付 5.99 美元、年付 29.99 美元，只含黄历；梅花易数会员（含永久会员）也能用黄历会员功能。{TRIAL_NOTE}未取消会自动续费。<a className="hm-more" href="/support#cancel">如何取消订阅</a></dd></div>
-            <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据；选日子只把推算要用的条件发给服务器。<a className="hm-more" href="/privacy#almanac">黄历隐私说明</a></dd></div>
+            <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱<span className="nw">验证码登录。</span><a className="hm-more" href="/support#login">登录帮助</a></dd></div>
+            <div><dt>会员</dt><dd>黄历会员月付 5.99 美元、年付 29.99 美元，只含黄历；梅花易数会员（含永久会员）也能用黄历会员功能。{TRIAL_NOTE}未取消会<span className="nw">自动续费。</span><a className="hm-more" href="/support#cancel">如何取消订阅</a></dd></div>
+            <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据；选日子只把推算要用的条件<span className="nw">发给服务器。</span><a className="hm-more" href="/privacy#almanac">黄历隐私说明</a></dd></div>
           </dl>
         </div>
       </section>
