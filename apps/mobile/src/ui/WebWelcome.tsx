@@ -258,7 +258,7 @@ const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   items: [
     { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 117 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
     { q: '黄历的宜忌依据什么？', a: `七部书分六组计票，再按第八部《剋择讲义》复核，分上吉、次吉、平、凶、大凶五等。点开可看各书原文。${CALENDAR_CHECK}。` },
-    { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时和选日预告免费。有吉日会标明本月首选，只有「平」时会列出可考虑的日期。另有合适的周末时，也会给出最近的一天。日课单可先填资料，已定稿的单子仍能免费打印。会员可看逐日依据与办事时辰，也能筛日、比较和定稿。<a href="/huangli/#price">黄历会员</a>月付 US$5.99，年付 US$29.99。{TRIAL_NOTE}</> },
+    { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时和选日预告免费。有吉日会标明本月首选，只有「平」时会列出可考虑的日期。另有合适的周末时，也会给出最近的一天。日课单可先填资料，已定稿的单子仍能免费打印。会员可看逐日依据与办事时辰，也能筛日、比较和定稿。<a href="/huangli/#price">黄历会员</a>月付 5.99 美元，年付 29.99 美元。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
   ],
 };
@@ -756,7 +756,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
             <BrandMark />
             <h3>Wengua Labs LLC</h3>
             <p><a href={MAIL}>support@wengualabs.com</a></p>
-            <p><a href="/company">公司介绍<span className="k-en" lang="en">About Wengua Labs</span> ›</a></p>
+            <p><a href="/company">公司介绍 ›</a></p>
           </div>
         </div>
         <div className="strip">
@@ -844,7 +844,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
           </div>
           <dl>
             <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱验证码登录。<a className="hm-more" href="/support#login">登录帮助</a></dd></div>
-            <div><dt>会员</dt><dd>黄历会员月付 US$5.99、年付 US$29.99，只含黄历；梅花易数会员（含永久会员）也能用黄历会员功能。{TRIAL_NOTE}未取消会自动续费。<a className="hm-more" href="/support#cancel">如何取消订阅</a></dd></div>
+            <div><dt>会员</dt><dd>黄历会员月付 5.99 美元、年付 29.99 美元，只含黄历；梅花易数会员（含永久会员）也能用黄历会员功能。{TRIAL_NOTE}未取消会自动续费。<a className="hm-more" href="/support#cancel">如何取消订阅</a></dd></div>
             <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据；选日子只把推算要用的条件发给服务器。<a className="hm-more" href="/privacy#almanac">黄历隐私说明</a></dd></div>
           </dl>
         </div>
@@ -1208,7 +1208,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <BrandMark />
                 <h3>Wengua Labs LLC</h3>
                 <p>做易学与术数的应用。</p>
-                <p><a href={COMPANY}>公司介绍<span className="k-en" lang="en">About Wengua Labs</span> ›</a></p>
+                <p><a href={COMPANY}>公司介绍 ›</a></p>
                 <p><a href={MAIL}>support@wengualabs.com</a></p>
               </div>
             </div>

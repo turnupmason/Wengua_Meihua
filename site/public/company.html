@@ -53,12 +53,11 @@ a { color: inherit; text-decoration: none; }
 .hero .kicker { color: var(--jin); }
 .company-index { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; }
 .company-index a { display: inline-flex; align-items: center; min-height: 44px; color: var(--jin); text-decoration: underline; text-underline-offset: 5px; }
-#apps, #method, #contact { scroll-margin-top: 84px; }
+#apps, #method, #contact, #en { scroll-margin-top: 84px; }
 .hero .main { display: grid; grid-template-columns: 1fr minmax(0, 300px); gap: 64px; align-items: center; padding-top: 88px; padding-bottom: 96px; }
 .hero h1 { margin: 22px 0 0; font: 400 58px/1.2 var(--song); letter-spacing: .04em; }
 .hero h1 small { display: block; margin-top: 12px; font: 400 22px var(--song); letter-spacing: .3em; color: var(--jin); }
 .hero .lead { margin: 26px 0 0; max-width: 34em; font: 17px/1.95 var(--song-body); color: var(--ya-2); }
-.hero .lead.en { margin-top: 14px; font: 15px/1.8 var(--sans); }
 .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .hero .mark { justify-self: center; width: 180px; fill: var(--jin); }
 
@@ -76,7 +75,6 @@ a { color: inherit; text-decoration: none; }
 .prod .state { display: inline-block; margin-left: 10px; padding: 1px 10px; border: 1px solid var(--rule); border-radius: 4px; font: 13px/1.7 var(--sans); vertical-align: 5px; letter-spacing: .02em; color: var(--mo-2); }
 .prod .body { grid-column: 2; }
 .prod .body p { margin: 10px 0 0; max-width: 44em; font-size: 16px; line-height: 1.85; color: var(--mo-2); }
-.prod .body p.en { font-size: 14px; line-height: 1.75; color: var(--mo-3); }
 .prod .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
 .link { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--mo); border-bottom: 1px solid var(--rule); padding-bottom: 1px; }
 .link:hover { border-color: var(--mo); }
@@ -84,12 +82,19 @@ a { color: inherit; text-decoration: none; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
 .card { padding: 24px 26px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); }
 .card h4 { margin: 0; font: 400 19px var(--song); letter-spacing: .05em; }
-.card h4 span { display: block; margin-top: 4px; font: 14px var(--sans); letter-spacing: .02em; color: var(--tong); }
 .card p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.85; color: var(--mo-2); }
-.card p.en { font-size: 13.5px; color: var(--mo-3); }
+/* 英文另起一节：中文在前，英文集中在页尾（2026-12-16 创始人「谁前谁后，怎么弄，你来决定」） */
+.en-sec h2 { letter-spacing: 0; }
+.en-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 28px; }
+.en-cols h3 { margin: 0; font: 400 20px/1.4 var(--song); }
+.en-cols .en-state { margin: 6px 0 0; font-size: 14px; color: var(--mo-3); }
+.en-cols p { margin: 12px 0 0; max-width: 38em; font-size: 15.5px; line-height: 1.75; color: var(--mo-2); }
+.en-contact { margin: 28px 0 0; font-size: 15.5px; color: var(--mo-2); }
+.en-contact a { color: var(--jin); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 719px) { .en-cols { grid-template-columns: 1fr; gap: 28px; } }
 .cards-h { margin: 48px 0 0; font: 400 22px var(--song); letter-spacing: .05em; }
 
-.method { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 36px; }
+.method { max-width: 46em; margin-top: 36px; } /* 英文移到页尾后只剩中文一段 */
 .method p { margin: 0; font-size: 16px; line-height: 1.95; color: var(--mo-2); }
 .method p:first-child { font: 16px/2 var(--song-body); color: var(--mo); }
 
@@ -106,7 +111,6 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
   .hero .mark { display: none; }
   .hero h1 { font-size: 44px; }
   .cards { grid-template-columns: 1fr 1fr; }
-  .method { grid-template-columns: 1fr; gap: 20px; }
   .sec { padding: 64px 0; }
 }
 @media (max-width: 600px) {
@@ -195,7 +199,6 @@ html.dark .hero, html.dark .contact { border-bottom: 1px solid var(--gold-rule);
   @media (min-width: 720px) { .sn-in { padding: 0 20px 0 24px; } .sn-menu nav { padding-left: 24px; padding-right: 24px; } }
   @media (max-width: 719px) { .sf-in, .sf-legal, .wrap { padding: 0 16px; } }
   .nw { white-space: nowrap; } /* 产品名整块不断行 */
-.k-en { margin-left: .6em; letter-spacing: 0; } /* 中英并列：英文跟在中文后，空开，不用「·」串 */
   .sn .sn-go, .sn-brand, .sn-links a, .sf-links a, .back-top { display: inline-flex; min-height: 44px; align-items: center; }
   .sn-menu nav { max-height: calc(100dvh - 64px); overflow-y: auto; }
   .sn-menu[open] summary { background: rgba(198, 177, 139, .16); }
@@ -265,15 +268,14 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <section class="hero">
   <div class="main wrap">
     <div>
-      <p class="kicker">公司介绍<span class="k-en" lang="en">About the company</span></p>
+      <p class="kicker">公司介绍</p>
       <h1 id="site-content" tabindex="-1">Wengua Labs<small>易学与术数</small></h1>
       <p class="lead">Wengua Labs LLC 开发和运营两款易学与择日应用。问卦•黄历已上线，<span class="nw">问卦•梅花易数</span>即将上线；大六壬、奇门、紫微等门类陆续推出。</p>
       <div class="ctas">
         <a class="btn gold" href="/huangli/app/">打开黄历</a>
         <a class="btn line" href="/about#how">了解整理方法</a>
       </div>
-      <nav class="company-index" aria-label="本页目录"><a href="#apps">两款产品</a><a href="#method">断语来源</a><a href="#contact">联系我们</a></nav>
-      <p class="lead en" lang="en">We build apps for the <i>I Ching</i> and traditional Chinese date selection. Every result shows the classical text it comes from. Wengua Almanac <span class="nw">(问卦•黄历)</span> is available now; Wengua · Plum Blossom I Ching <span class="nw">(问卦•梅花易数)</span> is coming soon. More traditions are on the way.</p>
+      <nav class="company-index" aria-label="本页目录"><a href="#apps">两款产品</a><a href="#method">断语来源</a><a href="#contact">联系我们</a><a href="#en" lang="en">English</a></nav>
     </div>
     <svg class="mark" viewBox="20 18 60 66" role="img" aria-label="Wengua Labs 标志"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg>
   </div>
@@ -282,19 +284,18 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <main>
 <section class="sec" id="apps" tabindex="-1">
   <div class="wrap">
-    <p class="kicker">我们的产品<span class="k-en" lang="en">Our apps</span></p>
+    <p class="kicker">我们的产品</p>
     <h2>两款产品，一个问卦账号</h2>
-    <p class="sub">两款产品可使用同一个问卦账号。<span lang="en">One Wengua account works in both apps.</span></p>
+    <p class="sub">两款产品可使用同一个问卦账号。</p>
     <div class="prods">
       <article class="prod">
         <img src="/huangli/img/apple-touch-icon.png" width="88" height="88" alt="">
         <div>
-          <h3>问卦•黄历<span class="state">已上线<span class="k-en" lang="en">Available now</span></span></h3>
-          <p class="en-name" lang="en">Wengua Almanac — 网页版，手机、电脑都能用；iPhone 版先上美区，安卓版筹备中</p>
+          <h3>问卦•黄历<span class="state">已上线</span></h3>
+          <p class="en-name">网页版，手机、电脑都能用；iPhone 版先上美区，安卓版筹备中</p>
         </div>
         <div class="body">
           <p>按要办的事选日子：结婚、搬家、开业……选一件事，好日子标在日历上，每一天用白话写明理由与出处。七部书计票后按《剋择讲义》复核，再按事项和已填资料考虑事主生年、住宅朝向。每日宜忌和本月首选日免费。会员可查看逐日依据，筛日并定稿日课单。</p>
-          <p class="en" lang="en">Pick a day for what you plan to do — a wedding, a move, an opening. Good days are marked on the calendar, and each day’s reasons are written in plain words with their sources. Seven classical almanacs are weighed day by day, together with the family’s birth years and the facing of the house. Daily guidance and the first monthly pick are free. Members can check daily sources and finalize date reports.</p>
           <div class="acts">
             <a class="btn ink" href="/huangli/app/">打开黄历</a>
             <a class="link" href="/huangli">产品介绍与价格</a>
@@ -304,12 +305,11 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
       <article class="prod">
         <img src="/icon.png" width="88" height="88" alt="">
         <div>
-          <h3><span class="nw">问卦•梅花易数</span><span class="state">即将上线<span class="k-en" lang="en">Coming soon</span></span></h3>
-          <p class="en-name" lang="en">Wengua · Plum Blossom I Ching — iPhone、网页版</p>
+          <h3><span class="nw">问卦•梅花易数</span><span class="state">即将上线</span></h3>
+          <p class="en-name">iPhone 与网页版</p>
         </div>
         <div class="body">
           <p>立一个具体的问题，按《梅花易数》古法起卦，排出本卦、互卦、变卦；再读专为这一盘写的断语：成不成、卡在哪、应期在哪几天。</p>
-          <p class="en" lang="en">Ask one specific question, cast the hexagram by the Plum Blossom method, and read the judgment written for exactly that chart: whether it works out, what stands in the way, and which days matter.</p>
           <div class="acts">
             <a class="btn ink" href="/meihua#reading">读一篇完整断语</a>
             <a class="link" href="/meihua">了解梅花易数</a>
@@ -320,33 +320,52 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 
     <h3 class="cards-h"><span class="nw">问卦•梅花易数</span>的断语</h3>
     <div class="cards">
-      <div class="card"><h4>一盘一篇，逐篇人工审核<span>One chart, one reading</span></h4><p>每一问都按六十四卦、六个动爻、十二个月令，4,608 种情形各写一篇，人工审过才上线。</p><p class="en" lang="en">Each question has a reading for every hexagram, moving line and month — 4,608 charts — each approved by a person before it goes out.</p></div>
-      <div class="card"><h4>结论明确<span>A clear answer</span></h4><p>体用定成败，月令定轻重：成不成、有什么条件、卡在哪里，都写清楚。</p><p class="en" lang="en">Body and Use (体用) decide the outcome; the month decides its weight.</p></div>
-      <div class="card"><h4>依据可查<span>Sources you can check</span></h4><p>详断列出体用、旺衰与引文出处。</p><p class="en" lang="en">Each full reading lists its reasoning and the sources it quotes.</p></div>
-      <div class="card"><h4>应期到日<span>Timing to the day</span></h4><p>从起卦那天往后推，写出哪几天、是什么事、是吉是凶。</p><p class="en" lang="en">Counting from the day you cast, the reading gives the dates, what each brings, and whether it is good or bad.</p></div>
-      <div class="card"><h4>一事一问<span>Asked once</span></h4><p>事业、财运、感情、家宅、寻物，都细分成具体的问题。七天内重复问同一件事，会先提醒你。</p><p class="en" lang="en">Each area is broken into real questions; asking the same thing again within seven days brings a reminder first.</p></div>
-      <div class="card"><h4>不做广告与追踪<span>No ads, no tracking</span></h4><p>起过的卦存在你的账户里，只有你自己能看；我们不出售任何数据。</p><p class="en" lang="en">Your casts are kept with your account and readable only by you. We never sell your data.</p></div>
+      <div class="card"><h4>一盘一篇，逐篇人工审核</h4><p>每一问都按六十四卦、六个动爻、十二个月令，4,608 种情形各写一篇，人工审过才上线。</p></div>
+      <div class="card"><h4>结论明确</h4><p>体用定成败，月令定轻重：成不成、有什么条件、卡在哪里，都写清楚。</p></div>
+      <div class="card"><h4>依据可查</h4><p>详断列出体用、旺衰与引文出处。</p></div>
+      <div class="card"><h4>应期到日</h4><p>从起卦那天往后推，写出哪几天、是什么事、是吉是凶。</p></div>
+      <div class="card"><h4>一事一问</h4><p>事业、财运、感情、家宅、寻物，都细分成具体的问题。七天内重复问同一件事，会先提醒你。</p></div>
+      <div class="card"><h4>不做广告与追踪</h4><p>起过的卦存在你的账户里，只有你自己能看；我们不出售任何数据。</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec" id="method" tabindex="-1">
   <div class="wrap">
-    <p class="kicker">断语怎么来的<span class="k-en" lang="en">How the readings are made</span></p>
+    <p class="kicker">断语怎么来的</p>
     <h2>自研易学模型，人工逐篇审核</h2>
     <div class="method">
-      <p>梅花易数的断语出自我们自研的易学模型：以开源大模型为基础，用二十余部易学古籍专门训练，配合自建的断语库。每一篇先经 AI 校验，再由人工逐篇审核，通过后才上线。</p>
-      <p lang="en">Plum Blossom readings come from our own I Ching model, built on an open-source foundation model and trained by us on twenty-some classical I Ching texts, working with our own library of readings. Each reading is checked by AI, then reviewed and approved by a person before it is released.</p>
+      <p>梅花易数的断语出自我们自研的易学模型：以开源大模型为基础，用二十余部易学古籍专门训练，配合自建的断语库。每一篇先由程序自动校验，再由人工逐篇审核，通过后才上线。</p>
     </div>
     <div class="contact" id="contact" tabindex="-1">
-      <b>联系我们<span class="k-en" lang="en">Contact</span></b>
+      <b>联系我们</b>
       <span>问题与建议请来信：<a href="mailto:support@wengualabs.com">support@wengualabs.com</a></span>
     </div>
   </div>
 </section>
+
+<section class="sec en-sec" id="en" lang="en" tabindex="-1">
+  <div class="wrap">
+    <h2>In English</h2>
+    <p class="sub">Wengua Labs LLC builds apps for the <i>I Ching</i> and traditional Chinese date selection. Every result shows the classical text it comes from. One Wengua account works in both apps.</p>
+    <div class="en-cols">
+      <div>
+        <h3>Wengua Almanac <span class="nw">(问卦•黄历)</span></h3>
+        <p class="en-state">Available now on the web, for phone and computer. The iPhone app launches in the US first; Android is in preparation.</p>
+        <p>Pick a day for what you plan to do — a wedding, a move, an opening. Good days are marked on the calendar, and each day’s reasons are written in plain words with their sources. Seven classical almanacs are weighed day by day and checked against an eighth, together with the family’s birth years and the facing of the house. Daily guidance and the first pick of each month are free; members see every day’s sources and can finalize printable date reports.</p>
+      </div>
+      <div>
+        <h3>Wengua · Plum Blossom I Ching <span class="nw">(问卦•梅花易数)</span></h3>
+        <p class="en-state">Coming soon on iPhone and the web.</p>
+        <p>Ask one specific question, cast the hexagram by the Plum Blossom method, and read the judgment written for exactly that chart: whether it works out, what stands in the way, and which days matter. Each question has a reading for every hexagram, moving line and month — 4,608 charts. Readings come from our own I Ching model, trained on twenty-some classical texts; each is checked automatically, then reviewed and approved by a person before release. Your casts stay with your account and are readable only by you. No ads, no tracking, and we never sell your data.</p>
+      </div>
+    </div>
+    <p class="en-contact">Contact: <a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p>
+  </div>
+</section>
 </main>
 
-<footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>做易学与术数的应用。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦•黄历</b><a href="/huangli">产品介绍</a><a href="/huangli/app/">打开黄历</a></div><div><b><span class="nw">问卦•梅花易数</span></b><a href="/meihua#method">我们的方法</a><a href="/meihua#reading">一次问卦</a><a href="/meihua#price">价格</a><a href="/meihua#faq">常见问题</a></div><div><b>公司</b><a href="/about">关于我们</a><a href="/company">公司介绍 Company</a><a href="/privacy">隐私政策 Privacy</a><a href="/terms">使用条款 Terms</a><a href="/support">帮助 Support</a></div></nav></div><p class="sf-legal">依传统易学所作的解读，供参考，不是对未来的保证。<span class="nw">© 2026 Wengua Labs LLC</span></p></footer>
+<footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>做易学与术数的应用。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦•黄历</b><a href="/huangli">产品介绍</a><a href="/huangli/app/">打开黄历</a></div><div><b><span class="nw">问卦•梅花易数</span></b><a href="/meihua#method">我们的方法</a><a href="/meihua#reading">一次问卦</a><a href="/meihua#price">价格</a><a href="/meihua#faq">常见问题</a></div><div><b>公司</b><a href="/about">关于我们</a><a href="/company">公司介绍</a><a href="/privacy">隐私政策</a><a href="/terms">使用条款</a><a href="/support">帮助</a></div></nav></div><p class="sf-legal">依传统易学所作的解读，供参考，不是对未来的保证。<span class="nw">© 2026 Wengua Labs LLC</span></p></footer>
 <script>/* 段尾不剩一个字：每段最后两个字用 U+2060 连起来（Safari 没有可用的 pretty）；与 apps/mobile/src/keepTail.ts 同一段 */(function(){var T=/([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;document.querySelectorAll('p,li,dd,summary,figcaption,span,b').forEach(function(el){if((el.textContent||'').trim().length<3)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,l=null;while((n=w.nextNode()))if(/[^\s，。、；：！？）」』》”’.,;:!?)]/.test(n.data))l=n;if(l&&T.test(l.data))l.data=l.data.replace(T,'$1\u2060$2')})})();</script>
 </body>
 </html>
