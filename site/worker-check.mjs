@@ -15,7 +15,7 @@ assert.equal(await go('/huangli/app/'), 200);
 assert.equal(await go('/huangli/api/almanac'), 200);
 assert.ok(seen.includes('ASSETS /404.html'));
 // 带斜杠的 /meihua/、/about/ 跳到正式地址（查询串照带）；/app/ 下相对路径取的文件从根目录给（2026-12-14）
-for (const [from, to] of [['/meihua/', '/meihua'], ['/about/?x=1', '/about?x=1']]) {
+for (const [from, to] of [['/meihua/', '/meihua'], ['/about/?x=1', '/about?x=1'], ['/company', '/about'], ['/company.html', '/about']]) {
   const r = await worker.fetch(new Request('https://wengualabs.com' + from), env);
   assert.equal(r.status, 301, from); assert.equal(r.headers.get('Location'), 'https://wengualabs.com' + to, from);
 }

@@ -1,7 +1,7 @@
 # wengualabs.com
 
 Since 2026-12-02 wengualabs.com is the web app itself (the user's direction): the homepage, 关于我们,
-the online-case comparison and casting all live on this one address. Only `/company` (the company introduction, in Chinese and English), `/privacy`, `/support` and `/terms`
+the online-case comparison and casting all live on this one address. `/company` was folded into `/about` (301 in `worker.js`). Only `/privacy`, `/support` and `/terms`
 are plain pages kept here.
 
 - `worker.js` (the Cloudflare Worker `wengualabs`): `www.wengualabs.com` is sent on to `wengualabs.com`;
@@ -14,7 +14,7 @@ are plain pages kept here.
   `wengua-huangli` through the `HUANGLI` service binding. That Worker is deployed from the Wengua_Huangli
   repository (`apps/huangli`) and must exist before this site can deploy. Steps: Wengua_Huangli `docs/site/INTEGRATION.md`.
 - `/` is the company homepage (both products); the 梅花易数 introduction moved to `/meihua` (`apps/mobile/src/ui/WebWelcome.tsx`).
-- `public/`: `company.html`, `privacy.html`, `support.html`, `terms.html` (each carries its own styles, in the homepage's look) and `icon.png`. These are served first, as they are.
+- `public/`: `privacy.html`, `support.html`, `terms.html` (each carries its own styles, in the homepage's look) and `icon.png`. These are served first, as they are.
 - `app.wengualabs.com` stays attached to `wengua-app` only for builds made before 2026-12-02: they read
   their 断语 from `app.wengualabs.com/api/reading`. New builds read `wengualabs.com/api/reading`; any page on
   the old address is sent on to `wengualabs.com`. Once no such build is in use, the address can be removed.
@@ -22,9 +22,9 @@ are plain pages kept here.
   `npx wrangler@4.156.2 deploy`, run from this folder. Builds and their logs are under the Worker's **Deployments** tab.
 - **Site polish (2026-12-09, branch `claude/site-redesign`)**: `robots.txt`, `sitemap.xml`, `favicon.ico`,
   `apple-touch-icon.png` and the share card `og.png` (1200×630; `/`, `/about` and `/meihua` use it through
-  `apps/mobile/index.html`) live in `public/`. The four plain pages (`company`, `support`, `privacy`, `terms`) share one
+  `apps/mobile/index.html`) live in `public/`. The three plain pages (`support`, `privacy`, `terms`) share one
   header and footer, copied into each page: the same as the homepage's (`.sn`, `.sf` in `apps/mobile/src/site.css`).
-  Change one, change all five with `404.html` (and copy `privacy.html` to the app, below). They follow the homepage's
+  Change one, change all four with `404.html` (and copy `privacy.html` to the app, below). They follow the homepage's
   day/night choice (`localStorage` `wengua.web.theme`), else the system. The header is opaque on purpose: iPhone Safari
   takes the status-bar colour from it (a see-through header left a cream strip above it).
 - **404**: `worker.js` answers an address that is no page with `public/404.html` and status 404 (through the `ASSETS`

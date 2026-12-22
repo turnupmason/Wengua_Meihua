@@ -61,7 +61,7 @@ export function initialWelcome(): WelcomePage | null {
 }
 
 const MAIL = 'mailto:support@wengualabs.com';
-const COMPANY = 'https://wengualabs.com/company';
+const COMPANY = 'https://wengualabs.com/about';
 
 /** Six lines, bottom first ('1' whole, '0' broken); `mv` is the moving line (1–6). */
 function Gua({ l, mv = 0 }: { l: string; mv?: number }) {
@@ -137,36 +137,6 @@ function GoldDust() {
   );
 }
 
-/** A number that counts up once it scrolls into view. */
-function CountUp({ value }: { value: number }) {
-  const ref = useRef<HTMLElement>(null);
-  const [n, setN] = useState(value);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    setN(0);
-    let raf = 0;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const step = (t: number) => {
-        const k = Math.min(1, (t - t0) / 1200);
-        setN(Math.round(value * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
-  return <b ref={ref}>{n}</b>;
-}
-
-
 const CALENDAR_CHECK = '1901 至 2099 年的农历和节气按香港天文台《公历与农历对照表》逐日核对，日干支另用儒略日算法核对';
 
 /** 首页与关于页的「黄历择日」：左边说清楚做什么，右边是今天这一页黄历。 */
@@ -184,7 +154,7 @@ function TodayAlmanac({ about = false, web = false, onStart }: { about?: boolean
       <div className="hl-more">
         <ul className="hl-points">
           <li><b>117 件事</b><span>结婚、搬家、开业、动土、出行、入学……分 13 类，一件一件分开挑</span></li>
-          <li><b>八部古书合看</b><span>七部书计票，再按《剋择讲义》复核。点开可看原文</span></li>
+          <li><b>八部古书合看</b><span>哪部说宜、哪部说忌，逐部列出，合起来定等级</span></li>
           <li><b>看家里人</b><span>填了「我家」，当天冲到家里谁会点名；婚嫁看两位新人</span></li>
           <li><b>历法逐日比对</b><span>{CALENDAR_CHECK}</span></li>
         </ul>
@@ -257,7 +227,7 @@ const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   group: '黄历',
   items: [
     { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 117 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli">问卦•黄历介绍</a>。</> },
-    { q: '黄历的宜忌依据什么？', a: `七部书分六组计票，再按第八部《剋择讲义》复核，分上吉、次吉、平、凶、大凶五等。点开可看各书原文。${CALENDAR_CHECK}。` },
+    { q: '黄历的宜忌依据什么？', a: `八部择日古书逐日合看，分上吉、次吉、平、凶、大凶五等，点开可看各书怎么说。${CALENDAR_CHECK}。` },
     { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时和选日预告免费。有吉日会标明本月首选，只有「平」时会列出可考虑的日期。另有合适的周末时，也会给出最近的一天。日课单可先填资料，已定稿的单子仍能免费打印。会员可看逐日依据与办事时辰，也能筛日、比较和定稿。<a href="/huangli/#price">黄历会员</a>月付 5.99 美元，年付 29.99 美元。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员（含永久会员）可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
   ],
@@ -498,10 +468,11 @@ function ProofCases({ onMore }: { onMore: (e: React.MouseEvent) => void }) {
   return (
     <>
       <div className="proof-nums">
-        <div><CountUp value={data.total} /><span>例公开卦例</span></div>
-        <div className="same"><CountUp value={data.same} /><span>例按本站口径算断对，含部分应验</span></div>
-        <div className="opp"><CountUp value={data.opposite} /><span>例断错，原因逐一写明</span></div>
+        <div><b>{data.total}</b><span>例公开卦例</span></div>
+        <div className="same"><b>{data.same}</b><span>例算断对，含部分应验</span></div>
+        <div className="opp"><b>{data.opposite}</b><span>例断错，原因逐一写明</span></div>
       </div>
+      <p className="proof-how"><b>怎么算断对：</b>本馆断成、后来也成，断不成、后来也没成，或只应验了一部分，都算；方向相反的算断错。由我们自己对照，样本小，不是准确率。</p>
       <div className="pcases">
         {picks.map((c) => (
           <article key={c.id} className={`pcase ${c.match}`}>
@@ -703,16 +674,17 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
             <p className="co-state">已上线</p>
           </div>
         </div>
-        <p className="co-what">按要办的事挑日子。八部择日古书合看，定出上吉到大凶五等，每个结论都写明出自哪部书。</p>
+        <p className="co-what">按要办的事挑日子。八部择日古书合看，定出上吉到大凶五等，每个结论都写明出自哪部书。另有起名、合婚、解梦、看方位等 20 项推算。</p>
         <ul className="co-facts">
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日古书合看</li>
-          <li><b>免费</b>每日宜忌，无需登录</li>
+          <li><b>免费</b>每日宜忌，不用登录，没有广告</li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">打开黄历</a>
           <a className="btn line" href="/huangli">了解黄历</a>
         </div>
+        <p className="co-price"><a href="/huangli/#price">会员价格 ›</a></p>
       </article>
       <article className="co-card" aria-labelledby="co-mh">
         <div className="co-card-head">
@@ -737,7 +709,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
   );
 }
 
-/** 关于我们（2026-12-07，创始人：「关于我们是介绍我们的」）：介绍 Wengua Labs 本身；产品各自的介绍在 /huangli、/meihua。 */
+/** 关于我们（2026-12-07，创始人：「关于我们是介绍我们的」）：介绍 Wengua Labs 本身。第十轮 p34-4 起原来的静态页 /company 并进来，旧地址由 site/worker.js 跳到这里。 */
 function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void }) {
   return (
     <>
@@ -750,18 +722,23 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
               <br />
               做有出处的易学应用。
             </h1>
-            <p className="lead">Wengua Labs 做易学与术数的应用：一部一部整理古籍，做成普通人用得上的工具，每个结论都追得到古籍原文。</p>
+            <p className="lead">Wengua Labs 做易学与术数的应用：一部一部整理古籍，做成普通人用得上的工具，每个结论都写明出自哪部书。</p>
+            <figure className="co-sign">
+              <BrandMark className="co-mark" />
+              <figcaption>我们的标志：门里一个兑卦。《说卦》说「兑为口」，门中有口，就是「问」。</figcaption>
+            </figure>
           </div>
-          <div className="company">
-            <BrandMark />
-            <h3>Wengua Labs LLC</h3>
-            <p><a href={MAIL}>support@wengualabs.com</a></p>
-            <p><a href="/company">公司介绍 ›</a></p>
-          </div>
+          <dl className="co-info">
+            <div><dt>公司</dt><dd>Wengua Labs LLC</dd></div>
+            <div><dt>注册地</dt><dd>美国弗吉尼亚州</dd></div>
+            <div><dt>产品</dt><dd>问卦•黄历（已上线）<br /><span className="nw">问卦•梅花易数</span>（{MEIHUA_OPEN ? '已开放' : '即将上线'}）</dd></div>
+            <div><dt>收入</dt><dd>会员订阅；不接广告，不卖数据</dd></div>
+            <div><dt>联系</dt><dd><a href={MAIL}>support@wengualabs.com</a><br />两个工作日内回复</dd></div>
+          </dl>
         </div>
         <div className="strip">
           {/* 117 件事、八部书写在下面的产品卡里，这里不重复 */}
-          <div><b>57</b><span>部典籍，在问卦•黄历里能读原文</span></div>
+          <div><b>58</b><span>部典籍，其中古籍 48 部，在问卦•黄历里可读可查</span></div>
           <div><b>2</b><span>款产品，一个问卦账号通用</span></div>
           <div><b>20+</b><span>部易学古籍，校理为梅花易数断语的依据</span></div>
           <div><b>0</b><span>广告与追踪，不出售任何数据</span></div>
@@ -770,14 +747,13 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
 
       <section className="sh-sec" id="how">
         <div className="wrap">
-          <p className="kicker">我们怎么做</p>
           <h2 className="sec">古籍为本，有据可查</h2>
-          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/huangli/#start">看一例搬家择日</a>，对照八部书的说法和当天的提醒。</p>
+          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/huangli/#example">看一例搬家择日</a>，对照八部书的说法和当天的提醒。</p>
           <div className="sh-pillars">
-            <article><small>01</small><h3>古籍原文</h3><p>引用的原文不改字，订正的地方注明出处。</p></article>
-            <article><small>02</small><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日综合八部古书，再按事项和已填资料考虑事主生年、住宅朝向。</p></article>
-            <article><small>03</small><h3>人工审读</h3><p>梅花易数的断语经人工逐篇审读；择日规则每一条都有古籍依据。</p></article>
-            <article><small>04</small><h3>对错公开</h3><p>卦例对照连断错的一并列出；古书说法不同的，各书原话都看得到。</p></article>
+            <article><h3>引文不改字</h3><p>引用的原文不改字，订正的地方注明出处。</p></article>
+            <article><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日综合八部古书，再按事项和已填资料考虑事主生年、住宅朝向。</p></article>
+            <article><h3>人工审读</h3><p>梅花易数的断语经人工逐篇审读；择日规则每一条都有古籍依据。</p></article>
+            <article><h3>对错公开</h3><p>卦例对照连断错的一并列出；古书说法不同的，各书原话都看得到。</p></article>
           </div>
         </div>
       </section>
@@ -790,12 +766,29 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         </div>
       </section>
 
-      <section className="honest">
-        <div className="wrap cols">
-          <div><p className="kicker">联系我们</p><h2 className="sec">有问题、有建议，都欢迎来信</h2></div>
-          <div>
-            <p>来信请寄 <a href={MAIL}>support@wengualabs.com</a>。一件事后来怎样了、哪里写得不对，都欢迎告诉我们。</p>
+      <section className="sh-sec" id="contact">
+        <div className="wrap">
+          <h2 className="sec"><span className="nw">有问题、有建议，</span><span className="nw">欢迎来信</span></h2>
+          <p className="sec-lead">来信请寄 <a href={MAIL}>support@wengualabs.com</a>。一件事后来怎样了、哪里写得不对，都欢迎告诉我们。</p>
+        </div>
+      </section>
+
+      <section className="sh-sec alt co-en" id="en" lang="en">
+        <div className="wrap">
+          <h2 className="sec">In English</h2>
+          <p className="sec-lead">Wengua Labs LLC, registered in Virginia, USA, builds apps for traditional Chinese date selection and the <i>I Ching</i>. Every result names the classical book it comes from. One Wengua account works in both apps.</p>
+          <div className="co-en-cols">
+            <div>
+              <h3>Wengua Almanac <span className="nw">(问卦•黄历)</span></h3>
+              <p>Pick a good day for a move, a wedding, an opening, an interview or a haircut. Eight classical almanacs are compared day by day, and the reasons for each day are written in plain words with their sources. Daily guidance and the first pick of each month are free, with no ads and no sign-in. Available now on the web, for phone and computer. The iPhone app launches in the US first; Android is in preparation.</p>
+              <p><a href="/huangli/app/">Open the almanac ›</a></p>
+            </div>
+            <div>
+              <h3>Wengua · Plum Blossom I Ching <span className="nw">(问卦•梅花易数)</span></h3>
+              <p>Coming soon on iPhone and the web. Ask one specific question, cast the hexagram by the Plum Blossom method, and read the judgment written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts, reviewed and approved by a person before release.</p>
+            </div>
           </div>
+          <p>Contact: <a href={MAIL}>support@wengualabs.com</a>. We reply within two business days.</p>
         </div>
       </section>
     </>
@@ -821,19 +814,32 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
   return (
     <>
       <section className="sh-hero co-hero">
-        <div className="wrap co-in">
-          <figure className="co-sign">
-            <BrandMark className="co-mark" />
-            <figcaption>门里一个兑卦。《说卦》说「兑为口」，门中有口，就是「问」。</figcaption>
-          </figure>
-          <div className="co-copy">
-            <h1><span className="nw">按古籍择日、起卦，</span><br /><span className="nw">每个结论都有出处。</span></h1>
-            <p className="co-lead">问卦把择日和易学古籍一部一部整理出来，做成普通人用得上的工具。</p>
+        <div className="wrap hm-in">
+          <div>
+            <h1><span className="nw">挑个好日子，</span><br /><span className="nw">也告诉你为什么好。</span></h1>
+            <p className="co-lead">搬家、领证、开业、面试……选一件事，八部择日古书一起看，说法不一也照实写。</p>
+            <div className="hm-ctas">
+              <a className="btn gold" href="/huangli/app/">打开黄历</a>
+              <a className="btn line" href="/huangli">了解黄历</a>
+            </div>
+            <ul className="hm-oath">
+              <li>没有广告</li>
+              <li>不用登录</li>
+              <li>免费查宜忌和吉时</li>
+              <li>每一天都说清为什么</li>
+            </ul>
           </div>
+          <a className="hm-phone" href="/huangli/app/" tabIndex={-1} aria-hidden="true">
+            {/* 图由黄历 Worker 提供；它还没更新时退回早就在线上的那张 */}
+            <img src="/huangli/img/hero.webp" width={390} height={800} alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/huangli/img/today.webp'; }} />
+          </a>
         </div>
+      </section>
+      <section className="sh-hero co-band" id="products">
         <div className="wrap">
+          <h2 className="co-band-h">两款产品，都从古籍来</h2>
           <Products onStart={onStart} onMeihua={onMeihua} />
-          <p className="co-later"><span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
+          <p className="co-later">Wengua Labs 一部一部整理择日与易学古籍，<span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
         </div>
       </section>
       <section className="sh-sec hm-acct" id="account">
@@ -926,17 +932,17 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   }, [page, onClose]);
   useEffect(() => {
     if (onClose) return;
-    document.title = page === 'about' ? '关于我们 · Wengua Labs' : page === 'home' ? '问卦 · 黄历与梅花易数 | Wengua Labs' : '问卦•梅花易数';
+    document.title = page === 'about' ? '关于我们 · Wengua Labs' : page === 'home' ? '问卦：挑个好日子，也告诉你为什么好 | Wengua Labs' : '问卦•梅花易数';
   }, [page, onClose]);
   // 网页版：.ww 是盖在 body 上的固定层，body 自己的底色会在橡皮筋回弹和 Safari 底栏露出来——跟着日／夜换；
-  // 状态栏色取顶栏（日夜都是深色 #1b221f）。离开时还原（index.html 与 App 共用，不改文件）。
+  // 状态栏色取顶栏（日夜都是墨绿 #1d2c28）。离开时还原（index.html 与 App 共用，不改文件）。
   useEffect(() => {
     if (onClose) return;
     const html = document.documentElement;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     const prev = [html.style.backgroundColor, document.body.style.backgroundColor, meta?.content ?? ''] as const;
-    html.style.backgroundColor = document.body.style.backgroundColor = dark ? '#151b19' : '#f3eedf';
-    if (meta) meta.content = '#1b221f';
+    html.style.backgroundColor = document.body.style.backgroundColor = dark ? '#171f1d' : '#f8f5ec';
+    if (meta) meta.content = '#1d2c28';
     return () => {
       html.style.backgroundColor = prev[0];
       document.body.style.backgroundColor = prev[1];
@@ -1079,6 +1085,11 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
       )}
     </button>
   );
+  const menuBtn = (
+    <button type="button" ref={menuButton} aria-controls={menu ? 'site-menu' : undefined} className="sn-icon sn-menu" aria-expanded={menu} aria-label={menu ? '收起菜单' : '菜单'} onClick={() => setMenu((m) => !m)}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
+    </button>
+  );
   const nav = (
     <header className={`sn${menu ? ' is-open' : ''}`}>
       <div className="sn-in">
@@ -1110,6 +1121,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           <a href="/about" className={page === 'about' ? 'on' : ''} onClick={goClose('about')}>
             关于我们
           </a>
+          {companyPage && <a href="/about#en" lang="en" onClick={goClose('about', 'en')}>EN</a>}
         </nav>
         <div className="sn-act">
           {themeBtn}
@@ -1118,6 +1130,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <span>梅花</span>登录
             </button>
           )}
+          {!onClose && menuBtn}
           {companyPage ? (
             <>
               <a className="sn-go" href="/huangli/app/">打开黄历</a>
@@ -1129,9 +1142,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               {!MEIHUA_OPEN ? '问事录与账号' : signedIn ? '进入问卦' : '开始问卦'}
             </button>
           ) : null}
-          <button type="button" ref={menuButton} aria-controls={menu ? 'site-menu' : undefined} className="sn-icon sn-menu" aria-expanded={menu} aria-label={menu ? '收起菜单' : '菜单'} onClick={() => setMenu((m) => !m)}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
-          </button>
+          {onClose && menuBtn}
         </div>
       </div>
       {menu && (
@@ -1142,6 +1153,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <i aria-hidden="true">›</i>
           </a>
           {!onClose && <a href="/support">帮助<i aria-hidden="true">›</i></a>}
+          {companyPage && <a href="/about#en" lang="en" onClick={goClose('about', 'en')}>English<i aria-hidden="true">›</i></a>}
         </nav>
       )}
     </header>
@@ -1165,6 +1177,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <div>
               <b>问卦•黄历</b>
               <a href="/huangli">产品介绍</a>
+              <a href="/huangli/#price">价格</a>
               <a href="/huangli/app/">打开黄历</a>
             </div>
           )}
@@ -1172,13 +1185,12 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <b className="nw">问卦•梅花易数</b>
             <a href="/meihua#method" onClick={go('welcome', 'method')}>我们的方法</a>
             <a href="/meihua#reading" onClick={go('welcome', 'reading')}>一次问卦</a>
-            <a href="/meihua#price" onClick={go('welcome', 'price')}>价格</a>
+            {(onClose || MEIHUA_OPEN) && <a href="/meihua#price" onClick={go('welcome', 'price')}>价格</a>}
             <a href="/meihua#faq" onClick={go('welcome', 'faq')}>常见问题</a>
           </div>
           <div>
             <b>公司</b>
             <a href="/about" onClick={go('about')}>关于我们</a>
-            <a href="/company">公司介绍</a>
             <a href="/privacy">隐私政策</a>
             <a href="/terms">使用条款</a>
             <a href="/support">帮助</a>
@@ -1208,7 +1220,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <BrandMark />
                 <h3>Wengua Labs LLC</h3>
                 <p>做易学与术数的应用。</p>
-                <p><a href={COMPANY}>公司介绍 ›</a></p>
+                <p><a href={COMPANY}>关于我们 ›</a></p>
                 <p><a href={MAIL}>support@wengualabs.com</a></p>
               </div>
             </div>
@@ -1408,7 +1420,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           <section className="sh-sec" id="method">
             <div className="wrap">
               <p className="kicker">我们的方法</p>
-              <h2 className="sec">把古籍断法，做到每一种情形</h2>
+              <h2 className="sec"><span className="nw">把古籍断法，</span><span className="nw">做到每一种情形</span></h2>
               <div className="sh-pillars">
                 <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文不改，订正注明出处，整理成训练数据。</p></article>
                 <article><small>02</small><h3>自研易学模型</h3><p>在开源大模型上专门训练、微调，只做梅花易数的体用断法，不是通用聊天 AI。</p></article>

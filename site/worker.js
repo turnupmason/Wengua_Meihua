@@ -1,6 +1,6 @@
 // wengualabs.com (2026-12-02, the user's direction): the company site is the web app itself —
 // homepage, 关于我们, the online-case comparison and casting, all on this address.
-// The files in public/ (/company, /privacy, /support, /terms and their stylesheet and images) are served as they are,
+// The files in public/ (/privacy, /support, /terms and their stylesheet and images) are served as they are,
 // before this script runs (ASSETS also lets this script answer unknown pages with 404.html). Everything else goes to the web app's Worker `wengua-app` through the
 // APP service binding (apps/mobile/worker/index.ts). www.wengualabs.com is sent on to wengualabs.com.
 export default {
@@ -42,6 +42,11 @@ export default {
     // /meihua/、/about/ 跳到不带斜杠的正式地址；/app/ 下面的路由照旧，相对路径取的文件改从根目录给。
     if (url.pathname === '/meihua/' || url.pathname === '/about/') {
       url.pathname = url.pathname.slice(0, -1);
+      return Response.redirect(url.toString(), 301);
+    }
+    // 「公司介绍」并进「关于我们」（第十轮 p34-4）；旧地址跳过去，#en 等锚点浏览器会带着走。
+    if (/^\/company(\.html|\/)?$/.test(url.pathname)) {
+      url.pathname = '/about';
       return Response.redirect(url.toString(), 301);
     }
     const rel = /^\/(?:about|meihua|app)\/(?:.*\/)?(assets\/[^/]+|icon\.svg)$/.exec(url.pathname);

@@ -738,3 +738,74 @@
 .ww .hl-shot:hover { transform: translateY(-4px); }
 .ww .hl-promo.is-web .hl-points span { text-wrap: pretty; }
 .ww .hl-shot img { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* ======================================================================================
+   第十轮（2026-12-21）：官网、黄历介绍页、黄历 App 三处一套颜色、一种主按钮。
+   色值照黄历 apps/huangli/src/app.css；只管网页（App 内的介绍层 .is-app 不变）。
+   主按钮：墨绿底上米白底墨字，浅底上墨绿底米白字，圆角 10。
+   ====================================================================================== */
+.ww:not(.is-app) {
+  --lu: #1d2c28; --lu-2: #24362f; --jin: #d8bd86; --ya: #f1ebdd; --ya-2: #cfcabb; --gold-rule: rgba(216, 189, 134, .26);
+  --xuan: #f8f5ec; --xuan-2: #f1ebdd; --card: #fffdf7; --mo: #211f1a; --mo-2: #4a453c; --mo-3: #665f52; --zhu: #9e382c; --tong: #805713; --rule: rgba(31, 28, 23, .14);
+  --key: #1d2c28; --on-key: #f8f5ec;
+}
+.ww.dark:not(.is-app) {
+  --xuan: #171f1d; --xuan-2: #1c2623; --card: #232e29; --card-2: #2a3631; --mo: #f1ebdd; --mo-2: #d9d1c0; --mo-3: #bbb3a2; --ji: #83cda1; --xiong: #ff9181; --zhu: #ff9181; --tong: #c9a86a; --rule: rgba(237, 227, 200, .2);
+  --key: #f1ebdd; --on-key: #171f1d;
+}
+.ww:not(.is-app) { background: var(--xuan); }
+.ww:not(.is-app) :is(.sn, .sn-drop, .sf) { background: #1d2c28; }
+.ww:not(.is-app) :is(.sh-hero, .hero, .about-hero, .sh-end) { --key: #f1ebdd; --on-key: #171f1d; background: linear-gradient(160deg, #24362f, #1d2c28 60%); }
+.ww:not(.is-app) :is(.honest, .ww-plan.hl) { --key: #f1ebdd; --on-key: #171f1d; }
+.ww:not(.is-app) .ww-plan.hl { --key: var(--mo); --on-key: var(--xuan); }
+.ww:not(.is-app) :is(.btn.gold, .btn.ink) { background: var(--key); border-color: var(--key); color: var(--on-key); font-weight: 600; box-shadow: none; }
+.ww:not(.is-app) .btn { border-radius: 10px; }
+.ww:not(.is-app) .btn.gold::after { content: none; }
+.ww:not(.is-app) .sn-go { padding: 0 16px; border-radius: 10px; background: #f1ebdd; color: #171f1d; font-size: 15px; letter-spacing: 0; }
+.appbar { background: #1d2c28; }
+.appbar-go { border-radius: 10px; background: #f1ebdd; color: #171f1d; }
+
+/* 首页首屏：左边说用处，右边是 App 的「今日」整屏 */
+.ww .co-hero.sh-hero { padding-bottom: 0; }
+.ww .hm-in { position: relative; display: grid; gap: 28px; }
+.ww .hm-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.ww .hm-oath { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--ya); }
+.ww .hm-oath li::before { content: ''; display: inline-block; width: 5px; height: 9px; margin: 0 8px 2px 2px; border: solid var(--jin); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ww .hm-phone { display: block; width: min(300px, 100%); height: 330px; margin: 0 auto; overflow: hidden; border: 6px solid #0d1513; border-bottom: 0; border-radius: 30px 30px 0 0; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .65); }
+.ww .hm-phone img { display: block; width: 100%; height: auto; }
+.ww:not(.is-app) .co-hero + .co-band { background: #1a2723; border-top: 1px solid var(--gold-rule); }
+.ww .co-price { margin: 6px 0 0; }
+.ww .co-price a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--jin); }
+.ww .co-price a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* 段末链接：点按区用上下内边距撑，不撑高那一行（p24-11） */
+.ww:not(.is-app) .hm-acct dd .hm-more { display: inline; min-height: 0; padding: 11px 0; }
+@media (min-width: 900px) {
+  .ww .hm-in { grid-template-columns: minmax(0, 1fr) 330px; gap: 64px; align-items: center; }
+  .ww .hm-ctas { display: flex; margin-top: 30px; }
+  .ww .hm-ctas .btn { min-width: 10em; }
+  .ww .hm-oath { margin-top: 24px; font-size: 16px; }
+  .ww .hm-phone { width: 330px; height: 560px; }
+}
+/* 关于我们（并入公司介绍） */
+#site-content .about-hero .co-sign { flex-direction: row; align-items: center; margin-top: 28px; padding: 0; border: 0; }
+.ww .about-hero .co-mark { width: 46px; height: 51px; }
+@media (max-width: 719px) { #site-content #how .sh-pillars article:not(:has(small)) { display: block; } } /* 没有序号的四条不留序号那一列 */
+.ww .about-hero .co-sign figcaption { max-width: 24em; color: var(--ya-2); font-size: 14px; }
+.ww .co-info { margin: 0; border-top: 1px solid var(--gold-rule); }
+.ww .co-info > div { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--gold-rule); }
+.ww .co-info dt { color: var(--jin); }
+.ww .co-info dd { margin: 0; color: var(--ya); }
+.ww .co-info a, .ww #contact .sec-lead a, .ww .co-en a { text-decoration: underline; text-underline-offset: 4px; }
+.ww .co-en-cols { display: grid; gap: 24px; margin: 24px 0; }
+.ww .co-en h3 { margin: 0; font: 400 20px/1.4 var(--song); }
+.ww .co-en-cols p { margin: 8px 0 0; color: var(--mo-2); }
+@media (min-width: 900px) { .ww .co-en-cols { grid-template-columns: 1fr 1fr; gap: 48px; } }
+/* 公开对照：怎么算断对 */
+.ww .proof-how { margin: 14px 0 0; font-size: 15px; line-height: 1.8; color: var(--mo-2); }
+/* 梅花页的断对、断错、吉字跟同一套绿与红；夜里绿底换墨字（原先只有 1.9–4.4） */
+.ww:not(.is-app) { --ji: #226243; --xiong: #9e382c; }
+.ww.dark:not(.is-app) { --ji: #83cda1; --xiong: #ff9181; }
+.ww:not(.is-app) :is(.tally .same, .proof-nums .same, .match) b { color: var(--ji); }
+.ww:not(.is-app) :is(.tally .opp, .proof-nums .opp, .why-wrong) b { color: var(--xiong); }
+.ww:not(.is-app) .ltable .ok { color: var(--ji); }
+.ww.dark:not(.is-app) .card-jian .rows .tag.ji { color: #171f1d; }

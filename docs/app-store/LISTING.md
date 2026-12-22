@@ -111,7 +111,7 @@
 | 栏目 | 网址 | 仓库里的页面 |
 | --- | --- | --- |
 | 技术支持网址 Support URL | `https://wengualabs.com/support` | `site/public/support.html` |
-| 营销网址 Marketing URL（可选） | `https://wengualabs.com` | `site/public/company.html` |
+| 营销网址 Marketing URL（可选） | `https://wengualabs.com` | `apps/mobile/src/ui/WebWelcome.tsx` |
 | 隐私政策网址 Privacy Policy URL | `https://wengualabs.com/privacy` | `site/public/privacy.html`（与 App 内 `apps/mobile/public/legal/privacy.html` 同一份） |
 | 使用条款（在描述末尾写明） | `https://www.apple.com/legal/internet-services/itunes/dev/stdeula/` | Apple 标准 EULA，App 内付费页也链这里（`VITE_TERMS_URL` 默认值） |
 
