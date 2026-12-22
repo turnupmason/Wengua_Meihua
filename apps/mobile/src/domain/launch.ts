@@ -5,7 +5,7 @@
  * false：官网（公司主页、/meihua）与 App（网页与 iPhone 同一套代码）里的问卦入口都改成「即将上线」，不能起卦；
  * 登录、账号、会员、隐私、条款、帮助、问事录（只读）、藏经阁、黄历照常。
  * 重新开放：改成 true 即可。服务器接口（server/）不看这个开关；静态页读不到它，重新开放时另改：
- * site/public/company.html、privacy.html、support.html、terms.html 与 apps/mobile/public/legal/privacy.html 顶栏和正文里
+ * site/public/privacy.html、support.html、terms.html 与 apps/mobile/public/legal/privacy.html 顶栏和正文里
  * 原来的「开始问卦」「在网页上问一卦」（grep「即将上线」「打开黄历」可找到）。
  */
 export const MEIHUA_OPEN = false;
