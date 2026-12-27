@@ -42,4 +42,24 @@ for (const [from, to] of [['/huangli', '/huangli/'], ['/huangli?x=1', '/huangli/
   const r = await worker.fetch(new Request('https://wengualabs.com' + from), env);
   assert.equal(r.status, 301, from); assert.equal(r.headers.get('Location'), 'https://wengualabs.com' + to, from);
 }
+// 给 AI 助手的黄历接口 /mcp（2026-12-27）：新旧两代协议都答；只转免费预告；参数不对时说明白，不当成故障
+{
+  const asked = [];
+  const hl = { ...env, HUANGLI: { fetch: async (r) => { const u = new URL(r.url); asked.push(u); return u.searchParams.get('m') === '2099-01' ? new Response('{}', { status: 500 }) : Response.json({ top: 1, flat: 0, best: { date: `${u.searchParams.get('m')}-05`, tier: '上吉' }, tiers: { banjia: '平' }, lunarLabel: '正月初一' }); } } };
+  const rpc = async (method, params, headers = {}) => { const r = await worker.fetch(new Request('https://wengualabs.com/mcp', { method: 'POST', headers, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) }), hl); return { status: r.status, ...(await r.json()) }; };
+  const call = async (name, args) => (await rpc('tools/call', { name, arguments: args })).result;
+  assert.equal((await rpc('initialize', { protocolVersion: '2025-06-18' })).result.protocolVersion, '2025-06-18');
+  const V = 'io.modelcontextprotocol/protocolVersion', meta = (v) => ({ _meta: { [V]: v } });
+  assert.ok((await rpc('server/discover', meta('2026-07-28'), { 'MCP-Protocol-Version': '2026-07-28' })).result.supportedVersions.includes('2026-07-28'));
+  assert.equal((await rpc('tools/list', meta('2026-07-28'))).error.code, -32020);
+  assert.equal((await rpc('tools/list', meta('1999-01-01'), { 'MCP-Protocol-Version': '1999-01-01' })).error.code, -32022);
+  assert.equal((await rpc('tools/list')).result.tools.length, 2);
+  const wed = await call('find_good_days', { occasion: 'jiaqu', start_month: '2098-11', months: 2, bride_zodiac: 'rat' });
+  assert.deepEqual(JSON.parse(wed.content[0].text).months.map((x) => x.best.date), ['2098-11-05', '2098-12-05']); // 跨年之前的月份不串
+  assert.equal(asked[0].searchParams.get('b'), '子');
+  for (const [n, a] of [['find_good_days', { occasion: 'jiaqu' }], ['find_good_days', { occasion: 'toString' }], ['find_good_days', { occasion: 'banjia', start_month: '2020-01' }], ['find_good_days', { occasion: 'banjia', months: 99 }], ['find_good_days', { occasion: 'banjia', timezone: 'Mars/X' }], ['check_day', { date: '2027-02-30' }], ['find_good_days', { occasion: 'banjia', start_month: '2099-01', months: 1 }]]) assert.equal((await call(n, a)).isError, true, JSON.stringify(a));
+  assert.equal(JSON.parse((await call('check_day', { date: '2027-02-06', occasion: 'banjia' })).content[0].text).occasions['搬家入宅'], '平');
+  assert.equal((await worker.fetch(new Request('https://wengualabs.com/mcp'), hl)).status, 405);
+  assert.equal((await worker.fetch(new Request('https://wengualabs.com/mcp', { method: 'POST', body: '{' }), hl)).status, 400);
+}
 console.log('worker 404 check ok', isUnknownPage(new Request('https://x/a'), '/a'));

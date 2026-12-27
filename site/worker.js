@@ -1,3 +1,5 @@
+import { handleMcp } from './mcp.js';
+
 // wengualabs.com (2026-12-02, the user's direction): the company site is the web app itself —
 // homepage, 关于我们, the online-case comparison and casting, all on this address.
 // The files in public/ (/privacy, /support, /terms and their stylesheet and images) are served as they are,
@@ -10,6 +12,8 @@ export default {
       url.hostname = 'wengualabs.com';
       return Response.redirect(url.toString(), 301);
     }
+    // 给 AI 助手用的黄历接口（MCP，见 mcp.js）
+    if (url.pathname === '/mcp') return handleMcp(request, env);
     // 苹果 Universal Links 验证（2026-12-15，黄历 D-0032）：微信登录完跳回问卦•黄历 App 用 https://wengualabs.com/huangli/wx/…
     // 苹果要的是 JSON、不能跳转；以后梅花易数 App 要 Universal Link 也在 AASA 里加一项。
     if (url.pathname === '/.well-known/apple-app-site-association') {

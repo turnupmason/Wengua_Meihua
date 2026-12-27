@@ -1,0 +1,31 @@
+diff --git a/site/huangli/index.html b/site/huangli/index.html
+index a2d9d208..e795e055 100644
+--- a/site/huangli/index.html
++++ b/site/huangli/index.html
+@@ -622,7 +622,7 @@ section.sec.alt { background: var(--card); }
+           <a href="/huangli/app/#/pick?e=zhuangxiu" data-e="zhuangxiu">装修</a>
+         </div>
+         <a class="ask-out" href="/huangli/app/#/pick?e=banjia" aria-live="polite" hidden
+-          data-l="周日|周一|周二|周三|周四|周五|周六|今年|明年|就是今天|明天|还有 # 天|# 月里最好的一天|结婚要看两人的生肖|填好就能看哪天合适|接下来四个月没有上吉、次吉的日子|打开月历，看看可以考虑的日子|正在查…|周末也有："><span class="ask-t"></span><b class="ask-d"></b><i class="ask-s"></i><span class="ask-n"></span></a>
++          data-l="周日|周一|周二|周三|周四|周五|周六|今年|明年|就是今天|明天|还有 # 天|# 月里最好的一天|结婚要看两人的生肖|填好就能看哪天合适|接下来六个月没有上吉、次吉的日子|打开月历，看看可以考虑的日子|正在查…|周末也有："><span class="ask-t"></span><b class="ask-d"></b><i class="ask-s"></i><span class="ask-n"></span></a>
+       </section>
+       <div class="ctas">
+         <a class="btn zhu" href="/huangli/app/">查看今日黄历</a>
+@@ -1122,7 +1122,7 @@ var FWL = [];
+     // 预告可能在全文排版之后才返回，只处理刚换掉的几行。
+     if (window.keepTail) window.keepTail(out);
+   }
+-  // 从本月起问免费预告，取第一个有上吉、次吉的月份，最多看四个月
++  // 从本月起问免费预告，取第一个有上吉、次吉的月份，最多看六个月（2026-12-27：开业 1–3 月都没有，4 月 5 日才是上吉，看四个月会说「没有」）
+   function limited() {
+     var net = navigator.connection;
+     return net && (net.saveData || /^(slow-2g|2g|3g)$/.test(net.effectiveType) ||
+@@ -1151,7 +1151,7 @@ var FWL = [];
+         if (best) return best;
+         return (next || one(i + 1)).then(function (later) {
+           if (later === false) throw Error('teaser');
+-          return later || (i < 2 ? month(i + 2) : null);
++          return later || (i < 4 ? month(i + 2) : null);
+         });
+       });
+     }
