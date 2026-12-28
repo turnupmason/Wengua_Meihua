@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-28", "cut": "flash", "voice": "am_michael", "speed": 1.05, "music": { "root": 46, "bpm": 80 },
+ "sources": {
+  "nasa": { "name": "NASA", "url": "https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/" },
+  "es": { "name": "EarthSky", "url": "https://earthsky.org/astronomy-essentials/everything-you-need-to-know-quadrantid-meteor-shower/" }
+ },
+ "scenes": [
+  { "kind": "meteors", "shot": "hill", "rate": 10, "dim": 0.45, "title": ["100 METEORS", "AN HOUR"], "titleOff": "fire", "fireballs": [ { "at": -0.75, "from": [-0.34, 0.50], "to": [0.16, 0.16] }, { "on": "fire", "from": [0.36, 0.52], "to": [-0.14, 0.17] } ],
+   "cards": [ { "on": "fire", "strip": "BRIGHT FIREBALLS", "y": 330, "size": 104, "bg": "#1fae86" } ],
+   "say": [ { "text": "The new year is about to open with one of the best meteor showers of the year.", "src": ["nasa"] }, { "text": "In a dark sky, the Quadrantids can throw more than a hundred meteors an hour.", "read": "In a dark sky, the Kwah-DRAN-tids can throw more than a hundred meteors an hour.", "src": ["es", "nasa"] }, { "text": "They're famous for bright fireballs, too.", "src": ["nasa", "es"], "pause": 0.5 } ],
+   "fx": [ { "do": "open", "sound": "swish", "vol": 1.3 }, { "do": "storm", "on": "throw", "plus": -0.2 }, { "do": "fire", "on": "bright", "plus": -0.3, "sound": "rumble", "vol": 0.8 } ] },
+  { "kind": "meteors", "shot": "orbit", "title": ["BUT THERE'S", "A CATCH"], "titleOff": "days", "cards": [ { "on": "days", "big": "2 DAYS", "y": 380, "size": 210, "off": "hours" }, { "on": "days", "strip": "A NORMAL SHOWER", "y": 510, "bg": "#3f5be8", "off": "hours" }, { "on": "hours", "big": "A FEW HOURS", "y": 380, "size": 190, "fg": "#ffc53d" }, { "on": "hours", "strip": "THIS ONE", "y": 510 } ],
+   "say": [ { "text": "But there's a catch.", "src": [] }, { "text": "Most showers peak for about two days.", "src": ["nasa"] }, { "text": "This one lasts just a few hours, because Earth cuts straight across a very thin stream of debris.", "src": ["nasa", "es"], "pause": 0.4 } ],
+   "fx": [ { "do": "days", "on": "two", "plus": -0.1, "sound": "tick" }, { "do": "hours", "on": "few", "plus": -0.2, "sound": "stamp" }, { "do": "cross", "on": "because", "sound": "rumble", "vol": 0.8 } ] },
+  { "kind": "meteors", "shot": "rock", "title": ["THE SOURCE?", "A DEAD COMET"], "titleOff": "size", "cards": [ { "on": "size", "big": "2 MILES WIDE", "y": 400, "size": 190, "fg": "#ffc53d" } ],
+   "say": [ { "text": "And the source is strange.", "src": [] }, { "text": "It's an asteroid that may be a dead comet, and it's only about two miles wide.", "src": ["nasa"] } ],
+   "fx": [ { "do": "size", "on": "two", "plus": -0.1, "sound": "stamp", "shake": 6 } ] },
+  { "kind": "meteors", "shot": "dipper", "rate": 6, "dim": 0.35, "cards": [ { "on": "when", "strip": "NIGHT OF JAN 3 – 4", "y": 300, "size": 104, "off": "wait" }, { "on": "dawn", "strip": "BEST BEFORE DAWN", "y": 450, "size": 80, "bg": "#ffc53d", "fg": "#04070d", "off": "wait" }, { "on": "wait", "big": "30 MIN", "y": 330, "size": 210 }, { "on": "wait", "strip": "LET YOUR EYES ADJUST", "y": 460, "size": 80, "bg": "#3f5be8" } ],
+   "say": [ { "text": "The peak is forecast for the night of January third into the fourth.", "src": ["es"] }, { "text": "The best view is before dawn, near the Big Dipper.", "src": ["es", "nasa"], "pause": 0.5 }, { "text": "Get away from city lights, and give your eyes thirty minutes.", "src": ["nasa"] } ],
+   "fx": [ { "do": "when", "on": "night", "plus": -0.2, "sound": "stamp" }, { "do": "dawn", "on": "before", "plus": -0.1, "sound": "tick" }, { "do": "dipper", "on": "near" }, { "do": "wait", "on": "give", "plus": -0.1, "sound": "tick" } ] },
+  { "kind": "meteors", "shot": "hill", "rate": 16, "dim": 0.45, "title": ["THIN MOON,", "DARK SKY"], "fireballs": [ { "on": "look", "plus": 0.1, "from": [-0.36, 0.5], "to": [0.18, 0.18] } ],
+   "say": [ { "text": "The moon will be just a thin crescent, so it won't spoil the show.", "src": ["es"] }, { "text": "All you need now is a clear sky. So, look up.", "src": [], "pause": 0.4 } ],
+   "fx": [ { "do": "look", "on": "look", "plus": -0.2, "sound": "rumble", "vol": 0.7 } ] }
+ ]
+}

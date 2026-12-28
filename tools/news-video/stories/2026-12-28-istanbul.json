@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-28", "cut": "swipe", "voice": "am_puck", "speed": 1.06, "music": { "root": 52, "bpm": 104, "beat": true },
+ "sources": {
+  "an": { "name": "Africanews", "url": "https://www.africanews.com/2026/12/28/11-storey-building-collapses-onto-busy-istanbul-highway/" },
+  "aj": { "name": "Al Jazeera", "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/building-in-istanbul-collapses-onto-highway-during-demolition" }
+ },
+ "scenes": [
+  { "kind": "toppled", "shot": "fall", "dim": 0.45, "title": ["DEMOLITION", "GONE WRONG"],
+   "say": [ { "text": "This eleven-story building was supposed to come down.", "src": ["aj", "an"] }, { "text": "But not onto one of Istanbul's busiest highways.", "src": ["aj", "an"], "pause": 1.3 } ],
+   "fx": [ { "do": "tip", "on": "supposed", "sound": "rumble" }, { "do": "land", "on": "supposed", "plus": 2.7, "sound": "boom", "shake": 30, "slow": 3 } ] },
+  { "kind": "map", "title": ["ISTANBUL", "MONDAY, 2 P.M."], "from": { "at": [32, 40], "zoom": 2600 }, "to": { "at": [28.75, 41.0], "zoom": 15000 }, "pins": [ { "name": "ISTANBUL", "at": [28.68, 41.03], "hit": true }, { "name": "BLACK SEA", "at": [29.6, 41.75] } ],
+   "say": [ { "text": "It happened Monday, around two in the afternoon, in the city's Esenyurt district.", "read": "It happened Monday, around two in the afternoon, in the city's Eh-sen-yoort district.", "src": ["an"] } ],
+   "fx": [ { "do": "in", "on": "city's", "sound": "swish" } ] },
+  { "kind": "toppled", "shot": "above", "dim": 0.5, "title": ["DEBRIS", "ACROSS THE LANES"], "titleOff": "safe", "cards": [ { "on": "safe", "big": "ZERO INJURIES", "y": 380, "size": 180 } ],
+   "say": [ { "text": "Debris covered the northbound lanes, a service road and an overpass, and damaged several vehicles.", "src": ["an"] }, { "text": "Remarkably, nobody was killed or hurt.", "src": ["an", "aj"], "pause": 0.4 } ],
+   "fx": [ { "do": "safe", "on": "nobody", "plus": -0.1, "sound": "stamp" } ] },
+  { "kind": "toppled", "shot": "crew", "dim": 0.5, "cards": [ { "on": "firm", "strip": "PRIVATE DEMOLITION FIRM", "y": 330, "size": 88, "bg": "#0b1020" }, { "on": "two", "strip": "2 INVESTIGATIONS", "y": 480, "size": 110 } ],
+   "say": [ { "text": "Officials say a private firm was running the demolition, part of a huge urban renewal drive.", "src": ["an", "aj"] }, { "text": "Now there are two investigations: one by the governor's office, and one by prosecutors.", "src": ["an"] }, { "text": "The question for both: how does a controlled demolition lose control?", "src": [] } ],
+   "fx": [ { "do": "firm", "on": "private", "plus": -0.1, "sound": "stamp" }, { "do": "two", "on": "two", "plus": -0.1, "sound": "stamp" } ] }
+ ]
+}

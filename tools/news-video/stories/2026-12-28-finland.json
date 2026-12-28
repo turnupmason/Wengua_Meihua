@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-28", "cut": "flash", "voice": "am_fenrir", "speed": 1.08, "music": { "root": 44, "bpm": 96 },
+ "sources": {
+  "aj25": { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile" },
+  "aj28": { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland" },
+  "ki": { "name": "The Kyiv Independent", "url": "https://kyivindependent.com/finland-confirms-russian-kh-101-cruise-missile-violated-national-airspace/" }
+ },
+ "scenes": [
+  { "kind": "finland", "shot": "chase", "dim": 0.5, "title": ["RUSSIAN MISSILE", "OVER FINLAND"],
+   "say": [ { "text": "Finland shot down a Russian cruise missile over its own territory.", "src": ["aj28", "ki"] }, { "text": "And now, Vladimir Putin admits it was Russia's.", "src": ["aj28", "ki"] } ],
+   "fx": [ { "do": "fly", "plus": 0.2, "sound": "jet" }, { "do": "fly2", "plus": 2.4, "sound": "jet" } ] },
+  { "kind": "map", "title": ["35 MINUTES", "IN ITS AIRSPACE"], "from": { "at": [40, 58], "zoom": 1500 }, "to": { "at": [27.5, 63.6], "zoom": 5200 }, "highlight": ["246"], "pins": [ { "name": "SHOT DOWN", "at": [25.57, 63.37], "hit": true }, { "name": "HELSINKI", "at": [24.94, 60.17] } ],
+   "say": [ { "text": "It crossed the border on December twenty-third, and stayed in Finnish airspace for about thirty-five minutes.", "src": ["ki", "aj25"] } ],
+   "fx": [ { "do": "in", "on": "crossed", "sound": "rumble", "vol": 0.8 } ] },
+  { "kind": "finland", "shot": "hit", "dim": 0.5, "cards": [ { "on": "name", "strip": "KH-101 CRUISE MISSILE", "y": 320, "size": 88, "bg": "#0b1020", "off": "hit" }, { "on": "safe", "big": "NOBODY HURT", "y": 380, "size": 190 } ],
+   "say": [ { "text": "Police say it was a K-H one-oh-one, built to evade radar.", "read": "Police say it was a K H one oh one, built to evade radar.", "src": ["ki"] }, { "text": "Fighter jets brought it down over a remote forest.", "src": ["aj25"], "pause": 0.5 }, { "text": "Nobody was hurt.", "src": ["aj25"], "pause": 0.3 } ],
+   "fx": [ { "do": "name", "on": "K-H", "plus": -0.1, "sound": "tick" }, { "do": "fire", "on": "Fighter", "sound": "jet" }, { "do": "hit", "on": "remote", "plus": 0.55, "sound": "boom", "shake": 24, "slow": 3 }, { "do": "safe", "on": "Nobody", "plus": -0.1 } ] },
+  { "kind": "finland", "shot": "phone", "flag": "ru", "sides": [ { "flag": "fi" } ], "dim": 0.6, "title": ["PUTIN CALLED", "FINLAND"], "titleOff": "blame", "cards": [ { "on": "blame", "strip": "“TECHNICAL MALFUNCTION”", "y": 330, "size": 92 }, { "on": "ask", "strip": "STUBB: GIVE A FULL ACCOUNT", "y": 480, "size": 74, "bg": "#1d58b8" } ],
+   "say": [ { "text": "On Monday, Putin called Finland's president, Alexander Stubb.", "read": "On Monday, Putin called Finland's president, Alexander Stoob.", "src": ["aj28", "ki"] }, { "text": "He blamed a technical malfunction, and called it unintentional.", "src": ["aj28", "ki"] }, { "text": "Stubb demanded a full account of what happened.", "read": "Stoob demanded a full account of what happened.", "src": ["aj28"] } ],
+   "fx": [ { "do": "ring", "plus": 0.1, "sound": "tick", "times": 8, "every": 0.08 }, { "do": "ring2", "plus": 1.2, "sound": "tick", "times": 8, "every": 0.08 }, { "do": "answer", "on": "president" }, { "do": "blame", "on": "technical", "plus": -0.1, "sound": "stamp" }, { "do": "ask", "on": "demanded", "plus": -0.1, "sound": "stamp" } ] },
+  { "kind": "map", "title": ["A FIRST FOR", "NATO IN EUROPE"], "to": { "at": [28, 60], "zoom": 2100 }, "highlight": ["246"], "pins": [ { "name": "FINLAND", "at": [26.3, 63.2], "hit": true }, { "name": "UKRAINE", "at": [31.2, 49.2] } ],
+   "say": [ { "text": "It's the first reported downing of a Russian cruise missile in a European NATO country since the war in Ukraine began.", "src": ["aj28"] }, { "text": "Finland says its investigation is not over.", "src": ["aj28", "ki"] } ],
+   "fx": [ { "do": "first", "on": "first", "sound": "stamp", "shake": 8 } ] }
+ ]
+}

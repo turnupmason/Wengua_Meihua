@@ -246,15 +246,17 @@ function cut(t) {
   }
 }
 window.draw = t => {
-  clock = t; if (t > timing.outro + .34) { g.globalAlpha = 1; g.setTransform(1, 0, 0, 1, 0, 0); return outro(t - timing.outro, t) }
+  clock = t; if (t > timing.outro + .36) { g.globalAlpha = 1; g.setTransform(1, 0, 0, 1, 0, 0); return outro(t - timing.outro, t) }
+  if (t < timing.intro - .42) { g.globalAlpha = 1; g.setTransform(1, 0, 0, 1, 0, 0); return intro(t, t) }
   let i = timing.scenes.findIndex(s => t < s.end); if (i < 0) i = story.scenes.length - 1
-  const s = story.scenes[i], local = t - timing.scenes[i].start
+  const s = story.scenes[i], local = Math.max(0, t - timing.scenes[i].start)
   const quake = Math.max(0, ...timing.scenes.flatMap(x => x.fx).filter(f => f.shake && t >= f.t).map(f => f.shake * Math.exp(-(t - f.t) * (f.slow ?? 4))))
   g.globalAlpha = 1; g.setTransform(1.03, 0, 0, 1.03, -W * .015 + Math.sin(t * 91) * quake, -H * .015 + Math.cos(t * 77) * quake)
   const grad = (y0, y1, a) => { const q = g.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, `rgba(4,7,13,${a})`); q.addColorStop(1, 'rgba(4,7,13,0)'); g.fillStyle = q; g.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)) }
   if (SETS[s.kind]) SETS[s.kind](s, local, t, i)
+  else if (Stage.has(s)) hud(s, local, t, i)
   else { map(t, i, s, local); grad(0, 700, .7); KIND[s.kind](s, local, t, i) }
-  grad(H, 1330, Stage.has(s) ? .5 : .85); g.setTransform(1, 0, 0, 1, 0, 0); cut(t); captions(t, timing.scenes[i].words); if (t > timing.outro) outro(t - timing.outro, t)
+  grad(H, 1330, Stage.has(s) ? .5 : .85); g.setTransform(1, 0, 0, 1, 0, 0); cut(t); captions(t, timing.scenes[i].words); if (t > timing.outro) outro(t - timing.outro, t); if (t < timing.intro) intro(t, t)
 }
 window.shot = t => { draw(t); return c.toDataURL('image/jpeg', .93).slice(23) }
 </script>

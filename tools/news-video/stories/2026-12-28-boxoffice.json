@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-28", "cut": "swipe", "voice": "am_puck", "speed": 1.08, "music": { "root": 55, "bpm": 122, "beat": true },
+ "sources": {
+  "dl": { "name": "Deadline", "url": "https://deadline.com/2026/12/box-office-christmas-doomsday-jumanji-werwulf-1237258800/" },
+  "dg": { "name": "Deadline (global)", "url": "https://deadline.com/2026/12/box-office-global-doomsday-dune-3-jumanji-1237259034/" },
+  "va": { "name": "Variety", "url": "https://variety.com/2026/film/box-office/christmas-box-office-avengers-doomsday-dominates-jumanji-3-starts-strong-1236984730/" },
+  "nu": { "name": "The Numbers", "url": "https://www.the-numbers.com/news/262010830-Weekend-projections-Avengers-Doomsday-adds-118-million-Jumanji-Open-World-opens-to-56-million" },
+  "sd": { "name": "Screen Daily", "url": "https://www.screendaily.com/news/avengers-doomsday-hits-1-5bn-worldwide-on-second-weekend-jumanji-open-world-debuts-on-114m/5223681.article" }
+ },
+ "scenes": [
+  { "kind": "cinema", "shot": "front", "lines": ["CHRISTMAS WEEKEND", "$273 MILLION", "BIGGEST SINCE 2015"], "dim": 0.35, "title": ["HOLLYWOOD'S", "HUGE CHRISTMAS"],
+   "say": [ { "text": "Movie theaters just had their biggest Christmas weekend since twenty fifteen.", "src": ["dl"] }, { "text": "An estimated two hundred seventy-three million dollars in ticket sales.", "src": ["dl"] } ],
+   "fx": [ { "do": "in", "plus": 0.1, "sound": "crowd", "vol": 0.6 } ] },
+  { "kind": "cinema", "shot": "popcorn", "cups": [ { "name": "DOOMSDAY", "value": 118, "on": "a" }, { "name": "JUMANJI", "value": 56, "on": "b" }, { "name": "DUNE 3", "value": 40, "on": "c" } ], "dim": 0.4, "title": ["THE WEEKEND'S", "TOP THREE"],
+   "say": [ { "text": "Avengers: Doomsday stayed at number one, with one hundred eighteen million.", "src": ["dl", "va", "nu"] }, { "text": "The new Jumanji opened with fifty-six million.", "src": ["dl", "va", "nu"] }, { "text": "And Dune: Part Three took about forty.", "src": ["dl"] } ],
+   "fx": [ { "do": "a", "on": "Doomsday", "sound": "stamp" }, { "do": "b", "on": "Jumanji", "sound": "stamp" }, { "do": "c", "on": "Dune", "sound": "stamp" } ] },
+  { "kind": "cinema", "shot": "screen", "show": "drop", "dim": 0.4, "title": ["DOOMSDAY", "DROPPED HARD"], "titleOff": "world",
+   "say": [ { "text": "Here's the strange part. Doomsday fell sixty-eight percent from its opening weekend.", "src": ["dl", "va"] }, { "text": "And it has still made about one and a half billion dollars worldwide, in under two weeks.", "src": ["sd", "dg"] } ],
+   "fx": [ { "do": "open", "on": "strange", "sound": "stamp" }, { "do": "fall", "on": "fell", "sound": "swish" }, { "do": "world", "on": "one", "plus": -0.1, "sound": "boom", "shake": 10 } ] },
+  { "kind": "cinema", "shot": "screen", "show": "years", "dim": 0.4, "title": ["THE RECORD", "STILL STANDS"],
+   "say": [ { "text": "The all-time Christmas weekend record is still twenty fifteen: almost two hundred ninety-seven million, the year The Force Awakens came out.", "src": ["dl"] } ],
+   "fx": [ { "do": "then", "on": "twenty", "sound": "stamp" }, { "do": "now", "on": "year", "sound": "stamp" } ] },
+  { "kind": "cinema", "shot": "front", "lines": ["WHO SAID", "MOVIES ARE DEAD?", "NOW SHOWING"], "dim": 0.35,
+   "say": [ { "text": "Not bad, for a business people keep calling dead.", "src": [], "pause": 0.4 } ], "fx": [ { "do": "in", "plus": 0.1, "sound": "swish" } ] }
+ ]
+}

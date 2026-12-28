@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-28", "cut": "flash", "voice": "am_puck", "speed": 1.08, "music": { "root": 58, "bpm": 118, "beat": true },
+ "sources": {
+  "abc": { "name": "ABC News Australia", "url": "https://www.abc.net.au/news/2026-12-28/beau-greaves-first-woman-to-reach-last-16-at-world-darts-titles/107540476" },
+  "sky": { "name": "Sky Sports", "url": "https://www.skysports.com/darts/news/13627845/world-darts-championship-beau-greaves-continues-historic-run-and-becomes-first-woman-to-reach-fourth-round-at-alexandra-palace" }
+ },
+ "scenes": [
+  { "kind": "darts", "shot": "throw", "land": 1.55, "title": ["SHE JUST MADE", "HISTORY"],
+   "say": [ { "text": "A twenty-two-year-old just did something no woman has ever done in darts.", "src": ["abc", "sky"] } ],
+   "fx": [ { "do": "fly", "plus": 0.5, "sound": "swish", "vol": 1.4 }, { "do": "hit", "plus": 1.55, "sound": "stamp", "shake": 14, "slow": 9 } ] },
+  { "kind": "darts", "shot": "board", "beat": 0.42,
+   "cards": [ { "on": "throw", "big": "180", "y": 400, "size": 250, "fg": "#ffc53d", "off": "won" }, { "on": "ten", "strip": "10 TIMES IN ONE MATCH", "y": 540, "off": "won" }, { "on": "won", "big": "4 – 2", "y": 420, "size": 280 }, { "on": "won", "strip": "GREAVES BEATS DRAYTON", "y": 560 } ],
+   "say": [ { "text": "At the World Championship in London, Beau Greaves hit the maximum score, one-eighty, ten times.", "read": "At the World Championship in London, Boh Greevz hit the maximum score, one eighty, ten times.", "src": ["abc", "sky"] }, { "text": "She beat Jack Drayton, four sets to two.", "src": ["abc", "sky"] } ],
+   "fx": [ { "do": "throw", "on": "hit", "plus": -0.1, "sound": "stamp", "times": 10, "every": 0.42, "vol": 0.6, "shake": 5, "slow": 3 }, { "do": "ten", "on": "ten", "plus": -0.1 }, { "do": "won", "on": "beat", "plus": -0.1, "sound": "crowd", "vol": 1.5 } ] },
+  { "kind": "darts", "shot": "score", "title": ["DOWN", "2 SETS TO 1"], "titleOff": "back", "cards": [ { "on": "back", "big": "3 IN A ROW", "y": 420, "size": 190, "fg": "#ffc53d" } ],
+   "say": [ { "text": "And it was a real fight.", "src": ["sky"] }, { "text": "She won the first set, then lost the next two.", "src": ["sky"], "pause": 0.15 }, { "text": "Two to one down, she won three straight.", "src": ["sky", "abc"], "pause": 0.3 } ],
+   "fx": [ { "do": "set1", "on": "first", "sound": "tick" }, { "do": "set2", "on": "lost", "sound": "tick" }, { "do": "set3", "on": "two", "sound": "tick" }, { "do": "back", "on": "won", "nth": 2, "plus": -0.2 }, { "do": "set4", "on": "won", "nth": 2, "sound": "stamp", "vol": 0.7 }, { "do": "set5", "on": "won", "nth": 2, "plus": 0.45, "sound": "stamp", "vol": 0.8 }, { "do": "set6", "on": "won", "nth": 2, "plus": 0.9, "sound": "stamp", "shake": 12, "slow": 6 } ] },
+  { "kind": "darts", "shot": "stage", "cards": [ { "on": "first", "big": "FIRST WOMAN EVER", "y": 330, "size": 150 }, { "on": "last", "strip": "IN THE LAST 16", "y": 480, "size": 96 }, { "on": "quote", "quote": "As far as a woman has ever gone, is just mind-blowing.", "y": 1010, "size": 78, "secs": 2.6 } ],
+   "say": [ { "text": "That makes her the first woman ever to reach the last sixteen.", "src": ["abc", "sky"] }, { "text": "To get this far, she said, as far as a woman has ever gone, is just mind-blowing.", "src": ["abc"] } ],
+   "fx": [ { "do": "first", "on": "first", "plus": -0.1, "sound": "crowd", "vol": 1.6 }, { "do": "last", "on": "last", "plus": -0.1, "sound": "stamp" }, { "do": "quote", "on": "as", "plus": -0.1 } ] },
+  { "kind": "darts", "shot": "throw", "land": 2.4, "cards": [ { "on": "next", "strip": "NEXT: ROB CROSS", "y": 330, "size": 104, "bg": "#3f5be8" }, { "on": "then", "strip": "THEN MAYBE: LUKE LITTLER", "y": 500, "size": 84, "bg": "#ffc53d", "fg": "#04070d" } ],
+   "say": [ { "text": "Next up, former world champion Rob Cross.", "src": ["abc", "sky"] }, { "text": "Beat him, and she could face the two-time defending champion, Luke Littler.", "src": ["sky", "abc"] }, { "text": "How far can she go?", "src": [] } ],
+   "fx": [ { "do": "next", "on": "Rob", "plus": -0.2, "sound": "stamp" }, { "do": "hit", "plus": 2.4, "sound": "stamp", "shake": 10, "slow": 9 }, { "do": "then", "on": "Luke", "plus": -0.2, "sound": "stamp" } ] }
+ ]
+}

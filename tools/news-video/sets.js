@@ -45,6 +45,20 @@ function plate(num, name, line, k) {
   at((1 - k) * -W, 0, 0, 1, () => { const q = g.createLinearGradient(0, 0, W, 0); q.addColorStop(0, 'rgba(4,14,30,.94)'); q.addColorStop(1, 'rgba(4,14,30,.8)'); poly([[0, 190], [W, 190], [W, 400], [0, 400]], q); poly([[0, 190], [238, 190], [190, 400], [0, 400]], '#006fc4'); poly([[238, 190], [256, 190], [208, 400], [190, 400]], '#ef3b24')
     text(num, 104, 354, 150, { max: 150 }); text(name, 290, 300, 92, { align: 'left', max: 500 }); text(line, 276, 376, 56, { align: 'left', color: AMBER, max: 500 }) })
 }
+// 通用叠字：标题加卡片。卡片 { on 动作名, off 收走它的动作名, big 大字 | strip 色条 | quote 引语, count:[从,到,几秒], y, size, bg, fg }
+const money = n => n.toLocaleString('en-US')
+function hud(s, local, t, i) {
+  stage(s, { local, since: n => since(n, i) }, t); const seen = n => n ? since(n, i) : -1
+  const q = g.createLinearGradient(0, 0, 0, 760); q.addColorStop(0, `rgba(3,6,14,${s.dim ?? .78})`); q.addColorStop(1, 'rgba(3,6,14,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 760)
+  if (s.title && seen(s.titleOff) < 0) title(s.title, local)
+  for (const c of s.cards ?? []) {
+    const d = seen(c.on), e = seen(c.off); if (d <= 0 || e > .16) continue; const k = pop(d / .28) * (e > 0 ? 1 - e / .16 : 1), x = c.x ?? W / 2, y = c.y ?? 430
+    const str = c.count ? (c.pre ?? '') + money(c.count[2] ? Math.round(lerp(c.count[0], c.count[1], out3(d / c.count[2]))) : c.count[1]) + (c.post ?? '') : c.big ?? c.strip ?? c.quote
+    if (c.quote) { const size = c.size ?? 92, n = Math.floor(clamp(d / (c.secs ?? 2)) * c.quote.split(' ').length + .001); let used = 0; g.globalAlpha = clamp(d / .3) * (e > 0 ? 1 - e / .16 : 1); const ls = wrap(`“${c.quote}”`, size, 880, 'Anton'); panel(60, y - size * 1.35, 960, ls.length * size * 1.2 + size * .75, 26); ls.forEach((l, r) => { const ws = l.split(' '), show = ws.slice(0, Math.max(0, n - used)).join(' '); used += ws.length; g.font = `${size}px Anton`; const w = g.measureText(l).width; if (show) text(show, (W - w) / 2, y + r * size * 1.2, size, { align: 'left', shadow: false }) }); g.globalAlpha = 1 }
+    else if (c.strip) scaled(x, y - 30, k, () => strip(str, x, y, c.size ?? 76, c.bg ?? RED, c.fg ?? '#fff'))
+    else scaled(x, y - (c.size ?? 260) * .35, k, () => text(str, x, y, c.size ?? 260, { color: c.fg ?? '#fff', max: c.max ?? 960 }))
+  }
+}
 const SETS = {
   // 夜里的军港：先看厂房前一排无人机，再切全景，一颗颗落弹，数字跟着涨
   port(s, local, t, i) {

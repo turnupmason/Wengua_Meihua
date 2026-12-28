@@ -1,6 +1,8 @@
 {
  "date": "2026-12-28",
  "sources": {
+    "nbc": { "name": "NBC News", "url": "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709" },
+    "ajnew": { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba" },
   "npr": {
    "name": "NPR",
    "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
@@ -54,7 +56,7 @@
    ],
    "say": [
     {
-     "text": "Overnight, the United States launched a military strike on Cuba.",
+     "text": "Early Monday, the United States launched a military strike on Cuba.",
      "src": [
       "npr",
       "cnbc",
@@ -374,11 +376,11 @@
    "sides": [
     {
      "flag": "us",
-     "text": "No more strikes, unless Cuba retaliates"
+     "text": "Phase 1. “There could be more”"
     },
     {
      "flag": "cu",
-     "text": "Will respond if hit, wants no escalation"
+     "text": "Cuts ties. Ready to respond"
     }
    ],
    "say": [
@@ -387,24 +389,18 @@
      "src": []
     },
     {
-     "text": "Trump says he is not looking for more strikes, but warns that could change if Cuba retaliates.",
-     "src": [
-      "cnbc",
-      "abc"
-     ]
+     "text": "Cuba has cut diplomatic ties with Washington. Trump calls this Phase One, and says there could be more strikes.",
+     "src": ["nbc", "ajnew"]
     },
     {
-     "text": "Cuba says it will respond forcefully to any new attack, but wants to avoid escalation.",
-     "src": [
-      "ajcuba",
-      "reuters2"
-     ]
+     "text": "Cuba says its forces are ready to respond, but it wants to avoid an escalation.",
+     "src": ["nbc", "ajnew"]
     }
    ],
    "fx": [
     {
      "do": "up",
-     "on": "warns",
+     "on": "Phase",
      "plus": -0.2,
      "sound": "rumble"
     },

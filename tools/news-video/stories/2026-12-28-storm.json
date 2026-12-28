@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-28", "cut": "flash", "voice": "am_michael", "speed": 1.12, "music": { "root": 41, "bpm": 110 },
+ "sources": {
+  "nbc": { "name": "NBC News", "url": "https://www.nbcnews.com/weather/storms/noreaster-christmas-new-years-holiday-travel-rcna616595" },
+  "sr": { "name": "Bloomberg via The Spokesman-Review", "url": "https://www.spokesman.com/stories/2026/dec/28/storm-set-to-batter-us-northeast-canceling-hundred/" }
+ },
+ "scenes": [
+  { "kind": "storm", "shot": "sat", "dim": 0.5, "title": ["63 MILLION", "UNDER FLOOD ALERTS"], "titleOff": "bomb", "cards": [ { "on": "bomb", "big": "WEATHER BOMB", "y": 380, "size": 190 } ],
+   "say": [ { "text": "A powerful storm is slamming the East Coast, right in the holiday travel rush.", "src": ["nbc", "sr"] }, { "text": "About sixty-three million people, from North Carolina to Maine, are under flood alerts.", "src": ["nbc"] }, { "text": "It was forecast to strengthen so fast, meteorologists call it a weather bomb.", "src": ["sr", "nbc"] } ],
+   "fx": [ { "do": "blow", "plus": 0.1, "sound": "rumble" }, { "do": "bomb", "on": "bomb", "plus": -0.25, "sound": "boom", "shake": 16 } ] },
+  { "kind": "storm", "shot": "street", "sign": false, "dim": 0.5, "cards": [ { "on": "nj", "strip": "NEW JERSEY: STATE OF EMERGENCY", "y": 330, "size": 72, "off": "rain" }, { "on": "rain", "strip": "NEARLY 3 INCHES OF RAIN", "y": 330, "size": 92, "off": "gust" }, { "on": "gust", "big": "60 MPH GUSTS", "y": 370, "size": 180 } ],
+   "say": [ { "text": "New Jersey declared a state of emergency in all twenty-one counties.", "src": ["nbc"] }, { "text": "New York City was told to expect nearly three inches of rain, and wind gusts up to sixty miles an hour.", "src": ["nbc", "sr"] } ],
+   "fx": [ { "do": "nj", "on": "emergency", "plus": -0.3, "sound": "stamp" }, { "do": "rain", "on": "three", "plus": -0.1, "sound": "thunder" }, { "do": "gust", "on": "sixty", "plus": -0.1, "sound": "swish" } ] },
+  { "kind": "storm", "shot": "board", "dim": 0.55, "title": ["740+ FLIGHTS", "CANCELED"],
+   "say": [ { "text": "By early Monday, more than seven hundred forty flights were already canceled. New York and Boston had the most.", "src": ["sr"] } ],
+   "fx": [ { "do": "flip", "on": "hundred", "sound": "tick", "times": 26, "every": 0.07 } ] },
+  { "kind": "storm", "shot": "snow", "dim": 0.45, "title": ["UP TO 16 INCHES", "IN THE MOUNTAINS"],
+   "say": [ { "text": "In the mountains upstate, it's snow. The Catskills and Adirondacks could get twelve to sixteen inches.", "read": "In the mountains upstate, it's snow. The Catskills and Adirondacks could get twelve to sixteen inches.", "src": ["nbc"] } ],
+   "fx": [ { "do": "pile", "on": "twelve", "plus": -0.6, "sound": "swish" } ] },
+  { "kind": "storm", "shot": "street", "dim": 0.5, "cards": [ { "on": "dont", "strip": "DON'T DRIVE INTO FLOODWATER", "y": 340, "size": 78 } ],
+   "say": [ { "text": "The message from officials: avoid unnecessary travel. And never drive through a flooded road.", "src": ["nbc", "sr"], "pause": 0.4 } ],
+   "fx": [ { "do": "dont", "on": "never", "plus": -0.1, "sound": "stamp" } ] }
+ ]
+}

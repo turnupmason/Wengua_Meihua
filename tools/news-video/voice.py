@@ -7,7 +7,9 @@ import soundfile as sf
 HERE = Path(__file__).parent
 MODEL = HERE / "voice-model"
 RATE = 24000
-GAP, SCENE_GAP, TAIL = 0.14, 0.25, 2.3  # 句间、场景间、片尾频道标志（秒）
+GAP, SCENE_GAP, INTRO, TAIL = 0.14, 0.25, 1.6, 3.1  # 句间、场景间、统一片头、统一片尾（秒）
+HOST = "am_puck", 1.12  # 片头片尾每条都用同一个声音
+HELLO, BYE = "Globe Out Loud!", "Follow, for more news every day."
 
 
 def speaker(voice, speed):
@@ -145,7 +147,8 @@ def moments(scene, words, start):
 def main(story_path, out):
     story = json.loads(Path(story_path).read_text())
     name, speak = speaker(story.get("voice", "am_michael"), story.get("speed", 1.08))
-    parts, scenes, at = [], [], 0.25
+    host = speaker(*HOST)[1]
+    parts, scenes, at = [(0.22, np.asarray(host(HELLO), dtype=np.float32))], [], INTRO - 0.1  # 片头喊完频道名就开讲
     for scene in story["scenes"]:
         start, words = at, []
         for line in scene["say"]:
@@ -156,8 +159,9 @@ def main(story_path, out):
             at += len(audio) / RATE + GAP + line.get("pause", 0)
         at += SCENE_GAP
         scenes.append({"start": round(start, 3), "end": round(at, 3), "words": words, "fx": moments(scene, words, start)})
-    scenes[0]["start"] = 0
+    scenes[0]["start"] = INTRO - 0.35  # 片头揭开时第一幕已经在动
     total = at + TAIL
+    parts.append((at + 0.55, np.asarray(host(BYE), dtype=np.float32)))
     track = np.zeros(int(total * RATE), dtype=np.float32)
 
     def put(t, audio):
@@ -174,10 +178,11 @@ def main(story_path, out):
     for fx in (f for s in scenes for f in s["fx"] if f.get("sound")):
         for k in range(fx.get("times", 1)):
             put(fx["t"] + k * fx.get("every", 0.1), sound(fx["sound"], k + 1) * fx.get("vol", 1) * 0.8)
-    put(at + 0.12, sound("sting"))
+    for t, kind, vol in [(0.02, "stamp", 0.9), (0.05, "sting", 1), (INTRO - 0.45, "swish", 1.6), (at + 0.05, "swish", 1.2), (at + 0.12, "sting", 1)]:
+        put(t, sound(kind) * vol)
     mix = speech + duck * (track + bed(total, [s["start"] for s in scenes[1:]], story.get("music", {}))[: len(track)])
     sf.write(Path(out) / "voice.wav", np.tanh(mix * 0.95), RATE)
-    timing = {"voice": name, "total": round(total, 3), "outro": round(at, 3), "scenes": scenes}
+    timing = {"voice": name, "total": round(total, 3), "intro": INTRO, "outro": round(at, 3), "scenes": scenes}
     (Path(out) / "timing.json").write_text(json.dumps(timing))
     print(f"配音：{name}，{total:.1f} 秒")
 

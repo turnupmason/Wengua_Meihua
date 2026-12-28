@@ -3,6 +3,7 @@ import { THREE, gl, W, H, rnd, clamp, lerp, ease, ready, tex, mat, plain, board,
 import { arena, basketball, loadFans, spot } from './stage-arena.js'
 import { player } from './stage-player.js'
 import { WORLD } from './stage-world.js'
+import { DAILY } from './stage-daily.js'
 
 const V = (...a) => new THREE.Vector3(...a), HOME = { key: '#a80f28', edge: '#a80f28', home: 'HOUSTON', short: 'HOU', seats: ['#c4122e', '#e8e8e8', '#1d1f26', '#8f0f22', '#c4122e', '#56606e', '#d8d2c4', '#20304f'], led: ['#c4122e', '#5a0613', 'DEFENSE'] }
 let gym; const court = () => gym ??= arena(HOME)
@@ -80,7 +81,7 @@ const BUILD = {
       cam.position.set(Math.sin(t * .3) * .25, 1.35, lerp(11.2, 10.7, ease(local / 8))); cam.lookAt(0, .92, 0); gl.shadowMap.needsUpdate = true; gl.render(scene, cam); return gl.domElement }
   },
 }
-Object.assign(BUILD, WORLD)
+Object.assign(BUILD, WORLD, DAILY)
 const made = new Map()
 window.Stage = {
   HERO,

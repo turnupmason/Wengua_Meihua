@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-28", "cut": "flash", "voice": "am_michael", "speed": 1.1, "music": { "root": 47, "bpm": 100, "beat": true },
+ "sources": {
+  "abc": { "name": "ABC News (Australia)", "url": "https://www.abc.net.au/news/2026-12-28/singapore-charges-megaspeed-cloud-firm-nvidia-chip-smuggling/107540558" },
+  "nbc": { "name": "NBC News", "url": "https://www.nbcnews.com/world/asia/singapore-formally-charges-megaspeed-conspiring-transfer-nvidia-chips-rcna616693" }
+ },
+ "scenes": [
+  { "kind": "chips", "shot": "chip", "dim": 0.45, "title": ["THE $161 MILLION", "CHIP CASE"],
+   "say": [ { "text": "These A.I. chips are so powerful, the U.S. limits who can buy them.", "read": "These A I chips are so powerful, the U S limits who can buy them.", "src": ["abc", "nbc"] }, { "text": "Now a Singapore cloud company called Megaspeed is facing criminal charges over them.", "src": ["abc", "nbc"] } ],
+   "fx": [ { "do": "in", "plus": 0.1, "sound": "swish" }, { "do": "charge", "on": "criminal", "sound": "stamp" } ] },
+  { "kind": "chips", "shot": "hall", "dim": 0.5, "cards": [ { "on": "count", "big": "SERVERS", "count": [0, 576, 1.1], "post": " SERVERS", "y": 380, "size": 190 } ],
+   "say": [ { "text": "The case involves five hundred seventy-six servers with Nvidia chips inside, worth more than one hundred sixty-one million dollars.", "src": ["nbc", "abc"] } ],
+   "fx": [ { "do": "count", "on": "five", "plus": -0.1, "sound": "tick", "times": 14, "every": 0.08 } ] },
+  { "kind": "chips", "shot": "belt", "dim": 0.45, "title": ["WHAT PROSECUTORS", "ALLEGE"],
+   "say": [ { "text": "Prosecutors allege Megaspeed conspired with a firm called Aperia to pass those servers to a third company, in early twenty twenty-four.", "read": "Prosecutors allege Megaspeed conspired with a firm called Ah-peer-ia to pass those servers to a third company, in early twenty twenty-four.", "src": ["abc", "nbc"] }, { "text": "Five people and seven companies have been charged so far.", "src": ["abc", "nbc"] } ],
+   "fx": [ { "do": "go", "on": "pass", "sound": "swish" } ] },
+  { "kind": "map", "title": ["UNDER INVESTIGATION", "CHIPS TO CHINA?"], "from": { "at": [104, 6], "zoom": 5200 }, "to": { "at": [107, 11], "zoom": 1350 }, "highlight": ["156"], "pins": [ { "name": "SINGAPORE", "at": [103.82, 1.35], "hit": true } ],
+   "say": [ { "text": "The company is under investigation on suspicion of helping smuggle advanced chips into China.", "src": ["abc", "nbc"] } ],
+   "fx": [ { "do": "in", "on": "smuggle", "sound": "rumble", "vol": 0.8 } ] },
+  { "kind": "chips", "shot": "court", "flag": "sg", "dim": 0.5, "cards": [ { "on": "deny", "strip": "MEGASPEED DENIES WRONGDOING", "y": 330, "size": 76, "bg": "#0b1020", "off": "fine" }, { "on": "fine", "big": "MAX FINE: $770,000", "y": 370, "size": 142 } ],
+   "say": [ { "text": "Megaspeed has denied any wrongdoing. It's due back in court on February twenty-second.", "src": ["nbc", "abc"] }, { "text": "And if it loses? Local media say the top fine is about seven hundred seventy thousand dollars.", "src": ["nbc"] }, { "text": "That's less than half a percent of what those servers were worth.", "src": [] } ],
+   "fx": [ { "do": "deny", "on": "denied", "plus": -0.1, "sound": "stamp" }, { "do": "hit", "on": "February", "sound": "stamp", "shake": 8 }, { "do": "fine", "on": "top", "plus": -0.1 }, { "do": "hit2", "on": "seven", "sound": "boom", "shake": 12 } ] }
+ ]
+}

@@ -95,22 +95,33 @@ function crowd(y, t, wild = 0) { // 看台：人头起伏，偶尔闪光灯
 }
 function beams(t, cols) { g.globalCompositeOperation = 'screen'; cols.forEach((col, n) => { const x = W * (n + .5) / cols.length, a = Math.sin(t * .8 + n * 1.7) * .35; at(x, -40, a, 1, () => { const q = g.createLinearGradient(0, 0, 0, 1300); q.addColorStop(0, `rgba(${col},.5)`); q.addColorStop(1, `rgba(${col},0)`); poly([[-14, 0], [14, 0], [210, 1300], [-210, 1300]], q) }) }); g.globalCompositeOperation = 'source-over' }
 
-// ---- 频道标志：张大嘴喊的地球，赤道是上嘴唇，两边冒声波。r 是整个标志的半径，k 0→1 是入场，t 让嘴和声波动 ----
+// ---- 频道标志：地球就是字母 G，右上开口，赤道是 G 的横杠，左边一条经线，声音从开口冲出去。单色，严肃和轻松的新闻都压得住。r 是整个标志的半径，k 0→1 是入场，t 让声波跳 ----
 const BRAND = { name: 'GLOBE OUT LOUD', handle: '@globeoutloud', line: 'THE NEWS, ANIMATED DAILY', ink: '#0b1020', red: '#ff3b30', paper: '#fff8ea' }
 function logo(x, y, r, k = 1, t = 0) {
-  g.save(); g.translate(x, y); g.scale(r / 100, r / 100); g.lineCap = 'round'; g.lineJoin = 'round'
-  const R = 62, shout = pop(clamp((k - .4) / .3)) * (1 + .07 * Math.sin(t * 13)), n0 = pop(clamp(k * 2.2)); g.save(); g.scale(n0, n0)
-  g.fillStyle = BRAND.paper; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill(); g.beginPath(); g.arc(0, 0, R, 0, 7); g.clip()
-  g.strokeStyle = BRAND.ink; g.lineWidth = 7; const spin = (1 - ease(k / .5)) * 2.4; g.save(); g.beginPath(); g.rect(-R, -R, R * 2, R + 1); g.clip(); for (const a of [-.62, 0, .62]) { const q = Math.sin(a - spin); g.beginPath(); g.ellipse(0, 0, Math.abs(q) * R + .01, R, 0, q < 0 ? Math.PI / 2 : -Math.PI / 2, q < 0 ? Math.PI * 1.5 : Math.PI / 2); g.stroke() } g.restore()
-  g.beginPath(); g.moveTo(-R, 0); g.lineTo(R, 0); g.stroke()
-  const m = 47 * Math.max(.02, shout); g.beginPath(); g.moveTo(-45, 0); g.bezierCurveTo(-45, m * 1.28, 45, m * 1.28, 45, 0); g.closePath(); g.fillStyle = BRAND.ink; g.fill(); g.save(); g.clip(); g.fillStyle = BRAND.red; g.beginPath(); g.ellipse(0, m * 1.02, 27, m * .46, 0, 0, 7); g.fill(); g.restore(); g.restore()
-  g.strokeStyle = BRAND.paper; g.lineWidth = 9; for (const d of [-1, 1]) for (let n = 0; n < 2; n++) { const a = pop(clamp((k - .6 - n * .14) / .22)), q = R + 14 + n * 16 + Math.sin(t * 13 - n * 1.3) * 1.4, w = (.40 + n * .06) * a, c = d > 0 ? .12 : Math.PI - .12; if (a > 0) { g.beginPath(); g.arc(0, 0, q, c - w, c + w); g.stroke() } }
+  const R = 50, w = 20, A = -1.38, D = -.74, draw = ease(k / .5), bar = pop(clamp((k - .3) / .25)); g.save(); g.translate(x, y); g.scale(r / 100, r / 100); g.translate(-13, 11); g.strokeStyle = g.fillStyle = BRAND.paper; g.lineCap = 'butt'
+  g.lineWidth = w; g.beginPath(); g.arc(0, 0, R, 0, (Math.PI * 2 + A) * draw); g.stroke(); g.save(); g.beginPath(); g.arc(0, 0, R + w / 2, 0, 7); g.clip(); const L = (R + w / 2) * bar; g.fillRect(R + w / 2 - L, -w / 2, L, w); g.restore()
+  g.save(); g.beginPath(); g.arc(0, 0, R, 0, 7); g.clip(); g.lineWidth = 11; g.beginPath(); g.ellipse(0, 0, 24, R, 0, Math.PI / 2, Math.PI / 2 + Math.PI * clamp(draw * 1.3 - .3)); if (draw > .25) g.stroke(); g.restore()
+  g.lineCap = 'round'; g.lineWidth = 14; for (let n = 0; n < 2; n++) { const a = pop(clamp((k - .6 - n * .14) / .22)), h = (.34 - n * .01) * a; if (a > 0) { g.beginPath(); g.arc(0, 0, 61 + n * 25 + (t ? Math.sin(t * 13 - n * 1.3) * 1.6 : 0), D - h, D + h); g.stroke() } }
   g.restore()
 }
-// 片尾：红底从中间撑满，标志弹出，频道名和账号
+// 品牌底：红色放射光、网点、压暗的边；片头片尾共用，每条都一样
+function brandWall(t) {
+  g.fillStyle = BRAND.red; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2, 760); g.rotate(t * .22); g.fillStyle = '#ff5a4a'; for (let n = 0; n < 14; n++) { const a = n * Math.PI / 7; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * 1700, Math.sin(a) * 1700); g.lineTo(Math.cos(a + .224) * 1700, Math.sin(a + .224) * 1700); g.fill() } g.restore()
+  g.fillStyle = 'rgba(120,8,14,.34)'; for (let y = 0; y < 34; y++) for (let x = 0; x < 20; x++) { const X = x * 58 + (y % 2) * 29, Y = y * 58, r = 17 * clamp((Math.abs(Y - 800) - 380) / 760); if (r > 1) { g.beginPath(); g.arc(X, Y, r, 0, 7); g.fill() } }
+  glow(W / 2, 700, 760, [[0, 'rgba(255,214,150,.55)'], [1, 'rgba(255,120,80,0)']])
+}
+const brandName = (y, k0, k1, size) => { scaled(W / 2, y, k0, () => text('GLOBE', W / 2, y + size * .36, size, { color: BRAND.paper, max: 960 })); scaled(W / 2, y + size * 1.02, k1, () => { const s = size * .92; g.font = `${s}px Anton`; const w = g.measureText('OUT LOUD').width + 70; g.fillStyle = BRAND.ink; g.beginPath(); g.roundRect(W / 2 - w / 2, y + size * 1.02 - s * .62, w, s * 1.28, 18); g.fill(); text('OUT LOUD', W / 2, y + size * 1.02 + s * .38, s, { color: BRAND.paper, shadow: false }) }) }
+// 片头 1.6 秒：标志出声、频道名砸出来，G 的圆环张成圆窗，露出第一幕。第 0 帧标志就要在
+function intro(d, t) {
+  const open = clamp((d - timing.intro + .42) / .42), mouth = [W / 2 - 55 - open * 70, 746 + open * 60], bite = open ** 2.4 * 1500; g.save(); g.beginPath(); g.rect(0, 0, W, H); if (open > 0) { g.moveTo(mouth[0] + bite, mouth[1]); g.arc(...mouth, bite, 0, Math.PI * 2) } g.clip('evenodd')
+  brandWall(t); const kick = 1 + .16 * Math.exp(-d * 9) + open * 1.3; for (let n = 0; n < 3; n++) { const r = (d * 1.25 - n * .24) % 1; if (r > 0 && d > .2) { g.strokeStyle = `rgba(255,248,234,${.5 * (1 - r)})`; g.lineWidth = 16 * (1 - r) + 2; g.beginPath(); g.arc(W / 2, 700, 300 + r * 620, 0, 7); g.stroke() } }
+  scaled(W / 2, 700, kick, () => logo(W / 2, 700, 420, clamp(.42 + d / .6), t)); g.globalAlpha = 1 - clamp(open * 2.5); brandName(1235, pop(clamp((d + .12) / .2)), pop(clamp((d - .34) / .2)), 210); g.restore()
+  if (open > 0) { g.strokeStyle = BRAND.paper; g.lineWidth = 26; g.beginPath(); g.arc(...mouth, bite, 0, 7); g.stroke() }
+}
+// 片尾 3 秒：同一面红底合上来，频道名、关注按钮、账号
 function outro(d, t) {
-  g.fillStyle = BRAND.red; g.beginPath(); g.arc(W / 2, 820, ease(d / .32) * 1500, 0, 7); g.fill(); if (d < .1) return
-  g.save(); g.beginPath(); g.arc(W / 2, 820, ease(d / .32) * 1500, 0, 7); g.clip(); logo(W / 2, 690, 400, clamp((d - .12) / .75), t)
-  scaled(W / 2, 1180, pop((d - .42) / .3), () => text(BRAND.name, W / 2, 1230, 190, { color: BRAND.paper, shadow: false, max: 900 }))
-  g.globalAlpha = clamp((d - .7) / .25); text(BRAND.line, W / 2, 1335, 62, { color: BRAND.ink, shadow: false }); g.fillStyle = BRAND.ink; g.beginPath(); g.roundRect(W / 2 - 280, 1420, 560, 110, 55); g.fill(); g.fillStyle = BRAND.paper; g.font = '800 56px Inter'; g.textAlign = 'center'; g.fillText(BRAND.handle, W / 2, 1494); g.restore()
+  const r = ease(d / .34) * 1600; g.save(); g.beginPath(); g.arc(W / 2, 810, r, 0, 7); g.clip(); brandWall(t); scaled(W / 2, 560, 1, () => logo(W / 2, 560, 360, clamp((d - .1) / .7), t)); brandName(1010, pop(clamp((d - .3) / .24)), pop(clamp((d - .48) / .24)), 180)
+  const press = d > 1.35 ? 1 - .10 * Math.exp(-(((d - 1.5) / .09) ** 2)) : 1, on = d > 1.5; scaled(W / 2, 1420, pop(clamp((d - .8) / .28)) * press, () => { g.fillStyle = on ? BRAND.ink : BRAND.paper; g.beginPath(); g.roundRect(W / 2 - 270, 1350, 540, 140, 70); g.fill(); text(on ? 'FOLLOWING ✓' : '+ FOLLOW', W / 2, 1450, 84, { color: on ? BRAND.paper : BRAND.red, shadow: false }) })
+  g.globalAlpha = clamp((d - 1) / .25); g.fillStyle = BRAND.paper; g.font = '800 58px Inter'; g.textAlign = 'center'; g.fillText(BRAND.handle, W / 2, 1590); g.restore()
+  if (d < .34) { g.strokeStyle = BRAND.paper; g.lineWidth = 26; g.beginPath(); g.arc(W / 2, 810, r, 0, 7); g.stroke() }
 }
