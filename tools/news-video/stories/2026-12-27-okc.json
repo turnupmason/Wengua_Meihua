@@ -174,7 +174,7 @@
    ]
   },
   {
-   "kind": "tipoff",
+   "kind": "lineup",
    "title": [
     "HOUSTON",
     "FULL STRENGTH"
@@ -207,24 +207,6 @@
      6
     ]
    ],
-   "jumper": 2,
-   "away": [
-    [
-     "15",
-     "MARA",
-     3
-    ],
-    [
-     "3",
-     "McCAIN",
-     0
-    ],
-    [
-     "18",
-     "CLIFFORD",
-     4
-    ]
-   ],
    "say": [
     {
      "text": "The Rockets were healthy, at home, and favored by seventeen and a half.",
@@ -236,7 +218,7 @@
     {
      "text": "On paper, no contest.",
      "src": [],
-     "pause": 0.9
+     "pause": 0.4
     }
    ],
    "fx": [
@@ -245,19 +227,6 @@
      "on": "favored",
      "sound": "stamp",
      "vol": 0.6
-    },
-    {
-     "do": "tip",
-     "on": "contest",
-     "plus": 0.75,
-     "sound": "stamp",
-     "vol": 0.5
-    },
-    {
-     "do": "roar",
-     "on": "contest",
-     "plus": 0.3,
-     "sound": "crowd"
     }
    ]
   },
@@ -647,70 +616,40 @@
    ],
    "plays": [
     {
-     "num": "14",
      "name": "STIRTZ",
-     "look": 6,
      "call": "FINGER ROLL",
-     "at": [
-      28,
-      3
-     ],
-     "move": "roll",
-     "go": 35,
      "score": [
       76,
       74
      ],
-     "hold": 0.2
+     "in": 1.2
     },
     {
-     "num": "44",
      "name": "TOPIC",
-     "look": 1,
      "call": "FROM 37 FEET",
-     "at": [
-      40,
-      34
-     ],
-     "move": "spot",
      "score": [
       79,
       74
      ],
-     "hold": 0.2
+     "in": 2.4
     },
     {
-     "num": "44",
      "name": "TOPIC",
-     "look": 1,
      "call": "REVERSE LAYUP",
-     "at": [
-      27,
-      2
-     ],
-     "move": "reverse",
-     "go": 70,
      "score": [
       82,
       75
      ],
-     "hold": 0.2
+     "in": 3.6
     },
     {
-     "num": "44",
      "name": "TOPIC",
-     "look": 1,
      "call": "FROM 29 FEET",
-     "at": [
-      39,
-      26
-     ],
-     "move": "pullup",
      "score": [
       86,
       75
      ],
-     "hold": 0.3
+     "in": 4.8
     }
    ],
    "say": [
@@ -728,33 +667,17 @@
       "ap",
       "espn"
      ],
-     "pause": 2.3
+     "pause": 1.2
     }
    ],
    "fx": [
     {
-     "do": "in0",
-     "plus": 1.47,
+     "do": "in",
+     "plus": 1.2,
      "sound": "swish",
-     "vol": 1.3
-    },
-    {
-     "do": "in1",
-     "plus": 3.21,
-     "sound": "swish",
-     "vol": 1.3
-    },
-    {
-     "do": "in2",
-     "plus": 4.85,
-     "sound": "swish",
-     "vol": 1.3
-    },
-    {
-     "do": "in3",
-     "plus": 6.73,
-     "sound": "swish",
-     "vol": 1.3
+     "vol": 1.3,
+     "times": 4,
+     "every": 1.2
     },
     {
      "do": "roar",
@@ -769,23 +692,6 @@
    "players": [
     {
      "cue": "p1",
-     "hero": [
-      {
-       "at": [
-        24,
-        25
-       ],
-       "move": "stepback",
-       "hold": 0.2
-      },
-      {
-       "at": [
-        5,
-        23
-       ],
-       "move": "running"
-      }
-     ],
      "num": "3",
      "name": "JARED McCAIN",
      "line": "5 THREES",
@@ -841,36 +747,11 @@
        26,
        3
       ]
-     ]
+     ],
+     "every": 0.18
     },
     {
      "cue": "p2",
-     "hero": [
-      {
-       "at": [
-        49,
-        1
-       ],
-       "move": "spot",
-       "flip": true,
-       "hold": 0.2
-      },
-      {
-       "at": [
-        20,
-        7
-       ],
-       "move": "floater",
-       "hold": 0.2
-      },
-      {
-       "at": [
-        24,
-        28
-       ],
-       "move": "pullup"
-      }
-     ],
      "look": 1,
      "num": "44",
      "name": "NIKOLA TOPIC",
@@ -912,7 +793,8 @@
        1,
        3
       ]
-     ]
+     ],
+     "every": 0.4
     }
    ],
    "say": [
@@ -944,37 +826,21 @@
      "on": "Nikola"
     },
     {
-     "do": "a0",
-     "plus": 1.75,
+     "do": "a",
+     "plus": 2.1,
      "sound": "swish",
-     "vol": 1.3
+     "vol": 0.6,
+     "times": 10,
+     "every": 0.18
     },
     {
-     "do": "a1",
-     "plus": 3.75,
-     "sound": "swish",
-     "vol": 1.3
-    },
-    {
-     "do": "b0",
+     "do": "b",
      "on": "Nikola",
-     "plus": 1.24,
+     "plus": 1.8,
      "sound": "swish",
-     "vol": 1.3
-    },
-    {
-     "do": "b1",
-     "on": "Nikola",
-     "plus": 3.07,
-     "sound": "swish",
-     "vol": 1.3
-    },
-    {
-     "do": "b2",
-     "on": "Nikola",
-     "plus": 4.95,
-     "sound": "swish",
-     "vol": 1.3
+     "vol": 0.8,
+     "times": 7,
+     "every": 0.4
     }
    ]
   },

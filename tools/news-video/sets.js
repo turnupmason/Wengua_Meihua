@@ -82,9 +82,9 @@ const SETS = {
     const cd = go + 2.1; if (go < 0 && cd > 0) { const n = Math.min(3, Math.ceil(-go / .7)); scaled(215, 960, .8 + .5 * ((-go / .7) % 1), () => text(String(n), 215, 1080, 330, { color: '#fff' })) }
     if (go < .5) { g.globalAlpha = clamp(1 - go / .4); title(s.title, local); g.globalAlpha = 1 } if (since('odds', i) > 0 && go < 0) scaled(W / 2, 650, pop(since('odds', i) / .3), () => strip(s.odds, W / 2, 680, 92, '#ce0e2d', '#fff'))
   },
-  // 开场：首发亮相、让分，然后跳球
-  tipoff(s, local, t, i) {
-    const tip = since('tip', i), odds = since('odds', i); stage(s, { local, tip, back: odds + .5 }, t); if (tip > -.75) return
+  // 首发亮相、让分
+  lineup(s, local, t, i) {
+    const odds = since('odds', i); stage(s, { local, back: odds + .5 }, t)
     const q = g.createLinearGradient(0, 0, 0, 640); q.addColorStop(0, 'rgba(3,8,18,.8)'); q.addColorStop(1, 'rgba(3,8,18,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 760)
     title(s.title, local); if (odds > 0) scaled(W / 2, 650, pop(odds / .3), () => strip(s.odds, W / 2, 680, 92, '#ce0e2d', '#fff'))
   },
@@ -101,21 +101,16 @@ const SETS = {
   },
   // 得分潮：上方记分牌一球一跳
   run(s, local, t, i) {
-    stage(s, { local }, t); let n = -1, at0 = 0, hit = -9; for (const p of s.plays) { const { score, end } = Stage.span(p); if (local < at0 + score) break; n++; hit = local - at0 - score; at0 += end }
+    stage(s, { local }, t); const n = s.plays.findLastIndex(p => local >= p.in), hit = n < 0 ? 0 : local - s.plays[n].in
     const [x, y] = n < 0 ? s.from : s.plays[n].score, kick = Math.exp(-Math.max(0, hit) * 7) * (n < 0 ? 0 : 1); const q = g.createLinearGradient(0, 0, 0, 620); q.addColorStop(0, 'rgba(3,8,18,.9)'); q.addColorStop(1, 'rgba(3,8,18,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 620)
     panel(120, 170, 840, 250, 26); text(s.teams[0], 290, 245, 56, { color: '#4fb4f2' }); text(s.teams[1], 790, 245, 56, { color: '#ff5a6e' }); scaled(290, 330, 1 + .28 * kick, () => text(String(x), 290, 395, 150, { color: kick > .3 ? AMBER : '#fff' })); text(String(y), 790, 395, 150, { color: '#c3cbd6' }); text('–', W / 2, 375, 110)
-    let k = 0, from = 0; while (k < s.plays.length - 1 && local >= from + Stage.span(s.plays[k]).end) from += Stage.span(s.plays[k++]).end; const p = s.plays[k]; scaled(W / 2, 500, pop((local - from) / .25), () => strip(`${p.name}  ${p.call}`, W / 2, 520, 66, '#0a6fc4', '#fff'))
+    if (n < 0) return; const p = s.plays[n]; scaled(W / 2, 500, pop(hit / .25), () => strip(`${p.name}  ${p.call}`, W / 2, 520, 66, '#0a6fc4', '#fff'))
   },
-  // 投篮：三维球馆里真人动作出手，右下角是全场每一个进球的真实位置
+  // 主角：人名条、累计得分，画面是亮相接出手图
   shots(s, local, t, i) {
-    let who = 0; s.players.forEach((p, n) => { if (since(p.cue, i) > -.3) who = n }); const p = s.players[who], age = Math.max(0, who ? since(p.cue, i) + .3 : local)
-    stage(s, { who, age }, t)
-    const next = s.players[who + 1], len = Math.max(2, (next ? age - since(next.cue, i) - .3 : timing.scenes[i].end - t + age) - .7), seen = Math.min(p.shots.length, Math.floor(age / len * p.shots.length + .4)), pts = seen === p.shots.length ? p.points : Math.min(p.points, p.shots.slice(0, seen).reduce((a, x) => a + x[2], 0)), inn = out3(age / .4)
-    plate(p.num, p.name, p.line, inn)
-    // 出手点图
-    at(700, 430 + (1 - inn) * 60, 0, 1, () => { g.globalAlpha = inn; panel(0, 0, 330, 300); const X = x => 25 + x * 5.6, Y = y => 26 + y * 5.6; g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 3; g.strokeRect(X(0), Y(-5) + 28, 280, 230); g.strokeRect(X(17), Y(-5) + 28, 16 * 5.6, 19 * 5.6); g.beginPath(); g.arc(X(25), Y(14) + 28, 6 * 5.6, 0, 3.1416); g.stroke(); g.beginPath(); g.moveTo(X(3), Y(-5) + 28); g.lineTo(X(3), Y(9) + 28); g.arc(X(25), Y(0) + 28, 23.75 * 5.6, Math.PI - .39, .39, true); g.lineTo(X(47), Y(-5) + 28); g.stroke()
-      p.shots.slice(0, seen).forEach(([x, y, v], n) => { const k = pop((age / len * p.shots.length + .4 - n - 1) / .5 + .4), col = v === 3 ? AMBER : '#fff'; glow(X(x), Y(y) + 28, 24, [[0, v === 3 ? 'rgba(255,197,61,.6)' : 'rgba(255,255,255,.4)'], [1, 'rgba(255,255,255,0)']]); g.fillStyle = col; g.beginPath(); g.arc(X(x), Y(y) + 28, 8 * k, 0, 7); g.fill() }); g.globalAlpha = 1 })
-    text(String(pts), 905, 335, 150, { max: 220 }); text('POINTS', 905, 385, 40, { color: AMBER })
+    let who = 0; s.players.forEach((p, n) => { if (since(p.cue, i) > -.3) who = n }); const p = s.players[who], age = Math.max(0, who ? since(p.cue, i) + .3 : local); stage(s, { who, age }, t)
+    const seen = Math.max(0, Math.min(p.shots.length, Math.floor((age - Stage.HERO - .8) / p.every) + 1)), pts = seen === p.shots.length ? p.points : p.shots.slice(0, seen).reduce((a, x) => a + x[2], 0) // 最后补上罚球得分
+    plate(p.num, p.name, p.line, out3(age / .4)); if (age > Stage.HERO) { text(String(pts), 905, 335, 150, { max: 220 }); text('POINTS', 905, 385, 40, { color: AMBER }) }
   },
   // 终场：三维球馆的吊顶大屏，彩带和字
   buzzer(s, local, t, i) {

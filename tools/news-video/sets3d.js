@@ -1,7 +1,7 @@
 // 三维布景的分镜：每个 kind 先 build 一次，之后每帧摆好镜头和动作，返回画布给 sets.js 叠字
-import { THREE, gl, W, H, rnd, clamp, lerp, ease, ready, tex, mat, plain, board, mesh, box, tube, many, envFrom, glowTex, hanging, loadPlayer, Puffs } from './stage.js'
+import { THREE, gl, W, H, rnd, clamp, lerp, ease, ready, tex, mat, plain, board, mesh, box, tube, light, many, envFrom, glowTex, hanging, loadPlayer, Puffs } from './stage.js'
 import { arena, basketball, loadFans, spot } from './stage-arena.js'
-import { player, MOVES } from './stage-player.js'
+import { player } from './stage-player.js'
 import { WORLD } from './stage-world.js'
 
 const V = (...a) => new THREE.Vector3(...a), HOME = { key: '#a80f28', edge: '#a80f28', home: 'HOUSTON', short: 'HOU', seats: ['#c4122e', '#e8e8e8', '#1d1f26', '#8f0f22', '#c4122e', '#56606e', '#d8d2c4', '#20304f'], led: ['#c4122e', '#5a0613', 'DEFENSE'] }
@@ -9,50 +9,41 @@ let gym; const court = () => gym ??= arena(HOME)
 
 const OKC = { word: 'OKC', main: '#006fc4', trim: '#ef3b24' }, ROX = { word: 'HOU', main: '#c4122e', trim: '#111' }
 const cast = (a, list) => list.map(o => { const m = player(o); m.root.visible = false; m.root.userData.cast = true; a.scene.add(m.root); return m }), clear = a => a.scene.children.forEach(o => { if (o.userData.cast) o.visible = false })
-const lasts = b => { const m = MOVES[b.move]; return m.OUT - m.from + m.fly + (b.hold ?? .25) } // 一记投篮从运球到进网后占几秒
-const pick = (list, age) => { let n = 0; while (n < list.length - 1 && age >= lasts(list[n])) age -= lasts(list[n++]); return [n, age] }
+const face = (a, z) => { const l = a.face ??= (() => { const l = new THREE.DirectionalLight('#fff2e2', 0); a.scene.add(l, l.target); return l })(); l.position.set(1.5, 3.2, z + 9); l.target.position.set(0, 1.2, z); l.intensity = 1.5 } // 正面补光，用完把 intensity 归零
+const fly = (o, from, k, high) => { const q = Math.min(k, 1); o.position.set(lerp(from.x, 0, q), lerp(from.y, 3.05, q) + 4 * high * q * (1 - q), lerp(from.z, 0, q)) } // 球从 from 沿弧线落进篮筐
 
-// 演一记进球：b.at 是 ESPN 出手坐标，b.move 投法，b.go 突破时冲向哪边（度，0 正对底线，正数往右侧来）；cam 换机位
-function score(a, man, foe, b, u, t, cam) {
-  const m = MOVES[b.move], near = m.one && m.one !== 'push', time = m.from + u, side = V(), F = V(); let x, z, turn
-  if (near) { turn = Math.PI + (b.go ?? 35) * Math.PI / 180; F.set(Math.sin(turn), 0, Math.cos(turn)); const r = F.clone().cross(V(0, 1, 0)), past = m.one === 'back' ? .5 : -.85, p = F.clone().multiplyScalar(past).addScaledVector(r, m.one === 'back' ? .1 : -.2); x = p.x; z = p.z } else { [x, z] = spot(...b.at); turn = Math.atan2(-x, -z); F.set(Math.sin(turn), 0, Math.cos(turn)) }
-  const f = V(x, 0, z), sgn = b.flip ? -1 : 1; side.set(-F.z, 0, F.x).multiplyScalar(sgn); man.root.visible = true
-  const out = b.out ??= man.shoot(m.OUT, x, z, turn, b.move).clone(), hand = man.shoot(time, x, z, turn, b.move), k = (time - m.OUT) / m.fly // b.out：出手那一刻球在哪
-  if (k < 0) a.ball.position.copy(hand); else { const q = Math.min(k, 1); a.ball.position.set(lerp(out.x, 0, q), lerp(out.y, 3.05, q) + 4 * (m.arc + (near ? 0 : Math.hypot(x, z) * .16)) * q * (1 - q), lerp(out.z, 0, q)); if (k > 1) { const g = (k - 1) * m.fly; a.ball.position.y = Math.max(.121, 3.05 - 2.2 * g - 4.9 * g * g) } }
-  a.ball.rotation.set(k > 0 ? -k * 9 : .4 + u * 3, turn, 0); a.near.net(k > .97 ? (k - .97) * m.fly : -1, t); a.near.led.visible = false
-  a.near.clock.paint((c, w, h) => { c.fillStyle = '#080a0d'; c.fillRect(0, 0, w, h); c.fillStyle = '#ff3a1e'; c.font = '128px Anton'; c.textAlign = 'center'; c.fillText(String((b.clock ?? 9) - Math.floor(u)), w / 2, 126) })
-  const push = ease(u / 1.4), pel = man.at('pelvis'), rimCam = !near && cam !== 2 && k > .5; let aim, focus = f; foe.root.visible = true
-  const guard = near ? f.clone().addScaledVector(side, -1.05).addScaledVector(F, -.1) : f.clone().addScaledVector(F, m.one ? 1.7 : 1.35).addScaledVector(side, m.one ? -1.1 : -.1); foe.cheer(1.2 + u * .5, guard.x, guard.z, near ? Math.atan2(side.x, side.z) : turn + Math.PI, .3)
-  if (rimCam) { const q = clamp((k - .5) / 1.2), sg = x < 0 ? 1 : -1; a.cam.position.set(sg * lerp(2.3, 1.9, q), lerp(2.0, 1.9, q), lerp(2.7, 2.3, q)); aim = V(0, lerp(3.3, 2.75, ease(q)), -.05); a.cam.fov = 52; focus = V() }
-  else if (near) { a.cam.position.copy(side).multiplyScalar(5.5).addScaledVector(F, lerp(-1.3, -.7, push)).setY(1.05); if (a.cam.position.z < -.9) a.cam.position.z = -.9; aim = pel.clone().multiplyScalar(.6).setY(lerp(1.6, 2.5, ease((u - .3) / .7))); a.cam.fov = 58 }
-  else if (m.one) { a.cam.position.copy(f).multiplyScalar(.5).addScaledVector(side, 5.2).setY(1.0); aim = pel.clone().lerp(V(), clamp(.35 + k * .4)).setY(lerp(1.6, 2.6, ease((u - .3) / .8))); a.cam.fov = 56 }
-  else if (cam === 0) { a.cam.position.copy(f).addScaledVector(F, lerp(3.5, 3.1, push)).addScaledVector(side, lerp(2.9, 2.4, push)).setY(.95); aim = pel.clone().addScaledVector(F, .2).setY(lerp(1.5, 1.85, push)); a.cam.fov = 48; foe.root.visible = false }
-  else if (cam === 1) { a.cam.position.copy(f).addScaledVector(F, .6).addScaledVector(side, lerp(5.0, 4.5, push)).setY(.75); aim = pel.clone().addScaledVector(F, .12).setY(lerp(1.5, 1.95, push)); a.cam.fov = 46 }
-  else { const q = ease(k); a.cam.position.copy(f).multiplyScalar(.62).addScaledVector(side, 6.4).setY(1.3); aim = pel.clone().setY(1.7).lerp(V(0, 2.7, 0), q); a.cam.fov = lerp(44, 40, q); focus = f.clone().multiplyScalar(1 - q) } // 跟着球从出手摇到篮筐
-  a.cam.position.x = Math.max(-8.4, Math.min(8.4, a.cam.position.x)) // 别退进场边观众里
-  a.cam.updateProjectionMatrix(); const pic = a.shoot(t, aim, focus, k > .9 ? .75 : .3); clear(a); return pic
-}
-
+const HERO = 1.3 // 主角亮相几秒后切到出手图
 const BUILD = {
-  // 两位主角的投篮集锦：每人几记真实进球，投法照比赛记录
+  // 主角：先站着亮相，再俯视球场，照 ESPN 坐标把每个进球画成一条弧线。第 n 球在 HERO + .8 + n * every 秒落进篮筐
   async shots(s) {
-    await Promise.all([loadPlayer(), loadFans()]); await ready(); const a = court(), men = cast(a, s.players.map((p, n) => ({ num: p.num, name: p.name.split(' ').at(-1), look: p.look ?? n, ...OKC }))), [foe] = cast(a, [{ num: '', look: 5, ...ROX }])
-    return ({ who, age }, t) => { clear(a); const [n, u] = pick(s.players[who].hero, age); return score(a, men[who], foe, s.players[who].hero[n], u, t, (n + who) % 3) }
+    await Promise.all([loadPlayer(), loadFans()]); await ready(); const a = court(), mid = a.cube.position.z, men = cast(a, s.players.map((p, n) => ({ num: p.num, name: p.name.split(' ').at(-1), look: p.look ?? n, ...OKC })))
+    const maps = s.players.map(p => p.shots.map(([x, y, v]) => { const [X, Z] = spot(x, y), from = V(X, .1, Z), high = 1.4 + Math.hypot(X, Z) * .14, o = new THREE.Object3D(), pts = Array.from({ length: 41 }, (_, n) => { fly(o, from, n / 40, high); return o.position.clone() }), glow = light(v === 3 ? '#ff9a00' : '#ffffff', v === 3 ? 1.5 : 1.2)
+      const arc = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, .045, 8), glow, [0, 0, 0], [0, 0, 0], false), dot = mesh(new THREE.RingGeometry(.2, .34, 40), glow, [X, .02, Z], [-Math.PI / 2, 0, 0], false), b = a.ball.clone(); b.scale.setScalar(2); const all = [arc, dot, b]; all.forEach(o => { o.userData.cast = true; o.visible = false; a.scene.add(o) }); return { arc, dot, b, from, high } }))
+    return ({ who, age }, t) => {
+      clear(a); a.ball.position.y = -9; const u = age - HERO, p = s.players[who]; let pic
+      if (u < 0) { const m = men[who], k = ease(age / HERO), d = who ? -1 : 1; m.root.visible = true; m.stand(t, 0, mid, 0, who ? 'down' : 'hips'); face(a, mid); a.near.net(-1, t); a.cam.fov = 44; a.cam.position.set(d * lerp(.9, .35, k), 1.35, mid + lerp(3.5, 3.0, k)); a.cam.updateProjectionMatrix(); pic = a.shoot(t, V(0, 1.42, mid), V(0, 0, mid), .6); a.face.intensity = 0 }
+      else { let sw = -1; maps[who].forEach(({ arc, dot, b, from, high }, n) => { const k = (u - n * p.every) / .8; if (k < 0) return; arc.visible = dot.visible = true; b.visible = k < 1; fly(b, from, k, high); b.rotation.set(-k * 9, 0, 0); arc.geometry.setDrawRange(0, Math.floor(80 * Math.min(k, 1)) * 48); dot.scale.setScalar(1 + .8 * Math.exp(-k * 5)); if (k >= 1) sw = (k - 1) * .8 })
+        a.near.net(sw, t); a.cube.visible = false; const k = ease(u / 4); a.cam.fov = 82; a.cam.position.set(0, 14.6, lerp(12.6, 11.4, k)); a.cam.updateProjectionMatrix(); pic = a.shoot(t, V(0, 0, 4.7), V(0, 0, 5), .4, false); a.cube.visible = true }
+      clear(a); return pic
+    }
   },
-  // 一波得分潮：按真实顺序一球接一球
+  // 一波得分潮：只拍篮筐，不出现人。每球 p.in 秒落网，一球换一个机位
   async run(s) {
-    await Promise.all([loadPlayer(), loadFans()]); await ready(); const a = court(), who = [...new Set(s.plays.map(p => p.num))], men = cast(a, who.map(num => { const p = s.plays.find(p => p.num === num); return { num, name: p.name, look: p.look, ...OKC } })), [foe] = cast(a, [{ num: '', look: 7, ...ROX }])
-    return ({ local }, t) => { clear(a); const [n, u] = pick(s.plays, local), p = s.plays[n]; return score(a, men[who.indexOf(p.num)], foe, p, u, t, n % 3) }
+    await loadFans(); await ready(); const a = court(), CAMS = [[2.1, 2.0, 2.6, 2.95], [.35, 4.7, 1.5, 2.95], [-2.5, 2.3, 1.7, 2.95], [.5, 1.5, 1.9, 2.95]]
+    return ({ local }, t) => {
+      clear(a); let n = 0; while (n < s.plays.length - 1 && local > s.plays[n].in + .45) n++; const p = s.plays[n], k = 1 + (local - p.in) / .75, sw = local - p.in, from = V((n % 2 ? -1 : 1) * 3.2, 2.6, 3.6)
+      if (k < 0) a.ball.position.y = -9; else fly(a.ball, from, k, 1.5); if (sw > 0) a.ball.position.y = Math.max(.121, 3.05 - 2.2 * sw - 4.9 * sw * sw); a.ball.rotation.set(-k * 7, n, 0); a.near.net(sw > 0 ? sw : -1, t)
+      a.near.clock.paint((c, w, h) => { c.fillStyle = '#080a0d'; c.fillRect(0, 0, w, h); c.fillStyle = '#ff3a1e'; c.font = '128px Anton'; c.textAlign = 'center'; c.fillText(String(9 - n * 2), w / 2, 126) })
+      const [x, y, z, look] = CAMS[n % 4], g = .06 * sw; a.cam.fov = 50; a.cam.position.set(x * Math.cos(g) + z * Math.sin(g), y, z * Math.cos(g) - x * Math.sin(g)); a.cam.updateProjectionMatrix(); return a.shoot(t, V(0, look, 0), V(), sw > 0 ? .9 : .45)
+    }
   },
-  // 开场：镜头扫过主队首发五人，然后中圈跳球
-  async tipoff(s) {
-    await Promise.all([loadPlayer(), loadFans()]); await ready(); const a = court(), mid = a.cube.position.z, red = cast(a, s.home.map(([num, name, look]) => ({ num, name, look, ...ROX }))), blue = cast(a, s.away.map(([num, name, look]) => ({ num, name, look, ...OKC }))), front = new THREE.DirectionalLight('#fff2e2', 0); a.scene.add(front, front.target)
-    return ({ local, tip, back }, t) => {
-      clear(a); a.near.net(-1, t); const show = tip < -.75; let aim; a.ball.position.y = -9
-      if (show) { red.forEach((m, n) => { m.root.visible = true; m.stand(t + n, (n - 2) * .70, mid - Math.abs(n - 2) * .5, (n - 2) * -.06, ['back', 'down', 'hips', 'down', 'back'][n]) }); const k = ease(local / 2.9), b = ease(back / .8); a.cam.position.set(lerp(lerp(-1.7, 1.5, k), 0, b), lerp(1.25, .8, b), mid + lerp(2.3, 6.6, b)); aim = V(a.cam.position.x * .92, lerp(1.5, 1.35, b), mid); a.cam.fov = 48 }
-      else { const [A, B] = [blue[0], red[s.jumper]], ring = [...red.filter(m => m !== B), ...blue.slice(1)]; A.root.visible = B.root.visible = true; A.tip(tip, -.46, mid, Math.PI / 2); B.tip(tip + .03, .46, mid, -Math.PI / 2); ring.forEach((m, n) => { const g = -Math.PI * (.12 + .76 * n / (ring.length - 1)); m.root.visible = true; m.stand(t + n, Math.cos(g) * 3.4, mid + Math.sin(g) * 3.0, Math.atan2(-Math.cos(g), -Math.sin(g)), n % 2 ? 'hips' : 'down') })
-        const u = Math.max(0, tip); a.ball.position.set(u * 2.6, 3.02 - (tip < 0 ? 4.9 * tip * tip : 1.2 * u + 4.9 * u * u), mid + u * .8); a.ball.rotation.set(tip * 4, tip * 3, 0); const k = ease((tip + .75) / 1.4); a.cam.position.set(lerp(-.5, .4, k), .55, mid + lerp(5.0, 4.5, k)); aim = V(0, lerp(1.7, 2.15, k), mid); a.cam.fov = 50 }
-      a.cam.updateProjectionMatrix(); front.position.set(1.5, 3.2, mid + 9); front.target.position.set(0, 1.2, mid); front.intensity = 1.5; const pic = a.shoot(t, aim, V(0, 0, mid), show ? .5 : .9); front.intensity = 0; clear(a); return pic
+  // 主队首发五人亮相：镜头扫过，再退成全景慢慢推近
+  async lineup(s) {
+    await Promise.all([loadPlayer(), loadFans()]); await ready(); const a = court(), mid = a.cube.position.z, red = cast(a, s.home.map(([num, name, look]) => ({ num, name, look, ...ROX })))
+    return ({ local, back }, t) => {
+      clear(a); a.near.net(-1, t); a.ball.position.y = -9; red.forEach((m, n) => { m.root.visible = true; m.stand(t + n, (n - 2) * .70, mid - Math.abs(n - 2) * .5, (n - 2) * -.06, ['back', 'down', 'hips', 'down', 'back'][n]) })
+      const k = ease(local / 2.9), b = ease(back / .8), c = Math.max(0, back - .8); a.cam.position.set(lerp(lerp(-1.7, 1.5, k), 0, b), lerp(1.25, .8, b), mid + lerp(2.3, 6.6, b) - c * .22); a.cam.fov = 48; a.cam.updateProjectionMatrix()
+      face(a, mid); const pic = a.shoot(t, V(a.cam.position.x * .92, lerp(1.5, 1.35, b), mid), V(0, 0, mid), .5); a.face.intensity = 0; clear(a); return pic
     }
   },
   // 终场：场上击掌庆祝，镜头仰看吊顶大屏
@@ -92,10 +83,10 @@ const BUILD = {
 Object.assign(BUILD, WORLD)
 const made = new Map()
 window.Stage = {
+  HERO,
   // 二维地图上的爆炸和火：draw 往粒子里添，坐标就是画面像素；黑底，用滤色叠上去
   burn(draw) { const f = Stage.fx ??= (() => { const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, W, 0, -H, -2000, 2000), fx = new Puffs(900, { smoke: '#000000', lit: '#000000' }); scene.background = new THREE.Color(0); scene.add(fx.mesh); return { scene, cam, fx } })(); f.fx.start(); draw(f.fx); f.fx.end(f.cam); gl.render(f.scene, f.cam); return gl.domElement },
   has: s => s.kind in BUILD,
-  span: b => ({ score: MOVES[b.move].OUT - MOVES[b.move].from + MOVES[b.move].fly, end: lasts(b) }), // 第几秒进球、第几秒切走
   async prepare(story, flags) { tex('Leather038_c'); await ready(); for (const s of story.scenes) if (BUILD[s.kind] && !made.has(s)) made.set(s, await BUILD[s.kind](s, flags)); await ready() },
   frame: (s, ...a) => made.get(s)(...a),
 }

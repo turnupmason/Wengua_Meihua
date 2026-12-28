@@ -24,17 +24,6 @@ function limb(L, A, B, C, prof, k, ref, from = 0, to = 1) {
 }
 
 // 十种虚构长相，不照任何真人
-// 投法：clip 身体动作，OUT 出手时刻，from 从哪一秒开始放；bounce 收球前最后一次拍球落地的时刻；one 单手出手（lay 擦板、roll 挑篮、push 抛投、back 反手）；back 后撤几米；arc 弧顶加高，fly 飞行秒数
-export const MOVES = {
-  pullup: { clip: 'jump', OUT: 1.18, from: .3, bounce: .34, arc: 1.4, fly: .8 },
-  spot: { clip: 'set', OUT: 2.04, from: 1.3, arc: 1.6, fly: .8 },
-  stepback: { clip: 'jump', OUT: 1.2, from: .3, bounce: .3, back: 1.5, arc: 1.9, fly: .85 },
-  running: { clip: 'layup', OUT: 1.3, from: .3, bounce: .5, travel: 1, arc: 1.5, fly: .8 },
-  floater: { clip: 'layup', OUT: 1.28, from: .4, bounce: .5, travel: 1, one: 'push', arc: 1.5, fly: .75 },
-  layup: { clip: 'layup', OUT: 1.4, from: .4, bounce: .5, travel: 1, one: 'lay', arc: .3, fly: .36 },
-  roll: { clip: 'layup', OUT: 1.42, from: .4, bounce: .5, travel: 1, one: 'roll', arc: .55, fly: .45 },
-  reverse: { clip: 'layup', OUT: 1.46, from: .4, bounce: .5, travel: 1, one: 'back', arc: .3, fly: .38 },
-}
 export const LOOKS = [
   { wide: 1, jaw: .96, nose: 1.15, skin: '#8a5638', hair: 'curls', hc: '#17100c', beard: 0, tall: 1.0, bulk: 1, band: 1 },
   { wide: .94, jaw: .86, nose: .9, skin: '#eab795', hair: 'swept', hc: '#5a3a22', beard: 0, tall: 1.05, bulk: .92 },
@@ -103,7 +92,7 @@ export function player({ num, name = '', main, trim, text = '#fff', look = 0, wo
     const P = A.u.getWorldPosition(V()), D = wrist.clone().sub(P), l = Math.min(D.length(), (A.L1 + A.L2) * .985), dir = D.normalize(), c = clamp((A.L1 ** 2 + l * l - A.L2 ** 2) / (2 * A.L1 * l)), bend = pole.clone().addScaledVector(dir, -pole.dot(dir)).normalize(), E = P.clone().addScaledVector(dir, A.L1 * c).addScaledVector(bend, A.L1 * Math.sqrt(1 - c * c)), W = P.clone().addScaledVector(dir, l), d1 = E.clone().sub(P).normalize(), d2 = W.clone().sub(E).normalize(), n = d1.clone().cross(d2); if (n.lengthSq() < 1e-5) n.copy(d1).cross(bend.clone().negate()); n.normalize()
     aim(A.u, basis(d1, n).multiply(A.ku)); aim(A.f, basis(d2, n).multiply(A.kf)); aim(A.h, basis(fingers, palm).multiply(A.kh))
   }
-  let grip = .3, gaze = null, bent = null
+  let grip = .3, gaze = null
   // ---- 按关节放样整个身体 ----
   function skinIt() {
     root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), rq = root.getWorldQuaternion(Q()).invert(), P = n => bone(n).getWorldPosition(V()).applyMatrix4(inv), R = n => rq.clone().multiply(bone(n).getWorldQuaternion(Q())).multiply(bind[n]), k = T, b = L.bulk
@@ -124,42 +113,21 @@ export function player({ num, name = '', main, trim, text = '#fff', look = 0, wo
       const td = kn.clone().sub(hip).normalize(), x = Xp.clone().addScaledVector(td, -Xp.dot(td)).normalize().multiplyScalar(o.x), z = x.clone().cross(td).multiplyScalar(o.x), len = hip.distanceTo(kn), h0 = hip.clone().addScaledVector(td, -.055 * k).addScaledVector(Xp, -o.x * .008 * k); for (let i = 0; i < 18; i++) { const u = i / 17, r = along(u, [[0, .010], [.07, .062], [.18, .090], [.5, .100], [1, .113]]) * k * lerp(1, b, .6); o.pant.set(i, h0.clone().addScaledVector(td, u * (len * .96 + .03)).addScaledVector(V(0, -1, 0).addScaledVector(td, td.y), .02 * u * k), x, z, r * (1 + .02 * Math.sin(u * 5)), r * 1.02, { pw: 2.2, Y: td, dy: a => .010 * k * u * Math.sin(a * 5 + o.x) }) } o.pant.end()
       const fq = R('foot_' + s), fy = UP.clone().applyQuaternion(fq); o.shoe.quaternion.copy(fq); o.shoe.position.copy(an).addScaledVector(fy, -y0.foot) }
   }
-  const mixer = new THREE.AnimationMixer(rig), acts = Object.fromEntries(man.animations.map(a => [a.name, mixer.clipAction(a)])), start = {}, yaw = {}
   const still = []; rig.traverse(o => { if (o.isBone) still.push([o, o.position.clone(), o.quaternion.clone()]) })
-  const pose = (clip, time) => { if (!clip) { mixer.stopAllAction(); for (const [o, p, q] of still) { o.position.copy(p); o.quaternion.copy(q) } root.updateMatrixWorld(true); return } // 每次都回到初始骨架，否则改过的腿会越劈越开
-     for (const A of Object.values(arm)) A.cl.quaternion.copy(A.cl0); for (const [n, a] of Object.entries(acts)) n === clip ? a.play() : a.stop(); mixer.setTime(time); root.updateMatrixWorld(true) }
-  const at = n => bone(n).getWorldPosition(V()), facing = () => { const r = at('upperarm_r').sub(at('upperarm_l')).setY(0).normalize(); return UP.clone().cross(r).normalize() } // 胸口朝向
-  // 站到 (x,z)、面朝 turn；动作自带的起始位移和朝向先扣掉
-  function put(clip, time, x, z, turn, square = 0, travel = 0) { if (bent) { bone('spine_02').quaternion.copy(bent); bent = null } root.position.set(0, 0, 0); root.rotation.y = 0; rig.position.set(0, 0, 0); const id = clip + square; if (!start[id]) { let f; if (travel) { pose(clip, 0); f = at('pelvis').negate(); pose(clip, square); f.add(at('pelvis')) } else { pose(clip, square); f = facing() } yaw[id] = Math.atan2(f.x, f.z); start[id] = at('pelvis') } const o = start[id]; rig.position.set(-o.x, 0, -o.z); root.position.set(x, 0, z); root.rotation.y = turn - yaw[id]; pose(clip, time) }
-  const PATH = [[.2, .36, -.34, .02], [.6, .38, -.36, .04], [.84, .34, -.02, .07], [1.0, .27, .27, .11], [1.18, .36, .58, .12], [9, .36, .58, .12]] // 球：离胸口往前、往上、往右
+  // 每次都回到初始骨架，否则改过的腿会越劈越开
+  function put(x, z, turn) { for (const [o, p, q] of still) { o.position.copy(p); o.quaternion.copy(q) } root.position.set(x, 0, z); root.rotation.y = turn; root.updateMatrixWorld(true) }
+  const at = n => bone(n).getWorldPosition(V())
   const apart = (F, k) => { for (const [n, a] of [['thigh_l', k], ['thigh_r', -k], ['foot_l', -k], ['foot_r', k]]) aim(bone(n), Q().setFromAxisAngle(F, a).multiply(bone(n).getWorldQuaternion(Q()))) } // 两脚分开站
-  const START = [[.5, .34, -.32, .08], [.82, .36, -.12, .10]], ONE = { lay: [...START, [1.18, .42, .62, .17], [9, .42, .62, .17]], roll: [...START, [.98, .5, .1, .2], [1.18, .50, .56, .16], [9, .50, .56, .16]], push: [...START, [1.02, .22, .36, .20], [1.18, .36, .64, .16], [9, .36, .64, .16]], back: [...START, [1.0, .34, .3, .24], [1.18, -.10, .70, .16], [9, -.10, .70, .16]] }
-  return { root, bone, at, place(clip, time, x, z, turn, g = .3) { grip = g; gaze = null; put(clip, time, x, z, turn); skinIt() },
-    shoot(real, x, z, turn, move = 'pullup') { const m = MOVES[move], F = V(Math.sin(turn), 0, Math.cos(turn)), time = real - m.OUT + 1.18 // 手臂统一按 1.18 秒出手编排
-      put(m.clip, Math.min(real, 2.2), x, z, turn, m.OUT, m.travel)
-      if (m.back) { const b = ease((time - .3) / .62); root.position.addScaledVector(F, (1 - b) * m.back); root.position.y = .13 * Math.sin(b * Math.PI); root.updateMatrixWorld(true) }
-      if (m.travel && !m.one) { const b = bone('spine_02'), f0 = facing(), a = Math.atan2(f0.clone().cross(F).y, f0.dot(F)) * .75 * ease((time - .5) / .4); bent = b.quaternion.clone(); aim(b, Q().setFromAxisAngle(UP, a).multiply(b.getWorldQuaternion(Q()))) } // 跑动中转腰面向篮筐
-      const wild = Object.fromEntries(['l', 'r'].map(s => { const q = arm[s].h.getWorldQuaternion(Q()).multiply(arm[s].khi); return [s, { at: at('hand_' + s), f: V(1).applyQuaternion(q), p: V(0, 1, 0).applyQuaternion(q) }] })) // 动作里原本的手，出手后还给它
-      const f = facing().lerp(F, m.one ? .85 : .5).normalize(), r = f.clone().cross(UP), S0 = at('upperarm_l').add(at('upperarm_r')).multiplyScalar(.5), mix = (a, b, c) => V().addScaledVector(f, a).addScaledVector(UP, b).addScaledVector(r, c), along3 = K => { const n = Math.max(0, K.findIndex((q, i) => K[i + 1][0] > time)), [a, b] = [K[n], K[n + 1]], q = ease((time - a[0]) / (b[0] - a[0])); return [1, 2, 3].map(i => lerp(a[i], b[i], q) * T) }, C = S0.clone().add(mix(...along3(m.one ? ONE[m.one] : PATH)))
-      const gather = m.bounce === undefined ? 1 : ease((real - m.bounce - .22) / .24), drib = 1 - gather, floor = S0.clone().add(mix(.42 * T, 0, .34 * T)); if (drib > 0) { const d = Math.min(1, Math.abs(real - m.bounce) / .24); floor.y = lerp(.121, .86 * T, d * (2 - d)); C.lerp(floor, drib) }
-      const up = ease((time - .62) / .34), gone = ease((time - 1.18) / .16), drop = ease((time - 1.62) / .45), hold = (fingers, palm) => C.clone().addScaledVector(palm.clone().normalize(), -.146 * T).addScaledVector(fingers.clone().normalize(), -.075 * T), down = mix(.25, -1, 0), side = x_ => S0.clone().add(mix(.10 * T, -.47 * T, x_ * .30 * T)), arc = d => mix(.2 * Math.sin(d * Math.PI) * T, 0, 0); grip = lerp(.30, .12, gone); gaze = F.clone().addScaledVector(UP, lerp(.05, m.one ? .75 : .32, up)); if (m.one === 'back') gaze.lerp(mix(-.2, .8, .5), up)
-      const dribF = mix(.9, -.35, 0), dribP = mix(-.1, -1, 0), top = p => p.y < .62 * T ? p.setY(.62 * T) : p, wrist = (fingers, palm) => { const w = hold(fingers, palm); return drib > .02 ? top(w) : w }
-      if (m.one) { const [ef, ep, tf, tp] = { lay: [[.35, 1, 0], [.9, .25, -.1], [.8, .55, 0], [.6, -.8, 0]], roll: [[.85, .45, 0], [-.35, 1, 0], [.35, 1, 0], [-.9, .4, 0]], push: [[-.1, 1, 0], [.9, .45, 0], [.9, -.35, 0], [-.35, -.9, 0]], back: [[-.35, .9, .1], [-.5, .75, -.3], [-.8, .6, 0], [-.6, -.7, 0]] }[m.one], lift = ease((time - .78) / .3), F1 = mix(.7, -.3, 0).lerp(mix(...ef), lift).lerp(mix(...tf), gone), P1 = mix(.1, .3, -.95).lerp(mix(...ep), lift).lerp(mix(...tp), gone), rf = F1.clone().lerp(dribF, drib), rp = P1.clone().lerp(dribP, drib), end = S0.clone().add(mix(...ONE[m.one].at(-1).slice(1).map(v => v * T))).addScaledVector(UP, -.06 * T)
-        reach('r', wrist(rf, rp).lerp(end, gone).lerp(wild.r.at, drop), rf.lerp(wild.r.f, drop), rp.lerp(wild.r.p, drop), mix(lerp(-.3, .2, lift), -.8, .6))
-        const off = Math.max(drib, ease((time - .84) / .22)), lf = mix(.75, -.2, 0).lerp(wild.l.f, off), lp = mix(.05, 0, 1).lerp(wild.l.p, off); reach('l', hold(mix(.75, -.2, 0), mix(.05, 0, 1)).lerp(wild.l.at, off), lf, lp, mix(-.3, -.8, -.6)); skinIt(); return C }
-      const rf = mix(lerp(.7, -.25, up), lerp(-.35, 1, up), 0).lerp(mix(.9, -.42, 0), gone).lerp(down, drop).lerp(dribF, drib), rp = mix(lerp(.1, .8, up), lerp(.35, .6, up), lerp(-.95, -.12, up)).lerp(mix(-.42, -.9, 0), gone).lerp(mix(0, 0, -1), drop).lerp(dribP, drib); reach('r', wrist(rf, rp).lerp(S0.clone().add(mix(.26 * T, .60 * T, .17 * T)), gone).lerp(side(1), drop).add(arc(drop)), rf, rp, mix(lerp(lerp(.5, -.6, drop), -.4, drib), -.8, lerp(.75, .4, up)))
-      const ld = ease((time - 1.42) / .45), lf = mix(lerp(.7, .2, up), lerp(-.35, 1, up), 0).lerp(down, ld).lerp(wild.l.f, drib), lp = mix(.05, 0, 1).lerp(wild.l.p, drib); reach('l', hold(lf, lp).lerp(S0.clone().add(mix(.30 * T, .42 * T, -.16 * T)), gone).lerp(side(-1), ld).add(arc(ld)).addScaledVector(r, -.24 * T * Math.sin(ld * Math.PI)).lerp(wild.l.at, drib), lf, lp, mix(lerp(.4, -.6, ld), -.7, -.8)); skinIt(); return C },
+  return { root,
     // 站着亮相：身体用左右对称的初始骨架，不用动捕片段（片段收尾会歪头斜肩）。how：hips 叉腰、down 垂手、back 背手
-    stand(t, x, z, turn, how = 'down') { put(null, 0, x, z, turn); const F = V(Math.sin(turn), 0, Math.cos(turn)), r = F.clone().cross(UP), breath = .004 * Math.sin(t * 2.2), mix = (a, b, c) => V().addScaledVector(F, a).addScaledVector(UP, b).addScaledVector(r, c)
+    stand(t, x, z, turn, how = 'down') { put(x, z, turn); const F = V(Math.sin(turn), 0, Math.cos(turn)), r = F.clone().cross(UP), breath = .004 * Math.sin(t * 2.2), mix = (a, b, c) => V().addScaledVector(F, a).addScaledVector(UP, b).addScaledVector(r, c)
       apart(F, .075)
       grip = how === 'hips' ? .55 : .42; gaze = F.clone().addScaledVector(UP, .02); const M = at('upperarm_l').add(at('upperarm_r')).multiplyScalar(.5)
       for (const [s, d] of [['r', 1], ['l', -1]]) { const P = at('upperarm_' + s), go = (w, f, p, e) => reach(s, w.addScaledVector(UP, breath), f, p, e)
         if (how === 'hips') go(M.clone().add(mix(.03 * T, -.43 * T, d * .235 * T)), mix(.75, -.35, -d * .35), mix(0, -.25, -d), mix(-.35, 0, d))
         else if (how === 'back') go(M.clone().add(mix(-.17 * T, -.44 * T, d * .07 * T)), mix(-.1, -.5, -d), mix(-1, 0, 0), mix(-.5, -.1, d))
         else go(P.clone().add(mix(.05 * T, -.525 * T, d * .075 * T)), mix(.10, -1, 0), mix(0, 0, -d), mix(-.6, 0, d * .5)) } skinIt() },
-    // 跳球：t=0 时右手点到最高处的球
-    tip(t, x, z, turn) { put('jump', clamp(1.22 + t, .2, 2.2), x, z, turn, 1.22); root.position.y = .3 * ease(1 - Math.abs(t) / .5); root.updateMatrixWorld(true); const F = V(Math.sin(turn), 0, Math.cos(turn)), r = F.clone().cross(UP), P = at('upperarm_r'), k = ease((t + .5) / .4) * (1 - ease((t - .15) / .5)), q = arm.r.h.getWorldQuaternion(Q()).multiply(arm.r.khi); grip = .15; gaze = F.clone().addScaledVector(UP, lerp(.2, 1.1, k)); reach('r', at('hand_r').lerp(P.addScaledVector(UP, .56 * T).addScaledVector(F, .14 * T), k), V(1).applyQuaternion(q).lerp(UP, k), V(0, 1, 0).applyQuaternion(q).lerp(F, k), r.clone().addScaledVector(F, -.2)); skinIt() },
     // 双手举起：跳着庆祝，或伸手封盖（hop=0）
-    cheer(t, x, z, turn, hop = .16) { put(null, 0, x, z, turn); const b = Math.abs(Math.sin(t * 5)); root.position.y = b * hop; root.updateMatrixWorld(true); const F = V(Math.sin(turn), 0, Math.cos(turn)), r = F.clone().cross(UP); apart(F, .09); grip = .15; gaze = F.clone().addScaledVector(UP, .22)
+    cheer(t, x, z, turn, hop = .16) { put(x, z, turn); const b = Math.abs(Math.sin(t * 5)); root.position.y = b * hop; root.updateMatrixWorld(true); const F = V(Math.sin(turn), 0, Math.cos(turn)), r = F.clone().cross(UP); apart(F, .09); grip = .15; gaze = F.clone().addScaledVector(UP, .22)
       for (const [s, d] of [['r', 1], ['l', -1]]) { const P = at('upperarm_' + s), w = .1 * Math.sin(t * 5 + d); reach(s, P.clone().addScaledVector(UP, (.44 + .05 * b) * T).addScaledVector(r, (d * .20 + w * .4) * T).addScaledVector(F, .1 * T), UP.clone().addScaledVector(r, d * .15), F, r.clone().multiplyScalar(d).addScaledVector(F, -.1)) } skinIt() } }
 }

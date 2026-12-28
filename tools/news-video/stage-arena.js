@@ -123,8 +123,9 @@ export function arena(style) { // style: key 漆面色、edge 边线色、home �
   const fill = new THREE.DirectionalLight('#cfe0ff', 1.15), rim = new THREE.DirectionalLight('#ffe2c0', 1.5); fill.position.set(-6, 9, 6); rim.position.set(3, 7, -9); scene.add(fill, rim, new THREE.HemisphereLight('#d9e6ff', '#8a5a30', .75))
   const cam = new THREE.PerspectiveCamera(50, W / H, .05, 120), ball = basketball(); scene.add(ball)
   const self = { scene, cam, near, far, ball, cube, screen, ledArt, people, vip, key, floor,
-    shoot(t, target, focus, wild = .2) { scene.environment = env.texture; scene.environmentIntensity = .45; people.material.uniforms.t.value = vip.material.uniforms.t.value = t; people.material.uniforms.wild.value = vip.material.uniforms.wild.value = wild
+    shoot(t, target, focus, wild = .2, shiny = true) { // shiny=false：地板不反光，俯视时免得一地灯影
+       scene.environment = env.texture; scene.environmentIntensity = .45; people.material.uniforms.t.value = vip.material.uniforms.t.value = t; people.material.uniforms.wild.value = vip.material.uniforms.wild.value = wild
       const led = self.led ?? style.led; ledArt.paint((c, w, h) => { const q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, led[0]); q.addColorStop(1, led[1]); c.fillStyle = q; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '92px Anton'; c.textAlign = 'left'; const word = led[2] + '     ', L = c.measureText(word).width; for (let x = -((t * 130) % L); x < w; x += L) c.fillText(word, x, 98); c.fillStyle = 'rgba(0,0,0,.22)'; for (let x = 0; x < w; x += 6) c.fillRect(x, 0, 1.5, h) })
-      key.position.set(focus.x + 3.5, 15, focus.z + 3.5); key.target.position.copy(focus); key.target.updateMatrixWorld(); cam.lookAt(target); cam.updateMatrixWorld(); gl.shadowMap.needsUpdate = true; mir.shoot(scene, cam, target, [floor]); gl.shadowMap.needsUpdate = false; gl.render(scene, cam); return gl.domElement } }
+      key.position.set(focus.x + 3.5, 15, focus.z + 3.5); key.target.position.copy(focus); key.target.updateMatrixWorld(); cam.lookAt(target); cam.updateMatrixWorld(); gl.shadowMap.needsUpdate = true; mir.shoot(scene, cam, target, shiny ? [floor] : scene.children.filter(o => o.visible)); gl.shadowMap.needsUpdate = false; gl.render(scene, cam); return gl.domElement } }
   return self
 }
