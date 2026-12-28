@@ -85,7 +85,7 @@ const SETS = {
   // 开场：首发亮相、让分，然后跳球
   tipoff(s, local, t, i) {
     const tip = since('tip', i), odds = since('odds', i); stage(s, { local, tip, back: odds + .5 }, t); if (tip > -.75) return
-    const q = g.createLinearGradient(0, 0, 0, 760); q.addColorStop(0, 'rgba(3,8,18,.85)'); q.addColorStop(1, 'rgba(3,8,18,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 760)
+    const q = g.createLinearGradient(0, 0, 0, 640); q.addColorStop(0, 'rgba(3,8,18,.8)'); q.addColorStop(1, 'rgba(3,8,18,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 760)
     title(s.title, local); if (odds > 0) scaled(W / 2, 650, pop(odds / .3), () => strip(s.odds, W / 2, 680, 92, '#ce0e2d', '#fff'))
   },
   // 比分走势：球拖着线跑，零线以上归客队，以下归主队

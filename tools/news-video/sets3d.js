@@ -46,13 +46,13 @@ const BUILD = {
   },
   // 开场：镜头扫过主队首发五人，然后中圈跳球
   async tipoff(s) {
-    await Promise.all([loadPlayer(), loadFans()]); await ready(); const a = court(), mid = a.cube.position.z, red = cast(a, s.home.map(([num, name, look]) => ({ num, name, look, ...ROX }))), blue = cast(a, s.away.map(([num, name, look]) => ({ num, name, look, ...OKC })))
+    await Promise.all([loadPlayer(), loadFans()]); await ready(); const a = court(), mid = a.cube.position.z, red = cast(a, s.home.map(([num, name, look]) => ({ num, name, look, ...ROX }))), blue = cast(a, s.away.map(([num, name, look]) => ({ num, name, look, ...OKC }))), front = new THREE.DirectionalLight('#fff2e2', 0); a.scene.add(front, front.target)
     return ({ local, tip, back }, t) => {
       clear(a); a.near.net(-1, t); const show = tip < -.75; let aim; a.ball.position.y = -9
-      if (show) { red.forEach((m, n) => { m.root.visible = true; m.place('free', 2.25 + .02 * Math.sin(t * 1.4 + n * 2), (n - 2) * .66, mid - Math.abs(n - 2) * .5, (n - 2) * .1) }); const k = ease(local / 2.9), b = ease(back / .8); a.cam.position.set(lerp(lerp(-1.7, 1.5, k), 0, b), lerp(1.25, .8, b), mid + lerp(2.1, 6.4, b)); aim = V(a.cam.position.x * .92, lerp(1.5, 1.35, b), mid); a.cam.fov = 48 }
-      else { const [A, B] = [blue[0], red[s.jumper]], ring = [...red.filter(m => m !== B), ...blue.slice(1)]; A.root.visible = B.root.visible = true; A.tip(tip, -.46, mid, Math.PI / 2); B.tip(tip + .03, .46, mid, -Math.PI / 2); ring.forEach((m, n) => { const g = -Math.PI * (.12 + .76 * n / (ring.length - 1)); m.root.visible = true; m.place('set', .25 + n * .06 + tip * .1, Math.cos(g) * 3.4, mid + Math.sin(g) * 3.0, Math.atan2(-Math.cos(g), -Math.sin(g))) })
+      if (show) { red.forEach((m, n) => { m.root.visible = true; m.stand(t + n, (n - 2) * .70, mid - Math.abs(n - 2) * .5, (n - 2) * -.06, ['back', 'down', 'hips', 'down', 'back'][n]) }); const k = ease(local / 2.9), b = ease(back / .8); a.cam.position.set(lerp(lerp(-1.7, 1.5, k), 0, b), lerp(1.25, .8, b), mid + lerp(2.3, 6.6, b)); aim = V(a.cam.position.x * .92, lerp(1.5, 1.35, b), mid); a.cam.fov = 48 }
+      else { const [A, B] = [blue[0], red[s.jumper]], ring = [...red.filter(m => m !== B), ...blue.slice(1)]; A.root.visible = B.root.visible = true; A.tip(tip, -.46, mid, Math.PI / 2); B.tip(tip + .03, .46, mid, -Math.PI / 2); ring.forEach((m, n) => { const g = -Math.PI * (.12 + .76 * n / (ring.length - 1)); m.root.visible = true; m.stand(t + n, Math.cos(g) * 3.4, mid + Math.sin(g) * 3.0, Math.atan2(-Math.cos(g), -Math.sin(g)), n % 2 ? 'hips' : 'down') })
         const u = Math.max(0, tip); a.ball.position.set(u * 2.6, 3.02 - (tip < 0 ? 4.9 * tip * tip : 1.2 * u + 4.9 * u * u), mid + u * .8); a.ball.rotation.set(tip * 4, tip * 3, 0); const k = ease((tip + .75) / 1.4); a.cam.position.set(lerp(-.5, .4, k), .55, mid + lerp(5.0, 4.5, k)); aim = V(0, lerp(1.7, 2.15, k), mid); a.cam.fov = 50 }
-      a.cam.updateProjectionMatrix(); const pic = a.shoot(t, aim, V(0, 0, mid), show ? .5 : .9); clear(a); return pic
+      a.cam.updateProjectionMatrix(); front.position.set(1.5, 3.2, mid + 9); front.target.position.set(0, 1.2, mid); front.intensity = 1.5; const pic = a.shoot(t, aim, V(0, 0, mid), show ? .5 : .9); front.intensity = 0; clear(a); return pic
     }
   },
   // 终场：场上击掌庆祝，镜头仰看吊顶大屏
