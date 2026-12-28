@@ -29,6 +29,7 @@ function score(a, man, foe, b, u, t, cam) {
   else if (cam === 0) { a.cam.position.copy(f).addScaledVector(F, lerp(3.5, 3.1, push)).addScaledVector(side, lerp(2.9, 2.4, push)).setY(.95); aim = pel.clone().addScaledVector(F, .2).setY(lerp(1.5, 1.85, push)); a.cam.fov = 48; foe.root.visible = false }
   else if (cam === 1) { a.cam.position.copy(f).addScaledVector(F, .6).addScaledVector(side, lerp(5.0, 4.5, push)).setY(.75); aim = pel.clone().addScaledVector(F, .12).setY(lerp(1.5, 1.95, push)); a.cam.fov = 46 }
   else { const q = ease(k); a.cam.position.copy(f).multiplyScalar(.62).addScaledVector(side, 6.4).setY(1.3); aim = pel.clone().setY(1.7).lerp(V(0, 2.7, 0), q); a.cam.fov = lerp(44, 40, q); focus = f.clone().multiplyScalar(1 - q) } // 跟着球从出手摇到篮筐
+  a.cam.position.x = Math.max(-8.4, Math.min(8.4, a.cam.position.x)) // 别退进场边观众里
   a.cam.updateProjectionMatrix(); const pic = a.shoot(t, aim, focus, k > .9 ? .75 : .3); clear(a); return pic
 }
 

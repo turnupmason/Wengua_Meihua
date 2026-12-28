@@ -24,7 +24,7 @@ for v in am_michael am_fenrir am_puck; do curl -fL -o voice-model/$v.bin $B/voic
 4. 写稿到 `stories/日期-名字.json`，45–60 秒，每句短。**先想这件事真实发生了什么画面，再写**：球赛就用球场、跳球、真实进球。不玩队名谐音（给火箭队放火箭发射，用户说「很奇怪，跟篮球没关系」）。
 5. 每条至少新做一幕只属于这件事的三维布景（室外写在 `stage-world.js`，球馆写在 `sets3d.js`，叠字写在 `sets.js`）；`voice`、`music`（root 主音、bpm、beat 鼓点）、`cut` 转场也换。和最近三条太像，`render.mjs` 会拒绝出片。
    人名、地名会念错的，在那句加 `read` 写按读音拼的版本，字幕仍用 `text`。大响声放在地名、数字念完之后。
-6. `node render.mjs stories/稿子.json 0,2,8,15` 先出截图逐张看，第 0 秒就是封面。人物动作要连着看几帧，别只看一张。没问题再去掉秒数出整片，每条约 10–15 分钟，放后台跑。
+6. `node render.mjs stories/稿子.json 0,2,8,15` 先出截图逐张看，第 0 秒就是封面。人物动作要连着看几帧，别只看一张。没问题再去掉秒数出整片，每条约 10–15 分钟，放后台跑。只改了后面几幕，用 `node render.mjs stories/稿子.json 25-` 从 25 秒起重出，前面接用上一版。成片要抽帧连着看：出过镜头钻进观众身体、球没进网就切走。
 7. 用语音识别把成片听一遍：爆炸声盖住过「Havana」，听成了「Afghanistan」。
 8. 成片在 `out/稿子名/video.mp4`，用 SendUserFile 发给用户。**用户看过才发布**，发出后有变化要更正。
 

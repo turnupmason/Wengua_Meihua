@@ -1,8 +1,8 @@
-// 新闻稿 → 竖屏视频。用法：node render.mjs stories/某天.json [只截图的秒数,逗号分隔]
+// 新闻稿 → 竖屏视频。用法：node render.mjs stories/某天.json [只截图的秒数,逗号分隔 | 25- 只重出 25 秒以后，前面接用上一版]
 import { createServer } from 'node:http'
 import { spawn, spawnSync } from 'node:child_process'
 import { once } from 'node:events'
-import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { basename, dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -10,7 +10,7 @@ import { createRequire } from 'node:module'
 import { problems, stale } from './story.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url)), FPS = 30
-const file = resolve(process.argv[2] ?? ''), stills = process.argv[3]?.split(',').map(Number)
+const file = resolve(process.argv[2] ?? ''), redo = process.argv[3]?.endsWith('-') ? parseInt(process.argv[3]) : 0, stills = redo ? null : process.argv[3]?.split(',').map(Number)
 const read = f => JSON.parse(readFileSync(f)), story = read(file)
 const others = readdirSync(join(root, 'stories')).map(f => join(root, 'stories', f)).filter(f => f !== file).map(read).filter(s => s.date <= story.date)
 const bad = [...problems(story), ...stale(story, others)]
@@ -43,15 +43,15 @@ if (stills) {
   for (const t of stills) { const a = Date.now(); writeFileSync(join(out, `still-${t}.jpg`), Buffer.from(await first.page.evaluate(t => shot(t), t), 'base64')); console.log(t, '秒：', Date.now() - a, '毫秒') }
 } else {
   const pages = [first.page, (await open()).page, (await open()).page], frames = Math.ceil(first.total * FPS)
-  const video = join(out, 'video.mp4')
+  const video = join(out, 'video.mp4'), fresh = join(out, 'new.mp4')
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-i', join(out, 'voice.wav'),
-    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', video], { stdio: ['pipe', 'inherit', 'inherit'] })
+    ...(redo ? ['-i', video, '-filter_complex', `[2:v]trim=end=${redo},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[a];[0:v]scale=out_range=tv,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1[v]`, '-map', '[v]', '-map', '1:a'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', fresh], { stdio: ['pipe', 'inherit', 'inherit'] })
   const done = once(ff, 'close')
-  for (let f = 0; f < frames; f += pages.length) {
+  for (let f = redo * FPS; f < frames; f += pages.length) {
     const batch = await Promise.all(pages.map((p, k) => f + k < frames ? p.evaluate(t => shot(t), (f + k) / FPS) : null))
     for (const b of batch) if (b && !ff.stdin.write(Buffer.from(b, 'base64'))) await once(ff.stdin, 'drain')
   }
   ff.stdin.end()
-  if ((await done)[0]) process.exitCode = 1; else console.log(`出片：${video}`)
+  if ((await done)[0]) process.exitCode = 1; else { renameSync(fresh, video); console.log(`出片：${video}`) }
 }
 await browser.close(); server.close()
