@@ -1,5 +1,5 @@
 """把新闻稿读成配音，并给出每个词的时间。用法：voice.py 新闻稿.json 输出目录"""
-import json, os, subprocess, sys, tempfile
+import json, sys
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -7,17 +7,17 @@ import soundfile as sf
 HERE = Path(__file__).parent
 MODEL = HERE / "voice-model"
 RATE = 24000
-GAP, SCENE_GAP, TAIL = 0.18, 0.35, 3.2  # 句间、场景间、片尾来源页（秒）
+GAP, SCENE_GAP, TAIL = 0.14, 0.25, 0.7  # 句间、场景间、片尾（秒）
 
 
-def speaker():
+def speaker(voice, speed):
     if (MODEL / "model.onnx").exists():
         from kokoro_onnx import Kokoro
 
-        style = np.fromfile(MODEL / "am_michael.bin", dtype=np.float32).reshape(-1, 1, 256)
-        np.savez(MODEL / "voices.npz", am_michael=style)
-        engine = Kokoro(str(MODEL / "model.onnx"), str(MODEL / "voices.npz"))
-        return "kokoro", lambda text: engine.create(text, voice="am_michael", speed=1.08, lang="en-us")[0]
+        style = np.fromfile(MODEL / f"{voice}.bin", dtype=np.float32).reshape(-1, 1, 256)
+        np.savez(MODEL / f"{voice}.npz", **{voice: style})
+        engine = Kokoro(str(MODEL / "model.onnx"), str(MODEL / f"{voice}.npz"))
+        return voice, lambda text: engine.create(text, voice=voice, speed=speed, lang="en-us")[0]
 
     # shortcut: 机器腔，只用来试排版；要发布先下载 voice-model
     import espeakng_loader
@@ -60,26 +60,88 @@ def words_of(text, start, length):
     return out
 
 
-def bed(seconds, cuts):
-    """低音铺底加换场声，全部现场合成，没有版权问题。"""
+def _env(n, a, d):
+    t = np.arange(n) / RATE
+    return np.minimum(t / a, 1) * np.exp(-t / d), t
+
+
+def _noise(n, width, seed):
+    return np.convolve(np.random.default_rng(seed).standard_normal(n), np.ones(width) / width**0.5, "same")
+
+
+def sound(kind, seed=1):
+    """现场合成音效，没有版权问题。"""
+    def n(s):
+        return int(s * RATE)
+    if kind == "boom":
+        e, t = _env(n(2.2), 0.004, 0.5)
+        return 0.8 * e * np.sin(2 * np.pi * (38 * t + 9 * (1 - np.exp(-t * 9)))) + 0.16 * e * _noise(len(t), 30, seed)
+    if kind == "jet":
+        t = np.arange(n(2.6)) / RATE
+        return 0.11 * np.exp(-(((t - 1.2) / 0.55) ** 2)) * (_noise(len(t), 9, seed) + 0.5 * np.sin(2 * np.pi * (900 - 220 * t) * t))
+    if kind == "rumble":
+        t = np.arange(n(4.5)) / RATE
+        return 0.13 * np.minimum(t / 0.5, 1) * np.clip((4.5 - t) / 2, 0, 1) * _noise(len(t), 70, seed)
+    if kind == "thunder":
+        e, t = _env(n(2.8), 0.002, 0.7)
+        return 0.3 * e * _noise(len(t), 45, seed) * (1 + 0.6 * np.sin(2 * np.pi * 7 * t)) + 0.35 * np.exp(-t * 28) * _noise(len(t), 3, seed) * 0.6
+    if kind == "stamp":
+        e, t = _env(n(0.4), 0.001, 0.07)
+        return 0.6 * e * np.sin(2 * np.pi * 85 * t) + 0.14 * e * _noise(len(t), 5, seed)
+    if kind == "swish":
+        t = np.arange(n(0.35)) / RATE
+        return 0.12 * np.sin(np.pi * t / 0.35) ** 2 * np.diff(_noise(len(t) + 1, 3, seed))
+    if kind == "crowd":
+        t = np.arange(n(5)) / RATE
+        return 0.10 * np.minimum(t / 0.3, 1) * np.clip((5 - t) / 2.5, 0, 1) * (np.diff(_noise(len(t) + 1, 14, seed)) * 3 + _noise(len(t), 18, seed) * 0.5) * (1 + 0.25 * np.sin(2 * np.pi * 5.3 * t))
+    if kind == "horn":
+        t = np.arange(n(1.1)) / RATE
+        return 0.10 * np.minimum(t / 0.02, 1) * np.clip((1.1 - t) / 0.1, 0, 1) * np.sign(np.sin(2 * np.pi * 233 * t)) * (0.7 + 0.3 * np.sin(2 * np.pi * 349 * t))
+    if kind == "tick":
+        e, t = _env(n(0.12), 0.001, 0.03)
+        return 0.35 * e * np.sin(2 * np.pi * 1150 * t)
+    raise SystemExit(f"没有这个音效：{kind}")
+
+
+def bed(seconds, cuts, music):
+    """按每条的调子和速度现做配乐：root 主音、bpm 速度、beat 有没有鼓点。"""
     t = np.arange(int(seconds * RATE)) / RATE
-    pad = sum(a * np.sin(2 * np.pi * f * t) for f, a in [(55, 1), (82.4, 0.6), (110, 0.35), (130.8, 0.2)])
-    pulse = np.exp(-((t % 0.6) / 0.12)) * np.sin(2 * np.pi * 62 * t)
-    music = 0.020 * pad * (0.8 + 0.2 * np.sin(2 * np.pi * 0.1 * t)) + 0.05 * pulse
-    rng = np.random.default_rng(1)
+    step, root = 60 / music.get("bpm", 100), music.get("root", 55)
+    pad = sum(a * np.sin(2 * np.pi * root * r * t) for r, a in [(1, 1), (1.5, 0.6), (2, 0.35), (2.378, 0.2)])
+    out = 0.018 * pad * (0.8 + 0.2 * np.sin(2 * np.pi * 0.1 * t))
+    out += 0.07 * np.exp(-(t % step) / 0.11) * np.sin(2 * np.pi * (52 * (t % step) + 5 * (1 - np.exp(-(t % step) * 30))))
+    notes = [1, 1, 1.189, 1, 1.498, 1, 1.335, 1.189]
+    n = (t / (step / 2)).astype(int)
+    freq = 2 * root * np.array(notes)[n % 8]
+    out += 0.016 * np.exp(-(t % (step / 2)) / 0.12) * np.sign(np.sin(2 * np.pi * freq * t))
+    if music.get("beat"):
+        off = (t + step) % (2 * step)
+        out += 0.035 * np.exp(-off / 0.07) * _noise(len(t), 2, 3) + 0.010 * np.exp(-(t % (step / 2)) / 0.02) * np.diff(_noise(len(t) + 1, 1, 4))
     for cut in cuts:
-        n = int(0.55 * RATE)
-        noise = np.convolve(rng.standard_normal(n), np.ones(24) / 24, "same")
-        i = max(0, int((cut - 0.3) * RATE))
-        part = noise * np.sin(np.linspace(0, np.pi, n)) ** 2 * 0.22
-        music[i : i + n] += part[: len(music) - i]
-    fade = np.clip(np.minimum(t / 0.4, (seconds - t) / 1.2), 0, 1)
-    return music * fade
+        k = int(0.5 * RATE)
+        w = _noise(k, 24, 1) * np.sin(np.linspace(0, np.pi, k)) ** 2 * 0.045
+        i = max(0, int((cut - 0.25) * RATE))
+        out[i : i + k] += w[: len(out) - i]
+    return out * np.clip(np.minimum(t / 0.2, (seconds - t) / 0.6), 0, 1)
+
+
+def moments(scene, words, start):
+    """动作的时间：念到 on 那个词（nth 第几次出现）再加 plus 秒；没写 on 就从本幕开头算。"""
+    clean = lambda w: "".join(c for c in w.lower() if c.isalnum())
+    out = []
+    for fx in scene.get("fx", []):
+        base = start
+        if "on" in fx:
+            want = clean(fx["on"])
+            hits = [w["t"] for w in words if clean(w["w"]) == want] or [w["t"] for w in words if clean(w["w"]).startswith(want)]
+            base = hits[fx.get("nth", 1) - 1]
+        out.append({**fx, "t": round(base + fx.get("plus", 0), 3)})
+    return out
 
 
 def main(story_path, out):
     story = json.loads(Path(story_path).read_text())
-    name, speak = speaker()
+    name, speak = speaker(story.get("voice", "am_michael"), story.get("speed", 1.08))
     parts, scenes, at = [], [], 0.25
     for scene in story["scenes"]:
         start, words = at, []
@@ -88,18 +150,26 @@ def main(story_path, out):
             parts.append((at, audio))
             loud = np.flatnonzero(np.abs(audio) > 0.03 * np.abs(audio).max()) / RATE  # 去掉句子前后的静音
             words += words_of(line["text"], at + loud[0], loud[-1] - loud[0])
-            at += len(audio) / RATE + GAP
+            at += len(audio) / RATE + GAP + line.get("pause", 0)
         at += SCENE_GAP
-        scenes.append({"start": round(start, 3), "end": round(at, 3), "words": words})
+        scenes.append({"start": round(start, 3), "end": round(at, 3), "words": words, "fx": moments(scene, words, start)})
     scenes[0]["start"] = 0
     total = at + TAIL
     track = np.zeros(int(total * RATE), dtype=np.float32)
+
+    def put(t, audio):
+        i = max(0, int(t * RATE))
+        audio = audio[: max(0, len(track) - i)]
+        track[i : i + len(audio)] += audio
+
     for t, audio in parts:
-        i = int(t * RATE)
-        track[i : i + len(audio)] += audio / max(1e-6, np.abs(audio).max()) * 0.85
-    mix = track + bed(total, [s["start"] for s in scenes[1:]] + [at])[: len(track)]
-    sf.write(Path(out) / "voice.wav", np.clip(mix, -0.98, 0.98), RATE)
-    timing = {"voice": name, "total": round(total, 3), "outro": round(at, 3), "scenes": scenes}
+        put(t, audio / max(1e-6, np.abs(audio).max()) * 0.85)
+    for fx in (f for s in scenes for f in s["fx"] if f.get("sound")):
+        for k in range(fx.get("times", 1)):
+            put(fx["t"] + k * fx.get("every", 0.1), sound(fx["sound"], k + 1) * fx.get("vol", 1) * 0.8)
+    mix = track + bed(total, [s["start"] for s in scenes[1:]], story.get("music", {}))[: len(track)]
+    sf.write(Path(out) / "voice.wav", np.tanh(mix * 0.95), RATE)
+    timing = {"voice": name, "total": round(total, 3), "scenes": scenes}
     (Path(out) / "timing.json").write_text(json.dumps(timing))
     print(f"配音：{name}，{total:.1f} 秒")
 

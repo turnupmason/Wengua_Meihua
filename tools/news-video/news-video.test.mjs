@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { problems } from './story.mjs'
+import { problems, stale } from './story.mjs'
 import { parseFeed, group } from './fetch.mjs'
 
 test('现有新闻稿都过关，缺出处或只有一家的过不了', () => {
@@ -13,6 +13,15 @@ test('现有新闻稿都过关，缺出处或只有一家的过不了', () => {
   }
   const one = { date: '2026-01-01', sources: { a: { name: 'A', url: 'https://a.com' } }, scenes: [{ say: [{ text: 'x', src: ['a'] }] }] }
   assert.match(problems(one).join(), /少于两家/)
+})
+
+test('布景太像的不让出，动作等的词没念到也不让出', () => {
+  const scene = kind => ({ kind, say: [{ text: 'Two big storms', src: [] }] })
+  const make = (date, kinds, voice) => ({ date, dateLabel: date, voice, scenes: kinds.map(scene) })
+  const old = make('2026-01-01', ['a', 'b', 'c'], 'x')
+  assert.equal(stale(make('2026-01-02', ['a', 'b', 'd'], 'y'), [old]).length, 1)
+  assert.deepEqual(stale(make('2026-01-02', ['a', 'd', 'e'], 'y'), [old]), [])
+  assert.match(problems({ ...old, scenes: [{ ...scene('a'), fx: [{ do: 'x', on: 'rain' }] }] }).join(), /没念到：rain/)
 })
 
 test('读得懂两种订阅格式，并把两家同报的排前', () => {

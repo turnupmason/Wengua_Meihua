@@ -1,6 +1,6 @@
 ---
 name: news-video
-description: 抓当天国际新闻，做成竖屏地图动画加英文配音短视频（YouTube Shorts、TikTok、Instagram）。用户说「做一条新闻视频」「今天的新闻」「出一条短视频」时用。
+description: 抓当天新闻（国际、战争、体育、财经、科技、科学、娱乐），做成竖屏地图动画加英文配音短视频（YouTube Shorts、TikTok、Instagram）。用户说「做一条新闻视频」「今天的新闻」「出一条短视频」时用。
 ---
 
 # 新闻短视频
@@ -10,22 +10,32 @@ description: 抓当天国际新闻，做成竖屏地图动画加英文配音短�
 ```
 cd tools/news-video && npm i && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 mkdir -p voice-model && B=https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main
-curl -fL -o voice-model/model.onnx $B/onnx/model.onnx && curl -fL -o voice-model/am_michael.bin $B/voices/am_michael.bin
+curl -fL -o voice-model/model.onnx $B/onnx/model.onnx 
+for v in am_michael am_fenrir am_puck; do curl -fL -o voice-model/$v.bin $B/voices/$v.bin; done
 ```
 
 没有 `voice-model` 会用机器腔，只能试排版，不发布。
 
 ## 每条怎么做
 
-1. `npm run news` 抓近 24 小时头条，几家同报的排在前面。抓不到就用网页搜索。
-2. 选一件地图上讲得清的事。逐句找出处：核心事实至少两家；只有一方说的，画面上写明是谁说的；原话要搜到原文才加引号。
-3. 照 `stories/` 里现成的稿子写新稿：约 45 秒，每句短，先说发生了什么，再说在哪、多大、对方怎么说、各国反应、接下来。`src` 写空数组只限过场句和算出来的距离。
-4. `node render.mjs stories/稿子.json 2,8,15` 先出截图看，再去掉秒数出整片。
-5. 成片在 `out/稿子名/video.mp4`，用 SendUserFile 发给用户，附来源链接。**用户看过才发布**，发出后有变化要更正。
+1. `npm run news` 抓近 24 小时各领域头条和 NBA、NFL、NHL、英超赛果。抓不到就用网页搜索。
+2. 选题要跨领域，别连着做同一类。挑有冲突、有反转、有数字的：冷门、逆转、第一次、最大一次。
+3. 逐句找出处，写进 `src`：核心事实至少两家；只有一方说的，台词里说清是谁说的；原话搜到原文才加引号。`src` 写空数组只限过场句和算出来的距离。出处不上画面，发给用户时附链接。
+4. 写稿到 `stories/日期-名字.json`，45–60 秒，每句短。**先想这件事最像什么画面，再写**（休斯敦火箭队 → 真的发射一枚火箭，被雷霆劈下来）。
+5. 每条至少在 `sets.js` 新画一幕只属于这件事的布景；`voice`、`music`（root 主音、bpm、beat 鼓点）、`cut` 转场也换。和最近三条太像，`render.mjs` 会拒绝出片。
+6. `node render.mjs stories/稿子.json 0,2,8,15` 先出截图逐张看，第 0 秒就是封面。没问题再去掉秒数出整片，约 3–5 分钟。
+7. 成片在 `out/稿子名/video.mp4`，用 SendUserFile 发给用户。**用户看过才发布**，发出后有变化要更正。
+
+## 现成零件
+
+- 布景：地图类 `title` `map` `react`（在 `scene.html`）；`port` 军港、`podium` 讲台引语、`gauge` 仪表、`roster` 球衣名单、`launch` 火箭发射、`margin` 比分走势、`storm` 雷暴、`shots` 三维球场真实出手、`buzzer` 终场大屏（在 `sets.js`）。
+- 小零件（`fx.js`）：战机、炸弹、爆炸、火、飘旗、火箭、闪电、云、篮球、球衣、观众、彩带、追光。
+- 动作 `fx`：`do` 名字，`on` 念到哪个词触发，`plus` 加减秒，`sound` 音效（boom jet rumble thunder stamp swish crowd horn tick），`times`＋`every` 连响，`shake` 震屏。画面里用 `since('名字', i)` 取已过几秒。
+- 比赛数据：`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=编号`，有名单、伤停、每次出手坐标（篮筐在 25,0，单位英尺）和逐分走势。
 
 ## 不做
 
-- 不用真实政治人物的照片、抠图、合成画面或仿声；用国旗和地图。
-- 不用媒体台标、新闻画面、照片。
-- 左下角「AI voice and animation」标注不去掉。
-- 画面种类：`title`、`map`、`number`、`quote`、`react`、`versus`。同一套连着用会被平台当成模板化内容，每条至少换选题角度和画面顺序。
+- 不用真人照片、抠图、合成画面或仿声；用国旗、球衣号码、无脸小人和地图。
+- 不用媒体台标、球队队徽、新闻画面、比赛录像。
+- 动画要和事实相符：投的是炸弹就不画导弹；伤亡事件不拿来搞笑，不画受害者。
+- 用户不要画面上的来源页和「AI」字样。平台上传页若问是否含 AI 内容，提醒用户如实勾选。

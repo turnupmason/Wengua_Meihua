@@ -1,100 +1,425 @@
 {
-  "date": "2026-12-28",
-  "dateLabel": "DEC 28, 2026",
-  "sources": {
-    "npr": { "name": "NPR", "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike" },
-    "cnbc": { "name": "CNBC", "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html" },
-    "abc": { "name": "ABC News Australia", "url": "https://www.abc.net.au/news/2026-12-28/us-launches-precision-strikes-on-cuba-in-32-bomb-operation/107541536" },
-    "aj": { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba" },
-    "ajlive": { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba" },
-    "reuters2": { "name": "Reuters", "url": "https://www.usnews.com/news/world/articles/2026-12-28/cubas-diaz-canel-rejects-us-justification-for-strike-says-military-ready-to-respond" },
-    "ajcuba": { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks" },
-    "reuters": { "name": "Reuters", "url": "https://www.usnews.com/news/world/articles/2026-12-28/trump-says-us-military-launched-precision-strike-against-cuba" }
+ "date": "2026-12-28",
+ "dateLabel": "DEC 28, 2026",
+ "sources": {
+  "npr": {
+   "name": "NPR",
+   "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
   },
-  "scenes": [
+  "cnbc": {
+   "name": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html"
+  },
+  "abc": {
+   "name": "ABC News Australia",
+   "url": "https://www.abc.net.au/news/2026-12-28/us-launches-precision-strikes-on-cuba-in-32-bomb-operation/107541536"
+  },
+  "aj": {
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba"
+  },
+  "ajlive": {
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba"
+  },
+  "reuters2": {
+   "name": "Reuters",
+   "url": "https://www.usnews.com/news/world/articles/2026-12-28/cubas-diaz-canel-rejects-us-justification-for-strike-says-military-ready-to-respond"
+  },
+  "ajcuba": {
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks"
+  },
+  "reuters": {
+   "name": "Reuters",
+   "url": "https://www.usnews.com/news/world/articles/2026-12-28/trump-says-us-military-launched-precision-strike-against-cuba"
+  }
+ },
+ "scenes": [
+  {
+   "kind": "title",
+   "title": [
+    "U.S. STRIKES",
+    "CUBA"
+   ],
+   "from": {
+    "at": [-30, 25],
+    "zoom": 430
+   },
+   "to": {
+    "at": [-79.5, 22],
+    "zoom": 3000
+   },
+   "highlight": [
+    "192"
+   ],
+   "say": [
     {
-      "kind": "title",
-      "title": ["U.S. STRIKES", "CUBA"],
-      "from": { "at": [-30, 25], "zoom": 430 },
-      "to": { "at": [-79.5, 22], "zoom": 3600 },
-      "highlight": ["192"],
-      "say": [
-        { "text": "The United States has launched a military strike on Cuba.", "src": ["npr", "cnbc", "reuters"] },
-        { "text": "Here is what we know so far.", "src": [] }
-      ]
+     "text": "Overnight, the United States launched a military strike on Cuba.",
+     "src": [
+      "npr",
+      "cnbc",
+      "reuters"
+     ]
     },
     {
-      "kind": "map",
-      "title": ["THE TARGET:", "HAVANA"],
-      "to": { "at": [-82.1, 23.75], "zoom": 15500 },
-      "highlight": ["192"],
-      "pins": [
-        { "name": "HAVANA", "at": [-82.36, 23.14], "hit": true },
-        { "name": "KEY WEST", "at": [-81.78, 24.56] }
-      ],
-      "distance": true,
-      "say": [
-        { "text": "President Trump says it hit a military facility and a naval shipyard in Havana, to stop Cuba's drone and missile program.", "src": ["npr", "cnbc"] },
-        { "text": "That is about a hundred miles from Florida.", "src": [] }
-      ]
-    },
-    {
-      "kind": "number",
-      "number": 32,
-      "label": "BOMBS DROPPED",
-      "note": "TRUMP'S FIGURE, TO FOX NEWS",
-      "to": { "at": [-80, 22], "zoom": 5200 },
-      "highlight": ["192"],
-      "say": [
-        { "text": "Trump told Fox News that thirty-two bombs were dropped.", "src": ["abc"] },
-        { "text": "His defense secretary says F-35 jets carried it out.", "src": ["cnbc", "npr"] }
-      ]
-    },
-    {
-      "kind": "quote",
-      "flag": "cu",
-      "quote": "A limited but completely unjustified attack.",
-      "who": "CUBA'S PRESIDENT",
-      "stat": "1 PERSON INJURED",
-      "to": { "at": [-79, 21.7], "zoom": 6400 },
-      "highlight": ["192"],
-      "say": [
-        { "text": "Cuba's president called it a limited but completely unjustified attack.", "src": ["reuters2", "ajcuba"] },
-        { "text": "He says one person was injured.", "src": ["ajlive"] }
-      ]
-    },
-    {
-      "kind": "react",
-      "title": ["THE WORLD", "REACTS"],
-      "to": { "at": [100, 34], "zoom": 760 },
-      "beats": [
-        { "word": "China", "id": "156", "flag": "cn", "at": [104, 34], "stance": "CONDEMNS" },
-        { "word": "Russia", "id": "643", "flag": "ru", "at": [80, 52], "stance": "CONDEMNS" },
-        { "word": "France", "id": "250", "flag": "fr", "at": [3, 45], "stance": "CONDEMNS" },
-        { "word": "Mexico", "id": "484", "flag": "mx", "at": [-100, 25], "stance": "CONDEMNS" },
-        { "word": "Colombia", "id": "170", "flag": "co", "at": [-73, 6], "stance": "BACKS IT" },
-        { "word": "Germany", "id": "276", "flag": "de", "at": [10, 48], "stance": "WANTS EVIDENCE" }
-      ],
-      "say": [
-        { "text": "China, Russia, France and Mexico have all condemned the strike.", "src": ["aj", "reuters"] },
-        { "text": "Colombia backs it.", "src": ["aj"] },
-        { "text": "Germany says it has not yet seen enough evidence to justify it under international law.", "src": ["aj"] }
-      ]
-    },
-    {
-      "kind": "versus",
-      "title": ["WHAT", "NEXT?"],
-      "to": { "at": [-80.5, 25.5], "zoom": 3300 },
-      "highlight": ["192", "840"],
-      "sides": [
-        { "flag": "us", "text": "Not looking for more strikes, unless Cuba retaliates" },
-        { "flag": "cu", "text": "Vows to respond if hit again, but wants no escalation" }
-      ],
-      "say": [
-        { "text": "So what happens next?", "src": [] },
-        { "text": "Trump says he is not looking for more strikes, but warns that could change if Cuba retaliates.", "src": ["cnbc", "abc"] },
-        { "text": "Cuba says it will respond forcefully to any new attack, but wants to avoid escalation.", "src": ["ajcuba", "reuters2"] }
-      ]
+     "text": "Here is what we know.",
+     "src": []
     }
-  ]
+   ],
+   "night": true,
+   "raid": {
+    "target": [-82.36, 23.14],
+    "jets": 0
+   },
+   "fx": [
+    {
+     "do": "boom",
+     "on": "strike",
+     "shake": 26,
+     "sound": "boom"
+    },
+    {
+     "do": "fly",
+     "plus": 0.1,
+     "sound": "jet"
+    }
+   ]
+  },
+  {
+   "kind": "map",
+   "title": [
+    "F-35s OVER",
+    "HAVANA"
+   ],
+   "to": {
+    "at": [-82.1, 23.75],
+    "zoom": 15500
+   },
+   "highlight": [
+    "192"
+   ],
+   "pins": [
+    {
+     "name": "HAVANA",
+     "at": [-82.36, 23.14],
+     "hit": true
+    },
+    {
+     "name": "KEY WEST",
+     "at": [-81.78, 24.56]
+    }
+   ],
+   "distance": true,
+   "say": [
+    {
+     "text": "The defense secretary says F-35 jets carried it out.",
+     "src": [
+      "cnbc",
+      "npr"
+     ]
+    },
+    {
+     "text": "The target was a naval shipyard in Havana, about a hundred miles from Florida.",
+     "src": [
+      "npr",
+      "cnbc"
+     ]
+    }
+   ],
+   "raid": {
+    "target": [-82.36, 23.14],
+    "jets": 4
+   },
+   "fx": [
+    {
+     "do": "fly",
+     "plus": 0.6,
+     "sound": "jet"
+    },
+    {
+     "do": "fly2",
+     "plus": 2.2,
+     "sound": "jet"
+    },
+    {
+     "do": "drop",
+     "on": "target",
+     "plus": -0.1
+    },
+    {
+     "do": "boom",
+     "on": "Havana",
+     "plus": -0.1,
+     "shake": 24,
+     "slow": 2.5,
+     "sound": "boom",
+     "times": 3,
+     "every": 0.26
+    }
+   ]
+  },
+  {
+   "kind": "port",
+   "title": [
+    "WHY THIS",
+    "PORT?"
+   ],
+   "number": 32,
+   "label": "BOMBS, TRUMP SAYS",
+   "say": [
+    {
+     "text": "Trump says Cuba was building attack drones there.",
+     "src": [
+      "ajcuba"
+     ]
+    },
+    {
+     "text": "He told Fox News, thirty-two bombs were dropped.",
+     "src": [
+      "abc"
+     ],
+     "pause": 1.7
+    }
+   ],
+   "fx": [
+    {
+     "do": "drones",
+     "on": "attack",
+     "plus": -0.2
+    },
+    {
+     "do": "bombs",
+     "on": "thirty",
+     "plus": -0.1,
+     "shake": 16,
+     "slow": 0.45,
+     "sound": "boom",
+     "times": 16,
+     "every": 0.21,
+     "vol": 0.42
+    }
+   ]
+  },
+  {
+   "kind": "podium",
+   "flag": "cu",
+   "quote": "A limited but completely unjustified attack.",
+   "stat": "1 PERSON INJURED",
+   "say": [
+    {
+     "text": "Cuba's president called it a limited but completely unjustified attack.",
+     "src": [
+      "reuters2",
+      "ajcuba"
+     ]
+    },
+    {
+     "text": "He says one person was injured.",
+     "src": [
+      "ajlive"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "quote",
+     "on": "limited",
+     "plus": -0.2
+    },
+    {
+     "do": "stat",
+     "on": "one",
+     "plus": -0.1,
+     "sound": "stamp",
+     "shake": 10,
+     "slow": 8
+    }
+   ]
+  },
+  {
+   "kind": "react",
+   "title": [
+    "THE WORLD",
+    "REACTS"
+   ],
+   "to": {
+    "at": [100, 34],
+    "zoom": 760
+   },
+   "beats": [
+    {
+     "word": "China",
+     "id": "156",
+     "flag": "cn",
+     "at": [104, 34],
+     "stance": "CONDEMNS"
+    },
+    {
+     "word": "Russia",
+     "id": "643",
+     "flag": "ru",
+     "at": [80, 52],
+     "stance": "CONDEMNS"
+    },
+    {
+     "word": "France",
+     "id": "250",
+     "flag": "fr",
+     "at": [3, 45],
+     "stance": "CONDEMNS"
+    },
+    {
+     "word": "Mexico",
+     "id": "484",
+     "flag": "mx",
+     "at": [-100, 25],
+     "stance": "CONDEMNS"
+    },
+    {
+     "word": "Colombia",
+     "id": "170",
+     "flag": "co",
+     "at": [-73, 6],
+     "stance": "BACKS IT"
+    },
+    {
+     "word": "Germany",
+     "id": "276",
+     "flag": "de",
+     "at": [10, 48],
+     "stance": "WANTS EVIDENCE"
+    }
+   ],
+   "say": [
+    {
+     "text": "China, Russia, France and Mexico have all condemned the strike.",
+     "src": [
+      "aj",
+      "reuters"
+     ]
+    },
+    {
+     "text": "Colombia backs it.",
+     "src": [
+      "aj"
+     ]
+    },
+    {
+     "text": "Germany says it has not yet seen enough evidence to justify it under international law.",
+     "src": [
+      "aj"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "China",
+     "on": "China",
+     "sound": "stamp",
+     "shake": 9,
+     "slow": 9,
+     "vol": 0.7
+    },
+    {
+     "do": "Russia",
+     "on": "Russia",
+     "sound": "stamp",
+     "shake": 9,
+     "slow": 9,
+     "vol": 0.7
+    },
+    {
+     "do": "France",
+     "on": "France",
+     "sound": "stamp",
+     "shake": 9,
+     "slow": 9,
+     "vol": 0.7
+    },
+    {
+     "do": "Mexico",
+     "on": "Mexico",
+     "sound": "stamp",
+     "shake": 9,
+     "slow": 9,
+     "vol": 0.7
+    },
+    {
+     "do": "Colombia",
+     "on": "Colombia",
+     "sound": "stamp",
+     "shake": 9,
+     "slow": 9,
+     "vol": 0.7
+    },
+    {
+     "do": "Germany",
+     "on": "Germany",
+     "sound": "stamp",
+     "shake": 9,
+     "slow": 9,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "kind": "gauge",
+   "title": [
+    "WHAT",
+    "NEXT?"
+   ],
+   "low": "CALM",
+   "high": "WAR",
+   "sides": [
+    {
+     "flag": "us",
+     "text": "No more strikes, unless Cuba retaliates"
+    },
+    {
+     "flag": "cu",
+     "text": "Will respond if hit, wants no escalation"
+    }
+   ],
+   "say": [
+    {
+     "text": "So what happens next?",
+     "src": []
+    },
+    {
+     "text": "Trump says he is not looking for more strikes, but warns that could change if Cuba retaliates.",
+     "src": [
+      "cnbc",
+      "abc"
+     ]
+    },
+    {
+     "text": "Cuba says it will respond forcefully to any new attack, but wants to avoid escalation.",
+     "src": [
+      "ajcuba",
+      "reuters2"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "up",
+     "on": "warns",
+     "plus": -0.2,
+     "sound": "rumble"
+    },
+    {
+     "do": "down",
+     "on": "wants",
+     "plus": -0.1
+    }
+   ]
+  }
+ ],
+ "cut": "flash",
+ "voice": "am_michael",
+ "music": {
+  "root": 49,
+  "bpm": 92
+ }
 }

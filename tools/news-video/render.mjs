@@ -2,16 +2,18 @@
 import { createServer } from 'node:http'
 import { spawn, spawnSync } from 'node:child_process'
 import { once } from 'node:events'
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { basename, dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
-import { problems } from './story.mjs'
+import { problems, stale } from './story.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url)), FPS = 30
 const file = resolve(process.argv[2] ?? ''), stills = process.argv[3]?.split(',').map(Number)
-const bad = problems(JSON.parse(readFileSync(file)))
+const read = f => JSON.parse(readFileSync(f)), story = read(file)
+const others = readdirSync(join(root, 'stories')).map(f => join(root, 'stories', f)).filter(f => f !== file).map(read).filter(s => s.date <= story.date)
+const bad = [...problems(story), ...stale(story, others)]
 if (bad.length) { console.error('稿子没过关：\n' + bad.join('\n')); process.exit(1) }
 
 const out = join(root, 'out', basename(file, '.json')); mkdirSync(out, { recursive: true })

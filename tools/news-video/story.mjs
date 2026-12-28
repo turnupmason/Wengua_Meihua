@@ -1,4 +1,16 @@
 // 出片前的关口：每句事实都要有出处，且全片至少两家媒体。
+const words = scene => (scene.say ?? []).flatMap(l => l.text.toLowerCase().split(/\s+/).map(w => w.replace(/[^\p{L}\p{N}]/gu, '')))
+
+// 和最近三条比：一半以上的布景重复，或配乐、配音都一样，就算没新意
+export function stale(story, earlier) {
+  const kinds = story.scenes.map(s => s.kind)
+  return [...earlier].filter(o => o !== story).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).flatMap(old => {
+    const seen = new Set(old.scenes.map(s => s.kind)), same = kinds.filter(k => seen.has(k)).length
+    return [...(same * 2 > kinds.length ? [`和 ${old.dateLabel} 那条重复了 ${same}/${kinds.length} 个布景`] : []),
+      ...(old.voice === story.voice && JSON.stringify(old.music) === JSON.stringify(story.music) ? [`配音和配乐与 ${old.dateLabel} 那条一样`] : [])]
+  })
+}
+
 export function problems(story) {
   const out = []
   const used = new Set()
@@ -15,6 +27,10 @@ export function problems(story) {
         if (story.sources?.[key]) used.add(story.sources[key].name)
         else out.push(`出处 ${key} 不在来源表：${line.text}`)
       }
+    }
+    for (const fx of scene.fx ?? []) {
+      const want = fx.on?.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
+      if (want && !words(scene).some(w => w.startsWith(want))) out.push(`动作 ${fx.do} 等的词没念到：${fx.on}`)
     }
     for (const beat of scene.beats ?? []) {
       if (!scene.say.some(l => l.text.split(/\W+/).includes(beat.word))) out.push(`配音里没念到 ${beat.word}`)
