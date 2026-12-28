@@ -1,0 +1,55 @@
+// 新闻稿 → 竖屏视频。用法：node render.mjs stories/某天.json [只截图的秒数,逗号分隔]
+import { createServer } from 'node:http'
+import { spawn, spawnSync } from 'node:child_process'
+import { once } from 'node:events'
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
+import { basename, dirname, extname, join, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
+import { problems } from './story.mjs'
+
+const root = dirname(fileURLToPath(import.meta.url)), FPS = 30
+const file = resolve(process.argv[2] ?? ''), stills = process.argv[3]?.split(',').map(Number)
+const bad = problems(JSON.parse(readFileSync(file)))
+if (bad.length) { console.error('稿子没过关：\n' + bad.join('\n')); process.exit(1) }
+
+const out = join(root, 'out', basename(file, '.json')); mkdirSync(out, { recursive: true })
+if (spawnSync(join(root, '.venv/bin/python'), [join(root, 'voice.py'), file, out], { stdio: 'inherit' }).status) process.exit(1)
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' }
+const server = createServer(async (req, res) => {
+  const path = resolve(join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)))
+  try {
+    if (!path.startsWith(root + '/')) throw 0
+    const body = await readFile(path); res.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(body)
+  } catch { res.writeHead(404).end() }
+}).listen(0, '127.0.0.1')
+await once(server, 'listening')
+
+const { chromium } = createRequire(import.meta.url)('playwright')
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+const open = async () => {
+  const page = await browser.newPage()
+  page.on('pageerror', e => { console.error('画面脚本出错：', e.message); process.exitCode = 1 })
+  await page.goto(`http://127.0.0.1:${server.address().port}/scene.html`)
+  const total = await page.evaluate(a => load(...a), [file, join(out, 'timing.json')].map(p => '/' + relative(root, p)))
+  return { page, total }
+}
+const first = await open()
+if (stills) {
+  for (const t of stills) { const a = Date.now(); writeFileSync(join(out, `still-${t}.jpg`), Buffer.from(await first.page.evaluate(t => shot(t), t), 'base64')); console.log(t, '秒：', Date.now() - a, '毫秒') }
+} else {
+  const pages = [first.page, (await open()).page, (await open()).page], frames = Math.ceil(first.total * FPS)
+  const video = join(out, 'video.mp4')
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-i', join(out, 'voice.wav'),
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', video], { stdio: ['pipe', 'inherit', 'inherit'] })
+  const done = once(ff, 'close')
+  for (let f = 0; f < frames; f += pages.length) {
+    const batch = await Promise.all(pages.map((p, k) => f + k < frames ? p.evaluate(t => shot(t), (f + k) / FPS) : null))
+    for (const b of batch) if (b && !ff.stdin.write(Buffer.from(b, 'base64'))) await once(ff.stdin, 'drain')
+  }
+  ff.stdin.end()
+  if ((await done)[0]) process.exitCode = 1; else console.log(`出片：${video}`)
+}
+await browser.close(); server.close()

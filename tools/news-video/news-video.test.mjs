@@ -1,0 +1,25 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { problems } from './story.mjs'
+import { parseFeed, group } from './fetch.mjs'
+
+test('现有新闻稿都过关，缺出处或只有一家的过不了', () => {
+  for (const f of readdirSync(new URL('./stories/', import.meta.url))) {
+    const story = JSON.parse(readFileSync(new URL(`./stories/${f}`, import.meta.url)))
+    assert.deepEqual(problems(story), [])
+    delete story.scenes[0].say[0].src
+    assert.match(problems(story).join(), /没标出处/)
+  }
+  const one = { date: '2026-01-01', sources: { a: { name: 'A', url: 'https://a.com' } }, scenes: [{ say: [{ text: 'x', src: ['a'] }] }] }
+  assert.match(problems(one).join(), /少于两家/)
+})
+
+test('读得懂两种订阅格式，并把两家同报的排前', () => {
+  const rss = parseFeed('<item><title><![CDATA[Floods hit Jakarta &amp; Bogor]]></title><link>https://a.com/1</link><pubDate>Mon, 28 Dec 2026 10:00:00 GMT</pubDate></item><item><title>Chess final</title><link>https://a.com/2</link></item>', 'A')
+  const rdf = parseFeed('<item rdf:about="x"><title>Jakarta floods kill two</title><link>https://b.com/1</link><dc:date>2026-12-28T10:00:00Z</dc:date></item>', 'B')
+  assert.equal(rss[0].title, 'Floods hit Jakarta & Bogor')
+  assert.equal(rdf[0].time, Date.UTC(2026, 11, 28, 10))
+  const [top] = group([rss[1], rss[0], ...rdf])
+  assert.deepEqual(top.map(x => x.outlet), ['A', 'B'])
+})

@@ -1,0 +1,240 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+body{margin:0;background:#04070d}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="node_modules/d3-array/dist/d3-array.min.js"></script>
+<script src="node_modules/d3-geo/dist/d3-geo.min.js"></script>
+<script src="node_modules/topojson-client/dist/topojson-client.min.js"></script>
+<script>
+const W = 1080, H = 1920, CY = 930, RED = '#ff3b30', AMBER = '#ffc53d', INK = '#04070d'
+const c = document.getElementById('c'), g = c.getContext('2d')
+const stanceColor = s => s === 'CONDEMNS' ? RED : s === 'BACKS IT' ? '#2fbf71' : AMBER
+const clamp = x => Math.max(0, Math.min(1, x))
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x) }
+const pop = x => { x = clamp(x); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2 }
+const json = p => fetch(p).then(r => r.json())
+const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src })
+let story, timing, coarse, fine, flags = {}, globe
+
+// 卫星底图：逐像素把经纬贴图投到球面上
+function makeGlobe(tex) {
+  const el = Object.assign(document.createElement('canvas'), { width: W, height: H })
+  const gl = el.getContext('webgl', { preserveDrawingBuffer: true })
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s }
+  const p = gl.createProgram()
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'))
+  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `precision highp float;
+    uniform sampler2D tex;uniform vec2 center;uniform float R;
+    void main(){
+      vec2 q=(gl_FragCoord.xy-vec2(${W / 2}.,${H - CY}.))/R;float r2=dot(q,q);
+      vec3 sky=vec3(.016,.027,.051);
+      if(r2>1.){float glow=exp(-(sqrt(r2)-1.)*14.);gl_FragColor=vec4(sky+vec3(.10,.28,.55)*glow,1.);return;}
+      float z=sqrt(1.-r2),sl=sin(center.y),cl=cos(center.y);
+      float lat=asin(clamp(q.y*cl+z*sl,-1.,1.));
+      float lon=center.x+atan(q.x,z*cl-q.y*sl);
+      vec2 uv=vec2(fract(lon/6.2831853+.5),.5-lat/3.1415927);
+      vec3 col=texture2D(tex,uv).rgb;
+      col=pow(col,vec3(.85))*1.15;
+      gl_FragColor=vec4(col*(.35+.65*z)+vec3(.05,.16,.34)*pow(1.-z,2.5),1.);
+    }`))
+  gl.linkProgram(p); gl.useProgram(p)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(p, 'a'), 2, gl.FLOAT, false, 0, 0)
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, tex)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  return ([lon, lat], R) => {
+    gl.uniform2f(gl.getUniformLocation(p, 'center'), lon * Math.PI / 180, lat * Math.PI / 180)
+    gl.uniform1f(gl.getUniformLocation(p, 'R'), R); gl.drawArrays(gl.TRIANGLES, 0, 3); return el
+  }
+}
+
+// 底图两处要改：马尔代夫有几个坏多边形会填满全球；克里米亚被划给俄罗斯，按联合国大会决议归乌克兰
+function countries(topo) {
+  const list = topojson.feature(topo, topo.objects.countries).features, byId = id => list.find(f => f.id === id)
+  for (const f of list) {
+    if (f.geometry.type === 'Polygon') f.geometry = { type: 'MultiPolygon', coordinates: [f.geometry.coordinates] }
+    f.geometry.coordinates = f.geometry.coordinates.filter(p => d3.geoArea({ type: 'Polygon', coordinates: p }) < 2 * Math.PI)
+  }
+  const ru = byId('643').geometry, crimea = ru.coordinates.filter(p => d3.geoContains({ type: 'Polygon', coordinates: p }, [34.3, 45.3]))
+  ru.coordinates = ru.coordinates.filter(p => !crimea.includes(p)); byId('804').geometry.coordinates.push(...crimea)
+  return list
+}
+
+window.load = async (storyPath, timingPath) => {
+  [story, timing] = await Promise.all([json(storyPath), json(timingPath)])
+  const [a, b, tex] = await Promise.all([json('node_modules/world-atlas/countries-50m.json'), json('node_modules/world-atlas/countries-10m.json'), image('node_modules/three-globe/example/img/earth-blue-marble.jpg')])
+  coarse = countries(a)
+  fine = countries(b).flatMap(f => f.geometry.coordinates.map(p => { const one = { type: 'Feature', id: f.id, geometry: { type: 'Polygon', coordinates: p } }; return { ...one, box: d3.geoBounds(one) } }))
+  globe = makeGlobe(tex)
+  const codes = new Set(story.scenes.flatMap(s => [s.flag, ...(s.beats ?? []).map(x => x.flag), ...(s.sides ?? []).map(x => x.flag)]).filter(Boolean))
+  for (const k of codes) flags[k] = await image(`node_modules/flag-icons/flags/4x3/${k}.svg`)
+  await Promise.all(['100px Anton', '800 40px Inter'].map(f => document.fonts.load(f)))
+  return timing.total
+}
+
+const wordTime = (i, word) => timing.scenes[i].words.find(w => w.w.replace(/\W/g, '') === word)?.t
+// 镜头路线：每幕开头用一秒多移到位，念到国名就转过去
+function camera(t) {
+  const stops = [{ t: -9, ...story.scenes[0].from }]
+  story.scenes.forEach((s, i) => {
+    const start = timing.scenes[i].start
+    stops.push({ t: start, dur: i ? 1.3 : 2.4, ...s.to })
+    for (const b of s.beats ?? []) stops.push({ t: wordTime(i, b.word) - 0.25, dur: 0.55, at: [b.at[0], b.at[1] - 13], // 国家往上挪，别被国旗盖住
+       zoom: s.to.zoom })
+  })
+  let at = stops[0].at, zoom = stops[0].zoom
+  for (const s of stops.slice(1)) {
+    if (t < s.t) break
+    const k = ease((t - s.t) / s.dur)
+    at = d3.geoInterpolate(at, s.at)(k); zoom = Math.exp(Math.log(zoom) + (Math.log(s.zoom) - Math.log(zoom)) * k)
+  }
+  return { at, zoom: zoom * (1 + 0.012 * Math.sin(t * 0.7)) }
+}
+
+function text(str, x, y, size, { font = 'Anton', color = '#fff', align = 'center', max = 940, shadow = true } = {}) {
+  const f = s => `${font === 'Inter' ? '800 ' : ''}${s}px ${font}`
+  g.font = f(size); const w = g.measureText(str).width
+  if (w > max) g.font = f(size * max / w)
+  g.textAlign = align; g.textBaseline = 'alphabetic'
+  if (shadow) { g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = 26; g.shadowOffsetY = 5 }
+  g.fillStyle = color; g.fillText(str, x, y); g.shadowColor = 'transparent'; g.shadowBlur = g.shadowOffsetY = 0
+}
+function wrap(str, size, max, font) {
+  g.font = `${font === 'Inter' ? '800 ' : ''}${size}px ${font}`
+  return str.split(' ').reduce((ls, w) => { const j = ls.at(-1) ? `${ls.at(-1)} ${w}` : w; g.measureText(j).width > max && ls.at(-1) ? ls.push(w) : ls[ls.length - 1] = j; return ls }, [''])
+}
+const scaled = (x, y, k, draw) => { if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); g.translate(-x, -y); draw(); g.restore() }
+function flag(code, cx, cy, w) {
+  const h = w * .75
+  g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 30; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(cx - w / 2 - 7, cy - h / 2 - 7, w + 14, h + 14, 14); g.fill(); g.shadowColor = 'transparent'
+  g.beginPath(); g.roundRect(cx - w / 2, cy - h / 2, w, h, 9); g.clip(); g.drawImage(flags[code], cx - w / 2, cy - h / 2, w, h); g.restore()
+}
+const strip = (str, cx, y, size, bg, fg) => {
+  g.font = `${size}px Anton`; const w = Math.min(g.measureText(str).width, 900) + 56
+  g.fillStyle = bg; g.fillRect(cx - w / 2, y - size * 1.08, w, size * 1.42); text(str, cx, y, size, { color: fg, max: 900, shadow: false })
+}
+
+function map(t, i, s, local) {
+  const cam = camera(t), R = cam.zoom
+  const near = clamp((R - 1200) / 2400)
+  if (near < 1) g.drawImage(globe(cam.at, R), 0, 0)
+  const proj = d3.geoOrthographic().rotate([-cam.at[0], -cam.at[1]]).scale(R).translate([W / 2, CY]).clipAngle(90).precision(R > 3000 ? .3 : .7)
+  const path = d3.geoPath(proj)
+  const span = Math.asin(Math.min(1, 1100 / R)) * 180 / Math.PI
+  const list = R > 3000 ? fine.filter(({ box: [[w, so], [e, n]] }) => n > cam.at[1] - span && so < cam.at[1] + span && (w > e || (e > cam.at[0] - span * 1.3 && w < cam.at[0] + span * 1.3))) : coarse
+  const shapes = list.map(f => [f.id, new Path2D(path(f) ?? '')]), land = new Path2D(); shapes.forEach(([, p]) => land.addPath(p))
+  if (near) { // 拉近后贴图会糊，换成清晰的矢量底图
+    g.globalAlpha = near; g.fillStyle = '#0b2138'; g.fillRect(0, 0, W, H)
+    g.fillStyle = '#2f4a45'; g.fill(land); g.globalAlpha = 1
+  }
+  g.strokeStyle = 'rgba(255,255,255,.42)'; g.lineWidth = 1.6; g.stroke(land)
+  const lit = (ids, color, a) => { const p = new Path2D(); shapes.forEach(([id, one]) => ids.includes(id) && p.addPath(one)); g.globalAlpha = a; g.fillStyle = color; g.fill(p); g.globalAlpha = 1; g.strokeStyle = '#fff'; g.lineWidth = 3.5; g.stroke(p) }
+  if (s.highlight) lit(s.highlight, RED, i ? .8 : .8 * ease((t - 1) / .8))
+  for (const b of s.beats ?? []) if (t > wordTime(i, b.word) - .1) lit([b.id], stanceColor(b.stance), .72)
+
+  if (s.pins) {
+    const pts = s.pins.map(p => proj(p.at)), k = ease((local - 1.2) / .5)
+    if (s.distance) {
+      const from = timing.scenes[i].words.find(w => /hundred/i.test(w.w))?.t ?? timing.scenes[i].start
+      const m = ease((t - from + .4) / .8), [a, b] = pts
+      if (m > 0) {
+        g.setLineDash([18, 14]); g.lineWidth = 7; g.strokeStyle = AMBER; g.beginPath(); g.moveTo(...a); g.lineTo(a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m); g.stroke(); g.setLineDash([])
+        const miles = Math.round(d3.geoDistance(s.pins[0].at, s.pins[1].at) * 3958.8)
+        scaled((a[0] + b[0]) / 2 + 190, (a[1] + b[1]) / 2, pop(m), () => strip(`${miles} MILES`, (a[0] + b[0]) / 2 + 190, (a[1] + b[1]) / 2 + 20, 60, AMBER, INK))
+      }
+    }
+    s.pins.forEach((p, n) => {
+      const [x, y] = pts[n]
+      if (p.hit) for (const o of [0, .5]) { const r = ((local * .8 + o) % 1); g.beginPath(); g.arc(x, y, 20 + r * 130, 0, 7); g.strokeStyle = `rgba(255,59,48,${(1 - r) * k})`; g.lineWidth = 9; g.stroke() }
+      g.globalAlpha = k; g.beginPath(); g.arc(x, y, 17, 0, 7); g.fillStyle = p.hit ? RED : '#fff'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#fff'; g.stroke()
+      text(p.name, x, p.hit ? y + 100 : y - 42, p.hit ? 74 : 54); g.globalAlpha = 1
+    })
+  }
+}
+
+function title(lines, local, y = 330) {
+  lines.forEach((l, n) => { const k = clamp((local - .1 - n * .16) / .28); if (k > 0) scaled(W / 2, y + n * 165, pop(k), () => n === lines.length - 1 && lines.length > 1 ? strip(l, W / 2, y + n * 178, 150, RED, '#fff') : text(l, W / 2, y + n * 165, 150)) })
+}
+const shade = a => { g.fillStyle = `rgba(4,7,13,${a})`; g.fillRect(0, 0, W, H) }
+
+const KIND = {
+  title(s, local) { title(s.title, local) },
+  map(s, local) { title(s.title, local) },
+  number(s, local) {
+    shade(.5 * ease(local / .4))
+    const k = ease((local - .2) / 1.3), n = Math.round(s.number * k)
+    scaled(W / 2, 560, pop((local - .1) / .4), () => text(String(n), W / 2, 700, 480, { color: AMBER }))
+    if (local > .5) text(s.label, W / 2, 830, 110)
+    const cols = 8
+    if (s.number <= 64) for (let d = 0; d < n; d++) { const x = W / 2 + (d % cols - (cols - 1) / 2) * 92, y = 930 + Math.floor(d / cols) * 80; g.beginPath(); g.arc(x, y, 25, 0, 7); g.fillStyle = RED; g.fill(); g.lineWidth = 4; g.strokeStyle = '#fff'; g.stroke() }
+    if (local > 1.3) strip(s.note, W / 2, 1290, 46, '#fff', INK)
+  },
+  quote(s, local, t, i) {
+    shade(.58 * ease(local / .4))
+    scaled(W / 2, 350, pop(local / .4), () => flag(s.flag, W / 2, 350, 300))
+    text(s.who, W / 2, 570, 64, { color: AMBER })
+    const lines = wrap(`“${s.quote}”`, 116, 900, 'Anton')
+    lines.forEach((l, n) => { g.globalAlpha = ease((local - .5 - n * .35) / .3); text(l, W / 2, 730 + n * 140, 116) }); g.globalAlpha = 1
+    const at = wordTime(i, s.statWord ?? 'injured') - .5
+    if (t > at) scaled(W / 2, 1265, pop((t - at) / .35), () => strip(s.stat, W / 2, 1290, 84, RED, '#fff'))
+  },
+  react(s, local, t, i) {
+    title(s.title, local, 300)
+    const seen = s.beats.map(b => [b, t - wordTime(i, b.word) + .15]).filter(([, d]) => d > 0), last = seen.at(-1)
+    if (last) scaled(W / 2, 1100, pop(last[1] / .3), () => { flag(last[0].flag, W / 2, 1020, 210); strip(`${last[0].word.toUpperCase()} ${last[0].stance}`, W / 2, 1200, 76, stanceColor(last[0].stance), last[0].stance === 'CONDEMNS' ? '#fff' : INK) })
+    seen.slice(0, -1).forEach(([b], n, all) => flag(b.flag, W / 2 + (n - (all.length - 1) / 2) * 150, 1300, 105))
+  },
+  versus(s, local, t, i) {
+    shade(.4 * ease(local / .4)); title(s.title, local, 290)
+    s.sides.forEach((side, n) => {
+      const line = s.say[n + 1].text.split(' ')[0], hit = timing.scenes[i].words.filter(w => w.w === line).at(-1)
+      const d = t - hit.t; if (d <= 0) return
+      const y = 760 + n * 320
+      scaled(W / 2, y, pop(d / .35), () => {
+        g.fillStyle = 'rgba(4,7,13,.86)'; g.beginPath(); g.roundRect(70, y - 130, 940, 280, 26); g.fill(); g.lineWidth = 5; g.strokeStyle = n ? RED : '#fff'; g.stroke()
+        flag(side.flag, 210, y + 10, 190)
+        const ls = wrap(side.text, 58, 610, 'Inter'); ls.forEach((l, m) => text(l, 350, y + 32 + (m - (ls.length - 1) / 2) * 70, 58, { font: 'Inter', align: 'left', max: 630, shadow: false }))
+      })
+    })
+  },
+}
+
+function captions(t, words) {
+  // 三四个词一组，念到哪个词哪个变黄
+  const groups = []; let cur = []
+  for (const w of words) { cur.push(w); if (cur.length === 4 || /[.,?!]$/.test(w.w)) { groups.push(cur); cur = [] } }
+  if (cur.length) groups.push(cur)
+  const now = groups.filter(x => x[0].t <= t + .05).at(-1); if (!now || t > now.at(-1).t + now.at(-1).d + .5) return
+  let size = 66; const font = () => g.font = `800 ${size}px Inter`; font()
+  const gap = 18, width = () => now.reduce((a, w) => a + g.measureText(w.w).width + gap, -gap)
+  if (width() > 900) { size *= 900 / width(); font() }
+  let x = (W - width()) / 2; g.textAlign = 'left'; g.lineJoin = 'round'
+  for (const w of now) { const on = t >= w.t && t < w.t + w.d + .02; g.lineWidth = 16; g.strokeStyle = INK; g.strokeText(w.w, x, 1420); g.fillStyle = on ? AMBER : '#fff'; g.fillText(w.w, x, 1420); x += g.measureText(w.w).width + gap }
+}
+
+function outro(local) {
+  shade(.82 * ease(local / .3)); text('SOURCES', W / 2, 620, 120, { color: AMBER })
+  ;[...new Set(Object.values(story.sources).map(s => s.name))].forEach((n, k) => text(n, W / 2, 750 + k * 88, 60, { font: 'Inter' }))
+  text('This story is developing', W / 2, 1290, 48, { font: 'Inter', color: '#c9d3df' })
+}
+
+window.draw = t => {
+  const last = story.scenes.length - 1
+  let i = timing.scenes.findIndex(s => t < s.end); if (i < 0) i = last
+  const s = story.scenes[i], local = t - timing.scenes[i].start, end = t >= timing.outro
+  g.globalAlpha = 1; map(t, i, s, local)
+  const grad = (y0, y1, a) => { const q = g.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, `rgba(4,7,13,${a})`); q.addColorStop(1, 'rgba(4,7,13,0)'); g.fillStyle = q; g.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)) }
+  grad(0, 700, .8); grad(H, 1250, .85)
+  if (end) outro(t - timing.outro)
+  else { KIND[s.kind](s, local, t, i); captions(t, timing.scenes[i].words) }
+  text(story.dateLabel, 70, 130, 40, { font: 'Inter', align: 'left', color: '#e6ecf2' })
+  text('AI voice and animation', 70, 1530, 30, { font: 'Inter', align: 'left', color: '#aeb9c5' })
+}
+window.shot = t => { draw(t); return c.toDataURL('image/jpeg', .93).slice(23) }
+</script>

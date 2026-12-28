@@ -1,0 +1,20 @@
+{
+  "name": "news-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "news": "NODE_USE_ENV_PROXY=1 node --no-warnings fetch.mjs",
+    "render": "node render.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5",
+    "@fontsource/inter": "^5",
+    "d3-array": "^3",
+    "d3-geo": "^3",
+    "flag-icons": "^7",
+    "three-globe": "^2",
+    "topojson-client": "^3",
+    "world-atlas": "^2"
+  }
+}
