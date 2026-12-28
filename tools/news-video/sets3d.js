@@ -1,6 +1,7 @@
 // 三维布景的分镜：每个 kind 先 build 一次，之后每帧摆好镜头和动作，返回画布给 sets.js 叠字
-import { THREE, gl, W, H, rnd, clamp, lerp, ease, ready, tex, mat, plain, board, mesh, box, tube, many, envFrom, glowTex, player, hanging, loadPlayer, Puffs } from './stage.js'
+import { THREE, gl, W, H, rnd, clamp, lerp, ease, ready, tex, mat, plain, board, mesh, box, tube, many, envFrom, glowTex, hanging, loadPlayer, Puffs } from './stage.js'
 import { arena, basketball, loadFans, spot } from './stage-arena.js'
+import { player } from './stage-player.js'
 import { WORLD } from './stage-world.js'
 
 const V = (...a) => new THREE.Vector3(...a), HOME = { key: '#a80f28', edge: '#a80f28', home: 'HOUSTON', short: 'HOU', seats: ['#c4122e', '#e8e8e8', '#1d1f26', '#8f0f22', '#c4122e', '#56606e', '#d8d2c4', '#20304f'], led: ['#c4122e', '#5a0613', 'DEFENSE'] }
@@ -15,13 +16,13 @@ const BUILD = {
     return ({ who, age, end }, t) => {
       const p = s.players[who], n = Math.min(p.hero.length - 1, Math.max(0, Math.floor(age / EACH))), u = age - n * EACH, [sx, sy] = p.shots[p.hero[n]], [x, z] = spot(sx, sy), man = men[who], turn = Math.atan2(-x, -z), d = V(x, 0, z).normalize(), side = V(d.z, 0, -d.x).multiplyScalar(n % 2 ? -1 : 1)
       men.forEach((m, k) => m.root.visible = k === who); foe.root.visible = true; const clip = FROM + u, hand = man.shoot(clip, x, z, turn, OUT);
-      const g = V(x, 0, z).addScaledVector(d, -1.9).addScaledVector(side, .3); foe.cheer(1.2 + u * .5, g.x, g.z, turn + Math.PI, .3)
+      const g = V(x, 0, z).addScaledVector(d, -1.35).addScaledVector(side, .1); foe.cheer(1.2 + u * .5, g.x, g.z, turn + Math.PI, .3)
       // 球：先在两手之间，出手后走抛物线，进网后下坠
       const T0 = OUT - FROM, k = (u - T0) / FLY; if (k < 0) a.ball.position.copy(hand); else { const o = man.shoot(OUT, x, z, turn, OUT); man.shoot(clip, x, z, turn, OUT); const q = Math.min(k, 1), top = 1.5 + Math.hypot(x, z) * .22; a.ball.position.set(lerp(o.x, 0, q), lerp(o.y, 3.05, q) + 4 * top * q * (1 - q), lerp(o.z, 0, q)); if (k > 1) { const f = (k - 1) * FLY; a.ball.position.y = Math.max(.121, 3.05 - 2.2 * f - 4.9 * f * f) } }
       a.ball.rotation.set(k > 0 ? -k * 9 : .4, turn, 0); a.near.net(k > .97 ? (k - .97) * FLY : -1, t); a.near.led.visible = false
       a.near.clock.paint((c, w, h) => { c.fillStyle = '#080a0d'; c.fillRect(0, 0, w, h); c.fillStyle = '#ff3a1e'; c.font = '128px Anton'; c.textAlign = 'center'; c.fillText(String(9 - n * 3 - Math.floor(u)), w / 2, 126) })
       const rimCam = k > .52, f = V(x, 0, z); let aim
-      if (!rimCam) { const push = ease(u / 1.4); if (n % 2 === 0) { a.cam.position.copy(f).addScaledVector(d, lerp(3.7, 3.1, push)).addScaledVector(side, lerp(1.9, 1.35, push)).setY(1.15); aim = V(x * .5, lerp(2.0, 2.45, push), z * .5); a.cam.fov = 50 } else { a.cam.position.copy(f).addScaledVector(d, -1.9).addScaledVector(side, lerp(4.4, 3.8, push)).setY(.75); aim = man.at('pelvis').addScaledVector(d, -.3).setY(lerp(1.5, 1.95, push)); a.cam.fov = 46 } }
+      if (!rimCam) { const push = ease(u / 1.4); if (n % 2 === 0) { a.cam.position.copy(f).addScaledVector(d, lerp(-3.5, -3.1, push)).addScaledVector(side, lerp(2.9, 2.4, push)).setY(.95); aim = man.at('pelvis').addScaledVector(d, -.2).setY(lerp(1.5, 1.85, push)); a.cam.fov = 48; foe.root.visible = false } else { a.cam.position.copy(f).addScaledVector(d, -1.9).addScaledVector(side, lerp(5.0, 4.5, push)).setY(.75); aim = man.at('pelvis').addScaledVector(d, -.12).setY(lerp(1.5, 1.95, push)); a.cam.fov = 46 } }
       else { const q = clamp((k - .52) / 1.2), sg = x < 0 ? 1 : -1; a.cam.position.set(sg * lerp(2.3, 1.9, q), lerp(2.0, 1.9, q), lerp(2.7, 2.3, q)); aim = V(0, lerp(3.3, 2.75, ease(q)), -.05); a.cam.fov = 52 }
       a.cam.updateProjectionMatrix(); const out = a.shoot(t, aim, rimCam ? V(0, 0, 0) : f, k > .9 ? .75 : .3); all.forEach(o => o.visible = false); return out
     }

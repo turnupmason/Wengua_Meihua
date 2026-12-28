@@ -31,7 +31,7 @@ for v in am_michael am_fenrir am_puck; do curl -fL -o voice-model/$v.bin $B/voic
 ## 现成零件
 
 - 布景：地图类 `title` `map` `react`（在 `scene.html`）；三维布景 `port` 军港、`podium` 讲台引语、`gauge` 仪表、`roster` 球衣名单、`launch` 火箭发射、`margin` 比分走势、`storm` 雷暴、`shots` 三维球场真实出手、`buzzer` 终场大屏。
-- 三维零件：`stage.js` 有材质 `mat`、灯、烟火粒子 `Puffs`、飘旗 `cloth3d`、倒影 `mirror`、球员 `player`（`look` 0–9 是十种虚构长相，同场不要重复；`shoot` 投篮、`cheer` 庆祝、`place` 放动作）；`stage-arena.js` 是整座球馆；`stage-world.js` 有天空 `sky`、海面 `sea`、桁架、吊车、军舰、仓库、无人机、火箭。
+- 三维零件：`stage.js` 有材质 `mat`、灯、烟火粒子 `Puffs`、飘旗 `cloth3d`、倒影 `mirror`；`stage-player.js` 是球员 `player`（`look` 0–9 是十种虚构长相，同场不要重复；`shoot` 投篮、`cheer` 庆祝、`place` 放动作）；`stage-arena.js` 是整座球馆；`stage-world.js` 有天空 `sky`、海面 `sea`、桁架、吊车、军舰、仓库、无人机、火箭。
 - 二维零件（`fx.js`）：地图上的战机、炸弹、飘旗、篮球。
 - 动作 `fx`：`do` 名字，`on` 念到哪个词触发，`plus` 加减秒，`sound` 音效（boom jet rumble thunder stamp swish crowd horn tick），`times`＋`every` 连响，`shake` 震屏。画面里用 `since('名字', i)` 取已过几秒。
 - 比赛数据：`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=编号`，有名单、伤停、每次出手坐标（篮筐在 25,0，单位英尺）和逐分走势。
@@ -39,6 +39,7 @@ for v in am_michael am_fenrir am_puck; do curl -fL -o voice-model/$v.bin $B/voic
 ## 画面标准（用户定的）
 
 - 要真实、好看、细节多，但别做过头：干净的动画质感，不堆毛孔、胡茬、夸张肌肉。
+- 人物用 `stage-player.js` 里干净圆润的动画小人，用户看过说「这样的小人就够了，物极必反」：别再往写实改，也别再加细节。
 - 同场的人长相、发型、体格要不同；手要真的托住球，胳膊不能拧。
 - 标题和字幕不挡主体；画面上不放日期、来源、「AI」字样。
 

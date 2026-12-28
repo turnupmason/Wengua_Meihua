@@ -1,5 +1,5 @@
 // 球馆：单位米，篮筐中心在 (0, 3.05, 0)，底线在 z=-1.6，往 +z 是中场。ESPN 的出手坐标用 spot() 换过来。
-import { THREE, W, H, gl, rnd, clamp, lerp, ease, tex, mat, plain, light, board, mesh, box, tube, many, envFrom, mirror, flare, player, NOISE } from './stage.js'
+import { THREE, W, H, gl, rnd, clamp, lerp, ease, tex, mat, plain, light, board, mesh, box, tube, many, envFrom, mirror, flare, NOISE } from './stage.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
 const FT = .3048, BASE = -1.6, LEN = 28.65, WID = 15.24
