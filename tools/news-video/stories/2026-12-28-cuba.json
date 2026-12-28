@@ -1,9 +1,14 @@
 {
- "approved": "用户 2026-12-28 看过成片：这两个视频可以了",
  "date": "2026-12-28",
  "sources": {
-    "nbc": { "name": "NBC News", "url": "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709" },
-    "ajnew": { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba" },
+  "nbc": {
+   "name": "NBC News",
+   "url": "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709"
+  },
+  "ajnew": {
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba"
+  },
   "npr": {
    "name": "NPR",
    "url": "https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike"
@@ -35,6 +40,14 @@
   "reuters": {
    "name": "Reuters",
    "url": "https://www.usnews.com/news/world/articles/2026-12-28/trump-says-us-military-launched-precision-strike-against-cuba"
+  },
+  "un": {
+   "name": "Reuters",
+   "url": "https://www.yahoo.com/news/us/articles/cuba-calls-emergency-meeting-un-165323732.html"
+  },
+  "abcus": {
+   "name": "ABC News",
+   "url": "https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514"
   }
  },
  "scenes": [
@@ -45,11 +58,17 @@
     "CUBA"
    ],
    "from": {
-    "at": [-30, 25],
+    "at": [
+     -30,
+     25
+    ],
     "zoom": 430
    },
    "to": {
-    "at": [-79.5, 22],
+    "at": [
+     -79.5,
+     22
+    ],
     "zoom": 3000
    },
    "highlight": [
@@ -63,15 +82,14 @@
       "cnbc",
       "reuters"
      ]
-    },
-    {
-     "text": "Here is what we know.",
-     "src": []
     }
    ],
    "night": true,
    "raid": {
-    "target": [-82.36, 23.14],
+    "target": [
+     -82.36,
+     23.14
+    ],
     "jets": 0
    },
    "fx": [
@@ -89,13 +107,48 @@
    ]
   },
   {
+   "kind": "rift",
+   "shot": "years",
+   "dim": 0.1,
+   "say": [
+    {
+     "text": "It's the most direct U.S. attack there since the Bay of Pigs, in 1961.",
+     "read": "It's the most direct U.S. attack there since the Bay of Pigs, in nineteen sixty-one.",
+     "src": [
+      "nbc",
+      "ajnew"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "back",
+     "on": "direct",
+     "sound": "pop",
+     "times": 14,
+     "every": 0.11,
+     "vol": 0.4
+    },
+    {
+     "do": "pigs",
+     "on": "Bay",
+     "sound": "stamp",
+     "shake": 9,
+     "slow": 7
+    }
+   ]
+  },
+  {
    "kind": "map",
    "title": [
     "F-35s OVER",
     "HAVANA"
    ],
    "to": {
-    "at": [-82.1, 23.75],
+    "at": [
+     -82.1,
+     23.75
+    ],
     "zoom": 15500
    },
    "highlight": [
@@ -104,12 +157,18 @@
    "pins": [
     {
      "name": "HAVANA",
-     "at": [-82.36, 23.14],
+     "at": [
+      -82.36,
+      23.14
+     ],
      "hit": true
     },
     {
      "name": "KEY WEST",
-     "at": [-81.78, 24.56]
+     "at": [
+      -81.78,
+      24.56
+     ]
     }
    ],
    "distance": true,
@@ -130,7 +189,10 @@
     }
    ],
    "raid": {
-    "target": [-82.36, 23.14],
+    "target": [
+     -82.36,
+     23.14
+    ],
     "jets": 4
    },
    "fx": [
@@ -202,6 +264,11 @@
      "every": 0.21,
      "vol": 0.42
     }
+   ],
+   "cuts": [
+    {
+     "on": "bombs"
+    }
    ]
   },
   {
@@ -231,12 +298,24 @@
      "plus": -0.2
     },
     {
+     "do": "word",
+     "on": "completely"
+    },
+    {
      "do": "stat",
      "on": "one",
      "plus": -0.1,
      "sound": "stamp",
      "shake": 10,
      "slow": 8
+    }
+   ],
+   "cuts": [
+    {
+     "on": "quote"
+    },
+    {
+     "on": "stat"
     }
    ]
   },
@@ -247,7 +326,10 @@
     "REACTS"
    ],
    "to": {
-    "at": [100, 34],
+    "at": [
+     100,
+     34
+    ],
     "zoom": 760
    },
    "beats": [
@@ -255,42 +337,60 @@
      "word": "China",
      "id": "156",
      "flag": "cn",
-     "at": [104, 34],
+     "at": [
+      104,
+      34
+     ],
      "stance": "CONDEMNS"
     },
     {
      "word": "Russia",
      "id": "643",
      "flag": "ru",
-     "at": [80, 52],
+     "at": [
+      80,
+      52
+     ],
      "stance": "CONDEMNS"
     },
     {
      "word": "France",
      "id": "250",
      "flag": "fr",
-     "at": [3, 45],
+     "at": [
+      3,
+      45
+     ],
      "stance": "CONDEMNS"
     },
     {
      "word": "Mexico",
      "id": "484",
      "flag": "mx",
-     "at": [-100, 25],
+     "at": [
+      -100,
+      25
+     ],
      "stance": "CONDEMNS"
     },
     {
      "word": "Colombia",
      "id": "170",
      "flag": "co",
-     "at": [-73, 6],
+     "at": [
+      -73,
+      6
+     ],
      "stance": "BACKS IT"
     },
     {
      "word": "Germany",
      "id": "276",
      "flag": "de",
-     "at": [10, 48],
+     "at": [
+      10,
+      48
+     ],
      "stance": "WANTS EVIDENCE"
     }
    ],
@@ -309,7 +409,7 @@
      ]
     },
     {
-     "text": "Germany says it has not yet seen enough evidence to justify it under international law.",
+     "text": "Germany says it hasn't seen enough evidence.",
      "src": [
       "aj"
      ]
@@ -367,6 +467,60 @@
    ]
   },
   {
+   "kind": "rift",
+   "shot": "split",
+   "dim": 0.1,
+   "cuts": [
+    {
+     "on": "un",
+     "shot": "council"
+    },
+    {
+     "on": "seat",
+     "shot": "seat"
+    }
+   ],
+   "say": [
+    {
+     "text": "Now Cuba has cut diplomatic ties with Washington.",
+     "src": [
+      "nbc",
+      "ajnew",
+      "abcus"
+     ]
+    },
+    {
+     "text": "And it wants an emergency session at the United Nations.",
+     "src": [
+      "ajnew",
+      "un"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "split",
+     "on": "cut",
+     "sound": "boom",
+     "vol": 0.8,
+     "shake": 14,
+     "slow": 5
+    },
+    {
+     "do": "un",
+     "on": "And",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "seat",
+     "on": "United",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
    "kind": "gauge",
    "title": [
     "WHAT",
@@ -377,25 +531,26 @@
    "sides": [
     {
      "flag": "us",
-     "text": "Phase 1. “There could be more”"
+     "text": "Trump: this is “Phase 1”"
     },
     {
      "flag": "cu",
-     "text": "Cuts ties. Ready to respond"
+     "text": "Cuba: forces ready to respond"
     }
    ],
    "say": [
     {
-     "text": "So what happens next?",
-     "src": []
-    },
-    {
-     "text": "Cuba has cut diplomatic ties with Washington. Trump calls this Phase One, and says there could be more strikes.",
-     "src": ["nbc", "ajnew"]
+     "text": "Trump calls this Phase One, and says there could be more.",
+     "src": [
+      "nbc"
+     ]
     },
     {
      "text": "Cuba says its forces are ready to respond, but it wants to avoid an escalation.",
-     "src": ["nbc", "ajnew"]
+     "src": [
+      "nbc",
+      "ajnew"
+     ]
     }
    ],
    "fx": [
@@ -406,9 +561,33 @@
      "sound": "rumble"
     },
     {
+     "do": "tight",
+     "on": "could",
+     "plus": -0.15,
+     "sound": "stamp"
+    },
+    {
+     "do": "other",
+     "on": "Cuba",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
      "do": "down",
-     "on": "wants",
-     "plus": -0.1
+     "on": "but",
+     "plus": 0
+    }
+   ],
+   "alarm": [
+    "“THERE COULD",
+    "BE MORE”"
+   ],
+   "cuts": [
+    {
+     "on": "tight"
+    },
+    {
+     "on": "other"
     }
    ]
   }

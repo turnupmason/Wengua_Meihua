@@ -29,7 +29,6 @@ test('镜头太少或画面停太久的不让出，用户通过的除外', () =>
   assert.deepEqual(thin(story, timing), [])
   assert.match(thin({ scenes: [scene] }, timing).join(), /只有 4 个镜头/)
   assert.match(thin(story, { ...timing, outro: 12 }).join(), /6.0 秒起画面 6.0 秒没有变化/)
-  assert.deepEqual(thin({ approved: '用户通过', scenes: [scene] }, timing), [])
 })
 
 test('读得懂两种订阅格式，并把两家同报的排前', () => {

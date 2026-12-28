@@ -69,19 +69,19 @@ const SETS = {
   },
   // 讲台、话筒、飘扬的国旗，引语逐词打出来
   podium(s, local, t, i) {
-    stage(s, { local }, t); { const q = g.createLinearGradient(0, 560, 0, 1400); q.addColorStop(0, 'rgba(4,10,24,0)'); q.addColorStop(.3, 'rgba(4,10,24,.62)'); q.addColorStop(.75, 'rgba(4,10,24,.62)'); q.addColorStop(1, 'rgba(4,10,24,0)'); if (since('quote', i) > 0) { g.globalAlpha = ease(since('quote', i) / .5); g.fillStyle = q; g.fillRect(0, 560, W, 840); g.globalAlpha = 1 } }
+    const st = since('stat', i); stage(s, { local, shot: st > 0 ? 'flag' : since('quote', i) > -.05 ? 'mics' : '' }, t); if (st > 0) { scaled(W / 2, 1200, pop(st / .3), () => strip(s.stat, W / 2, 1230, 130, RED, '#fff')); return } { const q = g.createLinearGradient(0, 560, 0, 1400); q.addColorStop(0, 'rgba(4,10,24,0)'); q.addColorStop(.3, 'rgba(4,10,24,.62)'); q.addColorStop(.75, 'rgba(4,10,24,.62)'); q.addColorStop(1, 'rgba(4,10,24,0)'); if (since('quote', i) > 0) { g.globalAlpha = ease(since('quote', i) / .5); g.fillStyle = q; g.fillRect(0, 560, W, 840); g.globalAlpha = 1 } }
     const words = `“${s.quote}”`.split(' '), n = Math.floor(clamp((since('quote', i) + .1) / 2.4) * words.length + .001)
-    const all = wrap(words.join(' '), 104, 930, 'Anton'); let used = 0
-    all.forEach((l, r) => { const ws = l.split(' '), show = ws.slice(0, Math.max(0, n - used)).join(' '); used += ws.length; g.font = '104px Anton'; const w = g.measureText(l).width; if (show) text(show, (W - w) / 2, 850 + r * 124, 104, { align: 'left', max: 960 }) })
-    if (since('stat', i) > 0) scaled(W / 2, 1290, pop(since('stat', i) / .3), () => strip(s.stat, W / 2, 1310, 80, RED, '#fff'))
+    const all = wrap(words.join(' '), 124, 930, 'Anton'); let used = 0
+    all.forEach((l, r) => { const ws = l.split(' '), show = ws.slice(0, Math.max(0, n - used)).join(' '); used += ws.length; g.font = '124px Anton'; const w = g.measureText(l).width; if (show) text(show, (W - w) / 2, 520 + r * 150, 124, { align: 'left', max: 960 }) })
   },
   // 紧张程度仪表：指针随台词摆动
   gauge(s, local, t, i) {
     const up = since('up', i), down = since('down', i)
     let v = .3 * ease(local / .8); if (up > 0) v = lerp(v, .83, pop(up / .7)); if (down > 0) v = lerp(v, .55, ease(down / 1)); v += Math.sin(t * 21) * .006 + (up > 0 && down < 0 ? Math.sin(t * 43) * .014 : 0)
-    stage(s, { v, side: down > 0 ? 1 : up > 0 ? 0 : -1 }, t); title(s.title, local, 325)
+    const other = since('other', i), tight = since('tight', i) > 0 && other < 0, side = other > 0 ? 1 : up > 0 ? 0 : -1; stage(s, { v, side, tight: tight ? since('tight', i) : 0 }, t)
+    if (tight) { s.alarm.forEach((l, n) => scaled(W / 2, 330 + n * 150, pop((since('tight', i) - n * .15) / .3), () => text(l, W / 2, 380 + n * 170, 160))); return } title(s.title, local, 325)
     text(s.low, 172, 1186, 46, { color: INK, shadow: false }); text(s.high, 908, 1186, 50)
-    if (up > 0 || down > 0) { const f = down > 0 ? s.sides[1] : s.sides[0], a = down > 0 ? down : up; at(0, (1 - pop(a / .3)) * 60, 0, 1, () => { wrap(f.text, 62, 610, 'Anton').forEach((l, n) => text(l, 400, 650 + n * 74, 62, { align: 'left', max: 640 })) }) }
+    if (side >= 0) { const f = s.sides[side], a = side ? other : up; at(0, (1 - pop(a / .3)) * 60, 0, 1, () => { wrap(f.text, 62, 610, 'Anton').forEach((l, n) => text(l, 400, 650 + n * 74, 62, { align: 'left', max: 640 })) }) }
   },
   // 更衣室：三维木格里的一排排球衣，伤的盖章后掉下去
   roster(s, local, t, i) {
@@ -98,9 +98,9 @@ const SETS = {
   },
   // 首发亮相、让分
   lineup(s, local, t, i) {
-    const odds = since('odds', i); stage(s, { local, back: odds + .5 }, t)
+    const odds = since('odds', i); const close = since('close', i); stage(s, { local, back: odds + .5, close }, t)
     const q = g.createLinearGradient(0, 0, 0, 640); q.addColorStop(0, 'rgba(3,8,18,.8)'); q.addColorStop(1, 'rgba(3,8,18,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 760)
-    title(s.title, local); if (odds > 0) scaled(W / 2, 650, pop(odds / .3), () => strip(s.odds, W / 2, 680, 92, '#ce0e2d', '#fff'))
+    if (close > 0) { scaled(W / 2, 400, pop(close / .3), () => strip(s.odds, W / 2, 440, 130, '#ce0e2d', '#fff')); return } title(s.title, local); if (odds > 0) scaled(W / 2, 650, pop(odds / .3), () => strip(s.odds, W / 2, 680, 92, '#ce0e2d', '#fff'))
   },
   // 比分走势：球拖着线跑，零线以上归客队，以下归主队
   margin(s, local, t, i) {
@@ -110,7 +110,7 @@ const SETS = {
     text(s.teams[0], sx + 20, Y(12) + 70, 60, { align: 'left', color: '#4fb4f2' }); text(s.teams[1], sx + 20, Y(-12) - 24, 60, { align: 'left', color: '#ff5a6e' }); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 3; g.setLineDash([12, 10]); g.beginPath(); g.moveTo(sx, mid); g.lineTo(sx + w, mid); g.stroke(); g.setLineDash([])
     let last = [0, 0, 0]; const pts = [[sx, mid]]; for (const p of s.flow) { if (p[0] > now) break; const x = sx + (p[0] - t0) / (t1 - t0) * w * .93; pts.push([x, Y(last[1] - last[2])], [x, Y(p[1] - p[2])]); last = p } const tip = [sx + (now - t0) / (t1 - t0) * w * .93, Y(last[1] - last[2])]; pts.push(tip)
     for (const [ww, col] of [[26, 'rgba(255,197,61,.2)'], [10, AMBER]]) { g.lineWidth = ww; g.strokeStyle = col; g.lineJoin = g.lineCap = 'round'; g.beginPath(); pts.forEach(p => g.lineTo(...p)); g.stroke() }
-    ball(tip[0], tip[1] - 6, 44, now / 40); text(`${last[1]} – ${last[2]}`, W / 2, 1330, 110)
+    ball(tip[0], tip[1] - 6, 44, now / 40); text(`${last[1]} – ${last[2]}`, 990, 640, 84, { align: 'right' })
     const pk = since('peak', i); if (pk > 0) { for (const o of [0, .4]) { const r = (pk + o) % .8 / .8; g.beginPath(); g.arc(...tip, 50 + r * 120, 0, 7); g.strokeStyle = `rgba(255,90,110,${1 - r})`; g.lineWidth = 8; g.stroke() } scaled(tip[0] - 230, tip[1] - 90, pop(pk / .3), () => strip(s.callout, tip[0] - 230, tip[1] - 80, 70, '#ce0e2d', '#fff')) }
   },
   // 得分潮：上方记分牌一球一跳
@@ -128,7 +128,7 @@ const SETS = {
   },
   // 终场：三维球馆的吊顶大屏，彩带和字
   buzzer(s, local, t, i) {
-    stage(s, { local, on: since('score', i), team: s.teams }, t)
-    const tag = since('tag', i); if (tag > 0) s.tag.forEach((l, n) => { const k = pop((tag - n * .18) / .3); if (k > 0) scaled(W / 2, 1120 + n * 150, k, () => n ? strip(l, W / 2, 1255, 118, AMBER, INK) : text(l, W / 2, 1110, 150)) })
+    const tag = since('tag', i); stage(s, { local, on: since('score', i), team: s.teams, big: since('big', i), tag }, t)
+    if (tag > 0) s.tag.forEach((l, n) => { const k = pop((tag - n * .18) / .3); if (k > 0) scaled(W / 2, 330 + n * 150, k, () => n ? strip(l, W / 2, 500, 140, AMBER, INK) : text(l, W / 2, 330, 170)) })
   },
 }

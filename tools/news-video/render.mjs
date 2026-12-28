@@ -31,6 +31,7 @@ const server = createServer(async (req, res) => {
 }).listen(0, '127.0.0.1')
 await once(server, 'listening')
 
+const BLANK = 26000 // 一帧小于这么多字节就是黑屏；正常最暗的画面也有它两倍以上
 const { chromium } = createRequire(import.meta.url)('playwright')
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 const open = async () => {
@@ -51,7 +52,12 @@ if (stills) {
   const done = once(ff, 'close')
   for (let f = redo * FPS; f < frames; f += pages.length) {
     const batch = await Promise.all(pages.map((p, k) => f + k < frames ? p.evaluate(t => shot(t), (f + k) / FPS) : null))
-    for (const b of batch) if (b && !ff.stdin.write(Buffer.from(b, 'base64'))) await once(ff.stdin, 'drain')
+    for (const b of batch) {
+      if (!b) continue
+      const jpg = Buffer.from(b, 'base64')
+      if (jpg.length < BLANK) { ff.kill(); throw new Error(`第 ${(f / FPS).toFixed(1)} 秒画面是空的，多半是内存不够、画图进程被杀，别同时跑别的重活，重出`) }
+      if (!ff.stdin.write(jpg)) await once(ff.stdin, 'drain')
+    }
   }
   ff.stdin.end()
   if ((await done)[0]) process.exitCode = 1; else { renameSync(fresh, video); console.log(`出片：${video}`) }
