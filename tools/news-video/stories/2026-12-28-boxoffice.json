@@ -1,26 +1,614 @@
 {
- "date": "2026-12-28", "cut": "swipe", "voice": "am_puck", "speed": 1.08, "music": { "root": 55, "bpm": 122, "beat": true },
+ "date": "2026-12-28",
+ "cut": "swipe",
+ "voice": "am_puck",
+ "speed": 1.08,
+ "music": {
+  "root": 55,
+  "bpm": 122,
+  "beat": true
+ },
  "sources": {
-  "dl": { "name": "Deadline", "url": "https://deadline.com/2026/12/box-office-christmas-doomsday-jumanji-werwulf-1237258800/" },
-  "dg": { "name": "Deadline (global)", "url": "https://deadline.com/2026/12/box-office-global-doomsday-dune-3-jumanji-1237259034/" },
-  "va": { "name": "Variety", "url": "https://variety.com/2026/film/box-office/christmas-box-office-avengers-doomsday-dominates-jumanji-3-starts-strong-1236984730/" },
-  "nu": { "name": "The Numbers", "url": "https://www.the-numbers.com/news/262010830-Weekend-projections-Avengers-Doomsday-adds-118-million-Jumanji-Open-World-opens-to-56-million" },
-  "sd": { "name": "Screen Daily", "url": "https://www.screendaily.com/news/avengers-doomsday-hits-1-5bn-worldwide-on-second-weekend-jumanji-open-world-debuts-on-114m/5223681.article" }
+  "dl": {
+   "name": "Deadline",
+   "url": "https://deadline.com/2026/12/box-office-christmas-doomsday-jumanji-werwulf-1237258800/"
+  },
+  "dg": {
+   "name": "Deadline (global)",
+   "url": "https://deadline.com/2026/12/box-office-global-doomsday-dune-3-jumanji-1237259034/"
+  },
+  "va": {
+   "name": "Variety",
+   "url": "https://variety.com/2026/film/box-office/christmas-box-office-avengers-doomsday-dominates-jumanji-3-starts-strong-1236984730/"
+  },
+  "nu": {
+   "name": "The Numbers",
+   "url": "https://www.the-numbers.com/news/262010830-Weekend-projections-Avengers-Doomsday-adds-118-million-Jumanji-Open-World-opens-to-56-million"
+  },
+  "sd": {
+   "name": "Screen Daily",
+   "url": "https://www.screendaily.com/news/avengers-doomsday-hits-1-5bn-worldwide-on-second-weekend-jumanji-open-world-debuts-on-114m/5223681.article"
+  }
  },
  "scenes": [
-  { "kind": "cinema", "shot": "front", "lines": ["CHRISTMAS WEEKEND", "$273 MILLION", "BIGGEST SINCE 2015"], "dim": 0.35, "title": ["HOLLYWOOD'S", "HUGE CHRISTMAS"],
-   "say": [ { "text": "Movie theaters just had their biggest Christmas weekend since twenty fifteen.", "src": ["dl"] }, { "text": "An estimated two hundred seventy-three million dollars in ticket sales.", "src": ["dl"] } ],
-   "fx": [ { "do": "in", "plus": 0.1, "sound": "win", "vol": 0.6 } ] },
-  { "kind": "cinema", "shot": "popcorn", "cups": [ { "name": "DOOMSDAY", "value": 118, "on": "a" }, { "name": "JUMANJI", "value": 56, "on": "b" }, { "name": "DUNE 3", "value": 40, "on": "c" } ], "dim": 0.4, "title": ["THE WEEKEND'S", "TOP THREE"],
-   "say": [ { "text": "Avengers: Doomsday stayed at number one, with one hundred eighteen million.", "src": ["dl", "va", "nu"] }, { "text": "The new Jumanji opened with fifty-six million.", "src": ["dl", "va", "nu"] }, { "text": "And Dune: Part Three took about forty.", "src": ["dl"] } ],
-   "fx": [ { "do": "a", "on": "Doomsday", "sound": "stamp" }, { "do": "b", "on": "Jumanji", "sound": "stamp" }, { "do": "c", "on": "Dune", "sound": "stamp" } ] },
-  { "kind": "cinema", "shot": "screen", "show": "drop", "dim": 0.4, "title": ["DOOMSDAY", "DROPPED HARD"], "titleOff": "world",
-   "say": [ { "text": "Here's the strange part. Doomsday fell sixty-eight percent from its opening weekend.", "src": ["dl", "va"] }, { "text": "And it has still made about one and a half billion dollars worldwide, in under two weeks.", "src": ["sd", "dg"] } ],
-   "fx": [ { "do": "open", "on": "strange", "sound": "stamp" }, { "do": "fall", "on": "fell", "sound": "swish" }, { "do": "world", "on": "one", "plus": -0.1, "sound": "boom", "shake": 10 } ] },
-  { "kind": "cinema", "shot": "screen", "show": "years", "dim": 0.4, "title": ["THE RECORD", "STILL STANDS"],
-   "say": [ { "text": "The all-time Christmas weekend record is still twenty fifteen: almost two hundred ninety-seven million, the year The Force Awakens came out.", "src": ["dl"] } ],
-   "fx": [ { "do": "then", "on": "twenty", "sound": "stamp" }, { "do": "now", "on": "year", "sound": "stamp" } ] },
-  { "kind": "cinema", "shot": "front", "lines": ["WHO SAID", "MOVIES ARE DEAD?", "NOW SHOWING"], "dim": 0.35,
-   "say": [ { "text": "Not bad, for a business people keep calling dead.", "src": [], "pause": 0.4 } ], "fx": [ { "do": "in", "plus": 0.1, "sound": "swish" } ] }
- ]
+  {
+   "kind": "cinema",
+   "shot": "front",
+   "lines": [
+    "CHRISTMAS WEEKEND",
+    "BIGGEST",
+    "SINCE 2015"
+   ],
+   "dim": 0.35,
+   "title": [
+    "HOLLYWOOD'S",
+    "HUGE CHRISTMAS"
+   ],
+   "titleOff": "sign",
+   "cuts": [
+    {
+     "on": "sign",
+     "shot": "front",
+     "eye": [
+      [
+       3.4,
+       5.4,
+       18
+      ],
+      [
+       1.0,
+       6.2,
+       19
+      ]
+     ],
+     "aim": [
+      [
+       0.1,
+       7.2,
+       1
+      ],
+      [
+       0,
+       7.2,
+       1
+      ]
+     ],
+     "fov": 48
+    }
+   ],
+   "say": [
+    {
+     "text": "Movie theaters just had their biggest Christmas weekend since twenty fifteen.",
+     "src": [
+      "dl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "sound": "win"
+    },
+    {
+     "do": "sign",
+     "on": "Christmas",
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "cinema",
+   "shot": "ticket",
+   "dim": 0.4,
+   "cuts": [
+    {
+     "on": "close",
+     "shot": "ticket",
+     "eye": [
+      [
+       2.4,
+       -0.9,
+       16.5
+      ],
+      [
+       1.0,
+       0.3,
+       15.5
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0.3,
+       2
+      ],
+      [
+       0,
+       0.3,
+       2
+      ]
+     ],
+     "fov": 46
+    }
+   ],
+   "say": [
+    {
+     "text": "An estimated two hundred seventy-three million dollars in ticket sales.",
+     "src": [
+      "dl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "money",
+     "on": "two",
+     "plus": -0.3,
+     "sound": "swish"
+    },
+    {
+     "do": "close",
+     "on": "dollars",
+     "plus": -0.2,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "cinema",
+   "shot": "popcorn",
+   "cups": [
+    {
+     "name": "DOOMSDAY",
+     "value": 118,
+     "on": "a"
+    },
+    {
+     "name": "JUMANJI",
+     "value": 56,
+     "on": "b"
+    },
+    {
+     "name": "DUNE 3",
+     "value": 40,
+     "on": "c"
+    }
+   ],
+   "dim": 0.4,
+   "title": [
+    "THE WEEKEND'S",
+    "TOP THREE"
+   ],
+   "titleOff": "a",
+   "cuts": [
+    {
+     "on": "a",
+     "shot": "popcorn",
+     "eye": [
+      [
+       -5.4,
+       1.6,
+       10
+      ],
+      [
+       -4.4,
+       4.6,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       -2.4,
+       2.6,
+       0
+      ],
+      [
+       -2.4,
+       4.6,
+       0
+      ]
+     ],
+     "fov": 44,
+     "secs": 2.4
+    },
+    {
+     "on": "tag",
+     "shot": "popcorn",
+     "eye": [
+      [
+       -4.2,
+       2.2,
+       9
+      ],
+      [
+       -2.9,
+       1.9,
+       8
+      ]
+     ],
+     "aim": [
+      [
+       -2.4,
+       0.4,
+       0
+      ],
+      [
+       -2.45,
+       0.3,
+       0
+      ]
+     ],
+     "fov": 42,
+     "secs": 2
+    },
+    {
+     "on": "b",
+     "shot": "popcorn",
+     "eye": [
+      [
+       2.6,
+       5.0,
+       10.5
+      ],
+      [
+       1.0,
+       4.2,
+       10
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       1.0,
+       0
+      ],
+      [
+       0,
+       0.9,
+       0
+      ]
+     ],
+     "fov": 44,
+     "secs": 2.4
+    },
+    {
+     "on": "c",
+     "shot": "popcorn",
+     "eye": [
+      [
+       5.8,
+       3.4,
+       8
+      ],
+      [
+       4.6,
+       3.0,
+       8.6
+      ]
+     ],
+     "aim": [
+      [
+       2.5,
+       1.0,
+       0
+      ],
+      [
+       2.4,
+       1.0,
+       0
+      ]
+     ],
+     "fov": 44,
+     "secs": 2
+    },
+    {
+     "on": "all",
+     "shot": "popcorn"
+    }
+   ],
+   "say": [
+    {
+     "text": "Avengers: Doomsday stayed at number one, with one hundred eighteen million.",
+     "src": [
+      "dl",
+      "va",
+      "nu"
+     ]
+    },
+    {
+     "text": "The new Jumanji opened with fifty-six million.",
+     "src": [
+      "dl",
+      "va",
+      "nu"
+     ]
+    },
+    {
+     "text": "And Dune: Part Three took about forty.",
+     "src": [
+      "dl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "a",
+     "on": "Doomsday",
+     "sound": "stamp"
+    },
+    {
+     "do": "tag",
+     "on": "with",
+     "plus": -0.05,
+     "sound": "pop"
+    },
+    {
+     "do": "b",
+     "on": "Jumanji",
+     "plus": -0.2,
+     "sound": "stamp"
+    },
+    {
+     "do": "c",
+     "on": "Dune",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "all",
+     "on": "about",
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "cinema",
+   "shot": "cans",
+   "dim": 0.4,
+   "cards": [
+    {
+     "on": "down",
+     "big": "−68%",
+     "y": 390,
+     "size": 270,
+     "fg": "#ff5a4a"
+    }
+   ],
+   "say": [
+    {
+     "text": "Here's the strange part. Doomsday fell sixty-eight percent from its opening weekend.",
+     "src": [
+      "dl",
+      "va"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "open",
+     "sound": "tick",
+     "times": 12,
+     "every": 0.08,
+     "vol": 0.5
+    },
+    {
+     "do": "fall",
+     "on": "fell",
+     "plus": -0.05,
+     "sound": "boom",
+     "shake": 16,
+     "slow": 4
+    },
+    {
+     "do": "down",
+     "on": "percent",
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "cinema",
+   "shot": "screen",
+   "show": "drop",
+   "dim": 0.3,
+   "cuts": [
+    {
+     "on": "seats",
+     "shot": "screen",
+     "eye": [
+      [
+       -6,
+       7.6,
+       13
+      ],
+      [
+       -3,
+       8.0,
+       10
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8.7,
+       -14
+      ],
+      [
+       0,
+       8.9,
+       -14
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "And it has still made about one and a half billion dollars worldwide, in under two weeks.",
+     "src": [
+      "sd",
+      "dg"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "world",
+     "plus": 0.1,
+     "sound": "boom"
+    },
+    {
+     "do": "seats",
+     "on": "worldwide",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "cinema",
+   "shot": "projector",
+   "dim": 0.35,
+   "cuts": [
+    {
+     "on": "then",
+     "shot": "screen"
+    },
+    {
+     "on": "force",
+     "shot": "screen",
+     "eye": [
+      [
+       4.6,
+       9.0,
+       9
+      ],
+      [
+       2.2,
+       9.2,
+       10
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       9.0,
+       -14
+      ],
+      [
+       0,
+       9.0,
+       -14
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "show": "years",
+   "title": [
+    "THE RECORD",
+    "STILL STANDS"
+   ],
+   "titleOff": "then",
+   "say": [
+    {
+     "text": "But the all-time Christmas record is still twenty fifteen: almost two hundred ninety-seven million, the year The Force Awakens came out.",
+     "src": [
+      "dl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "reel",
+     "sound": "tick",
+     "times": 10,
+     "every": 0.12,
+     "vol": 0.35
+    },
+    {
+     "do": "then",
+     "on": "twenty",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "now",
+     "on": "almost",
+     "plus": 0.5,
+     "sound": "stamp"
+    },
+    {
+     "do": "force",
+     "on": "year",
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "cinema",
+   "shot": "front",
+   "lines": [
+    "WHO SAID",
+    "MOVIES ARE DEAD?",
+    "NOW SHOWING"
+   ],
+   "dim": 0.35,
+   "cuts": [
+    {
+     "on": "tower",
+     "shot": "front",
+     "eye": [
+      [
+       -6.5,
+       2.6,
+       15
+      ],
+      [
+       -4.5,
+       3.8,
+       16
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       10.5,
+       -1
+      ],
+      [
+       0,
+       10.2,
+       -1
+      ]
+     ],
+     "fov": 60
+    }
+   ],
+   "say": [
+    {
+     "text": "Not bad, for a business people keep calling dead.",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "sound": "swish"
+    },
+    {
+     "do": "tower",
+     "on": "people",
+     "sound": "pop"
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "at": 8.3,
+  "title": [
+   "MOVIES",
+   "ARE BACK"
+  ]
+ }
 }

@@ -11,6 +11,18 @@ export function stale(story, earlier) {
   })
 }
 
+// 用户原话：「要保证每个视频具有独特性」。最近十条用过的布景、运镜、配乐都不许再用；地图是新闻必需，除外
+const MAPS = ['title', 'map', 'react']
+const looks = story => story.scenes.filter(s => !MAPS.includes(s.kind)).flatMap(s => [s.shot, ...(s.cuts ?? []).map(c => c.shot)].filter((x, n) => x || !n).map(x => x ? `${s.kind}/${x}` : s.kind))
+const moves = story => story.scenes.flatMap(s => [s, ...(s.cuts ?? [])]).filter(c => c.eye).map(c => JSON.stringify([c.eye, c.aim]))
+export function twin(story, earlier) {
+  const mine = new Set(looks(story)), path = new Set(moves(story))
+  return earlier.filter(o => o !== story).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10).flatMap(old => {
+    const same = [...new Set(looks(old))].filter(x => mine.has(x)), name = old.scenes[0].say?.[0]?.text ?? old.date
+    return [...(same.length ? [`布景 ${same.join('、')} 在「${name}」里用过，换一个`] : []), ...(moves(old).some(x => path.has(x)) ? [`运镜和「${name}」一样`] : []), ...(JSON.stringify(old.music) === JSON.stringify(story.music) ? [`配乐和「${name}」一样`] : [])]
+  })
+}
+
 // 用户原话：「就两三个画面然后就是说话了」「一看就是 AI 生成的垃圾」。镜头太少、画面停太久都不许出片
 export const SHOTS = 12, HOLD = 3.2
 export function thin(story, timing) {
@@ -24,6 +36,7 @@ export function problems(story) {
   const out = []
   const used = new Set()
   if (!/^\d{4}-\d{2}-\d{2}$/.test(story.date ?? '')) out.push('缺日期')
+  if (!(story.cover?.at > 0 && story.cover.title?.length === 2)) out.push('缺封面：cover { at: 第几秒的画面, title: [上行, 下行] }')
   for (const [key, s] of Object.entries(story.sources ?? {})) {
     if (!s.name || !/^https:\/\//.test(s.url ?? '')) out.push(`来源 ${key} 缺名称或链接`)
   }

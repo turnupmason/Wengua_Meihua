@@ -1,24 +1,806 @@
 {
- "date": "2026-12-28", "cut": "flash", "voice": "am_michael", "speed": 1.1, "music": { "root": 47, "bpm": 100, "beat": true },
+ "date": "2026-12-28",
+ "cut": "flash",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "music": {
+  "root": 47,
+  "bpm": 112,
+  "beat": true
+ },
  "sources": {
-  "abc": { "name": "ABC News (Australia)", "url": "https://www.abc.net.au/news/2026-12-28/singapore-charges-megaspeed-cloud-firm-nvidia-chip-smuggling/107540558" },
-  "nbc": { "name": "NBC News", "url": "https://www.nbcnews.com/world/asia/singapore-formally-charges-megaspeed-conspiring-transfer-nvidia-chips-rcna616693" }
+  "abc": {
+   "name": "ABC News (Australia)",
+   "url": "https://www.abc.net.au/news/2026-12-28/singapore-charges-megaspeed-cloud-firm-nvidia-chip-smuggling/107540558"
+  },
+  "nbc": {
+   "name": "NBC News",
+   "url": "https://www.nbcnews.com/world/asia/singapore-formally-charges-megaspeed-conspiring-transfer-nvidia-chips-rcna616693"
+  }
  },
  "scenes": [
-  { "kind": "chips", "shot": "chip", "dim": 0.45, "title": ["THE $161 MILLION", "CHIP CASE"],
-   "say": [ { "text": "These A.I. chips are so powerful, the U.S. limits who can buy them.", "read": "These A I chips are so powerful, the U S limits who can buy them.", "src": ["abc", "nbc"] }, { "text": "Now a Singapore cloud company called Megaspeed is facing criminal charges over them.", "src": ["abc", "nbc"] } ],
-   "fx": [ { "do": "in", "plus": 0.1, "sound": "swish" }, { "do": "charge", "on": "criminal", "sound": "stamp" } ] },
-  { "kind": "chips", "shot": "hall", "dim": 0.5, "cards": [ { "on": "count", "big": "SERVERS", "count": [0, 576, 1.1], "post": " SERVERS", "y": 380, "size": 190 } ],
-   "say": [ { "text": "The case involves five hundred seventy-six servers with Nvidia chips inside, worth more than one hundred sixty-one million dollars.", "src": ["nbc", "abc"] } ],
-   "fx": [ { "do": "count", "on": "five", "plus": -0.1, "sound": "tick", "times": 14, "every": 0.08 } ] },
-  { "kind": "chips", "shot": "belt", "dim": 0.45, "title": ["WHAT PROSECUTORS", "ALLEGE"],
-   "say": [ { "text": "Prosecutors allege Megaspeed conspired with a firm called Aperia to pass those servers to a third company, in early twenty twenty-four.", "read": "Prosecutors allege Megaspeed conspired with a firm called Ah-peer-ia to pass those servers to a third company, in early twenty twenty-four.", "src": ["abc", "nbc"] }, { "text": "Five people and seven companies have been charged so far.", "src": ["abc", "nbc"] } ],
-   "fx": [ { "do": "go", "on": "pass", "sound": "swish" } ] },
-  { "kind": "map", "title": ["UNDER INVESTIGATION", "CHIPS TO CHINA?"], "from": { "at": [104, 6], "zoom": 5200 }, "to": { "at": [107, 11], "zoom": 1350 }, "highlight": ["156"], "pins": [ { "name": "SINGAPORE", "at": [103.82, 1.35], "hit": true } ],
-   "say": [ { "text": "The company is under investigation on suspicion of helping smuggle advanced chips into China.", "src": ["abc", "nbc"] } ],
-   "fx": [ { "do": "in", "on": "smuggle", "sound": "rumble", "vol": 0.8 } ] },
-  { "kind": "chips", "shot": "court", "flag": "sg", "dim": 0.5, "cards": [ { "on": "deny", "strip": "MEGASPEED DENIES WRONGDOING", "y": 330, "size": 76, "bg": "#0b1020", "off": "fine" }, { "on": "fine", "big": "MAX FINE: $770,000", "y": 370, "size": 142 } ],
-   "say": [ { "text": "Megaspeed has denied any wrongdoing. It's due back in court on February twenty-second.", "src": ["nbc", "abc"] }, { "text": "And if it loses? Local media say the top fine is about seven hundred seventy thousand dollars.", "src": ["nbc"] }, { "text": "That's less than half a percent of what those servers were worth.", "src": [] } ],
-   "fx": [ { "do": "deny", "on": "denied", "plus": -0.1, "sound": "stamp" }, { "do": "hit", "on": "February", "sound": "stamp", "shake": 8 }, { "do": "fine", "on": "top", "plus": -0.1 }, { "do": "hit2", "on": "seven", "sound": "boom", "shake": 12 } ] }
- ]
+  {
+   "kind": "chips",
+   "shot": "chip",
+   "dim": 0.45,
+   "title": [
+    "THE $161 MILLION",
+    "CHIP CASE"
+   ],
+   "titleOff": "limit",
+   "cuts": [
+    {
+     "on": "limit",
+     "shot": "chip",
+     "eye": [
+      [
+       6.4,
+       2.4,
+       7.4
+      ],
+      [
+       2.6,
+       3.4,
+       8.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0.5,
+       0
+      ],
+      [
+       0,
+       0.5,
+       0
+      ]
+     ],
+     "fov": 40
+    },
+    {
+     "on": "case",
+     "shot": "folder",
+     "eye": [
+      [
+       -3.4,
+       5.2,
+       3.2
+      ],
+      [
+       -1.6,
+       5.6,
+       2.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0.1,
+       -2.5
+      ],
+      [
+       0,
+       0.1,
+       -2.6
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "wide",
+     "shot": "folder"
+    }
+   ],
+   "say": [
+    {
+     "text": "These A.I. chips are so powerful, the U.S. limits who can buy them.",
+     "read": "These A I chips are so powerful, the U S limits who can buy them.",
+     "src": [
+      "abc",
+      "nbc"
+     ]
+    },
+    {
+     "text": "Now a Singapore cloud company called Megaspeed is facing criminal charges over them.",
+     "src": [
+      "abc",
+      "nbc"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "limit",
+     "on": "limits",
+     "plus": -0.2,
+     "sound": "pop"
+    },
+    {
+     "do": "case",
+     "on": "Singapore",
+     "plus": -0.35,
+     "sound": "swish"
+    },
+    {
+     "do": "wide",
+     "on": "facing",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "charge",
+     "on": "criminal",
+     "sound": "stamp",
+     "shake": 12
+    }
+   ]
+  },
+  {
+   "kind": "chips",
+   "shot": "hall",
+   "dim": 0.5,
+   "cards": [
+    {
+     "on": "count",
+     "big": "SERVERS",
+     "count": [
+      0,
+      576,
+      1.1
+     ],
+     "post": " SERVERS",
+     "y": 380,
+     "size": 190,
+     "off": "inside"
+    },
+    {
+     "on": "worth",
+     "big": "M",
+     "count": [
+      0,
+      161,
+      1.3
+     ],
+     "pre": "$",
+     "post": "M+",
+     "y": 380,
+     "size": 250,
+     "fg": "#9dffb8"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "inside",
+     "shot": "xray"
+    },
+    {
+     "on": "worth",
+     "shot": "cash",
+     "eye": [
+      [
+       -5,
+       3.2,
+       21
+      ],
+      [
+       2.4,
+       5.6,
+       20
+      ]
+     ],
+     "aim": [
+      [
+       -0.6,
+       3.9,
+       0
+      ],
+      [
+       -0.6,
+       3.9,
+       0
+      ]
+     ],
+     "fov": 46
+    }
+   ],
+   "say": [
+    {
+     "text": "The case involves five hundred seventy-six servers with Nvidia chips inside, worth more than one hundred sixty-one million dollars.",
+     "src": [
+      "nbc",
+      "abc"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "count",
+     "on": "five",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 14,
+     "every": 0.08
+    },
+    {
+     "do": "inside",
+     "on": "with",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "worth",
+     "on": "worth",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 16,
+     "every": 0.08
+    }
+   ]
+  },
+  {
+   "kind": "chips",
+   "shot": "belt",
+   "dim": 0.45,
+   "title": [
+    "WHAT PROSECUTORS",
+    "ALLEGE"
+   ],
+   "titleOff": "firm",
+   "cards": [
+    {
+     "on": "when",
+     "strip": "EARLY 2024",
+     "y": 350,
+     "size": 110,
+     "bg": "#0b1020",
+     "off": "five"
+    },
+    {
+     "on": "five",
+     "big": "5 PEOPLE",
+     "y": 360,
+     "size": 190,
+     "off": "seven"
+    },
+    {
+     "on": "seven",
+     "big": "7 COMPANIES",
+     "y": 360,
+     "size": 190
+    }
+   ],
+   "cuts": [
+    {
+     "on": "firm",
+     "shot": "belt",
+     "eye": [
+      [
+       -9.5,
+       4.4,
+       9.5
+      ],
+      [
+       -7.5,
+       4.8,
+       10.5
+      ]
+     ],
+     "aim": [
+      [
+       -3.2,
+       4.4,
+       0
+      ],
+      [
+       -3.0,
+       4.4,
+       0
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "pass",
+     "shot": "belt",
+     "eye": [
+      [
+       0.2,
+       3.5,
+       7
+      ],
+      [
+       0.8,
+       3.7,
+       6.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       2.7,
+       0
+      ],
+      [
+       0,
+       2.7,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "third",
+     "shot": "belt",
+     "eye": [
+      [
+       9.2,
+       4.6,
+       10
+      ],
+      [
+       7.6,
+       5.0,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       3.2,
+       4.4,
+       0
+      ],
+      [
+       3.0,
+       4.4,
+       0
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "five",
+     "shot": "suspects",
+     "eye": [
+      [
+       -2.4,
+       3.2,
+       17
+      ],
+      [
+       -0.8,
+       2.8,
+       17.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.6,
+       0
+      ],
+      [
+       0,
+       3.7,
+       0
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "seven",
+     "shot": "suspects",
+     "eye": [
+      [
+       2.4,
+       -3,
+       18
+      ],
+      [
+       1.0,
+       -2.6,
+       18.8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       -1.9,
+       0
+      ],
+      [
+       0,
+       -1.7,
+       0
+      ]
+     ],
+     "fov": 46
+    }
+   ],
+   "say": [
+    {
+     "text": "Prosecutors allege Megaspeed conspired with a firm called Aperia to pass those servers to a third company, in early twenty twenty-four.",
+     "read": "Prosecutors allege Megaspeed conspired with a firm called Ah-peer-ia to pass those servers to a third company, in early twenty twenty-four.",
+     "src": [
+      "abc",
+      "nbc"
+     ]
+    },
+    {
+     "text": "Five people and seven companies have been charged so far.",
+     "src": [
+      "abc",
+      "nbc"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "firm",
+     "on": "firm",
+     "sound": "swish"
+    },
+    {
+     "do": "pass",
+     "on": "pass",
+     "sound": "pop"
+    },
+    {
+     "do": "third",
+     "on": "third",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "when",
+     "on": "early",
+     "sound": "pop"
+    },
+    {
+     "do": "five",
+     "on": "Five",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 5,
+     "every": 0.11
+    },
+    {
+     "do": "seven",
+     "on": "seven",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 7,
+     "every": 0.1
+    }
+   ]
+  },
+  {
+   "kind": "map",
+   "title": [
+    "UNDER INVESTIGATION",
+    "CHIPS TO CHINA?"
+   ],
+   "from": {
+    "at": [
+     104,
+     6
+    ],
+    "zoom": 5200
+   },
+   "to": {
+    "at": [
+     107,
+     11
+    ],
+    "zoom": 1350
+   },
+   "highlight": [
+    "156"
+   ],
+   "pins": [
+    {
+     "name": "SINGAPORE",
+     "at": [
+      103.82,
+      1.35
+     ],
+     "hit": true
+    }
+   ],
+   "say": [
+    {
+     "text": "The company is under investigation on suspicion of helping smuggle advanced chips into China.",
+     "src": [
+      "abc",
+      "nbc"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "on": "suspicion",
+     "sound": "rumble",
+     "vol": 0.8
+    },
+    {
+     "do": "china",
+     "on": "China",
+     "plus": -0.3,
+     "sound": "stamp",
+     "shake": 8
+    }
+   ]
+  },
+  {
+   "kind": "chips",
+   "shot": "court",
+   "flag": "sg",
+   "dim": 0.5,
+   "cards": [
+    {
+     "on": "deny",
+     "strip": "MEGASPEED DENIES WRONGDOING",
+     "y": 330,
+     "size": 76,
+     "bg": "#0b1020",
+     "off": "loses"
+    },
+    {
+     "on": "fine",
+     "big": "MAX FINE: $770,000",
+     "y": 370,
+     "size": 142,
+     "off": "less"
+    },
+    {
+     "on": "less",
+     "big": "UNDER 0.5%",
+     "y": 370,
+     "size": 190,
+     "fg": "#ffc53d"
+    }
+   ],
+   "say": [
+    {
+     "text": "Megaspeed has denied any wrongdoing. It's due back in court on February twenty-second.",
+     "src": [
+      "nbc",
+      "abc"
+     ]
+    },
+    {
+     "text": "And if it loses? Local media say the top fine is about seven hundred seventy thousand dollars.",
+     "src": [
+      "nbc"
+     ]
+    },
+    {
+     "text": "That's less than half a percent of what those servers were worth.",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "deny",
+     "on": "denied",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "back",
+     "on": "court",
+     "plus": -0.35,
+     "sound": "swish"
+    },
+    {
+     "do": "hit",
+     "on": "February",
+     "sound": "stamp",
+     "shake": 8
+    },
+    {
+     "do": "loses",
+     "on": "loses",
+     "plus": -0.3,
+     "sound": "pop"
+    },
+    {
+     "do": "fine",
+     "on": "top",
+     "plus": -0.1,
+     "sound": "stamp",
+     "shake": 8
+    },
+    {
+     "do": "tiny",
+     "on": "seven",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "less",
+     "on": "less",
+     "plus": -0.1,
+     "sound": "boom",
+     "vol": 0.7
+    },
+    {
+     "do": "end",
+     "on": "servers",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "back",
+     "shot": "court",
+     "secs": 2.6,
+     "eye": [
+      [
+       3.4,
+       2.6,
+       6.4
+      ],
+      [
+       2.6,
+       2.4,
+       6
+      ]
+     ],
+     "aim": [
+      [
+       -0.4,
+       0.9,
+       1.1
+      ],
+      [
+       -0.5,
+       0.8,
+       1.1
+      ]
+     ],
+     "fov": 44
+    },
+    {
+     "on": "loses",
+     "shot": "court"
+    },
+    {
+     "on": "fine",
+     "shot": "cash",
+     "eye": [
+      [
+       -2.4,
+       3.4,
+       21
+      ],
+      [
+       1.2,
+       4.4,
+       20
+      ]
+     ],
+     "aim": [
+      [
+       0.3,
+       4.3,
+       0
+      ],
+      [
+       0.3,
+       4.3,
+       0
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "tiny",
+     "shot": "cash",
+     "eye": [
+      [
+       4.6,
+       3.4,
+       6.2
+      ],
+      [
+       3.6,
+       2.6,
+       5.6
+      ]
+     ],
+     "aim": [
+      [
+       2.6,
+       0.35,
+       1.6
+      ],
+      [
+       2.7,
+       0.35,
+       1.6
+      ]
+     ],
+     "fov": 40
+    },
+    {
+     "on": "less",
+     "shot": "cash",
+     "eye": [
+      [
+       5.6,
+       1.5,
+       7
+      ],
+      [
+       4.4,
+       1.2,
+       6.2
+      ]
+     ],
+     "aim": [
+      [
+       1.7,
+       1.3,
+       1
+      ],
+      [
+       1.9,
+       1.0,
+       1
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "end",
+     "shot": "cash",
+     "eye": [
+      [
+       -2,
+       6.5,
+       17
+      ],
+      [
+       1.5,
+       7.5,
+       18.5
+      ]
+     ],
+     "aim": [
+      [
+       0.4,
+       3.4,
+       0
+      ],
+      [
+       0.4,
+       3.2,
+       0
+      ]
+     ],
+     "fov": 44
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "at": 16.4,
+  "title": [
+   "$161 MILLION",
+   "CHIP CASE"
+  ]
+ }
 }

@@ -1,25 +1,788 @@
 {
- "date": "2026-12-28", "cut": "flash", "voice": "am_fenrir", "speed": 1.08, "music": { "root": 44, "bpm": 96 },
+ "date": "2026-12-28",
+ "cut": "flash",
+ "voice": "am_fenrir",
+ "speed": 1.08,
+ "music": {
+  "root": 44,
+  "bpm": 96
+ },
  "sources": {
-  "aj25": { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile" },
-  "aj28": { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland" },
-  "ki": { "name": "The Kyiv Independent", "url": "https://kyivindependent.com/finland-confirms-russian-kh-101-cruise-missile-violated-national-airspace/" }
+  "aj25": {
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile"
+  },
+  "aj28": {
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland"
+  },
+  "ki": {
+   "name": "The Kyiv Independent",
+   "url": "https://kyivindependent.com/finland-confirms-russian-kh-101-cruise-missile-violated-national-airspace/"
+  },
+  "sp": {
+   "name": "The Spokesman-Review / Bloomberg",
+   "url": "https://www.spokesman.com/stories/2026/dec/28/putin-admits-russian-missile-strayed-into-finland-/"
+  },
+  "wp": {
+   "name": "The Washington Post",
+   "url": "https://www.washingtonpost.com/world/2026/12/26/apparent-russian-missile-was-flying-toward-arms-depot-finland-military-says/"
+  },
+  "mil": {
+   "name": "Militarnyi",
+   "url": "https://militarnyi.com/en/news/russian-kh-101-shot-down-over-finland-was-heading-toward-ammunition-depots/"
+  }
  },
  "scenes": [
-  { "kind": "finland", "shot": "chase", "dim": 0.5, "title": ["RUSSIAN MISSILE", "OVER FINLAND"],
-   "say": [ { "text": "Finland shot down a Russian cruise missile over its own territory.", "src": ["aj28", "ki"] }, { "text": "And now, Vladimir Putin admits it was Russia's.", "src": ["aj28", "ki"] } ],
-   "fx": [ { "do": "fly", "plus": 0.2, "sound": "jet" }, { "do": "fly2", "plus": 2.4, "sound": "jet" } ] },
-  { "kind": "map", "title": ["35 MINUTES", "IN ITS AIRSPACE"], "from": { "at": [40, 58], "zoom": 1500 }, "to": { "at": [27.5, 63.6], "zoom": 5200 }, "highlight": ["246"], "pins": [ { "name": "SHOT DOWN", "at": [25.57, 63.37], "hit": true }, { "name": "HELSINKI", "at": [24.94, 60.17] } ],
-   "say": [ { "text": "It crossed the border on December twenty-third, and stayed in Finnish airspace for about thirty-five minutes.", "src": ["ki", "aj25"] } ],
-   "fx": [ { "do": "in", "on": "crossed", "sound": "rumble", "vol": 0.8 } ] },
-  { "kind": "finland", "shot": "hit", "dim": 0.5, "cards": [ { "on": "name", "strip": "KH-101 CRUISE MISSILE", "y": 320, "size": 88, "bg": "#0b1020", "off": "hit" }, { "on": "safe", "big": "NOBODY HURT", "y": 380, "size": 190 } ],
-   "say": [ { "text": "Police say it was a K-H one-oh-one, built to evade radar.", "read": "Police say it was a K H one oh one, built to evade radar.", "src": ["ki"] }, { "text": "Fighter jets brought it down over a remote forest.", "src": ["aj25"], "pause": 0.5 }, { "text": "Nobody was hurt.", "src": ["aj25"], "pause": 0.3 } ],
-   "fx": [ { "do": "name", "on": "K-H", "plus": -0.1, "sound": "tick" }, { "do": "fire", "on": "Fighter", "sound": "jet" }, { "do": "hit", "on": "remote", "plus": 0.55, "sound": "boom", "shake": 24, "slow": 3 }, { "do": "safe", "on": "Nobody", "plus": -0.1 } ] },
-  { "kind": "finland", "shot": "phone", "flag": "ru", "sides": [ { "flag": "fi" } ], "dim": 0.6, "title": ["PUTIN CALLED", "FINLAND"], "titleOff": "blame", "cards": [ { "on": "blame", "strip": "“TECHNICAL MALFUNCTION”", "y": 330, "size": 92 }, { "on": "ask", "strip": "STUBB: GIVE A FULL ACCOUNT", "y": 480, "size": 74, "bg": "#1d58b8" } ],
-   "say": [ { "text": "On Monday, Putin called Finland's president, Alexander Stubb.", "read": "On Monday, Putin called Finland's president, Alexander Stoob.", "src": ["aj28", "ki"] }, { "text": "He blamed a technical malfunction, and called it unintentional.", "src": ["aj28", "ki"] }, { "text": "Stubb demanded a full account of what happened.", "read": "Stoob demanded a full account of what happened.", "src": ["aj28"] } ],
-   "fx": [ { "do": "ring", "plus": 0.1, "sound": "tick", "times": 8, "every": 0.08 }, { "do": "ring2", "plus": 1.2, "sound": "tick", "times": 8, "every": 0.08 }, { "do": "answer", "on": "president" }, { "do": "blame", "on": "technical", "plus": -0.1, "sound": "stamp" }, { "do": "ask", "on": "demanded", "plus": -0.1, "sound": "stamp" } ] },
-  { "kind": "map", "title": ["A FIRST FOR", "NATO IN EUROPE"], "to": { "at": [28, 60], "zoom": 2100 }, "highlight": ["246"], "pins": [ { "name": "FINLAND", "at": [26.3, 63.2], "hit": true }, { "name": "UKRAINE", "at": [31.2, 49.2] } ],
-   "say": [ { "text": "It's the first reported downing of a Russian cruise missile in a European NATO country since the war in Ukraine began.", "src": ["aj28"] }, { "text": "Finland says its investigation is not over.", "src": ["aj28", "ki"] } ],
-   "fx": [ { "do": "first", "on": "first", "sound": "stamp", "shake": 8 } ] }
- ]
+  {
+   "kind": "finland",
+   "shot": "chase",
+   "dim": 0.5,
+   "title": [
+    "RUSSIAN MISSILE",
+    "OVER FINLAND"
+   ],
+   "cuts": [
+    {
+     "on": "own",
+     "shot": "chase",
+     "eye": [
+      [
+       15,
+       55,
+       -15
+      ],
+      [
+       16,
+       57,
+       -6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       58.4,
+       0
+      ],
+      [
+       0,
+       58.4,
+       0
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "admit",
+     "shot": "chase",
+     "eye": [
+      [
+       -3.5,
+       61.5,
+       13
+      ],
+      [
+       -5.5,
+       60.5,
+       9
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       58,
+       -6
+      ],
+      [
+       0,
+       58,
+       -6
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "Finland shot down a Russian cruise missile over its own territory.",
+     "src": [
+      "aj28",
+      "ki"
+     ]
+    },
+    {
+     "text": "And now, Vladimir Putin admits it was Russia's.",
+     "src": [
+      "aj28",
+      "ki"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "fly",
+     "plus": 0.2,
+     "sound": "jet"
+    },
+    {
+     "do": "own",
+     "on": "over",
+     "plus": -0.1,
+     "sound": "jet",
+     "vol": 0.7
+    },
+    {
+     "do": "admit",
+     "on": "Vladimir",
+     "plus": -0.2,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "map",
+   "title": [
+    "35 MINUTES",
+    "IN ITS AIRSPACE"
+   ],
+   "from": {
+    "at": [
+     40,
+     58
+    ],
+    "zoom": 1500
+   },
+   "to": {
+    "at": [
+     27.5,
+     63.6
+    ],
+    "zoom": 5200
+   },
+   "highlight": [
+    "246"
+   ],
+   "pins": [
+    {
+     "name": "SHOT DOWN",
+     "at": [
+      25.57,
+      63.37
+     ],
+     "hit": true
+    },
+    {
+     "name": "HELSINKI",
+     "at": [
+      24.94,
+      60.17
+     ]
+    }
+   ],
+   "say": [
+    {
+     "text": "It stayed in Finnish airspace for about thirty-five minutes.",
+     "src": [
+      "ki",
+      "aj25"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "on": "Finnish",
+     "sound": "rumble",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "kind": "finland",
+   "shot": "depot",
+   "dim": 0.45,
+   "cards": [
+    {
+     "on": "threat",
+     "strip": "AMMUNITION DEPOT",
+     "y": 330,
+     "size": 104
+    }
+   ],
+   "cuts": [
+    {
+     "on": "chief",
+     "shot": "depot",
+     "eye": [
+      [
+       18,
+       3.4,
+       17
+      ],
+      [
+       13,
+       3.0,
+       16
+      ]
+     ],
+     "aim": [
+      [
+       -1,
+       6,
+       -14
+      ],
+      [
+       -1,
+       6.4,
+       -14
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "Here's the scary part. It was heading toward an ammunition depot, Finland's air force chief says.",
+     "src": [
+      "wp",
+      "mil"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "threat",
+     "on": "heading",
+     "sound": "horn",
+     "vol": 0.7
+    },
+    {
+     "do": "chief",
+     "on": "Finland's",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "finland",
+   "shot": "radar",
+   "dim": 0.45,
+   "cards": [
+    {
+     "on": "name",
+     "strip": "KH-101 CRUISE MISSILE",
+     "y": 300,
+     "size": 88,
+     "bg": "#0b1020",
+     "off": "claim"
+    },
+    {
+     "on": "claim",
+     "strip": "STUBB: RUSSIA TRIED TO STOP IT",
+     "y": 300,
+     "size": 72,
+     "bg": "#1d58b8"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "evade",
+     "shot": "radar",
+     "eye": [
+      [
+       3.6,
+       2.4,
+       8.4
+      ],
+      [
+       2.6,
+       1.6,
+       7.6
+      ]
+     ],
+     "aim": [
+      [
+       0.9,
+       -0.2,
+       0
+      ],
+      [
+       0.7,
+       0,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "claim",
+     "shot": "radar",
+     "eye": [
+      [
+       -5,
+       -5.5,
+       13
+      ],
+      [
+       -3.2,
+       -3.4,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       -0.4,
+       0
+      ],
+      [
+       0,
+       -0.3,
+       0
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "miss",
+     "shot": "radar",
+     "eye": [
+      [
+       0.8,
+       -0.4,
+       9.6
+      ],
+      [
+       0.3,
+       0,
+       8.8
+      ]
+     ],
+     "aim": [
+      [
+       0.5,
+       -0.3,
+       0
+      ],
+      [
+       0.3,
+       0,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "Police say it was a K-H one-oh-one, built to evade radar.",
+     "src": [
+      "ki"
+     ],
+     "read": "Police say it was a K H one oh one, built to evade radar."
+    },
+    {
+     "text": "President Alexander Stubb says Russia tried to shoot it down first. And missed.",
+     "src": [
+      "sp"
+     ],
+     "read": "President Alexander Stoob says Russia tried to shoot it down first. And missed.",
+     "pause": 0.3
+    }
+   ],
+   "fx": [
+    {
+     "do": "blip",
+     "plus": 0.1,
+     "sound": "tick"
+    },
+    {
+     "do": "name",
+     "on": "K-H",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "evade",
+     "on": "evade",
+     "plus": -0.2,
+     "sound": "tick",
+     "times": 5,
+     "every": 0.12
+    },
+    {
+     "do": "claim",
+     "on": "Alexander",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "miss",
+     "on": "shoot",
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "finland",
+   "shot": "hit",
+   "dim": 0.5,
+   "cards": [
+    {
+     "on": "safe",
+     "big": "NOBODY HURT",
+     "y": 380,
+     "size": 190
+    }
+   ],
+   "cuts": [
+    {
+     "on": "behind",
+     "shot": "hit",
+     "eye": [
+      [
+       -15,
+       67,
+       30
+      ],
+      [
+       -13,
+       65.5,
+       27
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       60,
+       4
+      ],
+      [
+       1,
+       59.5,
+       4
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "wide",
+     "shot": "hit"
+    }
+   ],
+   "say": [
+    {
+     "text": "Finnish fighter jets did not. They brought it down over a remote forest.",
+     "src": [
+      "aj25",
+      "ki"
+     ],
+     "pause": 0.5
+    },
+    {
+     "text": "Nobody was hurt.",
+     "src": [
+      "aj25",
+      "ki"
+     ],
+     "pause": 0.2
+    }
+   ],
+   "fx": [
+    {
+     "do": "behind",
+     "plus": 0.05,
+     "sound": "jet"
+    },
+    {
+     "do": "fire",
+     "on": "They",
+     "plus": -0.1,
+     "sound": "jet"
+    },
+    {
+     "do": "wide",
+     "on": "brought",
+     "sound": "swish"
+    },
+    {
+     "do": "hit",
+     "on": "remote",
+     "plus": 0.45,
+     "sound": "boom",
+     "shake": 24,
+     "slow": 3
+    },
+    {
+     "do": "safe",
+     "on": "Nobody",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "finland",
+   "shot": "phone",
+   "flag": "ru",
+   "sides": [
+    {
+     "flag": "fi"
+    }
+   ],
+   "dim": 0.6,
+   "title": [
+    "PUTIN CALLED",
+    "FINLAND"
+   ],
+   "titleOff": "blame",
+   "cards": [
+    {
+     "on": "blame",
+     "strip": "“TECHNICAL MALFUNCTION”",
+     "y": 330,
+     "size": 92
+    },
+    {
+     "on": "ask",
+     "strip": "PUTIN APOLOGIZED",
+     "y": 480,
+     "size": 92,
+     "bg": "#1d58b8"
+    }
+   ],
+   "say": [
+    {
+     "text": "On Monday, Putin called Finland's president, blamed a technical malfunction, and apologized.",
+     "src": [
+      "sp",
+      "ki"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "ring",
+     "plus": 0.1,
+     "sound": "tick",
+     "times": 8,
+     "every": 0.08
+    },
+    {
+     "do": "answer",
+     "on": "Finland's",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "blame",
+     "on": "blamed",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "ask",
+     "on": "apologized",
+     "plus": -0.2,
+     "sound": "stamp"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "answer",
+     "shot": "phone",
+     "eye": [
+      [
+       4.4,
+       2.2,
+       5.6
+      ],
+      [
+       3.4,
+       2.0,
+       5.0
+      ]
+     ],
+     "aim": [
+      [
+       1.3,
+       1.0,
+       0.3
+      ],
+      [
+       1.3,
+       1.1,
+       0.3
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "blame",
+     "shot": "phone",
+     "eye": [
+      [
+       -4.6,
+       2.0,
+       6.2
+      ],
+      [
+       -3.6,
+       1.8,
+       5.6
+      ]
+     ],
+     "aim": [
+      [
+       -1.4,
+       1.1,
+       0.2
+      ],
+      [
+       -1.4,
+       1.2,
+       0.2
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "ask",
+     "shot": "phone"
+    }
+   ]
+  },
+  {
+   "kind": "finland",
+   "shot": "rings",
+   "dim": 0.45,
+   "cards": [
+    {
+     "on": "old",
+     "strip": "FIRST SINCE WORLD WAR II",
+     "y": 330,
+     "size": 86
+    }
+   ],
+   "say": [
+    {
+     "text": "It's the first time Finland has shot down an intruder like this since World War Two.",
+     "src": [
+      "sp",
+      "mil"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "count",
+     "on": "time",
+     "sound": "tick",
+     "times": 14,
+     "every": 0.1,
+     "vol": 0.6
+    },
+    {
+     "do": "old",
+     "on": "since",
+     "plus": -0.1,
+     "sound": "boom",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "kind": "finland",
+   "shot": "site",
+   "dim": 0.4,
+   "cards": [
+    {
+     "on": "open",
+     "strip": "CASE STILL OPEN",
+     "y": 330,
+     "size": 104,
+     "bg": "#0b1020"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "close",
+     "shot": "site",
+     "eye": [
+      [
+       -5.2,
+       3.4,
+       3.6
+      ],
+      [
+       -3.4,
+       2.7,
+       2.4
+      ]
+     ],
+     "aim": [
+      [
+       -0.8,
+       0.7,
+       -3.6
+      ],
+      [
+       -0.8,
+       0.7,
+       -3.6
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "Finland's investigation isn't over. And neither are the questions.",
+     "src": [
+      "sp",
+      "aj28"
+     ],
+     "pause": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "rumble",
+     "vol": 0.6
+    },
+    {
+     "do": "open",
+     "on": "isn't",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "close",
+     "on": "neither",
+     "plus": -0.2,
+     "sound": "swish"
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "at": 3.4,
+  "title": [
+   "MISSILE OVER",
+   "FINLAND"
+  ]
+ }
 }

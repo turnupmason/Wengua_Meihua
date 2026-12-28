@@ -1,25 +1,696 @@
 {
- "date": "2026-12-28", "cut": "swipe", "voice": "am_fenrir", "speed": 1.1, "music": { "root": 50, "bpm": 88 },
+ "date": "2026-12-28",
+ "cut": "swipe",
+ "voice": "am_fenrir",
+ "speed": 1.1,
+ "music": {
+  "root": 50,
+  "bpm": 94,
+  "beat": true
+ },
  "sources": {
-  "aj": { "name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2026/12/28/political-earthquake-serbia-elects-student-backed-professor-as-president" },
-  "rf": { "name": "RFE/RL", "url": "https://www.rferl.org/a/serbia-presidential-election-explosions-vucic-protests/33928622.html" },
-  "rte": { "name": "RTE", "url": "https://www.rte.ie/news/world/2026/1228/1604147-serbian-presidential-election/" }
+  "aj": {
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/28/political-earthquake-serbia-elects-student-backed-professor-as-president"
+  },
+  "rf": {
+   "name": "RFE/RL",
+   "url": "https://www.rferl.org/a/serbia-presidential-election-explosions-vucic-protests/33928622.html"
+  },
+  "rte": {
+   "name": "RTE",
+   "url": "https://www.rte.ie/news/world/2026/1228/1604147-serbian-presidential-election/"
+  }
  },
  "scenes": [
-  { "kind": "serbia", "shot": "lab", "votes": [ { "name": "SAICIC", "share": 84.7, "color": "#ff3b30", "on": "a" }, { "name": "DACIC", "share": 9, "color": "#2f7bff", "on": "b" }, { "name": "KARIC", "share": 4, "color": "#ffb52e", "on": "c" } ], "dim": 0.4, "title": ["CHEMISTRY PROFESSOR", "ELECTED PRESIDENT"],
-   "say": [ { "text": "Serbia just elected a chemistry professor as president.", "src": ["aj", "rf"] }, { "text": "Radomir Saicic is sixty-five, and he has never held elected office.", "read": "Radomir Sigh-chitch is sixty-five, and he has never held elected office.", "src": ["aj"] }, { "text": "He won almost eighty-five percent of the vote. The runner-up got about nine.", "src": ["aj", "rf"] } ],
-   "fx": [ { "do": "in", "plus": 0.1, "sound": "swish" }, { "do": "a", "on": "won", "sound": "swish" }, { "do": "b", "on": "runner-up", "sound": "tick" }, { "do": "c", "on": "nine", "sound": "tick" } ] },
-  { "kind": "serbia", "shot": "square", "flag": "rs", "dim": 0.35, "title": ["THE STUDENTS", "WHO BACKED HIM"],
-   "say": [ { "text": "His rise began with students. They led two years of mass protests against the government.", "src": ["rf", "aj"] }, { "text": "The spark: a train station canopy that collapsed in twenty twenty-four, killing sixteen people.", "src": ["rte"] } ],
-   "fx": [ { "do": "in", "plus": 0.1, "sound": "rumble", "vol": 0.6 } ] },
-  { "kind": "serbia", "shot": "seats", "flag": "rs", "dim": 0.45, "cards": [ { "on": "win", "count": [0, 140, 1.3], "post": " OF 250 SEATS", "y": 380, "size": 158 } ],
-   "say": [ { "text": "In October, the student list won one hundred forty of parliament's two hundred fifty seats, ending Aleksandar Vucic's long rule.", "read": "In October, the student list won one hundred forty of parliament's two hundred fifty seats, ending Alexander Voo-chitch's long rule.", "src": ["aj", "rte"] } ],
-   "fx": [ { "do": "win", "on": "one", "sound": "tick", "times": 18, "every": 0.07 } ] },
-  { "kind": "serbia", "shot": "ballot", "flag": "rs", "dim": 0.45, "title": ["ONLY 1 IN 3", "VOTERS TURNED OUT"],
-   "say": [ { "text": "But there's a catch. The old ruling party boycotted the vote, and only about a third of voters turned out.", "src": ["rte", "aj", "rf"] } ],
-   "fx": [ { "do": "in", "on": "boycotted", "sound": "stamp" } ] },
-  { "kind": "serbia", "shot": "square", "flag": "rs", "dim": 0.35, "cards": [ { "on": "said", "quote": "A better and more beautiful Serbia.", "y": 400, "size": 80 } ],
-   "say": [ { "text": "On election night, he said voters wanted a better and more beautiful Serbia.", "src": ["aj", "rf"] }, { "text": "Now comes the hard part.", "src": [], "pause": 0.4 } ],
-   "fx": [ { "do": "said", "on": "wanted" } ] }
- ]
+  {
+   "kind": "serbia",
+   "shot": "lab",
+   "votes": [
+    {
+     "name": "SAICIC",
+     "share": 84.7,
+     "color": "#ff3b30",
+     "on": "a"
+    },
+    {
+     "name": "DACIC",
+     "share": 9,
+     "color": "#2f7bff",
+     "on": "b"
+    },
+    {
+     "name": "KARIC",
+     "share": 4,
+     "color": "#ffb52e",
+     "on": "c"
+    }
+   ],
+   "dim": 0.4,
+   "title": [
+    "CHEMISTRY PROFESSOR",
+    "ELECTED PRESIDENT"
+   ],
+   "say": [
+    {
+     "text": "Serbia just elected a chemistry professor as president.",
+     "src": [
+      "aj",
+      "rf"
+     ]
+    },
+    {
+     "text": "Radomir Saicic is sixty-five, and he has never held elected office.",
+     "read": "Radomir Sigh-chitch is sixty-five, and he has never held elected office.",
+     "src": [
+      "aj"
+     ]
+    },
+    {
+     "text": "He won almost eighty-five percent of the vote. The runner-up got about nine.",
+     "src": [
+      "aj",
+      "rf"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "board",
+     "on": "professor",
+     "plus": -0.2,
+     "sound": "pop"
+    },
+    {
+     "do": "age",
+     "on": "sixty-five",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "desk",
+     "on": "never",
+     "plus": -0.4,
+     "sound": "swish"
+    },
+    {
+     "do": "back",
+     "on": "won",
+     "sound": "swish",
+     "plus": -0.3
+    },
+    {
+     "do": "a",
+     "on": "won",
+     "sound": "swish"
+    },
+    {
+     "do": "close",
+     "on": "runner-up",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "b",
+     "on": "runner-up",
+     "sound": "tick"
+    },
+    {
+     "do": "c",
+     "on": "nine",
+     "sound": "tick"
+    }
+   ],
+   "flag": "rs",
+   "titleOff": "age",
+   "cuts": [
+    {
+     "on": "board",
+     "shot": "lab",
+     "eye": [
+      [
+       5.6,
+       2.2,
+       5.6
+      ],
+      [
+       4.6,
+       2.0,
+       4.6
+      ]
+     ],
+     "aim": [
+      [
+       3.9,
+       1.3,
+       -1
+      ],
+      [
+       3.9,
+       1.4,
+       -1
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "desk",
+     "shot": "office"
+    },
+    {
+     "on": "back",
+     "shot": "lab"
+    },
+    {
+     "on": "close",
+     "shot": "lab",
+     "eye": [
+      [
+       1.6,
+       3.4,
+       8
+      ],
+      [
+       0.9,
+       4.4,
+       8.6
+      ]
+     ],
+     "aim": [
+      [
+       -0.6,
+       1.3,
+       0
+      ],
+      [
+       -0.3,
+       1.9,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "cards": [
+    {
+     "on": "age",
+     "strip": "AGE 65",
+     "y": 330,
+     "size": 130,
+     "bg": "#1d58b8",
+     "off": "desk"
+    },
+    {
+     "on": "desk",
+     "strip": "FIRST TIME IN OFFICE",
+     "y": 330,
+     "size": 100,
+     "off": "back"
+    }
+   ]
+  },
+  {
+   "kind": "serbia",
+   "shot": "doors",
+   "flag": "rs",
+   "dim": 0.4,
+   "cards": [
+    {
+     "on": "in",
+     "strip": "DOOR TO DOOR",
+     "y": 330,
+     "size": 110
+    }
+   ],
+   "cuts": [
+    {
+     "on": "crowd",
+     "shot": "square",
+     "eye": [
+      [
+       -5,
+       2.3,
+       8
+      ],
+      [
+       -3.4,
+       2.5,
+       7
+      ]
+     ],
+     "aim": [
+      [
+       1,
+       4.6,
+       -30
+      ],
+      [
+       1,
+       5.2,
+       -30
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "He campaigned door to door, with a student movement behind him.",
+     "src": [
+      "aj",
+      "rf"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "tick",
+     "times": 7,
+     "every": 0.24
+    },
+    {
+     "do": "crowd",
+     "on": "student",
+     "plus": -0.2,
+     "sound": "rumble",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "kind": "serbia",
+   "shot": "vigil",
+   "flag": "rs",
+   "dim": 0.45,
+   "cuts": [
+    {
+     "on": "sixteen",
+     "shot": "vigil",
+     "eye": [
+      [
+       2.6,
+       1.7,
+       5.2
+      ],
+      [
+       1.4,
+       1.9,
+       5.8
+      ]
+     ],
+     "aim": [
+      [
+       -0.6,
+       1.0,
+       -2
+      ],
+      [
+       -0.4,
+       1.1,
+       -2
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "march",
+     "shot": "square"
+    }
+   ],
+   "say": [
+    {
+     "text": "It began after a train station canopy collapsed in twenty twenty-four, killing sixteen people.",
+     "src": [
+      "rte"
+     ]
+    },
+    {
+     "text": "Then came two years of mass protests.",
+     "src": [
+      "rf"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "rumble",
+     "vol": 0.4
+    },
+    {
+     "do": "sixteen",
+     "on": "twenty",
+     "plus": -0.1,
+     "sound": "swish",
+     "vol": 0.6
+    },
+    {
+     "do": "march",
+     "on": "Then",
+     "plus": -0.1,
+     "sound": "rumble",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "kind": "serbia",
+   "shot": "seats",
+   "flag": "rs",
+   "dim": 0.45,
+   "cards": [
+    {
+     "on": "win",
+     "count": [
+      0,
+      140,
+      1.3
+     ],
+     "post": " OF 250 SEATS",
+     "y": 380,
+     "size": 158,
+     "off": "line"
+    },
+    {
+     "on": "line",
+     "big": "14 YEARS",
+     "y": 380,
+     "size": 220
+    }
+   ],
+   "say": [
+    {
+     "text": "In October, the student list won one hundred forty of parliament's two hundred fifty seats.",
+     "src": [
+      "aj",
+      "rte"
+     ]
+    },
+    {
+     "text": "That ended Aleksandar Vucic's fourteen years on top.",
+     "src": [
+      "aj"
+     ],
+     "read": "That ended Alexander Voo-chitch's fourteen years on top.",
+     "pause": 0.3
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "win",
+     "on": "one",
+     "sound": "tick",
+     "times": 18,
+     "every": 0.07
+    },
+    {
+     "do": "row",
+     "on": "parliament's",
+     "sound": "swish"
+    },
+    {
+     "do": "line",
+     "on": "That",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "topple",
+     "on": "ended",
+     "sound": "tick",
+     "times": 14,
+     "every": 0.11
+    },
+    {
+     "do": "last",
+     "on": "years",
+     "plus": -0.1,
+     "sound": "boom",
+     "vol": 0.6
+    }
+   ],
+   "cuts": [
+    {
+     "on": "row",
+     "shot": "seats",
+     "eye": [
+      [
+       8,
+       3.4,
+       8
+      ],
+      [
+       5,
+       3.0,
+       7
+      ]
+     ],
+     "aim": [
+      [
+       -2,
+       2.4,
+       -7
+      ],
+      [
+       -2,
+       2.6,
+       -7
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "line",
+     "shot": "domino"
+    },
+    {
+     "on": "last",
+     "shot": "domino",
+     "eye": [
+      [
+       13.5,
+       3.4,
+       9
+      ],
+      [
+       12.6,
+       2.8,
+       8.4
+      ]
+     ],
+     "aim": [
+      [
+       6.4,
+       1.4,
+       1.6
+      ],
+      [
+       6.8,
+       1.2,
+       2.2
+      ]
+     ],
+     "fov": 46
+    }
+   ]
+  },
+  {
+   "kind": "serbia",
+   "shot": "ballot",
+   "flag": "rs",
+   "dim": 0.45,
+   "say": [
+    {
+     "text": "But there's a catch. The old ruling party boycotted the vote, and only about a third of voters turned out.",
+     "src": [
+      "rte",
+      "aj",
+      "rf"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05,
+     "sound": "pop"
+    },
+    {
+     "do": "empty",
+     "on": "boycotted",
+     "plus": -0.2,
+     "sound": "stamp"
+    },
+    {
+     "do": "third",
+     "on": "third",
+     "plus": -0.1,
+     "sound": "stamp"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "empty",
+     "shot": "ballot",
+     "eye": [
+      [
+       3.4,
+       3.2,
+       7
+      ],
+      [
+       2.6,
+       2.4,
+       6.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       1.6,
+       0
+      ],
+      [
+       0,
+       1.4,
+       0
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "third",
+     "shot": "ballot"
+    }
+   ],
+   "cards": [
+    {
+     "on": "in",
+     "strip": "BUT THERE'S A CATCH",
+     "y": 330,
+     "size": 96,
+     "off": "empty"
+    },
+    {
+     "on": "empty",
+     "strip": "OLD RULING PARTY BOYCOTT",
+     "y": 330,
+     "size": 84,
+     "bg": "#0b1020",
+     "off": "third"
+    },
+    {
+     "on": "third",
+     "big": "ONLY 1 IN 3",
+     "y": 380,
+     "size": 210,
+     "fg": "#ffc53d"
+    },
+    {
+     "on": "third",
+     "strip": "TURNED OUT TO VOTE",
+     "y": 510,
+     "size": 84
+    }
+   ]
+  },
+  {
+   "kind": "serbia",
+   "shot": "square",
+   "flag": "rs",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "said",
+     "quote": "A better and more beautiful Serbia.",
+     "y": 400,
+     "size": 80,
+     "off": "desk"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "desk",
+     "shot": "office",
+     "eye": [
+      [
+       4.0,
+       5.2,
+       10.5
+      ],
+      [
+       2.4,
+       5.0,
+       9.4
+      ]
+     ],
+     "aim": [
+      [
+       1.0,
+       4.3,
+       0
+      ],
+      [
+       0.9,
+       4.3,
+       0
+      ]
+     ],
+     "fov": 46
+    }
+   ],
+   "say": [
+    {
+     "text": "He says voters wanted a better and more beautiful Serbia.",
+     "src": [
+      "aj",
+      "rf"
+     ]
+    },
+    {
+     "text": "Now, he has to deliver it.",
+     "src": [],
+     "pause": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "said",
+     "on": "wanted",
+     "sound": "pop"
+    },
+    {
+     "do": "desk",
+     "on": "Now",
+     "plus": -0.1,
+     "sound": "stamp"
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "at": 8.2,
+  "title": [
+   "PROFESSOR TO",
+   "PRESIDENT"
+  ]
+ }
 }

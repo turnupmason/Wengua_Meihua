@@ -1,25 +1,818 @@
 {
- "date": "2026-12-28", "cut": "flash", "voice": "am_michael", "speed": 1.05, "music": { "root": 46, "bpm": 80 },
+ "date": "2026-12-28",
+ "cut": "flash",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "music": {
+  "root": 46,
+  "bpm": 80
+ },
  "sources": {
-  "nasa": { "name": "NASA", "url": "https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/" },
-  "es": { "name": "EarthSky", "url": "https://earthsky.org/astronomy-essentials/everything-you-need-to-know-quadrantid-meteor-shower/" }
+  "nasa": {
+   "name": "NASA",
+   "url": "https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/"
+  },
+  "es": {
+   "name": "EarthSky",
+   "url": "https://earthsky.org/astronomy-essentials/everything-you-need-to-know-quadrantid-meteor-shower/"
+  }
  },
  "scenes": [
-  { "kind": "meteors", "shot": "hill", "rate": 10, "dim": 0.45, "title": ["100 METEORS", "AN HOUR"], "titleOff": "fire", "fireballs": [ { "at": -0.75, "from": [-0.34, 0.50], "to": [0.16, 0.16] }, { "on": "fire", "from": [0.36, 0.52], "to": [-0.14, 0.17] } ],
-   "cards": [ { "on": "fire", "strip": "BRIGHT FIREBALLS", "y": 330, "size": 104, "bg": "#1fae86" } ],
-   "say": [ { "text": "The new year is about to open with one of the best meteor showers of the year.", "src": ["nasa"] }, { "text": "In a dark sky, the Quadrantids can throw more than a hundred meteors an hour.", "read": "In a dark sky, the Kwah-DRAN-tids can throw more than a hundred meteors an hour.", "src": ["es", "nasa"] }, { "text": "They're famous for bright fireballs, too.", "src": ["nasa", "es"], "pause": 0.5 } ],
-   "fx": [ { "do": "open", "sound": "swish", "vol": 1.3 }, { "do": "storm", "on": "throw", "plus": -0.2 }, { "do": "fire", "on": "bright", "plus": -0.3, "sound": "rumble", "vol": 0.8 } ] },
-  { "kind": "meteors", "shot": "orbit", "title": ["BUT THERE'S", "A CATCH"], "titleOff": "days", "cards": [ { "on": "days", "big": "2 DAYS", "y": 380, "size": 210, "off": "hours" }, { "on": "days", "strip": "A NORMAL SHOWER", "y": 510, "bg": "#3f5be8", "off": "hours" }, { "on": "hours", "big": "A FEW HOURS", "y": 380, "size": 190, "fg": "#ffc53d" }, { "on": "hours", "strip": "THIS ONE", "y": 510 } ],
-   "say": [ { "text": "But there's a catch.", "src": [] }, { "text": "Most showers peak for about two days.", "src": ["nasa"] }, { "text": "This one lasts just a few hours, because Earth cuts straight across a very thin stream of debris.", "src": ["nasa", "es"], "pause": 0.4 } ],
-   "fx": [ { "do": "days", "on": "two", "plus": -0.1, "sound": "tick" }, { "do": "hours", "on": "few", "plus": -0.2, "sound": "stamp" }, { "do": "cross", "on": "because", "sound": "rumble", "vol": 0.8 } ] },
-  { "kind": "meteors", "shot": "rock", "title": ["THE SOURCE?", "A DEAD COMET"], "titleOff": "size", "cards": [ { "on": "size", "big": "2 MILES WIDE", "y": 400, "size": 190, "fg": "#ffc53d" } ],
-   "say": [ { "text": "And the source is strange.", "src": [] }, { "text": "It's an asteroid that may be a dead comet, and it's only about two miles wide.", "src": ["nasa"] } ],
-   "fx": [ { "do": "size", "on": "two", "plus": -0.1, "sound": "stamp", "shake": 6 } ] },
-  { "kind": "meteors", "shot": "dipper", "rate": 6, "dim": 0.35, "cards": [ { "on": "when", "strip": "NIGHT OF JAN 3 – 4", "y": 300, "size": 104, "off": "wait" }, { "on": "dawn", "strip": "BEST BEFORE DAWN", "y": 450, "size": 80, "bg": "#ffc53d", "fg": "#04070d", "off": "wait" }, { "on": "wait", "big": "30 MIN", "y": 330, "size": 210 }, { "on": "wait", "strip": "LET YOUR EYES ADJUST", "y": 460, "size": 80, "bg": "#3f5be8" } ],
-   "say": [ { "text": "The peak is forecast for the night of January third into the fourth.", "src": ["es"] }, { "text": "The best view is before dawn, near the Big Dipper.", "src": ["es", "nasa"], "pause": 0.5 }, { "text": "Get away from city lights, and give your eyes thirty minutes.", "src": ["nasa"] } ],
-   "fx": [ { "do": "when", "on": "night", "plus": -0.2, "sound": "stamp" }, { "do": "dawn", "on": "before", "plus": -0.1, "sound": "tick" }, { "do": "dipper", "on": "near" }, { "do": "wait", "on": "give", "plus": -0.1, "sound": "tick" } ] },
-  { "kind": "meteors", "shot": "hill", "rate": 16, "dim": 0.45, "title": ["THIN MOON,", "DARK SKY"], "fireballs": [ { "on": "look", "plus": 0.1, "from": [-0.36, 0.5], "to": [0.18, 0.18] } ],
-   "say": [ { "text": "The moon will be just a thin crescent, so it won't spoil the show.", "src": ["es"] }, { "text": "All you need now is a clear sky. So, look up.", "src": [], "pause": 0.4 } ],
-   "fx": [ { "do": "look", "on": "look", "plus": -0.2, "sound": "rumble", "vol": 0.7 } ] }
- ]
+  {
+   "kind": "meteors",
+   "shot": "hill",
+   "rate": 10,
+   "dim": 0.45,
+   "title": [
+    "100 METEORS",
+    "AN HOUR"
+   ],
+   "titleOff": "storm",
+   "fireballs": [
+    {
+     "from": [
+      -0.34,
+      0.5
+     ],
+     "to": [
+      0.16,
+      0.16
+     ],
+     "on": "open",
+     "plus": 1.2
+    },
+    {
+     "on": "bright",
+     "from": [
+      0.36,
+      0.52
+     ],
+     "to": [
+      -0.14,
+      0.17
+     ],
+     "plus": 0.15
+    }
+   ],
+   "cards": [
+    {
+     "on": "per",
+     "big": "100+ AN HOUR",
+     "y": 380,
+     "size": 170,
+     "off": "fire"
+    },
+    {
+     "on": "fire",
+     "strip": "BRIGHT FIREBALLS",
+     "y": 330,
+     "size": 104,
+     "bg": "#1fae86"
+    }
+   ],
+   "say": [
+    {
+     "text": "The new year is about to open with one of the best meteor showers of the year.",
+     "src": [
+      "nasa"
+     ]
+    },
+    {
+     "text": "In a dark sky, the Quadrantids can throw more than a hundred meteors an hour.",
+     "read": "In a dark sky, the Kwah-DRAN-tids can throw more than a hundred meteors an hour.",
+     "src": [
+      "es",
+      "nasa"
+     ]
+    },
+    {
+     "text": "They're famous for bright fireballs, too.",
+     "src": [
+      "nasa",
+      "es"
+     ],
+     "pause": 0.5
+    }
+   ],
+   "fx": [
+    {
+     "do": "open",
+     "sound": "swish",
+     "vol": 1.3
+    },
+    {
+     "do": "best",
+     "on": "best",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "storm",
+     "on": "dark",
+     "plus": -0.4,
+     "sound": "pop"
+    },
+    {
+     "do": "dark",
+     "on": "sky",
+     "plus": 0.1,
+     "sound": "rumble",
+     "vol": 0.6
+    },
+    {
+     "do": "back",
+     "on": "throw",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "per",
+     "on": "hundred",
+     "sound": "pop"
+    },
+    {
+     "do": "fire",
+     "on": "famous",
+     "plus": -0.1,
+     "sound": "jet",
+     "shake": 10
+    },
+    {
+     "do": "bright",
+     "on": "fireballs",
+     "plus": 0.35,
+     "sound": "boom",
+     "vol": 0.7
+    }
+   ],
+   "cuts": [
+    {
+     "on": "best",
+     "shot": "hill",
+     "eye": [
+      [
+       -6,
+       5,
+       2
+      ],
+      [
+       -5,
+       5.2,
+       1
+      ]
+     ],
+     "aim": [
+      [
+       30,
+       22,
+       -60
+      ],
+      [
+       34,
+       26,
+       -60
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "storm",
+     "shot": "city"
+    },
+    {
+     "on": "back",
+     "shot": "hill"
+    },
+    {
+     "on": "per",
+     "shot": "hill",
+     "eye": [
+      [
+       4,
+       4.4,
+       -4
+      ],
+      [
+       5,
+       4.6,
+       -5
+      ]
+     ],
+     "aim": [
+      [
+       60,
+       34,
+       -20
+      ],
+      [
+       60,
+       40,
+       -24
+      ]
+     ],
+     "fov": 58
+    },
+    {
+     "on": "fire",
+     "shot": "burn"
+    },
+    {
+     "on": "bright",
+     "shot": "hill"
+    }
+   ]
+  },
+  {
+   "kind": "meteors",
+   "shot": "orbit",
+   "title": [
+    "BUT THERE'S",
+    "A CATCH"
+   ],
+   "titleOff": "days",
+   "cards": [
+    {
+     "on": "two",
+     "big": "2 DAYS",
+     "y": 380,
+     "size": 210,
+     "off": "hours"
+    },
+    {
+     "on": "two",
+     "strip": "A NORMAL SHOWER",
+     "y": 510,
+     "bg": "#3f5be8",
+     "off": "hours"
+    },
+    {
+     "on": "hours",
+     "big": "A FEW HOURS",
+     "y": 380,
+     "size": 190,
+     "fg": "#ffc53d",
+     "off": "cross"
+    },
+    {
+     "on": "hours",
+     "strip": "THIS ONE",
+     "y": 510,
+     "off": "cross"
+    }
+   ],
+   "say": [
+    {
+     "text": "But there's a catch.",
+     "src": []
+    },
+    {
+     "text": "Most showers peak for about two days.",
+     "src": [
+      "nasa"
+     ]
+    },
+    {
+     "text": "This one lasts just a few hours, because Earth cuts straight across a very thin stream of debris.",
+     "src": [
+      "nasa",
+      "es"
+     ],
+     "pause": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "days",
+     "on": "Most",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "two",
+     "on": "two",
+     "plus": -0.1,
+     "sound": "tick"
+    },
+    {
+     "do": "hours",
+     "on": "just",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "cross",
+     "on": "because",
+     "sound": "rumble",
+     "vol": 0.8
+    },
+    {
+     "do": "cut",
+     "on": "thin",
+     "sound": "swish"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "days",
+     "shot": "hourglass"
+    },
+    {
+     "on": "hours",
+     "shot": "hourglass",
+     "eye": [
+      [
+       5.4,
+       2.2,
+       9.5
+      ],
+      [
+       4.2,
+       2.6,
+       8.4
+      ]
+     ],
+     "aim": [
+      [
+       1.9,
+       1.9,
+       1
+      ],
+      [
+       2.0,
+       1.9,
+       1
+      ]
+     ],
+     "fov": 42
+    },
+    {
+     "on": "cross",
+     "shot": "orbit"
+    },
+    {
+     "on": "cut",
+     "shot": "orbit",
+     "eye": [
+      [
+       -8,
+       7,
+       22
+      ],
+      [
+       -6,
+       9,
+       21
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       9,
+       0
+      ],
+      [
+       0,
+       13,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ]
+  },
+  {
+   "kind": "meteors",
+   "shot": "rock",
+   "title": [
+    "THE SOURCE?",
+    "A DEAD COMET"
+   ],
+   "titleOff": "size",
+   "cards": [
+    {
+     "on": "size",
+     "big": "2 MILES WIDE",
+     "y": 400,
+     "size": 190,
+     "fg": "#ffc53d"
+    }
+   ],
+   "say": [
+    {
+     "text": "And the source is strange.",
+     "src": []
+    },
+    {
+     "text": "It's an asteroid that may be a dead comet, and it's only about two miles wide.",
+     "src": [
+      "nasa"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "dead",
+     "on": "asteroid",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "comet",
+     "on": "dead",
+     "sound": "swish"
+    },
+    {
+     "do": "size",
+     "on": "two",
+     "plus": -0.2,
+     "sound": "stamp",
+     "shake": 6
+    }
+   ],
+   "cuts": [
+    {
+     "on": "dead",
+     "shot": "rock",
+     "eye": [
+      [
+       -7.5,
+       1.4,
+       9
+      ],
+      [
+       -3,
+       2.2,
+       9.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0.4,
+       0
+      ],
+      [
+       0.2,
+       0.5,
+       0
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "comet",
+     "shot": "rock",
+     "eye": [
+      [
+       13,
+       3,
+       15
+      ],
+      [
+       16,
+       4.5,
+       17
+      ]
+     ],
+     "aim": [
+      [
+       5,
+       0.2,
+       0
+      ],
+      [
+       6,
+       0.2,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "size",
+     "shot": "rock",
+     "eye": [
+      [
+       -22,
+       8,
+       30
+      ],
+      [
+       -14,
+       10,
+       34
+      ]
+     ],
+     "aim": [
+      [
+       8,
+       0.6,
+       0
+      ],
+      [
+       9,
+       0.6,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ]
+  },
+  {
+   "kind": "meteors",
+   "shot": "pages",
+   "rate": 6,
+   "dim": 0.35,
+   "cuts": [
+    {
+     "on": "sky",
+     "shot": "dipper"
+    },
+    {
+     "on": "away",
+     "shot": "city",
+     "eye": [
+      [
+       2.5,
+       3.4,
+       6
+      ],
+      [
+       -2,
+       3.6,
+       6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8,
+       -60
+      ],
+      [
+       0,
+       12,
+       -60
+      ]
+     ],
+     "fov": 62
+    },
+    {
+     "on": "wait",
+     "shot": "hill",
+     "eye": [
+      [
+       7,
+       4.6,
+       -2
+      ],
+      [
+       6,
+       4.8,
+       -3
+      ]
+     ],
+     "aim": [
+      [
+       46,
+       10,
+       -44
+      ],
+      [
+       46,
+       20,
+       -44
+      ]
+     ],
+     "fov": 56
+    }
+   ],
+   "cards": [
+    {
+     "on": "when",
+     "strip": "NIGHT OF JAN 3 – 4",
+     "y": 260,
+     "size": 104,
+     "off": "sky"
+    },
+    {
+     "on": "dawn",
+     "strip": "BEST BEFORE DAWN",
+     "y": 330,
+     "size": 96,
+     "bg": "#ffc53d",
+     "fg": "#04070d",
+     "off": "away"
+    },
+    {
+     "on": "wait",
+     "big": "30 MIN",
+     "y": 350,
+     "size": 230
+    },
+    {
+     "on": "wait",
+     "strip": "LET YOUR EYES ADJUST",
+     "y": 480,
+     "size": 80,
+     "bg": "#3f5be8"
+    }
+   ],
+   "say": [
+    {
+     "text": "The peak is forecast for the night of January third into the fourth.",
+     "src": [
+      "es"
+     ]
+    },
+    {
+     "text": "The best view is before dawn, near the Big Dipper.",
+     "src": [
+      "es",
+      "nasa"
+     ],
+     "pause": 0.5
+    },
+    {
+     "text": "Get away from city lights, and give your eyes thirty minutes.",
+     "src": [
+      "nasa"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "tear",
+     "plus": 0.15,
+     "sound": "swish",
+     "times": 6,
+     "every": 0.17
+    },
+    {
+     "do": "when",
+     "on": "night",
+     "plus": -0.2,
+     "sound": "stamp"
+    },
+    {
+     "do": "fourth",
+     "on": "fourth",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "sky",
+     "on": "best",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "dawn",
+     "on": "before",
+     "plus": -0.1,
+     "sound": "tick"
+    },
+    {
+     "do": "dipper",
+     "on": "near"
+    },
+    {
+     "do": "away",
+     "on": "Get",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "dark",
+     "on": "lights",
+     "plus": 0,
+     "sound": "rumble",
+     "vol": 0.6
+    },
+    {
+     "do": "wait",
+     "on": "give",
+     "plus": -0.1,
+     "sound": "tick"
+    }
+   ]
+  },
+  {
+   "kind": "meteors",
+   "shot": "moon",
+   "rate": 16,
+   "dim": 0.45,
+   "title": [
+    "THIN MOON,",
+    "DARK SKY"
+   ],
+   "fireballs": [
+    {
+     "on": "look",
+     "plus": 0.1,
+     "from": [
+      -0.36,
+      0.5
+     ],
+     "to": [
+      0.18,
+      0.18
+     ]
+    }
+   ],
+   "say": [
+    {
+     "text": "The moon will be just a thin crescent, so it won't spoil the show.",
+     "src": [
+      "es"
+     ]
+    },
+    {
+     "text": "All you need now is a clear sky. So, look up.",
+     "src": [],
+     "pause": 0.4
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "close",
+     "on": "won't",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "clear",
+     "on": "All",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "look",
+     "on": "look",
+     "plus": -0.2,
+     "sound": "rumble",
+     "vol": 0.7
+    }
+   ],
+   "titleOff": "clear",
+   "cuts": [
+    {
+     "on": "close",
+     "shot": "moon",
+     "eye": [
+      [
+       -1.5,
+       -3,
+       16
+      ],
+      [
+       0.5,
+       -2.2,
+       15
+      ]
+     ],
+     "aim": [
+      [
+       4.2,
+       -1.4,
+       0
+      ],
+      [
+       4.0,
+       -0.8,
+       0
+      ]
+     ],
+     "fov": 40
+    },
+    {
+     "on": "clear",
+     "shot": "hill"
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "at": 11.9,
+  "title": [
+   "100 METEORS",
+   "AN HOUR"
+  ]
+ }
 }

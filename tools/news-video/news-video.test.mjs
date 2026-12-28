@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { problems, stale, thin } from './story.mjs'
+import { problems, stale, thin, twin } from './story.mjs'
 import { parseFeed, group } from './fetch.mjs'
 
 test('现有新闻稿都过关，缺出处或只有一家的过不了', () => {
@@ -11,7 +11,7 @@ test('现有新闻稿都过关，缺出处或只有一家的过不了', () => {
     delete story.scenes[0].say[0].src
     assert.match(problems(story).join(), /没标出处/)
   }
-  const one = { date: '2026-01-01', sources: { a: { name: 'A', url: 'https://a.com' } }, scenes: [{ say: [{ text: 'x', src: ['a'] }] }] }
+  const one = { date: '2026-01-01', cover: { at: 3, title: ['A', 'B'] }, sources: { a: { name: 'A', url: 'https://a.com' } }, scenes: [{ say: [{ text: 'x', src: ['a'] }] }] }
   assert.match(problems(one).join(), /少于两家/)
 })
 
@@ -38,4 +38,11 @@ test('读得懂两种订阅格式，并把两家同报的排前', () => {
   assert.equal(rdf[0].time, Date.UTC(2026, 11, 28, 10))
   const [top] = group([rss[1], rss[0], ...rdf])
   assert.deepEqual(top.map(x => x.outlet), ['A', 'B'])
+})
+
+test('最近十条用过的布景、运镜、配乐不能再用', () => {
+  const make = (shot, eye, root) => ({ date: '2026-01-01', music: { root }, scenes: [{ kind: 'storm', shot, cuts: [{ shot, eye }] }, { kind: 'map' }] }), old = make('street', [1, 2, 3], 40)
+  assert.deepEqual(twin(make('grid', [4, 5, 6], 41), [old]), [])
+  assert.equal(twin(make('street', [4, 5, 6], 41), [old]).length, 1)
+  assert.equal(twin(make('street', [1, 2, 3], 40), [old]).length, 3)
 })

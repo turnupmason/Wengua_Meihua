@@ -34,7 +34,7 @@ export const envFrom = name => { let t; pending.push(new Promise(ok => files.loa
 // 倒影：把镜头翻到水平面下再拍一遍，地面和水面按屏幕位置取用
 export function mirror(scale = .5) {
   const rt = new THREE.WebGLRenderTarget(W * scale, H * scale, { type: THREE.HalfFloatType }), cam = new THREE.PerspectiveCamera(), up = [new THREE.Plane(new THREE.Vector3(0, 1, 0), -.005)]
-  return { texture: rt.texture, shoot(scene, from, target, hide) { cam.copy(from); cam.position.y *= -1; cam.up.set(0, 1, 0); cam.lookAt(target.x, -target.y, target.z); hide.forEach(o => o.visible = false); gl.clippingPlanes = up; gl.setRenderTarget(rt); gl.clear(); gl.render(scene, cam); gl.setRenderTarget(null); gl.clippingPlanes = []; hide.forEach(o => o.visible = true) } }
+  return { texture: rt.texture, shoot(scene, from, target, hide) { cam.copy(from); cam.position.y *= -1; cam.up.set(0, 1, 0); cam.lookAt(target.x, -target.y, target.z); const was = hide.map(o => o.visible); hide.forEach(o => o.visible = false); gl.clippingPlanes = up; gl.setRenderTarget(rt); gl.clear(); gl.render(scene, cam); gl.setRenderTarget(null); gl.clippingPlanes = []; hide.forEach((o, n) => o.visible = was[n]) } }
 }
 
 // ---------- 烟火：每团是一张正对镜头的片，用噪声侵蚀出火舌和烟 ----------

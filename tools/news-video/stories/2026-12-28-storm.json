@@ -1,24 +1,872 @@
 {
- "date": "2026-12-28", "cut": "flash", "voice": "am_michael", "speed": 1.12, "music": { "root": 41, "bpm": 110 },
+ "date": "2026-12-28",
+ "cut": "flash",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "music": {
+  "root": 41,
+  "bpm": 110
+ },
  "sources": {
-  "nbc": { "name": "NBC News", "url": "https://www.nbcnews.com/weather/storms/noreaster-christmas-new-years-holiday-travel-rcna616595" },
-  "sr": { "name": "Bloomberg via The Spokesman-Review", "url": "https://www.spokesman.com/stories/2026/dec/28/storm-set-to-batter-us-northeast-canceling-hundred/" }
+  "nbc": {
+   "name": "NBC News",
+   "url": "https://www.nbcnews.com/weather/storms/powerful-easter-threatens-60-million-floods-high-winds-east-coast-rcna616737"
+  },
+  "cnn": {
+   "name": "CNN",
+   "url": "https://www.wxow.com/news/national/bomb-cyclone-nor-easter-dumps-2-feet-of-snow-knocks-out-power-for-600-000/article_f547aebf-2a45-5687-9fcd-b2b3e78045ef.html"
+  },
+  "cnndead": {
+   "name": "CNN",
+   "url": "https://www.ksl.com/article/51655082/multiple-dead-as-bomb-cyclone-noreaster-hammers-east-coast"
+  },
+  "upi": {
+   "name": "UPI",
+   "url": "https://www.yahoo.com/news/weather-news/articles/noreaster-rocks-east-coast-more-170729082.html"
+  },
+  "faa": {
+   "name": "Yahoo News",
+   "url": "https://www.yahoo.com/news/weather-news/articles/nor-easter-causes-major-travel-172746183.html"
+  },
+  "goth": {
+   "name": "Gothamist",
+   "url": "https://gothamist.com/news/nj-rivers-flooding-tens-of-thousands-without-power-in-monday-noreaster"
+  },
+  "abc7": {
+   "name": "ABC7 New York",
+   "url": "https://abc7ny.com/live-updates/nyc-noreaster-live-updates-flood-watch-wind-rain/20197312/entry/20202016/"
+  },
+  "accu": {
+   "name": "AccuWeather",
+   "url": "https://www.accuweather.com/en/weather-news/bomb-cyclone-hammers-mid-atlantic-and-northeast-with-snow-flooding-and-power-outages/1981296"
+  }
  },
  "scenes": [
-  { "kind": "storm", "shot": "sat", "dim": 0.5, "title": ["63 MILLION", "UNDER FLOOD ALERTS"], "titleOff": "bomb", "cards": [ { "on": "bomb", "big": "WEATHER BOMB", "y": 380, "size": 190 } ],
-   "say": [ { "text": "A powerful storm is slamming the East Coast, right in the holiday travel rush.", "src": ["nbc", "sr"] }, { "text": "About sixty-three million people, from North Carolina to Maine, are under flood alerts.", "src": ["nbc"] }, { "text": "It was forecast to strengthen so fast, meteorologists call it a weather bomb.", "src": ["sr", "nbc"] } ],
-   "fx": [ { "do": "blow", "plus": 0.1, "sound": "rumble" }, { "do": "bomb", "on": "bomb", "plus": -0.25, "sound": "boom", "shake": 16 } ] },
-  { "kind": "storm", "shot": "street", "sign": false, "dim": 0.5, "cards": [ { "on": "nj", "strip": "NEW JERSEY: STATE OF EMERGENCY", "y": 330, "size": 72, "off": "rain" }, { "on": "rain", "strip": "NEARLY 3 INCHES OF RAIN", "y": 330, "size": 92, "off": "gust" }, { "on": "gust", "big": "60 MPH GUSTS", "y": 370, "size": 180 } ],
-   "say": [ { "text": "New Jersey declared a state of emergency in all twenty-one counties.", "src": ["nbc"] }, { "text": "New York City was told to expect nearly three inches of rain, and wind gusts up to sixty miles an hour.", "src": ["nbc", "sr"] } ],
-   "fx": [ { "do": "nj", "on": "emergency", "plus": -0.3, "sound": "stamp" }, { "do": "rain", "on": "three", "plus": -0.1, "sound": "thunder" }, { "do": "gust", "on": "sixty", "plus": -0.1, "sound": "swish" } ] },
-  { "kind": "storm", "shot": "board", "dim": 0.55, "title": ["740+ FLIGHTS", "CANCELED"],
-   "say": [ { "text": "By early Monday, more than seven hundred forty flights were already canceled. New York and Boston had the most.", "src": ["sr"] } ],
-   "fx": [ { "do": "flip", "on": "hundred", "sound": "tick", "times": 26, "every": 0.07 } ] },
-  { "kind": "storm", "shot": "snow", "dim": 0.45, "title": ["UP TO 16 INCHES", "IN THE MOUNTAINS"],
-   "say": [ { "text": "In the mountains upstate, it's snow. The Catskills and Adirondacks could get twelve to sixteen inches.", "read": "In the mountains upstate, it's snow. The Catskills and Adirondacks could get twelve to sixteen inches.", "src": ["nbc"] } ],
-   "fx": [ { "do": "pile", "on": "twelve", "plus": -0.6, "sound": "swish" } ] },
-  { "kind": "storm", "shot": "street", "dim": 0.5, "cards": [ { "on": "dont", "strip": "DON'T DRIVE INTO FLOODWATER", "y": 340, "size": 78 } ],
-   "say": [ { "text": "The message from officials: avoid unnecessary travel. And never drive through a flooded road.", "src": ["nbc", "sr"], "pause": 0.4 } ],
-   "fx": [ { "do": "dont", "on": "never", "plus": -0.1, "sound": "stamp" } ] }
- ]
+  {
+   "kind": "storm",
+   "shot": "sat",
+   "dim": 0.5,
+   "title": [
+    "BOMB CYCLONE",
+    "HITS EAST COAST"
+   ],
+   "titleOff": "near",
+   "cuts": [
+    {
+     "on": "near",
+     "shot": "sat",
+     "eye": [
+      [
+       -3,
+       -9,
+       19
+      ],
+      [
+       -1.5,
+       -7,
+       15
+      ]
+     ],
+     "aim": [
+      [
+       -1.5,
+       0.6,
+       0
+      ],
+      [
+       -0.8,
+       1.2,
+       0
+      ]
+     ],
+     "fov": 40
+    },
+    {
+     "on": "maine",
+     "shot": "sat",
+     "eye": [
+      [
+       2,
+       -3,
+       25
+      ],
+      [
+       3.4,
+       -1,
+       23
+      ]
+     ],
+     "aim": [
+      [
+       0.6,
+       2.2,
+       0
+      ],
+      [
+       1.6,
+       3.4,
+       0
+      ]
+     ],
+     "fov": 40
+    }
+   ],
+   "cards": [
+    {
+     "on": "near",
+     "big": "60 MILLION",
+     "y": 370,
+     "size": 200
+    },
+    {
+     "on": "near",
+     "strip": "UNDER FLOOD WATCHES",
+     "y": 500,
+     "size": 84
+    }
+   ],
+   "say": [
+    {
+     "text": "A bomb cyclone is hammering the East Coast.",
+     "src": [
+      "cnn",
+      "accu"
+     ]
+    },
+    {
+     "text": "Sixty million people, from North Carolina to Maine, are under flood watches.",
+     "src": [
+      "nbc",
+      "upi"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "blow",
+     "sound": "rumble"
+    },
+    {
+     "do": "near",
+     "on": "Sixty",
+     "plus": -0.1,
+     "sound": "stamp",
+     "shake": 8,
+     "slow": 7
+    },
+    {
+     "do": "maine",
+     "on": "Maine",
+     "plus": -0.3,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "storm",
+   "shot": "grid",
+   "dim": 0.55,
+   "cuts": [
+    {
+     "on": "wire",
+     "shot": "wire"
+    },
+    {
+     "on": "tip",
+     "shot": "wire",
+     "eye": [
+      [
+       -1.2,
+       1.3,
+       8.5
+      ],
+      [
+       0,
+       1.6,
+       7.6
+      ]
+     ],
+     "aim": [
+      [
+       2.0,
+       2.9,
+       0
+      ],
+      [
+       2.1,
+       2.8,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "cards": [
+    {
+     "on": "dark",
+     "count": [
+      0,
+      600000,
+      1.3
+     ],
+     "post": "+",
+     "y": 380,
+     "size": 220,
+     "off": "wire",
+     "step": 1000
+    },
+    {
+     "on": "dark",
+     "strip": "HOMES AND BUSINESSES IN THE DARK",
+     "y": 500,
+     "size": 66,
+     "off": "wire"
+    }
+   ],
+   "say": [
+    {
+     "text": "More than six hundred thousand homes and businesses have lost power.",
+     "src": [
+      "upi",
+      "cnn"
+     ]
+    },
+    {
+     "text": "The worst of it is in Virginia and West Virginia.",
+     "src": [
+      "nbc",
+      "cnn"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "dark",
+     "on": "six",
+     "plus": -0.1,
+     "sound": "stamp",
+     "times": 3,
+     "every": 0.8,
+     "vol": 0.6
+    },
+    {
+     "do": "wire",
+     "on": "The",
+     "sound": "thunder",
+     "shake": 10,
+     "slow": 5
+    },
+    {
+     "do": "tip",
+     "on": "Virginia",
+     "sound": "tick",
+     "times": 5,
+     "every": 0.09
+    }
+   ]
+  },
+  {
+   "kind": "storm",
+   "shot": "snow",
+   "dim": 0.45,
+   "cuts": [
+    {
+     "on": "ruler",
+     "shot": "snow",
+     "eye": [
+      [
+       -1.2,
+       4.6,
+       3.6
+      ],
+      [
+       -0.5,
+       4.5,
+       2.9
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.3,
+       0
+      ],
+      [
+       0,
+       4.2,
+       0
+      ]
+     ],
+     "fov": 44
+    }
+   ],
+   "title": [
+    "ALMOST 2 FEET",
+    "OF SNOW"
+   ],
+   "say": [
+    {
+     "text": "Parts of those states got nearly two feet of snow.",
+     "src": [
+      "nbc",
+      "cnn"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "pile",
+     "sound": "swish"
+    },
+    {
+     "do": "ruler",
+     "on": "nearly",
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "storm",
+   "shot": "street",
+   "sign": false,
+   "dim": 0.5,
+   "cuts": [
+    {
+     "on": "car",
+     "shot": "street",
+     "sign": false,
+     "eye": [
+      [
+       -2.6,
+       0.55,
+       3.2
+      ],
+      [
+       -3.3,
+       0.5,
+       1.6
+      ]
+     ],
+     "aim": [
+      [
+       -6.2,
+       0.7,
+       -3.6
+      ],
+      [
+       -6.0,
+       0.8,
+       -3.8
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "wind",
+     "shot": "street",
+     "sign": false,
+     "eye": [
+      [
+       -1.2,
+       2.6,
+       1.6
+      ],
+      [
+       0.4,
+       2.8,
+       0.8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.2,
+       -9
+      ],
+      [
+       0,
+       5.2,
+       -9
+      ]
+     ],
+     "fov": 60
+    },
+    {
+     "on": "gust",
+     "shot": "street",
+     "sign": false,
+     "eye": [
+      [
+       0.6,
+       4.6,
+       -5.2
+      ],
+      [
+       1.2,
+       4.8,
+       -5.8
+      ]
+     ],
+     "aim": [
+      [
+       2.5,
+       5.1,
+       -9
+      ],
+      [
+       2.6,
+       5.2,
+       -9
+      ]
+     ],
+     "fov": 48
+    }
+   ],
+   "cards": [
+    {
+     "on": "nj",
+     "strip": "NEW JERSEY: STATE OF EMERGENCY",
+     "y": 330,
+     "size": 72,
+     "off": "car"
+    },
+    {
+     "on": "wind",
+     "big": "70+ MPH GUSTS",
+     "y": 370,
+     "size": 170
+    }
+   ],
+   "say": [
+    {
+     "text": "New Jersey is under a state of emergency, and its rivers are flooding.",
+     "src": [
+      "goth",
+      "accu"
+     ]
+    },
+    {
+     "text": "In Paterson, cars were abandoned in the water.",
+     "src": [
+      "abc7"
+     ]
+    },
+    {
+     "text": "Near Atlantic City, the wind topped seventy miles an hour.",
+     "src": [
+      "upi",
+      "goth"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "nj",
+     "on": "New",
+     "plus": 0.2,
+     "sound": "stamp"
+    },
+    {
+     "do": "rivers",
+     "on": "rivers",
+     "sound": "thunder"
+    },
+    {
+     "do": "car",
+     "on": "In",
+     "sound": "rumble",
+     "vol": 0.7
+    },
+    {
+     "do": "wind",
+     "on": "Near",
+     "sound": "jet",
+     "vol": 0.7
+    },
+    {
+     "do": "gust",
+     "on": "topped",
+     "plus": -0.1,
+     "sound": "thunder",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "kind": "storm",
+   "shot": "tarmac",
+   "dim": 0.5,
+   "cuts": [
+    {
+     "on": "flip",
+     "shot": "board",
+     "eye": [
+      [
+       -2.4,
+       5.2,
+       24
+      ],
+      [
+       1.2,
+       6.2,
+       22
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.9,
+       0
+      ],
+      [
+       0,
+       6.1,
+       0
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "close",
+     "shot": "board",
+     "eye": [
+      [
+       2.6,
+       9.6,
+       8.6
+      ],
+      [
+       2.0,
+       8.6,
+       7.6
+      ]
+     ],
+     "aim": [
+      [
+       1.6,
+       9.2,
+       0
+      ],
+      [
+       1.4,
+       8.2,
+       0
+      ]
+     ],
+     "fov": 44
+    }
+   ],
+   "cards": [
+    {
+     "on": "count",
+     "count": [
+      0,
+      1000,
+      1.0
+     ],
+     "post": "+",
+     "y": 380,
+     "size": 240,
+     "off": "flip",
+     "step": 10
+    },
+    {
+     "on": "count",
+     "strip": "FLIGHTS CANCELED",
+     "y": 510,
+     "size": 92,
+     "off": "flip"
+    }
+   ],
+   "say": [
+    {
+     "text": "More than a thousand flights were canceled, right in the holiday rush.",
+     "src": [
+      "cnn",
+      "upi"
+     ]
+    },
+    {
+     "text": "And flights heading into Newark were held on the ground.",
+     "src": [
+      "faa"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "count",
+     "on": "thousand",
+     "plus": -0.2,
+     "sound": "stamp"
+    },
+    {
+     "do": "flip",
+     "on": "right",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 18,
+     "every": 0.07,
+     "vol": 0.5
+    },
+    {
+     "do": "close",
+     "on": "Newark",
+     "plus": -0.5,
+     "sound": "swish"
+    },
+    {
+     "do": "held",
+     "on": "held",
+     "sound": "stamp",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "kind": "storm",
+   "shot": "street",
+   "sign": true,
+   "dim": 0.6,
+   "cuts": [
+    {
+     "on": "multi",
+     "shot": "street",
+     "sign": false,
+     "eye": [
+      [
+       0,
+       1.0,
+       -7
+      ],
+      [
+       0,
+       1.15,
+       -10
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.2,
+       -60
+      ],
+      [
+       0,
+       3.2,
+       -60
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "warn",
+     "shot": "street",
+     "sign": true,
+     "eye": [
+      [
+       2.2,
+       1.3,
+       1.6
+      ],
+      [
+       1.0,
+       1.5,
+       0.6
+      ]
+     ],
+     "aim": [
+      [
+       0.1,
+       1.7,
+       -5.2
+      ],
+      [
+       0,
+       1.6,
+       -5.2
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "never",
+     "shot": "street",
+     "sign": false,
+     "eye": [
+      [
+       0.6,
+       1.5,
+       -9.6
+      ],
+      [
+       1.6,
+       1.3,
+       -10.4
+      ]
+     ],
+     "aim": [
+      [
+       5.7,
+       0.9,
+       -17
+      ],
+      [
+       5.8,
+       0.9,
+       -17
+      ]
+     ],
+     "fov": 44
+    },
+    {
+     "on": "days",
+     "shot": "street",
+     "sign": false,
+     "eye": [
+      [
+       0,
+       9,
+       12
+      ],
+      [
+       0,
+       13,
+       9
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0,
+       -20
+      ],
+      [
+       0,
+       1,
+       -24
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "after",
+     "shot": "sat",
+     "eye": [
+      [
+       1,
+       -6,
+       26
+      ],
+      [
+       1,
+       -8,
+       33
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "fov": 42
+    }
+   ],
+   "cards": [
+    {
+     "on": "dead",
+     "strip": "THE STORM HAS TURNED DEADLY",
+     "y": 340,
+     "size": 78,
+     "bg": "#0b1020",
+     "off": "warn"
+    },
+    {
+     "on": "never",
+     "strip": "DON'T DRIVE INTO FLOODWATER",
+     "y": 340,
+     "size": 84,
+     "off": "days"
+    },
+    {
+     "on": "days",
+     "strip": "RIVERS STAY HIGH FOR DAYS",
+     "y": 340,
+     "size": 84,
+     "bg": "#1d58b8"
+    }
+   ],
+   "say": [
+    {
+     "text": "The storm has turned deadly, with multiple people killed.",
+     "src": [
+      "cnndead",
+      "accu"
+     ],
+     "pause": 0.35
+    },
+    {
+     "text": "Officials say, stay off the roads. Never drive into floodwater.",
+     "src": [
+      "nbc",
+      "goth"
+     ]
+    },
+    {
+     "text": "And some rivers could stay high for days after the rain stops.",
+     "src": [
+      "goth"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "dead",
+     "on": "storm",
+     "plus": -0.1
+    },
+    {
+     "do": "warn",
+     "on": "Officials",
+     "sound": "stamp"
+    },
+    {
+     "do": "days",
+     "on": "And",
+     "sound": "thunder"
+    },
+    {
+     "do": "never",
+     "on": "Never",
+     "plus": -0.05,
+     "sound": "stamp"
+    },
+    {
+     "do": "after",
+     "on": "after",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "multi",
+     "on": "multiple",
+     "plus": -0.1
+    }
+   ]
+  }
+ ],
+ "cover": {
+  "at": 28.6,
+  "title": [
+   "BOMB",
+   "CYCLONE"
+  ]
+ }
 }

@@ -124,6 +124,7 @@ function camera(t) {
 }
 
 function text(str, x, y, size, { font = 'Anton', color = '#fff', align = 'center', max = 940, shadow = true } = {}) {
+  if (window.covering) return
   const f = s => `${font === 'Inter' ? '800 ' : ''}${s}px ${font}`
   g.font = f(size); const w = g.measureText(str).width
   if (w > max) g.font = f(size * max / w)
@@ -142,6 +143,7 @@ function flag(code, cx, cy, w) {
   g.beginPath(); g.roundRect(cx - w / 2, cy - h / 2, w, h, 9); g.clip(); g.drawImage(flags[code], cx - w / 2, cy - h / 2, w, h); g.restore()
 }
 const strip = (str, cx, y, size, bg, fg) => {
+  if (window.covering) return
   g.font = `${size}px Anton`; const w = Math.min(g.measureText(str).width, 900) + 56
   g.fillStyle = bg; g.fillRect(cx - w / 2, y - size * 1.08, w, size * 1.42); text(str, cx, y, size, { color: fg, max: 900, shadow: false })
 }
@@ -256,7 +258,9 @@ window.draw = t => {
   if (SETS[s.kind]) SETS[s.kind](s, local, t, i)
   else if (Stage.has(s)) hud(s, local, t, i)
   else { map(t, i, s, local); grad(0, 700, .7); KIND[s.kind](s, local, t, i) }
-  grad(H, 1330, Stage.has(s) ? .5 : .85); g.setTransform(1, 0, 0, 1, 0, 0); cut(t); captions(t, timing.scenes[i].words); if (t > timing.outro) outro(t - timing.outro, t); if (t < timing.intro) intro(t, t)
+  grad(H, 1330, Stage.has(s) ? .5 : .85); g.setTransform(1, 0, 0, 1, 0, 0); if (window.covering) return; cut(t); captions(t, timing.scenes[i].words); if (t > timing.outro) outro(t - timing.outro, t); if (t < timing.intro) intro(t, t)
 }
+// 封面：片中一个画面，去掉字幕，换成大标题；稿子里写 cover: { at, title: [上, 下] }
+window.cover = () => { const { at, title: [a, b] } = story.cover; window.covering = true; draw(at); window.covering = false; const q = g.createLinearGradient(0, 0, 0, 900); q.addColorStop(0, 'rgba(4,7,13,.8)'); q.addColorStop(1, 'rgba(4,7,13,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 900); let z = 190; do g.font = `${z}px Anton`; while (Math.max(g.measureText(a).width, g.measureText(b).width + 60) > 980 && z--); text(a, W / 2, 285, z, {}); strip(b, W / 2, 290 + z * 1.16, z, RED, '#fff'); return c.toDataURL('image/jpeg', .93).slice(23) }
 window.shot = t => { draw(t); return c.toDataURL('image/jpeg', .93).slice(23) }
 </script>
