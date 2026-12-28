@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises'
 import { basename, dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
-import { problems, stale } from './story.mjs'
+import { problems, stale, thin } from './story.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url)), FPS = 30
 const file = resolve(process.argv[2] ?? ''), redo = process.argv[3]?.endsWith('-') ? parseInt(process.argv[3]) : 0, stills = redo ? null : process.argv[3]?.split(',').map(Number)
@@ -18,6 +18,8 @@ if (bad.length) { console.error('稿子没过关：\n' + bad.join('\n')); proces
 
 const out = join(root, 'out', basename(file, '.json')); mkdirSync(out, { recursive: true })
 if (spawnSync(join(root, '.venv/bin/python'), [join(root, 'voice.py'), file, out], { stdio: 'inherit' }).status) process.exit(1)
+
+const flat = thin(story, read(join(out, 'timing.json'))); if (flat.length) { console.error('画面太单薄：\n' + flat.join('\n')); if (!stills) process.exit(1) }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' }
 const server = createServer(async (req, res) => {
@@ -45,7 +47,7 @@ if (stills) {
   const pages = [first.page, (await open()).page, (await open()).page], frames = Math.ceil(first.total * FPS)
   const video = join(out, 'video.mp4'), fresh = join(out, 'new.mp4')
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-i', join(out, 'voice.wav'),
-    ...(redo ? ['-i', video, '-filter_complex', `[2:v]trim=end=${redo},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[a];[0:v]scale=out_range=tv,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1[v]`, '-map', '[v]', '-map', '1:a'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', fresh], { stdio: ['pipe', 'inherit', 'inherit'] })
+    ...(redo ? ['-i', video, '-filter_complex', `[2:v]trim=end=${redo},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[a];[0:v]scale=out_range=tv,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1[v]`, '-map', '[v]', '-map', '1:a'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-af', 'volume=5dB,alimiter=limit=0.84:level=0', '-ar', '48000', '-movflags', '+faststart', '-shortest', fresh], { stdio: ['pipe', 'inherit', 'inherit'] })
   const done = once(ff, 'close')
   for (let f = redo * FPS; f < frames; f += pages.length) {
     const batch = await Promise.all(pages.map((p, k) => f + k < frames ? p.evaluate(t => shot(t), (f + k) / FPS) : null))

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { problems, stale } from './story.mjs'
+import { problems, stale, thin } from './story.mjs'
 import { parseFeed, group } from './fetch.mjs'
 
 test('现有新闻稿都过关，缺出处或只有一家的过不了', () => {
@@ -22,6 +22,14 @@ test('布景太像的不让出，动作等的词没念到也不让出', () => {
   assert.equal(stale(make('2026-01-02', ['a', 'b', 'd'], 'y'), [old]).length, 1)
   assert.deepEqual(stale(make('2026-01-02', ['a', 'd', 'e'], 'y'), [old]), [])
   assert.match(problems({ ...old, scenes: [{ ...scene('a'), fx: [{ do: 'x', on: 'rain' }] }] }).join(), /没念到：rain/)
+})
+
+test('镜头太少或画面停太久的不让出，用户通过的除外', () => {
+  const scene = { cuts: [{}, {}, {}], say: [] }, story = { scenes: [scene, scene, scene] }, timing = { outro: 9, scenes: [0, 3, 6].map(start => ({ start, fx: [] })) }
+  assert.deepEqual(thin(story, timing), [])
+  assert.match(thin({ scenes: [scene] }, timing).join(), /只有 4 个镜头/)
+  assert.match(thin(story, { ...timing, outro: 12 }).join(), /6.0 秒起画面 6.0 秒没有变化/)
+  assert.deepEqual(thin({ approved: '用户通过', scenes: [scene] }, timing), [])
 })
 
 test('读得懂两种订阅格式，并把两家同报的排前', () => {

@@ -9,7 +9,7 @@ export const loadFans = () => loadFans.once ??= (async () => { fans = await Prom
 
 // 观众：把真模型在几种姿势下各拍一张，几千个座位共用这些照片
 const CELL = [160, 224], COLS = 24, ROWS = 4
-function fanSheet(colors) {
+export function fanSheet(colors, turn = 0) { // turn = π 拍背影：镜头在观众身后时用
   const rt = new THREE.WebGLRenderTarget(CELL[0] * COLS, CELL[1] * ROWS, { samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), s = new THREE.Scene(), cam = new THREE.OrthographicCamera(-.8, .8, 2.24, 0, -5, 5)
   s.add(new THREE.HemisphereLight('#cfe0ff', '#4a3a30', 1.6)); const k = new THREE.DirectionalLight('#fff', 2.6); k.position.set(1, 3, 2); s.add(k)
   const keep = gl.toneMapping, bg = new THREE.Color(); gl.getClearColor(bg); const ba = gl.getClearAlpha(); gl.toneMapping = THREE.NoToneMapping; gl.setClearColor(0, 0); gl.setRenderTarget(rt); gl.clear(); gl.autoClear = false
@@ -19,7 +19,7 @@ function fanSheet(colors) {
     g.scene.traverse(o => { if (o.isMesh) { const n = o.material.name; o.frustumCulled = false; o.material = plain(n === 'Skin' ? skins[(c * 7 + (c >> 2)) % 6] : /Hair/.test(n) ? hairs[(c * 5 + (c >> 3)) % 6] : /Shirt/.test(n) ? colors[(c * 5 + (c >> 3)) % colors.length] : /Pants/.test(n) ? pants[c % 4] : n === 'Eyes' ? '#111' : '#d8d8d8', .8); o.material.name = n } })
     const pick = n => g.animations.find(a => a.name.endsWith(n))
     ;[['Sitting', 4], ['Clapping', .35], ['Clapping', .85], ['Idle', 1 + c * .2]].forEach(([n, t], r) => {
-      mx.stopAllAction(); mx.clipAction(pick(n)).play(); mx.setTime(t); g.scene.scale.setScalar(1); g.scene.position.set(0, 0, 0); g.scene.rotation.y = (rnd(c * 4 + r) - .5) * .7; g.scene.updateMatrixWorld(true)
+      mx.stopAllAction(); mx.clipAction(pick(n)).play(); mx.setTime(t); g.scene.scale.setScalar(1); g.scene.position.set(0, 0, 0); g.scene.rotation.y = turn + (rnd(c * 4 + r) - .5) * .7; g.scene.updateMatrixWorld(true)
       if (r === 3) g.scene.traverse(o => { if (/^UpperArm|^Upper_?Arm/i.test(o.name)) { const up = new THREE.Vector3(/L$|\.L|_L|L_/.test(o.name) || o.getWorldPosition(new THREE.Vector3()).x > 0 ? .45 : -.45, 1, .15).normalize(), child = o.children.find(x => x.isBone); if (!child) return; const a = o.getWorldPosition(new THREE.Vector3()), d = child.getWorldPosition(new THREE.Vector3()).sub(a).normalize(), q = new THREE.Quaternion().setFromUnitVectors(d, up), wq = o.getWorldQuaternion(new THREE.Quaternion()), pq = o.parent.getWorldQuaternion(new THREE.Quaternion()); o.quaternion.copy(pq.invert().multiply(q.multiply(wq))); o.updateMatrixWorld(true) } })
       let lo = 1e9, hi = -1e9; g.scene.traverse(o => { if (o.isBone) { const y = o.getWorldPosition(new THREE.Vector3()).y; if (/foot|head/i.test(o.name) || r) { lo = Math.min(lo, y); hi = Math.max(hi, y) } } }); size.setFromObject(g.scene)
       const h = g.scene.userData.h ??= (() => { const b = g.scene.getObjectByName('Head') ?? g.scene; return b.getWorldPosition(new THREE.Vector3()).y })(); cam.top = 2.24; const f = r ? 1.62 / Math.max(.2, headHeight(g)) : g.scene.userData.f; if (r === 1) g.scene.userData.f = f
@@ -33,13 +33,13 @@ const headBone = g => { let b; g.scene.traverse(o => { if (o.isBone && /^head/i.
 const headHeight = g => headBone(g).getWorldPosition(new THREE.Vector3()).y - lowest(g)
 const lowest = g => { let y = 1e9; g.scene.traverse(o => { if (o.isBone) y = Math.min(y, o.getWorldPosition(new THREE.Vector3()).y) }); return y }
 
-function crowd(seats, sheet) { // seats: [x,y,z,朝向]
+export function crowd(seats, sheet) { // seats: [x,y,z,朝向]
   const g = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(.86, 1.2).translate(0, .6, 0)), a = new Float32Array(seats.length * 4), b = new Float32Array(seats.length * 2)
   seats.forEach((s, n) => { a.set(s, n * 4); b.set([Math.floor(rnd(n * 3.7) * COLS), rnd(n * 1.9)], n * 2) }); g.setAttribute('seat', new THREE.InstancedBufferAttribute(a, 4)); g.setAttribute('who', new THREE.InstancedBufferAttribute(b, 2))
   g.instanceCount = seats.length
   const m = new THREE.ShaderMaterial({ uniforms: { sheet: { value: sheet }, t: { value: 0 }, wild: { value: 0 }, dim: { value: .3 }, blur: { value: 1.6 } }, side: THREE.DoubleSide,
     vertexShader: `attribute vec4 seat;attribute vec2 who;uniform float t,wild;varying vec2 u;varying float lit;void main(){float k=who.y,up=step(1.-wild*.85,fract(k*7.31)),beat=t*(1.6+k)+k*20.;float row=up<.5?(fract(k*13.7)<.25+wild*.5?1.+step(.5,fract(beat*1.4)):0.):(fract(k*5.1)<.62?3.:1.+step(.5,fract(beat*1.4)));
-      vec3 p=position*vec3(1.86,1.86,1.);p.y+=up*abs(sin(beat*3.))*.16-.42*(1.-step(.5,row))+ (row<.5?0.:-.02);p.x+=sin(beat)*.02;float c=cos(seat.w),s=sin(seat.w);vec3 w=vec3(p.x*c,p.y,-p.x*s)+seat.xyz;u=vec2((who.x+uv.x)/${COLS}.,(row+uv.y)/${ROWS}.);lit=.55+.75*fract(k*3.3);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
+      vec3 p=position*vec3(1.86,1.86,1.);p.y+=up*abs(sin(beat*3.))*.16-.42*(1.-step(.5,row))+ (row<.5?0.:-.02);p.x+=sin(beat)*.02;float c=cos(seat.w),s=sin(seat.w);vec3 w=vec3(p.x*c,p.y,-p.x*s)+seat.xyz;u=vec2((who.x+uv.x)/${COLS}.,(row+uv.y)/${ROWS}.);lit=.55+.75*fract(k*3.3);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(w,1.);}`,
     fragmentShader: `uniform sampler2D sheet;uniform float dim,blur;varying vec2 u;varying float lit;void main(){vec4 k=texture2D(sheet,u,blur);if(k.a<.42)discard;gl_FragColor=vec4(k.rgb/k.a*lit*dim,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>

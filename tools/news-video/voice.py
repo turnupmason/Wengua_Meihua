@@ -7,9 +7,10 @@ import soundfile as sf
 HERE = Path(__file__).parent
 MODEL = HERE / "voice-model"
 RATE = 24000
-GAP, SCENE_GAP, INTRO, TAIL = 0.14, 0.25, 1.6, 3.1  # 句间、场景间、统一片头、统一片尾（秒）
-HOST = "am_puck", 1.12  # 片头片尾每条都用同一个声音
-HELLO, BYE = "Globe Out Loud!", "Follow, for more news every day."
+GAP, SCENE_GAP, INTRO, TAIL = 0.14, 0.25, 2.0, 3.1  # 句间、场景间、统一片头、统一片尾（秒）
+HISS = 0.03  # 旧版的观众白噪声是 0.25，正常配乐加敲击不到 0.01
+HOST = "am_michael", 0.98  # 片头片尾每条都用同一个声音；三个声音里只有它念频道名次次能听清
+HELLO, BYE = "Globe Out Loud.", "Follow, for more news every day."
 
 
 def speaker(voice, speed):
@@ -79,8 +80,8 @@ def sound(kind, seed=1):
         e, t = _env(n(2.2), 0.004, 0.5)
         return 0.8 * e * np.sin(2 * np.pi * (38 * t + 9 * (1 - np.exp(-t * 9)))) + 0.16 * e * _noise(len(t), 30, seed)
     if kind == "jet":
-        t = np.arange(n(2.6)) / RATE
-        return 0.11 * np.exp(-(((t - 1.2) / 0.55) ** 2)) * (_noise(len(t), 9, seed) + 0.5 * np.sin(2 * np.pi * (900 - 220 * t) * t))
+        t = np.arange(n(2.2)) / RATE
+        return 0.12 * np.exp(-(((t - 1) / 0.42) ** 2)) * _noise(len(t), 48, seed)
     if kind == "rumble":
         t = np.arange(n(4.5)) / RATE
         return 0.13 * np.minimum(t / 0.5, 1) * np.clip((4.5 - t) / 2, 0, 1) * _noise(len(t), 70, seed)
@@ -90,18 +91,21 @@ def sound(kind, seed=1):
     if kind == "stamp":
         e, t = _env(n(0.4), 0.001, 0.07)
         return 0.6 * e * np.sin(2 * np.pi * 85 * t) + 0.14 * e * _noise(len(t), 5, seed)
-    if kind == "swish":
-        t = np.arange(n(0.35)) / RATE
-        return 0.12 * np.sin(np.pi * t / 0.35) ** 2 * np.diff(_noise(len(t) + 1, 3, seed))
-    if kind == "crowd":
-        t = np.arange(n(5)) / RATE
-        return 0.10 * np.minimum(t / 0.3, 1) * np.clip((5 - t) / 2.5, 0, 1) * (np.diff(_noise(len(t) + 1, 14, seed)) * 3 + _noise(len(t), 18, seed) * 0.5) * (1 + 0.25 * np.sin(2 * np.pi * 5.3 * t))
+    if kind == "swish":  # 一阵低沉的风，不带嘶嘶声
+        t = np.arange(n(0.4)) / RATE
+        return 0.13 * np.sin(np.pi * t / 0.4) ** 2 * _noise(len(t), 36, seed)
+    if kind == "win":  # 赢了：两下明亮的和弦。原来用白噪声装观众欢呼，用户嫌吵
+        t = np.arange(n(1.6)) / RATE
+        return sum(0.10 * (t >= d) * np.exp(-np.maximum(0, t - d) / 0.4) * np.sin(2 * np.pi * f * (t - d)) for d, k in [(0, 1), (0.16, 1.335)] for f in [k * 392, k * 493.88, k * 587.33, k * 784])
+    if kind == "pop":  # 连着数数、连着进球用的轻响
+        e, t = _env(n(0.12), 0.002, 0.03)
+        return 0.4 * e * np.sin(2 * np.pi * (330 * t + 4 * (1 - np.exp(-t * 60))))
     if kind == "horn":
         t = np.arange(n(1.1)) / RATE
         return 0.10 * np.minimum(t / 0.02, 1) * np.clip((1.1 - t) / 0.1, 0, 1) * np.sign(np.sin(2 * np.pi * 233 * t)) * (0.7 + 0.3 * np.sin(2 * np.pi * 349 * t))
     if kind == "tick":
         e, t = _env(n(0.12), 0.001, 0.03)
-        return 0.35 * e * np.sin(2 * np.pi * 1150 * t)
+        return 0.22 * e * np.sin(2 * np.pi * 880 * t)
     if kind == "sting":  # 频道片尾：三个上行音，每条都一样，听熟了就认得
         t = np.arange(n(2.0)) / RATE
         return sum(0.2 * (t >= d) * np.exp(-np.maximum(0, t - d) / 0.45) * (np.sin(2 * np.pi * f * (t - d)) + 0.35 * np.sin(4 * np.pi * f * (t - d))) for d, f in [(0, 392), (0.13, 523.25), (0.26, 783.99)])
@@ -121,7 +125,7 @@ def bed(seconds, cuts, music):
     out += 0.016 * np.exp(-(t % (step / 2)) / 0.12) * np.sign(np.sin(2 * np.pi * freq * t))
     if music.get("beat"):
         off = (t + step) % (2 * step)
-        out += 0.035 * np.exp(-off / 0.07) * _noise(len(t), 2, 3) + 0.010 * np.exp(-(t % (step / 2)) / 0.02) * np.diff(_noise(len(t) + 1, 1, 4))
+        out += 0.03 * np.exp(-off / 0.05) * _noise(len(t), 10, 3)
     for cut in cuts:
         k = int(0.5 * RATE)
         w = _noise(k, 24, 1) * np.sin(np.linspace(0, np.pi, k)) ** 2 * 0.045
@@ -148,7 +152,7 @@ def main(story_path, out):
     story = json.loads(Path(story_path).read_text())
     name, speak = speaker(story.get("voice", "am_michael"), story.get("speed", 1.08))
     host = speaker(*HOST)[1]
-    parts, scenes, at = [(0.22, np.asarray(host(HELLO), dtype=np.float32))], [], INTRO - 0.1  # 片头喊完频道名就开讲
+    parts, scenes, at = [(0.3, np.asarray(host(HELLO), dtype=np.float32))], [], INTRO + 0.05  # 片头喊完频道名就开讲
     for scene in story["scenes"]:
         start, words = at, []
         for line in scene["say"]:
@@ -178,9 +182,16 @@ def main(story_path, out):
     for fx in (f for s in scenes for f in s["fx"] if f.get("sound")):
         for k in range(fx.get("times", 1)):
             put(fx["t"] + k * fx.get("every", 0.1), sound(fx["sound"], k + 1) * fx.get("vol", 1) * 0.8)
-    for t, kind, vol in [(0.02, "stamp", 0.9), (0.05, "sting", 1), (INTRO - 0.45, "swish", 1.6), (at + 0.05, "swish", 1.2), (at + 0.12, "sting", 1)]:
+    for t, kind, vol in [(0.02, "stamp", 0.8), (0.02, "sting", 0.6), (INTRO - 0.5, "swish", 1), (at + 0.05, "swish", 1), (at + 0.12, "sting", 0.8)]:
         put(t, sound(kind) * vol)
-    mix = speech + duck * (track + bed(total, [s["start"] for s in scenes[1:]], story.get("music", {}))[: len(track)])
+    under = duck * (track + bed(total, [s["start"] for s in scenes[1:]], story.get("music", {}))[: len(track)])
+    # 关口：高频（2.5 千赫以上）底噪连响半秒以上，就是用户说的「嗖嗖嗖好吵」，不许出片
+    step = RATE // 20
+    high = np.sqrt((np.diff(under, 2)[: len(under) // step * step - step].reshape(-1, step) ** 2).mean(1))  # 每 50 毫秒的高频响度
+    hiss = np.lib.stride_tricks.sliding_window_view(high, 10).min(1)  # 半秒里最轻的那一刻都这么响，才算连响；单下敲击不算
+    if hiss.max() > HISS:
+        raise SystemExit(f"音效太吵：{hiss.argmax() / 20:.1f} 秒起一直嘶嘶响（{hiss.max():.4f}，上限 {HISS}），换个音效或调小 vol")
+    mix = speech + under
     sf.write(Path(out) / "voice.wav", np.tanh(mix * 0.95), RATE)
     timing = {"voice": name, "total": round(total, 3), "intro": INTRO, "outro": round(at, 3), "scenes": scenes}
     (Path(out) / "timing.json").write_text(json.dumps(timing))
