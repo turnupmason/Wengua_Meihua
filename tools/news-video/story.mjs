@@ -6,8 +6,8 @@ export function stale(story, earlier) {
   const kinds = story.scenes.map(s => s.kind)
   return [...earlier].filter(o => o !== story).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).flatMap(old => {
     const seen = new Set(old.scenes.map(s => s.kind)), same = kinds.filter(k => seen.has(k)).length
-    return [...(same * 2 > kinds.length ? [`和 ${old.dateLabel} 那条重复了 ${same}/${kinds.length} 个布景`] : []),
-      ...(old.voice === story.voice && JSON.stringify(old.music) === JSON.stringify(story.music) ? [`配音和配乐与 ${old.dateLabel} 那条一样`] : [])]
+    return [...(same * 2 > kinds.length ? [`和 ${old.date} 那条重复了 ${same}/${kinds.length} 个布景`] : []),
+      ...(old.voice === story.voice && JSON.stringify(old.music) === JSON.stringify(story.music) ? [`配音和配乐与 ${old.date} 那条一样`] : [])]
   })
 }
 

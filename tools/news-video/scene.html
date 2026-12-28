@@ -8,6 +8,8 @@ body{margin:0;background:#04070d}canvas{display:block}
 <script src="node_modules/d3-array/dist/d3-array.min.js"></script>
 <script src="node_modules/d3-geo/dist/d3-geo.min.js"></script>
 <script src="node_modules/topojson-client/dist/topojson-client.min.js"></script>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="sets3d.js"></script>
 <script src="fx.js"></script>
 <script src="sets.js"></script>
 <script>
@@ -88,9 +90,17 @@ window.load = async (storyPath, timingPath) => {
   const codes = new Set(story.scenes.flatMap(s => [s.flag, ...(s.beats ?? []).map(x => x.flag), ...(s.sides ?? []).map(x => x.flag)]).filter(Boolean))
   for (const k of codes) { flags[k] = Object.assign(document.createElement('canvas'), { width: 640, height: 480 }); flags[k].getContext('2d').drawImage(await image(`node_modules/flag-icons/flags/4x3/${k}.svg`), 0, 0, 640, 480) }
   await Promise.all(['100px Anton', '800 40px Inter'].map(f => document.fonts.load(f)))
+  await Stage.prepare(story, flags)
   return timing.total
 }
 
+// 三维画面落到画布上，再把最亮的地方晕开、四角压暗，像镜头拍的
+const small = Object.assign(document.createElement('canvas'), { width: 216, height: 384 }).getContext('2d', { willReadFrequently: false })
+function stage(s, ...a) {
+  g.drawImage(Stage.frame(s, ...a), 0, 0, W, H); small.globalCompositeOperation = 'copy'; small.filter = 'brightness(.62) contrast(3.2) blur(5px)'; small.drawImage(c, 0, 0, 216, 384); small.filter = 'none'
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'screen'; g.globalAlpha = .5; g.imageSmoothingQuality = 'high'; g.drawImage(small.canvas, 0, 0, W, H); g.restore()
+  const v = g.createRadialGradient(W / 2, H * .5, 620, W / 2, H * .5, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = v; g.fillRect(0, 0, W, H)
+}
 const since = (name, i) => clock - (timing.scenes[i].fx.find(f => f.do === name)?.t ?? 1e9)
 const wordTime = (i, word) => timing.scenes[i].words.find(w => w.w.replace(/\W/g, '') === word)?.t
 // 镜头路线：每幕开头用一秒多移到位，念到国名就转过去
@@ -136,6 +146,11 @@ const strip = (str, cx, y, size, bg, fg) => {
   g.fillStyle = bg; g.fillRect(cx - w / 2, y - size * 1.08, w, size * 1.42); text(str, cx, y, size, { color: fg, max: 900, shadow: false })
 }
 
+// 起伏的明暗：几层平滑噪声叠成高度，再按左上方来光算阴影；首尾相接
+const shade = (cells, gain, rough) => { const N = 512, h = new Float32Array(N * N), c = Object.assign(document.createElement('canvas'), { width: N, height: N }), x = c.getContext('2d'), d = x.createImageData(N, N); for (let o = 0, a = 1; o < 6; o++, a *= rough) { const p = cells << o; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = i / N * p, v = j / N * p, m = Math.floor(u), n = Math.floor(v), e = ease(u - m), f = ease(v - n), r = (q, w) => rnd(q % p + (w % p) * 71.7 + o * 501); h[j * N + i] += a * Math.abs(lerp(lerp(r(m, n), r(m + 1, n), e), lerp(r(m, n + 1), r(m + 1, n + 1), e), f) * 2 - 1) } }
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const s = 128 + gain * (h[((j + 1) % N) * N + (i + 1) % N] - h[j * N + i]), n = (j * N + i) * 4; d.data[n] = d.data[n + 1] = d.data[n + 2] = s; d.data[n + 3] = 255 } x.putImageData(d, 0, 0); return c }
+const relief = shade(5, 900, .52), waves = shade(9, 380, .5)
+
 function map(t, i, s, local) {
   const cam = camera(t), R = cam.zoom
   const near = clamp((R - 1200) / 2400)
@@ -149,13 +164,18 @@ function map(t, i, s, local) {
     g.globalAlpha = near; const sea = g.createRadialGradient(W / 2, CY, 100, W / 2, CY, 1250); sea.addColorStop(0, '#123a63'); sea.addColorStop(1, '#061226'); g.fillStyle = sea; g.fillRect(0, 0, W, H)
     const grid = new Path2D(path(d3.geoGraticule().step(R > 9000 ? [1, 1] : [5, 5]).extent([[cam.at[0] - span * 2, Math.max(-85, cam.at[1] - span * 2)], [cam.at[0] + span * 2, Math.min(85, cam.at[1] + span * 2)]])())); g.strokeStyle = 'rgba(140,190,240,.14)'; g.lineWidth = 2; g.stroke(grid)
     for (const [w, a] of [[46, .08], [24, .12], [10, .2]]) { g.strokeStyle = `rgba(90,180,255,${a})`; g.lineWidth = w; g.lineJoin = 'round'; g.stroke(land) }
-    g.fillStyle = '#35544c'; g.fill(land); g.globalAlpha = 1
+    g.shadowColor = 'rgba(0,8,20,.7)'; g.shadowBlur = 22; g.shadowOffsetY = 12; g.fillStyle = '#4a6b57'; g.fill(land); g.shadowColor = 'transparent'; g.shadowBlur = g.shadowOffsetY = 0; g.globalAlpha = 1
   }
   g.strokeStyle = 'rgba(255,255,255,.42)'; g.lineWidth = 1.6; g.stroke(land)
   const lit = (ids, color, a) => { const p = new Path2D(); shapes.forEach(([id, one]) => ids.includes(id) && p.addPath(one)); g.globalAlpha = a; g.fillStyle = color; g.fill(p); g.globalAlpha = 1; g.strokeStyle = '#fff'; g.lineWidth = 3.5; g.stroke(p) }
   if (s.highlight) lit(s.highlight, RED, i ? .8 : .8 * ease((t - 1) / .8))
   for (const b of s.beats ?? []) if (t > wordTime(i, b.word) - .1) lit([b.id], stanceColor(b.stance), .72)
 
+  if (near) { // 地形起伏和海面水纹：贴图钉在地图上，跟着镜头走
+    const o = proj([Math.round(cam.at[0] / 20) * 20, Math.round(cam.at[1] / 20) * 20]), k = R / 9000 * 1.1; g.save(); g.globalCompositeOperation = 'overlay'
+    for (const [tile, area, a, z, dx] of [[waves, null, .5, .8, t * 5], [relief, land, .95, 1, 0]]) { const p = g.createPattern(tile, 'repeat'); p.setTransform(new DOMMatrix([k * z, 0, 0, k * z, o[0] + dx, o[1]])); g.globalAlpha = near * a; g.fillStyle = p; area ? g.fill(area) : g.fillRect(0, 0, W, H) }
+    g.restore()
+  }
   if (s.raid) raid(s, i, proj, local)
   if (s.pins) {
     const pts = s.pins.map(p => proj(p.at)), k = ease((local - 1.2) / .5)
@@ -185,8 +205,7 @@ function raid(s, i, proj, local) {
     const p = pos(k0), q = pos(k0 + .01); contrail(Array.from({ length: 14 }, (_, m) => pos(k0 - .26 + m * .02)), 6); jet(...p, Math.atan2(q[1] - p[1], q[0] - p[0]) + Math.PI / 2, s.raid.size ?? .95, clock)
     if (drop > 0 && boom < .3) for (let m = 0; m < 2; m++) { const k = (drop - m * .12) / (drop - boom); if (k <= 0 || k >= 1) continue; const b = d => { const o = pos(k0 - d * .1); return [lerp(o[0], goal[0] + (n - 1.5) * 34, d), lerp(o[1], goal[1] + m * 24, d * d)] }, [bx, by] = b(k), [cx, cy] = b(k + .02); contrail(Array.from({ length: 9 }, (_, z) => b(Math.max(0, k - .24 + z * .03))), 4); bomb(bx, by, Math.atan2(cy - by, cx - bx) + Math.PI / 2 + Math.PI, 1) }
   }
-  for (let n = 0; n < 6; n++) explosion(goal[0] + (rnd(n) - .5) * 150, goal[1] + (rnd(n + 9) - .5) * 80, boom - n * .13, .75, n * 13)
-  if (boom > .6) fire(...goal, .8, clock, 5)
+  if (boom > 0) { g.save(); g.globalCompositeOperation = 'multiply'; for (let n = 0; n < 5; n++) glow(goal[0] + (rnd(n) - .5) * 160 + boom * 14, goal[1] - boom * 26 * n * .3, 150 + 60 * ease(boom), [[0, `rgba(30,26,26,${.55 * ease(boom / .6)})`], [1, 'rgba(60,50,50,0)']]); g.globalCompositeOperation = 'screen'; g.drawImage(Stage.burn(fx => { for (let n = 0; n < 6; n++) fx.blast([goal[0] + (rnd(n) - .5) * 170, -goal[1] - (rnd(n + 9) - .5) * 70, n], boom - n * .13, 62, n * 13); if (boom > .5) for (const x of [-60, 10, 70]) fx.fire([goal[0] + x, -goal[1] - 10, 5], clock, 34, x + 100, ease((boom - .5) / .6)) }), 0, 0, W, H); g.restore() }
 }
 
 function title(lines, local, y = 330) {
@@ -235,8 +254,7 @@ window.draw = t => {
   const grad = (y0, y1, a) => { const q = g.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, `rgba(4,7,13,${a})`); q.addColorStop(1, 'rgba(4,7,13,0)'); g.fillStyle = q; g.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)) }
   if (SETS[s.kind]) SETS[s.kind](s, local, t, i)
   else { map(t, i, s, local); grad(0, 700, .7); KIND[s.kind](s, local, t, i) }
-  grad(H, 1330, .85); g.setTransform(1, 0, 0, 1, 0, 0); cut(t); captions(t, timing.scenes[i].words)
-  text(story.dateLabel, 70, 130, 40, { font: 'Inter', align: 'left', color: '#e6ecf2' })
+  grad(H, 1330, Stage.has(s) ? .5 : .85); g.setTransform(1, 0, 0, 1, 0, 0); cut(t); captions(t, timing.scenes[i].words)
 }
 window.shot = t => { draw(t); return c.toDataURL('image/jpeg', .93).slice(23) }
 </script>

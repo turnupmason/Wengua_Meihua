@@ -1,6 +1,5 @@
 {
  "date": "2026-12-27",
- "dateLabel": "DEC 27, 2026",
  "cut": "ball",
  "voice": "am_fenrir",
  "speed": 1.12,
@@ -126,6 +125,7 @@
     },
     {
      "text": "No Shai Gilgeous-Alexander. No Chet Holmgren. No Jalen Williams.",
+     "read": "No Shay Gilljus Alexander. No Chet Holmgren. No Jaylen Williams.",
      "src": [
       "ap",
       "espn"
@@ -372,9 +372,11 @@
   },
   {
    "kind": "shots",
+   "each": 1.81,
    "players": [
     {
      "cue": "p1",
+     "hero": [5, 6],
      "num": "3",
      "name": "JARED McCAIN",
      "line": "5 THREES",
@@ -394,11 +396,12 @@
     },
     {
      "cue": "p2",
+     "hero": [0, 1, 4],
+     "look": 1,
      "num": "44",
      "name": "NIKOLA TOPIC",
      "line": "5-FOR-5 FROM THREE",
      "points": 20,
-     "each": 0.36,
      "shots": [
       [36, 24, 3],
       [24, 28, 3],
@@ -421,6 +424,7 @@
     },
     {
      "text": "Nikola Topic went five for five from deep, for a career-high twenty.",
+     "read": "Neekola Toe-pitch went five for five from deep, for a career-high twenty.",
      "src": [
       "ap",
       "espn"
@@ -429,25 +433,15 @@
     }
    ],
    "fx": [
-    {
-     "do": "p1",
-     "on": "Jared",
-     "sound": "swish",
-     "plus": 0.0,
-     "times": 10,
-     "every": 0.3
-    },
-    {
-     "do": "p2",
-     "on": "Nikola",
-     "sound": "swish",
-     "times": 7,
-     "every": 0.36
-    }
+    { "do": "p1", "on": "Jared" },
+    { "do": "in1", "on": "Jared", "plus": 1.5, "sound": "swish", "times": 2, "every": 1.81 },
+    { "do": "p2", "on": "Nikola" },
+    { "do": "in2", "on": "Nikola", "plus": 1.08, "sound": "swish", "times": 3, "every": 1.81 }
    ]
   },
   {
    "kind": "buzzer",
+   "men": [["3", "McCAIN", 0], ["44", "TOPIC", 1], ["34", "K. WILLIAMS", 2], ["15", "MARA", 3], ["18", "CLIFFORD", 4]],
    "teams": [
     {
      "name": "OKC",

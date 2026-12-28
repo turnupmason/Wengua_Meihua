@@ -146,7 +146,7 @@ def main(story_path, out):
     for scene in story["scenes"]:
         start, words = at, []
         for line in scene["say"]:
-            audio = np.asarray(speak(line["text"]), dtype=np.float32)
+            audio = np.asarray(speak(line.get("read", line["text"])), dtype=np.float32)
             parts.append((at, audio))
             loud = np.flatnonzero(np.abs(audio) > 0.03 * np.abs(audio).max()) / RATE  # 去掉句子前后的静音
             words += words_of(line["text"], at + loud[0], loud[-1] - loud[0])
@@ -164,10 +164,14 @@ def main(story_path, out):
 
     for t, audio in parts:
         put(t, audio / max(1e-6, np.abs(audio).max()) * 0.85)
+    # 有人说话时把音效和配乐压低，别盖住地名、数字
+    talk = np.convolve((np.abs(track[::240]) > 0.03).astype(float), np.ones(25) / 25, "same")
+    duck = 1 - 0.68 * np.clip(np.interp(np.arange(len(track)), np.arange(len(talk)) * 240, talk) * 1.6, 0, 1)
+    speech, track = track, np.zeros_like(track)
     for fx in (f for s in scenes for f in s["fx"] if f.get("sound")):
         for k in range(fx.get("times", 1)):
             put(fx["t"] + k * fx.get("every", 0.1), sound(fx["sound"], k + 1) * fx.get("vol", 1) * 0.8)
-    mix = track + bed(total, [s["start"] for s in scenes[1:]], story.get("music", {}))[: len(track)]
+    mix = speech + duck * (track + bed(total, [s["start"] for s in scenes[1:]], story.get("music", {}))[: len(track)])
     sf.write(Path(out) / "voice.wav", np.tanh(mix * 0.95), RATE)
     timing = {"voice": name, "total": round(total, 3), "scenes": scenes}
     (Path(out) / "timing.json").write_text(json.dumps(timing))

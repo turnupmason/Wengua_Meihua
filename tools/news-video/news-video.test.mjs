@@ -17,7 +17,7 @@ test('现有新闻稿都过关，缺出处或只有一家的过不了', () => {
 
 test('布景太像的不让出，动作等的词没念到也不让出', () => {
   const scene = kind => ({ kind, say: [{ text: 'Two big storms', src: [] }] })
-  const make = (date, kinds, voice) => ({ date, dateLabel: date, voice, scenes: kinds.map(scene) })
+  const make = (date, kinds, voice) => ({ date, voice, scenes: kinds.map(scene) })
   const old = make('2026-01-01', ['a', 'b', 'c'], 'x')
   assert.equal(stale(make('2026-01-02', ['a', 'b', 'd'], 'y'), [old]).length, 1)
   assert.deepEqual(stale(make('2026-01-02', ['a', 'd', 'e'], 'y'), [old]), [])
