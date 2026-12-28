@@ -94,3 +94,23 @@ function crowd(y, t, wild = 0) { // 看台：人头起伏，偶尔闪光灯
   }
 }
 function beams(t, cols) { g.globalCompositeOperation = 'screen'; cols.forEach((col, n) => { const x = W * (n + .5) / cols.length, a = Math.sin(t * .8 + n * 1.7) * .35; at(x, -40, a, 1, () => { const q = g.createLinearGradient(0, 0, 0, 1300); q.addColorStop(0, `rgba(${col},.5)`); q.addColorStop(1, `rgba(${col},0)`); poly([[-14, 0], [14, 0], [210, 1300], [-210, 1300]], q) }) }); g.globalCompositeOperation = 'source-over' }
+
+// ---- 频道标志：张大嘴喊的地球，赤道是上嘴唇，两边冒声波。r 是整个标志的半径，k 0→1 是入场，t 让嘴和声波动 ----
+const BRAND = { name: 'GLOBE OUT LOUD', handle: '@globeoutloud', line: 'THE NEWS, ANIMATED DAILY', ink: '#0b1020', red: '#ff3b30', paper: '#fff8ea' }
+function logo(x, y, r, k = 1, t = 0) {
+  g.save(); g.translate(x, y); g.scale(r / 100, r / 100); g.lineCap = 'round'; g.lineJoin = 'round'
+  const R = 62, shout = pop(clamp((k - .4) / .3)) * (1 + .07 * Math.sin(t * 13)), n0 = pop(clamp(k * 2.2)); g.save(); g.scale(n0, n0)
+  g.fillStyle = BRAND.paper; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill(); g.beginPath(); g.arc(0, 0, R, 0, 7); g.clip()
+  g.strokeStyle = BRAND.ink; g.lineWidth = 7; const spin = (1 - ease(k / .5)) * 2.4; g.save(); g.beginPath(); g.rect(-R, -R, R * 2, R + 1); g.clip(); for (const a of [-.62, 0, .62]) { const q = Math.sin(a - spin); g.beginPath(); g.ellipse(0, 0, Math.abs(q) * R + .01, R, 0, q < 0 ? Math.PI / 2 : -Math.PI / 2, q < 0 ? Math.PI * 1.5 : Math.PI / 2); g.stroke() } g.restore()
+  g.beginPath(); g.moveTo(-R, 0); g.lineTo(R, 0); g.stroke()
+  const m = 47 * Math.max(.02, shout); g.beginPath(); g.moveTo(-45, 0); g.bezierCurveTo(-45, m * 1.28, 45, m * 1.28, 45, 0); g.closePath(); g.fillStyle = BRAND.ink; g.fill(); g.save(); g.clip(); g.fillStyle = BRAND.red; g.beginPath(); g.ellipse(0, m * 1.02, 27, m * .46, 0, 0, 7); g.fill(); g.restore(); g.restore()
+  g.strokeStyle = BRAND.paper; g.lineWidth = 9; for (const d of [-1, 1]) for (let n = 0; n < 2; n++) { const a = pop(clamp((k - .6 - n * .14) / .22)), q = R + 14 + n * 16 + Math.sin(t * 13 - n * 1.3) * 1.4, w = (.40 + n * .06) * a, c = d > 0 ? .12 : Math.PI - .12; if (a > 0) { g.beginPath(); g.arc(0, 0, q, c - w, c + w); g.stroke() } }
+  g.restore()
+}
+// 片尾：红底从中间撑满，标志弹出，频道名和账号
+function outro(d, t) {
+  g.fillStyle = BRAND.red; g.beginPath(); g.arc(W / 2, 820, ease(d / .32) * 1500, 0, 7); g.fill(); if (d < .1) return
+  g.save(); g.beginPath(); g.arc(W / 2, 820, ease(d / .32) * 1500, 0, 7); g.clip(); logo(W / 2, 690, 400, clamp((d - .12) / .75), t)
+  scaled(W / 2, 1180, pop((d - .42) / .3), () => text(BRAND.name, W / 2, 1230, 190, { color: BRAND.paper, shadow: false, max: 900 }))
+  g.globalAlpha = clamp((d - .7) / .25); text(BRAND.line, W / 2, 1335, 62, { color: BRAND.ink, shadow: false }); g.fillStyle = BRAND.ink; g.beginPath(); g.roundRect(W / 2 - 280, 1420, 560, 110, 55); g.fill(); g.fillStyle = BRAND.paper; g.font = '800 56px Inter'; g.textAlign = 'center'; g.fillText(BRAND.handle, W / 2, 1494); g.restore()
+}

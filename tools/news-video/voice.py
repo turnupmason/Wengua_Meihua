@@ -7,7 +7,7 @@ import soundfile as sf
 HERE = Path(__file__).parent
 MODEL = HERE / "voice-model"
 RATE = 24000
-GAP, SCENE_GAP, TAIL = 0.14, 0.25, 0.7  # 句间、场景间、片尾（秒）
+GAP, SCENE_GAP, TAIL = 0.14, 0.25, 2.3  # 句间、场景间、片尾频道标志（秒）
 
 
 def speaker(voice, speed):
@@ -100,6 +100,9 @@ def sound(kind, seed=1):
     if kind == "tick":
         e, t = _env(n(0.12), 0.001, 0.03)
         return 0.35 * e * np.sin(2 * np.pi * 1150 * t)
+    if kind == "sting":  # 频道片尾：三个上行音，每条都一样，听熟了就认得
+        t = np.arange(n(2.0)) / RATE
+        return sum(0.2 * (t >= d) * np.exp(-np.maximum(0, t - d) / 0.45) * (np.sin(2 * np.pi * f * (t - d)) + 0.35 * np.sin(4 * np.pi * f * (t - d))) for d, f in [(0, 392), (0.13, 523.25), (0.26, 783.99)])
     raise SystemExit(f"没有这个音效：{kind}")
 
 
@@ -171,9 +174,10 @@ def main(story_path, out):
     for fx in (f for s in scenes for f in s["fx"] if f.get("sound")):
         for k in range(fx.get("times", 1)):
             put(fx["t"] + k * fx.get("every", 0.1), sound(fx["sound"], k + 1) * fx.get("vol", 1) * 0.8)
+    put(at + 0.12, sound("sting"))
     mix = speech + duck * (track + bed(total, [s["start"] for s in scenes[1:]], story.get("music", {}))[: len(track)])
     sf.write(Path(out) / "voice.wav", np.tanh(mix * 0.95), RATE)
-    timing = {"voice": name, "total": round(total, 3), "scenes": scenes}
+    timing = {"voice": name, "total": round(total, 3), "outro": round(at, 3), "scenes": scenes}
     (Path(out) / "timing.json").write_text(json.dumps(timing))
     print(f"配音：{name}，{total:.1f} 秒")
 

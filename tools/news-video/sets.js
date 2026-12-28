@@ -82,6 +82,12 @@ const SETS = {
     const cd = go + 2.1; if (go < 0 && cd > 0) { const n = Math.min(3, Math.ceil(-go / .7)); scaled(215, 960, .8 + .5 * ((-go / .7) % 1), () => text(String(n), 215, 1080, 330, { color: '#fff' })) }
     if (go < .5) { g.globalAlpha = clamp(1 - go / .4); title(s.title, local); g.globalAlpha = 1 } if (since('odds', i) > 0 && go < 0) scaled(W / 2, 650, pop(since('odds', i) / .3), () => strip(s.odds, W / 2, 680, 92, '#ce0e2d', '#fff'))
   },
+  // 开场：首发亮相、让分，然后跳球
+  tipoff(s, local, t, i) {
+    const tip = since('tip', i), odds = since('odds', i); stage(s, { local, tip, back: odds + .5 }, t); if (tip > -.75) return
+    const q = g.createLinearGradient(0, 0, 0, 760); q.addColorStop(0, 'rgba(3,8,18,.85)'); q.addColorStop(1, 'rgba(3,8,18,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 760)
+    title(s.title, local); if (odds > 0) scaled(W / 2, 650, pop(odds / .3), () => strip(s.odds, W / 2, 680, 92, '#ce0e2d', '#fff'))
+  },
   // 比分走势：球拖着线跑，零线以上归客队，以下归主队
   margin(s, local, t, i) {
     g.filter = 'blur(9px) brightness(.5)'; stage(s, { local }, t); g.filter = 'none'; panel(50, 540, 980, 700, 30); title(s.title, local, 325)
@@ -93,12 +99,12 @@ const SETS = {
     ball(tip[0], tip[1] - 6, 44, now / 40); text(`${last[1]} – ${last[2]}`, W / 2, 1330, 110)
     const pk = since('peak', i); if (pk > 0) { for (const o of [0, .4]) { const r = (pk + o) % .8 / .8; g.beginPath(); g.arc(...tip, 50 + r * 120, 0, 7); g.strokeStyle = `rgba(255,90,110,${1 - r})`; g.lineWidth = 8; g.stroke() } scaled(tip[0] - 230, tip[1] - 90, pop(pk / .3), () => strip(s.callout, tip[0] - 230, tip[1] - 80, 70, '#ce0e2d', '#fff')) }
   },
-  // 雷暴：火箭钻进乌云，被闪电劈下来
-  storm(s, local, t, i) {
-    const hit = since('strike', i); stage(s, { local, hit }, t)
-    g.strokeStyle = 'rgba(170,200,240,.35)'; g.lineWidth = 3; for (let n = 0; n < 90; n++) { const rx = rnd(n) * 1200, ry = (rnd(n + 100) * H + t * 1900) % H; g.beginPath(); g.moveTo(rx, ry); g.lineTo(rx - 14, ry + 60); g.stroke() }
-    title(s.title, local, 325)
-    const run = since('run', i); if (run > -.1) { const p = clamp((hit - .2) / 1.5), [a0, b0] = s.from, [a1, b1] = s.to; scaled(W / 2, 1180, pop((run + .1) / .3), () => { g.fillStyle = 'rgba(4,8,18,.88)'; g.beginPath(); g.roundRect(120, 1070, 840, 230, 30); g.fill(); g.strokeStyle = '#4fb4f2'; g.lineWidth = 6; g.stroke(); text(s.teams[0], 290, 1135, 50, { color: '#4fb4f2' }); text(s.teams[1], 790, 1135, 50, { color: '#ff5a6e' }); text(String(Math.round(lerp(a0, a1, p))), 290, 1275, 140); text(String(Math.round(lerp(b0, b1, p))), 790, 1275, 140, { color: '#c3cbd6' }); text('–', W / 2, 1255, 110) }) }
+  // 得分潮：上方记分牌一球一跳
+  run(s, local, t, i) {
+    stage(s, { local }, t); let n = -1, at0 = 0, hit = -9; for (const p of s.plays) { const { score, end } = Stage.span(p); if (local < at0 + score) break; n++; hit = local - at0 - score; at0 += end }
+    const [x, y] = n < 0 ? s.from : s.plays[n].score, kick = Math.exp(-Math.max(0, hit) * 7) * (n < 0 ? 0 : 1); const q = g.createLinearGradient(0, 0, 0, 620); q.addColorStop(0, 'rgba(3,8,18,.9)'); q.addColorStop(1, 'rgba(3,8,18,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 620)
+    panel(120, 170, 840, 250, 26); text(s.teams[0], 290, 245, 56, { color: '#4fb4f2' }); text(s.teams[1], 790, 245, 56, { color: '#ff5a6e' }); scaled(290, 330, 1 + .28 * kick, () => text(String(x), 290, 395, 150, { color: kick > .3 ? AMBER : '#fff' })); text(String(y), 790, 395, 150, { color: '#c3cbd6' }); text('–', W / 2, 375, 110)
+    let k = 0, from = 0; while (k < s.plays.length - 1 && local >= from + Stage.span(s.plays[k]).end) from += Stage.span(s.plays[k++]).end; const p = s.plays[k]; scaled(W / 2, 500, pop((local - from) / .25), () => strip(`${p.name}  ${p.call}`, W / 2, 520, 66, '#0a6fc4', '#fff'))
   },
   // 投篮：三维球馆里真人动作出手，右下角是全场每一个进球的真实位置
   shots(s, local, t, i) {
