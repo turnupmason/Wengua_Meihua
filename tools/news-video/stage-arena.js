@@ -66,7 +66,7 @@ function courtArt(art) { // 标线和漆面，一像素不到一厘米
   })
 }
 
-function basket(style) {
+export function basket(style) {
   const g = new THREE.Group(), dark = plain('#14171c', .45, .6), pad = plain(style.key, .55), steel = plain('#8d959e', .3, .9), rim = plain('#e2461a', .38, .55, { emissive: '#401004', emissiveIntensity: .6 })
   // 玻璃篮板：白边、白框、铝合金外沿、底边软包
   const glass = board(1080, 640, c => { c.fillStyle = 'rgba(190,215,235,.10)'; c.fillRect(0, 0, 1080, 640); c.strokeStyle = 'rgba(255,255,255,.96)'; c.lineWidth = 30; c.strokeRect(15, 15, 1050, 610); c.lineWidth = 30; c.strokeRect(1080 / 2 - 180 + 15, 640 - 90 - 270 + 15, 330, 240); const q = c.createLinearGradient(0, 0, 1080, 640); q.addColorStop(.3, 'rgba(255,255,255,0)'); q.addColorStop(.42, 'rgba(255,255,255,.13)'); q.addColorStop(.5, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0, 0, 1080, 640) })

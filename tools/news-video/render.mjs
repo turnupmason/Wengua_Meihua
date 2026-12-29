@@ -49,7 +49,7 @@ if (stills) {
   const pages = [first.page, (await open()).page, (await open()).page], frames = Math.ceil(first.total * FPS)
   const video = join(out, 'video.mp4'), fresh = join(out, 'new.mp4')
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-i', join(out, 'voice.wav'),
-    ...(redo ? ['-i', video, '-filter_complex', `[2:v]trim=end=${redo},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[a];[0:v]scale=out_range=tv,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1[v]`, '-map', '[v]', '-map', '1:a'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-af', 'volume=5dB,alimiter=limit=0.84:level=0', '-ar', '48000', '-movflags', '+faststart', '-shortest', fresh], { stdio: ['pipe', 'inherit', 'inherit'] })
+    ...(redo ? ['-i', video, '-filter_complex', `[2:v]trim=end=${redo},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[a];[0:v]scale=out_range=tv,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1[v]`, '-map', '[v]', '-map', '1:a'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '13', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-af', 'volume=5dB,alimiter=limit=0.84:level=0', '-ar', '48000', '-movflags', '+faststart', '-shortest', fresh], { stdio: ['pipe', 'inherit', 'inherit'] })
   const done = once(ff, 'close')
   for (let f = redo * FPS; f < frames; f += pages.length) {
     const batch = await Promise.all(pages.map((p, k) => f + k < frames ? p.evaluate(t => shot(t), (f + k) / FPS) : null))

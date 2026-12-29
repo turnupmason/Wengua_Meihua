@@ -1,0 +1,1084 @@
+{
+ "cut": "flash",
+ "voice": "am_puck",
+ "speed": 1.04,
+ "music": {
+  "root": 53,
+  "bpm": 96
+ },
+ "cover": {
+  "at": 0.9,
+  "title": [
+   "ELEPHANT",
+   "LOST AT SEA"
+  ]
+ },
+ "post": {
+  "title": "An Elephant Was Drowning in the Ocean. Then the Navy Showed Up",
+  "text": "A Navy patrol in Sri Lanka spotted something in the waves. Not a boat. Not a whale. An exhausted elephant, fighting to stay afloat. How do you move an animal that can weigh 12,000 pounds? And why wasn't this the first time?\n\nSend this to someone who needs some good news today.\n\n#elephant #animals #rescue #srilanka #ocean #wildlife #goodnews #shorts"
+ },
+ "sources": {
+  "upi": {
+   "name": "UPI",
+   "url": "https://www.upi.com/Odd_News/2026/12/28/srilanka-elephant-rescue-sri-lanka-navy/4301798465616"
+  },
+  "navy": {
+   "name": "Sri Lanka Navy",
+   "url": "https://news.navy.lk/operations-news/2026/december/a-race-against-time-at-sea-sri-lanka-navy-saves-elephant-from-drowning-off-kirinda.html"
+  },
+  "news": {
+   "name": "Newswire",
+   "url": "https://www.newswire.lk/2026/12/26/sri-lanka-navy-rescues-elephant-struggling-at-sea-off-kirinda/"
+  },
+  "sos": {
+   "name": "Wildlife SOS",
+   "url": "https://news.wildlifesos.org/did-you-know-that-elephants-can-snorkel-heres-how/"
+  },
+  "smith": {
+   "name": "Smithsonian National Zoo",
+   "url": "https://nationalzoo.si.edu/animals/asian-elephant"
+  },
+  "ste": {
+   "name": "Save the Elephants",
+   "url": "https://savetheelephants.org/news/swimming-trunk-elephant-rescued-from-ocean-10-miles-off-sri-lanka-coast"
+  }
+ },
+ "scenes": [
+  {
+   "kind": "court",
+   "shot": "adrift",
+   "dim": 0.3,
+   "title": [
+    "AN ELEPHANT.",
+    "IN THE OCEAN."
+   ],
+   "cards": [],
+   "cuts": [
+    {
+     "on": "low",
+     "shot": "adrift",
+     "eye": [
+      [
+       5.4,
+       0.7,
+       4.6
+      ],
+      [
+       4.6,
+       0.8,
+       4.0
+      ]
+     ],
+     "aim": [
+      [
+       2.0,
+       0.9,
+       0
+      ],
+      [
+       2.0,
+       0.8,
+       0
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "far",
+     "shot": "adrift",
+     "eye": [
+      [
+       -4,
+       7,
+       12
+      ],
+      [
+       -1,
+       6,
+       10
+      ]
+     ],
+     "aim": [
+      [
+       0.8,
+       -0.4,
+       0
+      ],
+      [
+       0.8,
+       -0.2,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "There's an elephant in the ocean. And it's running out of strength.",
+     "src": [
+      "upi",
+      "navy"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "low",
+     "on": "ocean",
+     "plus": 0.15,
+     "sound": "swish"
+    },
+    {
+     "do": "far",
+     "on": "running",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "map",
+   "title": [
+    "KIRINDA,",
+    "SRI LANKA"
+   ],
+   "from": {
+    "at": [
+     84,
+     12
+    ],
+    "zoom": 900
+   },
+   "to": {
+    "at": [
+     80.9,
+     7.3
+    ],
+    "zoom": 6800
+   },
+   "highlight": [
+    "144"
+   ],
+   "pins": [
+    {
+     "name": "KIRINDA",
+     "at": [
+      81.33,
+      6.21
+     ],
+     "hit": true
+    }
+   ],
+   "say": [
+    {
+     "text": "Saturday morning, southern Sri Lanka. A Navy patrol is out on foot.",
+     "src": [
+      "navy",
+      "news"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "pin",
+     "on": "southern",
+     "plus": 0,
+     "sound": "pop"
+    },
+    {
+     "do": "walk",
+     "on": "patrol",
+     "plus": 0,
+     "sound": "tick",
+     "times": 4,
+     "every": 0.22
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "lookout",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "no1",
+     "strip": "NOT A BOAT",
+     "y": 330,
+     "size": 100,
+     "off": "no2"
+    },
+    {
+     "on": "no2",
+     "strip": "NOT A WHALE",
+     "y": 330,
+     "size": 100,
+     "off": "zoom"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "zoom",
+     "shot": "adrift",
+     "eye": [
+      [
+       4.4,
+       1.1,
+       6.0
+      ],
+      [
+       3.6,
+       1.2,
+       5.0
+      ]
+     ],
+     "aim": [
+      [
+       1.9,
+       0.9,
+       0
+      ],
+      [
+       1.9,
+       0.9,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "They spot something in the waves. It's not a boat. It's not a whale.",
+     "src": [
+      "navy",
+      "news"
+     ]
+    },
+    {
+     "text": "It's an elephant, struggling to stay afloat.",
+     "src": [
+      "navy",
+      "upi"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "no1",
+     "on": "boat",
+     "plus": -0.1,
+     "sound": "tick"
+    },
+    {
+     "do": "no2",
+     "on": "whale",
+     "plus": -0.1,
+     "sound": "tick"
+    },
+    {
+     "do": "zoom",
+     "on": "elephant",
+     "plus": -0.15,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "snorkel",
+   "dim": 0.35,
+   "title": [
+    "CAN ELEPHANTS",
+    "EVEN SWIM?"
+   ],
+   "titleOff": "yes",
+   "cards": [],
+   "cuts": [
+    {
+     "on": "yes",
+     "shot": "snorkel",
+     "eye": [
+      [
+       7,
+       -3.4,
+       10
+      ],
+      [
+       5.4,
+       -3.0,
+       9
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       -1.4,
+       0
+      ],
+      [
+       0.2,
+       -1.4,
+       0
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "legs",
+     "shot": "snorkel",
+     "eye": [
+      [
+       -1.2,
+       -5.2,
+       6.4
+      ],
+      [
+       1.4,
+       -5.0,
+       6.0
+      ]
+     ],
+     "aim": [
+      [
+       -0.4,
+       -2.4,
+       0
+      ],
+      [
+       -0.2,
+       -2.4,
+       0
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "trunk",
+     "shot": "snorkel",
+     "eye": [
+      [
+       4.4,
+       0.2,
+       7.6
+      ],
+      [
+       3.6,
+       0.5,
+       6.8
+      ]
+     ],
+     "aim": [
+      [
+       1.6,
+       0.5,
+       0
+      ],
+      [
+       1.8,
+       0.7,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "Wait. Can elephants even swim?",
+     "src": []
+    },
+    {
+     "text": "Yes. Really well. Their bodies float. Their legs paddle. And that trunk? It's a built-in snorkel.",
+     "src": [
+      "sos"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "yes",
+     "on": "Yes",
+     "plus": 0,
+     "sound": "win",
+     "vol": 0.5
+    },
+    {
+     "do": "legs",
+     "on": "legs",
+     "plus": -0.15,
+     "sound": "swish"
+    },
+    {
+     "do": "trunk",
+     "on": "trunk",
+     "plus": -0.15,
+     "sound": "swish"
+    },
+    {
+     "do": "snorkel",
+     "on": "built",
+     "plus": 0,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "current",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "drag",
+     "shot": "current",
+     "eye": [
+      [
+       5,
+       9,
+       14
+      ],
+      [
+       7.4,
+       9,
+       12.5
+      ]
+     ],
+     "aim": [
+      [
+       1.6,
+       0,
+       0.6
+      ],
+      [
+       3.4,
+       0,
+       -0.8
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "tired",
+     "shot": "adrift",
+     "eye": [
+      [
+       2.2,
+       2.4,
+       9
+      ],
+      [
+       2.0,
+       1.6,
+       7.6
+      ]
+     ],
+     "aim": [
+      [
+       1.2,
+       0.4,
+       0
+      ],
+      [
+       1.6,
+       0.5,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "The danger is the open sea. Currents can drag them out. And even great swimmers get exhausted.",
+     "src": [
+      "ste",
+      "upi"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "drag",
+     "on": "drag",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "tired",
+     "on": "even",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "towing",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "crew",
+     "shot": "towing",
+     "eye": [
+      [
+       14,
+       2.6,
+       7.4
+      ],
+      [
+       12.6,
+       2.8,
+       6.4
+      ]
+     ],
+     "aim": [
+      [
+       9.4,
+       0.9,
+       0
+      ],
+      [
+       9.2,
+       0.9,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "weigh",
+     "shot": "heavy"
+    },
+    {
+     "on": "dial",
+     "shot": "heavy",
+     "eye": [
+      [
+       -3,
+       6.6,
+       12.5
+      ],
+      [
+       -1.6,
+       7.0,
+       11.6
+      ]
+     ],
+     "aim": [
+      [
+       0.1,
+       7.4,
+       -1
+      ],
+      [
+       0.1,
+       7.6,
+       -1
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "So, Navy divers race out in an inflatable boat.",
+     "src": [
+      "navy",
+      "news"
+     ]
+    },
+    {
+     "text": "But how do you move an animal that can weigh twelve thousand pounds?",
+     "src": [
+      "smith"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "crew",
+     "on": "inflatable",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "weigh",
+     "on": "move",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "dial",
+     "on": "twelve",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "towing",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "eye",
+     "count": [
+      0,
+      60,
+      1.2
+     ],
+     "post": " MIN",
+     "pre": "~",
+     "y": 430,
+     "size": 240,
+     "off": "top"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "rope",
+     "shot": "towing",
+     "eye": [
+      [
+       -3.4,
+       3.2,
+       8.6
+      ],
+      [
+       -2.6,
+       2.8,
+       8.0
+      ]
+     ],
+     "aim": [
+      [
+       3.0,
+       0.5,
+       0
+      ],
+      [
+       3.4,
+       0.5,
+       0
+      ]
+     ],
+     "fov": 58
+    },
+    {
+     "on": "eye",
+     "shot": "towing",
+     "eye": [
+      [
+       5.2,
+       1.5,
+       4.2
+      ],
+      [
+       4.6,
+       1.5,
+       3.8
+      ]
+     ],
+     "aim": [
+      [
+       1.9,
+       0.8,
+       0
+      ],
+      [
+       1.9,
+       0.8,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "top",
+     "shot": "towing",
+     "eye": [
+      [
+       -3,
+       13,
+       10
+      ],
+      [
+       0,
+       14,
+       9
+      ]
+     ],
+     "aim": [
+      [
+       4.6,
+       0,
+       0
+      ],
+      [
+       4.6,
+       0,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "Very slowly. They tow it toward shore, for almost an hour.",
+     "src": [
+      "navy",
+      "news"
+     ]
+    },
+    {
+     "text": "One wave at a time.",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "rope",
+     "on": "tow",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "eye",
+     "on": "hour",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "top",
+     "on": "One",
+     "plus": -0.05,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "landfall",
+   "dim": 0.35,
+   "title": [
+    "SAFE ON",
+    "LAND"
+   ],
+   "cards": [],
+   "cuts": [
+    {
+     "on": "close",
+     "shot": "landfall",
+     "eye": [
+      [
+       4.8,
+       2.6,
+       9.4
+      ],
+      [
+       4.0,
+       2.9,
+       8.6
+      ]
+     ],
+     "aim": [
+      [
+       0.6,
+       3.0,
+       3
+      ],
+      [
+       0.7,
+       3.0,
+       3
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "wide",
+     "shot": "landfall",
+     "eye": [
+      [
+       -7,
+       5.4,
+       18
+      ],
+      [
+       -4,
+       6,
+       17
+      ]
+     ],
+     "aim": [
+      [
+       -0.4,
+       2.6,
+       2
+      ],
+      [
+       -0.4,
+       2.8,
+       2
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "And finally, land. The elephant is safe.",
+     "src": [
+      "navy",
+      "news"
+     ]
+    },
+    {
+     "text": "Wildlife officials took over from there.",
+     "src": [
+      "navy",
+      "upi"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "close",
+     "on": "safe",
+     "plus": -0.1,
+     "sound": "win"
+    },
+    {
+     "do": "wide",
+     "on": "officials",
+     "plus": -0.2,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "tenmiles",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "before",
+     "shot": "tenmiles",
+     "eye": [
+      [
+       -7,
+       4.4,
+       13
+      ],
+      [
+       -5,
+       4.8,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       -2.6,
+       2.6,
+       0
+      ],
+      [
+       -2.4,
+       2.6,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "back",
+     "shot": "tenmiles",
+     "eye": [
+      [
+       3,
+       4.2,
+       17
+      ],
+      [
+       5.4,
+       4.6,
+       16
+      ]
+     ],
+     "aim": [
+      [
+       -1,
+       2.8,
+       0
+      ],
+      [
+       2.6,
+       2.8,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "miles",
+     "shot": "tenmiles"
+    }
+   ],
+   "say": [
+    {
+     "text": "Now, the wildest part. This has happened before.",
+     "src": [
+      "upi",
+      "navy"
+     ]
+    },
+    {
+     "text": "In 2017, the same Navy found an elephant about ten miles out. That rescue took twelve hours.",
+     "src": [
+      "ste",
+      "upi"
+     ],
+     "read": "In twenty seventeen, the same Navy found an elephant about ten miles out. That rescue took twelve hours."
+    }
+   ],
+   "fx": [
+    {
+     "do": "before",
+     "on": "happened",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "back",
+     "on": "same",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "miles",
+     "on": "about",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "hours",
+     "on": "twelve",
+     "plus": -0.4,
+     "sound": "tick",
+     "times": 12,
+     "every": 0.1
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "landfall",
+   "dim": 0.25,
+   "cards": [
+    {
+     "on": "b",
+     "strip": "SHARE THE GOOD NEWS",
+     "y": 330,
+     "size": 100,
+     "bg": "#1d9a58"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "a",
+     "shot": "landfall",
+     "eye": [
+      [
+       0,
+       1.7,
+       12.5
+      ],
+      [
+       0.6,
+       1.9,
+       11.4
+      ]
+     ],
+     "aim": [
+      [
+       -0.2,
+       3.2,
+       3
+      ],
+      [
+       0,
+       3.2,
+       3
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "b",
+     "shot": "landfall",
+     "eye": [
+      [
+       9,
+       3.4,
+       17
+      ],
+      [
+       7,
+       3.8,
+       16
+      ]
+     ],
+     "aim": [
+      [
+       0.2,
+       3.2,
+       2
+      ],
+      [
+       0.2,
+       3.2,
+       2
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "So, somewhere in Sri Lanka, there's a Navy team that's very good at saving elephants.",
+     "src": []
+    },
+    {
+     "text": "Send this to someone who needs good news today.",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "a",
+     "on": "Navy",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "b",
+     "on": "Send",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "c",
+     "on": "needs",
+     "plus": 0,
+     "sound": "win",
+     "vol": 0.5
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-29"
+}

@@ -1,0 +1,1292 @@
+{
+ "cut": "flash",
+ "voice": "am_fenrir",
+ "speed": 1.08,
+ "music": {
+  "root": 46,
+  "bpm": 84
+ },
+ "cover": {
+  "at": 7.0,
+  "title": [
+   "HE SLEPT",
+   "THROUGH IT"
+  ]
+ },
+ "post": {
+  "title": "He Missed the 2:05 A.M. Call About Bombing Cuba",
+  "text": "Bombs hit Cuba at 1:57 a.m. Eight minutes later, a top senator got the call. He was asleep. So can a president strike another country without asking Congress, and could Congress stop him even if it wanted to? The answer is wilder than you'd think.\n\nIs that a safeguard, or a loophole? Tell us below.\n\n#trump #cuba #congress #warpowers #markwarner #politics #breakingnews #shorts"
+ },
+ "sources": {
+  "axios": {
+   "name": "Axios",
+   "url": "https://www.axios.com/2026/12/28/trump-cuba-strikes-congress-reactions"
+  },
+  "cbs": {
+   "name": "CBS News",
+   "url": "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/"
+  },
+  "local": {
+   "name": "Local 10",
+   "url": "https://www.local10.com/news/world/2026/12/28/us-military-strikes-in-cuba-here-is-official-operational-timeline/"
+  },
+  "abc": {
+   "name": "ABC News",
+   "url": "https://abcnews.com/US/wireStory/democrats-vow-quickly-restrain-trump-cuba-power-congress-139218879"
+  },
+  "rs": {
+   "name": "Responsible Statecraft",
+   "url": "https://responsiblestatecraft.org/congress-cuba-attack/"
+  },
+  "sen": {
+   "name": "U.S. Senate",
+   "url": "https://www.senate.gov/about/powers-procedures/declarations-of-war.htm"
+  },
+  "uh": {
+   "name": "USA Herald",
+   "url": "https://usaherald.com/trump-cuba-strike-war-powers-48-hour-deadline-congress/"
+  },
+  "pa": {
+   "name": "PoliAlert",
+   "url": "https://www.polialert.com/political-news/cuba-war-powers-congress-vote/"
+  },
+  "yem": {
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/amp/news/2019/5/2/us-senate-fails-to-override-trump-veto-on-yemen-war"
+  },
+  "ir": {
+   "name": "UPI",
+   "url": "https://www.upi.com/Top_News/US/2020/05/07/Senate-falls-short-of-overriding-Trump-veto-on-Iran-War-Powers-resolution/6001588895096/"
+  }
+ },
+ "scenes": [
+  {
+   "kind": "court",
+   "shot": "malecon",
+   "dim": 0.3,
+   "title": [
+    "HAVANA,",
+    "1:57 A.M."
+   ],
+   "titleOff": "bed",
+   "cards": [],
+   "cuts": [
+    {
+     "on": "bed",
+     "shot": "phones"
+    },
+    {
+     "on": "near",
+     "shot": "phones",
+     "eye": [
+      [
+       -2.4,
+       3.4,
+       15
+      ],
+      [
+       -0.6,
+       3.2,
+       13.8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       1.4,
+       1
+      ],
+      [
+       0,
+       1.5,
+       1
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "At one fifty-seven a.m., America bombed Cuba.",
+     "src": [
+      "local"
+     ]
+    },
+    {
+     "text": "Eight minutes later, a top senator got a call. He slept right through it.",
+     "src": [
+      "cbs",
+      "axios"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "bang",
+     "on": "bombed",
+     "plus": 0,
+     "sound": "boom",
+     "shake": 14
+    },
+    {
+     "do": "bed",
+     "on": "Eight",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "near",
+     "on": "top",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "ring",
+     "on": "call",
+     "plus": -0.5,
+     "sound": "tick",
+     "times": 12,
+     "every": 0.09,
+     "vol": 0.5
+    },
+    {
+     "do": "missed",
+     "on": "slept",
+     "plus": 0.05,
+     "sound": "stamp",
+     "shake": 8
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "exchange",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "close",
+     "shot": "exchange",
+     "eye": [
+      [
+       -6.5,
+       12,
+       13
+      ],
+      [
+       -5,
+       12.6,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       -3,
+       12.2,
+       0
+      ],
+      [
+       -2.6,
+       12.2,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "low",
+     "shot": "exchange",
+     "eye": [
+      [
+       6.6,
+       3.4,
+       14
+      ],
+      [
+       5,
+       3.2,
+       13
+      ]
+     ],
+     "aim": [
+      [
+       1.6,
+       4.2,
+       0
+      ],
+      [
+       1.2,
+       4.2,
+       0
+      ]
+     ],
+     "fov": 56
+    }
+   ],
+   "say": [
+    {
+     "text": "Trump says leaders were called before and during the strike. Some just didn't pick up.",
+     "src": [
+      "abc",
+      "cbs"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "answer",
+     "on": "before",
+     "plus": -0.1,
+     "sound": "pop",
+     "times": 3,
+     "every": 0.12
+    },
+    {
+     "do": "close",
+     "on": "during",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "ignore",
+     "on": "Some",
+     "plus": 0,
+     "sound": "horn",
+     "vol": 0.3
+    },
+    {
+     "do": "low",
+     "on": "pick",
+     "plus": -0.2,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "capitol",
+   "dim": 0.3,
+   "title": [
+    "DID HE HAVE",
+    "TO ASK?"
+   ],
+   "cards": [],
+   "cuts": [
+    {
+     "on": "low",
+     "shot": "capitol",
+     "eye": [
+      [
+       7,
+       1.8,
+       24
+      ],
+      [
+       4,
+       2,
+       22
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       16.4,
+       0
+      ],
+      [
+       0,
+       17,
+       0
+      ]
+     ],
+     "fov": 64
+    },
+    {
+     "on": "far",
+     "shot": "capitol"
+    }
+   ],
+   "say": [
+    {
+     "text": "But here's the real question. Did he have to ask them at all?",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "low",
+     "on": "real",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "bolt",
+     "on": "question",
+     "plus": 0,
+     "sound": "thunder",
+     "shake": 10
+    },
+    {
+     "do": "far",
+     "on": "ask",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "bolt",
+     "on": "all",
+     "plus": 0,
+     "sound": "boom",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "charter",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "wars",
+     "strip": "WARS DECLARED BY CONGRESS",
+     "y": 330,
+     "size": 84
+    }
+   ],
+   "cuts": [
+    {
+     "on": "near",
+     "shot": "charter",
+     "eye": [
+      [
+       -1.2,
+       11.4,
+       8.6
+      ],
+      [
+       0.6,
+       10.6,
+       8.0
+      ]
+     ],
+     "aim": [
+      [
+       -0.1,
+       0,
+       2.6
+      ],
+      [
+       0.1,
+       0,
+       2.8
+      ]
+     ],
+     "fov": 60
+    },
+    {
+     "on": "wars",
+     "shot": "wars"
+    },
+    {
+     "on": "end",
+     "shot": "wars",
+     "eye": [
+      [
+       9,
+       5.2,
+       12
+      ],
+      [
+       13.5,
+       5.4,
+       15
+      ]
+     ],
+     "aim": [
+      [
+       10.6,
+       5.8,
+       0
+      ],
+      [
+       15,
+       5.8,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "On paper, only Congress can declare war.",
+     "src": [
+      "sen"
+     ]
+    },
+    {
+     "text": "The catch? It hasn't declared one since World War Two.",
+     "src": [
+      "sen"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "lit",
+     "on": "declare",
+     "plus": -0.3,
+     "sound": "swish"
+    },
+    {
+     "do": "near",
+     "on": "declare",
+     "plus": 0.0,
+     "sound": "pop"
+    },
+    {
+     "do": "wars",
+     "on": "catch",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "end",
+     "on": "since",
+     "plus": -0.3,
+     "sound": "swish"
+    },
+    {
+     "do": "empty",
+     "on": "World",
+     "plus": -0.1,
+     "sound": "stamp",
+     "times": 4,
+     "every": 0.16,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "horns",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "left",
+     "shot": "horns",
+     "eye": [
+      [
+       -9,
+       4.4,
+       15
+      ],
+      [
+       -6,
+       5,
+       14
+      ]
+     ],
+     "aim": [
+      [
+       -1.6,
+       7.2,
+       0
+      ],
+      [
+       -1.2,
+       7.4,
+       0
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "right",
+     "shot": "horns",
+     "eye": [
+      [
+       9,
+       5,
+       16
+      ],
+      [
+       6,
+       5.6,
+       15
+      ]
+     ],
+     "aim": [
+      [
+       1.6,
+       7,
+       0
+      ],
+      [
+       1.2,
+       7,
+       0
+      ]
+     ],
+     "fov": 56
+    }
+   ],
+   "say": [
+    {
+     "text": "So now, even his own party is split. Republican Thomas Massie says, Congress did not authorize this.",
+     "src": [
+      "rs",
+      "axios"
+     ]
+    },
+    {
+     "text": "Others are cheering him on.",
+     "src": [
+      "axios"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "split",
+     "on": "split",
+     "plus": 0,
+     "sound": "horn",
+     "vol": 0.35
+    },
+    {
+     "do": "massie",
+     "on": "Republican",
+     "plus": 0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "left",
+     "on": "Congress",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "cheer",
+     "on": "Others",
+     "plus": 0,
+     "sound": "horn",
+     "vol": 0.35
+    },
+    {
+     "do": "right",
+     "on": "cheering",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "clocks",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "close",
+     "shot": "clocks",
+     "eye": [
+      [
+       -5,
+       12.6,
+       14.5
+      ],
+      [
+       -3,
+       12.8,
+       13.5
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       11.8,
+       0
+      ],
+      [
+       0,
+       11.8,
+       0
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "days",
+     "shot": "clocks",
+     "eye": [
+      [
+       6,
+       9,
+       25
+      ],
+      [
+       4,
+       8.6,
+       24
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8.2,
+       0
+      ],
+      [
+       0,
+       8.2,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "low",
+     "shot": "clocks",
+     "eye": [
+      [
+       4.6,
+       3,
+       14.4
+      ],
+      [
+       3,
+       3.4,
+       13.8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.4,
+       0
+      ],
+      [
+       0,
+       4.4,
+       0
+      ]
+     ],
+     "fov": 56
+    }
+   ],
+   "say": [
+    {
+     "text": "There is a law with a timer. Forty-eight hours to explain. Sixty days to get approval, or start pulling out.",
+     "src": [
+      "uh",
+      "pa"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "hours",
+     "on": "timer",
+     "plus": 0,
+     "sound": "stamp",
+     "shake": 6
+    },
+    {
+     "do": "close",
+     "on": "Forty",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "days",
+     "on": "Sixty",
+     "plus": 0,
+     "sound": "stamp",
+     "shake": 6
+    },
+    {
+     "do": "low",
+     "on": "approval",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "tick",
+     "on": "start",
+     "plus": 0,
+     "sound": "tick",
+     "times": 8,
+     "every": 0.12
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "bulbs",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "one",
+     "strip": "STEP 1: VOTE TO BLOCK IT",
+     "y": 330,
+     "size": 88,
+     "off": "stop"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "close",
+     "shot": "bulbs",
+     "eye": [
+      [
+       -5,
+       3.4,
+       15
+      ],
+      [
+       -3,
+       4.4,
+       14
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       10,
+       0
+      ],
+      [
+       0,
+       10.4,
+       0
+      ]
+     ],
+     "fov": 58
+    },
+    {
+     "on": "one",
+     "shot": "bulbs",
+     "eye": [
+      [
+       -4,
+       12,
+       10
+      ],
+      [
+       -1,
+       11,
+       9.4
+      ]
+     ],
+     "aim": [
+      [
+       -1.2,
+       12.8,
+       0
+      ],
+      [
+       0,
+       11.8,
+       0
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "stop",
+     "shot": "bulbs",
+     "eye": [
+      [
+       5,
+       5,
+       28
+      ],
+      [
+       3,
+       6,
+       27
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       10.8,
+       0
+      ],
+      [
+       0,
+       10.8,
+       0
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "push",
+     "shot": "bulbs",
+     "eye": [
+      [
+       0,
+       9,
+       25
+      ],
+      [
+       0,
+       9.4,
+       23.5
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       11.6,
+       0
+      ],
+      [
+       0,
+       11.8,
+       0
+      ]
+     ],
+     "fov": 48
+    }
+   ],
+   "say": [
+    {
+     "text": "Could Congress stop it sooner? Step one, vote to block it. They tried that this year. It lost, fifty-one to forty-seven.",
+     "src": [
+      "pa"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "close",
+     "on": "sooner",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "one",
+     "on": "one",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "vote",
+     "on": "block",
+     "plus": 0,
+     "sound": "tick",
+     "times": 16,
+     "every": 0.07
+    },
+    {
+     "do": "stop",
+     "on": "tried",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "other",
+     "on": "lost",
+     "plus": 0,
+     "sound": "tick",
+     "times": 12,
+     "every": 0.08
+    },
+    {
+     "do": "push",
+     "on": "fifty",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "shutter",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "close",
+     "strip": "STEP 2: TRY AGAIN",
+     "y": 330,
+     "size": 92,
+     "off": "veto"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "close",
+     "shot": "shutter",
+     "eye": [
+      [
+       3.6,
+       3.8,
+       15
+      ],
+      [
+       2.2,
+       4.2,
+       13.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5,
+       3
+      ],
+      [
+       0,
+       5,
+       3
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "side",
+     "shot": "shutter",
+     "eye": [
+      [
+       -7,
+       2.6,
+       17
+      ],
+      [
+       -5,
+       3,
+       16
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.4,
+       1
+      ],
+      [
+       0,
+       6.4,
+       1
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "veto",
+     "shot": "shutter",
+     "eye": [
+      [
+       -1.5,
+       4.8,
+       22
+      ],
+      [
+       0,
+       5.4,
+       20
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.8,
+       0
+      ],
+      [
+       0,
+       6.8,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "Step two, try again in January, when Democrats take over. But the president can veto it.",
+     "src": [
+      "uh",
+      "abc",
+      "pa"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "close",
+     "on": "again",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "side",
+     "on": "Democrats",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "veto",
+     "on": "veto",
+     "plus": -0.25,
+     "sound": "boom",
+     "shake": 16,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "thirds",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "two",
+     "shot": "thirds",
+     "eye": [
+      [
+       -7,
+       5,
+       20
+      ],
+      [
+       -5,
+       6,
+       19
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8.6,
+       0
+      ],
+      [
+       0,
+       8.8,
+       0
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "first",
+     "shot": "thirds",
+     "eye": [
+      [
+       4,
+       8,
+       24
+      ],
+      [
+       2,
+       8.6,
+       23
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       9.8,
+       0
+      ],
+      [
+       0,
+       9.8,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "Step three, beat the veto. That takes two-thirds of both chambers. They tried on Yemen, and on Iran. They lost both times.",
+     "src": [
+      "pa",
+      "yem",
+      "ir"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "three",
+     "on": "three",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "two",
+     "on": "two",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "first",
+     "on": "Yemen",
+     "plus": 0,
+     "sound": "stamp"
+    },
+    {
+     "do": "second",
+     "on": "Iran",
+     "plus": 0,
+     "sound": "stamp"
+    },
+    {
+     "do": "turn",
+     "on": "lost",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "capitol",
+   "dim": 0.4,
+   "cards": [
+    {
+     "on": "far",
+     "strip": "SAFEGUARD OR LOOPHOLE?",
+     "y": 330,
+     "size": 92
+    }
+   ],
+   "cuts": [
+    {
+     "on": "up",
+     "shot": "capitol",
+     "eye": [
+      [
+       -9,
+       20,
+       24
+      ],
+      [
+       -6,
+       24,
+       22
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       17,
+       0
+      ],
+      [
+       0,
+       17,
+       0
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "bolt",
+     "shot": "capitol",
+     "eye": [
+      [
+       12,
+       2.4,
+       30
+      ],
+      [
+       9,
+       3,
+       29
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       15,
+       0
+      ],
+      [
+       0,
+       15,
+       0
+      ]
+     ],
+     "fov": 60
+    },
+    {
+     "on": "far",
+     "shot": "capitol",
+     "eye": [
+      [
+       0,
+       2.2,
+       42
+      ],
+      [
+       0,
+       3,
+       38
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       13,
+       0
+      ],
+      [
+       0,
+       13,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "So stopping it early takes two-thirds of Congress, or one man changing his mind.",
+     "src": []
+    },
+    {
+     "text": "Is that a safeguard, or a loophole?",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "up",
+     "on": "early",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "bolt",
+     "on": "one",
+     "plus": 0,
+     "sound": "thunder",
+     "shake": 8
+    },
+    {
+     "do": "far",
+     "on": "safeguard",
+     "plus": -0.3,
+     "sound": "swish"
+    },
+    {
+     "do": "bolt",
+     "on": "loophole",
+     "plus": 0,
+     "sound": "boom",
+     "vol": 0.6
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-29"
+}

@@ -1,0 +1,1104 @@
+{
+ "cut": "flash",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "music": {
+  "root": 45,
+  "bpm": 104
+ },
+ "cover": {
+  "at": 49.0,
+  "title": [
+   "CURRY'S",
+   "KNEE SCAN"
+  ]
+ },
+ "post": {
+  "title": "Steph Curry Hurt His Knee. Then a Rookie Saved the Night",
+  "text": "2:40 left. A one-point game. And Steph Curry's knee bends the wrong way. What happened next: a four-second comeback, a 24-year-old rookie taking over, and an MRI that could change the Warriors' whole season.\n\nWould you rest Curry on Wednesday, or play him?\n\n#stephcurry #warriors #nba #lendeborg #curryinjury #goldenstate #basketball #shorts"
+ },
+ "sources": {
+  "espn": {
+   "name": "ESPN",
+   "url": "https://www.espn.com/nba/recap?gameId=401910204"
+  },
+  "yh": {
+   "name": "Yahoo Sports",
+   "url": "https://sports.yahoo.com/nba/breaking-news/article/stephen-curry-reportedly-avoids-major-knee-injury-listed-as-day-to-day-004309097.html"
+  },
+  "sfc": {
+   "name": "San Francisco Chronicle",
+   "url": "https://www.sfchronicle.com/sports/warriors/article/warriors-steph-curry-bone-bruise-knee-troubled-22599297.php"
+  },
+  "nbcs": {
+   "name": "NBC Sports Bay Area",
+   "url": "https://www.nbcsportsbayarea.com/nba/golden-state-warriors/yaxel-lendeborg-draft-analysis/1945341/"
+  },
+  "cp": {
+   "name": "ClutchPoints",
+   "url": "https://clutchpoints.com/nba/golden-state-warriors/warriors-announce-major-stephen-curry-injury-status-after-mri-ct-scan"
+  }
+ },
+ "scenes": [
+  {
+   "kind": "court",
+   "shot": "kneescan",
+   "dim": 0.3,
+   "title": [
+    "CURRY'S KNEE",
+    "2:40 LEFT"
+   ],
+   "titleOff": "clock",
+   "cards": [],
+   "cuts": [
+    {
+     "on": "clock",
+     "shot": "clutch",
+     "eye": [
+      [
+       -3.6,
+       3.2,
+       9.2
+      ],
+      [
+       -1.0,
+       3.0,
+       8.0
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.3,
+       -1
+      ],
+      [
+       0,
+       5.4,
+       -1
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "wide",
+     "shot": "clutch",
+     "eye": [
+      [
+       3.4,
+       2.2,
+       6.4
+      ],
+      [
+       2.4,
+       2.0,
+       6.8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.6,
+       -1
+      ],
+      [
+       0,
+       4.8,
+       -1
+      ]
+     ],
+     "fov": 62
+    }
+   ],
+   "say": [
+    {
+     "text": "Steph Curry's knee just bent the wrong way.",
+     "src": [
+      "espn",
+      "yh"
+     ]
+    },
+    {
+     "text": "Two minutes, forty seconds left. The Warriors are down by one.",
+     "src": [
+      "espn"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "hurt",
+     "on": "bent",
+     "plus": 0,
+     "sound": "boom",
+     "vol": 0.6,
+     "shake": 10
+    },
+    {
+     "do": "clock",
+     "on": "Two",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "tk",
+     "on": "forty",
+     "plus": 0,
+     "sound": "tick",
+     "times": 4,
+     "every": 0.2
+    },
+    {
+     "do": "wide",
+     "on": "down",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "tunnel",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "kn",
+     "strip": "RIGHT KNEE. AGAIN.",
+     "y": 330,
+     "size": 100
+    }
+   ],
+   "cuts": [
+    {
+     "on": "same",
+     "shot": "kneescan",
+     "eye": [
+      [
+       -2,
+       6,
+       15
+      ],
+      [
+       -0.6,
+       6.4,
+       13.5
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.4,
+       0
+      ],
+      [
+       0,
+       6.4,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "He heads for the locker room. And it's the same knee that bothered him last season.",
+     "src": [
+      "espn",
+      "sfc"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "same",
+     "on": "same",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "kn",
+     "on": "last",
+     "plus": -0.1,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "blocks6",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "six",
+     "strip": "LOST 6 OF THEIR LAST 7",
+     "y": 330,
+     "size": 92
+    }
+   ],
+   "cuts": [],
+   "say": [
+    {
+     "text": "This team had already lost six of its last seven.",
+     "src": [
+      "espn"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "six",
+     "on": "lost",
+     "plus": 0,
+     "sound": "stamp",
+     "times": 6,
+     "every": 0.13,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "tunnel",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "four",
+     "count": [
+      0,
+      4,
+      0.9
+     ],
+     "pre": "",
+     "post": " SECONDS",
+     "y": 430,
+     "size": 210
+    }
+   ],
+   "cuts": [
+    {
+     "on": "step",
+     "shot": "clutch",
+     "eye": [
+      [
+       4.4,
+       1.5,
+       8.4
+      ],
+      [
+       3.4,
+       1.6,
+       7.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.4,
+       -1
+      ],
+      [
+       0,
+       4.6,
+       -1
+      ]
+     ],
+     "fov": 58
+    }
+   ],
+   "say": [
+    {
+     "text": "Then, he walks back out. He missed just four seconds on the clock.",
+     "src": [
+      "espn",
+      "yh"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "back",
+     "plus": 0.02,
+     "sound": "swish"
+    },
+    {
+     "do": "step",
+     "on": "missed",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "four",
+     "on": "four",
+     "plus": -0.05,
+     "sound": "tick",
+     "times": 4,
+     "every": 0.25
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "clutch",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "mthree",
+     "shot": "clutch",
+     "eye": [
+      [
+       1.6,
+       1.4,
+       2.4
+      ],
+      [
+       1.3,
+       1.5,
+       2.1
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.3,
+       -0.2
+      ],
+      [
+       0,
+       3.2,
+       -0.2
+      ]
+     ],
+     "fov": 60
+    },
+    {
+     "on": "under",
+     "shot": "clutch",
+     "eye": [
+      [
+       0,
+       5.2,
+       5.6
+      ],
+      [
+       0,
+       5.8,
+       3.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.8,
+       -3.6
+      ],
+      [
+       0,
+       7.0,
+       -3.6
+      ]
+     ],
+     "fov": 58
+    }
+   ],
+   "say": [
+    {
+     "text": "But his shots won't fall. Then Minnesota hits a three. Down four, under a minute left.",
+     "src": [
+      "espn"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "late",
+     "plus": 0.02
+    },
+    {
+     "do": "mthree",
+     "on": "three",
+     "plus": -0.35,
+     "sound": "swish"
+    },
+    {
+     "do": "under",
+     "on": "Down",
+     "plus": 0.15,
+     "sound": "stamp"
+    },
+    {
+     "do": "tk",
+     "on": "minute",
+     "plus": -0.2,
+     "sound": "tick",
+     "times": 5,
+     "every": 0.18
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "card",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "near",
+     "shot": "card",
+     "eye": [
+      [
+       2.5,
+       3.6,
+       13
+      ],
+      [
+       1.4,
+       3.9,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.8,
+       0
+      ],
+      [
+       0,
+       4.0,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "flip",
+     "shot": "card",
+     "eye": [
+      [
+       4,
+       6,
+       21
+      ],
+      [
+       2,
+       6.6,
+       19.5
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.7,
+       0
+      ],
+      [
+       0,
+       6.7,
+       0
+      ]
+     ],
+     "fov": 46
+    }
+   ],
+   "say": [
+    {
+     "text": "So a rookie takes over. Yaxel Lendeborg, the oldest player taken in the first round.",
+     "src": [
+      "espn",
+      "nbcs"
+     ],
+     "read": "So a rookie takes over. Yacksel Lenda-borg, the oldest player taken in the first round."
+    }
+   ],
+   "fx": [
+    {
+     "do": "name",
+     "on": "rookie",
+     "plus": 0,
+     "sound": "horn",
+     "vol": 0.35
+    },
+    {
+     "do": "near",
+     "on": "Yaxel",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "flip",
+     "on": "oldest",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "clutch",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "clutch",
+     "eye": [
+      [
+       -3.4,
+       3.0,
+       4.2
+      ],
+      [
+       -2.8,
+       3.2,
+       3.8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.6,
+       0
+      ],
+      [
+       0,
+       3.5,
+       0
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "s2",
+     "shot": "clutch",
+     "eye": [
+      [
+       -1.8,
+       2.6,
+       4.4
+      ],
+      [
+       -1.4,
+       2.7,
+       4.0
+      ]
+     ],
+     "aim": [
+      [
+       0.5,
+       3.2,
+       0.6
+      ],
+      [
+       0.6,
+       3.3,
+       0.6
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "s3",
+     "shot": "clutch",
+     "eye": [
+      [
+       0.5,
+       5.4,
+       2.2
+      ],
+      [
+       0.4,
+       5.6,
+       2.0
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       2.9,
+       0
+      ],
+      [
+       0,
+       2.9,
+       0
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "s4",
+     "shot": "clutch",
+     "eye": [
+      [
+       2.6,
+       5.2,
+       5.4
+      ],
+      [
+       0.8,
+       5.8,
+       3.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.9,
+       -3.6
+      ],
+      [
+       0,
+       7.0,
+       -3.6
+      ]
+     ],
+     "fov": 58
+    }
+   ],
+   "say": [
+    {
+     "text": "He hits a three.",
+     "src": [
+      "espn"
+     ]
+    },
+    {
+     "text": "He blocks LaMelo Ball.",
+     "src": [
+      "espn"
+     ],
+     "read": "He blocks La-Mello Ball."
+    },
+    {
+     "text": "He drains two free throws.",
+     "src": [
+      "espn"
+     ]
+    },
+    {
+     "text": "All in twenty-two seconds. Warriors by one.",
+     "src": [
+      "espn"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "three",
+     "on": "three",
+     "plus": 0,
+     "sound": "win",
+     "vol": 0.6
+    },
+    {
+     "do": "s2",
+     "on": "blocks",
+     "plus": -0.45
+    },
+    {
+     "do": "swat",
+     "on": "blocks",
+     "plus": 0.12,
+     "sound": "stamp",
+     "shake": 12
+    },
+    {
+     "do": "s3",
+     "on": "drains",
+     "plus": -0.3
+    },
+    {
+     "do": "ft1",
+     "on": "two",
+     "plus": -0.05,
+     "sound": "pop"
+    },
+    {
+     "do": "ft2",
+     "on": "throws",
+     "plus": 0.25,
+     "sound": "pop"
+    },
+    {
+     "do": "s4",
+     "on": "twenty",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "one",
+     "on": "one",
+     "plus": -0.1,
+     "sound": "horn",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "clutch",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "fin",
+     "strip": "LENDEBORG: 28 POINTS",
+     "y": 330,
+     "size": 100,
+     "bg": "#1d428a"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "fin",
+     "shot": "clutch",
+     "eye": [
+      [
+       -2.4,
+       5.8,
+       3.2
+      ],
+      [
+       -0.6,
+       6.4,
+       2.0
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       7.0,
+       -3.6
+      ],
+      [
+       0,
+       7.1,
+       -3.6
+      ]
+     ],
+     "fov": 62
+    }
+   ],
+   "say": [
+    {
+     "text": "Minnesota's last shot, from thirty-five feet. No good.",
+     "src": [
+      "espn"
+     ]
+    },
+    {
+     "text": "The Warriors win, one-oh-five to one-oh-four.",
+     "src": [
+      "espn"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "heave",
+     "on": "No",
+     "plus": -0.05,
+     "sound": "stamp"
+    },
+    {
+     "do": "fin",
+     "on": "Warriors",
+     "plus": 0,
+     "sound": "horn",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "mri",
+   "dim": 0.35,
+   "title": [
+    "THE WHOLE SEASON",
+    "ON ONE SCAN"
+   ],
+   "titleOff": "m",
+   "cards": [],
+   "cuts": [
+    {
+     "on": "m",
+     "shot": "mri",
+     "eye": [
+      [
+       0,
+       5.6,
+       15
+      ],
+      [
+       0,
+       5.4,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.9,
+       0
+      ],
+      [
+       0,
+       5.0,
+       0
+      ]
+     ],
+     "fov": 58
+    }
+   ],
+   "say": [
+    {
+     "text": "But nobody could relax yet. On Monday, Curry went in for a scan.",
+     "src": [
+      "espn",
+      "cp"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "m",
+     "on": "Monday",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "in2",
+     "on": "scan",
+     "plus": -0.2,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "kneescan",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "day",
+     "shot": "kneescan",
+     "eye": [
+      [
+       4,
+       9,
+       19
+      ],
+      [
+       2,
+       9.4,
+       17.5
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       9.4,
+       0
+      ],
+      [
+       0,
+       9.6,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "The result? A bone bruise. No structural damage. He's day to day.",
+     "src": [
+      "espn",
+      "yh",
+      "cp"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "bruise",
+     "on": "bruise",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "none",
+     "on": "structural",
+     "plus": -0.2,
+     "sound": "win"
+    },
+    {
+     "do": "day",
+     "on": "day",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "tunnel",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "q",
+     "strip": "REST HIM?",
+     "y": 330,
+     "size": 130,
+     "off": "q2"
+    },
+    {
+     "on": "q2",
+     "strip": "OR PLAY HIM?",
+     "y": 330,
+     "size": 130,
+     "bg": "#1d428a"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "dd",
+     "shot": "kneescan",
+     "eye": [
+      [
+       5,
+       6.4,
+       17
+      ],
+      [
+       3,
+       6.6,
+       16
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.4,
+       0
+      ],
+      [
+       0,
+       6.4,
+       0
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "star",
+     "shot": "card",
+     "eye": [
+      [
+       -3,
+       7,
+       18
+      ],
+      [
+       -1,
+       7,
+       17
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.6,
+       0
+      ],
+      [
+       0,
+       6.6,
+       0
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "nx",
+     "shot": "clutch",
+     "eye": [
+      [
+       0,
+       1.2,
+       7.4
+      ],
+      [
+       0,
+       1.4,
+       5.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.9,
+       -0.4
+      ],
+      [
+       0,
+       3.7,
+       -0.4
+      ]
+     ],
+     "fov": 58
+    }
+   ],
+   "say": [
+    {
+     "text": "So in one night, the Warriors may have dodged a disaster, and found a star.",
+     "src": []
+    },
+    {
+     "text": "Next up, Houston, on Wednesday. Would you rest Curry, or play him?",
+     "src": [
+      "espn"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "back",
+     "plus": 0.02
+    },
+    {
+     "do": "dd",
+     "on": "dodged",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "star",
+     "on": "found",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "nx",
+     "on": "Next",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "q",
+     "on": "rest",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "q2",
+     "on": "play",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-29"
+}

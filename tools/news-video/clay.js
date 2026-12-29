@@ -1,0 +1,19 @@
+// 用距离函数捏动物和人偶：几个圆头胶囊、椭球融成一整块光滑的面，不露接缝。
+import { THREE } from './stage.js'
+export const ball = (c, r) => { const [a, b, d] = Array.isArray(r) ? r : [r, r, r], m = Math.min(a, b, d); return p => { const x = (p[0] - c[0]) / a, y = (p[1] - c[1]) / b, z = (p[2] - c[2]) / d, k = Math.hypot(x, y, z), g = Math.hypot(x / a, y / b, z / d); return k < 1e-6 ? -m : k * (k - 1) / g } }
+export const limb = (a, b, ra, rb = ra) => { const d = b.map((v, n) => v - a[n]), L = d[0] * d[0] + d[1] * d[1] + d[2] * d[2]; return p => { const q = p.map((v, n) => v - a[n]), h = Math.max(0, Math.min(1, (q[0] * d[0] + q[1] * d[1] + q[2] * d[2]) / L)); return Math.hypot(q[0] - d[0] * h, q[1] - d[1] * h, q[2] - d[2] * h) - ra - (rb - ra) * h } }
+export const chain = (pts, ra, rb) => pts.slice(1).map((p, n) => limb(pts[n], p, ra + (rb - ra) * n / (pts.length - 1), ra + (rb - ra) * (n + 1) / (pts.length - 1)))
+export const melt = (parts, k = .2) => p => { let d = 1e9; for (const f of parts) { const e = f(p), h = Math.max(k - Math.abs(d - e), 0) / k; d = Math.min(d, e) - h * h * k * .25 } return d }
+// lo、hi 是包围盒，step 是网格大小；paint(p, n) 返回顶点颜色
+const done = new Map() // 同一个形状（key）只捏一次
+export function clay(sdf, lo, hi, step, material, paint, key) {
+  if (key && done.has(key)) return done.get(key).clone()
+  const N = lo.map((v, n) => Math.ceil((hi[n] - v) / step) + 1), at = (i, j, k) => i + N[0] * (j + N[1] * k), val = new Float32Array(N[0] * N[1] * N[2]), id = new Int32Array(val.length).fill(-1), pos = [], tri = []
+  for (let k = 0; k < N[2]; k++) for (let j = 0; j < N[1]; j++) for (let i = 0; i < N[0]; i++) val[at(i, j, k)] = sdf([lo[0] + i * step, lo[1] + j * step, lo[2] + k * step])
+  const C = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]], E = [[0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]]
+  for (let k = 0; k < N[2] - 1; k++) for (let j = 0; j < N[1] - 1; j++) for (let i = 0; i < N[0] - 1; i++) { const v = C.map(c => val[at(i + c[0], j + c[1], k + c[2])]); let s = [0, 0, 0], n = 0; for (const [a, b] of E) if ((v[a] < 0) !== (v[b] < 0)) { const t = v[a] / (v[a] - v[b]); for (let q = 0; q < 3; q++) s[q] += C[a][q] + (C[b][q] - C[a][q]) * t; n++ } if (n) { id[at(i, j, k)] = pos.length / 3; pos.push(lo[0] + (i + s[0] / n) * step, lo[1] + (j + s[1] / n) * step, lo[2] + (k + s[2] / n) * step) } }
+  const D = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+  for (let k = 1; k < N[2] - 1; k++) for (let j = 1; j < N[1] - 1; j++) for (let i = 1; i < N[0] - 1; i++) for (let q = 0; q < 3; q++) { const a = val[at(i, j, k)], b = val[at(i + D[q][0], j + D[q][1], k + D[q][2])]; if ((a < 0) === (b < 0)) continue; const u = D[(q + 1) % 3], w = D[(q + 2) % 3], f = (x, y) => id[at(i - u[0] * x - w[0] * y, j - u[1] * x - w[1] * y, k - u[2] * x - w[2] * y)], [A, B, X, Y] = [f(0, 0), f(1, 0), f(1, 1), f(0, 1)]; a < 0 ? tri.push(A, B, X, A, X, Y) : tri.push(A, X, B, A, Y, X) }
+  const nor = [], col = [], e = step * .5; for (let n = 0; n < pos.length; n += 3) { const p = [pos[n], pos[n + 1], pos[n + 2]], g = [0, 1, 2].map(q => { const a = [...p], b = [...p]; a[q] += e; b[q] -= e; return sdf(a) - sdf(b) }), L = Math.hypot(...g) || 1, m = g.map(v => v / L); nor.push(...m); if (paint) { const c = new THREE.Color(paint(p, m)); col.push(c.r, c.g, c.b) } }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); if (paint) { geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); material = material.clone(); material.vertexColors = true; material.color.set('#fff') } geo.setIndex(tri); const o = new THREE.Mesh(geo, material); o.castShadow = o.receiveShadow = true; if (key) done.set(key, o); return o
+}

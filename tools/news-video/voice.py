@@ -1,5 +1,5 @@
 """把新闻稿读成配音，并给出每个词的时间。用法：voice.py 新闻稿.json 输出目录"""
-import json, sys
+import hashlib, json, sys
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -15,12 +15,25 @@ BYE = "Follow, for more news every day."
 
 def speaker(voice, speed):
     if (MODEL / "model.onnx").exists():
-        from kokoro_onnx import Kokoro
+        engine = None
 
-        style = np.fromfile(MODEL / f"{voice}.bin", dtype=np.float32).reshape(-1, 1, 256)
-        np.savez(MODEL / f"{voice}.npz", **{voice: style})
-        engine = Kokoro(str(MODEL / "model.onnx"), str(MODEL / f"{voice}.npz"))
-        return voice, lambda text: engine.create(text, voice=voice, speed=speed, lang="en-us")[0]
+        def say(text):  # 念过的句子存在 voice-model/said，改画面时不用重念
+            nonlocal engine
+            keep = MODEL / "said" / (hashlib.sha1(f"{voice}|{speed}|{text}".encode()).hexdigest() + ".npy")
+            if keep.exists():
+                return np.load(keep)
+            if not engine:
+                from kokoro_onnx import Kokoro
+
+                style = np.fromfile(MODEL / f"{voice}.bin", dtype=np.float32).reshape(-1, 1, 256)
+                np.savez(MODEL / f"{voice}.npz", **{voice: style})
+                engine = Kokoro(str(MODEL / "model.onnx"), str(MODEL / f"{voice}.npz"))
+            wav = engine.create(text, voice=voice, speed=speed, lang="en-us")[0]
+            keep.parent.mkdir(exist_ok=True)
+            np.save(keep, wav)
+            return wav
+
+        return voice, say
 
     # shortcut: 机器腔，只用来试排版；要发布先下载 voice-model
     import espeakng_loader

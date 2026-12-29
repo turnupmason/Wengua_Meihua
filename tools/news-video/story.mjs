@@ -3,9 +3,9 @@ const words = scene => (scene.say ?? []).flatMap(l => l.text.toLowerCase().split
 
 // 和最近三条比：一半以上的布景重复，或配乐、配音都一样，就算没新意
 export function stale(story, earlier) {
-  const kinds = story.scenes.map(s => s.kind)
+  const look = s => s.shot ? `${s.kind}/${s.shot}` : s.kind, kinds = story.scenes.map(look)
   return [...earlier].filter(o => o !== story).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).flatMap(old => {
-    const seen = new Set(old.scenes.map(s => s.kind)), same = kinds.filter(k => seen.has(k)).length
+    const seen = new Set(old.scenes.map(look)), same = kinds.filter(k => seen.has(k)).length
     return [...(same * 2 > kinds.length ? [`和 ${old.date} 那条重复了 ${same}/${kinds.length} 个布景`] : []),
       ...(old.voice === story.voice && JSON.stringify(old.music) === JSON.stringify(story.music) ? [`配音和配乐与 ${old.date} 那条一样`] : [])]
   })

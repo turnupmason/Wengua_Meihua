@@ -3,6 +3,7 @@
 import { THREE, W, H, gl, rnd, clamp, lerp, ease, mat, plain, light, board, mesh, box, tube, many, envFrom, mirror as mirror0, flare, glowTex, cloth3d, Puffs, ready } from './stage.js'
 import { sky, sea, truss, sun } from './stage-world.js'
 import { loadFans, fanSheet, crowd, basketball } from './stage-arena.js'
+import more from './stage-more.js'
 
 const wash = (size, color, k, p) => mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: glowTex, color: new THREE.Color(color).multiplyScalar(k), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }), p, [0, 0, 0], false) // 贴在墙上的光斑
 const V = (...a) => new THREE.Vector3(...a), TAU = Math.PI * 2
@@ -725,5 +726,6 @@ const extra = {
   },
 }
 
+Object.assign(extra, more({ wash, V, TAU, lens, mirror, shoot, spot, shape, lathe, sign, gloss, Rain, road, blocks })) // 12 月 29 日起的新布景都写在 stage-more.js
 const own = fn => (s, f) => (extra[s.shot] ?? fn)(s, f)
 export const DAILY = { darts: reels(darts, true), rift: reels(rift, true), court: reels(own()) }; for (const [k, fn] of Object.entries({ meteors, finland, toppled, storm, cinema, chips, serbia })) DAILY[k] = reels(own(fn))
