@@ -11,7 +11,7 @@ test('现有新闻稿都过关，缺出处或只有一家的过不了', () => {
     delete story.scenes[0].say[0].src
     assert.match(problems(story).join(), /没标出处/)
   }
-  const one = { date: '2026-01-01', cover: { at: 3, title: ['A', 'B'] }, sources: { a: { name: 'A', url: 'https://a.com' } }, scenes: [{ say: [{ text: 'x', src: ['a'] }] }] }
+  const one = { date: '2026-01-01', cover: { at: 3, title: ['A', 'B'] }, post: { title: 'A', text: 'B' }, sources: { a: { name: 'A', url: 'https://a.com' } }, scenes: [{ say: [{ text: 'x', src: ['a'] }] }] }
   assert.match(problems(one).join(), /少于两家/)
 })
 

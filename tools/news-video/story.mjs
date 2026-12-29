@@ -37,6 +37,7 @@ export function problems(story) {
   const used = new Set()
   if (!/^\d{4}-\d{2}-\d{2}$/.test(story.date ?? '')) out.push('缺日期')
   if (!(story.cover?.at > 0 && story.cover.title?.length === 2)) out.push('缺封面：cover { at: 第几秒的画面, title: [上行, 下行] }')
+  if (!(story.post?.title && story.post.title.length <= 100 && story.post.text)) out.push('缺发布文案：post { title: 题目（100 字符内）, text: 简介和标签 }')
   for (const [key, s] of Object.entries(story.sources ?? {})) {
     if (!s.name || !/^https:\/\//.test(s.url ?? '')) out.push(`来源 ${key} 缺名称或链接`)
   }
