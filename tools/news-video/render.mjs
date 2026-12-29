@@ -19,7 +19,7 @@ if (bad.length) { console.error('稿子没过关：\n' + bad.join('\n')); proces
 const out = join(root, 'out', basename(file, '.json')); mkdirSync(out, { recursive: true })
 if (spawnSync(join(root, '.venv/bin/python'), [join(root, 'voice.py'), file, out], { stdio: 'inherit' }).status) process.exit(1)
 
-const timing = read(join(out, 'timing.json')), flat = thin(story, timing); if (timing.total < 62) flat.push(`只有 ${timing.total.toFixed(1)} 秒：TikTok 奖励要求超过 1 分钟，至少 62 秒`); if (flat.length) { console.error('画面太单薄：\n' + flat.join('\n')); if (!stills) process.exit(1) }
+const timing = read(join(out, 'timing.json')), flat = thin(story, timing); if (timing.total < 62) flat.push(`只有 ${timing.total.toFixed(1)} 秒：TikTok 奖励要求超过 1 分钟，至少 62 秒`); if (flat.length) { console.error('画面太单薄：\n' + flat.join('\n')); if (part || !process.argv[3]) process.exit(1) }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' }
 const server = createServer(async (req, res) => {
@@ -47,7 +47,7 @@ if (stills) {
   for (const t of stills) { const a = Date.now(); writeFileSync(join(out, `still-${t}.jpg`), Buffer.from(await first.page.evaluate(t => shot(t), t), 'base64')); console.log(t, '秒：', Date.now() - a, '毫秒') }
   if (all) { // 整条每 1.4 秒一张拼成 sheet.jpg，出整片前看一遍有没有空画面
     const list = join(out, 'sheet.txt'); writeFileSync(list, stills.map(t => `file 'still-${t}.jpg'\nduration 1\n`).join(''))
-    spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-i', list, '-vf', 'scale=200:-1,tile=12x4', '-frames:v', '1', join(out, 'sheet.jpg')], { stdio: 'inherit' })
+    spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-i', list, '-vf', 'scale=200:-1,tile=12x5', '-frames:v', '1', join(out, 'sheet.jpg')], { stdio: 'inherit' })
   }
 } else {
   const pages = [first.page, (await open()).page, (await open()).page], frames = until ? until * FPS : Math.ceil(first.total * FPS)
