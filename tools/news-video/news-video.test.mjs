@@ -46,3 +46,8 @@ test('最近十条用过的布景、运镜、配乐不能再用', () => {
   assert.equal(twin(make('street', [4, 5, 6], 41), [old]).length, 1)
   assert.equal(twin(make('street', [1, 2, 3], 40), [old]).length, 3)
 })
+
+test('早已发生的动作（负数秒）不算画面没变化', () => {
+  const story = { scenes: [{ cuts: Array(14) }] }, fx = Array.from({ length: 11 }, (_, n) => ({ t: n }))
+  assert.deepEqual(thin(story, { scenes: [{ start: 0, fx: [{ t: -9 }, ...fx] }], outro: 11 }), [])
+})

@@ -27,7 +27,7 @@ export function twin(story, earlier) {
 export const SHOTS = 14, HOLD = 3.2
 export function thin(story, timing) {
   const shots = story.scenes.reduce((n, s) => n + 1 + (s.cuts?.length ?? 0) + (s.beats?.length ?? 0) + (s.plays?.length ?? 0), 0), out = shots < SHOTS ? [`只有 ${shots} 个镜头，至少 ${SHOTS} 个`] : []
-  const marks = [...timing.scenes.flatMap(s => [s.start, ...s.fx.flatMap(f => Array.from({ length: f.times ?? 1 }, (_, n) => f.t + n * (f.every ?? 0)))]), timing.outro].sort((a, b) => a - b)
+  const marks = [...timing.scenes.flatMap(s => [s.start, ...s.fx.flatMap(f => Array.from({ length: f.times ?? 1 }, (_, n) => f.t + n * (f.every ?? 0)))]), timing.outro].filter(t => t >= 0).sort((a, b) => a - b)
   marks.slice(1).forEach((t, n) => { if (t - marks[n] > HOLD) out.push(`${marks[n].toFixed(1)} 秒起画面 ${(t - marks[n]).toFixed(1)} 秒没有变化`) })
   return out
 }
