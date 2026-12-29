@@ -260,6 +260,6 @@ window.draw = t => {
   grad(H, 1330, Stage.has(s) ? .5 : .85); g.setTransform(1, 0, 0, 1, 0, 0); if (window.covering) return; cut(t); captions(t, timing.scenes[i].words); if (t > timing.outro) outro(t - timing.outro, t)
 }
 // 封面：片中一个画面，去掉字幕，换成大标题；稿子里写 cover: { at, title: [上, 下] }
-window.cover = () => { const { at, title: [a, b] } = story.cover; window.covering = true; draw(at); window.covering = false; const q = g.createLinearGradient(0, 0, 0, 900); q.addColorStop(0, 'rgba(4,7,13,.8)'); q.addColorStop(1, 'rgba(4,7,13,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 900); let z = 190; do g.font = `${z}px Anton`; while (Math.max(g.measureText(a).width, g.measureText(b).width + 60) > 980 && z--); text(a, W / 2, 285, z, {}); strip(b, W / 2, 290 + z * 1.16, z, RED, '#fff'); return c.toDataURL('image/jpeg', .93).slice(23) }
+window.cover = () => { const { at, title: [a, b] } = story.cover; window.covering = true; draw(at); window.covering = false; const q = g.createLinearGradient(0, 0, 0, 1100); q.addColorStop(0, 'rgba(4,7,13,.8)'); q.addColorStop(1, 'rgba(4,7,13,0)'); g.fillStyle = q; g.fillRect(0, 0, W, 1100); let z = 190; do g.font = `${z}px Anton`; while (Math.max(g.measureText(a).width, g.measureText(b).width + 60) > 980 && z--); const y = 290 + z * .9; text(a, W / 2, y, z, {}); strip(b, W / 2, y + 5 + z * 1.16, z, RED, '#fff'); return c.toDataURL('image/jpeg', .93).slice(23) }
 window.shot = t => { draw(t); return c.toDataURL('image/jpeg', .97).slice(23) }
 </script>
