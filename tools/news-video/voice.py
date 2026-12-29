@@ -156,7 +156,8 @@ def main(story_path, out):
     for scene in story["scenes"]:
         start, words = at, []
         for line in scene["say"]:
-            audio = np.asarray(speak(line.get("read", line["text"])), dtype=np.float32)
+            # 句首加逗号：不加的话第一个辅音会念丢，「Beau」听成「Oh」，「Four」听成「Or」
+            audio = np.asarray(speak(", " + line.get("read", line["text"])), dtype=np.float32)
             parts.append((at, audio))
             loud = np.flatnonzero(np.abs(audio) > 0.03 * np.abs(audio).max()) / RATE  # 去掉句子前后的静音
             words += words_of(line["text"], at + loud[0], loud[-1] - loud[0])
@@ -182,7 +183,7 @@ def main(story_path, out):
     for fx in (f for s in scenes for f in s["fx"] if f.get("sound")):
         for k in range(fx.get("times", 1)):
             put(fx["t"] + k * fx.get("every", 0.1), sound(fx["sound"], k + 1) * fx.get("vol", 1) * 0.8)
-    for t, kind, vol in [(0.02, "stamp", 0.7), (at + 0.05, "swish", 1), (at + 0.12, "sting", 0.8)]:
+    for t, kind, vol in [(0.02, "stamp", 0.2), (at + 0.05, "swish", 1), (at + 0.12, "sting", 0.8)]:
         put(t, sound(kind) * vol)
     under = duck * (track + bed(total, [s["start"] for s in scenes[1:]], story.get("music", {}))[: len(track)])
     # 关口：高频（2.5 千赫以上）底噪连响半秒以上，就是用户说的「嗖嗖嗖好吵」，不许出片

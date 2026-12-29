@@ -20,6 +20,18 @@
   "aj": {
    "name": "Al Jazeera",
    "url": "https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips"
+  },
+  "euro": {
+   "name": "Euronews",
+   "url": "https://www.euronews.com/2026/12/28/singapore-brings-criminal-charges-against-megaspeed-over-alleged-illegal-transfers-of-nvid"
+  },
+  "cnbc": {
+   "name": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html"
+  },
+  "toms": {
+   "name": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/tech-industry/big-tech/singapore-charges-former-nvidia-customer-megaspeed-over-usd162-million-ai-server-smuggling-conspiracy-embattled-firm-faces-fines-up-to-twice-the-alleged-fraud-proceeds"
   }
  },
  "scenes": [
@@ -730,17 +742,32 @@
     },
     {
      "on": "fine",
-     "big": "MAX FINE: $770,000",
+     "big": "S$1 MILLION",
      "y": 370,
-     "size": 142,
-     "off": "less"
+     "size": 170,
+     "off": "twin"
     },
     {
-     "on": "less",
-     "big": "UNDER 0.5%",
+     "on": "twin",
+     "big": "OR DOUBLE",
      "y": 370,
      "size": 190,
-     "fg": "#ffc53d"
+     "fg": "#ffc53d",
+     "off": "top"
+    },
+    {
+     "on": "top",
+     "big": "$320M+",
+     "count": [
+      161,
+      320,
+      0.9
+     ],
+     "pre": "$",
+     "post": "M+",
+     "y": 370,
+     "size": 250,
+     "fg": "#9dffb8"
     }
    ],
    "say": [
@@ -752,13 +779,14 @@
      ]
     },
     {
-     "text": "And if it loses? Local media say the top fine is about seven hundred seventy thousand dollars.",
+     "text": "And if it loses? The fine is up to a million Singapore dollars per charge, or double the criminal proceeds, whichever is higher.",
      "src": [
-      "nbc"
+      "euro",
+      "toms"
      ]
     },
     {
-     "text": "That's less than half a percent of what those servers were worth.",
+     "text": "That could top three hundred twenty million dollars.",
      "src": []
     }
    ],
@@ -789,27 +817,36 @@
     },
     {
      "do": "fine",
-     "on": "top",
-     "plus": -0.1,
+     "on": "million",
+     "plus": -0.3,
      "sound": "stamp",
-     "shake": 8
+     "shake": 6
     },
     {
-     "do": "tiny",
-     "on": "seven",
-     "plus": -0.1,
-     "sound": "pop"
-    },
-    {
-     "do": "less",
-     "on": "less",
-     "plus": -0.1,
+     "do": "twin",
+     "on": "double",
+     "plus": -0.3,
      "sound": "boom",
-     "vol": 0.7
+     "vol": 0.7,
+     "shake": 10
+    },
+    {
+     "do": "sum",
+     "on": "whichever",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "top",
+     "on": "That",
+     "plus": 0,
+     "sound": "tick",
+     "times": 10,
+     "every": 0.08
     },
     {
      "do": "end",
-     "on": "servers",
+     "on": "hundred",
      "plus": -0.1,
      "sound": "swish"
     }
@@ -854,116 +891,116 @@
      "shot": "cash",
      "eye": [
       [
-       -2.4,
-       3.4,
-       21
+       5.4,
+       3.0,
+       8.4
       ],
       [
-       1.2,
-       4.4,
-       20
+       4.2,
+       2.6,
+       7.6
       ]
      ],
      "aim": [
       [
-       0.3,
-       4.3,
+       2.2,
+       1.2,
+       1.2
+      ],
+      [
+       2.3,
+       1.2,
+       1.2
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "twin",
+     "shot": "cash",
+     "eye": [
+      [
+       -3,
+       3.4,
+       27
+      ],
+      [
+       0,
+       4.2,
+       26
+      ]
+     ],
+     "aim": [
+      [
+       2.1,
+       4.4,
        0
       ],
       [
-       0.3,
-       4.3,
+       2.1,
+       4.4,
        0
       ]
      ],
      "fov": 46
     },
     {
-     "on": "tiny",
+     "on": "sum",
      "shot": "cash",
      "eye": [
       [
-       4.6,
-       3.4,
-       6.2
+       8.5,
+       1.4,
+       14
       ],
       [
+       7,
+       1.2,
+       13
+      ]
+     ],
+     "aim": [
+      [
+       2.2,
+       4.8,
+       0
+      ],
+      [
+       2.2,
+       4.8,
+       0
+      ]
+     ],
+     "fov": 60
+    },
+    {
+     "on": "top",
+     "shot": "cash",
+     "eye": [
+      [
+       7,
+       11,
+       25
+      ],
+      [
+       4,
+       10,
+       26
+      ]
+     ],
+     "aim": [
+      [
+       2.1,
        3.6,
-       2.6,
-       5.6
-      ]
-     ],
-     "aim": [
-      [
-       2.6,
-       0.35,
-       1.6
+       0
       ],
       [
-       2.7,
-       0.35,
-       1.6
-      ]
-     ],
-     "fov": 40
-    },
-    {
-     "on": "less",
-     "shot": "cash",
-     "eye": [
-      [
-       5.6,
-       1.5,
-       7
-      ],
-      [
-       4.4,
-       1.2,
-       6.2
-      ]
-     ],
-     "aim": [
-      [
-       1.7,
-       1.3,
-       1
-      ],
-      [
-       1.9,
-       1.0,
-       1
+       2.1,
+       3.8,
+       0
       ]
      ],
      "fov": 46
-    },
-    {
-     "on": "end",
-     "shot": "cash",
-     "eye": [
-      [
-       -2,
-       6.5,
-       17
-      ],
-      [
-       1.5,
-       7.5,
-       18.5
-      ]
-     ],
-     "aim": [
-      [
-       0.4,
-       3.4,
-       0
-      ],
-      [
-       0.4,
-       3.2,
-       0
-      ]
-     ],
-     "fov": 44
     }
    ]
   }
@@ -976,7 +1013,7 @@
   ]
  },
  "post": {
-  "title": "$161 Million in AI Servers. Top Fine: About $770,000.",
-  "text": "A Singapore cloud company, Megaspeed, is facing criminal charges over 576 servers with Nvidia chips inside. It is under investigation on suspicion of helping smuggle advanced chips into China. Megaspeed denies any wrongdoing and is due back in court on February 22.\n\n#nvidia #ai #chips #singapore #technews #shorts"
+  "title": "Nvidia Chip Case: Singapore Firm Megaspeed Charged Over $161 Million in AI Servers",
+  "text": "Singapore has charged cloud company Megaspeed over 576 servers with Nvidia chips inside, worth more than $161 million. It is also under investigation on suspicion of helping smuggle advanced chips into China. Megaspeed denies any wrongdoing and is due back in court on February 22.\n\n#nvidia #megaspeed #ai #aichips #china #singapore #technews #shorts"
  }
 }
