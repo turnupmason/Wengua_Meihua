@@ -10,7 +10,7 @@ import { createRequire } from 'node:module'
 import { problems, stale, thin, twin } from './story.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url)), FPS = 30
-const file = resolve(process.argv[2] ?? ''), part = /^(\d+)-(\d*)$/.exec(process.argv[3]), [, redo, until] = (part ?? [0, 0, 0]).map(Number), stills = part ? null : process.argv[3]?.split(',').map(Number)
+const file = resolve(process.argv[2] ?? ''), part = /^(\d+)-(\d*)$/.exec(process.argv[3]), [, redo, until] = (part ?? [0, 0, 0]).map(Number), all = process.argv[3] === 'all'
 const read = f => JSON.parse(readFileSync(f)), story = read(file)
 const others = readdirSync(join(root, 'stories')).map(f => join(root, 'stories', f)).filter(f => f !== file).map(read).filter(s => s.date <= story.date)
 const bad = [...problems(story), ...stale(story, others), ...twin(story, others)]
@@ -41,10 +41,14 @@ const open = async () => {
   const total = await page.evaluate(a => load(...a), [file, join(out, 'timing.json')].map(p => '/' + relative(root, p)))
   return { page, total }
 }
-const first = await open()
+const first = await open(), stills = all ? Array.from({ length: Math.floor(timing.outro / 1.4) }, (_, n) => +(n * 1.4 + .7).toFixed(1)) : part ? null : process.argv[3]?.split(',').map(Number)
 if (story.cover) writeFileSync(join(out, 'cover.jpg'), Buffer.from(await first.page.evaluate(() => cover()), 'base64'))
 if (stills) {
   for (const t of stills) { const a = Date.now(); writeFileSync(join(out, `still-${t}.jpg`), Buffer.from(await first.page.evaluate(t => shot(t), t), 'base64')); console.log(t, '秒：', Date.now() - a, '毫秒') }
+  if (all) { // 整条每 1.4 秒一张拼成 sheet.jpg，出整片前看一遍有没有空画面
+    const list = join(out, 'sheet.txt'); writeFileSync(list, stills.map(t => `file 'still-${t}.jpg'\nduration 1\n`).join(''))
+    spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-i', list, '-vf', 'scale=200:-1,tile=12x4', '-frames:v', '1', join(out, 'sheet.jpg')], { stdio: 'inherit' })
+  }
 } else {
   const pages = [first.page, (await open()).page, (await open()).page], frames = until ? until * FPS : Math.ceil(first.total * FPS)
   const video = join(out, 'video.mp4'), fresh = join(out, 'new.mp4')
