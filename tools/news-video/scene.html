@@ -145,7 +145,7 @@ function flag(code, cx, cy, w) {
 const strip = (str, cx, y, size, bg, fg) => {
   if (window.covering) return
   g.font = `${size}px Anton`; const w = Math.min(g.measureText(str).width, 900) + 56
-  g.fillStyle = bg; g.fillRect(cx - w / 2, y - size * 1.08, w, size * 1.42); text(str, cx, y, size, { color: fg, max: 900, shadow: false })
+  g.fillStyle = bg; g.fillRect(cx - w / 2, y - size * 1.08, w, size * 1.29); text(str, cx, y, size, { color: fg, max: 900, shadow: false })
 }
 
 // 起伏的明暗：几层平滑噪声叠成高度，再按左上方来光算阴影；首尾相接
