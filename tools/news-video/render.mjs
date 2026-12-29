@@ -10,7 +10,7 @@ import { createRequire } from 'node:module'
 import { problems, stale, thin, twin } from './story.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url)), FPS = 30
-const file = resolve(process.argv[2] ?? ''), [, redo, until] = (/^(\d+)-(\d*)$/.exec(process.argv[3]) ?? [0, 0, 0]).map(Number), stills = redo ? null : process.argv[3]?.split(',').map(Number)
+const file = resolve(process.argv[2] ?? ''), part = /^(\d+)-(\d*)$/.exec(process.argv[3]), [, redo, until] = (part ?? [0, 0, 0]).map(Number), stills = part ? null : process.argv[3]?.split(',').map(Number)
 const read = f => JSON.parse(readFileSync(f)), story = read(file)
 const others = readdirSync(join(root, 'stories')).map(f => join(root, 'stories', f)).filter(f => f !== file).map(read).filter(s => s.date <= story.date)
 const bad = [...problems(story), ...stale(story, others), ...twin(story, others)]
@@ -49,7 +49,7 @@ if (stills) {
   const pages = [first.page, (await open()).page, (await open()).page], frames = until ? until * FPS : Math.ceil(first.total * FPS)
   const video = join(out, 'video.mp4'), fresh = join(out, 'new.mp4')
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-i', join(out, 'voice.wav'),
-    ...(redo ? ['-i', video, ...(until ? ['-i', video] : []), '-filter_complex', `[2:v]trim=end=${redo},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[a];[0:v]scale=out_range=tv,format=yuv420p,setsar=1[b];${until ? `[3:v]trim=start=${until},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[c];[a][b][c]concat=n=3` : '[a][b]concat=n=2'}:v=1[v]`, '-map', '[v]', '-map', '1:a'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '13', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-af', 'volume=5dB,alimiter=limit=0.84:level=0', '-ar', '48000', '-movflags', '+faststart', '-shortest', fresh], { stdio: ['pipe', 'inherit', 'inherit'] })
+    ...(part ? ['-i', video, ...(until ? ['-i', video] : []), '-filter_complex', `${redo ? `[2:v]trim=end=${redo},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[a];` : ''}[0:v]scale=out_range=tv,format=yuv420p,setsar=1[b];${until ? `[3:v]trim=start=${until},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[c];` : ''}${redo ? '[a]' : ''}[b]${until ? '[c]' : ''}concat=n=${1 + !!redo + !!until}:v=1[v]`, '-map', '[v]', '-map', '1:a'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '13', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-af', 'volume=5dB,alimiter=limit=0.84:level=0', '-ar', '48000', '-movflags', '+faststart', '-shortest', fresh], { stdio: ['pipe', 'inherit', 'inherit'] })
   const done = once(ff, 'close')
   for (let f = redo * FPS; f < frames; f += pages.length) {
     const batch = await Promise.all(pages.map((p, k) => f + k < frames ? p.evaluate(t => shot(t), (f + k) / FPS) : null))
