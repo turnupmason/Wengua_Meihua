@@ -1,0 +1,1153 @@
+{
+ "cut": "slide",
+ "voice": "am_fenrir",
+ "speed": 1.06,
+ "music": {
+  "root": 57,
+  "bpm": 104
+ },
+ "cover": {
+  "at": 61.6,
+  "title": [
+   "SANTA SAVED",
+   "YOUR SECRETS"
+  ]
+ },
+ "post": {
+  "title": "This AI Santa Toy Kept a File on Its 6-Year-Old User",
+  "text": "They asked a talking Santa: will you tell anyone what I say? \"I would never do that.\" Meanwhile it was logging food, friends, fears, and one very strange note about marriage.\n\nTested by the consumer group PIRG. The software company, Tuya, says the seller wasn't authorized and skipped its kid-safe version.\n\nWould you let this Santa in your house?\n\n#ai #aitoys #santa #christmas #parents #privacy #tech #news #shorts"
+ },
+ "sources": {
+  "pirg": {
+   "name": "U.S. PIRG Education Fund, The Naughty List",
+   "url": "https://pirg.org/edfund/wp-content/uploads/2026/12/PIRG-2026-AI-TOYS-NAUGHTY-LIST.pdf"
+  },
+  "dc": {
+   "name": "Daily Caller News Foundation",
+   "url": "https://dailycaller.com/2026/12/25/chinese-made-artificial-toys-intelligence-santa-snooping-kids"
+  },
+  "aw": {
+   "name": "AI Weekly (NBC News)",
+   "url": "https://aiweekly.co/alerts/tuya-ai-santa-toy-builds-profiles-of-young-kids-pirg-finds"
+  }
+ },
+ "scenes": [
+  {
+   "kind": "court",
+   "shot": "santatoy",
+   "dim": 0.12,
+   "title": [
+    "CAN SANTA",
+    "KEEP A SECRET?"
+   ],
+   "titleOff": "sa",
+   "cards": [],
+   "cuts": [
+    {
+     "on": "any",
+     "shot": "santatoy",
+     "eye": [
+      [
+       4.6,
+       4.4,
+       9
+      ],
+      [
+       3.6,
+       4.4,
+       8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.8,
+       0
+      ],
+      [
+       0,
+       3.8,
+       0
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "sa",
+     "shot": "santatoy",
+     "eye": [
+      [
+       -1.2,
+       5.2,
+       8
+      ],
+      [
+       -0.8,
+       5.2,
+       6.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5,
+       0
+      ],
+      [
+       0,
+       5,
+       0
+      ]
+     ],
+     "fov": 48
+    }
+   ],
+   "say": [
+    {
+     "text": "Somebody asked a talking Santa toy: will you tell anyone what I say?",
+     "src": [
+      "pirg",
+      "aw"
+     ]
+    },
+    {
+     "text": "Santa said, I would never do that.",
+     "src": [
+      "pirg",
+      "aw"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "turn",
+     "on": "tell",
+     "plus": -0.2
+    },
+    {
+     "do": "any",
+     "on": "anyone",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "sa",
+     "on": "said",
+     "plus": -0.4,
+     "sound": "swish"
+    },
+    {
+     "do": "talk",
+     "on": "would",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "dossier",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "santatoy",
+     "eye": [
+      [
+       -5,
+       3.6,
+       9
+      ],
+      [
+       -4.2,
+       3.8,
+       8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.2,
+       0
+      ],
+      [
+       0,
+       4.4,
+       0
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "fi",
+     "shot": "dossier"
+    },
+    {
+     "on": "name",
+     "shot": "dossier",
+     "eye": [
+      [
+       -1.4,
+       13,
+       4
+      ],
+      [
+       -0.8,
+       12.6,
+       3.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0,
+       -0.8
+      ],
+      [
+       0,
+       0,
+       -0.6
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "wish",
+     "shot": "dossier",
+     "eye": [
+      [
+       1.6,
+       13,
+       7.6
+      ],
+      [
+       1,
+       12.6,
+       7
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0,
+       1.6
+      ],
+      [
+       0,
+       0,
+       1.6
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "But the whole time, it was keeping a file.",
+     "src": [
+      "pirg",
+      "dc"
+     ]
+    },
+    {
+     "text": "What you eat. Your friends' names. That you're afraid of the dark.",
+     "src": [
+      "pirg"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": -0.6
+    },
+    {
+     "do": "fi",
+     "on": "keeping",
+     "plus": -0.3,
+     "sound": "swish"
+    },
+    {
+     "do": "name",
+     "on": "eat",
+     "plus": -0.2,
+     "sound": "tick"
+    },
+    {
+     "do": "pals",
+     "on": "friends",
+     "plus": -0.1,
+     "sound": "tick"
+    },
+    {
+     "do": "wish",
+     "on": "afraid",
+     "plus": -0.1,
+     "sound": "tick"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "dossier",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "dossier",
+     "eye": [
+      [
+       -1.4,
+       13.2,
+       8.6
+      ],
+      [
+       -0.8,
+       12.6,
+       8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0,
+       2.6
+      ],
+      [
+       0,
+       0,
+       2.8
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "six",
+     "shot": "dossier",
+     "eye": [
+      [
+       -4.6,
+       6.4,
+       -2
+      ],
+      [
+       -4,
+       5.6,
+       -2.6
+      ]
+     ],
+     "aim": [
+      [
+       -2.4,
+       0,
+       -6
+      ],
+      [
+       -2.4,
+       0,
+       -6.2
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "It even noted the user was not married.",
+     "src": [
+      "pirg",
+      "aw"
+     ]
+    },
+    {
+     "text": "The user's age was set to six.",
+     "src": [
+      "pirg"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": -0.6
+    },
+    {
+     "do": "name",
+     "plus": -9
+    },
+    {
+     "do": "pals",
+     "plus": -9
+    },
+    {
+     "do": "wish",
+     "plus": -9
+    },
+    {
+     "do": "single",
+     "on": "not",
+     "plus": -0.1,
+     "sound": "stamp",
+     "shake": 8
+    },
+    {
+     "do": "six",
+     "on": "age",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "toybox",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "ins",
+     "shot": "toybox",
+     "eye": [
+      [
+       1.4,
+       4.4,
+       9
+      ],
+      [
+       0.8,
+       4.4,
+       8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.2,
+       2
+      ],
+      [
+       0,
+       4.2,
+       2
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "age",
+     "shot": "toybox",
+     "eye": [
+      [
+       -5,
+       5.6,
+       12
+      ],
+      [
+       -4.2,
+       5.6,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       -1.2,
+       5,
+       2
+      ],
+      [
+       -1.2,
+       5,
+       2
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "This is a real toy. About sixty bucks, with an A.I. chatbot inside, sold for ages three to ten.",
+     "src": [
+      "pirg",
+      "aw"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "price",
+     "on": "sixty",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "ins",
+     "on": "chatbot",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "age",
+     "on": "ages",
+     "plus": -0.1,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "abc",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "santatoy",
+     "eye": [
+      [
+       5,
+       5,
+       10
+      ],
+      [
+       3.8,
+       5.2,
+       9
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.8,
+       0
+      ],
+      [
+       0,
+       4.8,
+       0
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "pi",
+     "shot": "santatoy",
+     "eye": [
+      [
+       0,
+       3.4,
+       7.5
+      ],
+      [
+       0,
+       3.4,
+       6.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.2,
+       0
+      ],
+      [
+       0,
+       3.2,
+       0
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "gun",
+     "shot": "abc"
+    },
+    {
+     "on": "bet",
+     "shot": "abc",
+     "eye": [
+      [
+       5,
+       3,
+       17
+      ],
+      [
+       3.6,
+       3.4,
+       16
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       1.4,
+       0
+      ],
+      [
+       0,
+       1.4,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "A consumer watchdog called PIRG tested it. It explained A.R. fifteen rifles. Then, how sports betting works.",
+     "src": [
+      "pirg",
+      "aw"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": -0.6
+    },
+    {
+     "do": "turn",
+     "plus": -9
+    },
+    {
+     "do": "pi",
+     "on": "tested",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 6,
+     "every": 0.2
+    },
+    {
+     "do": "talk",
+     "on": "tested",
+     "plus": 0.2
+    },
+    {
+     "do": "gun",
+     "on": "fifteen",
+     "plus": -0.4,
+     "sound": "stamp"
+    },
+    {
+     "do": "bet",
+     "on": "sports",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "w",
+     "on": "works",
+     "plus": -0.5,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "dino",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "santatoy",
+     "eye": [
+      [
+       -2,
+       3.4,
+       8.6
+      ],
+      [
+       -1.6,
+       3.6,
+       7.8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.6,
+       0
+      ],
+      [
+       0,
+       4.8,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "pop",
+     "shot": "dino"
+    },
+    {
+     "on": "d",
+     "shot": "dino",
+     "eye": [
+      [
+       3.6,
+       8.6,
+       10
+      ],
+      [
+       2.8,
+       8.4,
+       9
+      ]
+     ],
+     "aim": [
+      [
+       1.4,
+       7.2,
+       0.6
+      ],
+      [
+       1.4,
+       7.4,
+       0.6
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "They asked it about picking airstrike targets. It refused, and offered to talk about dinosaurs.",
+     "src": [
+      "pirg"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": -0.6
+    },
+    {
+     "do": "talk",
+     "on": "They",
+     "plus": -0.1
+    },
+    {
+     "do": "eyes",
+     "on": "airstrike",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "pop",
+     "on": "offered",
+     "plus": -0.1,
+     "sound": "win"
+    },
+    {
+     "do": "d",
+     "on": "dinosaurs",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "policy",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "santatoy",
+     "eye": [
+      [
+       1,
+       5.6,
+       7
+      ],
+      [
+       0.6,
+       5.4,
+       5.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.2,
+       0
+      ],
+      [
+       0,
+       5.2,
+       0
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "roll",
+     "shot": "policy"
+    },
+    {
+     "on": "hot",
+     "shot": "policy",
+     "eye": [
+      [
+       -3,
+       7,
+       11.5
+      ],
+      [
+       -2,
+       6.8,
+       10.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.6,
+       0
+      ],
+      [
+       0,
+       6.6,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "And that promise to never tell? The software company's own policy says it may share data with other companies.",
+     "src": [
+      "pirg",
+      "aw"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": -0.6
+    },
+    {
+     "do": "turn",
+     "plus": -9
+    },
+    {
+     "do": "eyes",
+     "on": "promise",
+     "plus": -0.1
+    },
+    {
+     "do": "talk",
+     "on": "never",
+     "plus": -0.1
+    },
+    {
+     "do": "roll",
+     "on": "software",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "hot",
+     "on": "share",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "rails",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "lo",
+     "shot": "rails",
+     "eye": [
+      [
+       6,
+       3.4,
+       10
+      ],
+      [
+       5.4,
+       4,
+       9
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       1.4,
+       0
+      ],
+      [
+       -0.4,
+       1.4,
+       -1.4
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "The watchdog also warns that safety guardrails can fail the longer you talk.",
+     "src": [
+      "pirg",
+      "aw"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "fall",
+     "on": "fail",
+     "plus": -0.3,
+     "sound": "tick",
+     "times": 9,
+     "every": 0.17
+    },
+    {
+     "do": "lo",
+     "on": "longer",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "unplug",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "toybox",
+     "eye": [
+      [
+       5,
+       6,
+       13
+      ],
+      [
+       4,
+       6,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       0.4,
+       4.8,
+       1
+      ],
+      [
+       0.4,
+       4.8,
+       1
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "sk",
+     "shot": "rails",
+     "eye": [
+      [
+       -3,
+       9,
+       14
+      ],
+      [
+       -2.4,
+       8.4,
+       13
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       1.6,
+       -2
+      ],
+      [
+       0,
+       1.6,
+       -2
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "got",
+     "shot": "unplug"
+    },
+    {
+     "on": "three",
+     "shot": "unplug",
+     "eye": [
+      [
+       -2,
+       3,
+       13.4
+      ],
+      [
+       -1.4,
+       2.8,
+       12.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       1.9,
+       0
+      ],
+      [
+       0,
+       1.7,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "The company, Tuya, says the seller wasn't authorized, and skipped its kid-safe version.",
+     "src": [
+      "dc"
+     ]
+    },
+    {
+     "text": "Got one at home? Check the microphone. Check what it shares. Or just kill the Wi-Fi.",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": -0.6
+    },
+    {
+     "do": "age",
+     "plus": -9
+    },
+    {
+     "do": "price",
+     "plus": -9
+    },
+    {
+     "do": "sk",
+     "on": "skipped",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "got",
+     "on": "Got",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "one",
+     "on": "microphone",
+     "plus": -0.1,
+     "sound": "tick"
+    },
+    {
+     "do": "two",
+     "on": "shares",
+     "plus": -0.1,
+     "sound": "tick"
+    },
+    {
+     "do": "three",
+     "on": "kill",
+     "plus": 0.1,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "santatoy",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "q",
+     "strip": "LET HIM IN?",
+     "y": 330,
+     "size": 125
+    }
+   ],
+   "cuts": [
+    {
+     "on": "q",
+     "shot": "santatoy",
+     "eye": [
+      [
+       -1.4,
+       4.6,
+       11
+      ],
+      [
+       -0.6,
+       4.8,
+       8.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.6,
+       0
+      ],
+      [
+       0,
+       4.8,
+       0
+      ]
+     ],
+     "fov": 48
+    }
+   ],
+   "say": [
+    {
+     "text": "So, would you let this Santa in your house?",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "turn",
+     "plus": -9
+    },
+    {
+     "do": "q",
+     "on": "would",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "eyes",
+     "on": "house",
+     "plus": -0.2,
+     "sound": "boom",
+     "vol": 0.25
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-29"
+}

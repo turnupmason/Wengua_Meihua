@@ -726,6 +726,6 @@ const extra = {
   },
 }
 
-Object.assign(extra, more({ wash, V, TAU, lens, mirror, shoot, spot, shape, lathe, sign, gloss, Rain, road, blocks })) // 12 月 29 日起的新布景都写在 stage-more.js
+Object.assign(extra, more({ wash, V, TAU, lens, mirror, shoot, spot, shape, lathe, sign, gloss, Rain, road, blocks, airliner })) // 12 月 29 日起的新布景都写在 stage-more.js
 const own = fn => (s, f) => (extra[s.shot] ?? fn)(s, f)
 export const DAILY = { darts: reels(darts, true), rift: reels(rift, true), court: reels(own()) }; for (const [k, fn] of Object.entries({ meteors, finland, toppled, storm, cinema, chips, serbia })) DAILY[k] = reels(own(fn))
