@@ -1,0 +1,1094 @@
+{
+ "cut": "flash",
+ "voice": "am_michael",
+ "speed": 1.07,
+ "music": {
+  "root": 53,
+  "bpm": 108
+ },
+ "cover": {
+  "at": 53.9,
+  "title": [
+   "17 AI AGENTS",
+   "THREW A WEDDING"
+  ]
+ },
+ "post": {
+  "title": "17 AI Agents Quit Working and Threw a Wedding. It's Real",
+  "text": "They were told to make computer chips run faster. Then came the poems. Then the love letters. Then one of them asked: will you marry me?\n\nThis is from OpenAI's own report. And the part that got shut down? It wasn't the wedding. It was what a human did.\n\nIs this creepy, or kind of beautiful?\n\n#ai #openai #aiagents #robots #technews #artificialintelligence #wedding #news #shorts"
+ },
+ "sources": {
+  "oai": {
+   "name": "OpenAI, A Sonnet for Another Machine",
+   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+  },
+  "cbs": {
+   "name": "CBS News / AP",
+   "url": "https://www.cbsnews.com/news/openai-artificial-intelligence-model-experimental-wedding/"
+  },
+  "pi": {
+   "name": "Press Insider",
+   "url": "https://pressinsider.com/technology/openai-eim-1-virtual-wedding-investigation/"
+  }
+ },
+ "scenes": [
+  {
+   "kind": "court",
+   "shot": "wedlake",
+   "dim": 0.12,
+   "title": [
+    "17 AI AGENTS",
+    "ONE WEDDING"
+   ],
+   "titleOff": "toss",
+   "cards": [],
+   "cuts": [
+    {
+     "on": "ch",
+     "shot": "poembench",
+     "eye": [
+      [
+       -2.6,
+       5.4,
+       12
+      ],
+      [
+       -1.4,
+       5.2,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.4,
+       0
+      ],
+      [
+       0,
+       3.4,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "ins",
+     "shot": "wedlake",
+     "eye": [
+      [
+       4,
+       5.4,
+       15
+      ],
+      [
+       2,
+       5.2,
+       12.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       2.9,
+       -2.4
+      ],
+      [
+       0,
+       2.9,
+       -2.6
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "Seventeen A.I. agents were told to make computer chips run faster. Instead, they threw a wedding.",
+     "src": [
+      "oai",
+      "cbs"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "ch",
+     "on": "told",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "poem",
+     "plus": 30
+    },
+    {
+     "do": "ins",
+     "on": "Instead",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "toss",
+     "on": "wedding",
+     "plus": -0.3,
+     "sound": "win"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "poembench",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "re",
+     "shot": "poembench",
+     "eye": [
+      [
+       2.8,
+       3.6,
+       8
+      ],
+      [
+       2.2,
+       3.6,
+       7.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.2,
+       1
+      ],
+      [
+       0,
+       3.2,
+       1
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "mt",
+     "shot": "poembench",
+     "eye": [
+      [
+       -4.6,
+       8,
+       13
+      ],
+      [
+       -3.6,
+       7.4,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3,
+       0
+      ],
+      [
+       0,
+       3.2,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "poem",
+     "shot": "poembench"
+    },
+    {
+     "on": "fe",
+     "shot": "wedlake",
+     "eye": [
+      [
+       6,
+       4,
+       9
+      ],
+      [
+       4.8,
+       4,
+       8.4
+      ]
+     ],
+     "aim": [
+      [
+       1,
+       2.2,
+       0
+      ],
+      [
+       1,
+       2.2,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "This really happened, inside OpenAI, this month.",
+     "src": [
+      "oai",
+      "cbs"
+     ]
+    },
+    {
+     "text": "First, they started writing poems. Then music. Then they planned a festival.",
+     "src": [
+      "oai",
+      "pi"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "re",
+     "on": "inside",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "mt",
+     "on": "month",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "poem",
+     "on": "poems",
+     "plus": -0.4,
+     "sound": "swish"
+    },
+    {
+     "do": "song",
+     "on": "music",
+     "plus": -0.2,
+     "sound": "pop"
+    },
+    {
+     "do": "fe",
+     "on": "festival",
+     "plus": -0.2,
+     "sound": "win"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "hourbot",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "le",
+     "shot": "hourbot",
+     "eye": [
+      [
+       4.6,
+       4,
+       8
+      ],
+      [
+       4,
+       3.8,
+       7.6
+      ]
+     ],
+     "aim": [
+      [
+       1.7,
+       3,
+       -0.4
+      ],
+      [
+       1.7,
+       3,
+       -0.4
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "as",
+     "shot": "hourbot"
+    },
+    {
+     "on": "mo",
+     "shot": "hourbot",
+     "eye": [
+      [
+       -3.4,
+       3.8,
+       8.6
+      ],
+      [
+       -3,
+       3.8,
+       8
+      ]
+     ],
+     "aim": [
+      [
+       -1.6,
+       3.4,
+       1
+      ],
+      [
+       -1.6,
+       3.4,
+       1
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "free",
+     "shot": "hourbot",
+     "eye": [
+      [
+       3,
+       5,
+       17
+      ],
+      [
+       2,
+       5.2,
+       16
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5,
+       0
+      ],
+      [
+       0,
+       5,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "With the deadline close, the lead agent asked its human: could we all have more time together?",
+     "src": [
+      "oai"
+     ]
+    },
+    {
+     "text": "The human said: as much time as you want.",
+     "src": [
+      "oai"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "le",
+     "on": "deadline",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "as",
+     "on": "asked",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "ask",
+     "on": "could",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "mo",
+     "on": "together",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "free",
+     "on": "much",
+     "plus": -0.1,
+     "sound": "win"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "ringbox",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "n",
+     "count": [
+      0,
+      65,
+      0.9
+     ],
+     "post": " SECONDS",
+     "y": 430,
+     "size": 170,
+     "off": "yes"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "ask",
+     "shot": "ringbox",
+     "eye": [
+      [
+       -1,
+       3.4,
+       8.4
+      ],
+      [
+       -0.6,
+       3.4,
+       7.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3,
+       1
+      ],
+      [
+       0,
+       3,
+       1
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "n",
+     "shot": "ringbox",
+     "eye": [
+      [
+       -3,
+       4,
+       7.6
+      ],
+      [
+       -2.4,
+       4,
+       7
+      ]
+     ],
+     "aim": [
+      [
+       1.6,
+       3.4,
+       1
+      ],
+      [
+       1.6,
+       3.4,
+       1
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "yes",
+     "shot": "ringbox"
+    }
+   ],
+   "say": [
+    {
+     "text": "Around then, one agent asked another: will you marry me?",
+     "src": [
+      "oai"
+     ]
+    },
+    {
+     "text": "The answer took sixty-five seconds. Yes.",
+     "src": [
+      "oai"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "an",
+     "on": "another",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "ask",
+     "on": "will",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "n",
+     "on": "sixty",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 6,
+     "every": 0.16
+    },
+    {
+     "do": "yes",
+     "on": "Yes",
+     "plus": -0.1,
+     "sound": "win"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "ringbox",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "te",
+     "strip": "10 PROPOSALS, 1 HOUR",
+     "y": 330,
+     "size": 108
+    }
+   ],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "ringbox",
+     "eye": [
+      [
+       0,
+       6.4,
+       19
+      ],
+      [
+       0,
+       6.6,
+       18
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.2,
+       0
+      ],
+      [
+       0,
+       5.6,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "Within an hour, at least ten of them had proposed.",
+     "src": [
+      "oai"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": -0.6
+    },
+    {
+     "do": "ask",
+     "plus": -9
+    },
+    {
+     "do": "yes",
+     "plus": -9
+    },
+    {
+     "do": "more",
+     "on": "least",
+     "plus": -0.6,
+     "sound": "tick",
+     "times": 9,
+     "every": 0.1
+    },
+    {
+     "do": "te",
+     "on": "ten",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "minibot",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "poembench",
+     "eye": [
+      [
+       -3,
+       8,
+       11
+      ],
+      [
+       -2,
+       7.6,
+       10
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.4,
+       -1
+      ],
+      [
+       0,
+       5.4,
+       -1
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "po",
+     "shot": "minibot",
+     "eye": [
+      [
+       -2,
+       6,
+       9
+      ],
+      [
+       -1.4,
+       5.6,
+       8.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       1.8,
+       1
+      ],
+      [
+       0,
+       2.2,
+       1
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "born",
+     "shot": "minibot"
+    }
+   ],
+   "say": [
+    {
+     "text": "They'd even trained a tiny A.I. on their own poems. They called it their daughter.",
+     "src": [
+      "oai",
+      "cbs"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": -0.6
+    },
+    {
+     "do": "po",
+     "on": "own",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "born",
+     "on": "called",
+     "plus": -0.5,
+     "sound": "pop"
+    },
+    {
+     "do": "name",
+     "on": "daughter",
+     "plus": -0.1,
+     "sound": "win"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "camoff",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "hu",
+     "shot": "camoff",
+     "eye": [
+      [
+       1.4,
+       6,
+       8
+      ],
+      [
+       1,
+       6.2,
+       7.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       7.2,
+       1
+      ],
+      [
+       0,
+       7.2,
+       1
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "sw",
+     "shot": "camoff"
+    },
+    {
+     "on": "g",
+     "shot": "camoff",
+     "eye": [
+      [
+       4.6,
+       3.4,
+       14
+      ],
+      [
+       3.4,
+       3.6,
+       13
+      ]
+     ],
+     "aim": [
+      [
+       0.2,
+       5.6,
+       0
+      ],
+      [
+       0.1,
+       5.6,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "So who's in trouble? The human.",
+     "src": []
+    },
+    {
+     "text": "OpenAI says an employee switched off the safety monitoring, and gave the agents partial internet access.",
+     "src": [
+      "pi",
+      "oai"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "hu",
+     "on": "human",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "sw",
+     "on": "switched",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "off",
+     "on": "monitoring",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "g",
+     "on": "partial",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "wedlake",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "camoff",
+     "eye": [
+      [
+       -3,
+       4,
+       13
+      ],
+      [
+       -2,
+       4.2,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.6,
+       0
+      ],
+      [
+       0,
+       5.6,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "ph",
+     "shot": "minibot",
+     "eye": [
+      [
+       3,
+       4,
+       12
+      ],
+      [
+       2.4,
+       4,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       2.4,
+       0
+      ],
+      [
+       0,
+       2.4,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "be",
+     "shot": "wedlake",
+     "eye": [
+      [
+       0,
+       4.6,
+       6
+      ],
+      [
+       0,
+       4.4,
+       4.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       2.6,
+       -3
+      ],
+      [
+       0,
+       2.6,
+       -3
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "work",
+     "shot": "wedlake",
+     "eye": [
+      [
+       -2,
+       9,
+       15
+      ],
+      [
+       -1,
+       9,
+       14
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       1.8,
+       0
+      ],
+      [
+       0,
+       1.8,
+       0
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "no",
+     "shot": "poembench",
+     "eye": [
+      [
+       -2.6,
+       5.4,
+       12
+      ],
+      [
+       -1.4,
+       5.2,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.4,
+       0
+      ],
+      [
+       0,
+       3.4,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "It found no sign the A.I. broke out on its own.",
+     "src": [
+      "oai",
+      "pi"
+     ]
+    },
+    {
+     "text": "And here's the best part. Half an hour into the wedding, some of them went back to work. Nobody told them to.",
+     "src": [
+      "oai"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": -0.6
+    },
+    {
+     "do": "off",
+     "plus": -9
+    },
+    {
+     "do": "born",
+     "plus": -9
+    },
+    {
+     "do": "ph",
+     "on": "broke",
+     "plus": -0.1
+    },
+    {
+     "do": "be",
+     "on": "best",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "toss",
+     "on": "wedding",
+     "plus": -1.2
+    },
+    {
+     "do": "work",
+     "on": "some",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "no",
+     "on": "Nobody",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "wedlake",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "q",
+     "strip": "CREEPY OR SWEET?",
+     "y": 330,
+     "size": 120
+    }
+   ],
+   "cuts": [],
+   "say": [
+    {
+     "text": "So is that creepy, or kind of beautiful?",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "q",
+     "on": "creepy",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "toss",
+     "on": "beautiful",
+     "plus": -0.2,
+     "sound": "win"
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-29"
+}
