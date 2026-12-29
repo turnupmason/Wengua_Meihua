@@ -39,6 +39,14 @@
   "accu": {
    "name": "AccuWeather",
    "url": "https://www.accuweather.com/en/weather-news/bomb-cyclone-hammers-mid-atlantic-and-northeast-with-snow-flooding-and-power-outages/1981296"
+  },
+  "twc": {
+   "name": "The Weather Channel",
+   "url": "https://weather.com/2026/12/28/sports-recreation/ski/noreaster-bomb-cyclone-winds-flooding-northeast"
+  },
+  "noaa": {
+   "name": "NOAA",
+   "url": "https://oceanservice.noaa.gov/facts/bombogenesis.html"
   }
  },
  "scenes": [
@@ -159,6 +167,135 @@
      "on": "Maine",
      "plus": -0.3,
      "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "storm",
+   "shot": "baro",
+   "dim": 0.45,
+   "cards": [
+    {
+     "on": "in",
+     "strip": "WHY IS IT CALLED A BOMB?",
+     "y": 330,
+     "size": 92,
+     "off": "pre"
+    },
+    {
+     "on": "crash",
+     "count": [
+      1008,
+      990,
+      1.3
+     ],
+     "post": " MB",
+     "y": 380,
+     "size": 220,
+     "off": "blow"
+    },
+    {
+     "on": "blow",
+     "strip": "FASTER DROP = STRONGER WIND",
+     "y": 330,
+     "size": 86
+    }
+   ],
+   "cuts": [
+    {
+     "on": "needle",
+     "shot": "baro",
+     "eye": [
+      [
+       2.6,
+       1.6,
+       7.5
+      ],
+      [
+       1.0,
+       2.6,
+       6.4
+      ]
+     ],
+     "aim": [
+      [
+       -1.0,
+       2.6,
+       0
+      ],
+      [
+       -0.2,
+       2.9,
+       0
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "blow",
+     "shot": "vane"
+    }
+   ],
+   "say": [
+    {
+     "text": "Why call it a bomb? Because the pressure at its center crashed overnight, from one thousand eight millibars, to nine ninety.",
+     "src": [
+      "twc",
+      "noaa"
+     ]
+    },
+    {
+     "text": "And the faster that pressure falls, the harder the wind blows.",
+     "src": [
+      "noaa"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "pre",
+     "on": "crashed",
+     "plus": -0.45
+    },
+    {
+     "do": "crash",
+     "on": "crashed",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 12,
+     "every": 0.1
+    },
+    {
+     "do": "needle",
+     "on": "from",
+     "plus": -0.1,
+     "sound": "rumble",
+     "vol": 0.6
+    },
+    {
+     "do": "mark",
+     "on": "nine",
+     "plus": 0,
+     "sound": "stamp"
+    },
+    {
+     "do": "blow",
+     "on": "And",
+     "plus": -0.1,
+     "sound": "thunder",
+     "vol": 0.7
+    },
+    {
+     "do": "hard",
+     "on": "harder",
+     "plus": 0,
+     "sound": "thunder",
+     "vol": 0.6
     }
    ]
   },
@@ -863,7 +1000,7 @@
   }
  ],
  "cover": {
-  "at": 28.6,
+  "at": 37.8,
   "title": [
    "BOMB",
    "CYCLONE"

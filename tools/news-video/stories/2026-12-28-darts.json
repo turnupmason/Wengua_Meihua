@@ -16,6 +16,14 @@
   "sky": {
    "name": "Sky Sports",
    "url": "https://www.skysports.com/darts/news/13627845/world-darts-championship-beau-greaves-continues-historic-run-and-becomes-first-woman-to-reach-fourth-round-at-alexandra-palace"
+  },
+  "uk": {
+   "name": "Darts UK",
+   "url": "https://dartsuk.co.uk/news/beau-greaves-v-rob-cross-world-darts-championship-2027-round-4-preview/"
+  },
+  "nac": {
+   "name": "Nacionale",
+   "url": "https://www.nacionale.com/en/articles/who-is-beau-greaves-first-woman-world-darts-championship-last-16-rob-cross"
   }
  },
  "scenes": [
@@ -473,6 +481,166 @@
    ]
   },
   {
+   "kind": "court",
+   "shot": "purse",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "in",
+     "strip": "WHAT'S AT STAKE",
+     "y": 330,
+     "size": 100,
+     "off": "sixty"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "near",
+     "shot": "purse",
+     "eye": [
+      [
+       5,
+       9.6,
+       16
+      ],
+      [
+       2.5,
+       10.2,
+       15
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.0,
+       0
+      ],
+      [
+       0,
+       6.3,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "duel",
+     "shot": "duel"
+    },
+    {
+     "on": "gap",
+     "shot": "duel",
+     "eye": [
+      [
+       -4,
+       11,
+       17
+      ],
+      [
+       -1.5,
+       11.6,
+       16
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       10.4,
+       0
+      ],
+      [
+       0,
+       10.6,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "And there's real money on the line. Making the last sixteen is already worth sixty thousand pounds.",
+     "src": [
+      "uk",
+      "nac"
+     ]
+    },
+    {
+     "text": "Win on Tuesday, and it's at least one hundred thousand.",
+     "src": [
+      "uk",
+      "nac"
+     ]
+    },
+    {
+     "text": "But the man in her way just won four-nil, averaging over one hundred two. She averaged almost ninety-nine.",
+     "src": [
+      "uk",
+      "abc"
+     ]
+    },
+    {
+     "text": "That's close.",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "sixty",
+     "on": "Making",
+     "plus": 0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "sum",
+     "on": "sixty",
+     "sound": "pop"
+    },
+    {
+     "do": "hundred",
+     "on": "Win",
+     "plus": 0.5,
+     "sound": "stamp"
+    },
+    {
+     "do": "near",
+     "on": "least",
+     "plus": -0.1,
+     "sound": "win",
+     "vol": 0.6
+    },
+    {
+     "do": "duel",
+     "on": "But",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "him",
+     "on": "won",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "her",
+     "on": "She",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "gap",
+     "on": "That's",
+     "sound": "swish",
+     "plus": -0.1
+    }
+   ]
+  },
+  {
    "kind": "darts",
    "shot": "next",
    "dim": 0.15,
@@ -528,7 +696,7 @@
   }
  ],
  "cover": {
-  "at": 44.9,
+  "at": 59.0,
   "title": [
    "SHE MADE",
    "DARTS HISTORY"
@@ -536,6 +704,6 @@
  },
  "post": {
   "title": "She Just Made Darts World Championship History",
-  "text": "Beau Greaves, 22, beat Jack Drayton 4-2 to go further than any woman ever has at the World Darts Championship. Ten 180s, an average of nearly 99, and Rob Cross is next.\n\n#darts #beaugreaves #worlddartschampionship #sports #history #shorts"
+  "text": "Beau Greaves, 22, beat Jack Drayton 4-2 to go further than any woman ever has at the World Darts Championship. Ten 180s, an average of nearly 99, and 2018 champion Rob Cross is next on Tuesday.\n\n#darts #beaugreaves #worlddartschampionship #sports #history #shorts"
  }
 }

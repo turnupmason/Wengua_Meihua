@@ -609,6 +609,238 @@
   },
   {
    "kind": "serbia",
+   "shot": "chess",
+   "flag": "rs",
+   "dim": 0.4,
+   "cards": [
+    {
+     "on": "in",
+     "strip": "WHAT CAN HE ACTUALLY DO?",
+     "y": 330,
+     "size": 92,
+     "off": "step"
+    },
+    {
+     "on": "step",
+     "strip": "MOSTLY CEREMONIAL",
+     "y": 330,
+     "size": 100,
+     "off": "army"
+    },
+    {
+     "on": "army",
+     "strip": "COMMANDS THE ARMY",
+     "y": 330,
+     "size": 100,
+     "bg": "#1d58b8",
+     "off": "pm"
+    },
+    {
+     "on": "pm",
+     "strip": "NOMINATES THE PRIME MINISTER",
+     "y": 330,
+     "size": 80,
+     "bg": "#1d58b8",
+     "off": "union"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "king",
+     "shot": "chess",
+     "eye": [
+      [
+       5,
+       3.6,
+       12.5
+      ],
+      [
+       3.6,
+       3.4,
+       11.5
+      ]
+     ],
+     "aim": [
+      [
+       1,
+       1.9,
+       5.4
+      ],
+      [
+       1,
+       1.9,
+       5.2
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "army",
+     "shot": "chess",
+     "eye": [
+      [
+       -8,
+       3.4,
+       8
+      ],
+      [
+       -5.5,
+       3.0,
+       6.5
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0.8,
+       -1
+      ],
+      [
+       0.6,
+       0.8,
+       -1
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "pm",
+     "shot": "chess",
+     "eye": [
+      [
+       -4.6,
+       4.4,
+       13.5
+      ],
+      [
+       -3.2,
+       4.2,
+       12.5
+      ]
+     ],
+     "aim": [
+      [
+       -0.4,
+       1.9,
+       5
+      ],
+      [
+       -0.3,
+       1.9,
+       5
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "union",
+     "shot": "union"
+    },
+    {
+     "on": "wait",
+     "shot": "union",
+     "eye": [
+      [
+       3.6,
+       2.4,
+       12
+      ],
+      [
+       2.2,
+       2.3,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       2.6,
+       1.5
+      ],
+      [
+       0,
+       2.6,
+       1.5
+      ]
+     ],
+     "fov": 48
+    }
+   ],
+   "say": [
+    {
+     "text": "So what can he actually do? The job is mostly ceremonial. But the president commands the army, and nominates the prime minister.",
+     "src": [
+      "aj"
+     ]
+    },
+    {
+     "text": "And there's a bigger test. Serbia has been a candidate for the European Union since twenty twelve, and it's still waiting.",
+     "src": [
+      "aj"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "king",
+     "on": "The",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "step",
+     "on": "mostly",
+     "plus": 0,
+     "sound": "stamp"
+    },
+    {
+     "do": "army",
+     "on": "commands",
+     "plus": -0.2,
+     "sound": "rumble",
+     "vol": 0.5
+    },
+    {
+     "do": "pm",
+     "on": "nominates",
+     "plus": 0,
+     "sound": "stamp"
+    },
+    {
+     "do": "union",
+     "on": "And",
+     "plus": -0.05,
+     "sound": "swish",
+     "nth": 2
+    },
+    {
+     "do": "eu",
+     "on": "candidate",
+     "plus": 0,
+     "sound": "win",
+     "vol": 0.5
+    },
+    {
+     "do": "wait",
+     "on": "since",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "still",
+     "on": "still",
+     "plus": 0,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "serbia",
    "shot": "square",
    "flag": "rs",
    "dim": 0.35,
@@ -687,7 +919,7 @@
   }
  ],
  "cover": {
-  "at": 8.2,
+  "at": 6.3,
   "title": [
    "PROFESSOR TO",
    "PRESIDENT"

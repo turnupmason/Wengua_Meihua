@@ -16,6 +16,10 @@
   "nbc": {
    "name": "NBC News",
    "url": "https://www.nbcnews.com/world/asia/singapore-formally-charges-megaspeed-conspiring-transfer-nvidia-chips-rcna616693"
+  },
+  "aj": {
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips"
   }
  },
  "scenes": [
@@ -544,6 +548,174 @@
   },
   {
    "kind": "chips",
+   "shot": "law",
+   "flag": "sg",
+   "dim": 0.45,
+   "cards": [
+    {
+     "on": "in",
+     "strip": "WHAT ARE THE CHARGES?",
+     "y": 330,
+     "size": 96,
+     "off": "near"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "near",
+     "shot": "law",
+     "eye": [
+      [
+       -3.6,
+       11,
+       9.6
+      ],
+      [
+       -2.2,
+       11.6,
+       8.8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0.9,
+       0.6
+      ],
+      [
+       0,
+       0.9,
+       0.6
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "wide",
+     "shot": "law",
+     "eye": [
+      [
+       4.6,
+       24,
+       16
+      ],
+      [
+       3.8,
+       25,
+       15
+      ]
+     ],
+     "aim": [
+      [
+       3.4,
+       0,
+       0.6
+      ],
+      [
+       3.4,
+       0,
+       0.6
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "us",
+     "shot": "law",
+     "eye": [
+      [
+       9,
+       8.5,
+       8.5
+      ],
+      [
+       7.6,
+       9.4,
+       7.6
+      ]
+     ],
+     "aim": [
+      [
+       7,
+       0.9,
+       -0.4
+      ],
+      [
+       7,
+       0.9,
+       -0.4
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "The charges fall under a Singapore law on criminal profits, not America's export rules.",
+     "src": [
+      "aj",
+      "nbc"
+     ]
+    },
+    {
+     "text": "But U.S. investigators are looking into the company, too.",
+     "src": [
+      "aj",
+      "nbc"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "law",
+     "on": "charges",
+     "plus": 0.1,
+     "sound": "boom",
+     "vol": 0.6,
+     "shake": 8
+    },
+    {
+     "do": "near",
+     "on": "criminal",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "wide",
+     "on": "not",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "not",
+     "on": "not",
+     "plus": 0,
+     "sound": "rumble",
+     "vol": 0.4
+    },
+    {
+     "do": "us",
+     "on": "But",
+     "plus": 0,
+     "sound": "stamp"
+    },
+    {
+     "do": "look",
+     "on": "looking",
+     "plus": 0,
+     "sound": "tick",
+     "times": 4,
+     "every": 0.12
+    }
+   ]
+  },
+  {
+   "kind": "chips",
    "shot": "court",
    "flag": "sg",
    "dim": 0.5,
@@ -797,7 +969,7 @@
   }
  ],
  "cover": {
-  "at": 16.4,
+  "at": 14.5,
   "title": [
    "$161 MILLION",
    "CHIP CASE"

@@ -531,6 +531,135 @@
   },
   {
    "kind": "meteors",
+   "shot": "atlas",
+   "dim": 0.4,
+   "cards": [
+    {
+     "on": "in",
+     "strip": "WHERE THE NAME COMES FROM",
+     "y": 330,
+     "size": 88,
+     "off": "quad"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "quad",
+     "shot": "atlas",
+     "eye": [
+      [
+       -2.6,
+       11.6,
+       3.0
+      ],
+      [
+       -1.2,
+       12.4,
+       2.6
+      ]
+     ],
+     "aim": [
+      [
+       -0.2,
+       0,
+       -2.9
+      ],
+      [
+       -0.1,
+       0,
+       -2.8
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "gone",
+     "shot": "atlas",
+     "eye": [
+      [
+       2.4,
+       14,
+       6.5
+      ],
+      [
+       1.2,
+       15,
+       5.8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0,
+       -1.4
+      ],
+      [
+       0,
+       0,
+       -1.3
+      ]
+     ],
+     "fov": 48
+    }
+   ],
+   "say": [
+    {
+     "text": "Even the name is strange. It comes from Quadrans Muralis, a constellation that no longer exists.",
+     "src": [
+      "nasa",
+      "es"
+     ],
+     "read": "Even the name is strange. It comes from Kwod-ranz Myoo-rah-liss, a constellation that no longer exists."
+    },
+    {
+     "text": "Astronomers left it off the official list in nineteen twenty-two.",
+     "src": [
+      "nasa"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "name",
+     "on": "strange",
+     "plus": 0,
+     "sound": "pop"
+    },
+    {
+     "do": "quad",
+     "on": "Quadrans",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "gone",
+     "on": "no",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "left",
+     "on": "Astronomers",
+     "plus": 0,
+     "sound": "rumble",
+     "vol": 0.4
+    },
+    {
+     "do": "stamp",
+     "on": "nineteen",
+     "plus": 0,
+     "sound": "stamp",
+     "shake": 6
+    }
+   ]
+  },
+  {
+   "kind": "meteors",
    "shot": "pages",
    "rate": 6,
    "dim": 0.35,
@@ -809,7 +938,7 @@
   }
  ],
  "cover": {
-  "at": 11.9,
+  "at": 10.0,
   "title": [
    "100 METEORS",
    "AN HOUR"

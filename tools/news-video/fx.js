@@ -112,12 +112,6 @@ function brandWall(t) {
 }
 const brandName = (y, k0, k1, size) => { scaled(W / 2, y, k0, () => text('GLOBE', W / 2, y + size * .36, size, { color: BRAND.paper, max: 960 })); scaled(W / 2, y + size * 1.02, k1, () => { const s = size * .92; g.font = `${s}px Anton`; const w = g.measureText('OUT LOUD').width + 70; g.fillStyle = BRAND.ink; g.beginPath(); g.roundRect(W / 2 - w / 2, y + size * 1.02 - s * .62, w, s * 1.28, 18); g.fill(); text('OUT LOUD', W / 2, y + size * 1.02 + s * .38, s, { color: BRAND.paper, shadow: false }) }) }
 // 片头 1.6 秒：标志出声、频道名砸出来，G 的圆环张成圆窗，露出第一幕。第 0 帧标志就要在
-function intro(d, t) {
-  const open = clamp((d - timing.intro + .42) / .42), mouth = [W / 2 - 55 - open * 70, 746 + open * 60], bite = open ** 2.4 * 1500; g.save(); g.beginPath(); g.rect(0, 0, W, H); if (open > 0) { g.moveTo(mouth[0] + bite, mouth[1]); g.arc(...mouth, bite, 0, Math.PI * 2) } g.clip('evenodd')
-  brandWall(t); const kick = 1 + .16 * Math.exp(-d * 9) + open * 1.3; for (let n = 0; n < 3; n++) { const r = (d * 1.25 - n * .24) % 1; if (r > 0 && d > .2) { g.strokeStyle = `rgba(255,248,234,${.5 * (1 - r)})`; g.lineWidth = 16 * (1 - r) + 2; g.beginPath(); g.arc(W / 2, 700, 300 + r * 620, 0, 7); g.stroke() } }
-  scaled(W / 2, 700, kick, () => logo(W / 2, 700, 420, clamp(.42 + d / .6), t)); g.globalAlpha = 1 - clamp(open * 2.5); brandName(1235, pop(clamp((d + .12) / .2)), pop(clamp((d - .34) / .2)), 210); g.restore()
-  if (open > 0) { g.strokeStyle = BRAND.paper; g.lineWidth = 26; g.beginPath(); g.arc(...mouth, bite, 0, 7); g.stroke() }
-}
 // 片尾 3 秒：同一面红底合上来，频道名、关注按钮、账号
 function outro(d, t) {
   const r = ease(d / .34) * 1600; g.save(); g.beginPath(); g.arc(W / 2, 810, r, 0, 7); g.clip(); brandWall(t); scaled(W / 2, 560, 1, () => logo(W / 2, 560, 360, clamp((d - .1) / .7), t)); brandName(1010, pop(clamp((d - .3) / .24)), pop(clamp((d - .48) / .24)), 180)

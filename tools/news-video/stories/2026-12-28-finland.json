@@ -31,6 +31,10 @@
   "mil": {
    "name": "Militarnyi",
    "url": "https://militarnyi.com/en/news/russian-kh-101-shot-down-over-finland-was-heading-toward-ammunition-depots/"
+  },
+  "abcfi": {
+   "name": "ABC News Australia",
+   "url": "https://www.abc.net.au/news/2026-12-26/finland-says-object-shot-down-likely-russian-cruise-missile/107537940"
   }
  },
  "scenes": [
@@ -704,6 +708,256 @@
   },
   {
    "kind": "finland",
+   "shot": "border",
+   "flag": "fi",
+   "flags": [
+    "fi",
+    "ru"
+   ],
+   "dim": 0.4,
+   "cards": [
+    {
+     "on": "in",
+     "strip": "WHY IT MATTERS",
+     "y": 330,
+     "size": 104,
+     "off": "line"
+    },
+    {
+     "on": "line",
+     "count": [
+      0,
+      830,
+      1.6
+     ],
+     "post": " MILES",
+     "y": 380,
+     "size": 210,
+     "off": "nato",
+     "step": 10
+    },
+    {
+     "on": "nato",
+     "strip": "NATO MEMBER SINCE 2023",
+     "y": 330,
+     "size": 92,
+     "bg": "#1d58b8",
+     "off": "but"
+    },
+    {
+     "on": "but",
+     "strip": "NO SIGN IT WAS DELIBERATE",
+     "y": 330,
+     "size": 88,
+     "off": "allies"
+    },
+    {
+     "on": "allies",
+     "strip": "NATO: “FULL SOLIDARITY”",
+     "y": 330,
+     "size": 92,
+     "bg": "#1d58b8"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "follow",
+     "shot": "border",
+     "eye": [
+      [
+       6,
+       13,
+       18
+      ],
+      [
+       5,
+       14,
+       4
+      ]
+     ],
+     "aim": [
+      [
+       1.6,
+       0,
+       3
+      ],
+      [
+       1.0,
+       0,
+       -9
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "nato",
+     "shot": "border",
+     "eye": [
+      [
+       -10,
+       12,
+       20
+      ],
+      [
+       -7,
+       11,
+       17
+      ]
+     ],
+     "aim": [
+      [
+       -1.5,
+       2.2,
+       1.5
+      ],
+      [
+       -1.4,
+       2.6,
+       1.5
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "but",
+     "shot": "border",
+     "eye": [
+      [
+       3,
+       30,
+       16
+      ],
+      [
+       2,
+       34,
+       14
+      ]
+     ],
+     "aim": [
+      [
+       1.5,
+       0,
+       -1
+      ],
+      [
+       1.5,
+       0,
+       -1
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "allies",
+     "shot": "border",
+     "eye": [
+      [
+       -7,
+       8,
+       14
+      ],
+      [
+       -5,
+       7.4,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       -1.4,
+       3.4,
+       1
+      ],
+      [
+       -1.4,
+       3.6,
+       1
+      ]
+     ],
+     "fov": 46
+    }
+   ],
+   "say": [
+    {
+     "text": "Why does it matter? Finland shares an eight hundred thirty mile border with Russia, and it joined NATO in twenty twenty-three.",
+     "src": [
+      "aj25"
+     ]
+    },
+    {
+     "text": "But President Stubb says there's no sign the missile was aimed at Finland.",
+     "src": [
+      "aj25",
+      "abcfi"
+     ]
+    },
+    {
+     "text": "NATO says it stands with Finland in full solidarity.",
+     "src": [
+      "aj25"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "line",
+     "on": "shares",
+     "plus": 0,
+     "sound": "tick",
+     "times": 16,
+     "every": 0.1
+    },
+    {
+     "do": "follow",
+     "on": "thirty",
+     "plus": 0,
+     "sound": "swish"
+    },
+    {
+     "do": "nato",
+     "on": "joined",
+     "plus": -0.2,
+     "sound": "stamp"
+    },
+    {
+     "do": "year",
+     "on": "twenty",
+     "plus": 0,
+     "sound": "pop"
+    },
+    {
+     "do": "but",
+     "on": "But",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "sign",
+     "on": "no",
+     "plus": 0,
+     "sound": "stamp"
+    },
+    {
+     "do": "aim",
+     "on": "aimed",
+     "plus": 0,
+     "sound": "pop"
+    },
+    {
+     "do": "allies",
+     "on": "stands",
+     "plus": -0.4,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "finland",
    "shot": "site",
    "dim": 0.4,
    "cards": [
@@ -779,7 +1033,7 @@
   }
  ],
  "cover": {
-  "at": 3.4,
+  "at": 1.5,
   "title": [
    "MISSILE OVER",
    "FINLAND"

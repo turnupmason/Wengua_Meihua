@@ -19,7 +19,7 @@ if (bad.length) { console.error('稿子没过关：\n' + bad.join('\n')); proces
 const out = join(root, 'out', basename(file, '.json')); mkdirSync(out, { recursive: true })
 if (spawnSync(join(root, '.venv/bin/python'), [join(root, 'voice.py'), file, out], { stdio: 'inherit' }).status) process.exit(1)
 
-const flat = thin(story, read(join(out, 'timing.json'))); if (flat.length) { console.error('画面太单薄：\n' + flat.join('\n')); if (!stills) process.exit(1) }
+const timing = read(join(out, 'timing.json')), flat = thin(story, timing); if (timing.total < 62) flat.push(`只有 ${timing.total.toFixed(1)} 秒：TikTok 奖励要求超过 1 分钟，至少 62 秒`); if (flat.length) { console.error('画面太单薄：\n' + flat.join('\n')); if (!stills) process.exit(1) }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' }
 const server = createServer(async (req, res) => {
@@ -31,7 +31,7 @@ const server = createServer(async (req, res) => {
 }).listen(0, '127.0.0.1')
 await once(server, 'listening')
 
-const BLANK = 26000 // 一帧小于这么多字节就是黑屏；正常最暗的画面也有它两倍以上
+const BLANK = 35000 // 一帧小于这么多字节就是黑屏；正常最暗的画面也有它两倍以上
 const { chromium } = createRequire(import.meta.url)('playwright')
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 const open = async () => {
@@ -49,7 +49,7 @@ if (stills) {
   const pages = [first.page, (await open()).page, (await open()).page], frames = Math.ceil(first.total * FPS)
   const video = join(out, 'video.mp4'), fresh = join(out, 'new.mp4')
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-i', join(out, 'voice.wav'),
-    ...(redo ? ['-i', video, '-filter_complex', `[2:v]trim=end=${redo},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[a];[0:v]scale=out_range=tv,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1[v]`, '-map', '[v]', '-map', '1:a'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-af', 'volume=5dB,alimiter=limit=0.84:level=0', '-ar', '48000', '-movflags', '+faststart', '-shortest', fresh], { stdio: ['pipe', 'inherit', 'inherit'] })
+    ...(redo ? ['-i', video, '-filter_complex', `[2:v]trim=end=${redo},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[a];[0:v]scale=out_range=tv,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1[v]`, '-map', '[v]', '-map', '1:a'] : []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-af', 'volume=5dB,alimiter=limit=0.84:level=0', '-ar', '48000', '-movflags', '+faststart', '-shortest', fresh], { stdio: ['pipe', 'inherit', 'inherit'] })
   const done = once(ff, 'close')
   for (let f = redo * FPS; f < frames; f += pages.length) {
     const batch = await Promise.all(pages.map((p, k) => f + k < frames ? p.evaluate(t => shot(t), (f + k) / FPS) : null))

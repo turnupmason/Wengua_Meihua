@@ -28,6 +28,22 @@
   "sd": {
    "name": "Screen Daily",
    "url": "https://www.screendaily.com/news/avengers-doomsday-hits-1-5bn-worldwide-on-second-weekend-jumanji-open-world-debuts-on-114m/5223681.article"
+  },
+  "nac": {
+   "name": "Nacionale",
+   "url": "https://www.nacionale.com/en/articles/avengers-doomsday-box-office-second-weekend-118-million-68-percent-drop-christmas"
+  },
+  "ya": {
+   "name": "Yahoo Entertainment",
+   "url": "https://www.yahoo.com/entertainment/movies/box-office-results/articles/avengers-doomsday-falls-68-u-185417695.html"
+  },
+  "ya2": {
+   "name": "Yahoo Entertainment",
+   "url": "https://www.yahoo.com/entertainment/movies/box-office-results/articles/avengers-doomsday-wont-highest-grossing-203001380.html"
+  },
+  "va2": {
+   "name": "Variety",
+   "url": "https://variety.com/2026/film/box-office/avengers-doomsday-1-billion-six-days-tying-spider-man-brand-new-day-record-1236981384/"
   }
  },
  "scenes": [
@@ -467,6 +483,275 @@
   },
   {
    "kind": "cinema",
+   "shot": "coaster",
+   "dim": 0.3,
+   "cuts": [
+    {
+     "on": "drop",
+     "shot": "coaster",
+     "eye": [
+      [
+       -1,
+       17.5,
+       15
+      ],
+      [
+       13,
+       8.5,
+       17
+      ]
+     ],
+     "aim": [
+      [
+       -4,
+       14,
+       0
+      ],
+      [
+       7,
+       5,
+       0
+      ]
+     ],
+     "fov": 52,
+     "secs": 2.2
+    },
+    {
+     "on": "jedi",
+     "shot": "coaster",
+     "eye": [
+      [
+       19,
+       2.2,
+       14
+      ],
+      [
+       15,
+       3.2,
+       17
+      ]
+     ],
+     "aim": [
+      [
+       4,
+       7.5,
+       0
+      ],
+      [
+       2,
+       8,
+       0
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "flop",
+     "shot": "coaster",
+     "eye": [
+      [
+       -13,
+       16,
+       13
+      ],
+      [
+       -9,
+       17,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       -5,
+       14.5,
+       0
+      ],
+      [
+       -5,
+       14.8,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "race",
+     "shot": "race"
+    },
+    {
+     "on": "win",
+     "shot": "race",
+     "eye": [
+      [
+       -6.5,
+       6.6,
+       -11
+      ],
+      [
+       -4.6,
+       7.4,
+       -9.5
+      ]
+     ],
+     "aim": [
+      [
+       -2.8,
+       4.8,
+       -25
+      ],
+      [
+       -2.8,
+       4.9,
+       -25
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "both",
+     "shot": "race",
+     "eye": [
+      [
+       4,
+       10,
+       7
+      ],
+      [
+       1.5,
+       14,
+       9
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       2.6,
+       -14
+      ],
+      [
+       0,
+       2.6,
+       -15
+      ]
+     ],
+     "fov": 56
+    }
+   ],
+   "cards": [
+    {
+     "on": "jedi",
+     "strip": "STEEPER THAN THE LAST JEDI",
+     "y": 340,
+     "size": 88,
+     "off": "flop"
+    }
+   ],
+   "say": [
+    {
+     "text": "So what happened? That opening was the biggest in U.S. history: three hundred sixty-five million dollars. After that, a crash was always coming.",
+     "src": [
+      "nac",
+      "va2"
+     ]
+    },
+    {
+     "text": "But this one was even steeper than The Last Jedi's.",
+     "src": [
+      "ya",
+      "nac"
+     ]
+    },
+    {
+     "text": "Is it a flop? Not even close.",
+     "src": []
+    },
+    {
+     "text": "And Doomsday isn't even Marvel's biggest movie of the year. Spider-Man: Brand New Day is still about a billion dollars ahead.",
+     "src": [
+      "ya2",
+      "va2"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "hist",
+     "on": "biggest",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "peak",
+     "on": "three",
+     "plus": 0,
+     "sound": "pop"
+    },
+    {
+     "do": "drop",
+     "on": "After",
+     "plus": 0,
+     "sound": "rumble"
+    },
+    {
+     "do": "land",
+     "on": "coming",
+     "plus": 0,
+     "sound": "stamp"
+    },
+    {
+     "do": "jedi",
+     "on": "But",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "line",
+     "on": "steeper",
+     "plus": 0,
+     "sound": "stamp"
+    },
+    {
+     "do": "race",
+     "on": "And",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "flop",
+     "on": "Is",
+     "plus": -0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "run",
+     "on": "Doomsday",
+     "plus": 0,
+     "sound": "tick",
+     "times": 16,
+     "every": 0.13
+    },
+    {
+     "do": "win",
+     "on": "Spider-Man",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "both",
+     "on": "about",
+     "plus": -0.05,
+     "sound": "win",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "kind": "cinema",
    "shot": "projector",
    "dim": 0.35,
    "cuts": [
@@ -605,7 +890,7 @@
   }
  ],
  "cover": {
-  "at": 8.3,
+  "at": 6.4,
   "title": [
    "MOVIES",
    "ARE BACK"

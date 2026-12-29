@@ -25,9 +25,9 @@ test('布景太像的不让出，动作等的词没念到也不让出', () => {
 })
 
 test('镜头太少或画面停太久的不让出，用户通过的除外', () => {
-  const scene = { cuts: [{}, {}, {}], say: [] }, story = { scenes: [scene, scene, scene] }, timing = { outro: 9, scenes: [0, 3, 6].map(start => ({ start, fx: [] })) }
+  const scene = { cuts: [{}, {}, {}, {}], say: [] }, story = { scenes: [scene, scene, scene] }, timing = { outro: 9, scenes: [0, 3, 6].map(start => ({ start, fx: [] })) }
   assert.deepEqual(thin(story, timing), [])
-  assert.match(thin({ scenes: [scene] }, timing).join(), /只有 4 个镜头/)
+  assert.match(thin({ scenes: [scene] }, timing).join(), /只有 5 个镜头/)
   assert.match(thin(story, { ...timing, outro: 12 }).join(), /6.0 秒起画面 6.0 秒没有变化/)
 })
 

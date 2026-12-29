@@ -16,6 +16,26 @@
   "aj": {
    "name": "Al Jazeera",
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/building-in-istanbul-collapses-onto-highway-during-demolition"
+  },
+  "mil": {
+   "name": "Milliyet",
+   "url": "https://www.milliyet.com.tr/gundem/son-dakika-istanbulda-sok-goruntu-yikilan-bina-e-5e-devrildi-7828562"
+  },
+  "hab": {
+   "name": "Haberler",
+   "url": "https://www.haberler.com/3-sayfa/esenyurt-ta-16-katli-bina-yikim-sirasinda-e-5-e-20569316-haberi/"
+  },
+  "how": {
+   "name": "HowStuffWorks",
+   "url": "https://science.howstuffworks.com/building-implosion.htm"
+  },
+  "wiki": {
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Building_implosion"
+  },
+  "af": {
+   "name": "Africanews",
+   "url": "https://www.africanews.com/2026/12/28/11-storey-building-collapses-onto-busy-istanbul-highway/"
   }
  },
  "scenes": [
@@ -184,6 +204,167 @@
      "plus": -0.1,
      "sound": "boom",
      "shake": 14
+    }
+   ]
+  },
+  {
+   "kind": "toppled",
+   "shot": "implode",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "in",
+     "strip": "HOW IT SHOULD WORK",
+     "y": 330,
+     "size": 100
+    }
+   ],
+   "cuts": [
+    {
+     "on": "low",
+     "shot": "implode",
+     "eye": [
+      [
+       -9,
+       1.6,
+       17
+      ],
+      [
+       -5,
+       1.8,
+       16
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8.6,
+       0
+      ],
+      [
+       0,
+       8.0,
+       0
+      ]
+     ],
+     "fov": 58
+    },
+    {
+     "on": "down",
+     "shot": "implode",
+     "eye": [
+      [
+       12,
+       20,
+       30
+      ],
+      [
+       6,
+       22,
+       29
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6,
+       0
+      ],
+      [
+       0,
+       4.6,
+       0
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "foot",
+     "shot": "implode",
+     "eye": [
+      [
+       3,
+       27,
+       17
+      ],
+      [
+       1,
+       30,
+       14
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       0,
+       0.5
+      ],
+      [
+       0,
+       0,
+       0.5
+      ]
+     ],
+     "fov": 46
+    }
+   ],
+   "say": [
+    {
+     "text": "Here's how it should work. Crews take out the supports in a careful order, so the building drops straight down, inside its own footprint.",
+     "src": [
+      "how",
+      "wiki"
+     ]
+    },
+    {
+     "text": "That's not what happened here.",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "low",
+     "on": "Crews",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "pop",
+     "on": "supports",
+     "plus": 0,
+     "sound": "boom",
+     "times": 4,
+     "every": 0.18,
+     "vol": 0.35
+    },
+    {
+     "do": "down",
+     "on": "so",
+     "plus": 0,
+     "sound": "swish"
+    },
+    {
+     "do": "fall",
+     "on": "drops",
+     "plus": 0,
+     "sound": "rumble"
+    },
+    {
+     "do": "foot",
+     "on": "inside",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "box",
+     "on": "footprint",
+     "plus": 0,
+     "sound": "stamp"
     }
    ]
   },
@@ -426,6 +607,131 @@
   },
   {
    "kind": "toppled",
+   "shot": "floors",
+   "dim": 0.3,
+   "cards": [
+    {
+     "on": "in",
+     "strip": "EVEN THE BASICS ARE DISPUTED",
+     "y": 330,
+     "size": 80,
+     "off": "eleven"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "left",
+     "shot": "floors",
+     "eye": [
+      [
+       -9,
+       8,
+       25
+      ],
+      [
+       -6,
+       9,
+       23
+      ]
+     ],
+     "aim": [
+      [
+       -3.2,
+       6.6,
+       0
+      ],
+      [
+       -3.2,
+       7.2,
+       0
+      ]
+     ],
+     "fov": 46
+    },
+    {
+     "on": "right",
+     "shot": "floors",
+     "eye": [
+      [
+       5,
+       10,
+       42
+      ],
+      [
+       3,
+       12,
+       40
+      ]
+     ],
+     "aim": [
+      [
+       0.1,
+       8.6,
+       0
+      ],
+      [
+       0.1,
+       8.8,
+       0
+      ]
+     ],
+     "fov": 48
+    }
+   ],
+   "say": [
+    {
+     "text": "Even the basics are in dispute. The governor's office says eleven floors.",
+     "src": [
+      "af",
+      "mil"
+     ]
+    },
+    {
+     "text": "The local municipality says sixteen.",
+     "src": [
+      "mil",
+      "hab"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "left",
+     "on": "governor",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "eleven",
+     "on": "eleven",
+     "plus": -0.2,
+     "sound": "tick",
+     "times": 11,
+     "every": 0.055
+    },
+    {
+     "do": "right",
+     "on": "The",
+     "sound": "swish",
+     "nth": 3
+    },
+    {
+     "do": "sixteen",
+     "on": "municipality",
+     "plus": 0,
+     "sound": "tick",
+     "times": 16,
+     "every": 0.055
+    }
+   ]
+  },
+  {
+   "kind": "toppled",
    "shot": "fall",
    "dim": 0.45,
    "cards": [
@@ -497,7 +803,7 @@
   }
  ],
  "cover": {
-  "at": 5.6,
+  "at": 3.7,
   "title": [
    "DEMOLITION",
    "GONE WRONG"

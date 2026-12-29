@@ -48,6 +48,14 @@
   "abcus": {
    "name": "ABC News",
    "url": "https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514"
+  },
+  "arab": {
+   "name": "Arab News",
+   "url": "https://www.arabnews.com/world/un-security-council-to-hold-emergency-meeting-on-cuba-on-tuesday-3018103"
+  },
+  "trt": {
+   "name": "TRT World",
+   "url": "https://www.trtworld.com/article/bc4c97c7d6db"
   }
  },
  "scenes": [
@@ -478,6 +486,10 @@
     {
      "on": "seat",
      "shot": "seat"
+    },
+    {
+     "on": "hold",
+     "shot": "council"
     }
    ],
    "say": [
@@ -490,10 +502,10 @@
      ]
     },
     {
-     "text": "And it wants an emergency session at the United Nations.",
+     "text": "And Tuesday, the United Nations Security Council holds an emergency meeting on it.",
      "src": [
-      "ajnew",
-      "un"
+      "arab",
+      "trt"
      ]
     }
    ],
@@ -516,6 +528,12 @@
      "do": "seat",
      "on": "United",
      "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "hold",
+     "on": "emergency",
+     "plus": -0.15,
      "sound": "swish"
     }
    ]
@@ -599,7 +617,7 @@
   "bpm": 92
  },
  "cover": {
-  "at": 46.9,
+  "at": 45.0,
   "title": [
    "CUBA CUTS",
    "TIES"
@@ -607,6 +625,6 @@
  },
  "post": {
   "title": "U.S. Strikes Cuba: What We Know So Far",
-  "text": "The United States launched a military strike on a naval shipyard in Havana, the most direct U.S. attack on Cuba since the Bay of Pigs in 1961. Trump says Cuba was building attack drones there. Cuba calls the attack completely unjustified and has cut diplomatic ties with Washington.\n\n#cuba #havana #worldnews #breakingnews #news #shorts"
+  "text": "The United States launched a military strike on a naval shipyard in Havana, the most direct U.S. attack on Cuba since the Bay of Pigs in 1961. Trump says Cuba was building attack drones there. Cuba calls the attack completely unjustified and has cut diplomatic ties with Washington. The UN Security Council holds an emergency meeting on Tuesday.\n\n#cuba #havana #worldnews #breakingnews #news #shorts"
  }
 }

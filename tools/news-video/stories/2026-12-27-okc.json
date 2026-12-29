@@ -24,6 +24,10 @@
   "clutch": {
    "name": "ClutchPoints",
    "url": "https://clutchpoints.com/nba/oklahoma-city-thunder/thunder-news-how-just-pulled-off-biggest-upset-season-rockets-without-sga-8-others"
+  },
+  "nba": {
+   "name": "NBA.com",
+   "url": "https://www.nba.com/game/okc-vs-hou-0022600446"
   }
  },
  "scenes": [
@@ -883,6 +887,180 @@
    ]
   },
   {
+   "kind": "court",
+   "shot": "rack",
+   "dim": 0.45,
+   "cards": [
+    {
+     "on": "in",
+     "strip": "WHAT HAPPENED TO HOUSTON?",
+     "y": 330,
+     "size": 88,
+     "off": "cold"
+    },
+    {
+     "on": "five",
+     "big": "5 FOR 26",
+     "y": 380,
+     "size": 230,
+     "off": "big"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "close",
+     "shot": "rack",
+     "eye": [
+      [
+       4.6,
+       3.4,
+       8.5
+      ],
+      [
+       3.2,
+       2.6,
+       8.0
+      ]
+     ],
+     "aim": [
+      [
+       1.2,
+       2.3,
+       0
+      ],
+      [
+       0.4,
+       1.6,
+       0
+      ]
+     ],
+     "fov": 44
+    },
+    {
+     "on": "big",
+     "shot": "jumbo"
+    },
+    {
+     "on": "half",
+     "shot": "jumbo",
+     "eye": [
+      [
+       7,
+       -3,
+       17
+      ],
+      [
+       3.5,
+       -1.5,
+       18
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       -1.2,
+       0
+      ],
+      [
+       0,
+       -1.2,
+       0
+      ]
+     ],
+     "fov": 48
+    }
+   ],
+   "say": [
+    {
+     "text": "So, what happened to Houston? The Rockets went ice cold. Five for twenty-six from three.",
+     "src": [
+      "espn",
+      "nba"
+     ]
+    },
+    {
+     "text": "Alperen Sengun had thirty-six points and eighteen rebounds, and still lost.",
+     "src": [
+      "espn",
+      "nba"
+     ],
+     "read": "Al-per-en Shen-goon had thirty-six points and eighteen rebounds, and still lost."
+    },
+    {
+     "text": "After halftime, the shorthanded Thunder outscored them by twenty-one: sixty-three to forty-two.",
+     "src": [
+      "espn"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05,
+     "sound": "swish"
+    },
+    {
+     "do": "cold",
+     "on": "cold",
+     "plus": -0.15,
+     "sound": "tick",
+     "times": 10,
+     "every": 0.07
+    },
+    {
+     "do": "five",
+     "on": "Five",
+     "plus": 0,
+     "sound": "pop",
+     "times": 5,
+     "every": 0.09
+    },
+    {
+     "do": "close",
+     "on": "three",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "big",
+     "on": "Alperen",
+     "plus": 0.05,
+     "sound": "stamp"
+    },
+    {
+     "do": "lost",
+     "on": "still",
+     "plus": 0,
+     "sound": "horn",
+     "vol": 0.5
+    },
+    {
+     "do": "reb",
+     "on": "eighteen",
+     "sound": "pop"
+    },
+    {
+     "do": "half",
+     "on": "After",
+     "plus": 0,
+     "sound": "swish"
+    },
+    {
+     "do": "gap",
+     "on": "outscored",
+     "plus": 0,
+     "sound": "win",
+     "vol": 0.6
+    },
+    {
+     "do": "num",
+     "on": "sixty-three",
+     "sound": "stamp",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
    "kind": "buzzer",
    "men": [
     [
@@ -1008,7 +1186,7 @@
   }
  ],
  "cover": {
-  "at": 45,
+  "at": 58.7,
   "title": [
    "NINE MEN",
    "WERE ENOUGH"
