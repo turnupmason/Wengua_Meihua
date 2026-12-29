@@ -778,9 +778,9 @@
 .ww .co-price a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--jin); }
 .ww .co-price a:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* 段末链接：点按区用上下内边距撑，不撑高那一行（p24-11） */
-.ww:not(.is-app) .hm-acct dd .hm-more { display: inline; min-height: 0; padding: 11px 0; }
+.ww:not(.is-app) .hm-acct dd .hm-more { display: inline; min-height: 0; margin-left: 2px; padding: 11px 0; white-space: nowrap; }
 @media (min-width: 900px) {
-  .ww .hm-in { grid-template-columns: minmax(0, 1fr) 330px; gap: 64px; align-items: center; }
+  .ww .hm-in { grid-template-columns: minmax(0, 1fr) 330px; gap: 64px; align-items: start; }
   .ww .hm-ctas { display: flex; margin-top: 30px; }
   .ww .hm-ctas .btn { min-width: 10em; }
   .ww .hm-oath { margin-top: 24px; font-size: 16px; }

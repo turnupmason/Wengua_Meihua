@@ -20,7 +20,7 @@ import { ymd } from '../domain/almanacShared';
 import sample from '../data/webSample.json';
 import { MEIHUA_OPEN } from '../domain/launch';
 
-const TRIAL_NOTE = '符合条件的账号可先免费试用 7 天，每个账号限一次。试用资格与首次扣款日以付款确认页为准。';
+const TRIAL_NOTE = '符合条件的账号可先免费试用 7 天，每个账号限一次。要先填付款方式，第 8 天起扣款，在那之前取消不收钱。试用资格与首次扣款日以付款确认页为准。';
 
 // 2026-12-07（创始人：wengualabs.com 是公司主页，不是梅花易数首页）：/ 是公司主页（home，两款产品并列），
 // 梅花易数的介绍挪到 /meihua（welcome，App 里「了解问卦」仍打开它），/about 不变。
@@ -680,11 +680,11 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
           <li><b>8</b>部择日古书合看</li>
           <li><b>免费</b>每日宜忌，不用登录，没有广告</li>
         </ul>
+        <p className="co-price"><a href="/huangli/#price">会员价格 ›</a></p>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">打开黄历</a>
           <a className="btn line" href="/huangli">了解黄历</a>
         </div>
-        <p className="co-price"><a href="/huangli/#price">会员价格 ›</a></p>
       </article>
       <article className="co-card" aria-labelledby="co-mh">
         <div className="co-card-head">
@@ -810,7 +810,7 @@ function rememberSource(e: React.MouseEvent<HTMLDivElement>) {
   window.history.replaceState({ ...window.history.state, wwReturn: returnPoint(e.currentTarget, link) }, '');
 }
 
-function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void }) {
+function CompanyHome({ dark, onStart, onMeihua }: { dark: boolean; onStart: () => void; onMeihua: (e: React.MouseEvent) => void }) {
   return (
     <>
       <section className="sh-hero co-hero">
@@ -819,19 +819,19 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             <h1><span className="nw">挑个好日子，</span><br /><span className="nw">也告诉你为什么好。</span></h1>
             <p className="co-lead">搬家、领证、开业、面试……选一件事，八部择日古书一起看，说法不一也照实写。</p>
             <div className="hm-ctas">
-              <a className="btn gold" href="/huangli/app/">打开黄历</a>
+              <a className="btn gold" href="/huangli/app/#/pick">选个日子</a>
               <a className="btn line" href="/huangli">了解黄历</a>
             </div>
             <ul className="hm-oath">
-              <li>没有广告</li>
-              <li>不用登录</li>
+              <li>没有广告，不用登录</li>
               <li>免费查宜忌和吉时</li>
-              <li>每一天都说清为什么</li>
+              <li>每月最好的一天，写明为什么</li>
+              <li>人在海外，按当地钟点</li>
             </ul>
           </div>
           <a className="hm-phone" href="/huangli/app/" tabIndex={-1} aria-hidden="true">
             {/* 图由黄历 Worker 提供；它还没更新时退回早就在线上的那张 */}
-            <img src="/huangli/img/hero.webp" width={390} height={800} alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/huangli/img/today.webp'; }} />
+            <img src={dark ? '/huangli/img/hero-dark.webp' : '/huangli/img/hero.webp'} width={390} height={800} alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/huangli/img/today.webp'; }} />
           </a>
         </div>
       </section>
@@ -839,7 +839,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
         <div className="wrap">
           <h2 className="co-band-h">两款产品，都从古籍来</h2>
           <Products onStart={onStart} onMeihua={onMeihua} />
-          <p className="co-later">Wengua Labs 一部一部整理择日与易学古籍，<span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
+          <p className="co-later">Wengua Labs 一部一部整理择日与易学古籍，<span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。<a className="hm-more" href="/huangli/app/gengxin">更新记录与上架消息</a></p>
         </div>
       </section>
       <section className="sh-sec hm-acct" id="account">
@@ -849,9 +849,9 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             <p className="hm-acct-lead">梅花易数的问事录、笔记和收藏登录后随账号同步。黄历的「我家」、日课单和起名收藏只存在当前浏览器里，换设备前请先备份。</p>
           </div>
           <dl>
-            <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱<span className="nw">验证码登录。</span><a className="hm-more" href="/support#login">登录帮助</a></dd></div>
-            <div><dt>会员</dt><dd>黄历会员月付 5.99 美元、年付 29.99 美元，只含黄历；梅花易数会员（含永久会员）也能用黄历会员功能。{TRIAL_NOTE}未取消会<span className="nw">自动续费。</span><a className="hm-more" href="/support#cancel">如何取消订阅</a></dd></div>
-            <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据；选日子只把推算要用的条件<span className="nw">发给服务器。</span><a className="hm-more" href="/privacy#almanac">黄历隐私说明</a></dd></div>
+            <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱<span className="nw">验证码登录。</span>{' '}<a className="hm-more" href="/support#login">登录帮助</a></dd></div>
+            <div><dt>会员</dt><dd>黄历会员月付 5.99 美元、年付 29.99 美元，只含黄历；梅花易数会员（含永久会员）也能用黄历会员功能。<br />{TRIAL_NOTE}未取消会<span className="nw">自动续费。</span><br />扣款后，已开始的这一期一般不退剩余天数；重复扣、误扣，或因我们的原因用不了的，30 天内来信，核实后原路退。{' '}<a className="hm-more" href="/support#cancel">如何取消订阅</a></dd></div>
+            <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据；选日子只把推算要用的条件<span className="nw">发给服务器。</span>{' '}<a className="hm-more" href="/privacy#almanac">黄历隐私说明</a></dd></div>
           </dl>
         </div>
       </section>
@@ -1352,7 +1352,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   );
 
   const content = page === 'home' ? (
-    <CompanyHome onStart={onStart} onMeihua={go('welcome')} />
+    <CompanyHome dark={dark} onStart={onStart} onMeihua={go('welcome')} />
   ) : page === 'welcome' ? (
         <>
           {/* 首屏（2026-12-03 用户：官网首页就是介绍我们公司，点「开始问卦」再去起卦）。 */}
