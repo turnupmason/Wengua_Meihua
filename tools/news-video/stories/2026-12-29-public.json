@@ -1,0 +1,965 @@
+{
+ "cut": "flash",
+ "voice": "am_puck",
+ "speed": 1.0,
+ "music": {
+  "root": 42,
+  "bpm": 102
+ },
+ "cover": {
+  "at": 2.8,
+  "title": [
+   "FRANKENSTEIN",
+   "IS ABOUT TO BE FREE"
+  ]
+ },
+ "post": {
+  "title": "Frankenstein and Dracula Go Free on January 1. Here's the Catch",
+  "text": "On January 1, two of the most famous monster movies ever made stop belonging to anyone. In the U.S., you can copy them, remix them, or film your own.\n\nBut in the book, the monster never had a flat head or neck bolts. And there's one part of the story that stays locked until 2031.\n\nWhat would you make first: a horror movie, or a monster rom-com?\n\n#frankenstein #dracula #publicdomain #movies #horror #2027 #newyear #filmtok #shorts"
+ },
+ "sources": {
+  "duke": {
+   "name": "Duke Center for the Study of the Public Domain",
+   "url": "https://cspd.law.duke.edu/publicdomainday/2027"
+  },
+  "cl": {
+   "name": "Copyright Lately",
+   "url": "https://copyrightlately.com/public-domain-2027/"
+  }
+ },
+ "scenes": [
+  {
+   "kind": "court",
+   "shot": "monsterlab",
+   "dim": 0.12,
+   "title": [
+    "FRANKENSTEIN",
+    "GOES FREE"
+   ],
+   "titleOff": "cas",
+   "cards": [],
+   "cuts": [
+    {
+     "on": "m",
+     "shot": "monsterlab",
+     "eye": [
+      [
+       1.6,
+       4.6,
+       8.6
+      ],
+      [
+       1,
+       4.8,
+       7.8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.7,
+       0.6
+      ],
+      [
+       0,
+       4.7,
+       0.6
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "free",
+     "shot": "monsterlab",
+     "eye": [
+      [
+       0,
+       4,
+       14.6
+      ],
+      [
+       0,
+       4.2,
+       13.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4,
+       0
+      ],
+      [
+       0,
+       4.2,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "co",
+     "shot": "monsterlab",
+     "eye": [
+      [
+       -3.4,
+       2.6,
+       11
+      ],
+      [
+       -2.4,
+       3,
+       10.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4,
+       0
+      ],
+      [
+       0,
+       4.2,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "On January first, this monster breaks free. Not from a castle. From copyright.",
+     "src": [
+      "duke",
+      "cl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "m",
+     "on": "monster",
+     "plus": -0.1,
+     "sound": "thunder"
+    },
+    {
+     "do": "free",
+     "on": "breaks",
+     "plus": -0.1,
+     "sound": "stamp",
+     "shake": 12
+    },
+    {
+     "do": "cas",
+     "on": "castle",
+     "plus": -0.1,
+     "sound": "thunder"
+    },
+    {
+     "do": "co",
+     "on": "copyright",
+     "plus": -0.2,
+     "sound": "win"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "reelroom",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "d",
+     "shot": "reelroom",
+     "eye": [
+      [
+       1.6,
+       3.8,
+       8.6
+      ],
+      [
+       1,
+       3.6,
+       8
+      ]
+     ],
+     "aim": [
+      [
+       -0.2,
+       3.7,
+       0
+      ],
+      [
+       -0.2,
+       3.6,
+       0
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "open",
+     "shot": "reelroom"
+    },
+    {
+     "on": "ow",
+     "shot": "reelroom",
+     "eye": [
+      [
+       4,
+       3,
+       12
+      ],
+      [
+       3,
+       3.6,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       0.6,
+       4.6,
+       2
+      ],
+      [
+       0.4,
+       5,
+       2
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "The nineteen thirty-one movies Frankenstein and Dracula enter the U.S. public domain. So anyone can copy them, remix them, or make their own.",
+     "src": [
+      "duke",
+      "cl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "d",
+     "on": "Dracula",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "open",
+     "on": "public",
+     "plus": -0.2,
+     "sound": "pop"
+    },
+    {
+     "do": "copy",
+     "on": "copy",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 10,
+     "every": 0.1
+    },
+    {
+     "do": "ow",
+     "on": "make",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "monsterread",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "sk",
+     "shot": "monsterread",
+     "eye": [
+      [
+       2,
+       5.6,
+       7.4
+      ],
+      [
+       1.4,
+       5.6,
+       6.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.8,
+       0.6
+      ],
+      [
+       0,
+       4.9,
+       0.6
+      ]
+     ],
+     "fov": 48
+    },
+    {
+     "on": "po",
+     "shot": "monsterread",
+     "eye": [
+      [
+       -2.6,
+       2.6,
+       7.8
+      ],
+      [
+       -1.8,
+       2.8,
+       7
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.2,
+       1.4
+      ],
+      [
+       0,
+       3.3,
+       1.4
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "But weren't the books already free? Yes. And in the book, the monster has yellow skin, and he reads poetry.",
+     "src": [
+      "duke",
+      "cl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "we",
+     "on": "already",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "aha",
+     "on": "Yes",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "sk",
+     "on": "yellow",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "po",
+     "on": "reads",
+     "plus": -0.1,
+     "sound": "win"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "boltstand",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "mo",
+     "shot": "boltstand",
+     "eye": [
+      [
+       2.6,
+       4,
+       11
+      ],
+      [
+       1.8,
+       3.8,
+       10
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.6,
+       0
+      ],
+      [
+       0,
+       3.5,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "The flat head, and the neck bolts? That was the movie.",
+     "src": [
+      "cl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "flat",
+     "on": "flat",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "bolt",
+     "on": "neck",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 2,
+     "every": 0.3
+    },
+    {
+     "do": "mo",
+     "on": "movie",
+     "plus": -0.2,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "nomirror",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "mu",
+     "shot": "nomirror",
+     "eye": [
+      [
+       -1.6,
+       6.4,
+       10.4
+      ],
+      [
+       -1,
+       6.4,
+       9.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6,
+       0.4
+      ],
+      [
+       0,
+       6,
+       0.4
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "hands",
+     "shot": "nomirror",
+     "eye": [
+      [
+       1.6,
+       5,
+       10
+      ],
+      [
+       1,
+       5,
+       9.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.2,
+       0.6
+      ],
+      [
+       0,
+       5.2,
+       0.6
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "cape",
+     "shot": "nomirror",
+     "eye": [
+      [
+       0,
+       5.4,
+       15
+      ],
+      [
+       0,
+       5.6,
+       14
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.6,
+       0
+      ],
+      [
+       0,
+       5.6,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "Same with Dracula. In the book, he has a white mustache, and hairy palms. The cape and the accent came later.",
+     "src": [
+      "cl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "mu",
+     "on": "white",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "hands",
+     "on": "hairy",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "cape",
+     "on": "cape",
+     "plus": -0.2,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "ginbook",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "al",
+     "shot": "reelroom",
+     "eye": [
+      [
+       -1.6,
+       7.4,
+       7
+      ],
+      [
+       -1,
+       7.6,
+       6
+      ]
+     ],
+     "aim": [
+      [
+       -0.5,
+       7.7,
+       0
+      ],
+      [
+       -0.5,
+       7.7,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "cans",
+     "shot": "ginbook"
+    },
+    {
+     "on": "jo",
+     "shot": "ginbook",
+     "eye": [
+      [
+       -3,
+       5,
+       8.4
+      ],
+      [
+       -2.4,
+       4.6,
+       7.6
+      ]
+     ],
+     "aim": [
+      [
+       -1.6,
+       4,
+       0
+      ],
+      [
+       -1.6,
+       4,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "gin",
+     "shot": "ginbook"
+    },
+    {
+     "on": "pr",
+     "shot": "ginbook",
+     "eye": [
+      [
+       3.4,
+       5,
+       8.6
+      ],
+      [
+       2.8,
+       5,
+       7.8
+      ]
+     ],
+     "aim": [
+      [
+       1.8,
+       4.2,
+       0.6
+      ],
+      [
+       1.8,
+       4.2,
+       0.6
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "Also free? Charlie Chaplin's City Lights. Twelve Mickey Mouse cartoons. And the first Joy of Cooking, which opens with a gin cocktail. During Prohibition.",
+     "src": [
+      "duke",
+      "cl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "al",
+     "on": "Chaplin",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "cans",
+     "on": "Twelve",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 12,
+     "every": 0.07
+    },
+    {
+     "do": "jo",
+     "on": "Joy",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "gin",
+     "on": "opens",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "pr",
+     "on": "During",
+     "plus": -0.1,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "bridesafe",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "lock",
+     "shot": "bridesafe",
+     "eye": [
+      [
+       1.6,
+       4,
+       11
+      ],
+      [
+       1.2,
+       4,
+       10.2
+      ]
+     ],
+     "aim": [
+      [
+       0.2,
+       4,
+       1
+      ],
+      [
+       0.2,
+       4,
+       1
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "tr",
+     "shot": "bridesafe",
+     "eye": [
+      [
+       -2.6,
+       7,
+       13
+      ],
+      [
+       -1.6,
+       6.6,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.8,
+       0
+      ],
+      [
+       0,
+       4.8,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "But careful. The bride of Frankenstein stays locked until twenty thirty-one. And the studio's trademarks don't expire.",
+     "src": [
+      "cl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "lock",
+     "on": "locked",
+     "plus": -0.1,
+     "sound": "stamp",
+     "shake": 8
+    },
+    {
+     "do": "tr",
+     "on": "trademarks",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "honeypot",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "h",
+     "shot": "honeypot",
+     "eye": [
+      [
+       2.6,
+       4.4,
+       10
+      ],
+      [
+       2,
+       4.2,
+       9.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3,
+       0
+      ],
+      [
+       0,
+       3,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "dark",
+     "shot": "honeypot",
+     "eye": [
+      [
+       0,
+       5,
+       15.6
+      ],
+      [
+       0,
+       5,
+       14.4
+      ]
+     ],
+     "aim": [
+      [
+       0.3,
+       4,
+       0
+      ],
+      [
+       0.4,
+       4.2,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "And remember Winnie-the-Pooh? His book went free. Then he got a horror movie.",
+     "src": [
+      "cl"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "h",
+     "on": "book",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "dark",
+     "on": "horror",
+     "plus": -0.3,
+     "sound": "thunder",
+     "shake": 8
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "monsterlab",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "q",
+     "strip": "YOUR MOVE",
+     "y": 330,
+     "size": 140
+    }
+   ],
+   "cuts": [
+    {
+     "on": "ro",
+     "shot": "monsterlab",
+     "eye": [
+      [
+       1.2,
+       4.8,
+       8
+      ],
+      [
+       0.8,
+       4.9,
+       7.2
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.7,
+       0.6
+      ],
+      [
+       0,
+       4.7,
+       0.6
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "So, what would you make? A horror movie? Or a monster rom-com?",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "free",
+     "plus": -9
+    },
+    {
+     "do": "q",
+     "on": "what",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "ho",
+     "on": "horror",
+     "plus": -0.1,
+     "sound": "thunder"
+    },
+    {
+     "do": "ro",
+     "on": "monster",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-29"
+}
