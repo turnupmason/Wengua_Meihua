@@ -154,7 +154,7 @@ const shade = (cells, gain, rough) => { const N = 512, h = new Float32Array(N * 
 const relief = shade(5, 900, .52), waves = shade(9, 380, .5)
 
 function map(t, i, s, local) {
-  const cam = camera(t), R = cam.zoom
+  const cam = camera(t); if (s.route) cam.zoom *= 1 + .02 * local; const R = cam.zoom
   const near = clamp((R - 1200) / 2400)
   if (near < 1) g.drawImage(globe(cam.at, R, s.night ? 1 : 0, t), 0, 0)
   const proj = d3.geoOrthographic().rotate([-cam.at[0], -cam.at[1]]).scale(R).translate([W / 2, CY]).clipAngle(90).precision(R > 3000 ? .3 : .7)
@@ -179,6 +179,12 @@ function map(t, i, s, local) {
     g.restore()
   }
   if (s.raid) raid(s, i, proj, local)
+  if (s.route) { // 客机沿航线从第一个图钉飞向第二个，身后留一道黄线
+    const [a, b] = s.pins.map(p => proj(p.at)), m = clamp((local - .6) / 5.6), x = lerp(a[0], b[0], m), y = lerp(a[1], b[1], m)
+    g.setLineDash([16, 14]); g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.setLineDash([]); g.lineWidth = 11; g.strokeStyle = AMBER; g.beginPath(); g.moveTo(...a); g.lineTo(x, y); g.stroke()
+    g.save(); g.translate(x, y); g.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 24; g.shadowOffsetY = 18; g.scale(1.5, 1.5); g.fillStyle = '#fff'
+    g.fill(new Path2D('M0-62C8-54 9-40 9-24L58 14V25L9 8 7 40 26 54V62L0 55-26 62V54L-7 40-9 8-58 25V14L-9-24C-9-40-8-54 0-62Z')); g.shadowColor = 'transparent'; g.shadowBlur = g.shadowOffsetY = 0; g.fillStyle = RED; g.fill(new Path2D('M-3 30H3V56H-3ZM26 54V62L16 59V47ZM-26 54V62L-16 59V47Z')); g.restore()
+  }
   if (s.pins) {
     const pts = s.pins.map(p => proj(p.at)), k = ease((local - 1.2) / .5)
     if (s.distance) {
@@ -217,7 +223,7 @@ function title(lines, local, y = 330) {
 
 const KIND = {
   title(s, local) { title(s.title, local) },
-  map(s, local) { title(s.title, local) },
+  map(s, local, t, i) { const e = s.route ? since(s.titleOff, i) : -1; if (e < 0) return title(s.title, local); scaled(W / 2, 400, pop(e / .3), () => { text(String(Math.round(111 * ease(e / .7))), W / 2, 420, 260); strip('PEOPLE ON BOARD', W / 2, 540, 92, RED, '#fff') }) },
   react(s, local, t, i) {
     title(s.title, local, 325)
     const seen = s.beats.map(b => [b, t - wordTime(i, b.word) + .15]).filter(([, d]) => d > 0), last = seen.at(-1)
