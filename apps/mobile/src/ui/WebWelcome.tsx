@@ -846,7 +846,7 @@ function CompanyHome({ dark, onStart, onMeihua }: { dark: boolean; onStart: () =
         <div className="wrap hm-acct-in">
           <div>
             <h2 className="sec"><span className="nw">一个问卦账号，</span><span className="nw">两款通用</span></h2>
-            <p className="hm-acct-lead">梅花易数的问事录、笔记和收藏登录后随账号同步。黄历的「我家」、日课单和起名收藏只存在当前浏览器里，换设备前请先备份。</p>
+            <p className="hm-acct-lead">梅花易数的问事录、笔记和收藏登录后随账号同步。黄历的「我家」、日课单和起名收藏默认只存在当前浏览器里，换设备前请先备份。</p>
           </div>
           <dl>
             <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱<span className="nw">验证码登录。</span>{' '}<a className="hm-more" href="/support#login">登录帮助</a></dd></div>
