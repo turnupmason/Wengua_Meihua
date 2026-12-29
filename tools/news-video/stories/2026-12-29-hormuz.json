@@ -1,0 +1,1038 @@
+{
+ "cut": "slice",
+ "voice": "am_fenrir",
+ "speed": 1.08,
+ "music": {
+  "root": 41,
+  "bpm": 92
+ },
+ "cover": {
+  "at": 1.9,
+  "title": [
+   "WHO HIT",
+   "THE TANKERS?"
+  ]
+ },
+ "post": {
+  "title": "Two Oil Tankers Hit in One Day. Nobody Agrees How",
+  "text": "Two tankers. One narrow strait. One day. Iran talks about sea mines. Ship monitors say \"unknown projectile.\" Then the U.S. blew up a sea drone it says was trying to lay mines.\n\nMines or projectiles: who do you believe?\n\n#hormuz #iran #oil #oilprices #breakingnews #worldnews #navy #shorts"
+ },
+ "sources": {
+  "jp": {
+   "name": "Jerusalem Post",
+   "url": "https://www.jpost.com/middle-east/iran-news/article-919633"
+  },
+  "an": {
+   "name": "Arab News",
+   "url": "https://www.arabnews.com/middle-east/2-tankers-struck-by-projectiles-near-oman-while-transiting-hormuz-ukmto-says-3018102"
+  },
+  "fox": {
+   "name": "Fox News",
+   "url": "https://www.foxnews.com/world/us-forces-take-out-iranian-sea-drone-suspected-attempting-plant-mines-critical-waterway"
+  },
+  "wz": {
+   "name": "WZDM",
+   "url": "https://www.wzdm.com/2026/12/28/us-forces-take-out-iranian-sea-drone-suspected-of-attempting-to-plant-mines-in-critical-waterway/"
+  },
+  "pn": {
+   "name": "Profile News",
+   "url": "https://www.profilenews.com/en/strait-of-hormuz-tanker-fires-dec-28-2026/"
+  },
+  "cc": {
+   "name": "CENTCOM",
+   "url": "https://x.com/CENTCOM/status/2137692876062515306"
+  },
+  "tafs": {
+   "name": "TAFS",
+   "url": "https://tafs.uz/en/2026/12/29/tankers-in-the-strait-of-hormuz-two-hits-by-unidentified-projectiles-in-one-day"
+  },
+  "bt": {
+   "name": "BusinessToday",
+   "url": "https://www.businesstoday.com.my/2026/12/29/hormuz-tensions-keep-oil-prices-near-us90-a-barrel/"
+  },
+  "il": {
+   "name": "investingLive",
+   "url": "https://investinglive.com/commodities/two-tankers-struck-near-oman-in-strait-of-hormuz-testing-oil-market-s-calm/"
+  }
+ },
+ "scenes": [
+  {
+   "kind": "court",
+   "shot": "hitship",
+   "dim": 0.25,
+   "title": [
+    "TWO TANKERS",
+    "HIT IN ONE DAY"
+   ],
+   "titleOff": "same",
+   "cards": [],
+   "cuts": [
+    {
+     "on": "b",
+     "shot": "hitship",
+     "eye": [
+      [
+       -27,
+       10,
+       20
+      ],
+      [
+       -22,
+       8.5,
+       20
+      ]
+     ],
+     "aim": [
+      [
+       -1,
+       4.4,
+       0
+      ],
+      [
+       0,
+       4.4,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "Two oil tankers were just hit in the same strip of water, on the same day.",
+     "src": [
+      "jp",
+      "an"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "hit",
+     "on": "hit",
+     "plus": -0.05,
+     "sound": "boom",
+     "shake": 16
+    },
+    {
+     "do": "b",
+     "on": "same",
+     "plus": -0.1,
+     "sound": "rumble",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "evidence",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "cu",
+     "shot": "evidence",
+     "eye": [
+      [
+       1.2,
+       8,
+       11
+      ],
+      [
+       0.4,
+       8.2,
+       8.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8.4,
+       0
+      ],
+      [
+       0,
+       8.4,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "And nobody can agree on what hit them.",
+     "src": [
+      "jp",
+      "an"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "board",
+     "plus": 0.05,
+     "sound": "tick",
+     "times": 5,
+     "every": 0.17
+    },
+    {
+     "do": "cu",
+     "on": "what",
+     "plus": -0.1,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "map",
+   "shot": null,
+   "dim": 0.35,
+   "title": [
+    "STRAIT OF",
+    "HORMUZ"
+   ],
+   "titleOff": "struck",
+   "from": {
+    "at": [
+     45,
+     30
+    ],
+    "zoom": 900
+   },
+   "to": {
+    "at": [
+     56.3,
+     26.2
+    ],
+    "zoom": 5600
+   },
+   "highlight": [
+    "364"
+   ],
+   "pins": [
+    {
+     "name": "HORMUZ",
+     "at": [
+      56.5,
+      26.5
+     ],
+     "hit": true
+    }
+   ],
+   "cards": [
+    {
+     "on": "h",
+     "strip": "ONE CREW MEMBER HURT",
+     "y": 330,
+     "size": 96
+    }
+   ],
+   "cuts": [],
+   "say": [
+    {
+     "text": "This is the Strait of Hormuz. On Monday, a tanker was struck off Oman, and a crew member was hurt.",
+     "src": [
+      "jp",
+      "an"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "pin",
+     "on": "Hormuz",
+     "plus": 0,
+     "sound": "pop"
+    },
+    {
+     "do": "h",
+     "on": "struck",
+     "plus": 0,
+     "sound": "boom",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "hitship",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "safe",
+     "shot": "hitship",
+     "eye": [
+      [
+       -4,
+       7.6,
+       9
+      ],
+      [
+       -6,
+       7.2,
+       8
+      ]
+     ],
+     "aim": [
+      [
+       -10.6,
+       5.0,
+       0
+      ],
+      [
+       -10.6,
+       5.0,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "Then a second tanker was hit, not far away. Everyone on that one is safe.",
+     "src": [
+      "jp",
+      "an"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "hit",
+     "on": "second",
+     "plus": 0.25,
+     "sound": "boom",
+     "vol": 0.8,
+     "shake": 10
+    },
+    {
+     "do": "safe",
+     "on": "Everyone",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "minewater",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "mm",
+     "strip": "SEA MINES?",
+     "y": 330,
+     "size": 140
+    }
+   ],
+   "cuts": [
+    {
+     "on": "says",
+     "shot": "minewater",
+     "eye": [
+      [
+       5.5,
+       -0.6,
+       8
+      ],
+      [
+       4.6,
+       0.2,
+       7
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.8,
+       0
+      ],
+      [
+       0,
+       5.0,
+       0
+      ]
+     ],
+     "fov": 60
+    },
+    {
+     "on": "nr",
+     "shot": "minewater",
+     "eye": [
+      [
+       2.8,
+       3.0,
+       5.2
+      ],
+      [
+       1.9,
+       3.3,
+       4.2
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.7,
+       0
+      ],
+      [
+       0,
+       3.6,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "So, what's doing this? Iran says tankers in the area have been running into sea mines.",
+     "src": [
+      "pn",
+      "tafs"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "says",
+     "on": "Iran",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "mm",
+     "on": "mines",
+     "plus": -0.35,
+     "sound": "stamp"
+    },
+    {
+     "do": "nr",
+     "on": "running",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "evidence",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "br",
+     "shot": "evidence",
+     "eye": [
+      [
+       0,
+       11.4,
+       17
+      ],
+      [
+       0,
+       11.0,
+       15
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       9.6,
+       0
+      ],
+      [
+       0,
+       9.6,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "isproj2",
+     "shot": "evidence",
+     "eye": [
+      [
+       4.5,
+       4.8,
+       13
+      ],
+      [
+       3.4,
+       4.4,
+       11.4
+      ]
+     ],
+     "aim": [
+      [
+       2.9,
+       3.6,
+       0
+      ],
+      [
+       2.9,
+       3.6,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "m",
+     "shot": "evidence",
+     "eye": [
+      [
+       -5,
+       4.8,
+       13
+      ],
+      [
+       -3.6,
+       4.4,
+       11.4
+      ]
+     ],
+     "aim": [
+      [
+       -2.9,
+       3.6,
+       0
+      ],
+      [
+       -2.9,
+       3.6,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "But British maritime monitors say both ships were struck by an unknown projectile.",
+     "src": [
+      "jp",
+      "an"
+     ]
+    },
+    {
+     "text": "And the U.S. military says no ship has ever hit a mine in the official lanes.",
+     "src": [
+      "cc"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "board",
+     "plus": -9
+    },
+    {
+     "do": "nocard",
+     "plus": 0.02
+    },
+    {
+     "do": "br",
+     "plus": 0.02
+    },
+    {
+     "do": "isproj2",
+     "on": "struck",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "isproj",
+     "on": "projectile",
+     "plus": -0.1,
+     "sound": "win"
+    },
+    {
+     "do": "m",
+     "on": "military",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "nomine",
+     "on": "mine",
+     "plus": -0.1,
+     "sound": "stamp",
+     "shake": 8
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "seadrone",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "mines",
+     "strip": "3RD DRONE IN A MONTH",
+     "y": 330,
+     "size": 100
+    }
+   ],
+   "cuts": [
+    {
+     "on": "lock",
+     "shot": "seadrone",
+     "eye": [
+      [
+       7.5,
+       3.2,
+       11
+      ],
+      [
+       9,
+       3.6,
+       13.5
+      ]
+     ],
+     "aim": [
+      [
+       -1.2,
+       0.4,
+       0
+      ],
+      [
+       -1,
+       1.4,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "why",
+     "shot": "minewater",
+     "eye": [
+      [
+       -3.2,
+       6.4,
+       7.4
+      ],
+      [
+       -2.2,
+       5.4,
+       6.4
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.1,
+       0
+      ],
+      [
+       0,
+       3.9,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "Case closed? Not quite. That same day, the U.S. blew up an Iranian sea drone.",
+     "src": [
+      "fox",
+      "wz"
+     ]
+    },
+    {
+     "text": "Why? It says the drone was trying to lay mines.",
+     "src": [
+      "fox",
+      "wz"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "lock",
+     "on": "Not",
+     "plus": -0.1,
+     "sound": "horn",
+     "vol": 0.35
+    },
+    {
+     "do": "boom",
+     "on": "blew",
+     "plus": 0.1,
+     "sound": "boom",
+     "shake": 18
+    },
+    {
+     "do": "why",
+     "on": "Why",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "mines",
+     "on": "mines",
+     "plus": -0.3,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "barrels",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "fifth",
+     "strip": "1 IN 5 BARRELS",
+     "y": 330,
+     "size": 130,
+     "bg": "#1f4f8a"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "near",
+     "shot": "barrels",
+     "eye": [
+      [
+       3.4,
+       4.4,
+       11
+      ],
+      [
+       1.8,
+       4.8,
+       9.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       4.4,
+       1.5
+      ],
+      [
+       0,
+       4.5,
+       1.5
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "Here's why you should care. Before this war, almost a fifth of the world's oil squeezed through that one strait.",
+     "src": [
+      "il",
+      "tafs"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "fifth",
+     "on": "fifth",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "near",
+     "on": "squeezed",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "hitship",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "n",
+     "count": [
+      89,
+      90.56,
+      0.8
+     ],
+     "step": 0.01,
+     "pre": "$",
+     "post": "",
+     "y": 420,
+     "size": 250
+    }
+   ],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "hitship",
+     "eye": [
+      [
+       20,
+       9,
+       6
+      ],
+      [
+       17,
+       7,
+       5
+      ]
+     ],
+     "aim": [
+      [
+       2,
+       3.4,
+       0
+      ],
+      [
+       2,
+       3.4,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "p",
+     "shot": "barrels",
+     "eye": [
+      [
+       -6,
+       2.0,
+       15
+      ],
+      [
+       -3,
+       2.4,
+       13
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       3.4,
+       0
+      ],
+      [
+       0,
+       3.6,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "And the weird part? Oil barely moved. It's up less than one percent, at about ninety dollars a barrel.",
+     "src": [
+      "bt"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "hit",
+     "plus": -6
+    },
+    {
+     "do": "p",
+     "on": "barely",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "n",
+     "on": "ninety",
+     "plus": -0.1,
+     "sound": "tick",
+     "times": 3,
+     "every": 0.15
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "evidence",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "tr",
+     "shot": "hitship",
+     "eye": [
+      [
+       -20,
+       5.5,
+       17
+      ],
+      [
+       -16,
+       5,
+       17
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.0,
+       0
+      ],
+      [
+       1,
+       5.0,
+       0
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "q",
+     "shot": "evidence",
+     "eye": [
+      [
+       -5,
+       4.4,
+       12
+      ],
+      [
+       -4.4,
+       4.4,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       -2.9,
+       3.6,
+       0
+      ],
+      [
+       -2.9,
+       3.6,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "q2",
+     "shot": "evidence",
+     "eye": [
+      [
+       5,
+       4.4,
+       12
+      ],
+      [
+       4.4,
+       4.4,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       2.9,
+       3.6,
+       0
+      ],
+      [
+       2.9,
+       3.6,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "w",
+     "shot": "evidence",
+     "eye": [
+      [
+       0,
+       6.6,
+       20
+      ],
+      [
+       0,
+       7.0,
+       23
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.4,
+       0
+      ],
+      [
+       0,
+       5.4,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "So the traders are calm. The sailors aren't so lucky.",
+     "src": []
+    },
+    {
+     "text": "Mines, or projectiles? Who do you believe?",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "board",
+     "plus": -9
+    },
+    {
+     "do": "nocard",
+     "plus": 0.02
+    },
+    {
+     "do": "hit",
+     "plus": -7
+    },
+    {
+     "do": "tr",
+     "on": "sailors",
+     "plus": -0.1,
+     "sound": "rumble",
+     "vol": 0.5
+    },
+    {
+     "do": "q",
+     "on": "Mines",
+     "plus": -0.1,
+     "sound": "tick"
+    },
+    {
+     "do": "q2",
+     "on": "projectiles",
+     "plus": -0.1,
+     "sound": "tick"
+    },
+    {
+     "do": "w",
+     "on": "Who",
+     "plus": -0.1,
+     "sound": "stamp"
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-29"
+}

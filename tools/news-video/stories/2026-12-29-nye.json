@@ -1,0 +1,1169 @@
+{
+ "cut": "flash",
+ "voice": "am_michael",
+ "speed": 1.13,
+ "music": {
+  "root": 50,
+  "bpm": 112
+ },
+ "cover": {
+  "at": 3.4,
+  "title": [
+   "IT EXISTS",
+   "BECAUSE OF A BAN"
+  ]
+ },
+ "post": {
+  "title": "The Real Reason We Drop a Ball on New Year's Eve",
+  "text": "Fireworks got banned. A newspaper boss needed a new trick. More than 100 years later, the whole world still watches it. But twice, the ball never fell, and what the crowd did instead will give you chills.\n\nWhat wish would you write on your confetti?\n\n#newyearseve #timessquare #balldrop #nye #happynewyear #2027 #newyork #history #shorts"
+ },
+ "sources": {
+  "tsq": {
+   "name": "Times Square Alliance",
+   "url": "https://timessquarenyc.org/nye/nye-history-times-square-ball"
+  },
+  "npr": {
+   "name": "NPR",
+   "url": "https://www.npr.org/2024/12/31/nx-s1-5235245/new-years-eve-ball-drop-times-square"
+  },
+  "his": {
+   "name": "History",
+   "url": "https://www.history.com/news/how-times-square-became-the-home-of-new-years-eve"
+  },
+  "nbc": {
+   "name": "NBC New York",
+   "url": "https://www.nbcnewyork.com/entertainment/holidays/which-two-years-in-history-did-the-times-square-ball-not-drop/6090652/"
+  },
+  "sec": {
+   "name": "Secret NYC",
+   "url": "https://secretnyc.co/times-square-ball-drop-new-years-eve-guide-2027/"
+  },
+  "wt": {
+   "name": "WTSP",
+   "url": "https://www.wtsp.com/article/news/nation-world/new-crystals-same-tradition-what-to-know-times-square-ball-drop-2027/507-3bb2b33d-de6c-4f12-be1b-376bd3c4fbfa"
+  },
+  "wish": {
+   "name": "Secret NYC",
+   "url": "https://secretnyc.co/times-square-nye-wishing-wall-2026/"
+  }
+ },
+ "scenes": [
+  {
+   "kind": "court",
+   "shot": "nyeball",
+   "dim": 0.15,
+   "title": [
+    "12,350-POUND",
+    "NEW YEAR BALL"
+   ],
+   "titleOff": "only",
+   "cards": [],
+   "cuts": [
+    {
+     "on": "only",
+     "shot": "nyeball",
+     "eye": [
+      [
+       -7,
+       3,
+       17
+      ],
+      [
+       -4,
+       4,
+       15
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8.2,
+       0
+      ],
+      [
+       0,
+       8.0,
+       0
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "ban",
+     "shot": "banned"
+    }
+   ],
+   "say": [
+    {
+     "text": "On Thursday night, the whole world will watch this ball fall. And it only exists because something got banned.",
+     "src": [
+      "wt",
+      "his"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "drop",
+     "on": "watch",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "only",
+     "on": "only",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "ban",
+     "on": "banned",
+     "plus": -0.15,
+     "sound": "stamp",
+     "shake": 12
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "rooffire",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "ny",
+     "shot": "rooffire",
+     "eye": [
+      [
+       7,
+       12,
+       24
+      ],
+      [
+       4,
+       13,
+       22
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       11,
+       0
+      ],
+      [
+       0,
+       12,
+       0
+      ]
+     ],
+     "fov": 58
+    },
+    {
+     "on": "b1",
+     "shot": "rooffire",
+     "eye": [
+      [
+       -3,
+       -6,
+       20
+      ],
+      [
+       -1,
+       -6.5,
+       21
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8,
+       0
+      ],
+      [
+       0,
+       9,
+       0
+      ]
+     ],
+     "fov": 64
+    },
+    {
+     "on": "no",
+     "shot": "banned",
+     "eye": [
+      [
+       3,
+       8,
+       12
+      ],
+      [
+       1,
+       7.4,
+       10.5
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.4,
+       0
+      ],
+      [
+       0,
+       6.4,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "In the early nineteen hundreds, New York rang in the new year with fireworks, right off the roof of a skyscraper.",
+     "src": [
+      "his",
+      "npr"
+     ]
+    },
+    {
+     "text": "Then the city said no more.",
+     "src": [
+      "his",
+      "npr"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "ny",
+     "on": "rang",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "b1",
+     "on": "fireworks",
+     "plus": -0.1,
+     "sound": "boom",
+     "vol": 0.4,
+     "times": 3,
+     "every": 0.5
+    },
+    {
+     "do": "no",
+     "on": "no",
+     "plus": -0.1,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "oldball",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "w",
+     "count": [
+      0,
+      700,
+      0.7
+     ],
+     "pre": "",
+     "post": " POUNDS",
+     "y": 430,
+     "size": 190
+    }
+   ],
+   "cuts": [
+    {
+     "on": "pap",
+     "shot": "oldball",
+     "eye": [
+      [
+       -7,
+       9,
+       14
+      ],
+      [
+       -4,
+       8.4,
+       12.5
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6,
+       0
+      ],
+      [
+       0,
+       6,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "g",
+     "shot": "oldball",
+     "eye": [
+      [
+       5,
+       2.4,
+       13
+      ],
+      [
+       3,
+       2.8,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.8,
+       0
+      ],
+      [
+       0,
+       5.8,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "So the owner of the New York Times needed a new trick. He ordered a giant ball. Iron and wood, seven hundred pounds.",
+     "src": [
+      "npr",
+      "his",
+      "tsq"
+     ],
+     "read": "So the owner of the New York Times needed a new trick. He ordered a giant ball. Iron and wood, seven hundred pounds."
+    }
+   ],
+   "fx": [
+    {
+     "do": "pap",
+     "on": "needed",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "w",
+     "on": "seven",
+     "plus": -0.1,
+     "sound": "stamp",
+     "shake": 8
+    },
+    {
+     "do": "g",
+     "on": "giant",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "oldball",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "lower",
+     "strip": "NEW YEAR 1908",
+     "y": 330,
+     "size": 120,
+     "bg": "#8a5a1a"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "oldball",
+     "eye": [
+      [
+       -3,
+       6.8,
+       9
+      ],
+      [
+       -1.6,
+       6.6,
+       8
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.2,
+       0
+      ],
+      [
+       0,
+       6.2,
+       0
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "lower",
+     "shot": "oldball",
+     "eye": [
+      [
+       6,
+       3.4,
+       20
+      ],
+      [
+       4,
+       3.8,
+       18
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       7.4,
+       0
+      ],
+      [
+       0,
+       6.4,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "They covered it in one hundred light bulbs, and lowered it down a pole. The crowd loved it.",
+     "src": [
+      "tsq",
+      "npr"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "bulbs",
+     "on": "hundred",
+     "plus": -0.3,
+     "sound": "tick",
+     "times": 8,
+     "every": 0.12
+    },
+    {
+     "do": "lower",
+     "on": "lowered",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "nyeball",
+   "dim": 0.2,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "nyeball",
+     "eye": [
+      [
+       9,
+       12,
+       26
+      ],
+      [
+       6,
+       11,
+       24
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       7.5,
+       0
+      ],
+      [
+       0,
+       7.5,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "x",
+     "shot": "blackout",
+     "eye": [
+      [
+       0,
+       9,
+       16
+      ],
+      [
+       0,
+       8,
+       14
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       12,
+       -20
+      ],
+      [
+       0,
+       11,
+       -20
+      ]
+     ],
+     "fov": 58
+    }
+   ],
+   "say": [
+    {
+     "text": "It's come down almost every year since. Except twice.",
+     "src": [
+      "tsq",
+      "nbc"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "low",
+     "plus": -9
+    },
+    {
+     "do": "x",
+     "on": "Except",
+     "plus": -0.05,
+     "sound": "thunder",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "blackout",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "in",
+     "strip": "1942 AND 1943",
+     "y": 330,
+     "size": 130,
+     "off": "wartime",
+     "bg": "#26365f"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "y",
+     "shot": "blackout",
+     "eye": [
+      [
+       -6,
+       4.4,
+       13
+      ],
+      [
+       -4,
+       4.2,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       4,
+       5.5,
+       -12
+      ],
+      [
+       3,
+       5.5,
+       -12
+      ]
+     ],
+     "fov": 58
+    },
+    {
+     "on": "war",
+     "shot": "blackout",
+     "eye": [
+      [
+       5,
+       4.0,
+       12
+      ],
+      [
+       3.6,
+       3.8,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       -3,
+       6,
+       -12
+      ],
+      [
+       -3,
+       6.4,
+       -12
+      ]
+     ],
+     "fov": 58
+    },
+    {
+     "on": "gl",
+     "shot": "blackout",
+     "eye": [
+      [
+       8,
+       20,
+       22
+      ],
+      [
+       4,
+       22,
+       24
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8,
+       -24
+      ],
+      [
+       0,
+       7,
+       -24
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "so",
+     "shot": "blackout",
+     "eye": [
+      [
+       0,
+       3.2,
+       12
+      ],
+      [
+       0,
+       3.0,
+       10
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       7,
+       -16
+      ],
+      [
+       0,
+       7.5,
+       -16
+      ]
+     ],
+     "fov": 62
+    }
+   ],
+   "say": [
+    {
+     "text": "Nineteen forty-two, and nineteen forty-three. It was wartime, and the city's glow made ships offshore easy targets.",
+     "src": [
+      "nbc",
+      "tsq"
+     ]
+    },
+    {
+     "text": "So Times Square went dark.",
+     "src": [
+      "nbc",
+      "tsq"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "in",
+     "plus": 0.05
+    },
+    {
+     "do": "y",
+     "on": "forty",
+     "plus": 0.1,
+     "sound": "stamp",
+     "vol": 0.6
+    },
+    {
+     "do": "war",
+     "on": "wartime",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "gl",
+     "on": "glow",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "so",
+     "on": "So",
+     "plus": -0.05
+    },
+    {
+     "do": "dark",
+     "on": "dark",
+     "plus": -0.35,
+     "sound": "rumble",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "blackout",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "si",
+     "strip": "ONE MINUTE OF SILENCE",
+     "y": 330,
+     "size": 96,
+     "off": "chimes",
+     "bg": "#26365f"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "blackout",
+     "eye": [
+      [
+       4,
+       2.7,
+       9.6
+      ],
+      [
+       2.6,
+       2.6,
+       8.6
+      ]
+     ],
+     "aim": [
+      [
+       -2,
+       2.6,
+       0
+      ],
+      [
+       -1.6,
+       2.8,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "si",
+     "shot": "blackout",
+     "eye": [
+      [
+       0,
+       15,
+       16
+      ],
+      [
+       0,
+       17,
+       18
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       1.5,
+       -6
+      ],
+      [
+       0,
+       1.5,
+       -8
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "ch",
+     "shot": "blackout",
+     "eye": [
+      [
+       0,
+       4.6,
+       13
+      ],
+      [
+       0,
+       4.4,
+       11.5
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8,
+       -14
+      ],
+      [
+       0,
+       9.5,
+       -14
+      ]
+     ],
+     "fov": 60
+    }
+   ],
+   "say": [
+    {
+     "text": "People came anyway. They stood there, in the dark, silent, for one full minute. And then, chimes rang out.",
+     "src": [
+      "tsq"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "dark",
+     "plus": -9
+    },
+    {
+     "do": "si",
+     "on": "silent",
+     "plus": -0.05
+    },
+    {
+     "do": "ch",
+     "on": "chimes",
+     "plus": 0.1,
+     "sound": "win",
+     "vol": 0.7,
+     "times": 3,
+     "every": 0.7
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "nyeball",
+   "dim": 0.2,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "cr",
+     "shot": "nyeball",
+     "eye": [
+      [
+       3,
+       4.4,
+       10
+      ],
+      [
+       1.8,
+       4.8,
+       9
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.1,
+       0
+      ],
+      [
+       0,
+       6.0,
+       0
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "in",
+     "shot": "nyeball",
+     "eye": [
+      [
+       -3,
+       7.6,
+       11.5
+      ],
+      [
+       -1.5,
+       7.2,
+       10.2
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.2,
+       0
+      ],
+      [
+       0,
+       6.0,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "spark",
+     "shot": "nyeball",
+     "eye": [
+      [
+       4,
+       4,
+       30
+      ],
+      [
+       2,
+       6,
+       27
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8,
+       0
+      ],
+      [
+       0,
+       8.5,
+       0
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "z",
+     "shot": "loo"
+    }
+   ],
+   "say": [
+    {
+     "text": "This year's ball? More than five thousand crystals. Three thousand pounds of confetti.",
+     "src": [
+      "wt",
+      "sec"
+     ]
+    },
+    {
+     "text": "And zero bathrooms.",
+     "src": [
+      "sec"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "low",
+     "plus": -9
+    },
+    {
+     "do": "cr",
+     "on": "crystals",
+     "plus": -0.7,
+     "sound": "tick",
+     "times": 3,
+     "every": 0.15
+    },
+    {
+     "do": "spark",
+     "on": "confetti",
+     "plus": -1.0,
+     "sound": "win"
+    },
+    {
+     "do": "z",
+     "on": "zero",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "nope",
+     "on": "bathrooms",
+     "plus": 0.1,
+     "sound": "horn",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "wishes",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "q",
+     "strip": "WHAT'S YOUR WISH?",
+     "y": 330,
+     "size": 120
+    }
+   ],
+   "cuts": [
+    {
+     "on": "real",
+     "shot": "wishes",
+     "eye": [
+      [
+       -2.6,
+       7.4,
+       13
+      ],
+      [
+       -1.6,
+       6.8,
+       12
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.4,
+       0
+      ],
+      [
+       0,
+       6.2,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "s",
+     "shot": "wishes",
+     "eye": [
+      [
+       2.4,
+       5.4,
+       12
+      ],
+      [
+       1.4,
+       5.8,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       6.0,
+       0
+      ],
+      [
+       0,
+       6.2,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "q",
+     "shot": "nyeball",
+     "eye": [
+      [
+       -7,
+       5,
+       30
+      ],
+      [
+       -4,
+       8,
+       27
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       8.5,
+       0
+      ],
+      [
+       0,
+       8.5,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "But look closely at that confetti. Some of it carries real wishes, written by strangers.",
+     "src": [
+      "wish"
+     ]
+    },
+    {
+     "text": "So, what would you write on yours?",
+     "src": []
+    }
+   ],
+   "fx": [
+    {
+     "do": "low",
+     "plus": -9
+    },
+    {
+     "do": "spark",
+     "plus": -9
+    },
+    {
+     "do": "real",
+     "on": "real",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "s",
+     "on": "strangers",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "q",
+     "on": "what",
+     "plus": -0.05,
+     "sound": "win",
+     "vol": 0.5
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-29"
+}

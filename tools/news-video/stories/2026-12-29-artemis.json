@@ -1,0 +1,943 @@
+{
+ "cut": "wipe",
+ "voice": "am_puck",
+ "speed": 1.1,
+ "music": {
+  "root": 48,
+  "bpm": 110
+ },
+ "cover": {
+  "at": 3.6,
+  "title": [
+   "WHERE'S",
+   "THE TOP?"
+  ]
+ },
+ "post": {
+  "title": "NASA Rolled Out a Moon Rocket With No Top. On Purpose",
+  "text": "A 212-foot moon rocket is sitting on the launch pad right now, and the top is missing. Nobody forgot it. It's there to beat the leak that has haunted the last two Artemis rockets.\n\nWould you ride on this one?\n\n#nasa #artemis #artemis3 #space #moon #rocket #kennedyspacecenter #shorts"
+ },
+ "sources": {
+  "n1": {
+   "name": "NASA",
+   "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/"
+  },
+  "n2": {
+   "name": "NASA",
+   "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-arrives-at-pad-for-tanking-test/"
+  },
+  "sp": {
+   "name": "Space.com",
+   "url": "https://www.space.com/space-exploration/artemis/nasa-is-rolling-out-short-stack-artemis-iii-sls-rocket-to-launch-pad-today-watch-it-live"
+  },
+  "ka": {
+   "name": "Karmactive",
+   "url": "https://www.karmactive.com/artemis-iii-short-stack-rollout-launch-pad-39b-december-2026/"
+  },
+  "au": {
+   "name": "Autonocion",
+   "url": "https://www.autonocion.com/us/artemis-iii-short-stack-pad-tanking-test-december-28/"
+  }
+ },
+ "scenes": [
+  {
+   "kind": "court",
+   "shot": "headless",
+   "dim": 0.2,
+   "title": [
+    "MOON ROCKET",
+    "NO TOP"
+   ],
+   "titleOff": "top",
+   "cards": [],
+   "cuts": [
+    {
+     "on": "top",
+     "shot": "headless",
+     "eye": [
+      [
+       12,
+       38,
+       34
+      ],
+      [
+       7,
+       42,
+       30
+      ]
+     ],
+     "aim": [
+      [
+       1.6,
+       44.5,
+       0
+      ],
+      [
+       1.6,
+       46.5,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "NASA just parked its next moon rocket on the launch pad. And the top is missing.",
+     "src": [
+      "n1",
+      "n2"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "top",
+     "on": "top",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "ghost",
+     "on": "missing",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "headless",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "p",
+     "strip": "ON PURPOSE",
+     "y": 330,
+     "size": 150
+    }
+   ],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "headless",
+     "eye": [
+      [
+       -10,
+       48,
+       22
+      ],
+      [
+       -6,
+       50,
+       20
+      ]
+     ],
+     "aim": [
+      [
+       1.6,
+       51,
+       0
+      ],
+      [
+       1.6,
+       51,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "up",
+     "shot": "headless",
+     "eye": [
+      [
+       26,
+       10,
+       40
+      ],
+      [
+       20,
+       9,
+       38
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       35,
+       0
+      ],
+      [
+       0,
+       37,
+       0
+      ]
+     ],
+     "fov": 60
+    }
+   ],
+   "say": [
+    {
+     "text": "No capsule. No upper stage. And nobody forgot it. This is on purpose.",
+     "src": [
+      "n1",
+      "n2"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "ghost",
+     "plus": -3
+    },
+    {
+     "do": "up",
+     "on": "upper",
+     "plus": -0.1,
+     "sound": "tick"
+    },
+    {
+     "do": "p",
+     "on": "purpose",
+     "plus": -0.1,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "crawler",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "w",
+     "count": [
+      0,
+      3.4,
+      1.0
+     ],
+     "step": 0.1,
+     "pre": "",
+     "post": "M POUNDS",
+     "y": 430,
+     "size": 190
+    }
+   ],
+   "cuts": [
+    {
+     "on": "w",
+     "shot": "crawler",
+     "eye": [
+      [
+       -16,
+       3.0,
+       22
+      ],
+      [
+       -9,
+       3.2,
+       21
+      ]
+     ],
+     "aim": [
+      [
+       -4,
+       5.4,
+       6
+      ],
+      [
+       -2,
+       5.6,
+       6
+      ]
+     ],
+     "fov": 56
+    }
+   ],
+   "say": [
+    {
+     "text": "On Monday, it crawled four miles from its hangar. The rocket weighs three point four million pounds.",
+     "src": [
+      "n1",
+      "n2"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "w",
+     "on": "weighs",
+     "plus": -0.1,
+     "sound": "rumble",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "crawler",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "ten",
+     "strip": "4 MILES. 10 HOURS.",
+     "y": 330,
+     "size": 110,
+     "bg": "#1d5fbf"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "crawler",
+     "eye": [
+      [
+       14,
+       1.6,
+       24
+      ],
+      [
+       11,
+       1.8,
+       23
+      ]
+     ],
+     "aim": [
+      [
+       6.5,
+       3.4,
+       7
+      ],
+      [
+       6,
+       3.4,
+       7
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "dog",
+     "shot": "crawler",
+     "eye": [
+      [
+       8,
+       3.2,
+       33
+      ],
+      [
+       10,
+       3.4,
+       33
+      ]
+     ],
+     "aim": [
+      [
+       1,
+       5.6,
+       8
+      ],
+      [
+       4,
+       5.6,
+       8
+      ]
+     ],
+     "fov": 52
+    },
+    {
+     "on": "ten",
+     "shot": "crawler",
+     "eye": [
+      [
+       -30,
+       30,
+       50
+      ],
+      [
+       -20,
+       26,
+       56
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       20,
+       0
+      ],
+      [
+       0,
+       21,
+       0
+      ]
+     ],
+     "fov": 58
+    }
+   ],
+   "say": [
+    {
+     "text": "Top speed? Point eight two miles an hour. Your dog could outwalk it. The trip took ten hours.",
+     "src": [
+      "n1",
+      "n2"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "dog",
+     "on": "dog",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "ten",
+     "on": "trip",
+     "plus": -0.1,
+     "sound": "swish"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "fitting",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "one",
+     "shot": "fitting",
+     "eye": [
+      [
+       1.5,
+       8.5,
+       11
+      ],
+      [
+       1.0,
+       8.0,
+       9
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.4,
+       0
+      ],
+      [
+       0,
+       5.4,
+       0
+      ]
+     ],
+     "fov": 52
+    }
+   ],
+   "say": [
+    {
+     "text": "So why drag half a rocket out there? One word. Leaks.",
+     "src": [
+      "n2"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "leak",
+     "on": "Leaks",
+     "plus": -0.15,
+     "sound": "thunder",
+     "vol": 0.4
+    },
+    {
+     "do": "one",
+     "on": "One",
+     "plus": -0.1,
+     "sound": "tick"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "fitting",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "l1",
+     "strip": "ARTEMIS 1: LEAKED",
+     "y": 330,
+     "size": 108,
+     "off": "l2"
+    },
+    {
+     "on": "l2",
+     "strip": "ARTEMIS 2: LEAKED AGAIN",
+     "y": 330,
+     "size": 92
+    }
+   ],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "fitting",
+     "eye": [
+      [
+       4.5,
+       3.4,
+       10
+      ],
+      [
+       3.4,
+       3.8,
+       8.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.0,
+       1
+      ],
+      [
+       0,
+       5.0,
+       1
+      ]
+     ],
+     "fov": 54
+    },
+    {
+     "on": "el",
+     "shot": "fitting",
+     "eye": [
+      [
+       6,
+       9.5,
+       12
+      ],
+      [
+       5,
+       8.8,
+       11
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.2,
+       0
+      ],
+      [
+       0,
+       5.2,
+       0
+      ]
+     ],
+     "fov": 50
+    },
+    {
+     "on": "slip",
+     "shot": "fitting",
+     "eye": [
+      [
+       -2.4,
+       6.4,
+       7.4
+      ],
+      [
+       -1.6,
+       6.2,
+       6.6
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       5.4,
+       1.4
+      ],
+      [
+       0,
+       5.4,
+       1.4
+      ]
+     ],
+     "fov": 56
+    },
+    {
+     "on": "l1",
+     "shot": "headless",
+     "eye": [
+      [
+       -22,
+       8,
+       30
+      ],
+      [
+       -18,
+       9,
+       32
+      ]
+     ],
+     "aim": [
+      [
+       1,
+       18,
+       0
+      ],
+      [
+       1,
+       20,
+       0
+      ]
+     ],
+     "fov": 58
+    }
+   ],
+   "say": [
+    {
+     "text": "The fuel is liquid hydrogen, the lightest element there is. It can slip through the tiniest gap.",
+     "src": [
+      "n2"
+     ]
+    },
+    {
+     "text": "It leaked before Artemis one. And again before Artemis two.",
+     "src": [
+      "n2",
+      "ka"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "leak",
+     "plus": -2
+    },
+    {
+     "do": "el",
+     "on": "lightest",
+     "plus": -0.1,
+     "sound": "pop"
+    },
+    {
+     "do": "slip",
+     "on": "slip",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "l1",
+     "on": "leaked",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "l2",
+     "on": "again",
+     "plus": -0.1,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "fitting",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "jan",
+     "strip": "JAN 6: THE REAL TEST",
+     "y": 330,
+     "size": 100,
+     "bg": "#1d5fbf"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "jan",
+     "shot": "holdclock"
+    }
+   ],
+   "say": [
+    {
+     "text": "So NASA redesigned the fittings.",
+     "src": [
+      "n2"
+     ]
+    },
+    {
+     "text": "On January sixth, they'll fill the big tank for real, practice the countdown, and stop.",
+     "src": [
+      "n2",
+      "ka"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "fix",
+     "on": "redesigned",
+     "plus": -0.1,
+     "sound": "win"
+    },
+    {
+     "do": "jan",
+     "on": "January",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "hold",
+     "on": "stop",
+     "plus": -0.05,
+     "sound": "horn",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "headless",
+   "dim": 0.35,
+   "cards": [],
+   "cuts": [
+    {
+     "on": "near",
+     "shot": "headless",
+     "eye": [
+      [
+       20,
+       32,
+       44
+      ],
+      [
+       14,
+       36,
+       42
+      ]
+     ],
+     "aim": [
+      [
+       1,
+       41,
+       0
+      ],
+      [
+       1,
+       43,
+       0
+      ]
+     ],
+     "fov": 58
+    }
+   ],
+   "say": [
+    {
+     "text": "No leak? Then the rocket rolls back, and finally gets its head.",
+     "src": [
+      "ka",
+      "au"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "ghost",
+     "plus": -3
+    },
+    {
+     "do": "near",
+     "on": "finally",
+     "plus": -0.2,
+     "sound": "swish"
+    },
+    {
+     "do": "cap",
+     "on": "head",
+     "plus": 0.0,
+     "sound": "stamp",
+     "shake": 10
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "docking",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "n",
+     "strip": "NOT LANDING ON THE MOON",
+     "y": 330,
+     "size": 88,
+     "off": "four"
+    }
+   ],
+   "cuts": [
+    {
+     "on": "four",
+     "shot": "docking",
+     "eye": [
+      [
+       -10,
+       4.2,
+       17
+      ],
+      [
+       -7,
+       3.6,
+       15.5
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       2.6,
+       0
+      ],
+      [
+       0,
+       2.4,
+       0
+      ]
+     ],
+     "fov": 54
+    }
+   ],
+   "say": [
+    {
+     "text": "But here's the twist. Artemis three isn't landing on the moon.",
+     "src": [
+      "n1",
+      "au"
+     ]
+    },
+    {
+     "text": "Four astronauts will stay in Earth orbit, to test landers from SpaceX and Blue Origin.",
+     "src": [
+      "n1",
+      "sp"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "n",
+     "on": "isn't",
+     "plus": -0.1,
+     "sound": "stamp"
+    },
+    {
+     "do": "four",
+     "on": "Four",
+     "plus": -0.1,
+     "sound": "swish"
+    },
+    {
+     "do": "dock",
+     "on": "landers",
+     "plus": 0.35,
+     "sound": "win"
+    }
+   ]
+  },
+  {
+   "kind": "court",
+   "shot": "headless",
+   "dim": 0.35,
+   "cards": [
+    {
+     "on": "q",
+     "strip": "WOULD YOU RIDE IT?",
+     "y": 330,
+     "size": 110
+    }
+   ],
+   "cuts": [
+    {
+     "on": "in",
+     "shot": "headless",
+     "eye": [
+      [
+       -30,
+       16,
+       50
+      ],
+      [
+       -24,
+       20,
+       54
+      ]
+     ],
+     "aim": [
+      [
+       0,
+       36,
+       0
+      ],
+      [
+       0,
+       38,
+       0
+      ]
+     ],
+     "fov": 58
+    },
+    {
+     "on": "q",
+     "shot": "headless",
+     "eye": [
+      [
+       9,
+       54,
+       20
+      ],
+      [
+       5,
+       58,
+       17
+      ]
+     ],
+     "aim": [
+      [
+       1.6,
+       57,
+       0
+      ],
+      [
+       1.6,
+       59,
+       0
+      ]
+     ],
+     "fov": 50
+    }
+   ],
+   "say": [
+    {
+     "text": "The landing has to wait for Artemis four. So, would you climb on top of this one?",
+     "src": [
+      "au"
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "do": "cap",
+     "plus": -5
+    },
+    {
+     "do": "q",
+     "on": "would",
+     "plus": -0.1,
+     "sound": "pop"
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-29"
+}
