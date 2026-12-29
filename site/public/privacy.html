@@ -200,9 +200,9 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <h1 id="site-content" tabindex="-1">隐私政策</h1>
   <nav class="page-index" aria-label="本页目录"><a href="#almanac">黄历隐私</a><a href="#account">账号资料</a><a href="#casts">问事录同步</a><a href="#delete">删除账号</a><a href="#english" lang="en">English</a></nav>
   <div class="doc-body">
-<p class="date effective">最近更新　2026 年 12 月 12 日<span>生效日期　2026 年 12 月 3 日</span><a href="#history">更新记录</a></p>
+<p class="date effective">最近更新　2026 年 12 月 29 日<span>生效日期　2026 年 12 月 3 日</span><a href="#history">更新记录</a></p>
 
-<p>「<span class="nw">问卦•梅花易数</span>」（下称“本应用”）由 Wengua Labs LLC 提供。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。同一公司的「问卦•黄历」见<a href="#almanac">第六条</a>。</p>
+<p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：「问卦•黄历」和「<span class="nw">问卦•梅花易数</span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条讲「<span class="nw">问卦•梅花易数</span>」（下称“本应用”）的起卦记录。</p>
 
 <h2 id="casts" tabindex="-1">一、起卦记录</h2>
 <p>为了给你断语、计算每日次数和会员权限，并让你登录后（包括换了手机）随时查看以前起过的卦，我们的服务器会把每次起卦记在你的账号下：所问问题在目录里的编号、你选的条件（如年份等选项）、本卦、动爻、月令、起卦日期和起卦方式。断语由服务器按这些信息从我们的断语库取出。</p>
@@ -223,7 +223,7 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <h2>四、我们使用的服务</h2>
 <ul>
   <li>Supabase：账号、问事录、收藏与笔记、解锁次数的存储（服务器位于美国）。</li>
-<li>Cloudflare：网站 wengualabs.com 与断语服务的托管；为传送网页和断语，会经手你的 IP 地址与请求，不另作他用。</li>
+<li>Cloudflare：网站 wengualabs.com、断语服务与黄历服务的托管；为传送网页和结果，会经手你的 IP 地址与请求，不另作他用。你在「问卦•黄历」里打开「存到账号」的，那份资料也存在 Cloudflare 上（见第六条）。</li>
   <li>RevenueCat：App 内购买与订阅的核对，以及网页购买的结账页面。</li>
   <li>Stripe：网页上银行卡付款的处理。</li>
   <li>Apple、Google：你选择用它们登录时的身份验证。</li>
@@ -234,23 +234,43 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <p>在应用「我的 → 设置 → 账号与安全」里点「删除账号」，即可删除账号以及服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录。请先通过购买渠道<a href="https://wengualabs.com/terms#renew">取消订阅</a>。</p>
 
 <h2 id="almanac" tabindex="-1">六、问卦•黄历</h2>
-<p>「问卦•黄历」（网页版在 wengualabs.com/huangli/app/）同样由 Wengua Labs LLC 提供，与本应用共用同一个问卦账号：登录方式和登录时保存的信息与第二条相同，用到的服务与第四条相同（Cloudflare 同样托管黄历网页版和推算服务）。和本应用不同，黄历不在服务器上保存你的查询记录。</p>
+<p>「问卦•黄历」（网页版在 wengualabs.com/huangli/app/）同样由 Wengua Labs LLC 提供，与本应用共用同一个问卦账号：登录方式和登录时保存的信息与第二条相同，用到的服务与第四条相同（Cloudflare 同样托管黄历网页版和推算服务）。和本应用不同，黄历不在服务器上保存你的查询记录。只有你自己登录后打开「存到账号」，才会把下面写明的资料存一份到服务器；默认不打开。</p>
 
 <h3>本机保存的完整资料</h3>
-<p>下列资料的完整记录保存在当前设备的浏览器里（localStorage），不随账号同步，换设备或换浏览器不会带过去。查询时会按需要发送部分条件，主动分享的内容也可能包含家人资料，详见下文。</p>
+<p>下列资料的完整记录保存在当前设备的浏览器或 App 里，默认只在这台设备上，换设备或换浏览器不会自己带过去。你可以在「设置 → 存一份资料」里存成一个文件自己带走，也可以登录后打开「存到账号」。查询时会按需要发送部分条件，主动分享的内容也可能包含家人资料，详见下文。</p>
 <ul>
   <li>「我家」：家里人的生日、出生时刻、出生地时区和称呼，房子与其他处所（店铺、新房等）的名字和朝向，孩子的称呼、生日、性别，长辈的出生年，是否家有孕妇；办丧葬的事时填的过世的人的生日与坟的朝向。</li>
   <li>「日课单」的委托资料：馆号、署名、委托人称呼、电话、地址，事主等人的生日，所定日期、时辰、意见与每一版定稿。「导出」生成的文件存在你自己选的位置。</li>
+  <li>定好的日子和你给它起的叫法、准备的事打的勾、办完怎么答的；家里的日子（家人的生日、忌日、纪念日）；提醒怎么设的，包括你选的神明；问过的事和当时的结果，解过的梦；人情账（谁送了多少、你回了多少）、每天顺不顺、「今天和 TA」里记的人。</li>
   <li>起名收藏、分享图片上加的一行字、推算免费试用那一次填的内容。</li>
   <li>为了断网时也能看：最近看过的日子、月历和选日子结果，以及上次查到的会员状态；简繁、字号等显示设置。</li>
 </ul>
-<p>退出登录或删除账号不会清掉这些资料（只有会员才能看的选日子结果，会员状态一变就从设备上清掉）。要删除，可在「我家」里点「清除我家资料」（存了几套的，逐套点「删去这一套」），在「日课单」里逐份删除委托，或在浏览器设置里清除 wengualabs.com 的网站数据。</p>
+<p>退出登录或删除账号不会清掉这些资料（只有会员才能看的选日子结果，会员状态一变就从设备上清掉）。要删除，可在「我家」里点「清除我家资料」（存了几套的，逐套点「删去这一套」），在「日课单」里逐份删除委托，或在浏览器设置里清除 wengualabs.com 的网站数据。用 App 的，删掉 App 就一起清掉。</p>
+<p>在 iPhone、iPad 的 Safari 里，如果一段时间没来过本站（苹果的规定是七天），Safari 可能会清掉网页存在设备上的资料。加到主屏幕的不受这条影响。</p>
 
 <h3>发给服务器推算的内容</h3>
 <p>查询宜忌、挑日子或时辰时，网页会把所查的日期或月份、要办的事发给服务器。为按当地钟点排时辰，还可能发送办事地的时区标识（例如 America/Los_Angeles）或与 UTC 的时差。没有指定办事地时，使用设备时区。</p>
 <p>视所选事项和填写内容，网页还会发送从「我家」或委托资料算出的生年干支（如「甲子」，按立春分年）、房子、店铺或坟的朝向（二十四山之一），以及婚嫁等事项的双方生肖、选填的生年干支和父母是否健在的选项。勾选「家有孕妇」时，免费选日预告也会发送这个选项。</p>
 <p>这些查询不发送完整生日、出生时刻、称呼、自填的处所名、委托人的电话或地址。生年干支和朝向放在加密传送的请求正文里，不写进网址。服务器只用这些条件算出本次结果，算完不保存。</p>
 <p>八字合婚、起名、解梦等推算在你的设备上算，只从服务器取公用的古书数据表，你填的姓名、生日不发出；只有八字合婚查婚期的好日子时，会把两人的生肖发给服务器，点了「用我家的生日」的，另带「我家」两人的出生年干支和房子朝向（和选日子同一套），服务器算完不保存。在「典籍」里检索时，检索词会发到服务器查找。</p>
+
+<h3>自己打开才有：存到账号</h3>
+<p>登录后，你可以在「存一份资料」里打开「存到账号」，把资料存一份到我们的服务器，换手机、换浏览器登录就能接着用。这个开关默认关着，要你自己打开，不收费。</p>
+<p>存的内容分两项，你可以分别勾选：</p>
+<ul>
+  <li>第一项：「我家」（家里人的生日、出生时刻、出生地时区和称呼，孩子和长辈，房子等处所的名字和朝向）、定好的日子（连同准备的事打的勾、办完怎么答的）、家里的日子、提醒怎么设的、起名收藏。</li>
+  <li>第二项：问过的事和我的梦。</li>
+</ul>
+<p>永远不存的：日课单和客户的资料（名字里带「客户」的那套「我家」也不存），过世的人的生日和坟的朝向，家里有没有孕妇，拜哪几位神，人情账和每天顺不顺，字号、深浅色这类设备设置，以及我们认得出来的涉及看病、受伤、轻生的提问。</p>
+<p>这份资料存在 Cloudflare 的机房，机房位置由 Cloudflare 安排，可能不在你所在的国家或地区。它按账号分开存放，传送和存放都加密，只用来还给你本人，不做分析，不用于广告，也不提供给第三方。为了能还给你，我们的服务器读得出这份资料，所以这不是只有你自己能解开的端到端加密。</p>
+<p>几台设备都打开的，资料会合在一起：同一项以后改的为准，删掉的在各台设备上一起删掉。为此，删掉的那一项会留一个不带内容的记号，但记号里仍有这一项的编号（例如日期、称呼），最多留约 180 天。</p>
+<p>随时可以关掉。关掉时会问你账号里的那份要不要一起删；选删除，马上就取不到了。Cloudflare 为防故障保留的历史备份最多再留 30 天，到期自动清除，这期间我们不会拿它来恢复你已经删掉的资料。注销账号会一起删除这份资料。连续一年没有任何设备来存取过，也会自动删除。</p>
+<p>打开了「存到账号」的，退出登录时会问你这台设备上的资料留着还是清掉。</p>
+
+<h3>提醒、手机日历、罗盘和反馈</h3>
+<p>iPhone App 里的提醒和桌面小组件，都在你的手机上排好，不经过我们的服务器。</p>
+<p>把提醒订到手机日历，用的是一个网址。你的日历服务（如苹果、Google）会定时来取，网址里只有你勾了哪几样提醒、选了哪几位神、几点响、简繁和所在时区，没有生日和称呼。把定好的日子放进手机日历的，那几条由你的日历保管；日历和家人共用的，家人看得到。</p>
+<p>用罗盘量朝向时，手机的方向读数只在手机上用，不上传。写反馈是从你自己的邮箱寄给我们，我们会收到你的邮箱地址和你写的内容，只用来回复和改进。</p>
 
 <h3>分享</h3>
 <p>分享图片和文字在当前设备生成，由你主动发出。提醒中可能写有家人称呼、生肖或生年干支，图片还可能带有你加的一行字。发送前请先核对内容。</p>
@@ -261,24 +281,25 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <p>打开网页版时，服务器用你的登录凭证查询会员状态：这个账号的问卦会员记录、是否为赠送会员，以及 RevenueCat 里这个账号的黄历会员（符合条件的账号可免费试用 7 天，每个账号一次；黄历不按注册时间另送会员）。查询只读，不写入。登录后，账号页会读取你在问卦里设的名字和头像来显示。黄历会员在网页上用银行卡、Apple Pay 或 Google Pay 购买，由 Stripe 经 RevenueCat 处理，我们拿不到你的银行卡信息；订阅可在「我的账号」里点「管理订阅」更换付款方式或取消。</p>
 
 <h3>删除账号</h3>
-<p>在黄历的「我的账号」里点「删除账号」，与第五条相同：问卦账号及我们服务器上与之相关的记录一并删除，梅花易数与黄历同时生效。开着的订阅请先在「管理订阅」里取消。设备上的资料按上面的方法另行清除。</p>
+<p>在黄历右上角「我的」›「我的账号」里点「删除账号」，与第五条相同：问卦账号及我们服务器上与之相关的记录一并删除，存到账号的黄历资料也一起删，梅花易数与黄历同时生效。开着的订阅请先在「管理订阅」里取消。设备上的资料按上面的方法另行清除。</p>
+<p>如果你是在「问卦•梅花易数」里删除账号，存到账号的黄历资料会在随后几天内自动删除。</p>
 <p>黄历同样不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
 <h2>七、未成年人</h2>
-<p>「<span class="nw">问卦•梅花易数</span>」与「问卦•黄历」都不面向 13 岁以下儿童，也不会有意收集他们的个人信息。家长在「问卦•黄历」的「我家」里填写孩子的名字、生日等，完整记录保存在家长自己的设备上。为孩子挑日子时，会把孩子的生年干支等推算条件发给服务器，不发送孩子的名字和完整生日。服务器算完不保存。主动分享前，请按第六条核对图片、文字和链接内容。如果你是家长或监护人，发现孩子向我们提供了个人信息，请来信，我们会删除。</p>
+<p>「<span class="nw">问卦•梅花易数</span>」与「问卦•黄历」都不面向 13 岁以下儿童，也不会有意收集他们的个人信息。家长在「问卦•黄历」的「我家」里填写孩子的名字、生日等，完整记录默认只保存在家长自己的设备上；家长自己打开「存到账号」的，也会存一份在家长的账号里，随时可以删除。为孩子挑日子时，会把孩子的生年干支等推算条件发给服务器，不发送孩子的名字和完整生日。服务器算完不保存。主动分享前，请按第六条核对图片、文字和链接内容。如果你是家长或监护人，发现孩子向我们提供了个人信息，请来信，我们会删除。</p>
 
 <h2>八、变更与联系</h2>
 <p>政策如有变更，会在本页更新并注明日期。有任何问题，请写信至 <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
 
 <h2 id="history" tabindex="-1">更新记录</h2>
-<p class="date">生效日期：2026 年 12 月 3 日；2026 年 12 月 9 日加「问卦•黄历」一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026 年 12 月 12 日补充未同步资料、黄历推算与分享内容、取消订阅的说明。</p>
+<p class="date">生效日期：2026 年 12 月 3 日；2026 年 12 月 9 日加「问卦•黄历」一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026 年 12 月 12 日补充未同步资料、黄历推算与分享内容、取消订阅的说明。2026 年 12 月 29 日加「存到账号」一节，补写设备上保存的几样资料，以及提醒、手机日历、罗盘和反馈。</p>
 <a class="back-top" href="#top">回到顶部 ↑</a>
 <hr>
 
 <h1 id="english" tabindex="-1" lang="en">Wengua Privacy Policy</h1>
 <div lang="en">
-<p class="date effective">Last updated December 12, 2026<span>Effective December 3, 2026</span><a href="#history-en">Update history</a></p>
-<p>Wengua (“the app”) is provided by Wengua Labs LLC. This policy explains what we collect, how we use it, where it is kept, and how you can delete it. For our other product, Wengua Almanac (问卦•黄历), see section 6.</p>
+<p class="date effective">Last updated December 29, 2026<span>Effective December 3, 2026</span><a href="#history-en">Update history</a></p>
+<p>Wengua Labs LLC (“we”) makes two products that share one Wengua account: Wengua Almanac (问卦•黄历) and Wengua · Plum Blossom I Ching (“the app”). This policy explains what we collect, how we use it, where it is kept, and how you can delete it. If you only use the Almanac, start with <a href="#almanac-en">section 6</a>. Signing in, purchases and deleting your account work the same for both (sections 2 to 5). Section 1 covers casts in the app.</p>
 
 <h2>1. Your casts</h2>
 <p>To give you a reading, apply the daily limits and your membership, and let you see your earlier casts whenever you sign in (also on a new phone), our server records each cast under your account: the catalog number of the question, the options you chose (such as a year), the primary hexagram, the moving line, the month, and the date and method of the cast. The server takes the reading from our library using these.</p>
@@ -299,7 +320,7 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <h2>4. Services we use</h2>
 <ul>
   <li>Supabase: storage for accounts, records, saved readings and notes, and credits (servers in the United States).</li>
-<li>Cloudflare: hosting for wengualabs.com and the reading service; it handles your IP address and requests only to deliver pages and readings.</li>
+<li>Cloudflare: hosting for wengualabs.com, the reading service and the Almanac service; it handles your IP address and requests only to deliver pages and results. If you turn on “存到账号” (Save to account) in Wengua Almanac, that copy is also stored on Cloudflare (see section 6).</li>
   <li>RevenueCat: confirming in-app purchases and subscriptions, and the checkout page for web purchases.</li>
   <li>Stripe: card payments made on the web.</li>
   <li>Apple and Google: verifying your identity when you sign in with them.</li>
@@ -309,24 +330,44 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <h2>5. Deleting your account</h2>
 <p>Tap “Delete account” under Me → Settings → Account to delete your account and the records, saved readings, notes, follow-ups, purchase and credit records kept with it. First cancel any subscriptions through the original purchase channel.</p>
 
-<h2>6. Wengua Almanac (问卦•黄历)</h2>
-<p>Wengua Almanac (web version at wengualabs.com/huangli/app/) is also provided by Wengua Labs LLC and uses the same Wengua account: sign-in and what we keep when you sign in are as in section 2, and it uses the services in section 4 (Cloudflare also hosts the Almanac web version and its calculation service). Unlike the app, the Almanac does not keep your lookups on our server.</p>
+<h2 id="almanac-en" tabindex="-1">6. Wengua Almanac (问卦•黄历)</h2>
+<p>Wengua Almanac (web version at wengualabs.com/huangli/app/) is also provided by Wengua Labs LLC and uses the same Wengua account: sign-in and what we keep when you sign in are as in section 2, and it uses the services in section 4 (Cloudflare also hosts the Almanac web version and its calculation service). Unlike the app, the Almanac does not keep your lookups on our server. Only if you sign in and turn on “存到账号” (Save to account) yourself is a copy of the records described below kept on our server. It is off by default.</p>
 
 <h3>Complete records stored on your device</h3>
-<p>The complete records listed below stay in this browser (localStorage). They do not sync with your account or transfer to another device or browser. We explain below which details are sent for calculations and which may appear in content you choose to share.</p>
+<p>The complete records listed below are kept in this browser or app. By default they stay on this device only and do not move to another device or browser by themselves. You can save them to a file under 设置 → 存一份资料 (Settings → Save a copy), or sign in and turn on “存到账号” (Save to account). We explain below which details are sent for calculations and which may appear in content you choose to share.</p>
 <ul>
   <li>“My family”: family members’ birth dates, birth times, birthplace time zones and how you call them; names and facing directions of your home and other places (shop, new home and so on); children’s names, birth dates and sex; elders’ birth years; whether someone in the family is pregnant; for funeral matters, the deceased’s birth date and the grave’s facing direction.</li>
   <li>Commissions in the practitioner section: office name, signature, client’s name, phone and address, birth dates of the people concerned, the chosen dates, hours, notes and every finalized version. A file you export is saved where you choose.</li>
+  <li>Dates you have settled on and the names you gave them, the preparations you ticked off and how you said it went; family dates (birthdays, memorial days, anniversaries); your reminder settings, including the deities you chose; questions you have asked with their results, and dreams you have looked up; your gift ledger (who gave what, and what you gave back), your daily good-or-bad notes, and the person you saved under “今天和 TA” (Today with someone).</li>
   <li>Saved baby names, the extra line you add to a share image, and what you entered for each free trial of a tool.</li>
   <li>So that pages work offline: recently viewed days, months and date-picking results, and your last known membership status; display settings such as simplified/traditional characters and text size.</li>
 </ul>
-<p>Signing out or deleting your account does not clear these (members-only date-picking results are cleared from the device when your membership status changes). To delete them, use “清除我家资料” (clear my family data) in 我家 (My family) — or “删去这一套” (delete this set) for each set if you keep several — delete commissions one by one, or clear site data for wengualabs.com in your browser settings.</p>
+<p>Signing out or deleting your account does not clear these (members-only date-picking results are cleared from the device when your membership status changes). To delete them, use “清除我家资料” (clear my family data) in 我家 (My family) — or “删去这一套” (delete this set) for each set if you keep several — delete commissions one by one, or clear site data for wengualabs.com in your browser settings. In the app, deleting the app removes them.</p>
+<p>In Safari on iPhone and iPad, if you have not visited this site for a while (Apple’s rule is seven days), Safari may delete what the site has stored on the device. Sites added to the Home Screen are not affected by this rule.</p>
 
 <h3>What is sent to our server for calculation</h3>
 <p>When you check daily activities or pick days and hours, the page sends our server the date or month and the task. To show local hours, it may also send the time-zone identifier for the location of the event (for example, America/Los_Angeles) or its offset from UTC. If you have not selected a location, the device’s time zone is used.</p>
 <p>Depending on the task and what you enter, the page may send birth-year stem-branches (such as 甲子, counted from the Start of Spring) derived from My family or a commission, and the facing direction of a home, shop or grave (one of the 24 mountains). For weddings and similar tasks, it may send both people’s zodiac animals, optional birth-year stem-branches and whether their parents are living. If you select “家有孕妇” (someone in the family is pregnant), the free date preview also sends that selection.</p>
 <p>These requests omit full birth dates, birth times, names, custom place labels, and clients’ phone numbers and addresses. Birth-year stem-branches and facing directions travel in the encrypted request body, outside the URL. The server uses these details only for the current calculation and discards them afterwards.</p>
 <p>Tools such as marriage compatibility, baby naming and dream reading run on your device; they only download shared tables from the classical texts, and the names and birth dates you enter are not sent. The one exception: when marriage compatibility looks up good wedding days, both people’s zodiac animals are sent to our server, and if you used “用我家的生日” (use My family’s birth dates), also the two birth-year stem-branches and the home’s facing direction from My family (the same as when picking a day); the server keeps nothing. When you search the Classics, your search words are sent to our server to find matches.</p>
+
+<h3>Only if you turn it on: Save to account</h3>
+<p>When signed in, you can turn on “存到账号” (Save to account) under 存一份资料 (Save a copy) to keep a copy on our server, so that you can carry on from another phone or browser. It is off by default, you have to turn it on yourself, and it is free.</p>
+<p>There are two parts, which you choose separately:</p>
+<ul>
+  <li>Part one: My family (birth dates, birth times, birthplace time zones and how you call family members; children and elders; names and facing directions of your home and other places), dates you have settled on (with the preparations you ticked off and how you said it went), family dates, reminder settings and saved baby names.</li>
+  <li>Part two: questions you have asked, and your dreams.</li>
+</ul>
+<p>We never store the following there: practitioner commissions and client details (including any “My family” set with 客户, “client”, in its name); a deceased person’s birth date and the grave’s facing direction; whether someone in the family is pregnant; which deities you follow; your gift ledger and daily good-or-bad notes; device settings such as text size and colours; and questions we recognise as being about illness, injury or self-harm.</p>
+<p>This copy is kept in Cloudflare’s data centres. Cloudflare decides the location, which may be outside your country or region. It is stored separately for each account and is encrypted in transit and at rest. We use it only to return it to you. We do not analyse it, use it for advertising or provide it to third parties. Our server has to be able to read the copy in order to return it, so this is not end-to-end encryption that only you can unlock.</p>
+<p>If you turn it on for several devices, their records are combined: the latest change to an item wins, and an item you delete is deleted on every device. To make that work, a deleted item leaves a marker without its content for up to about 180 days; the marker still contains the item’s key (for example a date or a family name you use).</p>
+<p>You can turn it off at any time. We then ask whether to delete the copy in your account as well; if you choose to delete it, it can no longer be retrieved. Cloudflare’s disaster-recovery history is kept for up to 30 more days and then expires; we will not use it to bring back what you deleted. Deleting your account deletes this copy too. If no device has used the copy for a year, it is deleted automatically.</p>
+<p>If you have turned it on, we ask at sign-out whether to keep or clear the records on that device.</p>
+
+<h3>Reminders, phone calendar, compass and feedback</h3>
+<p>Reminders and Home Screen widgets in the iPhone app are prepared on your phone and do not go through our server.</p>
+<p>Subscribing to reminders in your phone’s calendar uses a web address. Your calendar service (such as Apple or Google) fetches it regularly. The address contains only which reminders and deities you chose, the alert time, simplified or traditional characters, and your time zone; it contains no birth dates or names. Dates you add to your calendar are kept by that calendar, and family members who share it can see them.</p>
+<p>When you use the compass to measure a facing direction, the readings stay on your phone. Feedback is sent from your own email account: we receive your email address and what you wrote, and use them only to reply and to improve the product.</p>
 
 <h3>Sharing</h3>
 <p>You choose whether to send images and text generated on your device. Reminders may include family members’ names or nicknames, zodiac animals or birth-year stem-branches. An image may also include a line you added. Review the content before sending it.</p>
@@ -337,16 +378,17 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <p>When you open the web version, our server uses your sign-in credential to check your membership: your Wengua membership record, whether you have a complimentary membership, and your Almanac membership in RevenueCat (eligible accounts get one 7-day free trial across monthly and yearly plans; the Almanac gives no free member days based on when an account was created). It only reads; it writes nothing. When you are signed in, the account page reads the name and picture you set in Wengua to show them. Almanac memberships are bought on the web by card, Apple Pay or Google Pay; Stripe processes payment through RevenueCat, and we never see your card details. You can change your payment method or cancel under “管理订阅” (manage subscription) in “我的账号” (My account).</p>
 
 <h3>Deleting your account</h3>
-<p>“删除账号” (delete account) in the Almanac’s “我的账号” (My account) works as in section 5: your Wengua account and the records kept with it on our server are deleted, for both Meihua and the Almanac. Cancel any running subscription under “管理订阅” first. Data on your device is cleared as described above.</p>
+<p>“删除账号” (delete account) in the Almanac under “我的” (Me) › “我的账号” (My account) works as in section 5: your Wengua account and the records kept with it on our server are deleted, including the Almanac copy saved to your account, for both Meihua and the Almanac. Cancel any running subscription under “管理订阅” first. Data on your device is cleared as described above.</p>
+<p>If you delete your account in Wengua Meihua instead, the Almanac copy is deleted automatically within the following days.</p>
 <p>The Almanac likewise shows no ads, does not track you across other apps or websites, and does not sell personal information.</p>
 
 <h2>7. Children</h2>
-<p>Neither Wengua Meihua (<span class="nw">问卦•梅花易数</span>) nor Wengua Almanac (问卦•黄历) is directed to children under 13, and we do not knowingly collect their personal information. A child’s name, birth date and similar details that a parent enters under “My family” in Wengua Almanac are stored as a complete record on the parent’s device. When picking a day for the child, the page sends the child’s birth-year stem-branch and other relevant calculation details to our server. It omits the child’s name and full birth date. The server discards the details after calculation. Before sharing, please review images, text and links as described in section 6. If you are a parent or guardian and find that your child has given us personal information, write to us and we will delete it.</p>
+<p>Neither Wengua Meihua (<span class="nw">问卦•梅花易数</span>) nor Wengua Almanac (问卦•黄历) is directed to children under 13, and we do not knowingly collect their personal information. A child’s name, birth date and similar details that a parent enters under “My family” in Wengua Almanac are kept on the parent’s own device by default. If the parent turns on “存到账号” (Save to account), a copy is also kept in the parent’s account and can be deleted at any time. When picking a day for the child, the page sends the child’s birth-year stem-branch and other relevant calculation details to our server. It omits the child’s name and full birth date. The server discards the details after calculation. Before sharing, please review images, text and links as described in section 6. If you are a parent or guardian and find that your child has given us personal information, write to us and we will delete it.</p>
 
 <h2>8. Changes and contact</h2>
 <p>If this policy changes, we will update this page and its date. Questions: <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>.</p>
 <h2 id="history-en" tabindex="-1">Update history</h2>
-<p class="date">Effective December 3, 2026; section 6 on Wengua Almanac (问卦•黄历) added December 9, 2026, and sign-in, payment, Almanac membership and share-link details updated the same day. Clarified unsynced records, Almanac calculations and sharing, and cancellation on December 12, 2026.</p>
+<p class="date">Effective December 3, 2026; section 6 on Wengua Almanac (问卦•黄历) added December 9, 2026, and sign-in, payment, Almanac membership and share-link details updated the same day. Clarified unsynced records, Almanac calculations and sharing, and cancellation on December 12, 2026. December 29, 2026: added “Save to account”, further records kept on the device, and reminders, phone calendar, compass and feedback.</p>
 </div>
   <a class="back-top" href="#top">回到顶部 · Back to top ↑</a>
   </div>
