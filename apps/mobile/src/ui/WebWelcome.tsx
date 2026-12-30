@@ -126,16 +126,6 @@ function BaguaRing({ className }: { className?: string }) {
   );
 }
 
-/** Faint ink mountains along the bottom of a dark band. */
-function InkHills() {
-  return (
-    <svg className="ink-hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 160 C120 120 200 70 300 96 C390 118 430 60 520 52 C610 44 660 110 760 120 C860 130 920 78 1010 70 C1110 62 1180 120 1280 112 C1360 106 1400 88 1440 92 L1440 220 L0 220 Z" />
-      <path d="M0 190 C140 160 240 130 360 150 C470 168 540 120 660 126 C780 132 860 176 980 170 C1100 164 1200 130 1320 138 C1380 142 1420 154 1440 158 L1440 220 L0 220 Z" />
-    </svg>
-  );
-}
-
 /** A few points of gold light drifting up (decoration; still when motion is reduced). */
 const DUST = Array.from({ length: 22 }, (_, i) => ({ left: (i * 37) % 100, delay: (i * 1.7) % 14, size: 2 + (i % 3), dur: 14 + (i % 5) * 3 }));
 function GoldDust() {
@@ -524,6 +514,7 @@ function OnlineCases() {
     setBusy(true);
     void import('../data/webCases.json').then((m) => live.current && setData(m.default.cases as WebCase[]), () => live.current && setFailed(true)).finally(() => live.current && setBusy(false));
   };
+  const fold = () => { setData(null); setDomain('全部'); setWrongOnly(false); };
   const list = data ? data.filter((c) => (domain === '全部' || c.domain === domain) && (!wrongOnly || c.match === 'opposite')) : (caseTop.cases as WebCase[]);
   return (
     <>
@@ -545,13 +536,14 @@ function OnlineCases() {
               </button>
             ))}
             <button type="button" aria-pressed={wrongOnly} className={wrongOnly ? 'on' : ''} onClick={() => setWrongOnly(!wrongOnly)}>只看断错的</button>
+            <button type="button" onClick={fold}>收起</button>
           </div>
           <p role="status">{domain === '全部' ? '各类' : domain}{wrongOnly ? ' · 只看断错的' : ''}，共 {list.length} 例{list.length === 0 ? '。可换个领域，或关闭「只看断错的」。' : ''}</p>
         </>
       )}
       <div className="pcases">{list.map((c) => <CaseCard key={c.id} c={c} />)}</div>
       {data
-        ? <button type="button" className="btn line more-cases" onClick={() => { setData(null); setDomain('全部'); setWrongOnly(false); }}>收起，只看三例</button>
+        ? <button type="button" className="btn line more-cases" onClick={fold}>收起，只看三例</button>
         : <button type="button" className="btn ink more-cases" ref={more} disabled={busy} onClick={load}>{busy ? '正在取…' : `看全部 ${caseTop.total} 例`}</button>}
       {failed && <p role="alert">没有取到，请检查网络后再点一次。</p>}
     </>
@@ -817,8 +809,8 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
           </div>
           <a className="hm-phone" href="/huangli/app/" tabIndex={-1} aria-hidden="true">
             {/* 深浅各一张，CSS 只显示一张，藏着的那张不会下载（lazy） */}
-            <img className="is-day" src="/huangli/img/hero.webp" width={390} height={800} alt="" loading="lazy" />
-            <img className="is-night" src="/huangli/img/hero-dark.webp" width={390} height={800} alt="" loading="lazy" />
+            <img className="is-day" src="/huangli/img/app-month.webp" width={390} height={800} alt="" loading="lazy" />
+            <img className="is-night" src="/huangli/img/app-month-dark.webp" width={390} height={800} alt="" loading="lazy" />
           </a>
         </div>
       </section>
@@ -1384,7 +1376,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           {/* 首屏（2026-12-03 用户：官网首页就是介绍我们公司，点「开始问卦」再去起卦）。 */}
           <section className="sh-hero">
             <GoldDust />
-            <InkHills />
+            <div className="ink-hills" aria-hidden="true" />
             <div className="wrap sh-hero-in">
               <div className="sh-hero-copy">
                 {/* 顶栏已写全名，这里只说状态 */}

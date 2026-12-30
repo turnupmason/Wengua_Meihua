@@ -54,7 +54,7 @@ html.is-site body { overscroll-behavior: auto; }
 @media (min-width: 760px) { .ww:not(.is-app) .sh-hero h1, #site-content .sh-hero-in h1 { font-size: 44px; } }
 @media (min-width: 720px) { .ww:not(.is-app) .sh-sec .sec-lead { font-size: 16px; } }
 @media (min-width: 1024px) {
-  .ww:not(.is-app) .sh-hero h1, #site-content .sh-hero-in h1 { font-size: 48px; }
+  .ww:not(.is-app) .sh-hero h1, #site-content .sh-hero-in h1 { font-size: 48px; letter-spacing: .02em; }
   .ww:not(.is-app) .sh-sec { padding: 88px 0; }
   .ww:not(.is-app) .sh-sec h2.sec { font-size: 36px; }
 }
@@ -216,8 +216,8 @@ html.is-site body { overscroll-behavior: auto; }
 .ww:not(.is-app) .co-en-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
 .ww:not(.is-app) .co-en-links a { padding: 10px 0; }
 @media (hover: hover) {
-  .ww:not(.is-app) .hm-phone img { transition: transform .25s; }
-  .ww:not(.is-app) .hm-phone:hover img { transform: translateY(-4px); }
+  .ww:not(.is-app) .hm-phone img { transition: filter .25s; }
+  .ww:not(.is-app) .hm-phone:hover img { filter: brightness(1.04); }
   .ww:not(.is-app) #method .text-link:hover, .ww:not(.is-app) :is(.hm-oath, .proof-how, .sh-free, .co-en, .co-info) a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 }
 /* 展开、收起的加减号只给眼睛看，读屏不念「加号」 */
@@ -246,3 +246,4 @@ html.is-site body { overscroll-behavior: auto; }
 .ww:not(.is-app) .co-prods > *, .ww:not(.is-app) .co-facts > li > * { min-width: 0; }
 @media (max-width: 260px) { .ww:not(.is-app) .sn-act > :is(.sn-go, .sn-login) { display: none; } .ww .sn-drop .sn-in-menu { display: flex; } .ww:not(.is-app) .co-band .co-card { padding-inline: 14px; } } /* 手机放大到 200%：顶栏只留标志和菜单 */
 @media (max-height: 420px) { .ww:not(.is-app) .sn { position: relative; } } /* 电脑放大到 400%、手机横屏：顶栏不占着屏幕 */
+#site-content .about-hero a[href^="mailto"] { overflow-wrap: anywhere; } /* 320 宽、字距加大时邮箱不出界 */
