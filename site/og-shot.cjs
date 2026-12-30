@@ -1,5 +1,5 @@
 // 分享卡 site/public/og.png（1200×630，/、/about、/support 等各页共用）。左边首页那句话，右边八部书对同一天怎么说。
-// 例子与 /huangli/ 介绍页「八部都这样翻」的搬家一例相同（农历腊月丙寅日）；不写公历日期，免得过了就旧。改了那边，这里同改。
+// 例子与 /huangli/ 介绍页「八部都这样翻」的搬家一例相同（2027 年 4 月 17 日，三月丙寅日）；不写公历日期，免得过了就旧。改了那边，这里同改。
 // 用法（仓库根目录，需 Playwright）：node site/og-shot.cjs。字大小按聊天里缩到约 300 宽还读得清来定。
 // 改了文字，同步各页的 og:image:alt（site/public/*.html 与 apps/mobile/scripts/prerender-site.mjs）。
 const { chromium } = require('playwright');
@@ -22,7 +22,7 @@ i { font: 600 28px/42px 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-s
 i.y { width: 46px; text-align: center; border-radius: 8px; background: #2c6a4c; color: #fff; }
 </style><div class="b"><svg viewBox="20 18 60 66"><path d="M20 18h13v7h-6v59h-7zM39 18h41v66h-7V25H39zM35 38h12v6H35zM53 38h12v6H53zM35 51h30v6H35zM35 64h30v6H35z"/></svg>问卦</div>
 <h1>挑个好日子，<br>也告诉你<br>为什么好。</h1><p>八部古书，各怎么说</p>
-<section class="r"><h2>例：腊月丙寅日，搬家</h2>${BOOKS.map(([n, v]) => `<div>${n}<i class="${v === '宜' ? 'y' : ''}">${v}</i></div>`).join('')}</section>`;
+<section class="r"><h2>例：三月丙寅日，搬家</h2>${BOOKS.map(([n, v]) => `<div>${n}<i class="${v === '宜' ? 'y' : ''}">${v}</i></div>`).join('')}</section>`;
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });

@@ -68,21 +68,29 @@ describe('梅花易数即将上线', () => {
     expect(seen(container.querySelector('.sh-eyebrow')!)).toBe('起卦即将上线');
     expect(seen(container.querySelector('.sn-brand')!)).toContain('问卦•梅花易数');
     expect(container.querySelector('.btn.is-soon')).toBeNull();
-    expect(container.querySelector('.sh-ctas a.gold')?.getAttribute('href')).toBe('/meihua#reading');
-    expect(container.querySelector('.sh-ctas a.line')?.getAttribute('href')).toBe('/meihua#online');
+    // 2026-12-29：首屏最显眼的按钮带想挑日子的人去问卦•黄历；不能起卦的产品只留「先读一篇」
+    expect(container.querySelector('.sh-hero a.gold')?.getAttribute('href')).toBe('/huangli/');
+    expect(container.querySelector('.sh-ctas a.line')?.getAttribute('href')).toBe('/meihua#reading');
     expect(seen(container)).not.toContain('85%');
-    expect(screen.getByRole('heading', { name: '梅花易数即将上线。' })).toBeTruthy();
-    expect(seen(container.querySelector('.sh-hero .sh-free')!)).toBe('示例可直接读，登录可查以前的问事录。');
+    expect(seen(container.querySelector('.sh-hero .sh-free')!)).toBe('以前起过卦的，登录后在问事录里照常可看。');
+    expect(seen(container)).not.toMatch(/越断越准|越来越准|还在写|暂用现行/);
     expect(screen.getAllByRole('button', { name: '梅花登录' }).length).toBeGreaterThan(0);
   });
 
   it('梅花官网和中英文香火包单价都按总价除以次数后四舍五入到美分', () => {
-    const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
+    const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} onClose={() => {}} />);
     const pack = PRODUCTS['wengua.reading.pack5'];
     const unit = '$' + (Number(pack.price.zh.slice(1)) / pack.credits!).toFixed(2);
     const price = seen(container.querySelector('#price')!);
     expect(price).toContain(`${pack.credits} 次香火包 ${pack.price.zh}`);
     expect(price).toContain(`折合每次约 ${unit}，不过期`);
+    // 官网上还没开始卖：只写几行，价钱与 App 一致，带退款说明
+    cleanup();
+    const web = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />).container.querySelector('#price')!;
+    const usd = (p: string) => /[\d.]+/.exec(p)![0] + ' 美元';
+    expect(seen(web)).toContain(`${pack.credits} 次香火包 ${usd(pack.price.zh)}，折合每次约 ${usd(unit)}，不过期`);
+    for (const id of ['wengua.member.monthly', 'wengua.member.yearly', 'wengua.reading.single'] as const) expect(seen(web)).toContain(usd(PRODUCTS[id].price.zh));
+    expect(web.querySelector('a[href="/terms#refund"]')).toBeTruthy();
     expect(STRINGS.zh.memberPack5Tag).toContain(unit);
     expect(STRINGS.en.memberPack5Tag).toContain(unit);
   });
@@ -100,17 +108,18 @@ describe('梅花易数即将上线', () => {
     expect(document.activeElement).toBe(button);
   });
 
-  it('公开复盘支持领域与错例组合筛选，说明部分应验及账号同步', async () => {
+  it('公开对照默认三例（含一例断错），点「看全部」后可按领域与错例筛选', async () => {
     const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
+    expect([...container.querySelectorAll('.pcase .badge')].map(seen)).toEqual(['断对了', '断对了', '断错了']);
+    fireEvent.click(screen.getByRole('button', { name: /看全部/ }));
     const wrong = await screen.findByRole('button', { name: '只看断错的' });
     fireEvent.click(wrong);
     const data = (await import('../src/data/webCases.json')).default;
-    const status = container.querySelector('.modern [role="status"]')!;
-    expect(seen(status)).toContain('共 ' + data.opposite + ' 例');
+    const status = container.querySelector('#proof [role="status"]')!;
+    expect(seen(status)).toContain('共 ' + data.cases.filter(c => c.match === 'opposite').length + ' 例');
     fireEvent.click(screen.getByRole('button', { name: '转正' }));
     expect(seen(status)).toContain('共 ' + data.cases.filter(c => c.domain === '转正' && c.match === 'opposite').length + ' 例');
-    expect(container.querySelector('.ocases .same')).toBeNull();
-    expect(seen(container.querySelector('.tally')!)).toContain('含部分应验');
+    expect(container.querySelector('.pcases .same')).toBeNull();
     fireEvent.click(screen.getByRole('tab', { name: /账号与隐私/ }));
     expect(seen(container.querySelector('.faq')!)).toContain('联网后随账号同步');
   });

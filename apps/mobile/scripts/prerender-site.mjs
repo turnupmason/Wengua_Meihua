@@ -54,7 +54,7 @@ try {
 <meta property="og:image" content="${ORIGIN}/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="挑个好日子，也告诉你为什么好。旁边是一例：腊月丙寅日搬家，八部古书各怎么说。" />
+<meta property="og:image:alt" content="挑个好日子，也告诉你为什么好。旁边是一例：三月丙寅日搬家，八部古书各怎么说。" />
 <meta property="og:locale" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>${css}</style>

@@ -132,11 +132,7 @@
 }
 
 /* 平板过渡宽度：短句以词组断行时，WebKit 会把整组作为网格的最小宽度。 */
-#site-content #proof .proof-nums > div,
 #site-content .sh-price .ww-plan { min-width: 0; }
-@media (min-width: 541px) and (max-width: 760px) {
-  #site-content #proof .proof-nums > div { padding: 16px; }
-}
 @media (min-width: 900px) and (max-width: 1023px) {
   #site-content .sh-price .ww-plan { padding-inline: 16px; }
 }
@@ -144,17 +140,13 @@
 #site-content .sh-hero-in :is(.sh-lead, .brief) { hanging-punctuation: none; }
 #site-content .about-hero ~ .honest h2.sec,
 #site-content #method h2.sec { word-break: keep-all; overflow-wrap: anywhere; }
-#site-content #proof .proof-nums span,
 #site-content .sh-price .ww-plan li {
   word-break: normal;
   text-wrap-style: balance;
   hanging-punctuation: none;
 }
-@media (min-width: 541px) {
-  #site-content #proof .proof-nums span { display: block; }
-}
 
-/* 大字模式下正文仍按屏宽重排，保留古例表格内部横向滚动。 */
+/* 大字模式下正文仍按屏宽重排，古例与对照各自成卡。 */
 #site-content :is(.sh-demo, .sh-sec, .about-hero, .sh-hero-in, .sh-stats, .sh-price) { hanging-punctuation: none; }
 #site-content :is(.sh-hero-copy, .sh-hero-shot, .sh-demo > *, .sh-pillars article) { min-width: 0; }
 #site-content :is(.sh-hero-in, .sh-sec, .about-hero) { overflow-wrap: anywhere; }
@@ -190,12 +182,11 @@
     justify-content: center; padding-inline: 9px;
   }
 }
-#site-content :is(#ledger, #online) { hanging-punctuation: none; overflow-wrap: anywhere; }
-#site-content #online :is(.ocase, .three > *) { min-width: 0; }
-#site-content #online .ocase header { flex-wrap: wrap; gap: 6px; }
-#site-content #online .filters button { height: auto; padding-block: 7px; }
+#site-content :is(#ledger, #proof) { hanging-punctuation: none; overflow-wrap: anywhere; }
+#site-content #proof .pcase { min-width: 0; }
+#site-content #proof .pcase header { flex-wrap: wrap; gap: 6px; }
+#site-content #proof .filters button { height: auto; padding-block: 7px; }
 #site-content .sh-hero-in h1 span { white-space: normal; text-wrap: balance; }
-#site-content #proof .proof-nums span { overflow-wrap: anywhere; }
 /* 手机横屏也能直接读示例或看公开对照。 */
 @media (min-width: 500px) and (max-width: 1023px) and (max-height: 520px) {
   #site-content .sh-hero { padding-top: 16px; }
