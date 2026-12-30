@@ -51,13 +51,14 @@ try {
 <meta property="og:title" content="${esc(m.share)}" />
 <meta property="og:description" content="${esc(m.description)}" />
 <meta property="og:url" content="${url}" />
-<meta property="og:image" content="${ORIGIN}/og.png" />
+<meta property="og:image" content="${ORIGIN}/${page === 'home' || m.path === '/about' ? 'og' : 'og-meihua'}.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="挑个好日子，也告诉你为什么好。旁边是一例：三月丙寅日搬家，八部古书各怎么说。" />
+<meta property="og:image:alt" content="${m.path === '/meihua' ? '一件事，一卦，读懂断语的来由。旁边是一例：问这次面试能通过吗，得水风井，互火泽睽，变地风升。' : '挑个好日子，也告诉你为什么好。旁边是一例：三月丙寅日搬家，八部择日书各怎么说。'}" />
 <meta property="og:locale" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>${css}</style>
+<noscript><style>.sn-icon,.sh-more,.more-cases,.faq2-tabs{display:none!important}.faq2{display:block!important}.faq2 .faq[hidden],.sh-part[hidden]{display:block!important}</style></noscript>
 <script type="module" src="/${entry.file}"></script>
 </head>
 <body><div id="root">${body}</div></body>

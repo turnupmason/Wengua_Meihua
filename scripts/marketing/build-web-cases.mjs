@@ -57,6 +57,8 @@ async function monthly(item, id, line, month) {
 const cases = [], skipped = [];
 let noResult = 0;
 const NOTES = JSON.parse(await readFile('docs/marketing/cases/wrong-reasons.json', 'utf8'));
+/** 起卦日（排盘截图上的公历）：月令按这一天，不按所问的事哪天。只有发帖日的不写。 */
+const castOn = t => { const m = /公历\s*(\d{4})年0?(\d+)月0?(\d+)日/.exec(t ?? ''); return m ? {cast: `${m[1]}\u00a0年 ${m[2]}\u00a0月\u00a0${m[3]}\u00a0日`} : {}; };
 const HISTORY = JSON.parse(await readFile('docs/marketing/cases/verdict-history.json', 'utf8')).versions;
 for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('.json') && !['wrong-reasons.json', 'verdict-history.json'].includes(n)).sort())
  for (const c of JSON.parse(await readFile(`docs/marketing/cases/${f}`, 'utf8'))) {
@@ -81,7 +83,7 @@ for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('
   if (match === 'opposite' && !why) throw new Error(`断错例缺原因，请在 docs/marketing/cases/wrong-reasons.json 补上：${c.id}`);
   cases.push({
    id: c.id, domain: DOMAIN[item], question: clip(dates(c.question), 60),
-   chart: row.facts.stages.map(x => x.name).join(' → '), line: row.facts.movingLine.label, month: c.monthBranch,
+   chart: row.facts.stages.map(x => x.name).join(' → '), line: row.facts.movingLine.label, month: c.monthBranch, ...castOn(c.date),
    source: c.source, author: clip(c.author, 40), theirs: clip(c.originalVerdict, 40), outcome: clip(dates(c.outcome), 70), outcomeType,
    ourQuestion: QUESTION[item], ourVerdict: label(item, ours), ourTitle: m?.title ?? row.copy.title, ourShort: clip(m?.short ?? row.copy.short.text, 200),
    match, ...(bad >= 0 ? {rewrittenFrom: label(item, tiers[bad])} : {}), ...(why ? {why} : {}), ...(m ? {} : {draft: true}),
@@ -99,15 +101,15 @@ await save('webCases', {cases});
 await save('webCasesTop', {...tally, cases: top});
 console.log(JSON.stringify({...tally, drafts: cases.filter(c => c.draft).length, skipped}));
 
-// 示例卦笺（2026-12-02，用户定：读最新断语）：面试一问，水风井九五动、亥月，按 2026-11-13 午时起卦。
+// 示例卦笺（2026-12-02，用户定：读最新断语）：面试一问，水风井九五动、子月，按 2026-12-12 午时起卦（12-30 盲审：原亥月那篇太难懂，换同卦更白的一篇）。
 // 起卦数用软件自己的 castByTimeParts 算（日期换成这几个数，由 apps/mobile/tests/web-cases.test.ts 用历法核）。
 // 摘要、过程、应期都取逐月稿原文（docs/interview-pass/monthly-preview/hex-048.md），日期用断语自己的取日规则换算。
 {
   const {findUpcomingCivilDayMatches} = await import('../../src/day-calendar.js');
   const {createContextualReading, promotionTimingSlots, INTERVIEW_V3_PROFILE} = await import('../../src/interview-manuscripts.js');
-  const time = {yearBranchNumber: 7, lunarMonth: 10, lunarDay: 5, hourBranchNumber: 7};
+  const time = {yearBranchNumber: 7, lunarMonth: 11, lunarDay: 4, hourBranchNumber: 7};
   const {primaryId, movingLine} = library.castByTimeParts(time);
-  const SAMPLE = {primaryId, movingLine, monthBranch: '亥', castingDate: '2026-11-13'};
+  const SAMPLE = {primaryId, movingLine, monthBranch: '子', castingDate: '2026-12-12'};
   const monthly = JSON.parse(await readFile('sources/editorial/interview-pass/monthly/hex-' + String(primaryId).padStart(3, '0') + '.json', 'utf8'));
   const a = monthly.articles.find(x => x.movingLine === SAMPLE.movingLine && x.monthBranch === SAMPLE.monthBranch);
   const catalog = JSON.parse(await readFile('data/product-categories.json', 'utf8'));
@@ -121,9 +123,10 @@ console.log(JSON.stringify({...tally, drafts: cases.filter(c => c.draft).length,
     return {dates: days.length ? `${m}\u00a0月\u00a0${days.map(d => Number(d.date.slice(8))).join('、')}\u00a0日` : '', branches: s.branches, event: s.event, valence: s.valence};
   });
   // 稿里给写稿人的交代不给读者看：只留依据本身（断语库不改）。
-  const judgment = a.judgment.replace('，须保留才德与实际功用的条件，不能由此虚构熟题、剩余时间或通知方式；不将本轮通过扩大为最终任用', '').replace('现行取能通过', '所以断能通过');
+  const judgment = a.judgment.replace('，须保留才德与实际功用的条件，不能由此虚构熟题、剩余时间或通知方式；不将本轮通过扩大为最终任用', '').replace('现行取能通过', '所以断能通过')
+    .replace('，须保留才德与实际功用的条件，不能由此虚构熟题、剩余时间或通知方式；不将本轮通过扩大为最终任用', '');
   if (/虚构|扩大为|现行|须保留|不得|不能由此/.test(judgment)) throw new Error('示例依据里有写稿的话：' + judgment);
-  const sample = {...SAMPLE, time, castingLabel: '2026\u00a0年 11\u00a0月\u00a013\u00a0日', title: a.title, outcome: a.outcome,
+  const sample = {...SAMPLE, time, castingLabel: '2026\u00a0年 12\u00a0月\u00a012\u00a0日', title: a.title, outcome: a.outcome,
     brief: sentences(a.short)[0], timing, paragraphs: a.paragraphs, judgment,
     names: Object.values(reading.stages).map(s => s.name)};
   await writeFile('apps/mobile/src/data/webSample.json', JSON.stringify(sample, null, 1) + '\n');

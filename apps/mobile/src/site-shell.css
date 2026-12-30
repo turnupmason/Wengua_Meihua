@@ -2,8 +2,8 @@
    官网共用的外壳（2026-12-29）：整页滚动、字体、版心、顶栏、页脚，以及首页与关于我们。只管网页（.ww:not(.is-app)），
    App 里的介绍层不变。放在 web-welcome.css、site.css 之后；静态四页的同一套在 site/public/*.html 的「共用外壳」段。
    ====================================================================================== */
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-953cdaec.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'WenguaMeihuaHeading'; src: url('/fonts/meihua-heading-da06d8df.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-829b53eb.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaMeihuaHeading'; src: url('/fonts/meihua-heading-f4a7554b.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 
 /* 整页滚动 */
 html.is-site, html.is-site body, html.is-site #root { height: auto; min-height: 100%; }
@@ -45,10 +45,17 @@ html.is-site body { overscroll-behavior: auto; }
   .ww:not(.is-app) .sf-links { gap: 20px 72px; }
 }
 
-/* 一级标题：首页、关于我们电脑 52，手机 34 */
+/* 两边一套数（和问卦•黄历的介绍页、按事看吉日同）：电脑大标题 48、段落标题 36、正文 16、每段上下 88；手机 34、28、16、56 */
 .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: clamp(27px, 8.6vw, 34px); line-height: 1.36; letter-spacing: 0; }
 @media (min-width: 720px) { .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: 44px; } }
-@media (min-width: 1024px) { .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: 52px; letter-spacing: .02em; } }
+@media (min-width: 1024px) { .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: 48px; letter-spacing: .02em; } }
+.ww:not(.is-app) .sh-sec h2.sec { font-size: 28px; }
+@media (min-width: 720px) { .ww:not(.is-app) .sh-hero h1, #site-content .sh-hero-in h1 { font-size: 44px; } .ww:not(.is-app) .sh-sec .sec-lead { font-size: 16px; } }
+@media (min-width: 1024px) {
+  .ww:not(.is-app) .sh-hero h1, #site-content .sh-hero-in h1 { font-size: 48px; }
+  .ww:not(.is-app) .sh-sec { padding: 88px 0; }
+  .ww:not(.is-app) .sh-sec h2.sec { font-size: 36px; }
+}
 
 /* 首页首屏：左边的字与右边的手机图上下居中，不再空半截 */
 .ww .hm-phone .is-night, .ww.dark .hm-phone .is-day { display: none; }
@@ -93,7 +100,7 @@ html.is-site body { overscroll-behavior: auto; }
   }
 }
 @media (min-width: 1024px) {
-  .ww.ww:not(.is-app) .sh-hero.co-band { padding: 96px 0 88px; }
+  .ww.ww:not(.is-app) .sh-hero.co-band { padding: 88px 0; }
   .ww:not(.is-app) .co-band .co-band-h { font-size: 36px; }
   .ww:not(.is-app) .co-band .co-prods { column-gap: 24px; margin-top: 40px; }
   .ww:not(.is-app) .co-band .co-card { padding: 32px; }

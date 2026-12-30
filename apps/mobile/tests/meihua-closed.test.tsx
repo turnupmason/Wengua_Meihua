@@ -82,13 +82,13 @@ describe('梅花易数即将上线', () => {
     const pack = PRODUCTS['wengua.reading.pack5'];
     const unit = '$' + (Number(pack.price.zh.slice(1)) / pack.credits!).toFixed(2);
     const price = seen(container.querySelector('#price')!);
-    expect(price).toContain(`${pack.credits} 次香火包 ${pack.price.zh}`);
-    expect(price).toContain(`折合每次约 ${unit}，不过期`);
+    expect(price).toContain(`一次买 ${pack.credits} 篇 ${pack.price.zh}`);
+    expect(price).toContain(`折合每篇约 ${unit}，不过期`);
     // 官网上还没开始卖：只写几行，价钱与 App 一致，带退款说明
     cleanup();
     const web = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />).container.querySelector('#price')!;
     const usd = (p: string) => /[\d.]+/.exec(p)![0] + ' 美元';
-    expect(seen(web)).toContain(`${pack.credits} 次香火包 ${usd(pack.price.zh)}，折合每次约 ${usd(unit)}，不过期`);
+    expect(seen(web)).toContain(`一次买 ${pack.credits} 篇 ${usd(pack.price.zh)}，折合每篇约 ${usd(unit)}，不过期`);
     for (const id of ['wengua.member.monthly', 'wengua.member.yearly', 'wengua.reading.single'] as const) expect(seen(web)).toContain(usd(PRODUCTS[id].price.zh));
     expect(web.querySelector('a[href="/terms#refund"]')).toBeTruthy();
     expect(STRINGS.zh.memberPack5Tag).toContain(unit);
@@ -101,7 +101,7 @@ describe('梅花易数即将上线', () => {
     fireEvent.click(button);
     const link = container.querySelector<HTMLAnchorElement>('#site-menu a')!;
     expect(seen(link)).toContain('问卦•黄历');
-    expect(link.getAttribute('href')).toBe('/huangli');
+    expect(link.getAttribute('href')).toBe('/huangli/');
     link.focus();
     fireEvent.keyDown(link, { key: 'Escape' });
     expect(button.getAttribute('aria-expanded')).toBe('false');
@@ -109,6 +109,7 @@ describe('梅花易数即将上线', () => {
   });
 
   it('公开对照默认三例（含一例断错），点「看全部」后可按领域与错例筛选', async () => {
+    Element.prototype.scrollIntoView = () => {}; // jsdom 没有
     const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
     expect([...container.querySelectorAll('.pcase .badge')].map(seen)).toEqual(['断对了', '断对了', '断错了']);
     fireEvent.click(screen.getByRole('button', { name: /看全部/ }));
@@ -121,7 +122,7 @@ describe('梅花易数即将上线', () => {
     expect(seen(status)).toContain('共 ' + data.cases.filter(c => c.domain === '转正' && c.match === 'opposite').length + ' 例');
     expect(container.querySelector('.pcases .same')).toBeNull();
     fireEvent.click(screen.getByRole('tab', { name: /账号与隐私/ }));
-    expect(seen(container.querySelector('.faq')!)).toContain('联网后随账号同步');
+    expect(seen(container.querySelector('.faq:not([hidden])')!)).toContain('联网后随账号同步');
   });
 
   it('/meihua signed in: one way into the app for 问事录 and the account, not to ask', () => {

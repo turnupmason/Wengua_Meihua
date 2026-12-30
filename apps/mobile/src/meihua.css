@@ -13,6 +13,10 @@
 .ww .mh-now .btn { width: 100%; height: 50px; margin-top: 14px; }
 .ww .mh-now + .sh-ctas { margin-top: 12px; }
 
+/* 示例：断语原句底下一句大白话 */
+.ww .sh-short { margin-bottom: 8px; padding-bottom: 0; border: 0; }
+.ww .sh-plain { margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.75; color: var(--mo-2); }
+
 /* 首批十问 */
 .ww .mh-ten dl { display: grid; gap: 16px; margin: 24px 0 0; }
 .ww .mh-ten dt { font: 400 17px var(--song); letter-spacing: .06em; color: var(--tong); }
@@ -27,7 +31,10 @@
 .ww .tally div { padding: 14px; }
 .ww .tally b { font-size: 32px; }
 .ww .tally span { display: block; font-size: 14px; line-height: 1.5; color: var(--mo-2); }
-.ww .pcases { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.ww .pcases { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+.ww .pcase { display: flex; flex-direction: column; }
+.ww .pcase .chart { margin: 0; }
+.ww .pcase .when { margin: 2px 0 12px; }
 .ww .pcase.partial { border-top: 4px solid var(--tong); }
 .ww .pcase .badge { flex: none; font-size: 14px; }
 .ww .pcase .badge.partial { background: var(--tong); }
@@ -41,7 +48,7 @@
 .ww .pcase dd s { color: var(--mo-3); }
 .ww .pcase .why { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 15px; line-height: 1.8; background: rgba(118, 95, 63, .09); }
 .ww .pcase .why.opposite { background: rgba(184, 50, 42, .07); }
-.ww .pcase details { margin-top: 10px; }
+.ww .pcase details { margin-top: auto; padding-top: 10px; } /* 并排时三张一样高，「断语开头与出处」都落在底边 */
 .ww .pcase summary { min-height: 44px; line-height: 44px; font-size: 15px; color: var(--tong); cursor: pointer; }
 .ww .pcase details p { font-size: 15px; }
 .ww .pcase .ttl { font: 400 17px/1.6 var(--song); color: var(--mo); }

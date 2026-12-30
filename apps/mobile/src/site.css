@@ -441,8 +441,8 @@
   .ww .sn-go, .ww .sn-login { padding-inline: 9px; }
 }
 @container site-nav (width >= 64em) {
-  .ww .sn-links a[href="/huangli"]:has(+ a[href^="/meihua#"]) { color: var(--jin); gap: 20px; }
-  .ww .sn-links a[href="/huangli"]:has(+ a[href^="/meihua#"])::after { content: ""; width: 1px; height: 1em; background: currentColor; opacity: .55; }
+  .ww .sn-links a[href="/huangli/"]:has(+ a[href^="/meihua#"]) { color: var(--jin); gap: 20px; }
+  .ww .sn-links a[href="/huangli/"]:has(+ a[href^="/meihua#"])::after { content: ""; width: 1px; height: 1em; background: currentColor; opacity: .55; }
 }
 @container site-nav (width < 58em) {
   .ww .sn-links { display: none; }

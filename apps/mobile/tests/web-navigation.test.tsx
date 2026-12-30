@@ -52,8 +52,9 @@ it('首页三条用处各带一个去处，账号的事一行指到帮助', () =
 it('黄历介绍和问答区分天文台对照表与日干支算法', () => {
   const view = render(<WebWelcome {...props} page="welcome" />);
   fireEvent.click(view.getByRole('tab', { name: /^黄历/ }));
-  fireEvent.click(view.getByText('黄历的宜忌依据什么？'));
-  const answer = view.container.querySelector('.faq details[open] p')!;
-  expect(answer.textContent).toContain('日干支另用儒略日算法核对');
+  const q = view.getByText(/^黄历的宜忌依据什/);
+  if (!q.closest('details')!.open) fireEvent.click(q);
+  const answer = view.container.querySelector('.faq:not([hidden]) details[open] p')!;
+  expect(answer.textContent!.replace(/\u2060/g, '')).toContain('日干支另用儒略日算法核对');
   expect(view.container.textContent).not.toMatch(/农历、节气、干支，都与香港天文台/);
 });

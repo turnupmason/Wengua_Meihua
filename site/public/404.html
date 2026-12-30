@@ -12,7 +12,7 @@
 <script>try{var t=localStorage.getItem('wengua.web.theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-953cdaec.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-829b53eb.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -71,7 +71,8 @@ html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { displ
   .sn-links a:hover { color: var(--jin); }
   .sn-menu { display: none; }
 }
-@media (max-width: 359px) { .sn-in, .sn-act { gap: 2px; } .sn .sn-go { padding: 0 12px; } }
+@media (max-width: 359px) { .sn-in, .sn-act { gap: 2px; } .sn .sn-go { padding: 0 12px; } .sn-brand small { display: none; } } /* 小手机上收起第二行，和首页一样 */
+.effective { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 
 /* 页头：四页同一条墨绿带 */
 .head { background: linear-gradient(160deg, #24362f, #1d2c28 60%); color: var(--ya); }
@@ -81,6 +82,7 @@ html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { displ
 .head .code { margin: 0 0 6px; font-size: 15px; color: var(--jin); }
 .head .when { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px; }
 @media (min-width: 720px) { .head .in { padding-top: 64px; padding-bottom: 56px; } .head h1 { font-size: 44px; } }
+@media (min-width: 1024px) { .head h1 { font-size: 48px; } }
 
 /* 正文：左边目录跟着走，右边长文约 720 宽 */
 main { flex: 1 0 auto; }
@@ -142,17 +144,17 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <a class="sn-skip" href="#site-content">跳到正文</a>
 <header class="sn"><div class="in sn-in">
   <a class="sn-brand" href="/" aria-label="问卦 Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><path d="M20 18h13v7h-6v59h-7zM39 18h41v66h-7V25H39zM35 38h12v6H35zM53 38h12v6H53zM35 51h30v6H35zM35 64h30v6H35z"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a>
-  <nav class="sn-links" aria-label="网站导航"><a href="/huangli">问卦•黄历</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="/about#en" lang="en">EN</a></nav>
+  <nav class="sn-links" aria-label="网站导航"><a href="/huangli/">问卦•黄历</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="/about#en" lang="en">EN</a></nav>
   <div class="sn-act">
     <button type="button" class="sn-icon" id="theme" aria-label="切换日间、夜间"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     <a class="sn-go" href="/huangli/app/">打开黄历</a>
-    <details class="sn-menu"><summary class="sn-icon" aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli">问卦•黄历</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="/support">帮助</a><a href="/about#en" lang="en">English</a></nav></details>
+    <details class="sn-menu"><summary class="sn-icon" aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli/">问卦•黄历</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="/support">帮助</a><a href="/about#en" lang="en">English</a></nav></details>
   </div>
 </div></header>
 <main class="lost">
   <section class="head"><div class="in">
     <p class="code">404</p>
-    <h1 id="site-content" tabindex="-1">这个地址<span class="nw">没有页面。</span></h1>
+    <h1 id="site-content" tabindex="-1"><span class="nw">这个地址</span><span class="nw">没有页面。</span></h1>
     <p>可能是地址打错了，或者这一页已经搬走。<span class="nw">下面是常去的地方；</span>还是找不到，<span class="nw">请来信</span> <a class="nw" href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
     <ul class="go">
       <li><a href="/huangli/app/"><b>打开黄历</b><span>看今日宜忌，按要办的事选日子</span></a></li>
@@ -175,8 +177,12 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <script>
 (function () {
   var html = document.documentElement, menu = document.querySelector('.sn-menu');
-  document.getElementById('theme').onclick = function () {
+  var sun = document.getElementById('theme');
+  function say() { sun.setAttribute('aria-label', document.documentElement.classList.contains('dark') ? '换成浅色' : '换成深色'); }
+  say();
+  sun.onclick = function () {
     var dark = html.classList.toggle('dark');
+    say();
     try { localStorage.setItem('wengua.web.theme', dark ? 'dark' : 'light'); } catch (e) {}
   };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });

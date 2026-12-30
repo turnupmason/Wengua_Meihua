@@ -6,7 +6,7 @@ export const SITE_META: Record<WelcomePage, { path: string; title: string; share
     path: '/',
     title: '问卦：挑个好日子，也告诉你为什么好 | Wengua Labs',
     share: '挑个好日子，也告诉你为什么好 | 问卦',
-    description: '搬家、领证、开业、面试，选一件事，看哪天好。八部择日古书合看，说法不一也照实写。没有广告，不用登录。',
+    description: '搬家、领证、开业、面试，选一件事，看哪天好。八部择日书合看，说法不一也照实写。没有广告，不用登录。',
   },
   about: {
     path: '/about',
