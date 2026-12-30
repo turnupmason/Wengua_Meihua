@@ -76,7 +76,7 @@ html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { displ
 .sn [aria-current] { color: var(--jin); }
 :is(.sn, .sf, .head) :focus-visible { outline-color: var(--jin); }
 @media (min-width: 720px) { .sn-menu nav { padding: 4px 24px 14px; } }
-@media (min-width: 1080px) {
+@media (min-width: 1000px) {
   .sn-in { gap: 28px; min-height: 68px; }
   .sn-links { display: flex; gap: 22px; font-size: 15px; color: var(--ya-2); white-space: nowrap; }
   .sn-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
@@ -389,7 +389,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   function dismiss(e) { if (!menu.contains(e.target)) menu.open = false; }
   document.addEventListener('focusin', dismiss);
   document.addEventListener('click', dismiss);
-  matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.open = false; });
+  matchMedia('(min-width: 1000px)').addEventListener('change', function () { menu.open = false; });
   // 目录标出正在看的一节
   var spots = [].map.call(document.querySelectorAll('.page-index a[href^="#"]'), function (a) { return [a, document.getElementById(a.hash.slice(1))]; });
   function mark() {

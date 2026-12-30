@@ -16,6 +16,7 @@ describe('公开对照', () => {
   it('总数从数据现算，默认三例两对一错', () => {
     expect([top.total, top.same, top.partial, top.opposite]).toEqual([cases.length, count('same'), count('partial'), count('opposite')]);
     expect(top.rewritten).toBe(cases.filter((c) => c.rewrittenFrom).length);
+    expect(top.vague).toBe(cases.filter((c) => c.match === 'partial' && /后来重写/.test(c.why ?? '')).length);
     expect(top.cases.map((c) => c.match)).toEqual(['same', 'same', 'opposite']);
     for (const c of top.cases) expect(cases.find((x) => x.id === c.id)).toEqual(c);
   });

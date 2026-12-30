@@ -31,7 +31,7 @@
 @keyframes snDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .ww .sn-drop a, .ww .sn-drop button { display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 4px; border: 0; border-bottom: 1px solid rgba(198, 177, 139, 0.12); background: none; color: var(--ya); font: 16px var(--sans); text-align: left; }
 .ww .sn-drop i { font-style: normal; color: var(--jin); font-size: 20px; }
-@media (min-width: 1080px) {
+@media (min-width: 1000px) {
   .ww .sn-in { height: 68px; padding: 0 32px; gap: 28px; }
   .ww .sn-links { display: flex; align-items: center; gap: 22px; margin-left: auto; font-size: 15px; color: var(--ya-2); white-space: nowrap; }
   .ww .sn-links a:hover, .ww .sn-links a.on { color: var(--jin); }
@@ -41,6 +41,8 @@
   .ww .sn-drop { display: none; }
   .ww .sn-go { height: 40px; padding: 0 22px; font-size: 15px; }
 }
+
+@media (min-width: 1000px) and (max-width: 1079px) { .ww .sn-links { gap: 14px; } } /* 梅花页八个链接，挤一挤才放得下 */
 
 /* ---------- 首屏：公司是谁、做了什么，一个起卦按钮 ---------- */
 .ww .sh-hero { position: relative; overflow: hidden; background: radial-gradient(ellipse 80% 70% at 75% 35%, #2c3630 0%, #202724 55%, #1a201d 100%); color: var(--ya); padding: 40px 0 28px; }
@@ -450,7 +452,7 @@
   .ww .sn-menu { display: grid; }
 }
 .ww:not(.is-app) .sn.is-open .sn-drop { display: flex; }
-@media (min-width:1080px) {
+@media (min-width:1000px) {
   .ww:not(.is-app) .sn-in { min-height: 68px; }
 }
 

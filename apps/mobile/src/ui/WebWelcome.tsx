@@ -523,7 +523,7 @@ function OnlineCases() {
         <div className="part"><b>{caseTop.partial}</b><span>例对错难分</span></div>
         <div className="opp"><b>{caseTop.opposite}</b><span>例断错</span></div>
       </div>
-      <p className="proof-how"><b>怎么算：</b><Whole t="断语和结果同向才算断对，相反就算断错；只应验了一部分，或断语只说「有条件」的，算对错难分。这些卦例连同结果是 2026 年 11 月收来的，断语在那以后又改过，所以" /><b>每一版都算数</b><Whole t={`：有一版断错就记断错，知道结果以后才改对的（${caseTop.rewritten} 例），不算断对。`} />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。</p>
+      <p className="proof-how"><b>怎么算：</b><Whole t="断语和结果同向才算断对，相反就算断错；只应验了一部分，或断语只说「有条件」的，算对错难分。这些卦例连同结果是 2026 年 11 月收来的，断语在那以后又改过，所以" /><b>每一版都算数</b><Whole t={`：断错以后重写过的（${caseTop.rewritten} 例），仍算断错；原先没说死、知道结果后改过的（${caseTop.vague} 例），仍算对错难分。`} />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。</p>
       {data && (
         <>
           <div className="filters" role="group" aria-label="按领域筛选" id="cases-filter" ref={top} tabIndex={-1}>
@@ -642,7 +642,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
             <p className={`co-state${MEIHUA_OPEN ? '' : ' is-soon'}`}>{MEIHUA_OPEN ? '已开放' : '即将上线'}</p>
           </div>
         </div>
-        <p className="co-what">问一件具体的事，按《梅花易数》古法起卦，读为这一盘写好的断语：引文有出处，写明哪天前后有消息，说错的也公开。</p>
+        <p className="co-what">问一件具体的事，按《梅花易数》古法起卦。你读到的，是专为这一盘写好的断语：引文有出处，写明哪天前后有消息，说错的也公开。</p>
         <ul className="co-facts">
           <li><b>4,608</b>种情形，每一问都分开写</li>
           <li><b>到日</b>哪天前后有消息，写到具体日子</li>
@@ -768,11 +768,11 @@ function Tomes() {
     <section className="sh-sec alt hm-books" id="tomes">
       <div className="wrap">
         <h2 className="sec"><span className="nw">同一天，</span><span className="nw">八部书各怎么说</span></h2>
-        <p className="hm-books-lead">拿 2027 年 4 月 17 日搬家做例子：三票说宜，没有一部说忌，<span className="nw">定为<b className="hm-tier">上吉</b></span></p>
+        <p className="hm-books-lead">拿 2027 年 4 月 17 日搬家做例子：三票说宜，没有一票说忌，<span className="nw">定为<b className="hm-tier">上吉</b></span></p>
         <ol className="tomes" aria-label="八部择日书，这一天怎么说搬家">
           {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}</i></li>)}
         </ol>
-        <p className="hm-books-note">没点名搬家的也照实写，不算票（《臞仙》只评日子，评到「上吉」才算）。换成你要办的事，每一天都这样列给你看。</p>
+        <p className="hm-books-note">没点名搬家的也照实写，不算票：《臞仙》只评日子，评到「上吉」才算；《剋择讲义》查到两样小忌，不降等级。换成你要办的事，每一天都这样列给你看。</p>
         <a className="hm-more" href="/huangli/#why">看一步步怎么推的 ›</a>
       </div>
     </section>
@@ -1368,7 +1368,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 {!MEIHUA_OPEN && !onClose && (
                   <div className="mh-now">
                     <p><b>现在要挑日子？</b><span className="nw">先用问卦•黄历，</span><span className="nw">选一件事，</span><span className="nw">看哪天好。</span></p>
-                    <a className="btn gold" href="/huangli/">去问卦•黄历</a>
+                    <a className="btn line" href="/huangli/">去问卦•黄历</a>
                   </div>
                 )}
                 <div className="sh-ctas">
@@ -1377,7 +1377,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                       {signedIn ? '进入问卦 →' : '开始问卦 →'}
                     </button>
                   )}
-                  <a className="btn line" href="/meihua#reading" onClick={go('welcome', 'reading')}>先读一篇断语</a>
+                  <a className={`btn ${MEIHUA_OPEN ? 'line' : 'gold'}`} href="/meihua#reading" onClick={go('welcome', 'reading')}>先读一篇断语</a>
                 </div>
                 <p className="sh-free">{MEIHUA_OPEN ? '每天一卦免费；可用 Apple、Google 或邮箱登录。' : signedIn ? '以前起过的卦，在问事录里照常可看。' : '以前起过卦的，登录后在问事录里照常可看。'}</p>
               </div>
@@ -1399,7 +1399,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                     <p className="sh-plain">{PLAIN}</p>
                     <div className="rows">
                       {sample.timing.map((t) => (
-                        <div key={t.event}><b>应期</b><span>{t.dates}前后，<span className="timing-event">有消息　<span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span></span></span></div>
+                        <div key={t.event}><b>应期<small>会员看</small></b><span>{t.dates}前后，<span className="timing-event">有消息　<span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span></span></span></div>
                       ))}
                     </div>
                   </div>
@@ -1411,7 +1411,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <div><b>20+</b><span>部易学古籍，人工校理</span></div>
                 <div><b>4,608</b><span><span className="nw">种情形，</span><span className="nw">每一问都写到</span></span></div>
                 <div><b>{caseTop.total}</b><span><span className="nw">例网上卦例对照，</span><span className="nw">断错的也公开</span></span></div>
-                <div><b>到日</b><span>哪天前后有消息，写到日子</span></div>
+                <div><b>到日</b><span><span className="nw">哪天前后有消息，</span><span className="nw">写到日子</span></span></div>
               </div>
             </div>
           </section>
