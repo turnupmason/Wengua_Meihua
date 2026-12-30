@@ -8,7 +8,7 @@ import all from '../src/data/webCases.json';
 import top from '../src/data/webCasesTop.json';
 import sample from '../src/data/webSample.json';
 
-type Case = { id: string; match: string; outcome: string; outcomeType: string; why?: string; rewrittenFrom?: string; ourVerdict: string };
+type Case = { id: string; match: string; outcome: string; outcomeType: string; why?: string; rewrittenFrom?: string; first?: string; ourVerdict: string };
 const cases = all.cases as Case[];
 const count = (k: string) => cases.filter((c) => c.match === k).length;
 
@@ -19,6 +19,9 @@ describe('公开对照', () => {
     expect(top.drafts).toBe(cases.filter((c) => 'draft' in c).length);
     expect(top.rewritten).toBe(cases.filter((c) => c.rewrittenFrom).length);
     expect(top.vague).toBe(cases.filter((c) => c.match === 'partial' && /后来重写/.test(c.why ?? '')).length);
+    // 知道结果后改过的，卡片都带初版（第十七轮盲审 y21：有 6 例没写）
+    expect(top.vague + top.redone).toBe(cases.filter((c) => c.first).length);
+    for (const c of cases.filter((x) => x.first)) expect([c.match, c.first === c.ourVerdict], c.id).toEqual(['partial', false]);
     expect(top.cases.map((c) => c.match)).toEqual(['same', 'same', 'opposite']);
     for (const c of top.cases) expect(cases.find((x) => x.id === c.id)).toEqual(c);
   });

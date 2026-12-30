@@ -706,8 +706,9 @@
 
 /* 首页首屏：左边说用处，右边是 App 的「今日」整屏 */
 .ww .co-hero.sh-hero { padding-bottom: 0; }
-.ww .hm-in { position: relative; display: grid; gap: 28px; }
-.ww .hm-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.ww .hm-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.ww .hm-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+@media (max-width: 899px) { .ww .hm-ctas .btn { flex: 1 1 calc(50% - 5px); min-width: max-content; } } /* 文字放大放不下就各占一行 */
 .ww .hm-oath { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--ya); }
 .ww .hm-oath li::before { content: ''; display: inline-block; width: 5px; height: 9px; margin: 0 8px 2px 2px; border: solid var(--jin); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .ww .hm-phone { display: block; width: min(300px, 100%); height: 330px; margin: 0 auto; clip-path: inset(-40px -90px 0); /* 只裁下边：「示例」骑在上框 */ border: 6px solid #0d1513; border-bottom: 0; border-radius: 30px 30px 0 0; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .65); }

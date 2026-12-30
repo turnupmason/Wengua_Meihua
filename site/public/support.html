@@ -24,6 +24,8 @@
 <script>try{var t=localStorage.getItem('wengua.web.theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
+@font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
+@font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
 @font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-2f43096c.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -31,8 +33,8 @@
 :root {
   --lu: #1d2c28; --jin: #d8bd86; --ya: #f1ebdd; --ya-2: #cfcabb; --gold-rule: rgba(216, 189, 134, .26);
   --xuan: #f8f5ec; --xuan-2: #f1ebdd; --mo: #211f1a; --mo-2: #4a453c; --mo-3: #665f52; --tong: #805713; --rule: rgba(31, 28, 23, .14);
-  --song: 'WenguaDotHeading', 'WenguaSiteHeading', 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif;
-  --sans: 'WenguaDotBody', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --song: 'WenguaDotHeading', 'WenguaPunctSerif', 'WenguaSiteHeading', 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif;
+  --sans: 'WenguaDotBody', 'WenguaPunctSans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
   color-scheme: light;
 }
 html.dark { --xuan: #171f1d; --xuan-2: #1c2623; --mo: #f1ebdd; --mo-2: #d9d1c0; --mo-3: #bbb3a2; --tong: #c9a86a; --rule: rgba(237, 227, 200, .2); color-scheme: dark; }
@@ -52,7 +54,7 @@ a { color: inherit; text-decoration-color: var(--jin); text-underline-offset: 4p
 .sn-skip:focus { transform: none; }
 .sn { position: sticky; top: 0; z-index: 20; background: #1d2c28; border-bottom: 1px solid var(--gold-rule); color: var(--ya); }
 .sn a, .sf a { text-decoration: none; }
-.sn-in { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+.sn-in { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; min-height: 60px; }
 .sn-brand { display: flex; align-items: center; gap: 10px; flex: 0 1 auto; min-width: 0; min-height: 44px; margin-right: auto; }
 .sn-brand svg, .sf-brand svg { flex: none; width: 22px; height: 24px; fill: var(--jin); }
 .sn-brand span { display: flex; flex-direction: column; line-height: 1.1; }
@@ -168,7 +170,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <div class="sn-act">
     <button type="button" class="sn-icon" id="theme" aria-label="切换日间、夜间"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     <a class="sn-go" href="/huangli/app/">打开黄历</a>
-    <details class="sn-menu"><summary class="sn-icon" aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli/">问卦•黄历</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="/support" aria-current="page">帮助</a><a href="/huangli/?lang=zh-Hant" lang="zh-Hant">黃曆繁體版</a><a href="#english" lang="en">English</a></nav></details>
+    <details class="sn-menu"><summary class="sn-icon" aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli/">问卦•黄历</a><a href="/huangli/zeri/">按事看吉日</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="/support" aria-current="page">帮助</a><a href="/huangli/?lang=zh-Hant" lang="zh-Hant">黃曆繁體版</a><a href="#english" lang="en">English</a></nav></details>
   </div>
 </div></header>
 <section class="head"><div class="in"><h1 id="site-content" tabindex="-1">帮助</h1><p>登录、会员、取消订阅、退款、换手机，怎么办都写在这里。</p></div></section>
@@ -178,7 +180,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <div class="contact">来信请寄 <a href="mailto:support@wengualabs.com">support@wengualabs.com</a><p>两个工作日内回复。请写明用的是哪一款、什么设备、卡在哪一步；不要发密码、验证码或银行卡资料。</p></div>
 
   <h2 id="login" tabindex="-1">登录</h2>
-  <p>两款共用一个问卦账号，可用 Apple、Google 或邮箱验证码登录。在<a href="/huangli/app/">黄历</a>点「登录」，在<a href="/meihua">梅花易数</a>点「梅花登录」。</p>
+  <p>两款共用一个问卦账号，可用 Apple、Google 或邮箱验证码登录。在<a href="/huangli/app/">黄历</a>点右上角「我的」›「登录」，在<a href="/meihua">梅花易数</a>点「梅花登录」。</p>
   <h3>登录后没看到会员或问事录</h3>
   <p>先看登录方式是不是和购买时一样。同一个人用 Apple 和用邮箱登录，可能是两个账号。</p>
   <h3>收不到邮箱验证码</h3>
@@ -186,7 +188,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
   <h2 id="almanac" tabindex="-1"><span class="nw">问卦•黄历</span></h2>
   <h3>有 iPhone 版吗？</h3>
-  <p>还没上架 App Store，现在请用网页版：手机、电脑的浏览器打开 <a href="/huangli/app/">wengualabs.com/huangli/app/</a> 就能用，不用安装。</p>
+  <p>还没上架 App Store，现在请用网页版：手机、电脑的浏览器打开 <a href="/huangli/app/">wengualabs.com/huangli/app/</a> 就能用，不用安装；安卓手机也用网页版。</p>
   <h3>要登录吗？</h3>
   <p>不用。每天的宜忌、吉时，点哪天是什么等级，不登录都能免费看；每月最好的那一天和最近的周末好日子，几点能办、每部书怎么说也免费。在网页上开会员、把资料存到账号，才要登录。</p>
   <p>其余日子为什么是这个等级、几点能办，以及挑日子做成日课单，要会员。先填日课单的资料、打印已经定稿的单子，不收费。</p>
@@ -195,9 +197,9 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <h3>月付和年付能互换吗？</h3>
   <p>网页上买的，不能直接换：先取消现在这一档，用到这一期结束，再开另一档。iPhone App 里买的，在「设置」› 你的名字 ›「订阅」里换，哪天生效以那里写的为准。</p>
   <h3>公司、店铺能用吗？几家店要买几份？</h3>
-  <p>能。会员可以看你自己公司、店铺的事，几家店都用一份会员，不按店数收费。账号是你自己和家人用的，请不要给店员登录；定好的日子发图、发链接给他们看就行，对方不用登录。</p>
+  <p>能。会员可以看你自己公司、店铺的事，几家店都用一份会员，不按店数收费。账号是你自己和家人用的，请不要给合伙人、店员登录；定好的日子发图、发链接给他们看就行，对方不用登录。</p>
   <h3>「我家」的资料存在哪里？</h3>
-  <p>「我家」、起名收藏等默认只存在当前设备的浏览器里，清除浏览器数据或换设备会丢。iPhone 的 Safari 里，7&nbsp;天没打开本站，也可能被系统清掉。只担心这一条的，把黄历加到主屏幕就行。换设备、清数据也不想丢的，登录后到「设置」›「存一份资料」打开「存到账号」，或者在同一处自己导出一份。有几样不存到账号，只在当前设备，要自己导出：日课单、名字带「客户」的那套「我家」、过世的人的生日和坟的朝向、家里有没有孕妇、拜哪几位神、人情账等，<a href="/privacy#save">看完整的</a>。选日时会把推算要用的条件发给服务器。退出登录时，打开了「存到账号」的，会问你留着还是清掉；没打开的，资料不会清掉。<a class="nw" href="/privacy#almanac">看清除方法</a></p>
+  <p>「我家」、起名收藏等默认只存在当前设备的浏览器里，清除浏览器数据或换设备会丢。iPhone 的 Safari 里，7&nbsp;天没打开本站，也可能被系统清掉。只担心这一条的，把黄历加到主屏幕就行。换设备、清数据也不想丢的，登录后到「设置」›「存一份资料」打开「存到账号」，或者在同一处自己导出一份。有几样不存到账号，只在当前设备，要自己导出：日课单、名字带「客户」的那套「我家」、过世的人的生日和坟的朝向、家里有没有孕妇、拜哪几位神、人情账等，<a href="/privacy#save">看完整的</a>。选日时会把推算要用的条件发给服务器。退出登录时，打开了「存到账号」的，会问你留着还是清掉；没打开的，资料不会清掉。<a class="nw" href="/privacy#clear">看清除方法</a></p>
 
   <h2 id="cancel" tabindex="-1">取消订阅</h2>
   <p>取消以后，已付的这一期结束前仍可使用，到期不再续费。试用期里取消不收钱；剩下几天还能不能用，以取消时页面写的日期为准。</p>
@@ -208,6 +210,8 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   </ul>
   <p>网页上买的，也可以用付款后收到的邮件里的链接取消。</p>
 
+  <h3>收据在哪里</h3>
+  <p>网页上买的，收据发到你付款时填的邮箱；在 App Store 买的，由 Apple 发。</p>
   <h2 id="refund" tabindex="-1">退款</h2>
   <p>网页上买的，写信到 <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>。扣款后，已开始的这一期一般不退剩余天数；重复扣、误扣，或因我们的原因用不了的，扣款后 30&nbsp;天内来信，核实后原路退。</p>
   <p>App Store 买的由 Apple 处理，请到 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 申请。</p>
@@ -231,6 +235,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <div lang="en">
   <h2 class="en-title" id="english" tabindex="-1">Help in English</h2>
   <p>Both apps are in Chinese; this page covers accounts, payment and refunds in English. Write to <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>. We reply within two business days. Tell us which app and device you use and where you got stuck. Never send us your password, sign-in code or card details.</p>
+  <p>On this page: <a href="#en-price">Price</a>, <a href="#en-cancel">Cancel</a>, <a href="#en-refund">Refunds</a>, <a href="#en-delete">Delete account</a>.</p>
 
   <h2>Signing in</h2>
   <p>Both apps share one Wengua account: sign in with Apple, Google or an email code. If your membership or records are missing, check that you signed in the same way as when you bought. If an email code does not arrive, check the address and your spam folder.</p>
@@ -240,27 +245,29 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <p>It is not on the App Store yet. Use the web version at <a href="/huangli/app/">wengualabs.com/huangli/app/</a> on your phone or computer; there is nothing to install.</p>
   <h3>Do I need to sign in?</h3>
   <p>No. Each day’s dos and don’ts, each month’s best day and the nearest good weekend day are free without an account, with the usable hours and what each book says. You can also tap any other day to see its rating. Why a day gets that rating and which hours work on those other days, and finalizing a date report (a printable schedule of chosen dates), require a membership. To buy one on the web, you sign in first.</p>
-  <h3>Price and free trial</h3>
+  <h3 id="en-price" tabindex="-1">Price and free trial</h3>
   <p>US$5.99 a month or US$29.99 a year, with the same features. If your account has not tried Almanac membership before, you get one free 7-day trial. You enter a payment method first and are charged on day 8; after that it renews automatically every month or year until you cancel. Cancel before day 8 and you pay nothing (if you started the trial in the iPhone app, cancel at least 24 hours before it ends). The payment confirmation page shows whether the trial applies, the date of the first charge and any tax added. On the web you can pay by card, Apple Pay or Google Pay. If you are already a Wengua · Plum Blossom I Ching member, sign in with the same account: Almanac member features are included. <a href="/huangli/#price">Pricing details (in Chinese)</a></p>
   <h3>Can I switch between monthly and yearly?</h3>
   <p>If you bought on the web, not directly: cancel the current plan, use it until the period ends, then start the other one. If you bought in the iPhone app, switch under Settings › your name › Subscriptions; the date the change takes effect is shown there.</p>
+  <h3>Can I use it for my business? Several shops?</h3>
+  <p>Yes. One membership covers your own company or shops, however many you have. The account is for you and your family, so please do not share the sign-in with partners or staff; send them the chosen dates as an image or a link instead. They do not need to sign in.</p>
   <h3>Where is “我家” (My family) kept?</h3>
-  <p>My family, saved names and similar data stay in this browser by default. Clearing browser data or changing devices loses them, and Safari on iPhone may clear them if you do not open the site for seven days. Adding the Almanac to your Home Screen avoids the seven-day clearing only. To keep them when you change devices or clear data, sign in and turn on “存到账号” (Save to account) under “设置” (Settings) › “存一份资料” (Save a copy), or export a copy yourself. Date reports, for your own family or for clients, stay on this device only and are exported separately. Date searches send the details needed for the calculation to our server. When you sign out, we ask whether to keep or clear this data if “存到账号” is on; if it is off, nothing is cleared.</p>
+  <p>My family, saved names and similar data stay in this browser by default. Clearing browser data or changing devices loses them, and Safari on iPhone may clear them if you do not open the site for seven days. Adding the Almanac to your Home Screen avoids the seven-day clearing only. To keep them when you change devices or clear data, sign in and turn on “存到账号” (Save to account) under “设置” (Settings) › “存一份资料” (Save a copy), or export a copy yourself. Date reports, for your own family or for clients, stay on this device only and are exported separately; so do a few other items, such as a deceased person’s birth date, whether someone in the family is pregnant, the deities you follow and your gift ledger (<a href="/privacy#english">see the full list in our privacy policy</a>). Date searches send the details needed for the calculation to our server. When you sign out, we ask whether to keep or clear this data if “存到账号” is on; if it is off, nothing is cleared.</p>
 
-  <h2>Cancel a subscription</h2>
+  <h2 id="en-cancel" tabindex="-1">Cancel a subscription</h2>
   <p>After you cancel, you keep access until the end of the period you paid for, and it does not renew. Canceling during the free trial costs nothing; the page where you cancel shows whether you can use the remaining trial days.</p>
   <ul>
     <li><b>Almanac, bought on the web:</b> “我的” (Me) › “我的账号” (My account) › “管理订阅” (Manage subscription).</li>
     <li><b>Plum Blossom (once launched), bought on the web:</b> “会员” (Membership) › “管理订阅” (Manage subscription).</li>
     <li><b>Bought in an iPhone app:</b> Apple manages it. Open Settings › your name › Subscriptions, choose the Wengua app and tap Cancel Subscription, at least 24 hours before the period ends.</li>
   </ul>
-  <p>For web purchases you can also use the link in your receipt email.</p>
+  <p>For web purchases you can also use the link in your receipt email. Receipts for web purchases go to the email address you entered at checkout; for App Store purchases, Apple sends the receipt.</p>
 
-  <h2>Refunds</h2>
+  <h2 id="en-refund" tabindex="-1">Refunds</h2>
   <p>For web purchases, email <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>. Once a period has started and been charged, we generally do not refund the remaining days. For duplicate or mistaken charges, or if you could not use the service because of us, write within 30 days of the charge; once confirmed, we refund it to your original payment method.</p>
   <p>Apple handles App Store purchases: request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
 
-  <h2>Delete your account</h2>
+  <h2 id="en-delete" tabindex="-1">Delete your account</h2>
   <p>Cancel any subscription first. Deleting your account does not cancel a subscription, and you would keep being charged. If you have already deleted your account: for a web purchase, use the link in your receipt email or write to us; for a purchase in an iPhone app, cancel it on your iPhone under Settings › your name › Subscriptions, as we cannot cancel it for you. To delete your account:</p>
   <ul>
     <li><b>Almanac:</b> “我的” (Me) › “我的账号” (My account) › “删除账号” (Delete account).</li>

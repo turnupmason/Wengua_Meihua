@@ -79,7 +79,6 @@ for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('
    ? `${bad === 0 ? '初版' : '中间有一版'}断${say(tiers[bad])}，和结果相反，断错。断语后来重写，重写后是${say(ours)}；那时已经知道结果，不能算断对。`
    : match === 'partial' && outcomeType !== 'partial'
    ? (tiers[0] === ours ? `断语说的是${say(ours)}，没有说死，不算断对，也不算断错。` : `初版说的是${say(tiers[0])}，没有说死；后来重写成${say(ours)}，那时已经知道结果。不算断对，也不算断错。`)
-   : match === 'partial' && note.reason && tiers[0] !== ours ? `${note.reason}初版断${say(tiers[0])}，知道结果后改成${say(ours)}。`
    : note.reason;
   if (match !== 'same' && !why) throw new Error(`断错、对错难分的例子缺说明，请在 docs/marketing/cases/wrong-reasons.json 补上：${c.id}`);
   cases.push({
@@ -87,12 +86,12 @@ for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('
    chart: row.facts.stages.map(x => x.name).join(' → '), line: row.facts.movingLine.label, month: c.monthBranch, ...castOn(c.date, c.monthBasis),
    source: c.source, author: clip(String(c.author).replace(/；另见 [^）]*/, ''), 40), theirs: clip(c.originalVerdict, 40), outcome: clip(dates(c.outcome), 110), outcomeType,
    ourQuestion: QUESTION[item], ourVerdict: label(item, ours), ourTitle: m?.title ?? row.copy.title, ourShort: clip(m?.short ?? row.copy.short.text, 200),
-   match, ...(bad >= 0 ? {rewrittenFrom: label(item, tiers[bad])} : {}), ...(why ? {why} : {}), ...(m ? {} : {draft: true}),
+   match, ...(bad >= 0 ? {rewrittenFrom: label(item, tiers[bad])} : {}), ...(match === 'partial' && tiers[0] !== ours ? {first: label(item, tiers[0])} : {}), ...(why ? {why} : {}), ...(m ? {} : {draft: true}),
    exactQuestion: !['admission', 'job-search', 'probation-intern'].includes(c.questionType),
   });
  }
 const count = k => cases.filter(c => c.match === k).length;
-const tally = {total: cases.length, same: count('same'), sameNo: cases.filter(c => c.match === 'same' && c.outcomeType === 'negative').length, partial: count('partial'), opposite: count('opposite'), wrongYes: cases.filter(c => c.match === 'opposite' && c.outcomeType === 'negative').length, unmet: cases.filter(c => c.outcomeType === 'negative').length, rewritten: cases.filter(c => c.rewrittenFrom).length, vague: cases.filter(c => c.match === 'partial' && /后来重写/.test(c.why ?? '')).length, noResult, drafts: cases.filter(c => c.draft).length};
+const tally = {total: cases.length, same: count('same'), sameNo: cases.filter(c => c.match === 'same' && c.outcomeType === 'negative').length, partial: count('partial'), opposite: count('opposite'), wrongYes: cases.filter(c => c.match === 'opposite' && c.outcomeType === 'negative').length, unmet: cases.filter(c => c.outcomeType === 'negative').length, rewritten: cases.filter(c => c.rewrittenFrom).length, redone: cases.filter(c => c.first && c.outcomeType === 'partial').length, vague: cases.filter(c => c.match === 'partial' && /后来重写/.test(c.why ?? '')).length, noResult, drafts: cases.filter(c => c.draft).length};
 // 页面默认显示的三例：两对一错，断语与结果都一目了然。
 const top = ['RL05', 'EJ13', 'EB4'].map(id => cases.find(c => c.id === id));
 if (top.some(c => !c || c.draft || !c.exactQuestion || c.rewrittenFrom) || top.map(c => c.match).join() !== 'same,same,opposite') throw new Error('默认显示的三例要重挑：两例断对、一例断错，断语未改过方向');

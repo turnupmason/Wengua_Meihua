@@ -106,7 +106,7 @@
 /* ---------- 各段 ---------- */
 .ww .sh-sec { position: relative; padding: 56px 0; }
 .ww .sh-sec.alt { background: var(--xuan-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.ww.dark .sh-sec.alt { background: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.08)); }
+.ww.dark .sh-sec.alt { background: #1c2623; } /* 和黄历页的隔段同一个底色 */
 .ww .sh-sec .kicker { font-size: 12px; letter-spacing: 0.24em; }
 .ww .sh-sec h2.sec { font-size: 27px; line-height: 1.4; }
 .ww .sh-sec .sec-lead { font-size: 15px; line-height: 1.85; }
@@ -115,7 +115,7 @@
   .ww .sh-sec h2.sec { font-size: 34px; }
   .ww .sh-sec .sec-lead { font-size: 16px; }
 }
-@media (min-width: 1024px) { .ww .sh-sec { padding: 110px 0; } .ww .sh-sec h2.sec { font-size: 38px; } }
+@media (min-width: 1024px) { .ww .sh-sec { padding: 88px 0; } .ww .sh-sec h2.sec { font-size: 38px; } }
 
 /* 我们的方法：四根柱子，下面一圈「越断越准」 */
 .ww .sh-pillars { display: grid; gap: 12px; margin-top: 28px; }
@@ -357,8 +357,8 @@
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 .ww:not(.is-app) {
-  --song: 'WenguaDotHeading', 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif;
-  --song-body: 'WenguaDotBody', 'WenguaSerif', 'Noto Serif SC', 'Songti SC', serif;
+  --song: 'WenguaDotHeading', 'WenguaPunctSerif', 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif;
+  --song-body: 'WenguaDotBody', 'WenguaPunctSerif', 'WenguaSerif', 'Noto Serif SC', 'Songti SC', serif;
 }
 /* 关于我们数字条：平板竖屏原来一列四行太长，600 起两列 */
 @media (min-width: 600px) and (max-width: 1023px) {
@@ -427,7 +427,7 @@
 }
 
 /* 放大文本时先让英文副标让位，给右侧按钮和汉字留足空间。 */
-.ww:not(.is-app) .sn-brand { flex: 0 1 142px; min-width: 44px; container: wordmark / inline-size; justify-content: flex-start; }
+.ww:not(.is-app) .sn-brand { flex: 1 1 100px; max-width: 142px; min-width: 44px; container: wordmark / inline-size; justify-content: flex-start; }
 .ww:not(.is-app) .sn-brand svg { flex: none; }
 @container wordmark (width < 8.5em) {
   .ww .sn-brand small { display: none; }
@@ -439,7 +439,7 @@
   .ww .sn-brand svg { display: block; }
   .ww .sn-brand span { display: none; }
 }
-.ww:not(.is-app) .sn-in { min-height: 60px; height: auto; container: site-nav / inline-size; }
+.ww:not(.is-app) .sn-in { flex-wrap: wrap; min-height: 60px; height: auto; container: site-nav / inline-size; }
 .ww .sn-login { white-space: nowrap; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 @container site-nav (width < 19.5em) { .ww .sn-act > .sn-icon:not(.sn-menu):not(.sn-back) { display: none; } } /* 三百来宽放不下：先收深浅色，不压住产品名 */
 @media (forced-colors: active) { .ww .gua { forced-color-adjust: none; background: Canvas; padding: 4px; } .ww .gua i::before, .ww .gua i::after { background: CanvasText !important; } } /* 高对比模式：六爻是底色画的，不写就没了 */
@@ -485,7 +485,7 @@
 .ww .co-facts li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gold-rule); font-size: 14.5px; line-height: 1.6; color: var(--ya-2); }
 .ww .co-facts b { font: 400 20px/1.3 var(--song); color: var(--jin); font-variant-numeric: tabular-nums; }
 .ww .co-ctas { display: grid; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); gap: 10px; margin-top: auto; padding-top: 20px; }
-.ww .co-ctas .btn { height: 48px; padding: 0 16px; border-radius: 8px; font: 400 16px var(--sans); white-space: nowrap; }
+.ww .co-ctas .btn { height: 48px; padding: 0 16px; border-radius: 10px; font: 400 16px var(--sans); white-space: nowrap; }
 .ww .co-card:not(.is-live) .co-ctas { grid-template-columns: minmax(0, 1fr); }
 .ww .co-later { position: relative; margin: 18px 0 0; font-size: 14px; color: rgba(243, 238, 228, .66); }
 .ww .co-hero :is(a, button):focus-visible { outline: 2px solid var(--jin); outline-offset: 3px; }
@@ -493,6 +493,7 @@
 .ww .co-band-h { margin: 0; font: 400 28px/1.3 var(--song); letter-spacing: .05em; color: var(--ya); }
 .ww .sn-brand.is-product svg { width: 26px; height: 26px; }
 .ww .sn-brand.is-product b { letter-spacing: .08em; white-space: nowrap; }
+.ww .sn-brand.is-product { overflow: clip; overflow-clip-margin: 6px; }
 @media (min-width: 720px) {
   .ww .co-hero { padding: 72px 0 56px; }
   .ww .co-in { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 40px; }

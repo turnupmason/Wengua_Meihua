@@ -21,7 +21,9 @@
 .ww .mh-ten dl { display: grid; gap: 16px; margin: 24px 0 0; }
 .ww .mh-ten dt { font: 400 17px var(--song); letter-spacing: .06em; color: var(--tong); }
 .ww .mh-ten dd { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
-.ww .mh-ten dd span { padding: 6px 14px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card, #fbf8f0); font-size: 16px; white-space: nowrap; color: var(--mo); }
+.ww .mh-ten dd span { font-size: 16px; white-space: nowrap; color: var(--mo); } /* 点不动的，不画成按钮 */
+.ww .mh-ten dd span + span::before { content: '·'; margin-right: 12px; color: var(--mo-2); }
+.ww .filters .fold-all { margin-left: auto; border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 4px; }
 .ww .mh-ten p { margin: 20px 0 0; max-width: 46em; font-size: 16px; line-height: 1.8; color: var(--mo-2); }
 
 .ww .mh-sum { margin: 12px 0 0; max-width: 46em; font-size: 15px; line-height: 1.85; color: var(--mo-3); }
@@ -37,6 +39,7 @@
 .ww .pcase .when { margin: 2px 0 12px; }
 .ww .pcase.partial { border-top: 4px solid var(--tong); }
 .ww .pcase .badge { flex: none; font-size: 14px; }
+.ww .pcase .badge.same { background: #226243; } .ww .pcase .badge.opposite { background: #9e382c; } /* 和黄历的上吉、凶同一个绿、红 */
 .ww .pcase .badge.partial { background: var(--tong); }
 .ww.dark .pcase .badge.partial { color: #171f1d; }
 .ww .pcase h3 { text-wrap: balance; }
