@@ -79,7 +79,7 @@ html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { displ
 @media (min-width: 720px) { .sn-menu nav { padding: 4px 24px 14px; } }
 @media (min-width: 1000px) {
   .sn-in { gap: 28px; min-height: 68px; }
-  .sn-links { display: flex; gap: 22px; font-size: 15px; color: var(--ya-2); white-space: nowrap; }
+  .sn-links { display: flex; gap: 22px; font-size: 16px; color: var(--ya-2); white-space: nowrap; }
   .sn-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
   .sn-links a:hover { color: var(--jin); }
   .sn-links a[lang="en"], .sn-links a[hreflang="en"] { margin-inline: -12px; } /* 点按区往外伸，字和首页落在同一条线上 */
@@ -395,6 +395,13 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   function dismiss(e) { if (!menu.contains(e.target)) menu.open = false; }
   document.addEventListener('focusin', dismiss);
   document.addEventListener('click', dismiss);
+  document.addEventListener('pointerdown', function (e) { // 点菜单外面，第一下只关菜单，不点到底下的链接
+    if (!menu.open || menu.contains(e.target)) return;
+    menu.open = false;
+    function eat(x) { x.preventDefault(); x.stopPropagation(); }
+    document.addEventListener('click', eat, { capture: true, once: true });
+    setTimeout(function () { document.removeEventListener('click', eat, true); }, 400);
+  });
   matchMedia('(min-width: 1000px)').addEventListener('change', function () { menu.open = false; });
   // 目录标出正在看的一节
   var spots = [].map.call(document.querySelectorAll('.page-index a[href^="#"]'), function (a) { return [a, document.getElementById(a.hash.slice(1))]; });

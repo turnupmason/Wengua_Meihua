@@ -789,11 +789,11 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             <p className="co-lead">搬家、领证、开业、面试……选一件事，<span className="nw">八部择日书</span><span className="nw">一起看，</span><span className="nw">说法不一</span>也照实写。</p>
             <div className="hm-ctas">
               <a className="btn gold" href="/huangli/app/#/pick">选个日子</a>
-              <a className="btn line" href="/huangli/zeri/">117 件事，最近哪天好</a>
+              <a className="btn line" href="/huangli/app/">看今天宜忌</a>
             </div>
             <ul className="hm-oath">
               <li>没有广告，不用登录</li>
-              <li>免费查今天的宜忌和吉时</li>
+              <li><a href="/huangli/zeri/">117 件事，最近哪天好 ›</a></li>
               <li>每月最好的一天，写明为什么</li>
               <li>人在海外，按当地钟点</li>
             </ul>
@@ -1026,6 +1026,14 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
     const outside = (e: Event) => {
       if (!menuButton.current?.closest('header')?.contains(e.target as Node)) close();
     };
+    // 点菜单外面，第一下只关菜单，不点到底下的链接
+    const press = (e: Event) => {
+      if (menuButton.current?.closest('header')?.contains(e.target as Node)) return;
+      close();
+      const eat = (x: Event) => { x.preventDefault(); x.stopPropagation(); };
+      document.addEventListener('click', eat, { capture: true, once: true });
+      setTimeout(() => document.removeEventListener('click', eat, true), 400);
+    };
     const escape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         close();
@@ -1038,12 +1046,12 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
     });
     if (menuButton.current) observer?.observe(menuButton.current);
     document.addEventListener('keydown', escape);
-    document.addEventListener('pointerdown', outside);
+    document.addEventListener('pointerdown', press);
     document.addEventListener('focusin', outside);
     return () => {
       observer?.disconnect();
       document.removeEventListener('keydown', escape);
-      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('pointerdown', press);
       document.removeEventListener('focusin', outside);
     };
   }, [menu]);
