@@ -1114,6 +1114,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <b>Wengua Labs</b>
           </p>
           <p>做有出处的黄历与易学应用。</p>
+          <p><a href={MAIL}>support@wengualabs.com</a></p>
         </div>
         <nav className="sf-links" aria-label="页脚">
           <div>
@@ -1126,7 +1127,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <b>支持</b>
             <a href="/support">帮助</a>
             {onClose ? <a href="/meihua#faq" onClick={go('welcome', 'faq')}>常见问题</a> : <a href="/huangli/#faq">常见问题</a>}
-            <a href={MAIL}>联系我们</a>
+            {onClose ? <a href={MAIL}>联系我们</a> : <a href="/huangli/app/gengxin">更新记录</a>}
           </div>
           <div>
             <b>公司</b>
@@ -1136,7 +1137,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           </div>
         </nav>
       </div>
-      <div className="wrap"><p className="sf-legal"><span>© 2026 Wengua Labs LLC</span><span>传统民俗文化，仅供参考</span></p></div>
+      <div className="wrap"><p className="sf-legal"><span>传统民俗文化，仅供参考。</span><span>© 2026 Wengua Labs LLC</span></p></div>
     </footer>
   );
 
