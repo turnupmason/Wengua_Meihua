@@ -127,7 +127,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 .go { max-width: 720px; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--gold-rule); }
 .go a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; padding: 16px 0; border-bottom: 1px solid var(--gold-rule); text-decoration: none; }
 .go b { flex: 0 0 9em; white-space: nowrap; font: 400 20px/1.5 var(--song); }
-.go span { flex: 1 1 14em; font-size: 15px; color: var(--ya-2); }
+.go a > span { flex: 1 1 14em; font-size: 15px; color: var(--ya-2); }
 .go a:hover b { color: var(--jin); }
 .lost { display: flex; flex-direction: column; background: #1d2c28; }
 .lost .head { flex: 1; }
@@ -152,6 +152,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 :is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (font: -apple-system-body) { :is(p, li) { text-wrap-style: auto; } }
 #site-content { scroll-margin-top: 88px; }
 </style>
+<noscript><style>#theme{display:none}</style></noscript>
 </head>
 <body id="top">
 <a class="sn-skip" href="#site-content">跳到正文</a>
@@ -174,7 +175,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2>一、适用范围</h2>
 <p>本条款适用于公司提供的以下产品，包括它们的 App、网页版和相关服务（下称「本服务」）：</p>
 <ul>
-  <li><b><span class="nw">问卦•梅花易数</span></span></b>：梅花易数起卦、断语、问事录、卦册、收藏、笔记、应期回访与会员。</li>
+  <li><b><span class="nw">问卦•梅花易数</span></b>：梅花易数起卦、断语、问事录、卦册、收藏、笔记、应期回访与会员。</li>
   <li><b><span class="nw">问卦•黄历</span></b>：今日宜忌、按要办的事选日子、日课单与打印、起名、解梦等工具与会员；网页版在 <a href="/huangli/app/">wengualabs.com/huangli/app/</a>。</li>
   <li>公司网站 wengualabs.com。</li>
 </ul>
@@ -193,7 +194,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2 id="renew" tabindex="-1">四、自动续费与取消</h2>
 <ul>
   <li><b>在 App 内购买</b>：付款从你的 Apple 账户扣除。订阅会自动续费，除非你在本期结束前至少 24&nbsp;小时关闭自动续费。可在 Apple 账户设置的「订阅」中管理或取消。</li>
-  <li><b>在网页上购买</b>：用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 经 RevenueCat 处理。订阅到期自动续费，可随时在网页版的「管理订阅」里取消（<span class="nw">问卦•梅花易数</span></span>在「会员」页，<span class="nw">问卦•黄历</span>在右上角「我的」›「我的账号」里），或用付款后收到的邮件里的链接取消。</li>
+  <li><b>在网页上购买</b>：用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 经 RevenueCat 处理。订阅到期自动续费，可随时在网页版的「管理订阅」里取消（<span class="nw">问卦•梅花易数</span>在「会员」页，<span class="nw">问卦•黄历</span>在右上角「我的」›「我的账号」里），或用付款后收到的邮件里的链接取消。</li>
 </ul>
 <p>取消后，已付的这一期结束前仍可使用会员功能，到期后不再续费。价格如有调整，会依法律和 Apple 的规则事先告知；你不同意的，可在下次续费前取消。</p>
 
@@ -222,7 +223,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>本服务按「现状」提供。我们会尽力保证内容准确、服务稳定，但不保证本服务不中断、没有错误，也不保证任何结果。在法律允许的最大范围内：我们不对因使用或无法使用本服务、或依本服务内容作出的决定所造成的间接、附带或后果性损失负责；我们对你承担的全部责任，以你在事件发生前十二个月内为本服务实际支付的金额为限。法律不允许排除或限制的责任，不受本条影响。</p>
 <p>我们可能调整、暂停或停止某项功能。停止付费功能的，会提前告知，并按适用规则处理已付费用。</p>
 
-<h2>十、<span class="nw">问卦•梅花易数</span></span>的特别约定</h2>
+<h2>十、<span class="nw">问卦•梅花易数</span>的特别约定</h2>
 <ul>
   <li>免费用户每天可问的事数、看到的断语范围有限，会员与解锁次数可看更多；具体以 App 内说明为准。解锁次数用于打开单次断语，用过不退。</li>
   <li>同一件事在短期内重复起卦，App 会先提醒你；断语以第一次为准。</li>
@@ -231,7 +232,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 <h2 id="almanac" tabindex="-1">十一、<span class="nw">问卦•黄历</span>的特别约定</h2>
 <ul>
-  <li><b>会员</b>：黄历会员现有包月与包年两种方案（目前包月&nbsp;5.99&nbsp;美元、包年&nbsp;29.99&nbsp;美元，以购买页面为准）。<span class="nw">问卦•梅花易数</span></span>的会员同样可以使用黄历的会员功能。</li>
+  <li><b>会员</b>：黄历会员现有包月与包年两种方案（目前包月&nbsp;5.99&nbsp;美元、包年&nbsp;29.99&nbsp;美元，以购买页面为准）。<span class="nw">问卦•梅花易数</span>的会员同样可以使用黄历的会员功能。</li>
   <li><b>免费试用</b>：没试用过黄历会员的账号可先免费试用 7&nbsp;天，每个账号限一次；要先填付款方式，第 8&nbsp;天起扣款。试用资格与首次扣款日以付款确认页为准。月付、年付合计一次，在 App 内购买时为每个 Apple 账户一次。试用期间可随时取消，App 内开通的请在试用结束前至少 24&nbsp;小时取消。黄历不另送新账号会员天数。</li>
   <li><b>择日结论</b>：每天的宜忌、等级与候选日，是按古籍所载规则推算并合看的结果，不同书、不同流派的说法可能不同。我们可能依古籍整理的进展调整规则，同一天的结论因此可能与以前查到的不同。</li>
   <li><b>日课单（择日师与家用）</b>：用「日课单」为委托人或自家出具的日课表，所定日期、时辰与署名意见由出具的人（择日师或你自己）决定并负责；本服务只提供推算与排版工具，不是日课的出具方，也不对择日师与委托人之间的约定承担责任。委托资料只存在你自己的设备上；择日师为他人出具时，应事先取得委托人同意，并自行妥善保管。</li>
@@ -258,7 +259,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2>1. Scope</h2>
 <p>These terms cover the following products, including their apps, web versions and related services (“the Service”):</p>
 <ul>
-  <li><b>Wengua · Plum Blossom I Ching (<span class="nw">问卦•梅花易数</span></span>)</b>: casting, readings, records, the hexagram book, saved readings, notes, follow-ups and membership.</li>
+  <li><b>Wengua · Plum Blossom I Ching (<span class="nw">问卦•梅花易数</span>)</b>: casting, readings, records, the hexagram book, saved readings, notes, follow-ups and membership.</li>
   <li><b>Wengua Almanac (<span class="nw">问卦•黄历</span>)</b>: daily dos and don’ts, picking a day for a task, practitioner date reports and printing, baby naming, dream reading and other tools, and membership; the web version is at <a href="/huangli/app/">wengualabs.com/huangli/app/</a>.</li>
   <li>The company website wengualabs.com.</li>
 </ul>

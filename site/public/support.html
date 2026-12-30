@@ -127,7 +127,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 .go { max-width: 720px; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--gold-rule); }
 .go a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; padding: 16px 0; border-bottom: 1px solid var(--gold-rule); text-decoration: none; }
 .go b { flex: 0 0 9em; white-space: nowrap; font: 400 20px/1.5 var(--song); }
-.go span { flex: 1 1 14em; font-size: 15px; color: var(--ya-2); }
+.go a > span { flex: 1 1 14em; font-size: 15px; color: var(--ya-2); }
 .go a:hover b { color: var(--jin); }
 .lost { display: flex; flex-direction: column; background: #1d2c28; }
 .lost .head { flex: 1; }
@@ -152,6 +152,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 :is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (font: -apple-system-body) { :is(p, li) { text-wrap-style: auto; } }
 #site-content { scroll-margin-top: 88px; }
 </style>
+<noscript><style>#theme{display:none}</style></noscript>
 </head>
 <body id="top">
 <a class="sn-skip" href="#site-content">跳到正文</a>
@@ -184,7 +185,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <p>不用。每天的宜忌、吉时，每月最好的那一天和最近的周末好日子，不登录就能免费看，几点能办、每部书怎么说也都写着。</p>
   <p>想看这个月其余的日子，或挑好日子做成日课单，要会员。先填日课单的资料、打印已经定稿的单子，不收费。</p>
   <h3>会员多少钱，怎么试用？</h3>
-  <p>每月&nbsp;5.99&nbsp;美元，或每年&nbsp;29.99&nbsp;美元，两种功能一样。没试用过黄历会员的账号，可先免费试用 7&nbsp;天，每个账号限一次。要先填付款方式，第 8&nbsp;天起扣款，在那之前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24&nbsp;小时取消）。能不能试用、哪天扣款，以付款确认页写的为准。已是<span class="nw">问卦•梅花易数</span></span>会员的，用同一账号登录，黄历的会员功能可以直接用。<a class="nw" href="/huangli/#price">看价格说明</a></p>
+  <p>每月&nbsp;5.99&nbsp;美元，或每年&nbsp;29.99&nbsp;美元，两种功能一样。没试用过黄历会员的账号，可先免费试用 7&nbsp;天，每个账号限一次。要先填付款方式，第 8&nbsp;天起扣款，在那之前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24&nbsp;小时取消）。能不能试用、哪天扣款，以付款确认页写的为准。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。<a class="nw" href="/huangli/#price">看价格说明</a></p>
   <h3>「我家」的资料存在哪里？</h3>
   <p>「我家」、起名收藏等默认只存在当前设备的浏览器里，清除浏览器数据或换设备会丢。iPhone 的 Safari 里，七天没打开本站，也可能被系统清掉。要长久留着，三个办法任选：把黄历加到主屏幕；登录后打开「存到账号」，换设备也能接着用；或者自己导出一份。日课单只存在当前设备，不存到账号，要另外导出。选日时会把推算要用的条件发给服务器。退出登录时，打开了「存到账号」的，会问你留着还是清掉；没打开的，资料不会清掉。<a class="nw" href="/privacy#almanac">看清除方法</a></p>
 
@@ -192,7 +193,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <p>取消以后，已付的这一期结束前仍可使用，到期不再续费。</p>
   <ul>
     <li><b>黄历，网页上买的：</b>右上角「我的」›「我的账号」›「管理订阅」。</li>
-    <li><b>梅花易数，网页上买的：</b>「会员」页 ›「管理订阅」。</li>
+    <li><b>梅花易数（上线后），网页上买的：</b>「会员」页 ›「管理订阅」。</li>
     <li><b>iPhone App 里买的：</b>由 Apple 管理。打开 iPhone 的「设置」› 你的名字 ›「订阅」，选对应的问卦 App，点「取消订阅」。请在本期结束前 24 小时以上取消。</li>
   </ul>
   <p>网页上买的，也可以用付款后收到的邮件里的链接取消。</p>

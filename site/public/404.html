@@ -115,7 +115,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 .go { max-width: 720px; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--gold-rule); }
 .go a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; padding: 16px 0; border-bottom: 1px solid var(--gold-rule); text-decoration: none; }
 .go b { flex: 0 0 9em; white-space: nowrap; font: 400 20px/1.5 var(--song); }
-.go span { flex: 1 1 14em; font-size: 15px; color: var(--ya-2); }
+.go a > span { flex: 1 1 14em; font-size: 15px; color: var(--ya-2); }
 .go a:hover b { color: var(--jin); }
 .lost { display: flex; flex-direction: column; background: #1d2c28; }
 .lost .head { flex: 1; }
@@ -140,6 +140,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 :is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (font: -apple-system-body) { :is(p, li) { text-wrap-style: auto; } }
 #site-content { scroll-margin-top: 88px; }
 </style>
+<noscript><style>#theme{display:none}</style></noscript>
 </head>
 <body id="top">
 <a class="sn-skip" href="#site-content">跳到正文</a>

@@ -48,10 +48,11 @@ html.is-site body { overscroll-behavior: auto; }
 
 /* 两边一套数（和问卦•黄历的介绍页、按事看吉日同）：电脑大标题 48、段落标题 36、正文 16、每段上下 88；手机 34、28、16、56 */
 .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: clamp(27px, 8.6vw, 34px); line-height: 1.36; letter-spacing: 0; }
-@media (min-width: 720px) { .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: 44px; } }
+@media (min-width: 760px) { .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: 44px; } } /* 720 时栏宽还不够：1440 的电脑放大到 200%，标题从词中间断 */
 @media (min-width: 1024px) { .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: 48px; letter-spacing: .02em; } }
 .ww:not(.is-app) .sh-sec h2.sec { font-size: 28px; }
-@media (min-width: 720px) { .ww:not(.is-app) .sh-hero h1, #site-content .sh-hero-in h1 { font-size: 44px; } .ww:not(.is-app) .sh-sec .sec-lead { font-size: 16px; } }
+@media (min-width: 760px) { .ww:not(.is-app) .sh-hero h1, #site-content .sh-hero-in h1 { font-size: 44px; } }
+@media (min-width: 720px) { .ww:not(.is-app) .sh-sec .sec-lead { font-size: 16px; } }
 @media (min-width: 1024px) {
   .ww:not(.is-app) .sh-hero h1, #site-content .sh-hero-in h1 { font-size: 48px; }
   .ww:not(.is-app) .sh-sec { padding: 88px 0; }
@@ -185,3 +186,18 @@ html.is-site body { overscroll-behavior: auto; }
 }
 /* 段内链接不撑高那一行，点按区用上下内边距撑 */
 .ww.ww:not(.is-app) .co-facts .co-more-link { display: inline; min-height: 0; padding: 11px 0; white-space: nowrap; }
+
+/* 2026-12-30 第五轮盲审 */
+/* 手机点按：关了系统高亮，自己给反应（和黄历页同一条；iOS 要有 touchstart 监听 :active 才生效，见 WebWelcome） */
+.ww:not(.is-app) :is(a, button, summary):active { opacity: .6; }
+.ww:not(.is-app) .btn:active { opacity: 1; transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { .ww:not(.is-app) .btn:active { transform: none; } }
+/* 小屏两个主按钮上下排：原来 320 宽「选个日子」挤到 62px，字顶出边 */
+@media (max-width: 374px) { .ww:not(.is-app) .hm-ctas { display: grid; grid-template-columns: minmax(0, 1fr); } }
+/* 深色下「上吉」和黄历页同一个浅绿 */
+.ww.dark .hm-tier { background: #83cda1; color: #171f1d; }
+/* 展开一张卦例，旁边两张不跟着拉长 */
+.ww .pcases:has(.pcase details[open]) { align-items: start; }
+/* 说明里分段的小块不各占一行距 */
+#site-content .about-hero .strip span .nw { display: inline-block; margin-top: 0; font-size: inherit; line-height: inherit; }
+@media (hover: hover) { .ww:not(.is-app) summary:hover { color: var(--tong); } }

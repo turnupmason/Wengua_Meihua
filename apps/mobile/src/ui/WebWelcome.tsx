@@ -220,7 +220,7 @@ const VS_ROWS: [string, string, string, string, string][] = [
   ['引文可不可靠', '不一定注出处', '可能编造出处', '多凭口授', '卦辞、爻辞、古注逐字对照原典，附出处'],
   ['能不能自己核对', '难以核对', '难以核对', '难以核对', '详断列出体用、旺衰与条文出处，可逐条核对'],
   ['准不准，敢不敢公开', '少见公开', '少见公开', '多只展示好评', '网上公开卦例逐一对照，断错的也列出来'],
-  ['断错了怎么办', '少见说明', '少见说明', '少见说明', '写明原因，回头改；改过的仍按断错记'],
+  ['断错了怎么办', '少见说明', '少见说明', '少见说明', '照样列出；重写过的仍按断错记'],
   ['黄历择日', '一串宜忌词，少有出处', '常凭印象作答', '多另行收费', '依《玉匣记》原文，十四件事整月标出吉日'],
   ['价格', '免费或低价', '通用服务订阅', '按次收费，价格不一', '梅花易数上线后每天一卦免费，会员年付折合每月约 $5.83'],
 ];
@@ -242,7 +242,7 @@ const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   items: [
     { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 117 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli/">问卦•黄历介绍</a>。</> },
     { q: '黄历的宜忌依据什么？', a: `八部择日书逐日合看，分上吉、次吉、平、凶、大凶五等，点开可看各书怎么说。${CALENDAR_CHECK}。` },
-    { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时免费。每件事每个月最好的那天也免费看，几点能用、每部书怎么说都写出来；只有「平」时，列出可以考虑的日子。其余日子、按你家细算、推荐几点办，要会员。日课单可以先填资料，定好稿的能免费打印；挑日子、比较和定稿要会员。<a href="/huangli/#price">黄历会员</a>月付 5.99 美元，年付 29.99 美元。{TRIAL_NOTE}</> },
+    { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时免费。每件事每个月最好的那天也免费看，还有最近的周末好日子，几点能用、每部书怎么说都写出来；只有「平」时，列出可以考虑的日子。其余日子、按你家细算、推荐几点办，要会员。日课单可以先填资料，定好稿的能免费打印；挑日子、比较和定稿要会员。<a href="/huangli/#price">黄历会员</a>月付 5.99 美元，年付 29.99 美元。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
   ],
 };
@@ -283,7 +283,7 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
     items: [
       { q: '免费能用什么？', a: (MEIHUA_OPEN ? '' : '梅花易数尚未开放起卦。上线后，') + '每天起一卦，看简断；每天的黄历宜忌、问事录（以前起过的卦）、藏经阁（六十四卦和《梅花易数》原文）都免费。想看某一卦的全文与应期，可以单篇解锁，1.99 美元一篇。起过的卦随时打开再看，不计次数。' },
       { q: '会员怎么收费？', a: '月度会员 14.99 美元 / 月，每天三卦；年度会员 69.99 美元 / 年，每天五卦，折合每月约 5.83 美元。' + TRIAL_NOTE + '会员看断语全文与应期，黄历择日与依据也一直可用。不想订阅，可以单买一篇 1.99 美元，或一次买 5 篇 7.99 美元，不过期。' },
-      { q: '怎么取消订阅？', a: '在 iPhone 上买的：在 iPhone 的「设置」里点你的名字，进「订阅」，选问卦取消。在网页上用银行卡买的：在问卦网页版打开「会员」，点「管理订阅」取消，或用付款后收到的邮件里的链接。取消后本期结束前仍可使用。' },
+      { q: '怎么取消订阅？', a: '在 iPhone 上买的：在 iPhone 的「设置」里点你的名字，进「订阅」，选问卦•梅花易数取消。在网页上用银行卡买的：在梅花易数网页版打开「会员」，点「管理订阅」取消，或用付款后收到的邮件里的链接。取消后本期结束前仍可使用。' },
       { q: '网页上能付款吗？', a: (MEIHUA_OPEN ? '能。' : '起卦还没上线，现在不用付款。上线后，') + '网页上可用银行卡、Apple Pay 或 Google Pay 付款（由 Stripe 处理），iPhone 上在问卦 App 里购买' + (MEIHUA_OPEN ? '' : '（App 还没上架）') + '。会员和单次解锁跟着账号走，用同一账号登录，两边都能用。' },
     ],
   },
@@ -430,7 +430,7 @@ function Compare({ web = false }: { web?: boolean }) {
           <ul>
             {vsRows(web).map(([k, ...v]) => (
               <li key={k}>
-                <h4>{k}</h4>
+                <h3>{k}</h3>
                 <p className="them"><small>{RIVALS[rival]}</small>{v[rival]}</p>
                 <p className="us"><small>问卦</small>{v[3]}</p>
               </li>
@@ -627,7 +627,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         <ul className="co-facts">
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
-          <li><b>免费</b><span>每日宜忌、每月最好的一天，不用登录。其余日子和日课单要会员，每月 5.99 或每年 29.99 美元，先免费试 7 天。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>免费</b><span>每日宜忌、每月最好的一天，不用登录。其余日子、按你家细算、日课单要会员，每月 5.99 或每年 29.99 美元，先免费试 7 天。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -700,7 +700,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           <div className="sh-pillars">
             <article><h3>引文不改字</h3><p>引用的原文不改字，订正的地方注明出处。</p></article>
             <article><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日综合八部择日书，再按事项和已填资料考虑事主生年、住宅朝向。</p></article>
-            <article><h3>上线前审定</h3><p>梅花易数的断语由自研模型按古籍断法写成，经 AI 校验、人工逐篇审读才上线；择日规则每一条都有古籍依据。</p></article>
+            <article><h3>上线前审定</h3><p>梅花易数的断语由自研模型按古籍断法写成，经 AI 校验、人工逐篇审读才上线；择日规则每一条都写明依据。</p></article>
             <article><h3>对错公开</h3><p>卦例对照连断错的一并列出；古书说法不同的，各书怎么说，都列得出来。</p></article>
           </div>
         </div>
@@ -762,7 +762,7 @@ function rememberSource(e: React.MouseEvent<HTMLDivElement>) {
 }
 
 /** 首页的八部书：2027-04-17 搬家，和 /huangli/ 第三步同一天、同一组章（那边由黄历仓库 tests/round40-7.test.ts 逐格核）。 */
-const TOMES: [string, string, 'yi' | 'mu'][] = [['玉匣记', '宜', 'yi'], ['协纪辨方书', '宜', 'yi'], ['诹吉便览', '同协纪', 'mu'], ['鳌头通书', '没提', 'mu'], ['臞仙肘后神枢', '中吉', 'mu'], ['董公选择日要览', '次吉', 'mu'], ['历学会通', '宜', 'yi'], ['剋择讲义', '复核', 'mu']];
+const TOMES: [string, string, 'yi' | 'mu'][] = [['玉匣记', '宜', 'yi'], ['协纪辨方书', '宜', 'yi'], ['诹吉便览', '同协纪', 'mu'], ['鳌头通书', '没提', 'mu'], ['臞仙肘后神枢', '中吉', 'mu'], ['董公选择日要览', '次吉', 'mu'], ['历学会通', '宜', 'yi'], ['剋择讲义', '有小忌', 'mu']];
 function Tomes() {
   return (
     <section className="sh-sec alt hm-books" id="tomes">
@@ -772,7 +772,7 @@ function Tomes() {
         <ol className="tomes" aria-label="八部择日书，这一天怎么说搬家">
           {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}</i></li>)}
         </ol>
-        <p className="hm-books-note">没点名搬家的也照实写，不算票。换成你要办的事，每一天都这样列给你看。</p>
+        <p className="hm-books-note">没点名搬家的也照实写，不算票（《臞仙》只评日子，评到「上吉」才算）。换成你要办的事，每一天都这样列给你看。</p>
         <a className="hm-more" href="/huangli/#why">看一步步怎么推的 ›</a>
       </div>
     </section>
@@ -825,7 +825,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             </article>
             <article>
               <h3>人在海外，看当地几点</h3>
-              <p>同是 2027 年 4 月 17 日，洛杉矶办大事的好时辰是<span className="nw">当地下午 13–15 点，</span>那时北京已是第二天清早 <span className="nw">4–6 点。</span>按当地钟表排，夏令时不另减一小时。</p>
+              <p>同是 2027 年 4 月 17 日，洛杉矶平常办事的好时辰是<span className="nw">当地下午 13–15 点，</span>那时北京已是第二天清早 <span className="nw">4–6 点。</span>按当地钟表排，夏令时不另减一小时。</p>
               <a className="hm-more" href="/huangli/#haiwai">看时辰怎么换算 ›</a>
             </article>
             <article>
@@ -956,7 +956,9 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
       e.preventDefault();
     };
     document.addEventListener('copy', copy);
-    return () => { mo.disconnect(); cancelAnimationFrame(raf); document.removeEventListener('copy', copy); };
+    const tap = () => {}; // iOS：有这一句，按下时 :active 才生效
+    document.addEventListener('touchstart', tap, { passive: true });
+    return () => { mo.disconnect(); cancelAnimationFrame(raf); document.removeEventListener('copy', copy); document.removeEventListener('touchstart', tap); };
   }, [onClose]);
   // App 内的介绍层：滚到才浮现。网页不做：正文先由 HTML 给出，脚本到了再藏起来会闪一下。
   useEffect(() => {
@@ -1233,12 +1235,12 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="kicker">易学模型</p>
               <h2 className="sec">自研易学大模型</h2>
               <div className="model">
-                <p className="model-lead">问卦的断语由我们自己训练的易学模型撰写。训练数据来自二十余部易学古籍，由我们逐部人工校理而成；模型在开源大模型的基础上训练、微调，专用于梅花易数的体用断法。每篇断语先经 AI 校验，再经人工逐篇审定，方才收录。上线之后，我们仍会收集真实卦例逐一对照，断错的写明原因，回头改。</p>
+                <p className="model-lead">问卦的断语由我们自己训练的易学模型撰写。训练数据来自二十余部易学古籍，由我们逐部人工校理而成；模型在开源大模型的基础上训练、微调，专用于梅花易数的体用断法。每篇断语先经 AI 校验，再经人工逐篇审定，方才收录。上线之后，我们仍会收集真实卦例逐一对照，断错的照样列出，回头改。</p>
                 <div className="model-points">
                   <div><b>二十余部</b><span>易学古籍，人工校理为训练数据</span></div>
                   <div><b>自研</b><span>专为易学训练、微调的模型</span></div>
                   <div><b>两道审定</b><span>AI 校验，人工逐篇审读</span></div>
-                  <div><b>公开对照</b><span>断错的写明原因，回头改</span></div>
+                  <div><b>公开对照</b><span>断错的照样列出，回头改</span></div>
                 </div>
               </div>
             </div>
@@ -1383,7 +1385,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <BaguaRing className="bagua-ring" />
                 <div className="card-jian" aria-label="卦笺实例">
                   <div className="xiang">
-                    <small>求职录用 · <span className="nw">{sample.castingLabel}午时起卦 · {sample.monthBranch}月</span></small>
+                    <small>求职录用 <span className="nw">· {sample.castingLabel}午时起卦 · {sample.monthBranch}月</span></small>
                     <h2>这次面试能通过吗？</h2>
                     <div className="trio">
                       <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small></div>
@@ -1422,7 +1424,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <div key={k}><dt>{k}</dt><dd>{v.map((x) => <span key={x}>{x}</span>)}</dd></div>
                 ))}
               </dl>
-              <p>每一问都按六十四卦、六爻、十二月令分成 4,608 种情形，各写一篇。只按体用、月令断，不看起卦时身边的动静（书里叫外应）。其余的事，写好一问开放一问。</p>
+              <p>每一问都按六十四卦、六爻、十二月令分成 4,608 种情形，各写一篇。按卦象、爻辞、体用、月令断，不看起卦时身边的动静（书里叫外应）。其余的事，写好一问开放一问。</p>
             </div>
           </section>
 
@@ -1439,7 +1441,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <div className="sh-loop">
                 <p className="sh-loop-head"><b>断错了怎么办</b></p>
                 <ol>
-                  <li><b>写明原因</b><span><Whole t="收集有结果的公开卦例，与我们的断语逐一对照，断错的写出来" /></span></li>
+                  <li><b>照样列出</b><span><Whole t="收集有结果的公开卦例，与我们的断语逐一对照，断错的写出来" /></span></li>
                   <li><b>回头改</b><span>断法有疏漏的，查证古籍以后重写那一盘</span></li>
                   <li><b>不改旧账</b><span><Whole t="改过的断语，对照里仍按断错记" /></span></li>
                 </ol>

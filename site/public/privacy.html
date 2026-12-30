@@ -127,7 +127,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 .go { max-width: 720px; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--gold-rule); }
 .go a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; padding: 16px 0; border-bottom: 1px solid var(--gold-rule); text-decoration: none; }
 .go b { flex: 0 0 9em; white-space: nowrap; font: 400 20px/1.5 var(--song); }
-.go span { flex: 1 1 14em; font-size: 15px; color: var(--ya-2); }
+.go a > span { flex: 1 1 14em; font-size: 15px; color: var(--ya-2); }
 .go a:hover b { color: var(--jin); }
 .lost { display: flex; flex-direction: column; background: #1d2c28; }
 .lost .head { flex: 1; }
@@ -152,6 +152,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 :is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (font: -apple-system-body) { :is(p, li) { text-wrap-style: auto; } }
 #site-content { scroll-margin-top: 88px; }
 </style>
+<noscript><style>#theme{display:none}</style></noscript>
 </head>
 <body id="top">
 <a class="sn-skip" href="#site-content">跳到正文</a>
@@ -169,11 +170,11 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <nav class="page-index" aria-label="本页目录"><a href="#almanac">黄历隐私</a><a href="#account">账号资料</a><a href="#casts">问事录同步</a><a href="#delete">删除账号</a><a href="#english" lang="en">English</a></nav>
   <div class="doc-body">
 
-<p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：「<span class="nw">问卦•黄历</span>」和「<span class="nw">问卦•梅花易数</span></span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条讲「<span class="nw">问卦•梅花易数</span></span>」（下称「本应用」）的起卦记录。</p>
+<p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：「<span class="nw">问卦•黄历</span>」和「<span class="nw">问卦•梅花易数</span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条讲「<span class="nw">问卦•梅花易数</span>」（下称「本应用」）的起卦记录。</p>
 
 <h2 id="casts" tabindex="-1">一、起卦记录</h2>
 <p>为了给你断语、计算每日次数和会员权限，并让你登录后（包括换了手机）随时查看以前起过的卦，我们的服务器会把每次起卦记在你的账号下：所问问题在目录里的编号、你选的条件（如年份等选项）、本卦、动爻、月令、起卦日期和起卦方式。断语由服务器按这些信息从我们的断语库取出。</p>
-<p>登录后，你的问事录（包括你在问题框里自己写的文字和当时的断语）、收藏、笔记和应期回访的答复，也随账号保存在服务器上，这样手机丢了、换了或删了应用，登录同一账号就能找回已同步的资料。它们先存在你的设备上，有网络时再同步，传输全程加密（HTTPS），服务器上的存储也是加密的。</p>
+<p>登录后，你的问事录（包括你在问题框里自己写的文字和当时的断语）、收藏、笔记和应期回访的答复，以及你自己设的名字和头像，也随账号保存在服务器上，这样手机丢了、换了或删了应用，登录同一账号就能找回已同步的资料。它们先存在你的设备上，有网络时再同步，传输全程加密（HTTPS），服务器上的存储也是加密的。</p>
 <p>服务器上的这些记录只有你本人的账号能读写（数据库按账号逐行隔离），除了按上面写的用途自动处理（取断语、算次数和会员权限、同步给你），我们不查看、不分析、不用于其他用途。退出登录时，会先尝试同步再清除本机记录。离线、同步失败或单条记录过大时，改动可能没有上传。同步失败时，资料可能留在设备上。删除账号时，服务器上的记录一并删除（见第五条）。</p>
 
 <h2 id="account" tabindex="-1">二、登录时我们保存的信息</h2>
@@ -200,7 +201,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>我们不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
 <h2 id="delete" tabindex="-1">五、删除账号</h2>
-<p>在「<span class="nw">问卦•梅花易数</span></span>」里，点「我的」›「设置」，在「账号与安全」一组点「删除账号」；在「<span class="nw">问卦•黄历</span>」里，点右上角「我的」›「我的账号」›「删除账号」。删除的是整个问卦账号，两款一起生效，包括服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录。删除账号不会自动停掉订阅，网页上买的和 iPhone 上买的都一样，请先通过购买渠道<a href="https://wengualabs.com/terms#renew">取消订阅</a>；已经删了的，用付款邮件里的链接取消，或来信。</p>
+<p>在「<span class="nw">问卦•梅花易数</span>」里，点「我的」›「设置」，在「账号与安全」一组点「删除账号」；在「<span class="nw">问卦•黄历</span>」里，点右上角「我的」›「我的账号」›「删除账号」。删除的是整个问卦账号，两款一起生效，包括服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录。删除账号不会自动停掉订阅，网页上买的和 iPhone 上买的都一样，请先通过购买渠道<a href="https://wengualabs.com/terms#renew">取消订阅</a>；已经删了的，用付款邮件里的链接取消，或来信。</p>
 
 <h2 id="almanac" tabindex="-1">六、<span class="nw">问卦•黄历</span></h2>
 <p>「<span class="nw">问卦•黄历</span>」（网页版在 wengualabs.com/huangli/app/）同样由 Wengua Labs LLC 提供，与本应用共用同一个问卦账号：登录方式和登录时保存的信息与第二条相同，用到的服务与第四条相同（Cloudflare 同样托管黄历网页版和推算服务）。和本应用不同，黄历不在服务器上保存你的查询记录。只有你自己登录后打开「存到账号」，才会把下面写明的资料存一份到服务器；默认不打开。</p>
@@ -255,7 +256,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>黄历同样不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
 <h2>七、未成年人</h2>
-<p>「<span class="nw">问卦•梅花易数</span></span>」与「<span class="nw">问卦•黄历</span>」都不面向 13 岁以下儿童，也不会有意收集他们的个人信息。家长在「<span class="nw">问卦•黄历</span>」的「我家」里填写孩子的名字、生日等，完整记录默认只保存在家长自己的设备上；家长自己打开「存到账号」的，也会存一份在家长的账号里，随时可以删除。为孩子挑日子时，会把孩子的生年干支等推算条件发给服务器，不发送孩子的名字和完整生日。服务器算完不保存。主动分享前，请按第六条核对图片、文字和链接内容。如果你是家长或监护人，发现孩子向我们提供了个人信息，请来信，我们会删除。</p>
+<p>「<span class="nw">问卦•梅花易数</span>」与「<span class="nw">问卦•黄历</span>」都不面向 13 岁以下儿童，也不会有意收集他们的个人信息。家长在「<span class="nw">问卦•黄历</span>」的「我家」里填写孩子的名字、生日等，完整记录默认只保存在家长自己的设备上；家长自己打开「存到账号」的，也会存一份在家长的账号里，随时可以删除。为孩子挑日子时，会把孩子的生年干支等推算条件发给服务器，不发送孩子的名字和完整生日。服务器算完不保存。主动分享前，请按第六条核对图片、文字和链接内容。如果你是家长或监护人，发现孩子向我们提供了个人信息，请来信，我们会删除。</p>
 
 <h2>八、变更与联系</h2>
 <p>政策如有变更，会在本页更新并注明日期。有任何问题，请写信至 <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
@@ -270,7 +271,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 <h2>1. Your casts</h2>
 <p>To give you a reading, apply the daily limits and your membership, and let you see your earlier casts whenever you sign in (also on a new phone), our server records each cast under your account: the catalog number of the question, the options you chose (such as a year), the primary hexagram, the moving line, the month, and the date and method of the cast. The server takes the reading from our library using these.</p>
-<p>When you are signed in, your records (including anything you typed into the question box and the reading you were given), saved readings, notes and follow-up answers are also kept with your account on our server, so if your phone is lost, replaced or the app is deleted, signing in to the same account restores synced records. They are saved on your device first and synced when online, always over an encrypted connection (HTTPS), and stored encrypted on the server.</p>
+<p>When you are signed in, your records (including anything you typed into the question box and the reading you were given), saved readings, notes and follow-up answers, and the name and picture you set for yourself, are also kept with your account on our server, so if your phone is lost, replaced or the app is deleted, signing in to the same account restores synced records. They are saved on your device first and synced when online, always over an encrypted connection (HTTPS), and stored encrypted on the server.</p>
 <p>Only your own account can read or change them (the database keeps each account’s rows apart); apart from the automatic processing described above (finding your reading, counting casts and membership, syncing to you), we do not look at, analyse or use them for anything else. On sign-out, the app attempts to sync before clearing local records. Offline changes, failed uploads and oversized records may not reach the server. If syncing fails, records may remain on this device. Deleting your account deletes the server records (see section 5).</p>
 
 <h2>2. What we keep when you sign in</h2>
@@ -306,7 +307,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>The complete records listed below are kept in this browser or app. By default they stay on this device only and do not move to another device or browser by themselves. You can save them to a file under 设置 → 存一份资料 (Settings → Save a copy), or sign in and turn on “存到账号” (Save to account). We explain below which details are sent for calculations and which may appear in content you choose to share.</p>
 <ul>
   <li>“My family”: family members’ birth dates, birth times, birthplace time zones and how you call them; names and facing directions of your home and other places (shop, new home and so on); children’s names, birth dates and sex; elders’ birth years; whether someone in the family is pregnant; for funeral matters, the deceased’s birth date and the grave’s facing direction.</li>
-  <li>Commissions in the practitioner section: office name, signature, client’s name, phone and address, birth dates of the people concerned, the chosen dates, hours, notes and every finalized version. A file you export is saved where you choose.</li>
+  <li>Date reports you prepare (for clients or your own family): office name, signature, client’s name, phone and address, birth dates of the people concerned, the chosen dates, hours, notes and every finalized version. A file you export is saved where you choose.</li>
   <li>Dates you have settled on and the names you gave them, the preparations you ticked off and how you said it went; family dates (birthdays, memorial days, anniversaries); your reminder settings, including the deities you chose; questions you have asked with their results, and dreams you have looked up; your gift ledger (who gave what, and what you gave back), your daily good-or-bad notes, and the person you saved under “今天和 TA” (Today with someone).</li>
   <li>Saved baby names, the extra line you add to a share image, and what you entered for each free trial of a tool.</li>
   <li>So that pages work offline: recently viewed days, months and date-picking results, and your last known membership status; display settings such as simplified/traditional characters and text size.</li>
@@ -352,7 +353,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>The Almanac likewise shows no ads, does not track you across other apps or websites, and does not sell personal information.</p>
 
 <h2>7. Children</h2>
-<p>Neither Wengua · Plum Blossom I Ching (<span class="nw">问卦•梅花易数</span></span>) nor Wengua Almanac (<span class="nw">问卦•黄历</span>) is directed to children under 13, and we do not knowingly collect their personal information. A child’s name, birth date and similar details that a parent enters under “My family” in Wengua Almanac are kept on the parent’s own device by default. If the parent turns on “存到账号” (Save to account), a copy is also kept in the parent’s account and can be deleted at any time. When picking a day for the child, the page sends the child’s birth-year stem-branch and other relevant calculation details to our server. It omits the child’s name and full birth date. The server discards the details after calculation. Before sharing, please review images, text and links as described in section 6. If you are a parent or guardian and find that your child has given us personal information, write to us and we will delete it.</p>
+<p>Neither Wengua · Plum Blossom I Ching (<span class="nw">问卦•梅花易数</span>) nor Wengua Almanac (<span class="nw">问卦•黄历</span>) is directed to children under 13, and we do not knowingly collect their personal information. A child’s name, birth date and similar details that a parent enters under “My family” in Wengua Almanac are kept on the parent’s own device by default. If the parent turns on “存到账号” (Save to account), a copy is also kept in the parent’s account and can be deleted at any time. When picking a day for the child, the page sends the child’s birth-year stem-branch and other relevant calculation details to our server. It omits the child’s name and full birth date. The server discards the details after calculation. Before sharing, please review images, text and links as described in section 6. If you are a parent or guardian and find that your child has given us personal information, write to us and we will delete it.</p>
 
 <h2>8. Changes and contact</h2>
 <p>If this policy changes, we will update this page and its date. Questions: <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>.</p>
