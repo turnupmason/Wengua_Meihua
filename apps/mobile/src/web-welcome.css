@@ -59,7 +59,7 @@
 .ww .card-jian { border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); border: 1px solid var(--gold-rule); }
 .ww .card-jian .xiang { background: var(--lu); padding: 26px 30px; border-bottom: 1px solid var(--gold-rule); }
 .ww .card-jian .xiang small { color: var(--jin); font-size: 14px; letter-spacing: .2em; }
-.ww .card-jian .xiang h3 { margin: 6px 0 18px; font: 400 23px var(--song); letter-spacing: .04em; }
+.ww .card-jian .xiang :is(h2, h3) { margin: 6px 0 18px; font: 400 23px var(--song); letter-spacing: .04em; }
 .ww .card-jian .trio { display: flex; gap: 30px; }
 .ww .card-jian .trio div { display: flex; flex-direction: column; align-items: center; text-align: center; font: 16px var(--song); color: var(--ya); }
 .ww .card-jian .trio .gua { --w: 52px; --h: 6px; --g: 5px; --c: var(--jin); margin-bottom: 8px; }
@@ -361,8 +361,8 @@
   box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 10px 30px -18px rgba(23, 37, 42, .35);
   transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
 }
-.ww .pcase:hover, .ww .origin div:hover, .ww .ww-plan:hover, .ww .step:hover {
-  transform: translateY(-4px); border-color: rgba(173, 147, 107, .7);
+.ww .origin div:hover, .ww .ww-plan:hover, .ww .step:hover {
+  border-color: rgba(173, 147, 107, .7);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 22px 44px -22px rgba(23, 37, 42, .45);
 }
 .ww .ww-band.price .ww-plan.hl { background: linear-gradient(160deg, #fffaf0, #f6eedb); box-shadow: 0 24px 50px -24px rgba(173, 147, 107, .7); }

@@ -61,7 +61,7 @@
 .ww .sh-hero-shot .card-jian { position: relative; margin: 0; }
 .ww .sh-hero .card-jian .xiang { padding: 20px 18px; }
 .ww .sh-hero .card-jian .xiang small { font-size: 11px; letter-spacing: 0.08em; }
-.ww .sh-hero .card-jian .xiang h3 { font-size: 20px; margin-bottom: 14px; }
+.ww .sh-hero .card-jian .xiang :is(h2, h3) { font-size: 20px; margin-bottom: 14px; }
 .ww .sh-hero .card-jian .trio { justify-content: space-between; gap: 8px; }
 .ww .sh-hero .card-jian .trio div { font-size: 15px; }
 .ww .sh-hero .card-jian .trio small { font-size: 11px; letter-spacing: 0.04em; }
@@ -441,7 +441,7 @@
   .ww .sn-go, .ww .sn-login { padding-inline: 9px; }
 }
 @container site-nav (width >= 64em) {
-  .ww .sn-links a[href="/huangli/"]:has(+ a[href^="/meihua#"]) { color: var(--jin); gap: 20px; }
+  .ww .sn-links a[href="/huangli/"]:has(+ a[href^="/meihua#"]) { gap: 20px; }
   .ww .sn-links a[href="/huangli/"]:has(+ a[href^="/meihua#"])::after { content: ""; width: 1px; height: 1em; background: currentColor; opacity: .55; }
 }
 @container site-nav (width < 58em) {

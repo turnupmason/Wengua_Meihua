@@ -24,7 +24,7 @@
 <script>try{var t=localStorage.getItem('wengua.web.theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-829b53eb.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-516e174c.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -136,11 +136,11 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 .sf { padding: 48px 0 24px; background: #1d2c28; color: var(--ya-2); font-size: 14px; line-height: 1.7; }
 .lost + .sf { border-top: 1px solid var(--gold-rule); }
 .sf p { margin: 0; }
-.sf p a { display: inline-flex; align-items: center; min-height: 44px; }
+.sf p a { overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
 .sf-in { display: grid; gap: 28px; }
 .sf .sf-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .sf-brand b { font: 400 18px var(--song); letter-spacing: .12em; color: var(--ya); }
-.sf-links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 20px; }
+.sf-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
 .sf-links div { display: flex; flex-direction: column; }
 .sf-links b { margin-bottom: 4px; font-weight: 600; color: var(--jin); }
 .sf-links a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
@@ -150,6 +150,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 /* 断行：句末标点不带前一个字下去；Chrome 用 pretty，Safari 的 pretty 会整段重排，不用 */
 :is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (font: -apple-system-body) { :is(p, li) { text-wrap-style: auto; } }
+#site-content { scroll-margin-top: 88px; }
 </style>
 </head>
 <body id="top">
@@ -168,7 +169,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <nav class="page-index" aria-label="本页目录"><a href="#almanac">黄历隐私</a><a href="#account">账号资料</a><a href="#casts">问事录同步</a><a href="#delete">删除账号</a><a href="#english" lang="en">English</a></nav>
   <div class="doc-body">
 
-<p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：「问卦•黄历」和「<span class="nw">问卦•梅花易数</span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条讲「<span class="nw">问卦•梅花易数</span>」（下称「本应用」）的起卦记录。</p>
+<p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：「<span class="nw">问卦•黄历</span>」和「<span class="nw">问卦•梅花易数</span></span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条讲「<span class="nw">问卦•梅花易数</span></span>」（下称「本应用」）的起卦记录。</p>
 
 <h2 id="casts" tabindex="-1">一、起卦记录</h2>
 <p>为了给你断语、计算每日次数和会员权限，并让你登录后（包括换了手机）随时查看以前起过的卦，我们的服务器会把每次起卦记在你的账号下：所问问题在目录里的编号、你选的条件（如年份等选项）、本卦、动爻、月令、起卦日期和起卦方式。断语由服务器按这些信息从我们的断语库取出。</p>
@@ -186,12 +187,12 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2>三、购买</h2>
 <p>在 iPhone 上，会员订阅和解锁次数通过 Apple 的 App 内购买完成，付款由 Apple 处理；在网页上，用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 处理。两种方式我们都拿不到你的银行卡或支付信息。我们通过 RevenueCat 核对购买，服务器上保存你的账号标识、购买记录、剩余解锁次数，以及哪一次起卦已用次数解锁。</p>
 <p>在网页上付款时填的邮箱，由 RevenueCat 和 Stripe 保存，用来寄收据和管理订阅的链接；你来信查订单时，我们能凭它找到这笔付款。</p>
-<p>在「问卦•黄历」的 iPhone App 里，不登录也能订阅或恢复购买。这时我们用一个随机生成的匿名编号记录这笔订阅，不要你的姓名和邮箱；以后你登录了，再并到你的账号。</p>
+<p>在「<span class="nw">问卦•黄历</span>」的 iPhone App 里，不登录也能订阅或恢复购买。这时我们用一个随机生成的匿名编号记录这笔订阅，不要你的姓名和邮箱；以后你登录了，再并到你的账号。</p>
 
 <h2>四、我们使用的服务</h2>
 <ul>
   <li>Supabase：账号、问事录、收藏与笔记、解锁次数的存储（服务器位于美国）。</li>
-<li>Cloudflare：网站 wengualabs.com、断语服务与黄历服务的托管；为传送网页和结果，会经手你的 IP 地址与请求。它还替我们统计网站访问：每次打开网页，浏览器会把页面地址、浏览器种类和加载用时报给 Cloudflare，我们用来看访问量和加载快慢；不用 cookie，不识别你是谁，也不跨网站跟踪。你在「问卦•黄历」里打开「存到账号」的，那份资料也存在 Cloudflare 上（见第六条）。</li>
+<li>Cloudflare：网站 wengualabs.com、断语服务与黄历服务的托管；为传送网页和结果，会经手你的 IP 地址与请求。它还替我们统计网站访问：每次打开网页，浏览器会把页面地址、浏览器种类和加载用时报给 Cloudflare，我们用来看访问量和加载快慢；不用 cookie，不识别你是谁，也不跨网站跟踪。你在「<span class="nw">问卦•黄历</span>」里打开「存到账号」的，那份资料也存在 Cloudflare 上（见第六条）。</li>
   <li>RevenueCat：App 内购买与订阅的核对，以及网页购买的结账页面。</li>
   <li>Stripe：网页上银行卡付款的处理。</li>
   <li>Apple、Google：你选择用它们登录时的身份验证。</li>
@@ -199,10 +200,10 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>我们不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
 <h2 id="delete" tabindex="-1">五、删除账号</h2>
-<p>在「<span class="nw">问卦•梅花易数</span>」里，点「我的」›「设置」，在「账号与安全」一组点「删除账号」；在「问卦•黄历」里，点右上角「我的」›「我的账号」›「删除账号」。删除的是整个问卦账号，两款一起生效，包括服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录。删除账号不会自动停掉订阅，网页上买的和 iPhone 上买的都一样，请先通过购买渠道<a href="https://wengualabs.com/terms#renew">取消订阅</a>；已经删了的，用付款邮件里的链接取消，或来信。</p>
+<p>在「<span class="nw">问卦•梅花易数</span></span>」里，点「我的」›「设置」，在「账号与安全」一组点「删除账号」；在「<span class="nw">问卦•黄历</span>」里，点右上角「我的」›「我的账号」›「删除账号」。删除的是整个问卦账号，两款一起生效，包括服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录。删除账号不会自动停掉订阅，网页上买的和 iPhone 上买的都一样，请先通过购买渠道<a href="https://wengualabs.com/terms#renew">取消订阅</a>；已经删了的，用付款邮件里的链接取消，或来信。</p>
 
-<h2 id="almanac" tabindex="-1">六、问卦•黄历</h2>
-<p>「问卦•黄历」（网页版在 wengualabs.com/huangli/app/）同样由 Wengua Labs LLC 提供，与本应用共用同一个问卦账号：登录方式和登录时保存的信息与第二条相同，用到的服务与第四条相同（Cloudflare 同样托管黄历网页版和推算服务）。和本应用不同，黄历不在服务器上保存你的查询记录。只有你自己登录后打开「存到账号」，才会把下面写明的资料存一份到服务器；默认不打开。</p>
+<h2 id="almanac" tabindex="-1">六、<span class="nw">问卦•黄历</span></h2>
+<p>「<span class="nw">问卦•黄历</span>」（网页版在 wengualabs.com/huangli/app/）同样由 Wengua Labs LLC 提供，与本应用共用同一个问卦账号：登录方式和登录时保存的信息与第二条相同，用到的服务与第四条相同（Cloudflare 同样托管黄历网页版和推算服务）。和本应用不同，黄历不在服务器上保存你的查询记录。只有你自己登录后打开「存到账号」，才会把下面写明的资料存一份到服务器；默认不打开。</p>
 
 <h3>本机保存的完整资料</h3>
 <p>下列资料的完整记录保存在当前设备的浏览器或 App 里，默认只在这台设备上，换设备或换浏览器不会自己带过去。你可以在「设置 → 存一份资料」里存成一个文件自己带走，也可以登录后打开「存到账号」。查询时会按需要发送部分条件，主动分享的内容也可能包含家人资料，详见下文。</p>
@@ -218,7 +219,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 <h3>发给服务器推算的内容</h3>
 <p>查询宜忌、挑日子或时辰时，网页会把所查的日期或月份、要办的事发给服务器。为按当地钟点排时辰，还可能发送办事地的时区标识（例如 America/Los_Angeles）或与 UTC 的时差。没有指定办事地时，使用设备时区。</p>
-<p>视所选事项和填写内容，网页还会发送从「我家」或委托资料算出的生年干支（如「甲子」，按立春分年）、房子、店铺或坟的朝向（二十四山之一），以及婚嫁等事项的双方生肖、选填的生年干支和父母是否健在的选项。勾选「家有孕妇」时，免费选日预告也会发送这个选项。</p>
+<p>视所选事项和填写内容，网页还会发送从「我家」或委托资料算出的生年干支（如「甲子」，按立春分年）、房子、店铺或坟的朝向（二十四山之一），以及婚嫁等事项的双方生肖、选填的生年干支和父母是否健在的选项。勾选「家有孕妇」时，免费看每月最好的一天时也会发送这个选项。</p>
 <p>这些查询不发送完整生日、出生时刻、称呼、自填的处所名、委托人的电话或地址。生年干支和朝向放在加密传送的请求正文里，不写进网址。服务器只用这些条件算出本次结果，算完不保存。</p>
 <p>八字合婚、起名、解梦等推算在你的设备上算，只从服务器取公用的古书数据表，你填的姓名、生日不发出；只有八字合婚查婚期的好日子时，会把两人的生肖发给服务器，点了「用我家的生日」的，另带「我家」两人的出生年干支和房子朝向（和选日子同一套），服务器算完不保存。在「典籍」里检索时，检索词会发到服务器查找。</p>
 
@@ -250,22 +251,22 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 <h3>删除账号</h3>
 <p>在黄历右上角「我的」›「我的账号」里点「删除账号」，与第五条相同：问卦账号及我们服务器上与之相关的记录一并删除，存到账号的黄历资料也一起删，梅花易数与黄历同时生效。开着的订阅请先在「管理订阅」里取消，删除账号不会替你停掉。设备上的资料按上面的方法另行清除。</p>
-<p>如果你是在「问卦•梅花易数」里删除账号，存到账号的黄历资料会在随后几天内自动删除。</p>
+<p>如果你是在「<span class="nw">问卦•梅花易数</span>」里删除账号，存到账号的黄历资料会在随后几天内自动删除。</p>
 <p>黄历同样不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
 <h2>七、未成年人</h2>
-<p>「<span class="nw">问卦•梅花易数</span>」与「问卦•黄历」都不面向 13 岁以下儿童，也不会有意收集他们的个人信息。家长在「问卦•黄历」的「我家」里填写孩子的名字、生日等，完整记录默认只保存在家长自己的设备上；家长自己打开「存到账号」的，也会存一份在家长的账号里，随时可以删除。为孩子挑日子时，会把孩子的生年干支等推算条件发给服务器，不发送孩子的名字和完整生日。服务器算完不保存。主动分享前，请按第六条核对图片、文字和链接内容。如果你是家长或监护人，发现孩子向我们提供了个人信息，请来信，我们会删除。</p>
+<p>「<span class="nw">问卦•梅花易数</span></span>」与「<span class="nw">问卦•黄历</span>」都不面向 13 岁以下儿童，也不会有意收集他们的个人信息。家长在「<span class="nw">问卦•黄历</span>」的「我家」里填写孩子的名字、生日等，完整记录默认只保存在家长自己的设备上；家长自己打开「存到账号」的，也会存一份在家长的账号里，随时可以删除。为孩子挑日子时，会把孩子的生年干支等推算条件发给服务器，不发送孩子的名字和完整生日。服务器算完不保存。主动分享前，请按第六条核对图片、文字和链接内容。如果你是家长或监护人，发现孩子向我们提供了个人信息，请来信，我们会删除。</p>
 
 <h2>八、变更与联系</h2>
 <p>政策如有变更，会在本页更新并注明日期。有任何问题，请写信至 <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
 
 <h2 id="history" tabindex="-1">更新记录</h2>
-<p class="date">首次生效：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;3&nbsp;日；2026&nbsp;年&nbsp;12&nbsp;月&nbsp;9&nbsp;日加「问卦•黄历」一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;12&nbsp;日补充未同步资料、黄历推算与分享内容、取消订阅的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日加「存到账号」一节，补写设备上保存的几样资料，以及提醒、手机日历、罗盘和反馈；写明网站访问统计、不登录订阅时的匿名编号，以及两款各自删除账号的位置。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;30&nbsp;日写明付款时填的邮箱由谁保存、服务器怎样自动处理起卦记录，以及删除账号不会停掉订阅。</p>
+<p class="date">首次生效：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;3&nbsp;日；2026&nbsp;年&nbsp;12&nbsp;月&nbsp;9&nbsp;日加「<span class="nw">问卦•黄历</span>」一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;12&nbsp;日补充未同步资料、黄历推算与分享内容、取消订阅的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日加「存到账号」一节，补写设备上保存的几样资料，以及提醒、手机日历、罗盘和反馈；写明网站访问统计、不登录订阅时的匿名编号，以及两款各自删除账号的位置。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;30&nbsp;日写明付款时填的邮箱由谁保存、服务器怎样自动处理起卦记录，以及删除账号不会停掉订阅。</p>
 <a class="back-top" href="#top">回到顶部 ↑</a>
 <h2 class="en-title" id="english" tabindex="-1" lang="en">Wengua Privacy Policy</h2>
 <div lang="en">
 <p class="date effective"><span>This version updated and effective December 30, 2026</span><span>First effective December 3, 2026</span><a href="#history-en">Update history</a></p>
-<p>Wengua Labs LLC (“we”) makes two products that share one Wengua account: Wengua Almanac (问卦•黄历) and Wengua · Plum Blossom I Ching (“the app”). This policy explains what we collect, how we use it, where it is kept, and how you can delete it. If you only use the Almanac, start with <a href="#almanac-en">section 6</a>. Signing in, purchases and deleting your account work the same for both (sections 2 to 5). Section 1 covers casts in the app.</p>
+<p>Wengua Labs LLC (“we”) makes two products that share one Wengua account: Wengua Almanac (<span class="nw">问卦•黄历</span>) and Wengua · Plum Blossom I Ching (“the app”). This policy explains what we collect, how we use it, where it is kept, and how you can delete it. If you only use the Almanac, start with <a href="#almanac-en">section 6</a>. Signing in, purchases and deleting your account work the same for both (sections 2 to 5). Section 1 covers casts in the app.</p>
 
 <h2>1. Your casts</h2>
 <p>To give you a reading, apply the daily limits and your membership, and let you see your earlier casts whenever you sign in (also on a new phone), our server records each cast under your account: the catalog number of the question, the options you chose (such as a year), the primary hexagram, the moving line, the month, and the date and method of the cast. The server takes the reading from our library using these.</p>
@@ -298,7 +299,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2>5. Deleting your account</h2>
 <p>In Plum Blossom, open Me › Settings and tap “Delete account” under Account; in the Almanac, tap “我的” (Me) › “我的账号” (My account) › “删除账号” (Delete account). This deletes your Wengua account for both products, with the records, saved readings, notes, follow-ups, purchase and credit records kept with it. Deleting your account does not cancel a subscription, whether bought on the web or on iPhone, so cancel it first where you bought it. If you have already deleted your account, use the link in your receipt email or write to us.</p>
 
-<h2 id="almanac-en" tabindex="-1">6. Wengua Almanac (问卦•黄历)</h2>
+<h2 id="almanac-en" tabindex="-1">6. Wengua Almanac (<span class="nw">问卦•黄历</span>)</h2>
 <p>Wengua Almanac (web version at wengualabs.com/huangli/app/) is also provided by Wengua Labs LLC and uses the same Wengua account: sign-in and what we keep when you sign in are as in section 2, and it uses the services in section 4 (Cloudflare also hosts the Almanac web version and its calculation service). Unlike the app, the Almanac does not keep your lookups on our server. Only if you sign in and turn on “存到账号” (Save to account) yourself is a copy of the records described below kept on our server. It is off by default.</p>
 
 <h3>Complete records stored on your device</h3>
@@ -351,12 +352,12 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>The Almanac likewise shows no ads, does not track you across other apps or websites, and does not sell personal information.</p>
 
 <h2>7. Children</h2>
-<p>Neither Wengua · Plum Blossom I Ching (<span class="nw">问卦•梅花易数</span>) nor Wengua Almanac (问卦•黄历) is directed to children under 13, and we do not knowingly collect their personal information. A child’s name, birth date and similar details that a parent enters under “My family” in Wengua Almanac are kept on the parent’s own device by default. If the parent turns on “存到账号” (Save to account), a copy is also kept in the parent’s account and can be deleted at any time. When picking a day for the child, the page sends the child’s birth-year stem-branch and other relevant calculation details to our server. It omits the child’s name and full birth date. The server discards the details after calculation. Before sharing, please review images, text and links as described in section 6. If you are a parent or guardian and find that your child has given us personal information, write to us and we will delete it.</p>
+<p>Neither Wengua · Plum Blossom I Ching (<span class="nw">问卦•梅花易数</span></span>) nor Wengua Almanac (<span class="nw">问卦•黄历</span>) is directed to children under 13, and we do not knowingly collect their personal information. A child’s name, birth date and similar details that a parent enters under “My family” in Wengua Almanac are kept on the parent’s own device by default. If the parent turns on “存到账号” (Save to account), a copy is also kept in the parent’s account and can be deleted at any time. When picking a day for the child, the page sends the child’s birth-year stem-branch and other relevant calculation details to our server. It omits the child’s name and full birth date. The server discards the details after calculation. Before sharing, please review images, text and links as described in section 6. If you are a parent or guardian and find that your child has given us personal information, write to us and we will delete it.</p>
 
 <h2>8. Changes and contact</h2>
 <p>If this policy changes, we will update this page and its date. Questions: <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>.</p>
 <h2 id="history-en" tabindex="-1">Update history</h2>
-<p class="date">First effective December 3, 2026; section 6 on Wengua Almanac (问卦•黄历) added December 9, 2026, and sign-in, payment, Almanac membership and share-link details updated the same day. Clarified unsynced records, Almanac calculations and sharing, and cancellation on December 12, 2026. December 29, 2026: added “Save to account”, further records kept on the device, and reminders, phone calendar, compass and feedback. On the same day we also described the website’s visit statistics, the anonymous ID used when you subscribe without signing in, and where to delete your account in each product. December 30, 2026: stated who keeps the email entered at checkout, how the server processes casts automatically, and that deleting an account does not stop a subscription.</p>
+<p class="date">First effective December 3, 2026; section 6 on Wengua Almanac (<span class="nw">问卦•黄历</span>) added December 9, 2026, and sign-in, payment, Almanac membership and share-link details updated the same day. Clarified unsynced records, Almanac calculations and sharing, and cancellation on December 12, 2026. December 29, 2026: added “Save to account”, further records kept on the device, and reminders, phone calendar, compass and feedback. On the same day we also described the website’s visit statistics, the anonymous ID used when you subscribe without signing in, and where to delete your account in each product. December 30, 2026: stated who keeps the email entered at checkout, how the server processes casts automatically, and that deleting an account does not stop a subscription.</p>
 </div>
   <a class="back-top" href="#top">回到顶部 · Back to top ↑</a>
   </div>
@@ -397,6 +398,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   }
   if (spots.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
   // 常用词不拆两行，段尾不剩一个字；与 apps/mobile/src/keepTail.ts 同一段、同一份词表
+  document.addEventListener('copy', function (e) { var s = String(getSelection()); if (s.indexOf('\u2060') < 0) return; e.clipboardData.setData('text/plain', s.replace(/\u2060/g, '')); e.preventDefault(); }); // 不折行用的隐形字符不带进剪贴板
   var split = new RegExp('告诉 严谨 陆续 我们 没有 推荐 推出 订阅 取消 账号 古籍 古书 古法 原书 原文 起卦 断语 应期 问卦 黄历 梅花 登录 退款 付款 扣款 电脑 手机 网页 日子 时辰 宜忌 会员 产品 免费 试用 服务 删除 保存 资料 设备 隐私 出处 依据 浏览器 服务器 验证码 找不到 日课单 北京 住宅 不顺 好日子 对错 情况 遇到 对照 卦例 月令 公开 一篇 自己 复合 香火 当天 提醒 起名 合婚 方位'.split(' ').join('|'), 'g'), tail = /([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;
   document.querySelectorAll('h1, h2, h3, p, li').forEach(function (el) {
     var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;

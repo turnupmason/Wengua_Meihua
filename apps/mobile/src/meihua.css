@@ -100,3 +100,6 @@
 /* App 里的介绍层：Safari 把「不拆词」的整句当成格子的最小宽度，会顶出屏幕 */
 .ww.is-app :is(.sh-hero-in, .pipe, .hl-promo, .hl-rows) > * { min-width: 0; }
 .ww.is-app :is(.sh-lead, .sh-free, .pipe p, #today p, #today span, #today li) { word-break: normal; overflow-wrap: anywhere; }
+
+/* 四个古例：平色底，和下一段价格之间只一条线 */
+.ww.ww:not(.is-app) .ledger { background: var(--xuan-2); border-bottom: 0; }

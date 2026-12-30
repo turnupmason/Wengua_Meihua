@@ -24,7 +24,7 @@
 <script>try{var t=localStorage.getItem('wengua.web.theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-829b53eb.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-516e174c.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -136,11 +136,11 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 .sf { padding: 48px 0 24px; background: #1d2c28; color: var(--ya-2); font-size: 14px; line-height: 1.7; }
 .lost + .sf { border-top: 1px solid var(--gold-rule); }
 .sf p { margin: 0; }
-.sf p a { display: inline-flex; align-items: center; min-height: 44px; }
+.sf p a { overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
 .sf-in { display: grid; gap: 28px; }
 .sf .sf-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .sf-brand b { font: 400 18px var(--song); letter-spacing: .12em; color: var(--ya); }
-.sf-links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 20px; }
+.sf-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
 .sf-links div { display: flex; flex-direction: column; }
 .sf-links b { margin-bottom: 4px; font-weight: 600; color: var(--jin); }
 .sf-links a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
@@ -150,6 +150,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 /* 断行：句末标点不带前一个字下去；Chrome 用 pretty，Safari 的 pretty 会整段重排，不用 */
 :is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (font: -apple-system-body) { :is(p, li) { text-wrap-style: auto; } }
+#site-content { scroll-margin-top: 88px; }
 </style>
 </head>
 <body id="top">
@@ -173,8 +174,8 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2>一、适用范围</h2>
 <p>本条款适用于公司提供的以下产品，包括它们的 App、网页版和相关服务（下称「本服务」）：</p>
 <ul>
-  <li><b><span class="nw">问卦•梅花易数</span></b>：梅花易数起卦、断语、问事录、卦册、收藏、笔记、应期回访与会员。</li>
-  <li><b>问卦•黄历</b>：今日宜忌、按要办的事选日子、日课单与打印、起名、解梦等工具与会员；网页版在 <a href="/huangli/app/">wengualabs.com/huangli/app/</a>。</li>
+  <li><b><span class="nw">问卦•梅花易数</span></span></b>：梅花易数起卦、断语、问事录、卦册、收藏、笔记、应期回访与会员。</li>
+  <li><b><span class="nw">问卦•黄历</span></b>：今日宜忌、按要办的事选日子、日课单与打印、起名、解梦等工具与会员；网页版在 <a href="/huangli/app/">wengualabs.com/huangli/app/</a>。</li>
   <li>公司网站 wengualabs.com。</li>
 </ul>
 <p>第一至第九条适用于全部产品；第十、十一条是各产品特有的约定。在 App Store 下载的 App，同时适用 Apple 的<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">标准最终用户许可协议（EULA）</a>；两者不一致时，就你与我们之间的关系以本条款为准，但不影响 Apple 依其协议享有的权利。</p>
@@ -187,12 +188,12 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 <h2 id="membership" tabindex="-1">三、会员订阅与免费试用</h2>
 <p>部分功能需要会员。各产品的会员内容、价格和周期，以购买页面显示的为准；购买前请看清。会员只供你本人及按第二条在你账号上一起使用的家人使用，不得转让、出租或转售。</p>
-<p>免费试用：页面标明有免费试用的方案，试用期内取消不收费（在 App 内开通的，请在试用结束前至少 24&nbsp;小时取消，否则 Apple 可能已经扣款）；试用结束时未取消，即自动转为付费订阅并开始扣款。每个账号（在 App 内购买时为每个 Apple 账户）限试用一次。问卦•黄历的试用见第十一条。</p>
+<p>免费试用：页面标明有免费试用的方案，试用期内取消不收费（在 App 内开通的，请在试用结束前至少 24&nbsp;小时取消，否则 Apple 可能已经扣款）；试用结束时未取消，即自动转为付费订阅并开始扣款。每个账号（在 App 内购买时为每个 Apple 账户）限试用一次，<span class="nw">问卦•黄历</span>和<span class="nw">问卦•梅花易数</span>分开算。<span class="nw">问卦•黄历</span>的试用见第十一条。</p>
 
 <h2 id="renew" tabindex="-1">四、自动续费与取消</h2>
 <ul>
   <li><b>在 App 内购买</b>：付款从你的 Apple 账户扣除。订阅会自动续费，除非你在本期结束前至少 24&nbsp;小时关闭自动续费。可在 Apple 账户设置的「订阅」中管理或取消。</li>
-  <li><b>在网页上购买</b>：用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 经 RevenueCat 处理。订阅到期自动续费，可随时在网页版的「管理订阅」里取消（<span class="nw">问卦•梅花易数</span>在「会员」页，问卦•黄历在右上角「我的」›「我的账号」里），或用付款后收到的邮件里的链接取消。</li>
+  <li><b>在网页上购买</b>：用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 经 RevenueCat 处理。订阅到期自动续费，可随时在网页版的「管理订阅」里取消（<span class="nw">问卦•梅花易数</span></span>在「会员」页，<span class="nw">问卦•黄历</span>在右上角「我的」›「我的账号」里），或用付款后收到的邮件里的链接取消。</li>
 </ul>
 <p>取消后，已付的这一期结束前仍可使用会员功能，到期后不再续费。价格如有调整，会依法律和 Apple 的规则事先告知；你不同意的，可在下次续费前取消。</p>
 
@@ -221,16 +222,16 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>本服务按「现状」提供。我们会尽力保证内容准确、服务稳定，但不保证本服务不中断、没有错误，也不保证任何结果。在法律允许的最大范围内：我们不对因使用或无法使用本服务、或依本服务内容作出的决定所造成的间接、附带或后果性损失负责；我们对你承担的全部责任，以你在事件发生前十二个月内为本服务实际支付的金额为限。法律不允许排除或限制的责任，不受本条影响。</p>
 <p>我们可能调整、暂停或停止某项功能。停止付费功能的，会提前告知，并按适用规则处理已付费用。</p>
 
-<h2>十、<span class="nw">问卦•梅花易数</span>的特别约定</h2>
+<h2>十、<span class="nw">问卦•梅花易数</span></span>的特别约定</h2>
 <ul>
   <li>免费用户每天可问的事数、看到的断语范围有限，会员与解锁次数可看更多；具体以 App 内说明为准。解锁次数用于打开单次断语，用过不退。</li>
   <li>同一件事在短期内重复起卦，App 会先提醒你；断语以第一次为准。</li>
   <li>应期回访是供你自己记录与对照的工具，不代表我们对应期的保证。</li>
 </ul>
 
-<h2 id="almanac" tabindex="-1">十一、问卦•黄历的特别约定</h2>
+<h2 id="almanac" tabindex="-1">十一、<span class="nw">问卦•黄历</span>的特别约定</h2>
 <ul>
-  <li><b>会员</b>：黄历会员现有包月与包年两种方案（目前包月&nbsp;5.99&nbsp;美元、包年&nbsp;29.99&nbsp;美元，以购买页面为准）。<span class="nw">问卦•梅花易数</span>的会员同样可以使用黄历的会员功能。</li>
+  <li><b>会员</b>：黄历会员现有包月与包年两种方案（目前包月&nbsp;5.99&nbsp;美元、包年&nbsp;29.99&nbsp;美元，以购买页面为准）。<span class="nw">问卦•梅花易数</span></span>的会员同样可以使用黄历的会员功能。</li>
   <li><b>免费试用</b>：没试用过黄历会员的账号可先免费试用 7&nbsp;天，每个账号限一次；要先填付款方式，第 8&nbsp;天起扣款。试用资格与首次扣款日以付款确认页为准。月付、年付合计一次，在 App 内购买时为每个 Apple 账户一次。试用期间可随时取消，App 内开通的请在试用结束前至少 24&nbsp;小时取消。黄历不另送新账号会员天数。</li>
   <li><b>择日结论</b>：每天的宜忌、等级与候选日，是按古籍所载规则推算并合看的结果，不同书、不同流派的说法可能不同。我们可能依古籍整理的进展调整规则，同一天的结论因此可能与以前查到的不同。</li>
   <li><b>日课单（择日师与家用）</b>：用「日课单」为委托人或自家出具的日课表，所定日期、时辰与署名意见由出具的人（择日师或你自己）决定并负责；本服务只提供推算与排版工具，不是日课的出具方，也不对择日师与委托人之间的约定承担责任。委托资料只存在你自己的设备上；择日师为他人出具时，应事先取得委托人同意，并自行妥善保管。</li>
@@ -247,7 +248,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <div class="contact">问题与建议请来信：<a href="mailto:support@wengualabs.com">support@wengualabs.com</a><span>Wengua Labs LLC</span></div>
 
 <h2 id="history" tabindex="-1">更新记录</h2>
-<p class="date">首次生效：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;9&nbsp;日（同日更新：登录方式、问卦•黄历的免费试用、管理订阅的位置、家人共用账号）。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;12&nbsp;日补充试用资格与首次扣款日的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日写明「存到账号」，以及哪些账号可以试用、第 8&nbsp;天起扣款。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;30&nbsp;日写明 App 内试用要提前 24&nbsp;小时取消、删除账号不会取消任何订阅，以及断语怎样写成。</p>
+<p class="date">首次生效：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;9&nbsp;日（同日更新：登录方式、<span class="nw">问卦•黄历</span>的免费试用、管理订阅的位置、家人共用账号）。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;12&nbsp;日补充试用资格与首次扣款日的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日写明「存到账号」，以及哪些账号可以试用、第 8&nbsp;天起扣款。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;30&nbsp;日写明 App 内试用要提前 24&nbsp;小时取消、删除账号不会取消任何订阅，以及断语怎样写成。</p>
 <a class="back-top" href="#top">回到顶部 ↑</a>
 <h2 class="en-title" id="english" tabindex="-1" lang="en">Wengua Labs Terms of Use</h2>
 <div lang="en">
@@ -257,8 +258,8 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2>1. Scope</h2>
 <p>These terms cover the following products, including their apps, web versions and related services (“the Service”):</p>
 <ul>
-  <li><b>Wengua · Plum Blossom I Ching (<span class="nw">问卦•梅花易数</span>)</b>: casting, readings, records, the hexagram book, saved readings, notes, follow-ups and membership.</li>
-  <li><b>Wengua Almanac (问卦•黄历)</b>: daily dos and don’ts, picking a day for a task, practitioner date reports and printing, baby naming, dream reading and other tools, and membership; the web version is at <a href="/huangli/app/">wengualabs.com/huangli/app/</a>.</li>
+  <li><b>Wengua · Plum Blossom I Ching (<span class="nw">问卦•梅花易数</span></span>)</b>: casting, readings, records, the hexagram book, saved readings, notes, follow-ups and membership.</li>
+  <li><b>Wengua Almanac (<span class="nw">问卦•黄历</span>)</b>: daily dos and don’ts, picking a day for a task, practitioner date reports and printing, baby naming, dream reading and other tools, and membership; the web version is at <a href="/huangli/app/">wengualabs.com/huangli/app/</a>.</li>
   <li>The company website wengualabs.com.</li>
 </ul>
 <p>Sections 1–9 apply to all products; sections 10 and 11 apply to each product. Apps downloaded from the App Store are also subject to Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>; between you and us these terms prevail where the two differ, without affecting Apple’s rights under its agreement.</p>
@@ -271,7 +272,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 <h2>3. Memberships and free trials</h2>
 <p>Some features require a membership. What each membership includes, its price and its period are as shown on the purchase page; please check them before you buy. A membership is for you and the family members who use your account under section 2, and may not be transferred, rented or resold.</p>
-<p>Free trials: where a plan offers one, cancel during the trial and nothing is charged (if you started it in an app, cancel at least 24 hours before the trial ends, or Apple may already have charged you); if not cancelled, it becomes a paid subscription when the trial ends. One free trial per account (per Apple Account for in-app purchases). For the Almanac trial see section 11.</p>
+<p>Free trials: where a plan offers one, cancel during the trial and nothing is charged (if you started it in an app, cancel at least 24 hours before the trial ends, or Apple may already have charged you); if not cancelled, it becomes a paid subscription when the trial ends. One free trial per account, counted separately for the Almanac and Plum Blossom (per Apple Account for in-app purchases). For the Almanac trial see section 11.</p>
 
 <h2>4. Automatic renewal and cancellation</h2>
 <ul>
@@ -312,7 +313,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <li>Follow-ups are a tool for your own records and comparison, not a guarantee of timing.</li>
 </ul>
 
-<h2>11. Wengua Almanac (问卦•黄历)</h2>
+<h2>11. Wengua Almanac (<span class="nw">问卦•黄历</span>)</h2>
 <ul>
   <li><b>Membership</b>: Almanac membership is offered monthly or yearly (currently US$5.99 a month or US$29.99 a year; the purchase page governs). A Wengua · Plum Blossom membership also gives access to Almanac member features.</li>
   <li><b>Free trial</b>: an account that has not tried Almanac membership before may start with a 7-day free trial; a payment method is needed first, and charging starts on day 8. The payment confirmation page shows eligibility and the first charge date. Cancel at any time during the trial; if you started it in an app, at least 24 hours before it ends. One trial per account (monthly and yearly together; per Apple Account for in-app purchases). The Almanac does not give new accounts any free member days.</li>
@@ -371,6 +372,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   }
   if (spots.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
   // 常用词不拆两行，段尾不剩一个字；与 apps/mobile/src/keepTail.ts 同一段、同一份词表
+  document.addEventListener('copy', function (e) { var s = String(getSelection()); if (s.indexOf('\u2060') < 0) return; e.clipboardData.setData('text/plain', s.replace(/\u2060/g, '')); e.preventDefault(); }); // 不折行用的隐形字符不带进剪贴板
   var split = new RegExp('告诉 严谨 陆续 我们 没有 推荐 推出 订阅 取消 账号 古籍 古书 古法 原书 原文 起卦 断语 应期 问卦 黄历 梅花 登录 退款 付款 扣款 电脑 手机 网页 日子 时辰 宜忌 会员 产品 免费 试用 服务 删除 保存 资料 设备 隐私 出处 依据 浏览器 服务器 验证码 找不到 日课单 北京 住宅 不顺 好日子 对错 情况 遇到 对照 卦例 月令 公开 一篇 自己 复合 香火 当天 提醒 起名 合婚 方位'.split(' ').join('|'), 'g'), tail = /([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;
   document.querySelectorAll('h1, h2, h3, p, li').forEach(function (el) {
     var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;

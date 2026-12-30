@@ -12,7 +12,7 @@
 <script>try{var t=localStorage.getItem('wengua.web.theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-829b53eb.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-516e174c.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -124,11 +124,11 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 .sf { padding: 48px 0 24px; background: #1d2c28; color: var(--ya-2); font-size: 14px; line-height: 1.7; }
 .lost + .sf { border-top: 1px solid var(--gold-rule); }
 .sf p { margin: 0; }
-.sf p a { display: inline-flex; align-items: center; min-height: 44px; }
+.sf p a { overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
 .sf-in { display: grid; gap: 28px; }
 .sf .sf-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .sf-brand b { font: 400 18px var(--song); letter-spacing: .12em; color: var(--ya); }
-.sf-links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 20px; }
+.sf-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
 .sf-links div { display: flex; flex-direction: column; }
 .sf-links b { margin-bottom: 4px; font-weight: 600; color: var(--jin); }
 .sf-links a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
@@ -138,6 +138,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 /* 断行：句末标点不带前一个字下去；Chrome 用 pretty，Safari 的 pretty 会整段重排，不用 */
 :is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (font: -apple-system-body) { :is(p, li) { text-wrap-style: auto; } }
+#site-content { scroll-margin-top: 88px; }
 </style>
 </head>
 <body id="top">
@@ -155,10 +156,10 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <section class="head"><div class="in">
     <p class="code">404</p>
     <h1 id="site-content" tabindex="-1"><span class="nw">这个地址</span><span class="nw">没有页面。</span></h1>
-    <p>可能是地址打错了，或者这一页已经搬走。<span class="nw">下面是常去的地方；</span>还是找不到，<span class="nw">请来信</span> <a class="nw" href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
+    <p>可能是地址打错了，或者这一页已经搬走。<span class="nw">下面是常去的地方；</span>还是找不到，<span class="nw">请来信</span> <a style="overflow-wrap:anywhere" href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
     <ul class="go">
       <li><a href="/huangli/app/"><b>打开黄历</b><span>看今日宜忌，按要办的事选日子</span></a></li>
-      <li><a href="/meihua"><b>问卦•梅花易数</b><span>即将上线，先看看断语怎么写</span></a></li>
+      <li><a href="/meihua"><b><span class="nw">问卦•梅花易数</span></b><span>即将上线，先看看断语怎么写</span></a></li>
       <li><a href="/"><b>Wengua Labs 首页</b><span>两款产品与公司介绍</span></a></li>
     </ul>
   </div></section>
@@ -199,6 +200,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   }
   if (spots.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
   // 常用词不拆两行，段尾不剩一个字；与 apps/mobile/src/keepTail.ts 同一段、同一份词表
+  document.addEventListener('copy', function (e) { var s = String(getSelection()); if (s.indexOf('\u2060') < 0) return; e.clipboardData.setData('text/plain', s.replace(/\u2060/g, '')); e.preventDefault(); }); // 不折行用的隐形字符不带进剪贴板
   var split = new RegExp('告诉 严谨 陆续 我们 没有 推荐 推出 订阅 取消 账号 古籍 古书 古法 原书 原文 起卦 断语 应期 问卦 黄历 梅花 登录 退款 付款 扣款 电脑 手机 网页 日子 时辰 宜忌 会员 产品 免费 试用 服务 删除 保存 资料 设备 隐私 出处 依据 浏览器 服务器 验证码 找不到 日课单 北京 住宅 不顺 好日子 对错 情况 遇到 对照 卦例 月令 公开 一篇 自己 复合 香火 当天 提醒 起名 合婚 方位'.split(' ').join('|'), 'g'), tail = /([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;
   document.querySelectorAll('h1, h2, h3, p, li').forEach(function (el) {
     var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;

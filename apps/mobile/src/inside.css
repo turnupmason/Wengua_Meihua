@@ -73,7 +73,7 @@
 #site-content .sh-hero-in .sh-ctas .btn { height: auto; min-height: 48px; font-size: 16px; }
 #site-content .sh-hero-shot .card-jian { box-shadow: 0 20px 44px -16px #020d0966; }
 #site-content .sh-hero-shot .xiang > small { font: 14px/1.6 var(--sans); letter-spacing: .025em; }
-#site-content .sh-hero-shot .xiang h3 { font-size: clamp(20px, 2vw, 24px); }
+#site-content .sh-hero-shot .xiang :is(h2, h3) { font-size: clamp(20px, 2vw, 24px); }
 #site-content .sh-hero-shot .trio {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
