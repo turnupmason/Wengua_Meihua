@@ -284,7 +284,7 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
       { q: '免费能用什么？', a: (MEIHUA_OPEN ? '' : '梅花易数尚未开放起卦。上线后，') + '每天起一卦，看简断；每天的黄历宜忌、问事录（以前起过的卦）、藏经阁（六十四卦和《梅花易数》原文）都免费。想看某一卦的全文与应期，可以单买一篇，1.99 美元一篇。起过的卦随时打开再看，不计次数。' },
       { q: '会员怎么收费？', a: '月度会员 14.99 美元 / 月，每天三卦；年度会员 69.99 美元 / 年，每天五卦，折合每月约 5.83 美元。' + TRIAL_NOTE + '会员看断语全文与应期，黄历择日与依据也一直可用。不想订阅，可以单买一篇 1.99 美元，或一次买 5 篇 7.99 美元，不过期。' },
       { q: '怎么取消订阅？', a: '在 iPhone 上买的：在 iPhone 的「设置」里点你的名字，进「订阅」，选问卦•梅花易数取消。在网页上用银行卡买的：在梅花易数网页版打开「会员」，点「管理订阅」取消，或用付款后收到的邮件里的链接。取消后本期结束前仍可使用。' },
-      { q: '网页上能付款吗？', a: (MEIHUA_OPEN ? '能。' : '起卦还没上线，现在不用付款。上线后，') + '网页上可用银行卡、Apple Pay 或 Google Pay 付款（由 Stripe 处理），iPhone 上在问卦 App 里购买' + (MEIHUA_OPEN ? '' : '（App 还没上架）') + '。会员和单买的篇数跟着账号走，用同一账号登录，两边都能用。' },
+      { q: '网页上能付款吗？', a: (MEIHUA_OPEN ? '能。' : '起卦还没上线，现在不用付款。上线后，') + '网页上可用银行卡、Apple Pay 或 Google Pay 付款（由 Stripe 处理），iPhone 上在问卦•梅花易数 App 里购买' + (MEIHUA_OPEN ? '' : '（App 还没上架）') + '。会员和单买的篇数跟着账号走，用同一账号登录，两边都能用。' },
     ],
   },
   {
@@ -670,7 +670,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
               <br />
               做有出处的易学应用。
             </h1>
-            <p className="lead">Wengua Labs 做易学与术数的应用：一部一部整理古籍，做成普通人用得上的工具，每个结论都写明出自哪部书。</p>
+            <p className="lead">Wengua Labs 做易学与术数的应用：<span className="nw">一部一部</span>整理古籍，做成普通人用得上的工具，每个结论都写明出自哪部书。</p>
             <figure className="co-sign">
               <BrandMark className="co-mark" />
               <figcaption>我们的标志：门里一个兑卦。《说卦》说「兑为口」，门中有口，就是「问」。</figcaption>
@@ -696,7 +696,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
       <section className="sh-sec" id="how">
         <div className="wrap">
           <h2 className="sec">古籍为本，有据可查</h2>
-          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/huangli/#example">看一例搬家择日</a>，对照八部书的说法和当天的提醒。</p>
+          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/huangli/#example"><span className="nw">看一例</span>搬家择日</a>，对照八部书的说法和当天的提醒。</p>
           <div className="sh-pillars">
             <article><h3>引文照录</h3><p>原文照录；个别订正的字，都注明原作什么、据哪里改。</p></article>
             <article><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日综合八部择日书，再按事项和已填资料考虑事主生年、住宅朝向。</p></article>
@@ -1456,7 +1456,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <h2 className="sec">问卦示例</h2>
               <p className="sec-lead">假设你 {sample.castingLabel}中午刚面完一家公司，在等通知，选「<span className="nw">这次面试</span><span className="nw">能通过吗？</span>」，按这一刻的年月日时起卦。</p>
               <p className="mh-sum">
-                午年 {time.yearBranchNumber}、冬月 {time.lunarMonth}、初四 {time.lunarDay}，合 {upper}，除以八余 {upper % 8}，上卦为坎；加午时 {time.hourBranchNumber}，合 {lower}，除以八余 {lower % 8}，下卦为巽；再除以六余 {lower % 6}，九五动。<span className="nw">得{sample.names[0]}，</span><span className="nw">{sample.monthBranch}月。</span>
+                午年 {time.yearBranchNumber}、冬月 {time.lunarMonth}、初四 {time.lunarDay}，合 {upper}，除以八余 {upper % 8}，上卦为坎；加午时 {time.hourBranchNumber}，合 {lower}，除以八余 {lower % 8}，下卦为巽；再除以六余 {lower % 6}，九五动。动在上卦，所以上坎为用、下巽为体。<span className="nw">得{sample.names[0]}，</span><span className="nw">{sample.monthBranch}月。</span>
               </p>
               <div className="sh-demo">
                 <article className="sh-read">

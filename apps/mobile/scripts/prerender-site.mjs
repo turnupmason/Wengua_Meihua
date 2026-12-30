@@ -1,7 +1,7 @@
 // 官网三页（/、/about、/meihua）打包时就把正文写进各自的 HTML：dist-web/home.html、about.html、meihua.html。
 // 慢网先看到字，脚本到了再接手（src/site/main.tsx）。只动 dist-web；iOS 用的 dist/ 与 App 的 index.html 不变。
 // 接在 scripts/pack-web.mjs 之后：`npm run build:web`。
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -65,6 +65,11 @@ ${page === 'home' ? `<script type="application/ld+json">${JSON.stringify({'@cont
 </html>
 `);
   }
+  // 页面、样式里引用的 /fonts/ 都要真的在：少一个，浏览器会改抓几百 KB 的整套字
+  const refs = new Set([...readdirSync(out).filter((f) => f.endsWith('.html')).map((f) => join(out, f)), ...readdirSync(join(out, 'assets')).filter((f) => f.endsWith('.css')).map((f) => join(out, 'assets', f))]
+    .flatMap((f) => readFileSync(f, 'utf8').match(/\/fonts\/[\w.-]+\.woff2/g) ?? []));
+  const lost = [...refs].filter((r) => !existsSync(join(out, r)));
+  if (lost.length) throw new Error(`引用了不存在的字体：${lost.join('、')}`);
   console.log(`dist-web: home.html, about.html, meihua.html（${entry.file}）`);
 } finally {
   rmSync(tmp, { recursive: true, force: true });
