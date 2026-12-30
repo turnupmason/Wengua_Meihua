@@ -9,6 +9,8 @@
  * - /_data/*: the 断语 library and the data the lookup reads. Packed beside the page
  *   (scripts/pack-web.mjs) but never served: only this Worker reads it, through the ASSETS binding.
  * - /assets/*: the page's scripts and styles; one that does not exist is a 404, never the page.
+ * - /: the homepage, written out at build time (home.html, scripts/prerender-site.mjs; /about and /meihua have
+ *   their own files too). index.html stays the app's empty shell, for /app and what is under it.
  * - Everything else is the web app itself (static files, straight from the assets).
  */
 import { handleReadingRequest } from '../server/reading';
@@ -93,6 +95,7 @@ export default {
     // The web app lives at wengualabs.com now: an old address (a bookmark, a sign-in link) is sent on,
     // path and query kept (the browser keeps any #fragment).
     if (url.hostname === 'app.wengualabs.com') return Response.redirect(`${HOME}${url.pathname}${url.search}`, 301);
+    if (url.pathname === '/') return env.ASSETS.fetch(new Request(`${url.origin}/home`, request));
     return env.ASSETS.fetch(request);
   },
 };

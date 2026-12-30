@@ -9,7 +9,7 @@ const env = {
 };
 const go = async (p, m = 'GET') => (await worker.fetch(new Request('https://wengualabs.com' + p, { method: m }), env)).status;
 for (const p of ['/', '/index.html', '/about', '/meihua', '/app', '/app/', '/app/x', '/api/reading', '/assets/a.js', '/legal/privacy.html', '/?code=1']) assert.equal(await go(p), 200, p);
-for (const p of ['/nope', '/about/x', '/meihuax', '/huangli/nope', '/welcome']) assert.equal(await go(p), 404, p);
+for (const p of ['/nope', '/about/x', '/meihuax', '/huangli/nope', '/welcome', '/manifest.json', '/site.webmanifest']) assert.equal(await go(p), 404, p);
 assert.equal(await go('/nope', 'POST'), 200);
 assert.equal(await go('/huangli/app/'), 200);
 assert.equal(await go('/huangli/api/almanac'), 200);

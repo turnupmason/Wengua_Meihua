@@ -1,0 +1,10 @@
+/* 官网三页不载入 App 的 styles.css，这里只补它要用的几条底子。 */
+:root { --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); }
+/* 不含 U+2060（keepTail 用的不断行符）与 U+3000：字库里没有，不排除的话浏览器会为它们去下整套 */
+@font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; background: #f8f5ec; }
+body { font: 16px/1.75 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; text-rendering: optimizeLegibility; }
+button, input { font: inherit; color: inherit; }
+p, li, dd, blockquote, figcaption { line-break: strict; word-break: normal; overflow-wrap: break-word; }

@@ -46,11 +46,9 @@ it('从页脚跨页打开方法时，焦点直接落在指定章节', () => {
 });
 
 
-it('账号区直达取消步骤和黄历数据说明', () => {
+it('首页三条用处各带一个去处，账号的事一行指到帮助', () => {
   const { container } = render(<WebWelcome {...props} page="home" />);
-  for (const href of ['/support#cancel', '/privacy#almanac']) {
-    expect(container.querySelector(`.hm-acct a[href="${href}"]`)).not.toBeNull();
-  }
+  expect([...container.querySelectorAll('.hm-uses a')].map((a) => a.getAttribute('href'))).toEqual(['/huangli/#books', '/huangli/#why', '/huangli/#pro', '/support']);
 });
 
 it('黄历介绍和问答区分天文台对照表与日干支算法', () => {

@@ -4,7 +4,19 @@
 const WORD = /[^\s，。、；：！？）」』》”’.,;:!?)]/; // 只有标点的文字节点（如链接后的「。」）跳过，往前找
 export const TAIL = /([^\s⁠])([㐀-鿿豈-﫿][\s，。、；：！？）」』》”’.,;:!?)]*)$/;
 
+/** 常用的词不拆在两行（浏览器按字断行，会断成「古｜籍」）。词表与静态页内联的那份一致，见 tests/site-pages.test.ts。 */
+export const WORDS = '告诉 严谨 陆续 我们 没有 推荐 推出 订阅 取消 账号 古籍 古书 古法 原书 原文 起卦 断语 应期 问卦 黄历 梅花 登录 退款 付款 扣款 电脑 手机 网页 日子 时辰 宜忌 会员 产品 免费 试用 服务 删除 保存 资料 设备 隐私 出处 依据 浏览器 服务器 验证码 找不到 日课单';
+const SPLIT = new RegExp(WORDS.split(' ').join('|'), 'g');
+
 export function keepTail(root: ParentNode) {
+  root.querySelectorAll('p, li, dd, figcaption').forEach((el) => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode() as Text | null; n; n = walk.nextNode() as Text | null) {
+      if (n.parentElement?.closest('a, button')) continue; // 链接、按钮的名字保持原样，读屏和查找都认它
+      const joined = n.data.replace(SPLIT, (w) => [...w].join('\u2060'));
+      if (joined !== n.data) n.data = joined;
+    }
+  });
   root.querySelectorAll('p, li, dd, summary, figcaption, span, b').forEach((el) => {
     if ((el.textContent ?? '').trim().length < 3) return; // 两个字的（品牌「问卦」、按钮「黄历」）不碰
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);

@@ -72,6 +72,7 @@ const APP_PAGES = /^\/(index\.html|about\/?|meihua\/?|app(\/.*)?)?$/;
 export function isUnknownPage(request, path) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return false;
   if (APP_PAGES.test(path) || path.startsWith('/api/') || path.startsWith('/_data/')) return false;
+  if (/^\/(manifest\.json|site\.webmanifest)$/.test(path)) return true; // 没有这两个文件，原来回的是首页 HTML、状态 200
   if (/\.[A-Za-z0-9]+$/.test(path)) return false;
   return true;
 }

@@ -13,8 +13,11 @@ import { Capacitor } from '@capacitor/core';
 import { CLOUD, native } from '../services/cloud';
 import { BrandMark, HuangliMark, MeihuaMark } from './BrandMark';
 import { useBackLayer } from './edgeSwipe';
+import { useWebTheme } from './webTheme';
+import { SITE_META } from '../site/meta';
 import '../web-welcome.css';
 import '../site.css';
+import '../site-shell.css';
 import { AlmanacLeaf, AlmanacSheet } from './AlmanacSheet';
 import { ymd } from '../domain/almanacShared';
 import sample from '../data/webSample.json';
@@ -591,30 +594,6 @@ interface Props {
   onClose?: () => void;
 }
 
-const THEME_KEY = 'wengua.web.theme';
-/** 日间或夜间：记住访客上次的选择，没选过就跟随系统。 */
-function useWebTheme(): [boolean, () => void] {
-  const [dark, setDark] = useState(() => {
-    try {
-      const saved = localStorage.getItem(THEME_KEY);
-      if (saved) return saved === 'dark';
-    } catch {
-      /* private mode */
-    }
-    return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-  });
-  const toggle = () =>
-    setDark((d) => {
-      try {
-        localStorage.setItem(THEME_KEY, d ? 'light' : 'dark');
-      } catch {
-        /* private mode */
-      }
-      return !d;
-    });
-  return [dark, toggle];
-}
-
 /** iPhone / iPad 上的浏览器（不是 App 本身）。 */
 function iosBrowser() {
   if (typeof navigator === 'undefined' || native()) return false;
@@ -674,15 +653,14 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
             <p className="co-state">已上线</p>
           </div>
         </div>
-        <p className="co-what">按要办的事挑日子。八部择日古书合看，定出上吉到大凶五等，每个结论都写明出自哪部书。另有起名、合婚、解梦、看方位等 20 项推算。</p>
+        <p className="co-what">按要办的事挑日子。八部择日古书合看，定出上吉到大凶五等，每个结论都写明出自哪部书。另有起名、合婚、解梦、看方位等 <span className="nw">21 项推算。</span></p>
         <ul className="co-facts">
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日古书合看</li>
-          <li><b>免费</b>每日宜忌，不用登录，没有广告</li>
+          <li><b>免费</b><span>每日宜忌，不用登录。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
-        <p className="co-price"><a href="/huangli/#price">会员价格 ›</a></p>
         <div className="co-ctas">
-          <a className="btn gold" href="/huangli/app/">打开黄历</a>
+          <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
           <a className="btn line" href="/huangli">了解黄历</a>
         </div>
       </article>
@@ -696,7 +674,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         </div>
         <p className="co-what">问一件具体的事，按《梅花易数》古法起卦，读为这一盘写定的断语：有出处，有应期，对错公开。</p>
         <ul className="co-facts">
-          <li><b>4,608</b>篇断语，逐情形写定</li>
+          <li><b>4,608</b>种情形，每一问都分开写</li>
           <li><b>到日</b>应期换算成具体日子</li>
           <li><b>公开</b>网上卦例逐一对照，断错的也列出</li>
         </ul>
@@ -738,10 +716,10 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         </div>
         <div className="strip">
           {/* 117 件事、八部书写在下面的产品卡里，这里不重复 */}
-          <div><b>58</b><span>部典籍，其中古籍 48 部，在问卦•黄历里可读可查</span></div>
+          <div><b>58</b><span>部典籍，<span className="nw">其中古籍 48 部，</span>在问卦•黄历里可读可查</span></div>
           <div><b>2</b><span>款产品，一个问卦账号通用</span></div>
           <div><b>20+</b><span>部易学古籍，校理为梅花易数断语的依据</span></div>
-          <div><b>0</b><span>广告与追踪，不出售任何数据</span></div>
+          <div><b>0</b><span>广告；不跨站追踪，也不出售任何数据</span></div>
         </div>
       </section>
 
@@ -753,7 +731,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
             <article><h3>引文不改字</h3><p>引用的原文不改字，订正的地方注明出处。</p></article>
             <article><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日综合八部古书，再按事项和已填资料考虑事主生年、住宅朝向。</p></article>
             <article><h3>人工审读</h3><p>梅花易数的断语经人工逐篇审读；择日规则每一条都有古籍依据。</p></article>
-            <article><h3>对错公开</h3><p>卦例对照连断错的一并列出；古书说法不同的，各书原话都看得到。</p></article>
+            <article><h3>对错公开</h3><p>卦例对照连断错的一并列出；古书说法不同的，各书怎么说，都列得出来。</p></article>
           </div>
         </div>
       </section>
@@ -762,14 +740,14 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         <div className="wrap">
           <h2 className="co-band-h">我们的产品</h2>
           <Products onStart={onStart} onMeihua={onMeihua} />
-          <p className="co-later"><span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。</p>
+          <p className="co-later"><span className="nw">大六壬、奇门、紫微</span>等门类<span className="nw">陆续推出。</span></p>
         </div>
       </section>
 
       <section className="sh-sec" id="contact">
         <div className="wrap">
           <h2 className="sec"><span className="nw">有问题、有建议，</span><span className="nw">欢迎来信</span></h2>
-          <p className="sec-lead">来信请寄 <a href={MAIL}>support@wengualabs.com</a>。一件事后来怎样了、哪里写得不对，都欢迎告诉我们。</p>
+          <p className="sec-lead">来信请寄 <a href={MAIL}>support@wengualabs.com</a>。用着哪里不顺、哪里写得不对，都可以说。</p>
         </div>
       </section>
 
@@ -795,8 +773,11 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
   );
 }
 
+/** 网页上整页滚动（空格、PageDown、End 才管用，手机地址栏才收得起来）；App 里的介绍层照旧在自己的框里滚。 */
+const scrollerOf = (box: HTMLElement) => (box.classList.contains('is-app') ? box : document.documentElement);
+
 function returnPoint(box: HTMLElement, link: HTMLAnchorElement) {
-  return { top: box.scrollTop, index: [...box.querySelectorAll('a')].indexOf(link), href: link.getAttribute('href') };
+  return { top: scrollerOf(box).scrollTop, index: [...box.querySelectorAll('a')].indexOf(link), href: link.getAttribute('href') };
 }
 
 function isAlmanacLink(path?: string) {
@@ -810,7 +791,7 @@ function rememberSource(e: React.MouseEvent<HTMLDivElement>) {
   window.history.replaceState({ ...window.history.state, wwReturn: returnPoint(e.currentTarget, link) }, '');
 }
 
-function CompanyHome({ dark, onStart, onMeihua }: { dark: boolean; onStart: () => void; onMeihua: (e: React.MouseEvent) => void }) {
+function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: React.MouseEvent) => void }) {
   return (
     <>
       <section className="sh-hero co-hero">
@@ -830,8 +811,9 @@ function CompanyHome({ dark, onStart, onMeihua }: { dark: boolean; onStart: () =
             </ul>
           </div>
           <a className="hm-phone" href="/huangli/app/" tabIndex={-1} aria-hidden="true">
-            {/* 图由黄历 Worker 提供；它还没更新时退回早就在线上的那张 */}
-            <img src={dark ? '/huangli/img/hero-dark.webp' : '/huangli/img/hero.webp'} width={390} height={800} alt="" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/huangli/img/today.webp'; }} />
+            {/* 深浅各一张，CSS 只显示一张，藏着的那张不会下载（lazy） */}
+            <img className="is-day" src="/huangli/img/hero.webp" width={390} height={800} alt="" loading="lazy" />
+            <img className="is-night" src="/huangli/img/hero-dark.webp" width={390} height={800} alt="" loading="lazy" />
           </a>
         </div>
       </section>
@@ -839,20 +821,31 @@ function CompanyHome({ dark, onStart, onMeihua }: { dark: boolean; onStart: () =
         <div className="wrap">
           <h2 className="co-band-h">两款产品，都从古籍来</h2>
           <Products onStart={onStart} onMeihua={onMeihua} />
-          <p className="co-later">Wengua Labs 一部一部整理择日与易学古籍，<span className="nw">大六壬、奇门、紫微</span>等门类陆续推出。<a className="hm-more" href="/huangli/app/gengxin">更新记录与上架消息</a></p>
+          <p className="co-later">Wengua Labs 一部一部整理择日与易学古籍，<span className="nw">大六壬、奇门、紫微</span>等门类<span className="nw">陆续推出。</span></p>
+          <a className="hm-more" href="/huangli/app/gengxin">更新记录与上架消息 ›</a>
         </div>
       </section>
-      <section className="sh-sec hm-acct" id="account">
-        <div className="wrap hm-acct-in">
-          <div>
-            <h2 className="sec"><span className="nw">一个问卦账号，</span><span className="nw">两款通用</span></h2>
-            <p className="hm-acct-lead">梅花易数的问事录、笔记和收藏登录后随账号同步。<span className="nw">黄历的「我家」、</span>日课单和起名收藏默认只存在当前浏览器里，换设备前请先备份。</p>
+      <section className="sh-sec hm-uses" id="uses">
+        <div className="wrap">
+          <h2 className="sec"><span className="nw">书能翻，</span><span className="nw">钟点对得上，</span><span className="nw">几件事一起排</span></h2>
+          <div className="hm-three">
+            <article>
+              <h3>58 部典籍，自己也能翻</h3>
+              <p>古籍 48 部，当代 10 部。其中 9 部能读原书字句，其余逐卷整理要点，配白话讲解。</p>
+              <a className="hm-more" href="/huangli/#books">看有哪些书 ›</a>
+            </article>
+            <article>
+              <h3>人在海外，看当地几点</h3>
+              <p>同是 2027 年 4 月 17 日，洛杉矶办大事的好时辰是<span className="nw">当地下午 13–15 点，</span>那时北京已是<span className="nw">第二天清早 4–6 点。</span></p>
+              <a className="hm-more" href="/huangli/#why">看时辰怎么换算 ›</a>
+            </article>
+            <article>
+              <h3>装修到入住，一次排好</h3>
+              <p>开工、安门、安灶、入宅、安床，五个日子排成一张日课单，能打印，能存图。</p>
+              <a className="hm-more" href="/huangli/#pro">看日课单 ›</a>
+            </article>
           </div>
-          <dl>
-            <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱<span className="nw">验证码登录。</span>{' '}<a className="hm-more" href="/support#login">登录帮助</a></dd></div>
-            <div><dt>会员</dt><dd>黄历会员月付 5.99 美元、年付 29.99 美元，只含黄历；梅花易数会员（含永久会员）也能用黄历会员功能。<br />{TRIAL_NOTE}未取消会<span className="nw">自动续费。</span><br />扣款后，已开始的这一期一般不退剩余天数；重复扣、误扣，或因我们的原因用不了的，30 天内来信，核实后原路退。{' '}<a className="hm-more" href="/support#cancel">如何取消订阅</a></dd></div>
-            <div><dt>隐私</dt><dd>不投放广告，不追踪，不出售任何数据；选日子只把推算要用的条件<span className="nw">发给服务器。</span>{' '}<a className="hm-more" href="/privacy#almanac">黄历隐私说明</a></dd></div>
-          </dl>
+          <p className="hm-help" id="account">一个问卦账号，两款产品通用。<span className="nw">登录、会员、退款怎么办，</span><a href="/support">看帮助 ›</a></p>
         </div>
       </section>
     </>
@@ -868,11 +861,18 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   const root = useRef<HTMLDivElement>(null);
   const [dark, toggleTheme] = useWebTheme();
   const previousPage = useRef(page);
+  // 离开官网（进 App）时把整页滚动关掉，App 的各页在自己的框里滚。
+  useLayoutEffect(() => {
+    if (onClose) return;
+    document.documentElement.classList.add('is-site');
+    return () => document.documentElement.classList.remove('is-site');
+  }, [onClose]);
   useLayoutEffect(() => {
     if (onClose) return;
     const box = root.current;
     if (!box) return;
-    // .ww 自己滚动，浏览器只会自动还原文档滚动。跨页要等 React 提交新的正文。
+    // 浏览器会自己还原滚动，但那时 React 还没换上新的正文；跨页要等提交之后再放一次。
+    const view = document.documentElement;
     const restore = () => {
       const main = box.querySelector('main');
       if (!main) return;
@@ -881,19 +881,19 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         const link = box.querySelectorAll('a')[from.index];
         const origin = link?.getAttribute('href') === from.href && link.getClientRects().length
           ? link : box.querySelector<HTMLButtonElement>('.sn-menu');
-        box.scrollTop = from.top;
+        view.scrollTop = from.top;
         if (origin && origin.getClientRects().length) {
           const focusOrigin = () => {
             origin.focus({ preventScroll: true });
             const rect = origin.getBoundingClientRect();
             const inset = origin.closest('header') ? 0 : box.querySelector('header')?.offsetHeight ?? 0;
-            if (rect.top < inset || rect.bottom > box.clientHeight) origin.scrollIntoView?.({ block: 'center' });
+            if (rect.top < inset || rect.bottom > view.clientHeight) origin.scrollIntoView?.({ block: 'center' });
           };
           focusOrigin();
           // Chromium 可能在 popstate 之后执行原生锚点滚动，撤销刚才的焦点。
           if (window.location.hash) requestAnimationFrame(() => {
             if (origin.isConnected && document.activeElement === document.body && window.history.state?.wwReturn === from) {
-              box.scrollTop = from.top;
+              view.scrollTop = from.top;
               focusOrigin();
             }
           });
@@ -905,7 +905,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         focusSection(target);
         target.scrollIntoView?.({ block: 'start' });
       } else {
-        box.scrollTop = 0;
+        view.scrollTop = 0;
         focusSection(main);
       }
     };
@@ -932,18 +932,20 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   }, [page, onClose]);
   useEffect(() => {
     if (onClose) return;
-    document.title = page === 'about' ? '关于我们 · Wengua Labs' : page === 'home' ? '问卦：挑个好日子，也告诉你为什么好 | Wengua Labs' : '问卦•梅花易数';
+    document.title = SITE_META[page].title;
   }, [page, onClose]);
-  // 网页版：.ww 是盖在 body 上的固定层，body 自己的底色会在橡皮筋回弹和 Safari 底栏露出来——跟着日／夜换；
+  // 网页版：整页滚动（site-shell.css 的 html.is-site）；body 自己的底色会在橡皮筋回弹和 Safari 底栏露出来——跟着日／夜换；
   // 状态栏色取顶栏（日夜都是墨绿 #1d2c28）。离开时还原（index.html 与 App 共用，不改文件）。
   useEffect(() => {
     if (onClose) return;
     const html = document.documentElement;
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     const prev = [html.style.backgroundColor, document.body.style.backgroundColor, meta?.content ?? ''] as const;
+    html.style.colorScheme = dark ? 'dark' : 'light';
     html.style.backgroundColor = document.body.style.backgroundColor = dark ? '#171f1d' : '#f8f5ec';
     if (meta) meta.content = '#1d2c28';
     return () => {
+      html.style.colorScheme = '';
       html.style.backgroundColor = prev[0];
       document.body.style.backgroundColor = prev[1];
       if (meta) meta.content = prev[2];
@@ -959,10 +961,10 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
     mo.observe(box, { childList: true, subtree: true, characterData: true });
     return () => { mo.disconnect(); cancelAnimationFrame(raf); };
   }, [onClose]);
-  // Things rise into place as they scroll into view (none when motion is reduced).
+  // App 内的介绍层：滚到才浮现。网页不做：正文先由 HTML 给出，脚本到了再藏起来会闪一下。
   useEffect(() => {
     const box = root.current;
-    if (!box || typeof IntersectionObserver === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (!onClose || !box || typeof IntersectionObserver === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const sel = '.ww-band .kicker, .ww-band h2.sec, .ww-band .sec-lead, .proof-nums > div, .pcase, .rd-main, .rd-box, .origin > div, .ww-plan, .faq, .model, .pipe > div, .ltable-wrap, .cmp, .ocase, .tally > div, .strip > div';
     const seen = new WeakSet<Element>();
     const io = new IntersectionObserver((entries) => {
@@ -989,7 +991,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
       io.disconnect();
       mo.disconnect();
     };
-  }, [page]);
+  }, [page, onClose]);
 
   // 仅应用内的介绍层拦截返回。官网若注册空回调，会不断补入空历史项，吞掉前进。
   useBackLayer(() => onClose?.(), 2, !!onClose);
@@ -1010,7 +1012,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
       if (section) {
         focusSection(section);
         if (anchor) section.scrollIntoView({ block: 'start' });
-        else if (box) box.scrollTop = 0;
+        else if (box) scrollerOf(box).scrollTop = 0;
       }
       return;
     }
@@ -1130,7 +1132,6 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <span>梅花</span>登录
             </button>
           )}
-          {!onClose && menuBtn}
           {companyPage ? (
             <>
               <a className="sn-go" href="/huangli/app/">打开黄历</a>
@@ -1142,7 +1143,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               {!MEIHUA_OPEN ? '问事录与账号' : signedIn ? '进入问卦' : '开始问卦'}
             </button>
           ) : null}
-          {onClose && menuBtn}
+          {menuBtn}
         </div>
       </div>
       {menu && (
@@ -1159,6 +1160,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
     </header>
   );
 
+  // 与 site/public 四张静态页、/huangli/ 同一套页脚。App 里（onClose）不出现黄历。
   const foot = (
     <footer className="sf">
       <div className="wrap sf-in">
@@ -1167,37 +1169,30 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <BrandMark />
             <b>Wengua Labs</b>
           </p>
-          <p>做易学与术数的应用。</p>
-          <p>
-            <a href={MAIL}>support@wengualabs.com</a>
-          </p>
+          <p>做有出处的黄历与易学应用。</p>
         </div>
         <nav className="sf-links" aria-label="页脚">
-          {!onClose && (
-            <div>
-              <b>问卦•黄历</b>
-              <a href="/huangli">产品介绍</a>
-              <a href="/huangli/#price">价格</a>
-              <a href="/huangli/app/">打开黄历</a>
-            </div>
-          )}
           <div>
-            <b className="nw">问卦•梅花易数</b>
-            <a href="/meihua#method" onClick={go('welcome', 'method')}>我们的方法</a>
-            <a href="/meihua#reading" onClick={go('welcome', 'reading')}>一次问卦</a>
-            {(onClose || MEIHUA_OPEN) && <a href="/meihua#price" onClick={go('welcome', 'price')}>价格</a>}
-            <a href="/meihua#faq" onClick={go('welcome', 'faq')}>常见问题</a>
+            <b>产品</b>
+            {!onClose && <a href="/huangli/">问卦•黄历</a>}
+            {!onClose && <a href="/huangli/zeri/">按事看吉日</a>}
+            <a href="/meihua" onClick={go('welcome')}>问卦•梅花易数</a>
+          </div>
+          <div>
+            <b>支持</b>
+            <a href="/support">帮助</a>
+            {onClose ? <a href="/meihua#faq" onClick={go('welcome', 'faq')}>常见问题</a> : <a href="/huangli/#faq">常见问题</a>}
+            <a href={MAIL}>联系我们</a>
           </div>
           <div>
             <b>公司</b>
             <a href="/about" onClick={go('about')}>关于我们</a>
-            <a href="/privacy">隐私政策</a>
             <a href="/terms">使用条款</a>
-            <a href="/support">帮助</a>
+            <a href="/privacy">隐私政策</a>
           </div>
         </nav>
       </div>
-      <p className="wrap sf-legal">依传统易学所作的解读，供参考，不是对未来的保证。<span className="nw">© 2026 Wengua Labs LLC</span></p>
+      <div className="wrap"><p className="sf-legal"><span>© 2026 Wengua Labs LLC</span><span>传统民俗文化，仅供参考</span></p></div>
     </footer>
   );
 
@@ -1352,7 +1347,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   );
 
   const content = page === 'home' ? (
-    <CompanyHome dark={dark} onStart={onStart} onMeihua={go('welcome')} />
+    <CompanyHome onStart={onStart} onMeihua={go('welcome')} />
   ) : page === 'welcome' ? (
         <>
           {/* 首屏（2026-12-03 用户：官网首页就是介绍我们公司，点「开始问卦」再去起卦）。 */}

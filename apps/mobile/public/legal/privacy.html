@@ -1,208 +1,171 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>隐私政策 · Wengua Labs Privacy Policy</title>
-<meta name="description" content="问卦•梅花易数与问卦•黄历收集哪些信息、怎么用、存在哪里，以及你怎样删除。What Wengua Labs collects, how it is used and kept, and how to delete it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>隐私政策 | Wengua Labs</title>
+<meta name="description" content="问卦•黄历与问卦•梅花易数收集哪些信息、怎么用、存在哪里，以及你怎样删除。">
 <link rel="canonical" href="https://wengualabs.com/privacy">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/icon.png" type="image/png">
-<link rel="apple-touch-icon" href="https://wengualabs.com/apple-touch-icon.png">
-<meta name="theme-color" content="#1d2c28">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wengua Labs">
-<meta property="og:title" content="隐私政策 · Wengua Labs Privacy Policy">
-<meta property="og:description" content="问卦•梅花易数与问卦•黄历收集哪些信息、怎么用、存在哪里，以及你怎样删除。What we collect, how we use and keep it, and how to delete it.">
+<meta property="og:title" content="隐私政策 | Wengua Labs">
+<meta property="og:description" content="问卦•黄历与问卦•梅花易数收集哪些信息、怎么用、存在哪里，以及你怎样删除。">
 <meta property="og:url" content="https://wengualabs.com/privacy">
 <meta property="og:image" content="https://wengualabs.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="挑个好日子，也告诉你为什么好。旁边是一例：腊月丙寅日搬家，八部古书各怎么说。">
+<meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1d2c28">
 <script>try{var t=localStorage.getItem('wengua.web.theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
-  /* 与 wengualabs.com 首页同一风格（2026-12-02）。 */
-  @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-  @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; } /* 宋体里「•」是全角宽；只含这一个字、字宽 460 的小字体垫在前面（site/make-dot-font.py） */
-  :root { --lu: #1d2c28; --jin: #d8bd86; --ya: #f1ebdd; --ya-2: rgba(241, 235, 221, .8); --gold-rule: rgba(216, 189, 134, .26);
-    --xuan: #f8f5ec; --mo: #211f1a; --mo-2: #4a453c; --mo-3: #665f52; --zhu: #9e382c; --tong: #805713; --rule: rgba(31, 28, 23, .14);
-    --song: 'WenguaDotHeading', 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif; --sans: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--xuan); color: var(--mo); font: 16px/1.85 var(--sans); }
-  a { color: var(--mo); text-decoration-color: var(--jin); text-underline-offset: 3px; }
-  .head { background: radial-gradient(ellipse 70% 80% at 72% 45%, #24362f 0%, #1d2c28 55%, #1d2c28 100%); color: var(--ya); }
-  .head div { max-width: 820px; margin: 0 auto; padding: 64px 24px 56px; }
-  .head p { margin: 0; font-size: 14px; letter-spacing: .06em; color: var(--jin); }
-  .head h1 { margin: 14px 0 0; font: 400 44px/1.3 var(--song); letter-spacing: .05em; }
-  .head .sub { margin-top: 12px; font-size: 15px; letter-spacing: .02em; color: var(--ya-2); }
-  main { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
-  main h1 { font: 400 clamp(32px, 4vw, 44px)/1.35 var(--song); margin: 0 0 6px; letter-spacing: .04em; }
-  main h2 { font: 400 22px/1.4 var(--song); margin: 40px 0 10px; padding-left: 12px; border-left: 3px solid var(--jin); letter-spacing: .04em; }
-  main h3 { font: 600 17px/1.5 var(--sans); margin: 24px 0 6px; }
-  p, li { margin: 8px 0; color: var(--mo-2); }
-  .effective { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
-  .effective a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
-  .date { color: var(--mo-3); font-size: 15px; }
-  hr { border: 0; border-top: 1px solid var(--rule); margin: 56px 0; }
-  .contact { margin: 0 0 8px; padding: 22px 26px; border-radius: 14px; background: var(--lu); color: var(--ya); }
-  .contact a { color: var(--jin); font-weight: 600; }
-  .contact span { color: var(--ya-2); font-size: 15px; }
-  @media (max-width: 760px) {
-    .head h1 { font-size: 32px; }
-    .head div { padding: 44px 20px 40px; }
-    main { padding: 28px 16px 64px; }
-  }
+/* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-953cdaec.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
+@font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
+@font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
+:root {
+  --lu: #1d2c28; --jin: #d8bd86; --ya: #f1ebdd; --ya-2: #cfcabb; --gold-rule: rgba(216, 189, 134, .26);
+  --xuan: #f8f5ec; --xuan-2: #f1ebdd; --mo: #211f1a; --mo-2: #4a453c; --mo-3: #665f52; --tong: #805713; --rule: rgba(31, 28, 23, .14);
+  --song: 'WenguaDotHeading', 'WenguaSiteHeading', 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif;
+  --sans: 'WenguaDotBody', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  color-scheme: light;
+}
+html.dark { --xuan: #171f1d; --xuan-2: #1c2623; --mo: #f1ebdd; --mo-2: #d9d1c0; --mo-3: #bbb3a2; --tong: #c9a86a; --rule: rgba(237, 227, 200, .2); color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: #1d2c28; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--xuan); color: var(--mo); font: 16px/1.8 var(--sans); -webkit-font-smoothing: antialiased; }
+[lang="en"] { --sans: 'WenguaDotBody', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-family: var(--sans); } /* 英文的引号用西文字形 */
+a { color: inherit; text-decoration-color: var(--jin); text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--tong); outline-offset: 3px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+.nw { white-space: nowrap; }
+/* 版心：内容最宽 1152，左右留白手机 16、宽屏 24；横屏刘海另外让开 */
+.in { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+@media (min-width: 720px) { .in { padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left)); } }
 
-  /* 顶栏、页脚、夜间（2026-12-09）：与首页同一套（apps/mobile/src/site.css 的 .sn、.sf）；四个静态页（support、privacy、terms、404）各带一份，改一处要四处同改。 */
-  .sn { position: sticky; top: 0; z-index: 20; background: #1d2c28; border-bottom: 1px solid var(--gold-rule); color: var(--ya); }
-  .sn a, .sf a { text-decoration: none; color: inherit; }
-  .sn-in { display: flex; align-items: center; gap: 8px; height: 60px; max-width: 1240px; margin: 0 auto; padding: 0 12px 0 16px; }
-  .sn-brand { display: flex; align-items: center; gap: 10px; flex: none; min-height: 44px; margin-right: auto; }
-  .sn-brand svg { width: 22px; height: 24px; fill: var(--jin); }
-  .sn-brand span { display: flex; flex-direction: column; line-height: 1.1; }
-  .sn-brand b { font: 400 18px var(--song); letter-spacing: .18em; color: var(--ya); }
-  .sn-brand small { margin-top: 3px; font: 600 12px var(--sans); letter-spacing: .12em; white-space: nowrap; color: var(--jin); }
-  html { background: #1d2c28; }  /* Safari 状态栏与上下回弹处取这个色：与顶栏、页脚同色 */
-  h1, h2, h3, .kicker { text-wrap: balance; }
-  body { hanging-punctuation: allow-end; } /* 句末「。，、」可悬在行外（只 Safari），免得前一字被带到下一行 */
-  :is(.sn-in, .sn-menu nav, .sf-in, .sf-legal, .head div, main) { border-left: env(safe-area-inset-left) solid transparent; border-right: env(safe-area-inset-right) solid transparent; } /* 横屏 iPhone 的刘海、灵动岛：内容让出安全区；竖屏、iPad、电脑上为 0 */
-  p, li, dd, summary { text-wrap-style: pretty; } @supports (font: -apple-system-body) { p, li, dd, summary { text-wrap-style: auto; } } /* Chrome 的 pretty 防段尾剩一个字；Safari 的 pretty 整段重排、右边空一截，不用 */
-  .sn-links { display: none; }
-  .sn .sn-go { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 10px; background: var(--ya); color: #171f1d; font: 600 15px var(--sans); white-space: nowrap; } /* 主按钮只有一种：墨绿底上米白底墨字，圆角 10，和首页、黄历介绍页、App 一致（第十轮 p31-5） */
-  .sn .sn-go:hover { filter: brightness(1.06); }
-  .sn-menu > summary { list-style: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; color: var(--ya-2); cursor: pointer; }
-  .sn-menu > summary::-webkit-details-marker { display: none; }
-  .sn-menu > summary:hover { color: var(--jin); }
-  .sn-menu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-  .sn-menu .x, .sn-menu[open] .bars { display: none; }
-  .sn-menu[open] .x { display: block; }
-  .sn-menu nav { position: absolute; left: 0; right: 0; top: 100%; display: flex; flex-direction: column; padding: 4px 16px 14px; background: #1d2c28; border-bottom: 1px solid var(--gold-rule); }
-  .sn-menu nav a { display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 4px; border-bottom: 1px solid rgba(216, 189, 134, .12); font: 16px var(--sans); color: var(--ya); }
-  .sn-menu nav a::after { content: '›'; color: var(--jin); font-size: 20px; }
-  .sn-menu nav a[aria-current] { color: var(--jin); }
-  .sn a:focus-visible, .sn summary:focus-visible, .sf a:focus-visible { outline: 2px solid var(--jin); outline-offset: 3px; border-radius: 4px; }
-  @media (min-width: 1080px) {
-    .sn-in { height: 68px; padding: 0 32px; gap: 28px; }
-    .sn-links { display: flex; align-items: center; gap: 22px; font: 15px var(--sans); color: var(--ya-2); white-space: nowrap; }
-    .sn-links a { padding: 10px 0; }
-    .sn-links a:hover, .sn-links a[aria-current] { color: var(--jin); }
-    .sn .sn-go { height: 40px; padding: 0 22px; font-size: 15px; }
-    .sn-menu { display: none; }
-  }
-  .sf { padding: 40px 0 28px; background: #1d2c28; color: rgba(241, 235, 221, .7); font: 14px/1.7 var(--sans); }
-  .sf-in, .sf-legal { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  .sf-in { display: grid; gap: 28px; }
-  .sf p { margin: 0 0 8px; color: inherit; }
-  .sf-brand { display: flex; align-items: center; gap: 10px; }
-  .sf-brand svg { width: 22px; height: 24px; fill: var(--jin); }
-  .sf-brand b { font: 400 18px var(--song); letter-spacing: .12em; color: var(--ya); }
-  .sf-co p { line-height: 1.8; max-width: 30em; }
-  .sf-co a { color: var(--jin); }
-  .sf-links { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .sf-links div { display: flex; flex-direction: column; gap: 2px; }
-  .sf-links b { margin-bottom: 6px; }
-  .sf-links a { padding: 5px 0; }
-  .sf-links b { font: 400 15px/1.6 var(--song); letter-spacing: .06em; color: var(--jin); }
-  .sf-links a:hover { color: var(--ya); }
-  .sf .sf-legal { margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(216, 189, 134, .14); font-size: 14px; color: rgba(241, 235, 221, .72); }
-  @media (min-width: 720px) {
-    .sf { padding: 56px 0 32px; }
-    .sf-in { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; }
-    .sf-links { grid-template-columns: repeat(3, auto); gap: 20px 56px; }
-    .sf .sf-legal { margin-top: 32px; }
-  }
-  /* 夜间：首页右上角选过就跟着它（localStorage wengua.web.theme），没选过跟系统 */
-  html.dark { --xuan: #171f1d; --mo: #f1ebdd; --mo-2: #d9d1c0; --mo-3: #bbb3a2; --rule: rgba(216, 189, 134, .2); --zhu: #ff9181; --tong: #c9a86a; --card: #232e29; color-scheme: dark; }
-  html.dark body { background: var(--xuan); }
-  html.dark .contact { border: 1px solid var(--gold-rule); }
-  /* 导航、页脚与正文同一条左边线（与首页、关于我们一致：1200 宽，留白 16／24），换页时标志不跳 */
-  .sn-in { max-width: 1200px; }
-  @media (min-width: 720px) { .sn-in { padding: 0 20px 0 24px; } .sn-menu nav { padding-left: 24px; padding-right: 24px; } }
-  @media (max-width: 719px) { .sf-in, .sf-legal { padding: 0 16px; } }
-  .nw { white-space: nowrap; } /* 产品名整块不断行 */
-  .page-index { display:flex; flex-wrap:wrap; gap:0 16px; margin:8px 0 20px; border-bottom:1px solid var(--rule); }
-  .page-index a { display:inline-flex; min-height:44px; align-items:center; min-width:44px; font-size:16px; text-underline-offset:4px; }
-  main :is(h1,h2,h3)[id] { scroll-margin-top:88px; }
-  main { overflow-wrap:anywhere; }
-  a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
-  .sn .sn-go, .sn-brand, .sn-links a, .sf-links a, .back-top { display: inline-flex; min-height: 44px; align-items: center; }
-  .sn-menu nav { max-height: calc(100dvh - 64px); overflow-y: auto; }
-  .sn-menu[open] summary { background: rgba(216, 189, 134, .16); }
-  :is(.sn, .sf) :focus-visible { outline: 2px solid var(--jin); outline-offset: 2px; }
+.sn-skip { position: fixed; z-index: 21; top: 6px; left: max(8px, env(safe-area-inset-left)); transform: translateY(-150%); padding: 0 16px; line-height: 48px; border-radius: 8px; background: var(--ya); color: #1d2c28; }
+.sn-skip:focus { transform: none; }
+.sn { position: sticky; top: 0; z-index: 20; background: #1d2c28; border-bottom: 1px solid var(--gold-rule); color: var(--ya); }
+.sn a, .sf a { text-decoration: none; }
+.sn-in { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+.sn-brand { display: flex; align-items: center; gap: 10px; flex: 0 1 auto; min-width: 0; min-height: 44px; margin-right: auto; }
+.sn-brand svg, .sf-brand svg { flex: none; width: 22px; height: 24px; fill: var(--jin); }
+.sn-brand span { display: flex; flex-direction: column; line-height: 1.1; }
+.sn-brand b { font: 400 18px var(--song); letter-spacing: .18em; }
+.sn-brand small { margin-top: 3px; font: 600 13px var(--sans); letter-spacing: .06em; white-space: nowrap; color: var(--jin); }
+.sn-links { display: none; }
+.sn-act { display: flex; align-items: center; gap: 6px; flex: none; }
+.sn-icon { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ya-2); cursor: pointer; list-style: none; }
+.sn-icon::-webkit-details-marker { display: none; }
+.sn-icon:hover { color: var(--jin); }
+.sn-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { display: none; }
+.sn-menu[open] .x { display: block; }
+.sn .sn-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #f1ebdd; color: #171f1d; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.sn .sn-go:hover { filter: brightness(1.06); }
+.sn-menu { margin-right: -12px; } /* 图标本身落在版心线上，点按区往外伸 */
+.sn-menu[open] summary { background: rgba(216, 189, 134, .16); color: var(--jin); }
+.sn-menu nav { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 61px); overflow-y: auto; padding: 4px 16px 14px; background: #1d2c28; border-bottom: 1px solid var(--gold-rule); }
+.sn-menu nav a { display: flex; align-items: center; justify-content: space-between; min-height: 50px; border-bottom: 1px solid rgba(216, 189, 134, .12); }
+.sn-menu nav a::after { content: '›'; color: var(--jin); font-size: 20px; }
+.sn [aria-current] { color: var(--jin); }
+:is(.sn, .sf, .head) :focus-visible { outline-color: var(--jin); }
+@media (min-width: 720px) { .sn-menu nav { padding: 4px 24px 14px; } }
+@media (min-width: 1080px) {
+  .sn-in { gap: 28px; min-height: 68px; }
+  .sn-links { display: flex; gap: 22px; font-size: 15px; color: var(--ya-2); white-space: nowrap; }
+  .sn-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  .sn-links a:hover { color: var(--jin); }
+  .sn-menu { display: none; }
+}
+@media (max-width: 359px) { .sn-in, .sn-act { gap: 2px; } .sn .sn-go { padding: 0 12px; } }
 
-  .sn-skip { position: fixed; z-index: 21; top: 6px; left: max(8px, env(safe-area-inset-left)); transform: translateY(-150%); padding: 0 16px; line-height: 48px; border-radius: 8px; background: var(--ya); color: var(--lu); }
-  .sn-skip:focus { transform: none; outline: 2px solid var(--jin); }
-  :is(main, .hero, .head) a { scroll-margin-top: 88px; }
-  :is(main, .lost) :is(h1, h2, h3, p)[tabindex="-1"]:focus { outline: none; } /* 跳到小节时标题已有金色下划线，不再套黑框 */
-  #site-content { scroll-margin-top: 104px; }
-  @media (max-width: 359px) { .sn .sn-go { padding-inline: 12px; } }
+/* 页头：四页同一条墨绿带 */
+.head { background: linear-gradient(160deg, #24362f, #1d2c28 60%); color: var(--ya); }
+.head .in { padding-top: 36px; padding-bottom: 32px; }
+.head h1 { margin: 0; font: 400 34px/1.36 var(--song); letter-spacing: .03em; text-wrap: balance; }
+.head p { margin: 10px 0 0; max-width: 45em; color: var(--ya-2); }
+.head .code { margin: 0 0 6px; font-size: 15px; color: var(--jin); }
+.head .when { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px; }
+@media (min-width: 720px) { .head .in { padding-top: 64px; padding-bottom: 56px; } .head h1 { font-size: 44px; } }
 
-  @media (max-width: 480px) {
-    .page-index { column-gap: 12px; }
-    .page-index a { font-size: 15px; }
-  }
-  .doc-body { min-width: 0; }
-  .doc-body :is(h1,h2,h3):target { text-decoration: underline; text-decoration-color: var(--jin); text-underline-offset: .24em; }
-  @media screen and (min-width: 1040px) and (min-height: 520px) {
-    .head div, main { max-width: 1080px; }
-    main { display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 64px; }
-    main > h1, .doc-body { grid-column: 2; }
-    main .page-index { grid-area: 1 / 1 / 3 / 2; position: sticky; top: 94px; align-self: start; flex-direction: column; border: 0; border-right: 1px solid var(--rule); margin: 0; }
-    .page-index a { text-decoration: none; }
-    .page-index a:hover, .page-index a:focus-visible { text-decoration: underline; }
-  }
+/* 正文：左边目录跟着走，右边长文约 720 宽 */
+main { flex: 1 0 auto; }
+main.in { padding-top: 12px; padding-bottom: 64px; }
+.page-index { display: flex; flex-wrap: wrap; gap: 0 20px; margin-bottom: 20px; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.page-index a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--mo-2); }
+.doc-body { min-width: 0; max-width: 720px; overflow-wrap: break-word; }
+.doc-body h2 { margin: 48px 0 10px; font: 400 24px/1.45 var(--song); letter-spacing: .03em; text-wrap: balance; }
+.doc-body h3 { margin: 28px 0 4px; font: 600 17px/1.6 var(--sans); }
+.doc-body :is(h2, h3, h4)[id] { scroll-margin-top: 88px; }
+.doc-body > :first-child, .doc-body h2 + h3 { margin-top: 0; }
+.doc-body :is(p, li) { margin: 8px 0; color: var(--mo-2); }
+.doc-body :is(ul, ol) { padding-left: 1.3em; }
+.doc-body b { color: var(--mo); }
+.doc-body .date { font-size: 15px; color: var(--mo-3); }
+.doc-body .en-title { margin-top: 0; padding-top: 48px; border-top: 1px solid var(--rule); font-size: 30px; }
+.contact { padding: 16px 20px; border: 1px solid var(--rule); border-radius: 12px; background: var(--xuan-2); }
+.contact :is(span, p) { display: block; margin: 0; font-size: 15px; color: var(--mo-2); }
+.back-top { display: inline-flex; align-items: center; min-height: 44px; margin: 20px 0; font-size: 15px; }
+@media (min-width: 1040px) {
+  main.in { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 88px; padding-top: 56px; padding-bottom: 96px; }
+  .page-index { position: sticky; top: 100px; align-self: start; flex-direction: column; max-height: calc(100vh - 120px); margin: 0; border: 0; overflow-y: auto; }
+  .page-index a { padding-left: 14px; border-left: 2px solid var(--rule); text-decoration: none; }
+  .page-index a:hover { color: var(--mo); }
+  .page-index a[aria-current] { border-color: var(--tong); color: var(--mo); font-weight: 600; }
+}
+@media (max-height: 480px) { .head .in { padding-top: 16px; padding-bottom: 14px; } .head h1 { font-size: 30px; } }
 
-  /* 顶栏始终保留菜单和黄历入口。只在品牌字标放不下时收起副标。 */
-  .sn-in { min-height: 60px; height: auto; }
-  .sn-brand { flex: 0 1 142px; min-width: 44px; container: wordmark / inline-size; }
-  .sn-brand svg, .sn-menu { flex: none; }
-  @container wordmark (width < 7.5em) { .sn-brand small { display: none; } }
-  @container wordmark (width < 4.5em) { .sn-brand svg { display: none; } }
-  @container wordmark (width < 3em) {
-    .sn-brand svg { display: block; }
-    .sn-brand span { display: none; }
-  }
-  @media (min-width: 1080px) { .sn-in { min-height: 68px; } }
-  .sf-in { overflow-wrap: anywhere; }
-  .sf-links .nw, .sf-legal .nw { white-space: normal; }
-  .sf, .head, .lost, .hero, .sec { hanging-punctuation: none; }
-  h2 .nw, .prod .nw { display: inline-block; max-width: 100%; white-space: normal; }
-  .sf-co, .sf-brand b { min-width: 0; }
-  .sf-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5em), 1fr)); }
-  @media (min-width: 720px) {
-    .sf-in { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; }
-    .sf-links { gap: 20px; }
-  }
+/* 404 的三个去处 */
+.go { max-width: 720px; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--gold-rule); }
+.go a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; padding: 16px 0; border-bottom: 1px solid var(--gold-rule); text-decoration: none; }
+.go b { flex: 0 0 9em; white-space: nowrap; font: 400 20px/1.5 var(--song); }
+.go span { flex: 1 1 14em; font-size: 15px; color: var(--ya-2); }
+.go a:hover b { color: var(--jin); }
+.lost { display: flex; flex-direction: column; background: #1d2c28; }
+.lost .head { flex: 1; }
+.lost .head .in { padding-bottom: 72px; }
 
-  .page-index a { max-width: 100%; }
-  .doc-body { hanging-punctuation: none; }
-  @media (max-height: 480px) {
-    main { padding-top: 14px; }
-    main h1 { font-size: 32px; }
-    .page-index { margin-bottom: 10px; }
-  }
+.sf { padding: 48px 0 24px; background: #1d2c28; color: var(--ya-2); font-size: 14px; line-height: 1.7; }
+.lost + .sf { border-top: 1px solid var(--gold-rule); }
+.sf p { margin: 0; }
+.sf-in { display: grid; gap: 28px; }
+.sf .sf-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.sf-brand b { font: 400 18px var(--song); letter-spacing: .12em; color: var(--ya); }
+.sf-links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 20px; }
+.sf-links div { display: flex; flex-direction: column; }
+.sf-links b { margin-bottom: 4px; font-weight: 600; color: var(--jin); }
+.sf-links a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.sf-links a:hover { color: var(--ya); }
+.sf .sf-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--gold-rule); font-size: 13px; }
+@media (min-width: 720px) { .sf { padding: 56px 0 28px; } .sf-in { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; } .sf-links { gap: 20px 72px; } }
+
+/* 断行：句末标点不带前一个字下去；Chrome 用 pretty，Safari 的 pretty 会整段重排，不用 */
+:is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (font: -apple-system-body) { :is(p, li) { text-wrap-style: auto; } }
 </style>
 </head>
 <body id="top">
 <a class="sn-skip" href="#site-content">跳到正文</a>
-<header class="sn"><div class="sn-in"><a class="sn-brand" href="https://wengualabs.com/" aria-label="问卦 Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a><nav class="sn-links" aria-label="网站导航"><a href="https://wengualabs.com/huangli">问卦•黄历</a><a href="https://wengualabs.com/meihua"><span class="nw">问卦•梅花易数</span></a><a href="https://wengualabs.com/about">关于我们</a><a href="https://wengualabs.com/about#en" lang="en">EN</a></nav><details class="sn-menu"><summary aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="https://wengualabs.com/huangli">问卦•黄历</a><a href="https://wengualabs.com/meihua"><span class="nw">问卦•梅花易数</span></a><a href="https://wengualabs.com/about">关于我们</a><a href="https://wengualabs.com/about#en" lang="en">English</a><a href="https://wengualabs.com/support">帮助</a></nav></details><a class="sn-go" href="https://wengualabs.com/huangli/app/">打开黄历</a></div></header>
-<script>
-var menu = document.querySelector('.sn-menu');
-document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
-});
-function dismiss(e) { if (!menu.contains(e.target)) menu.open = false; }
-document.addEventListener('focusin', dismiss);
-document.addEventListener('click', dismiss);
-matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.open = false; });
-</script>
-<main>
-<h1 id="site-content" tabindex="-1">隐私政策</h1>
+<header class="sn"><div class="in sn-in">
+  <a class="sn-brand" href="https://wengualabs.com/" aria-label="问卦 Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><path d="M20 18h13v7h-6v59h-7zM39 18h41v66h-7V25H39zM35 38h12v6H35zM53 38h12v6H53zM35 51h30v6H35zM35 64h30v6H35z"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a>
+  <nav class="sn-links" aria-label="网站导航"><a href="https://wengualabs.com/huangli">问卦•黄历</a><a href="https://wengualabs.com/meihua">问卦•梅花易数</a><a href="https://wengualabs.com/about">关于我们</a><a href="https://wengualabs.com/about#en" lang="en">EN</a></nav>
+  <div class="sn-act">
+    <button type="button" class="sn-icon" id="theme" aria-label="切换日间、夜间"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+    <a class="sn-go" href="https://wengualabs.com/huangli/app/">打开黄历</a>
+    <details class="sn-menu"><summary class="sn-icon" aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="https://wengualabs.com/huangli">问卦•黄历</a><a href="https://wengualabs.com/meihua">问卦•梅花易数</a><a href="https://wengualabs.com/about">关于我们</a><a href="https://wengualabs.com/support">帮助</a><a href="https://wengualabs.com/about#en" lang="en">English</a></nav></details>
+  </div>
+</div></header>
+<section class="head"><div class="in"><h1 id="site-content" tabindex="-1">隐私政策</h1><p class="when"><span>最近更新：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日</span><span>生效日期：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;3&nbsp;日</span><a href="#history">更新记录</a></p></div></section>
+<main class="in">
   <nav class="page-index" aria-label="本页目录"><a href="#almanac">黄历隐私</a><a href="#account">账号资料</a><a href="#casts">问事录同步</a><a href="#delete">删除账号</a><a href="#english" lang="en">English</a></nav>
   <div class="doc-body">
-<p class="date effective">最近更新　2026 年 12 月 29 日<span>生效日期　2026 年 12 月 3 日</span><a href="#history">更新记录</a></p>
 
-<p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：「问卦•黄历」和「<span class="nw">问卦•梅花易数</span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条讲「<span class="nw">问卦•梅花易数</span>」（下称“本应用”）的起卦记录。</p>
+<p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：「问卦•黄历」和「<span class="nw">问卦•梅花易数</span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条讲「<span class="nw">问卦•梅花易数</span>」（下称「本应用」）的起卦记录。</p>
 
 <h2 id="casts" tabindex="-1">一、起卦记录</h2>
 <p>为了给你断语、计算每日次数和会员权限，并让你登录后（包括换了手机）随时查看以前起过的卦，我们的服务器会把每次起卦记在你的账号下：所问问题在目录里的编号、你选的条件（如年份等选项）、本卦、动爻、月令、起卦日期和起卦方式。断语由服务器按这些信息从我们的断语库取出。</p>
@@ -219,11 +182,12 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 
 <h2>三、购买</h2>
 <p>在 iPhone 上，会员订阅和解锁次数通过 Apple 的 App 内购买完成，付款由 Apple 处理；在网页上，用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 处理。两种方式我们都拿不到你的银行卡或支付信息。我们通过 RevenueCat 核对购买，服务器上保存你的账号标识、购买记录、剩余解锁次数，以及哪一次起卦已用次数解锁。</p>
+<p>在「问卦•黄历」的 iPhone App 里，不登录也能订阅或恢复购买。这时我们用一个随机生成的匿名编号记录这笔订阅，不要你的姓名和邮箱；以后你登录了，再并到你的账号。</p>
 
 <h2>四、我们使用的服务</h2>
 <ul>
   <li>Supabase：账号、问事录、收藏与笔记、解锁次数的存储（服务器位于美国）。</li>
-<li>Cloudflare：网站 wengualabs.com、断语服务与黄历服务的托管；为传送网页和结果，会经手你的 IP 地址与请求，不另作他用。你在「问卦•黄历」里打开「存到账号」的，那份资料也存在 Cloudflare 上（见第六条）。</li>
+<li>Cloudflare：网站 wengualabs.com、断语服务与黄历服务的托管；为传送网页和结果，会经手你的 IP 地址与请求。它还替我们统计网站访问：每次打开网页，浏览器会把页面地址、浏览器种类和加载用时报给 Cloudflare，我们用来看访问量和加载快慢；不用 cookie，不识别你是谁，也不跨网站跟踪。你在「问卦•黄历」里打开「存到账号」的，那份资料也存在 Cloudflare 上（见第六条）。</li>
   <li>RevenueCat：App 内购买与订阅的核对，以及网页购买的结账页面。</li>
   <li>Stripe：网页上银行卡付款的处理。</li>
   <li>Apple、Google：你选择用它们登录时的身份验证。</li>
@@ -231,7 +195,7 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <p>我们不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
 <h2 id="delete" tabindex="-1">五、删除账号</h2>
-<p>在应用「我的 → 设置 → 账号与安全」里点「删除账号」，即可删除账号以及服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录。请先通过购买渠道<a href="https://wengualabs.com/terms#renew">取消订阅</a>。</p>
+<p>在「<span class="nw">问卦•梅花易数</span>」里，点「我的」›「设置」，在「账号与安全」一组点「删除账号」；在「问卦•黄历」里，点右上角「我的」›「我的账号」›「删除账号」。删除的是整个问卦账号，两款一起生效，包括服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录。请先通过购买渠道<a href="https://wengualabs.com/terms#renew">取消订阅</a>。</p>
 
 <h2 id="almanac" tabindex="-1">六、问卦•黄历</h2>
 <p>「问卦•黄历」（网页版在 wengualabs.com/huangli/app/）同样由 Wengua Labs LLC 提供，与本应用共用同一个问卦账号：登录方式和登录时保存的信息与第二条相同，用到的服务与第四条相同（Cloudflare 同样托管黄历网页版和推算服务）。和本应用不同，黄历不在服务器上保存你的查询记录。只有你自己登录后打开「存到账号」，才会把下面写明的资料存一份到服务器；默认不打开。</p>
@@ -263,8 +227,8 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 </ul>
 <p>永远不存的：日课单和客户的资料（名字里带「客户」的那套「我家」也不存），过世的人的生日和坟的朝向，家里有没有孕妇，拜哪几位神，人情账和每天顺不顺，字号、深浅色这类设备设置，以及我们认得出来的涉及看病、受伤、轻生的提问。</p>
 <p>这份资料存在 Cloudflare 的机房，机房位置由 Cloudflare 安排，可能不在你所在的国家或地区。它按账号分开存放，传送和存放都加密，只用来还给你本人，不做分析，不用于广告，也不提供给第三方。为了能还给你，我们的服务器读得出这份资料，所以这不是只有你自己能解开的端到端加密。</p>
-<p>几台设备都打开的，资料会合在一起：同一项以后改的为准，删掉的在各台设备上一起删掉。为此，删掉的那一项会留一个不带内容的记号，但记号里仍有这一项的编号（例如日期、称呼），最多留约 180 天。</p>
-<p>随时可以关掉。关掉时会问你账号里的那份要不要一起删；选删除，马上就取不到了。Cloudflare 为防故障保留的历史备份最多再留 30 天，到期自动清除，这期间我们不会拿它来恢复你已经删掉的资料。注销账号会一起删除这份资料。连续一年没有任何设备来存取过，也会自动删除。</p>
+<p>几台设备都打开的，资料会合在一起：同一项以后改的为准，删掉的在各台设备上一起删掉。为此，删掉的那一项会留一个不带内容的记号，但记号里仍有这一项的编号（例如日期、称呼），最多留约 180&nbsp;天。</p>
+<p>随时可以关掉。关掉时会问你账号里的那份要不要一起删；选删除，马上就取不到了。Cloudflare 为防故障保留的历史备份最多再留 30&nbsp;天，到期自动清除，这期间我们不会拿它来恢复你已经删掉的资料。注销账号会一起删除这份资料。连续一年没有任何设备来存取过，也会自动删除。</p>
 <p>打开了「存到账号」的，退出登录时会问你这台设备上的资料留着还是清掉。</p>
 
 <h3>提醒、手机日历、罗盘和反馈</h3>
@@ -278,7 +242,7 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <p>为防止等级被改动，会员分享选日链接时，服务器会按链接内容、生年干支、坐山、双方生肖和办事地时区等条件重新推算，结果一致才签名，算完不保存。打开带签名的选日链接时，网页会把链接中的分享参数和签名发给服务器核对。</p>
 
 <h3>会员查询与购买</h3>
-<p>打开网页版时，服务器用你的登录凭证查询会员状态：这个账号的问卦会员记录、是否为赠送会员，以及 RevenueCat 里这个账号的黄历会员（符合条件的账号可免费试用 7 天，每个账号一次；黄历不按注册时间另送会员）。查询只读，不写入。登录后，账号页会读取你在问卦里设的名字和头像来显示。黄历会员在网页上用银行卡、Apple Pay 或 Google Pay 购买，由 Stripe 经 RevenueCat 处理，我们拿不到你的银行卡信息；订阅可在「我的账号」里点「管理订阅」更换付款方式或取消。</p>
+<p>打开网页版时，服务器用你的登录凭证查询会员状态：这个账号的问卦会员记录、是否为赠送会员，以及 RevenueCat 里这个账号的黄历会员（符合条件的账号可免费试用 7&nbsp;天，每个账号一次；黄历不按注册时间另送会员）。查询只读，不写入。登录后，账号页会读取你在问卦里设的名字和头像来显示。黄历会员在网页上用银行卡、Apple Pay 或 Google Pay 购买，由 Stripe 经 RevenueCat 处理，我们拿不到你的银行卡信息；订阅可在「我的账号」里点「管理订阅」更换付款方式或取消。</p>
 
 <h3>删除账号</h3>
 <p>在黄历右上角「我的」›「我的账号」里点「删除账号」，与第五条相同：问卦账号及我们服务器上与之相关的记录一并删除，存到账号的黄历资料也一起删，梅花易数与黄历同时生效。开着的订阅请先在「管理订阅」里取消。设备上的资料按上面的方法另行清除。</p>
@@ -292,11 +256,9 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <p>政策如有变更，会在本页更新并注明日期。有任何问题，请写信至 <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
 
 <h2 id="history" tabindex="-1">更新记录</h2>
-<p class="date">生效日期：2026 年 12 月 3 日；2026 年 12 月 9 日加「问卦•黄历」一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026 年 12 月 12 日补充未同步资料、黄历推算与分享内容、取消订阅的说明。2026 年 12 月 29 日加「存到账号」一节，补写设备上保存的几样资料，以及提醒、手机日历、罗盘和反馈。</p>
+<p class="date">生效日期：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;3&nbsp;日；2026&nbsp;年&nbsp;12&nbsp;月&nbsp;9&nbsp;日加「问卦•黄历」一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;12&nbsp;日补充未同步资料、黄历推算与分享内容、取消订阅的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日加「存到账号」一节，补写设备上保存的几样资料，以及提醒、手机日历、罗盘和反馈；写明网站访问统计、不登录订阅时的匿名编号，以及两款各自删除账号的位置。</p>
 <a class="back-top" href="#top">回到顶部 ↑</a>
-<hr>
-
-<h1 id="english" tabindex="-1" lang="en">Wengua Privacy Policy</h1>
+<h2 class="en-title" id="english" tabindex="-1" lang="en">Wengua Privacy Policy</h2>
 <div lang="en">
 <p class="date effective">Last updated December 29, 2026<span>Effective December 3, 2026</span><a href="#history-en">Update history</a></p>
 <p>Wengua Labs LLC (“we”) makes two products that share one Wengua account: Wengua Almanac (问卦•黄历) and Wengua · Plum Blossom I Ching (“the app”). This policy explains what we collect, how we use it, where it is kept, and how you can delete it. If you only use the Almanac, start with <a href="#almanac-en">section 6</a>. Signing in, purchases and deleting your account work the same for both (sections 2 to 5). Section 1 covers casts in the app.</p>
@@ -316,11 +278,12 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 
 <h2>3. Purchases</h2>
 <p>On iPhone, subscriptions and reading credits are bought through Apple In-App Purchase and Apple processes payment; on the web, you pay by card, Apple Pay or Google Pay and Stripe processes payment. Either way we never see your card or payment details. We confirm purchases through RevenueCat. Our server keeps your account identifier, your purchase records, the credits you have left, and which casts you opened with a credit.</p>
+<p>In the Wengua Almanac iPhone app you can subscribe or restore a purchase without signing in. We then record the subscription under a randomly generated anonymous ID, without your name or email; if you sign in later, it is moved to your account.</p>
 
 <h2>4. Services we use</h2>
 <ul>
   <li>Supabase: storage for accounts, records, saved readings and notes, and credits (servers in the United States).</li>
-<li>Cloudflare: hosting for wengualabs.com, the reading service and the Almanac service; it handles your IP address and requests only to deliver pages and results. If you turn on “存到账号” (Save to account) in Wengua Almanac, that copy is also stored on Cloudflare (see section 6).</li>
+<li>Cloudflare: hosting for wengualabs.com, the reading service and the Almanac service; it handles your IP address and requests to deliver pages and results. It also provides our visit statistics: each time a page opens, your browser reports the page address, the browser type and the loading time to Cloudflare, and we use this to see how many visits we get and how fast pages load. It uses no cookies, does not identify you and does not follow you across websites. If you turn on “存到账号” (Save to account) in Wengua Almanac, that copy is also stored on Cloudflare (see section 6).</li>
   <li>RevenueCat: confirming in-app purchases and subscriptions, and the checkout page for web purchases.</li>
   <li>Stripe: card payments made on the web.</li>
   <li>Apple and Google: verifying your identity when you sign in with them.</li>
@@ -328,7 +291,7 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <p>We show no ads, do not track you across other apps or websites, and do not sell personal information.</p>
 
 <h2>5. Deleting your account</h2>
-<p>Tap “Delete account” under Me → Settings → Account to delete your account and the records, saved readings, notes, follow-ups, purchase and credit records kept with it. First cancel any subscriptions through the original purchase channel.</p>
+<p>In Plum Blossom, open Me › Settings and tap “Delete account” under Account; in the Almanac, tap “我的” (Me) › “我的账号” (My account) › “删除账号” (Delete account). This deletes your Wengua account for both products, with the records, saved readings, notes, follow-ups, purchase and credit records kept with it. First cancel any subscriptions through the original purchase channel.</p>
 
 <h2 id="almanac-en" tabindex="-1">6. Wengua Almanac (问卦•黄历)</h2>
 <p>Wengua Almanac (web version at wengualabs.com/huangli/app/) is also provided by Wengua Labs LLC and uses the same Wengua account: sign-in and what we keep when you sign in are as in section 2, and it uses the services in section 4 (Cloudflare also hosts the Almanac web version and its calculation service). Unlike the app, the Almanac does not keep your lookups on our server. Only if you sign in and turn on “存到账号” (Save to account) yourself is a copy of the records described below kept on our server. It is off by default.</p>
@@ -383,17 +346,58 @@ matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.
 <p>The Almanac likewise shows no ads, does not track you across other apps or websites, and does not sell personal information.</p>
 
 <h2>7. Children</h2>
-<p>Neither Wengua Meihua (<span class="nw">问卦•梅花易数</span>) nor Wengua Almanac (问卦•黄历) is directed to children under 13, and we do not knowingly collect their personal information. A child’s name, birth date and similar details that a parent enters under “My family” in Wengua Almanac are kept on the parent’s own device by default. If the parent turns on “存到账号” (Save to account), a copy is also kept in the parent’s account and can be deleted at any time. When picking a day for the child, the page sends the child’s birth-year stem-branch and other relevant calculation details to our server. It omits the child’s name and full birth date. The server discards the details after calculation. Before sharing, please review images, text and links as described in section 6. If you are a parent or guardian and find that your child has given us personal information, write to us and we will delete it.</p>
+<p>Neither Wengua · Plum Blossom I Ching (<span class="nw">问卦•梅花易数</span>) nor Wengua Almanac (问卦•黄历) is directed to children under 13, and we do not knowingly collect their personal information. A child’s name, birth date and similar details that a parent enters under “My family” in Wengua Almanac are kept on the parent’s own device by default. If the parent turns on “存到账号” (Save to account), a copy is also kept in the parent’s account and can be deleted at any time. When picking a day for the child, the page sends the child’s birth-year stem-branch and other relevant calculation details to our server. It omits the child’s name and full birth date. The server discards the details after calculation. Before sharing, please review images, text and links as described in section 6. If you are a parent or guardian and find that your child has given us personal information, write to us and we will delete it.</p>
 
 <h2>8. Changes and contact</h2>
 <p>If this policy changes, we will update this page and its date. Questions: <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>.</p>
 <h2 id="history-en" tabindex="-1">Update history</h2>
-<p class="date">Effective December 3, 2026; section 6 on Wengua Almanac (问卦•黄历) added December 9, 2026, and sign-in, payment, Almanac membership and share-link details updated the same day. Clarified unsynced records, Almanac calculations and sharing, and cancellation on December 12, 2026. December 29, 2026: added “Save to account”, further records kept on the device, and reminders, phone calendar, compass and feedback.</p>
+<p class="date">Effective December 3, 2026; section 6 on Wengua Almanac (问卦•黄历) added December 9, 2026, and sign-in, payment, Almanac membership and share-link details updated the same day. Clarified unsynced records, Almanac calculations and sharing, and cancellation on December 12, 2026. December 29, 2026: added “Save to account”, further records kept on the device, and reminders, phone calendar, compass and feedback. On the same day we also described the website’s visit statistics, the anonymous ID used when you subscribe without signing in, and where to delete your account in each product.</p>
 </div>
   <a class="back-top" href="#top">回到顶部 · Back to top ↑</a>
   </div>
 </main>
-<footer class="sf"><div class="sf-in"><div class="sf-co"><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><rect x="20" y="18" width="7" height="66"/><rect x="20" y="18" width="13" height="7"/><rect x="39" y="18" width="41" height="7"/><rect x="73" y="18" width="7" height="66"/><rect x="35" y="38" width="12" height="6"/><rect x="53" y="38" width="12" height="6"/><rect x="35" y="51" width="30" height="6"/><rect x="35" y="64" width="30" height="6"/></svg><b>Wengua Labs</b></p><p>做易学与术数的应用。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div><nav class="sf-links" aria-label="页脚"><div><b>问卦•黄历</b><a href="https://wengualabs.com/huangli">产品介绍</a><a href="https://wengualabs.com/huangli/#price">价格</a><a href="https://wengualabs.com/huangli/app/">打开黄历</a></div><div><b><span class="nw">问卦•梅花易数</span></b><a href="https://wengualabs.com/meihua#method">我们的方法</a><a href="https://wengualabs.com/meihua#reading">一次问卦</a><a href="https://wengualabs.com/meihua#faq">常见问题</a></div><div><b>公司</b><a href="https://wengualabs.com/about">关于我们</a><a href="https://wengualabs.com/privacy">隐私政策</a><a href="https://wengualabs.com/terms">使用条款</a><a href="https://wengualabs.com/support">帮助</a></div></nav></div><p class="sf-legal">依传统易学所作的解读，供参考，不是对未来的保证。<span class="nw">© 2026 Wengua Labs LLC</span></p></footer>
-<script>/* 段尾不剩一个字：每段最后两个字用 U+2060 连起来（Safari 没有可用的 pretty）；与 apps/mobile/src/keepTail.ts 同一段 */(function(){var T=/([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;document.querySelectorAll('p,li,dd,summary,figcaption,span,b').forEach(function(el){if((el.textContent||'').trim().length<3)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,l=null;while((n=w.nextNode()))if(/[^\s，。、；：！？）」』》”’.,;:!?)]/.test(n.data))l=n;if(l&&T.test(l.data))l.data=l.data.replace(T,'$1\u2060$2')})})();</script>
+<footer class="sf">
+  <div class="in sf-in">
+    <div><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><path d="M20 18h13v7h-6v59h-7zM39 18h41v66h-7V25H39zM35 38h12v6H35zM53 38h12v6H53zM35 51h30v6H35zM35 64h30v6H35z"/></svg><b>Wengua Labs</b></p><p>做有出处的黄历与易学应用。</p></div>
+    <nav class="sf-links" aria-label="页脚">
+      <div><b>产品</b><a href="https://wengualabs.com/huangli/">问卦•黄历</a><a href="https://wengualabs.com/huangli/zeri/">按事看吉日</a><a href="https://wengualabs.com/meihua">问卦•梅花易数</a></div>
+      <div><b>支持</b><a href="https://wengualabs.com/support">帮助</a><a href="https://wengualabs.com/huangli/#faq">常见问题</a><a href="mailto:support@wengualabs.com">联系我们</a></div>
+      <div><b>公司</b><a href="https://wengualabs.com/about">关于我们</a><a href="https://wengualabs.com/terms">使用条款</a><a href="https://wengualabs.com/privacy">隐私政策</a></div>
+    </nav>
+  </div>
+  <div class="in"><p class="sf-legal"><span>© 2026 Wengua Labs LLC</span><span>传统民俗文化，仅供参考</span></p></div>
+</footer>
+<script>
+(function () {
+  var html = document.documentElement, menu = document.querySelector('.sn-menu');
+  document.getElementById('theme').onclick = function () {
+    var dark = html.classList.toggle('dark');
+    try { localStorage.setItem('wengua.web.theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  function dismiss(e) { if (!menu.contains(e.target)) menu.open = false; }
+  document.addEventListener('focusin', dismiss);
+  document.addEventListener('click', dismiss);
+  matchMedia('(min-width: 1080px)').addEventListener('change', function () { menu.open = false; });
+  // 目录标出正在看的一节
+  var spots = [].map.call(document.querySelectorAll('.page-index a[href^="#"]'), function (a) { return [a, document.getElementById(a.hash.slice(1))]; });
+  function mark() {
+    var now = null;
+    spots.forEach(function (s) { if (s[1].getBoundingClientRect().top < 140 && (!now || s[1].getBoundingClientRect().top >= now[1].getBoundingClientRect().top)) now = s; });
+    spots.forEach(function (s) { if (s === now) s[0].setAttribute('aria-current', 'true'); else s[0].removeAttribute('aria-current'); });
+  }
+  if (spots.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
+  // 常用词不拆两行，段尾不剩一个字；与 apps/mobile/src/keepTail.ts 同一段、同一份词表
+  var split = new RegExp('告诉 严谨 陆续 我们 没有 推荐 推出 订阅 取消 账号 古籍 古书 古法 原书 原文 起卦 断语 应期 问卦 黄历 梅花 登录 退款 付款 扣款 电脑 手机 网页 日子 时辰 宜忌 会员 产品 免费 试用 服务 删除 保存 资料 设备 隐私 出处 依据 浏览器 服务器 验证码 找不到 日课单'.split(' ').join('|'), 'g'), tail = /([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;
+  document.querySelectorAll('h1, h2, h3, p, li').forEach(function (el) {
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+    while ((n = walk.nextNode())) {
+      if (/[^\s，。、；：！？）」』》”’.,;:!?)]/.test(n.data)) last = n;
+      if (!n.parentElement.closest('a')) n.data = n.data.replace(split, function (w) { return w.split('').join('\u2060'); });
+    }
+    if (last && el.textContent.trim().length > 2) last.data = last.data.replace(tail, '$1\u2060$2');
+  });
+})();
+</script>
 </body>
 </html>
