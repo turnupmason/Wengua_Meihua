@@ -65,10 +65,10 @@ ${page === 'home' ? `<script type="application/ld+json">${JSON.stringify({'@cont
 </html>
 `);
   }
-  // 页面、样式里引用的 /fonts/ 都要真的在：少一个，浏览器会改抓几百 KB 的整套字
+  // 页面、样式里引用的 /fonts/ 都要真的在（本包，或官网 Worker 的 site/public）：少一个，浏览器会改抓几百 KB 的整套字
   const refs = new Set([...readdirSync(out).filter((f) => f.endsWith('.html')).map((f) => join(out, f)), ...readdirSync(join(out, 'assets')).filter((f) => f.endsWith('.css')).map((f) => join(out, 'assets', f))]
     .flatMap((f) => readFileSync(f, 'utf8').match(/\/fonts\/[\w.-]+\.woff2/g) ?? []));
-  const lost = [...refs].filter((r) => !existsSync(join(out, r)));
+  const lost = [...refs].filter((r) => ![out, resolve(app, '../../site/public')].some((d) => existsSync(join(d, r))));
   if (lost.length) throw new Error(`引用了不存在的字体：${lost.join('、')}`);
   console.log(`dist-web: home.html, about.html, meihua.html（${entry.file}）`);
 } finally {

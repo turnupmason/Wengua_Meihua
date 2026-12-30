@@ -627,7 +627,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         <ul className="co-facts">
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
-          <li><b>免费</b><span>每日宜忌、每月最好的一天，不用登录。其余日子、按你家细算、日课单要会员，每月 5.99 或每年 29.99 美元，先免费<span className="nw">试 7 天。</span><a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>免费</b><span>每日宜忌、每月最好的一天，不用登录。其余日子、<span className="nw">按你家细算、</span>日课单要会员，每月 5.99 或每年 29.99 美元，<span className="nw">先免费试 7 天。</span><a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -772,7 +772,7 @@ function Tomes() {
         <ol className="tomes" aria-label="八部择日书，这一天怎么说搬家">
           {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}</i></li>)}
         </ol>
-        <p className="hm-books-note">没点名搬家的也照实写，不算票：《臞仙》只评日子，评到「上吉」才算；《剋择讲义》查到两样小忌，不降等级。换成你要办的事，每一天都这样列给你看。</p>
+        <p className="hm-books-note">没点名搬家的也照实写，不算票：《臞仙》只评日子，评到「上吉」才算宜；<span className="nw">《剋择讲义》</span>查到两样小忌，不降等级。换成你要办的事，每一天都这样列给你看。</p>
         <a className="hm-more" href="/huangli/#why">看一步步怎么推的 ›</a>
       </div>
     </section>

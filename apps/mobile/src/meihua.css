@@ -3,6 +3,7 @@
 /* 各节小标一个样子；行内链接看着不变，点得着 44px */
 .ww:not(.is-app) :is(#why, #proof, #ledger, #price, #faq, #today) .kicker { font-size: 14px; }
 .ww:not(.is-app) #ledger .kicker::before { display: none; }
+.ww:not(.is-app) #ledger { border-bottom: 1px solid var(--rule); }
 .ww:not(.is-app) #method .text-link { display: inline-flex; align-items: center; min-height: 44px; border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .ww:not(.is-app) :is(.price-note, .honest .cols) a { display: inline-block; padding: 12px 0; margin: -12px 0; }
 
