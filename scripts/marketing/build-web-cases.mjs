@@ -36,8 +36,8 @@ const clip = (s, n) => { s = String(s ?? '').replace(/[^\S\u00a0]+/g, ' ').repla
 // 日期统一写成「1 月 23 日」（不断行空格）。
 const dates = s => String(s ?? '').replace(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/g, (_, y, m, d) => `${y}年${+m}月${+d}日`)
  .replace(/(20\d\d)\/(\d{1,2})(?!\d)/g, (_, y, m) => `${y}年${+m}月`).replace(/(?<![\d.])(\d{1,2})[-/](\d{1,2})(?![\d%天])/g, (_, m, d) => `${+m}月${+d}日`)
- .replace(/(\d) ?([年月日])/g, '$1\u00a0$2').replace(/([年月]) ?(?=\d)/g, '$1\u00a0').replace(/(\d\u00a0日)(?=[\u4e00-\u9fff])/g, '$1 ')
- .replace(/([\u4e00-\u9fff])(?=\d+\u00a0[年月])/g, '$1 ').replace(/（(?:tid \d+|[A-Z]{2}\d+)）/g, ''); // 收例时的编号不给读者看
+ .replace(/(\d) ?([年月日])/g, '$1\u00a0$2').replace(/([年月]) ?(?=\d)/g, '$1\u00a0').replace(/(\d\u00a0[年月日]) (?=[\u4e00-\u9fff])/g, '$1')
+ .replace(/([\u4e00-\u9fff])(?=\d)/g, '$1 ').replace(/(\d) ?(?=[分家])/g, '$1\u00a0').replace(/(\d)个offer/g, '$1\u00a0个 offer').replace(/（(?:tid \d+|[A-Z]{2}\d+)）/g, ''); // 收例时的编号不给读者看
 
 const library = await loadLibrary();
 const names = new Map();
@@ -57,8 +57,8 @@ async function monthly(item, id, line, month) {
 const cases = [], skipped = [];
 let noResult = 0;
 const NOTES = JSON.parse(await readFile('docs/marketing/cases/wrong-reasons.json', 'utf8'));
-/** 起卦日（排盘截图上的公历）：月令按这一天，不按所问的事哪天。只有发帖日的不写。 */
-const castOn = t => { const m = /公历\s*(\d{4})年0?(\d+)月0?(\d+)日/.exec(t ?? ''); return m ? {cast: `${m[1]}\u00a0年 ${m[2]}\u00a0月\u00a0${m[3]}\u00a0日`} : {}; };
+/** 起卦日（排盘截图上的公历）：月令按这一天，不按所问的事哪天。只有发帖日的写发帖日（posted）。 */
+const castOn = (t, basis) => { const m = /^发帖 (\d{4})-0?(\d+)-0?(\d+)/.exec(t ?? '') ?? /(?:公历\s*|^)(\d{4})年0?(\d+)月0?(\d+)日/.exec(t ?? ''); return m ? {[/发帖/.test(m[0]) || /日发帖/.test(t) || /按发帖日期推/.test(basis) ? 'posted' : 'cast']: `${m[1]}\u00a0年 ${m[2]}\u00a0月\u00a0${m[3]}\u00a0日`} : {}; };
 const HISTORY = JSON.parse(await readFile('docs/marketing/cases/verdict-history.json', 'utf8')).versions;
 for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('.json') && !['wrong-reasons.json', 'verdict-history.json'].includes(n)).sort())
  for (const c of JSON.parse(await readFile(`docs/marketing/cases/${f}`, 'utf8'))) {
@@ -79,19 +79,20 @@ for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('
    ? `${bad === 0 ? '初版' : '中间有一版'}断${say(tiers[bad])}，和结果相反，断错。断语后来重写，重写后是${say(ours)}；那时已经知道结果，不能算断对。`
    : match === 'partial' && outcomeType !== 'partial'
    ? (tiers[0] === ours ? `断语说的是${say(ours)}，没有说死，不算断对，也不算断错。` : `初版说的是${say(tiers[0])}，没有说死；后来重写成${say(ours)}，那时已经知道结果。不算断对，也不算断错。`)
+   : match === 'partial' && note.reason && tiers[0] !== ours ? `${note.reason}初版断${say(tiers[0])}，知道结果后改成${say(ours)}。`
    : note.reason;
-  if (match === 'opposite' && !why) throw new Error(`断错例缺原因，请在 docs/marketing/cases/wrong-reasons.json 补上：${c.id}`);
+  if (match !== 'same' && !why) throw new Error(`断错、对错难分的例子缺说明，请在 docs/marketing/cases/wrong-reasons.json 补上：${c.id}`);
   cases.push({
    id: c.id, domain: DOMAIN[item], question: clip(dates(c.question), 60),
-   chart: row.facts.stages.map(x => x.name).join(' → '), line: row.facts.movingLine.label, month: c.monthBranch, ...castOn(c.date),
-   source: c.source, author: clip(c.author, 40), theirs: clip(c.originalVerdict, 40), outcome: clip(dates(c.outcome), 70), outcomeType,
+   chart: row.facts.stages.map(x => x.name).join(' → '), line: row.facts.movingLine.label, month: c.monthBranch, ...castOn(c.date, c.monthBasis),
+   source: c.source, author: clip(String(c.author).replace(/；另见 [^）]*/, ''), 40), theirs: clip(c.originalVerdict, 40), outcome: clip(dates(c.outcome), 110), outcomeType,
    ourQuestion: QUESTION[item], ourVerdict: label(item, ours), ourTitle: m?.title ?? row.copy.title, ourShort: clip(m?.short ?? row.copy.short.text, 200),
    match, ...(bad >= 0 ? {rewrittenFrom: label(item, tiers[bad])} : {}), ...(why ? {why} : {}), ...(m ? {} : {draft: true}),
    exactQuestion: !['admission', 'job-search', 'probation-intern'].includes(c.questionType),
   });
  }
 const count = k => cases.filter(c => c.match === k).length;
-const tally = {total: cases.length, same: count('same'), partial: count('partial'), opposite: count('opposite'), wrongYes: cases.filter(c => c.match === 'opposite' && c.outcomeType === 'negative').length, unmet: cases.filter(c => c.outcomeType === 'negative').length, rewritten: cases.filter(c => c.rewrittenFrom).length, vague: cases.filter(c => c.match === 'partial' && /后来重写/.test(c.why ?? '')).length, noResult};
+const tally = {total: cases.length, same: count('same'), sameNo: cases.filter(c => c.match === 'same' && c.outcomeType === 'negative').length, partial: count('partial'), opposite: count('opposite'), wrongYes: cases.filter(c => c.match === 'opposite' && c.outcomeType === 'negative').length, unmet: cases.filter(c => c.outcomeType === 'negative').length, rewritten: cases.filter(c => c.rewrittenFrom).length, vague: cases.filter(c => c.match === 'partial' && /后来重写/.test(c.why ?? '')).length, noResult, drafts: cases.filter(c => c.draft).length};
 // 页面默认显示的三例：两对一错，断语与结果都一目了然。
 const top = ['RL05', 'EJ13', 'EB4'].map(id => cases.find(c => c.id === id));
 if (top.some(c => !c || c.draft || !c.exactQuestion || c.rewrittenFrom) || top.map(c => c.match).join() !== 'same,same,opposite') throw new Error('默认显示的三例要重挑：两例断对、一例断错，断语未改过方向');
@@ -99,7 +100,7 @@ const save = (name, data) => writeFile(`apps/mobile/src/data/${name}.json`, JSON
 await mkdir('apps/mobile/src/data', {recursive: true});
 await save('webCases', {cases});
 await save('webCasesTop', {...tally, cases: top});
-console.log(JSON.stringify({...tally, drafts: cases.filter(c => c.draft).length, skipped}));
+console.log(JSON.stringify({...tally, skipped}));
 
 // 示例卦笺（2026-12-02，用户定：读最新断语）：面试一问，水风井九五动、子月，按 2026-12-12 午时起卦（12-30 盲审：原亥月那篇太难懂，换同卦更白的一篇）。
 // 起卦数用软件自己的 castByTimeParts 算（日期换成这几个数，由 apps/mobile/tests/web-cases.test.ts 用历法核）。

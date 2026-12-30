@@ -16,6 +16,7 @@ describe('公开对照', () => {
   it('总数从数据现算，默认三例两对一错', () => {
     expect([top.total, top.same, top.partial, top.opposite]).toEqual([cases.length, count('same'), count('partial'), count('opposite')]);
     expect(top.sameNo).toBe(cases.filter((c) => c.match === 'same' && c.outcomeType === 'negative').length);
+    expect(top.drafts).toBe(cases.filter((c) => 'draft' in c).length);
     expect(top.rewritten).toBe(cases.filter((c) => c.rewrittenFrom).length);
     expect(top.vague).toBe(cases.filter((c) => c.match === 'partial' && /后来重写/.test(c.why ?? '')).length);
     expect(top.cases.map((c) => c.match)).toEqual(['same', 'same', 'opposite']);
@@ -30,6 +31,8 @@ describe('公开对照', () => {
       const tiers = versions[c.id].map((v) => v[1]);
       expect(versions[c.id][0][0] < '2026-11-18', c.id).toBe(true); // 第一版写在收到结果之前
       expect(notes[c.id]?.noResult, c.id).toBeUndefined();
+      expect(c.outcome, c.id).not.toMatch(/……$/); // 结果写全，不截断（第十六轮盲审 x21）
+      expect('cast' in c || 'posted' in c, c.id).toBe(true);
       expect(c.outcome, c.id).not.toMatch(/本帖无(结果|反馈)|结果未完全出来/);
       if (c.match === 'same') {
         expect(tiers.every((t) => t === want[c.outcomeType]), c.id).toBe(true);
@@ -37,7 +40,7 @@ describe('公开对照', () => {
         expect(c.rewrittenFrom, c.id).toBeUndefined();
       }
       if (want[c.outcomeType] && tiers.some((t) => t !== 'C' && t !== want[c.outcomeType])) expect(c.match, c.id).toBe('opposite');
-      if (c.match === 'opposite') expect(c.why, c.id).toBeTruthy();
+      if (c.match !== 'same') expect(c.why, c.id).toBeTruthy();
       expect(JSON.stringify(c), c.id).not.toMatch(/新稿|现行断语|还在写|没写到|待复核/);
     }
   });

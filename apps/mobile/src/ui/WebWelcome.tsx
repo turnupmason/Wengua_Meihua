@@ -85,8 +85,8 @@ interface WebCase {
   source: string; author: string; theirs: string; outcome: string; outcomeType: string;
   ourQuestion: string; ourVerdict: string; ourTitle: string; ourShort: string;
   match: string; exactQuestion: boolean;
-  /** 起卦日（公历）；原帖只有发帖日的没有。 */
-  cast?: string;
+  /** 起卦日（公历）；原帖只有发帖日的写 posted。 */
+  cast?: string; posted?: string;
   /** 先前断错的那一版；why 是对错的说明；draft：断语还没定稿的问项。 */
   rewrittenFrom?: string; why?: string; draft?: boolean;
 }
@@ -474,7 +474,7 @@ function CaseCard({ c }: { c: WebCase }) {
       </header>
       <h3><Whole t={c.question} /></h3>
       <p className="chart">{c.chart}</p>
-      <p className="chart when"><span className="nw">{c.line}动 · {c.month}月</span>{c.cast && <span className="nw">（{c.cast}起卦）</span>}</p>
+      <p className="chart when"><span className="nw">{c.line}动 · {c.month}月</span>{(c.cast ?? c.posted) && <span className="nw">（{c.cast ? `${c.cast}起卦` : `${c.posted}发帖`}）</span>}</p>
       <dl>
         <div><dt>我们断</dt><dd>{c.rewrittenFrom ? <><s>{c.rewrittenFrom}</s>　重写后：{c.ourVerdict}</> : vague ? <><b>{vague}</b>　知道结果后重写：{c.ourVerdict}</> : <b>{c.ourVerdict}</b>}</dd></div>
         <div><dt>后来</dt><dd><b>{OUTCOME[c.outcomeType]}</b>　<Whole t={c.outcome} /></dd></div>
@@ -534,7 +534,7 @@ function OnlineCases() {
       </div>
       <p className="proof-how"><b>怎么算：</b><Whole t="断语和结果同向才算断对，相反就算断错；只应验了一部分，或断语只说「有条件」的，算对错难分。" /></p>
       <p className="proof-how"><Whole t="这些卦例连同结果是 2026 年 11 月收来的，断语在那以后又改过，所以" /><b>每一版都算数</b><Whole t={`：断错以后重写过的（${caseTop.rewritten} 例），仍算断错；原先没说死、知道结果后改过的（${caseTop.vague} 例），仍算对错难分。`} /></p>
-      <p className="proof-how"><Whole t={`断对的 ${caseTop.same} 例里，有 ${caseTop.sameNo} 例断的是「不成」；断「成」的，对 ${caseTop.same - caseTop.sameNo} 例，错 ${caseTop.wrongYes} 例。`} /><b>这批卦例本来就多半没成</b><Whole t={`（${caseTop.total} 例里 ${caseTop.unmet} 例没如愿），一律猜「不成」能中 ${caseTop.unmet} 例，比我们断对的还多，所以这张表是给你看错在哪里，不是比准头。这里只比成不成，应期的日子没有对照。`} />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。<Whole t="考试、转正两类，起卦上线时还没开；寻宠没有收到能对照的公开卦例。" /></p>
+      <p className="proof-how"><Whole t={`断「成」的，对 ${caseTop.same - caseTop.sameNo} 例，错 ${caseTop.wrongYes} 例；断「不成」的，对 ${caseTop.sameNo} 例，错 ${caseTop.opposite - caseTop.wrongYes} 例。`} /><b>这批卦例本来就多半没成</b><Whole t={`（${caseTop.total} 例里 ${caseTop.unmet} 例没如愿），一律猜「不成」能中 ${caseTop.unmet} 例，比我们断对的还多，所以这张表是给你看错在哪里，不是比准头。这里只比成不成，应期的日子没有对照。`} />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。<Whole t={`考试、转正两类，起卦上线时还没开，表里有 ${caseTop.drafts} 例用的是初稿；寻宠没有收到能对照的公开卦例。`} /></p>
       <p className="proof-how">卦例取自公开网页，附原帖链接。帖主想撤下，来信即删：<a href={MAIL}>support@wengualabs.com</a></p>
       {data && (
         <>
@@ -811,7 +811,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             <ul className="hm-oath">
               <li>不用登录，没有广告</li>
               <li><a href="/huangli/zeri/">117 件事，最近哪天好 ›</a></li>
-              <li>哪天好坏，免费看</li>
+              <li>每天好坏，免费看</li>
               <li>人在海外，按当地钟点</li>
             </ul>
           </div>
@@ -1574,7 +1574,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <li><b>单买</b><span><Whole t="看一篇全文 1.99 美元；一次买 5 篇 7.99 美元，折合每篇约 1.60 美元，不过期。打开过的不退；删除账号时，没用完的次数也一并删除" /></span></li>
                 </ul>
               )}
-              <p className="price-note">订阅自动续费，可随时取消；扣款后，已开始的这一期一般不退剩余天数。重复扣、误扣，或因我们的原因用不了的，30 天内来信，核实后原路退。{!onClose && '如需另加税费，付款确认页会写明，以那里的总额为准。'}<a href="/terms#refund">退款说明</a></p>
+              <p className="price-note">订阅自动续费，可随时取消；扣款后，已开始的这一期一般不退剩余天数。重复扣、误扣，或因我们的原因用不了的，扣款后 30 天内来信，核实后原路退。{!onClose && '如需另加税费，付款确认页会写明，以那里的总额为准。'}<a href="/terms#refund">退款说明</a></p>
               {!MEIHUA_OPEN && !onClose && <p className="price-note">上线后，同一账号的会员在网页和 iPhone App 里都能用；iPhone App 还没上架。哪天上线，会写在<a href="/huangli/app/gengxin">更新记录</a>里。</p>}
             </div>
           </section>
