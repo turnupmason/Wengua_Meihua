@@ -817,7 +817,7 @@ function CompanyHome({ dark, onStart, onMeihua }: { dark: boolean; onStart: () =
         <div className="wrap hm-in">
           <div>
             <h1><span className="nw">挑个好日子，</span><br /><span className="nw">也告诉你为什么好。</span></h1>
-            <p className="co-lead">搬家、领证、开业、面试……选一件事，八部择日古书一起看，说法不一也照实写。</p>
+            <p className="co-lead">搬家、领证、开业、面试……选一件事，<span className="nw">八部择日古书</span><span className="nw">一起看，</span><span className="nw">说法不一</span>也照实写。</p>
             <div className="hm-ctas">
               <a className="btn gold" href="/huangli/app/#/pick">选个日子</a>
               <a className="btn line" href="/huangli">了解黄历</a>
@@ -846,7 +846,7 @@ function CompanyHome({ dark, onStart, onMeihua }: { dark: boolean; onStart: () =
         <div className="wrap hm-acct-in">
           <div>
             <h2 className="sec"><span className="nw">一个问卦账号，</span><span className="nw">两款通用</span></h2>
-            <p className="hm-acct-lead">梅花易数的问事录、笔记和收藏登录后随账号同步。黄历的「我家」、日课单和起名收藏默认只存在当前浏览器里，换设备前请先备份。</p>
+            <p className="hm-acct-lead">梅花易数的问事录、笔记和收藏登录后随账号同步。<span className="nw">黄历的「我家」、</span>日课单和起名收藏默认只存在当前浏览器里，换设备前请先备份。</p>
           </div>
           <dl>
             <div><dt>登录</dt><dd>可用 Apple、Google 或邮箱<span className="nw">验证码登录。</span>{' '}<a className="hm-more" href="/support#login">登录帮助</a></dd></div>
