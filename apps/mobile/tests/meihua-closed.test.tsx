@@ -68,9 +68,9 @@ describe('梅花易数即将上线', () => {
     expect(seen(container.querySelector('.sh-eyebrow')!)).toBe('起卦即将上线');
     expect(seen(container.querySelector('.sn-brand')!)).toContain('问卦•梅花易数');
     expect(container.querySelector('.btn.is-soon')).toBeNull();
-    // 2026-12-29：首屏最显眼的按钮带想挑日子的人去问卦•黄历；不能起卦的产品只留「先读一篇」
-    expect(container.querySelector('.sh-hero a.gold')?.getAttribute('href')).toBe('/huangli/');
-    expect(container.querySelector('.sh-ctas a.line')?.getAttribute('href')).toBe('/meihua#reading');
+    // 2026-12-30 盲审：来看梅花的人先读一篇断语；想挑日子的，下面一条去问卦•黄历
+    expect(container.querySelector('.sh-ctas a.gold')?.getAttribute('href')).toBe('/meihua#reading');
+    expect(container.querySelector('.mh-now a.line')?.getAttribute('href')).toBe('/huangli/');
     expect(seen(container)).not.toContain('85%');
     expect(seen(container.querySelector('.sh-hero .sh-free')!)).toBe('以前起过卦的，登录后在问事录里照常可看。');
     expect(seen(container)).not.toMatch(/越断越准|越来越准|还在写|暂用现行/);

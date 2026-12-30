@@ -11,7 +11,6 @@
 .ww .mh-now p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--ya-2); }
 .ww .mh-now b { display: block; font: 400 19px/1.5 var(--song); letter-spacing: .04em; color: var(--ya); }
 .ww .mh-now .btn { width: 100%; height: 50px; margin-top: 14px; }
-.ww .mh-now + .sh-ctas { margin-top: 12px; }
 
 /* 示例：断语原句底下一句大白话 */
 .ww .sh-short { margin-bottom: 8px; padding-bottom: 0; border: 0; }
@@ -49,7 +48,11 @@
 .ww .pcase .why { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 15px; line-height: 1.8; background: rgba(118, 95, 63, .09); }
 .ww .pcase .why.opposite { background: rgba(184, 50, 42, .07); }
 .ww .pcase details { margin-top: auto; padding-top: 10px; } /* 并排时三张一样高，「断语开头与出处」都落在底边 */
-.ww .pcase summary { min-height: 44px; line-height: 44px; font-size: 15px; color: var(--tong); cursor: pointer; }
+.ww .pcase summary { min-height: 44px; line-height: 44px; font-size: 15px; color: var(--tong); cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+.ww .pcase summary::-webkit-details-marker { display: none; }
+.ww .pcase summary::after { content: '+'; font-size: 20px; }
+.ww .pcase details[open] summary::after { content: '−'; }
+.ww .pcase summary:hover { color: var(--mo); }
 .ww .pcase details p { font-size: 15px; }
 .ww .pcase .ttl { font: 400 17px/1.6 var(--song); color: var(--mo); }
 .ww .pcase .note { margin-top: 8px; color: var(--mo-3); }

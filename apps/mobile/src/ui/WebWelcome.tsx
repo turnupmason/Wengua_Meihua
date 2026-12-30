@@ -477,7 +477,7 @@ function CaseCard({ c }: { c: WebCase }) {
         <p><Whole t={c.ourShort} /></p>
         {FIX[c.id] && <p>更正：<Whole t={FIX[c.id]} /></p>}
         {!c.exactQuestion && <p className="note">我们没有一模一样的问项，按最接近的「{c.ourQuestion}」来断。</p>}
-        {c.draft && <p className="note">「{c.domain}」不在首批十问里，<span className="nw">断语还没定稿，</span>这里用的是初稿。</p>}
+        {c.draft && <p className="note">这一盘的断语<span className="nw">还没定稿，</span>这里用的是初稿。</p>}
         <p className="note">网上原断：<Whole t={c.theirs || '没有写'} /></p>
         <a className="src" href={c.source} target="_blank" rel="noopener noreferrer"><Whole t={c.author || '出处'} /> ↗</a>
       </details>
@@ -1365,12 +1365,6 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <span>读懂断语的来由。</span>
                 </h1>
                 <p className="sh-lead">梅花易数相传出自北宋邵雍，按时间起卦。问一件事，告诉你成不成、哪天前后有消息、<span className="nw">依据哪句古书；</span><span className="nw">断错的也公开。</span></p>
-                {!MEIHUA_OPEN && !onClose && (
-                  <div className="mh-now">
-                    <p><b>现在要挑日子？</b><span className="nw">先用问卦•黄历，</span><span className="nw">选一件事，</span><span className="nw">看哪天好。</span></p>
-                    <a className="btn line" href="/huangli/">去问卦•黄历</a>
-                  </div>
-                )}
                 <div className="sh-ctas">
                   {MEIHUA_OPEN && (
                     <button type="button" className="btn gold" onClick={onStart}>
@@ -1380,6 +1374,12 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <a className={`btn ${MEIHUA_OPEN ? 'line' : 'gold'}`} href="/meihua#reading" onClick={go('welcome', 'reading')}>先读一篇断语</a>
                 </div>
                 <p className="sh-free">{MEIHUA_OPEN ? '每天一卦免费；可用 Apple、Google 或邮箱登录。' : signedIn ? '以前起过的卦，在问事录里照常可看。' : '以前起过卦的，登录后在问事录里照常可看。'}</p>
+                {!MEIHUA_OPEN && !onClose && (
+                  <div className="mh-now">
+                    <p><b>现在要挑日子？</b><span className="nw">先用问卦•黄历，</span><span className="nw">选一件事，</span><span className="nw">看哪天好。</span></p>
+                    <a className="btn line" href="/huangli/">去问卦•黄历</a>
+                  </div>
+                )}
               </div>
               <div className="sh-hero-shot">
                 <BaguaRing className="bagua-ring" />
@@ -1509,7 +1509,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
 
           {onClose && todaySec}
 
-          <section className="sh-sec alt sh-price" id="price">
+          <section className="sh-sec sh-price" id="price">
             <div className="wrap">
               <p className="kicker">价格</p>
               <h2 className="sec">{MEIHUA_OPEN ? '免费起卦，按需解锁' : <><span className="nw">还没开始卖，</span><span className="nw">上线时这样收</span></>}</h2>
@@ -1537,7 +1537,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             </div>
           </section>
 
-          <section className="sh-sec faq-band" id="faq">
+          <section className="sh-sec alt faq-band" id="faq">
             <div className="wrap">
               <p className="kicker">常见问题</p>
               <h2 className="sec">问之前，你可能想知道</h2>

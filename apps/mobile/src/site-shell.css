@@ -109,7 +109,7 @@ html.is-site body { overscroll-behavior: auto; }
 }
 @media (max-width: 359px) { .ww:not(.is-app) .co-band .co-card h2 { font-size: 21px; } }
 
-#site-content .sh-sec + .co-band { border-block: 1px solid var(--rule); background: var(--xuan-2); } /* 关于我们里夹在两段纸色之间，换一档底色 */
+#site-content .sh-sec:not(.alt) + .co-band { border-block: 1px solid var(--rule); background: var(--xuan-2); } /* 关于我们里夹在两段纸色之间，换一档底色 */
 
 /* 首页第三节：三条用处，各带一个去处 */
 .ww:not(.is-app) .hm-uses { background: var(--xuan-2); border-top: 1px solid var(--rule); }
