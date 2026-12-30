@@ -58,7 +58,7 @@ try {
 <meta property="og:locale" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
 ${page === 'home' ? `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@type': 'Organization', name: 'Wengua Labs', legalName: 'Wengua Labs LLC', url: `${ORIGIN}/`, logo: `${ORIGIN}/apple-touch-icon.png`, email: 'support@wengualabs.com'})}</script>\n` : ''}<style>${css}</style>
-<noscript><style>.sn-icon,.sh-more,.more-cases,.faq2-tabs{display:none!important}.faq2{display:block!important}.faq2 .faq[hidden],.sh-part[hidden]{display:block!important}</style></noscript>
+<noscript><style>.sn-icon,.sn-login,.sh-more,.more-cases,.faq2-tabs,.sh-cmp [role=tablist]{display:none!important}.faq2{display:block!important}.faq2 .faq[hidden],.sh-part[hidden]{display:block!important}</style></noscript>
 <script type="module" src="/${entry.file}"></script>
 </head>
 <body><div id="root">${body}</div></body>

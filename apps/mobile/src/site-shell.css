@@ -2,8 +2,8 @@
    官网共用的外壳（2026-12-29）：整页滚动、字体、版心、顶栏、页脚，以及首页与关于我们。只管网页（.ww:not(.is-app)），
    App 里的介绍层不变。放在 web-welcome.css、site.css 之后；静态四页的同一套在 site/public/*.html 的「共用外壳」段。
    ====================================================================================== */
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-516e174c.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'WenguaMeihuaHeading'; src: url('/fonts/meihua-heading-94cf30d2.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-e78ee069.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaMeihuaHeading'; src: url('/fonts/meihua-heading-5d642bd3.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 
 /* 整页滚动 */
 html.is-site, html.is-site body, html.is-site #root { height: auto; min-height: 100%; }
@@ -166,13 +166,13 @@ html.is-site body { overscroll-behavior: auto; }
 /* 滚到眼前时逐本盖章；不认这个写法的浏览器直接就是盖好的样子 */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .ww .tomes i.yi { animation: tomeStamp linear both; animation-timeline: view(); animation-range: entry 60% cover 38%; }
+    .ww .tomes i.yi { animation: tomeStamp linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     @keyframes tomeStamp { from { opacity: 0; transform: scale(1.7) rotate(-8deg); } 70%, to { opacity: 1; transform: none; } }
   }
 }
 /* 悬停：文字链线加深，描边按钮边加深，全站一个样 */
 @media (hover: hover) {
-  .ww:not(.is-app) :is(.hm-more, .co-more-link, .text-link, .ul):hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+  .ww:not(.is-app) :is(.hm-more, .co-more-link, .text-link, .ul, .hm-help a, .sec-lead a):hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   .ww:not(.is-app) .btn.line:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 7%, transparent); }
 }
 /* 示例卡：「说白了」那句下面不另画线，应期那行自己有 */
@@ -201,3 +201,5 @@ html.is-site body { overscroll-behavior: auto; }
 /* 说明里分段的小块不各占一行距 */
 #site-content .about-hero .strip span .nw { display: inline-block; margin-top: 0; font-size: inherit; line-height: inherit; }
 @media (hover: hover) { .ww:not(.is-app) summary:hover { color: var(--tong); } }
+/* 手机上再放大一倍（约 195 宽）：让它折行，不切字（第八轮盲审） */
+@media (max-width: 299px) { .ww:not(.is-app) :is(.nw, .btn, small, b, a) { white-space: normal; } #site-content :is(p, a) { overflow-wrap: anywhere; } }

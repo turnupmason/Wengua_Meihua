@@ -165,7 +165,7 @@ function TodayAlmanac({ about = false, web = false, dark = false, onStart }: { a
       <div className="hl-more">
         <div className="hl-cta">
           <a className="btn ink" href="/huangli/">去看问卦•黄历</a>
-          <span>每日宜忌免费看，不用登录。</span>
+          <span>每日宜忌、每月最好的一天，免费看，不用登录。</span>
         </div>
       </div>
       <a className="hl-leaf hl-shot" href="/huangli/" tabIndex={-1} aria-hidden="true">
@@ -215,7 +215,7 @@ const VS_ROWS: [string, string, string, string, string][] = [
   ['断语从哪里来', '一卦一段固定解释', '你问时临场生成', '测算师凭经验口断', '自研易学模型按古籍断法写定，再逐篇人工审定'],
   ['同一卦，不同的事', '大多同一段话', '看提问怎么写', '看测算师', '按所问之事分开写，面试、复合、寻宠各不相同'],
   ['月份不同', '多不区分', '多不区分', '因人而异', '十二月令旺衰分开写，轻重、结论随之不同'],
-  ['同一盘问两次', '同一段通用话', '答案可能前后不一', '因人而异', '同一盘永远是同一篇，结论不变'],
+  ['同一盘问两次', '同一段通用话', '答案可能前后不一', '因人而异', '谁来问都是同一篇，结论一致'],
   ['什么时候应验', '很少给', '常常含糊', '有的给，少写依据', '换算成具体日期，写明何事、吉凶'],
   ['引文可不可靠', '不一定注出处', '可能编造出处', '多凭口授', '卦辞、爻辞、古注逐字对照原典，附出处'],
   ['能不能自己核对', '难以核对', '难以核对', '难以核对', '详断列出体用、旺衰与条文出处，可逐条核对'],
@@ -240,7 +240,7 @@ const vsRows = (web: boolean) => (web ? VS_ROWS.filter((r) => WEB_ROWS.includes(
 const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   group: '黄历',
   items: [
-    { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 117 件），本月的好日子直接标在日历上，每一天都写明为什么好、要留意什么、出自哪部古书。网页版手机、电脑都能用，详见 <a href="/huangli/">问卦•黄历介绍</a>。</> },
+    { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 117 件），好日子直接标在日历上，写明为什么好、要留意什么、出自哪部古书；每月最好的一天连理由免费看，别的日子的理由开通会员看。网页版手机、电脑都能用，详见 <a href="/huangli/">问卦•黄历介绍</a>。</> },
     { q: '黄历的宜忌依据什么？', a: `八部择日书逐日合看，分上吉、次吉、平、凶、大凶五等，点开可看各书怎么说。${CALENDAR_CHECK}。` },
     { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时免费。每件事每个月最好的那天也免费看，还有最近的周末好日子，几点能用、每部书怎么说都写出来；只有「平」时，列出可以考虑的日子。其余日子、按你家细算、推荐几点办，要会员。日课单可以先填资料，定好稿的能免费打印；挑日子、比较和定稿要会员。<a href="/huangli/#price">黄历会员</a>月付 5.99 美元，年付 29.99 美元。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
@@ -698,7 +698,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           <h2 className="sec">古籍为本，有据可查</h2>
           <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/huangli/#example">看一例搬家择日</a>，对照八部书的说法和当天的提醒。</p>
           <div className="sh-pillars">
-            <article><h3>引文不改字</h3><p>引用的原文不改字，订正的地方注明出处。</p></article>
+            <article><h3>引文照录</h3><p>原文照录；个别订正的字，都注明原作什么、据哪里改。</p></article>
             <article><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日综合八部择日书，再按事项和已填资料考虑事主生年、住宅朝向。</p></article>
             <article><h3>上线前审定</h3><p>梅花易数的断语由自研模型按古籍断法写成，经 AI 校验、人工逐篇审读才上线；择日规则每一条都写明依据。</p></article>
             <article><h3>对错公开</h3><p>卦例对照连断错的一并列出；古书说法不同的，各书怎么说，都列得出来。</p></article>
@@ -1250,7 +1250,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="kicker">断语从哪里来</p>
               <h2 className="sec">一篇断语的成稿过程</h2>
               <div className="pipe">
-                <div><small>一</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对、整理，制成训练数据。原文不改，订正注明出处。断语里常引的有《周易》《梅花易数》《周易正义》《周易本义》《伊川易传》。</p></div>
+                <div><small>一</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对、整理，制成训练数据。原文照录，个别订正的字都注明。断语里常引的有《周易》《梅花易数》《周易正义》《周易本义》《伊川易传》。</p></div>
                 <div><small>二</small><h3>训练模型</h3><p>以此训练、微调自研易学模型。断法依《梅花易数》：体用生克、互变、月令旺衰。</p></div>
                 <div><small>三</small><h3>逐情形撰写</h3><p>每一问按卦、动爻、月令分为 4,608 种情形，逐篇撰写。</p></div>
                 <div><small>四</small><h3>AI 校验</h3><p>逐项核对取象、体用、旺衰与应期，引文与古籍原文逐字比对。</p></div>
@@ -1385,7 +1385,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <BaguaRing className="bagua-ring" />
                 <div className="card-jian" aria-label="卦笺实例">
                   <div className="xiang">
-                    <small>求职录用 <span className="nw">· {sample.castingLabel}午时起卦 · {sample.monthBranch}月</span></small>
+                    <small>求职录用 · <span className="nw">{sample.castingLabel}午时起卦 · {sample.monthBranch}月</span></small>
                     <h2>这次面试能通过吗？</h2>
                     <div className="trio">
                       <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small></div>
@@ -1433,9 +1433,9 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="kicker">我们的方法</p>
               <h2 className="sec"><span className="nw">把古籍断法，</span><span className="nw">做到每一种情形</span></h2>
               <div className="sh-pillars">
-                <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文不改，订正注明出处，再用来训练模型。</p></article>
+                <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。</p></article>
                 <article><small>02</small><h3>自研易学模型</h3><p>专门用这些古籍训练，只会按《梅花易数》的法子断卦，不是什么都聊的 AI。</p></article>
-                <article><small>03</small><h3>逐情形写定</h3><p>每一问分 4,608 种情形，<span className="nw">一篇一篇</span>写好，<span className="nw">起卦时</span>不临场生成；同一盘，读到的永远是同一篇。</p></article>
+                <article><small>03</small><h3>逐情形写定</h3><p>每一问分 4,608 种情形，<span className="nw">一篇一篇</span>写好，<span className="nw">起卦时</span>不临场生成；同一盘，谁来问，读到的都是同一篇。</p></article>
                 <article><small>04</small><h3>两道审定</h3><p>AI 逐项校验取象、体用、旺衰、应期与引文；再由人工逐篇审读，有一处不合即退回重写。</p></article>
               </div>
               <div className="sh-loop">
