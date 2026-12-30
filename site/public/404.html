@@ -56,6 +56,7 @@ html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { displ
 .sn-menu[open] .x { display: block; }
 .sn .sn-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #f1ebdd; color: #171f1d; font-weight: 600; font-size: 15px; white-space: nowrap; }
 .sn .sn-go:hover { filter: brightness(1.06); }
+:is(a, button, summary):active { opacity: .6; } /* 手机点按有反应，和首页一样 */
 .sn-menu { margin-right: -12px; } /* 图标本身落在版心线上，点按区往外伸 */
 .sn-menu[open] summary { background: rgba(216, 189, 134, .16); color: var(--jin); }
 .sn-menu nav { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 61px); overflow-y: auto; padding: 4px 16px 14px; background: #1d2c28; border-bottom: 1px solid var(--gold-rule); }
@@ -69,6 +70,8 @@ html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { displ
   .sn-links { display: flex; gap: 22px; font-size: 15px; color: var(--ya-2); white-space: nowrap; }
   .sn-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
   .sn-links a:hover { color: var(--jin); }
+  .sn-links a[lang="en"], .sn-links a[hreflang="en"] { margin-inline: -12px; } /* 点按区往外伸，字和首页落在同一条线上 */
+  .sn-act { gap: 8px; }
   .sn-menu { display: none; }
 }
 @media (max-width: 359px) { .sn-in, .sn-act { gap: 2px; } .sn .sn-go { padding: 0 12px; } .sn-brand small { display: none; } } /* 小手机上收起第二行，和首页一样 */
