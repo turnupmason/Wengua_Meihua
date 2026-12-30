@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>帮助：登录、会员、取消订阅、退款 | Wengua Labs</title>
+<title>帮助：登录、会员、取消订阅、退款｜Wengua Labs</title>
 <meta name="description" content="登录、会员、取消订阅、退款、换手机，怎么办都写在这里。来信两个工作日内回复。">
 <link rel="canonical" href="https://wengualabs.com/support">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wengua Labs">
-<meta property="og:title" content="帮助：登录、会员、取消订阅、退款 | Wengua Labs">
+<meta property="og:title" content="帮助：登录、会员、取消订阅、退款｜Wengua Labs">
 <meta property="og:description" content="登录、会员、取消订阅、退款、换手机，怎么办都写在这里。来信两个工作日内回复。">
 <meta property="og:url" content="https://wengualabs.com/support">
 <meta property="og:image" content="https://wengualabs.com/og.png">
@@ -24,7 +24,7 @@
 <script>try{var t=localStorage.getItem('wengua.web.theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-e78ee069.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-b152211f.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -82,10 +82,11 @@ html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { displ
   .sn-links { display: flex; gap: 22px; font-size: 16px; color: var(--ya-2); white-space: nowrap; }
   .sn-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
   .sn-links a:hover { color: var(--jin); }
-  .sn-links a[lang="en"], .sn-links a[hreflang="en"] { margin-inline: -12px; } /* 点按区往外伸，字和首页落在同一条线上 */
+  .sn-links a[lang="en"], .sn-links a[hreflang="en"] { margin-inline: -4px; } /* 点按区往外伸，字和首页落在同一条线上 */
   .sn-act { gap: 8px; }
   .sn-menu { display: none; }
 }
+@media (min-width: 1000px) and (max-width: 1079px) { .sn-links { gap: 14px; } } /* 和首页同 */
 @media (max-width: 359px) { .sn-in, .sn-act { gap: 2px; } .sn .sn-go { padding: 0 12px; } .sn-brand small { display: none; } } /* 小手机上收起第二行，和首页一样 */
 .effective { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 .when a, .effective a { display: inline-block; padding: 10px 0; margin: -10px 0; }
@@ -164,11 +165,11 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <a class="sn-skip" href="#site-content">跳到正文</a>
 <header class="sn"><div class="in sn-in">
   <a class="sn-brand" href="/" aria-label="问卦 Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><path d="M20 18h13v7h-6v59h-7zM39 18h41v66h-7V25H39zM35 38h12v6H35zM53 38h12v6H53zM35 51h30v6H35zM35 64h30v6H35z"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a>
-  <nav class="sn-links" aria-label="网站导航"><a href="/huangli/">问卦•黄历</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="/about#en" lang="en">EN</a></nav>
+  <nav class="sn-links" aria-label="网站导航"><a href="/huangli/">问卦•黄历</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="#english" lang="en">EN</a></nav>
   <div class="sn-act">
     <button type="button" class="sn-icon" id="theme" aria-label="切换日间、夜间"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     <a class="sn-go" href="/huangli/app/">打开黄历</a>
-    <details class="sn-menu"><summary class="sn-icon" aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli/">问卦•黄历</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="/support" aria-current="page">帮助</a><a href="/about#en" lang="en">English</a></nav></details>
+    <details class="sn-menu"><summary class="sn-icon" aria-label="菜单"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><nav aria-label="网站导航（菜单）"><a href="/huangli/">问卦•黄历</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="/support" aria-current="page">帮助</a><a href="#english" lang="en">English</a></nav></details>
   </div>
 </div></header>
 <section class="head"><div class="in"><h1 id="site-content" tabindex="-1">帮助</h1><p>登录、会员、取消订阅、退款、换手机，怎么办都写在这里。</p></div></section>
@@ -188,19 +189,21 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <h3>有 iPhone 版吗？</h3>
   <p>还没上架 App Store，现在请用网页版：手机、电脑的浏览器打开 <a href="/huangli/app/">wengualabs.com/huangli/app/</a> 就能用，不用安装。</p>
   <h3>要登录吗？</h3>
-  <p>不用。每天的宜忌、吉时，每月最好的那一天和最近的周末好日子，不登录就能免费看，几点能办、每部书怎么说也都写着。</p>
+  <p>不用。每天的宜忌、吉时，每月最好的那一天和最近的周末好日子，不登录就能免费看，几点能办、每部书怎么说也都写着。在网页上开会员，才要登录。</p>
   <p>想看这个月其余的日子，或挑好日子做成日课单，要会员。先填日课单的资料、打印已经定稿的单子，不收费。</p>
   <h3>会员多少钱，怎么试用？</h3>
-  <p>每月&nbsp;5.99&nbsp;美元，或每年&nbsp;29.99&nbsp;美元，两种功能一样。没试用过黄历会员的账号，可先免费试用 7&nbsp;天，每个账号限一次。要先填付款方式，第 8&nbsp;天起扣款，在那之前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24&nbsp;小时取消）。能不能试用、哪天扣款，以付款确认页写的为准。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。<a class="nw" href="/huangli/#price">看价格说明</a></p>
+  <p>每月&nbsp;5.99&nbsp;美元，或每年&nbsp;29.99&nbsp;美元，月付、年付功能一样。没试用过黄历会员的账号，可先免费试用 7&nbsp;天，每个账号限一次。要先填付款方式，第 8&nbsp;天起扣款，之后按月或按年自动续费，直到你取消；第 8&nbsp;天前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24&nbsp;小时取消）。能不能试用、哪天扣款、要不要另加税费，以付款确认页写的为准。网页上可用银行卡、Apple Pay 或 Google Pay。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。<a class="nw" href="/huangli/#price">看价格说明</a></p>
+  <h3>月付和年付能互换吗？</h3>
+  <p>网页上买的，不能直接换：先取消现在这一档，用到这一期结束，再开另一档。iPhone App 里买的，在「设置」› 你的名字 ›「订阅」里换，哪天生效以那里写的为准。</p>
   <h3>「我家」的资料存在哪里？</h3>
-  <p>「我家」、起名收藏等默认只存在当前设备的浏览器里，清除浏览器数据或换设备会丢。iPhone 的 Safari 里，七天没打开本站，也可能被系统清掉。只怕七天清掉的，把黄历加到主屏幕。换设备、清数据也不想丢的，登录后打开「存到账号」，或者自己导出一份。日课单只存在当前设备，不存到账号，要另外导出。选日时会把推算要用的条件发给服务器。退出登录时，打开了「存到账号」的，会问你留着还是清掉；没打开的，资料不会清掉。<a class="nw" href="/privacy#almanac">看清除方法</a></p>
+  <p>「我家」、起名收藏等默认只存在当前设备的浏览器里，清除浏览器数据或换设备会丢。iPhone 的 Safari 里，7&nbsp;天没打开本站，也可能被系统清掉。只担心这一条的，把黄历加到主屏幕就行。换设备、清数据也不想丢的，登录后打开「存到账号」，或者自己导出一份。日课单只存在当前设备，不存到账号，要另外导出。选日时会把推算要用的条件发给服务器。退出登录时，打开了「存到账号」的，会问你留着还是清掉；没打开的，资料不会清掉。<a class="nw" href="/privacy#almanac">看清除方法</a></p>
 
   <h2 id="cancel" tabindex="-1">取消订阅</h2>
-  <p>取消以后，已付的这一期结束前仍可使用，到期不再续费。</p>
+  <p>取消以后，已付的这一期结束前仍可使用，到期不再续费。试用期里取消不收钱；剩下几天还能不能用，以取消时页面写的日期为准。</p>
   <ul>
     <li><b>黄历，网页上买的：</b>右上角「我的」›「我的账号」›「管理订阅」。</li>
     <li><b>梅花易数（上线后），网页上买的：</b>「会员」页 ›「管理订阅」。</li>
-    <li><b>iPhone App 里买的：</b>由 Apple 管理。打开 iPhone 的「设置」› 你的名字 ›「订阅」，选对应的问卦 App，点「取消订阅」。请在本期结束前 24 小时以上取消。</li>
+    <li><b>iPhone App 里买的：</b>由 Apple 管理。打开 iPhone 的「设置」› 你的名字 ›「订阅」，选对应的问卦 App，点「取消订阅」。请在本期结束前至少 24&nbsp;小时取消。</li>
   </ul>
   <p>网页上买的，也可以用付款后收到的邮件里的链接取消。</p>
 
@@ -214,7 +217,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
     <li><b>黄历：</b>右上角「我的」›「我的账号」›「删除账号」。</li>
     <li><b>梅花易数：</b>「我的」›「设置」，在「账号与安全」一组点「删除账号」。</li>
   </ul>
-  <p>两款共用一个账号，在哪一款里删都是一起删。起卦、购买与解锁记录会一并删除。<a class="nw" href="/privacy#delete">看删除范围</a></p>
+  <p>两款共用一个账号，在哪一款里删都是一起删。起卦、购买与解锁记录，以及「存到账号」的黄历资料，会一并删除。付款方自己保留的付款记录不在其内。<a class="nw" href="/privacy#delete">看删除范围</a></p>
 
   <h2 id="purchase" tabindex="-1"><span class="nw">问卦•梅花易数</span></h2>
   <p>起卦即将上线。以前的记录，登录后可以查看。</p>
@@ -226,7 +229,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
   <div lang="en">
   <h2 class="en-title" id="english" tabindex="-1">Help in English</h2>
-  <p>Write to <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>. We reply within two business days. Tell us which app and device you use and where you got stuck. Never send us your password, sign-in code or card details.</p>
+  <p>Both apps are in Chinese; this page covers accounts, payment and refunds in English. Write to <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>. We reply within two business days. Tell us which app and device you use and where you got stuck. Never send us your password, sign-in code or card details.</p>
 
   <h2>Signing in</h2>
   <p>Both apps share one Wengua account: sign in with Apple, Google or an email code. If your membership or records are missing, check that you signed in the same way as when you bought. If an email code does not arrive, check the address and your spam folder.</p>
@@ -235,17 +238,19 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <h3>Is there an iPhone app?</h3>
   <p>It is not on the App Store yet. Use the web version at <a href="/huangli/app/">wengualabs.com/huangli/app/</a> on your phone or computer; there is nothing to install.</p>
   <h3>Do I need to sign in?</h3>
-  <p>No. Each day’s dos and don’ts, each month’s best day and the nearest good weekend day are free without an account, with the usable hours and what each book says. Seeing the other days of the month and finalizing a date report (a printable schedule of chosen dates) need a membership.</p>
+  <p>No. Each day’s dos and don’ts, each month’s best day and the nearest good weekend day are free without an account, with the usable hours and what each book says. Seeing the other days of the month and finalizing a date report (a printable schedule of chosen dates) requires a membership. To buy one on the web, you sign in first.</p>
   <h3>Price and free trial</h3>
-  <p>US$5.99 a month or US$29.99 a year, with the same features. If your account has not tried Almanac membership before, you get one free 7-day trial. You enter a payment method first and are charged from day 8; cancel before then and you pay nothing (if you started the trial in the iPhone app, cancel at least 24 hours before it ends). The payment confirmation page shows whether the trial applies and the date of the first charge. If you are already a Wengua · Plum Blossom I Ching member, sign in with the same account: Almanac member features are included. <a href="/huangli/#price">Pricing details</a></p>
+  <p>US$5.99 a month or US$29.99 a year, with the same features. If your account has not tried Almanac membership before, you get one free 7-day trial. You enter a payment method first and are charged from day 8; after that it renews automatically every month or year until you cancel. Cancel before day 8 and you pay nothing (if you started the trial in the iPhone app, cancel at least 24 hours before it ends). The payment confirmation page shows whether the trial applies, the date of the first charge and any tax added. On the web you can pay by card, Apple Pay or Google Pay. If you are already a Wengua · Plum Blossom I Ching member, sign in with the same account: Almanac member features are included. <a href="/huangli/#price">Pricing details (in Chinese)</a></p>
+  <h3>Can I switch between monthly and yearly?</h3>
+  <p>If you bought on the web, not directly: cancel the current plan, use it until the period ends, then start the other one. If you bought in the iPhone app, switch under Settings › your name › Subscriptions; the date the change takes effect is shown there.</p>
   <h3>Where is “My family” kept?</h3>
   <p>My family, saved names and similar data stay in this browser by default. Clearing browser data or changing devices loses them, and Safari on iPhone may clear them if you do not open the site for seven days. Adding the Almanac to your Home Screen avoids the seven-day clearing only. To keep them when you change devices or clear data, turn on “存到账号” (Save to account) after signing in, or export a copy yourself. Date reports, for your own family or for clients, stay on this device only and are exported separately. Date searches send the details needed for the calculation to our server. When you sign out, we ask whether to keep or clear this data if “存到账号” is on; if it is off, nothing is cleared.</p>
 
   <h2>Cancel a subscription</h2>
-  <p>After you cancel, you keep access until the end of the period you paid for, and it does not renew.</p>
+  <p>After you cancel, you keep access until the end of the period you paid for, and it does not renew. Canceling during the free trial costs nothing; the page where you cancel shows whether you can use the remaining trial days.</p>
   <ul>
     <li><b>Almanac, bought on the web:</b> “我的” (Me) › “我的账号” (My account) › “管理订阅” (Manage subscription).</li>
-    <li><b>Plum Blossom, bought on the web:</b> Membership › Manage subscription.</li>
+    <li><b>Plum Blossom (once launched), bought on the web:</b> “会员” (Membership) › “管理订阅” (Manage subscription).</li>
     <li><b>Bought in an iPhone app:</b> Apple manages it. Open Settings › your name › Subscriptions, choose the Wengua app and tap Cancel Subscription, at least 24 hours before the period ends.</li>
   </ul>
   <p>For web purchases you can also use the link in your receipt email.</p>
@@ -255,17 +260,17 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <p>Apple handles App Store purchases: request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
 
   <h2>Delete your account</h2>
-  <p>Cancel any subscription first. Deleting your account does not cancel a subscription, whether you bought it on the web or on iPhone, and you would keep being charged. If you have already deleted your account, use the link in your receipt email or write to us. Then:</p>
+  <p>Cancel any subscription first. Deleting your account does not cancel a subscription, whether you bought it on the web or on iPhone, and you would keep being charged. If you have already deleted your account, use the link in your receipt email or write to us. To delete your account:</p>
   <ul>
     <li><b>Almanac:</b> “我的” (Me) › “我的账号” (My account) › “删除账号” (Delete account).</li>
-    <li><b>Plum Blossom:</b> Me › Settings, then Delete account under Account.</li>
+    <li><b>Plum Blossom:</b> “我的” (Me) › “设置” (Settings) › “账号与安全” (Account and security) › “删除账号” (Delete account).</li>
   </ul>
-  <p>Both apps share one account, so deleting it in either one removes it for both, together with the casts, purchase and credit records kept with it.</p>
+  <p>Both apps share one account, so deleting it in either one removes it for both, together with the casts, purchase and credit records, and any Almanac data saved to your account. Payment records that Apple, Stripe or RevenueCat keep for themselves are not included.</p>
 
   <h2>Wengua · Plum Blossom I Ching <span class="nw">(<span class="nw">问卦•梅花易数</span>)</span></h2>
   <p>Casting is coming soon. If you have earlier records, sign in to see them.</p>
   <h3>Restore a purchase on a new phone</h3>
-  <p>Sign in with the same account, open Membership and tap Restore purchases. Any reading credits you have left are kept with your account and come back when you sign in.</p>
+  <p>Sign in with the same account, open “会员” (Membership) and tap “恢复购买” (Restore purchases). Any reading credits you have left are kept with your account and come back when you sign in.</p>
   <h3>Where are my readings kept?</h3>
   <p>With your account. Each cast that was given a reading is kept on our server; sign in with the same account and it comes back to your history. When signed in, your question text, saved readings, notes and follow-up answers are stored with your account too. Changes may stay on this device while you are offline or if syncing fails.</p>
   <a class="back-top" href="#top">Back to top ↑</a>
@@ -298,6 +303,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   function dismiss(e) { if (!menu.contains(e.target)) menu.open = false; }
   document.addEventListener('focusin', dismiss);
   document.addEventListener('click', dismiss);
+  menu.querySelector('nav').addEventListener('click', function () { menu.open = false; }); // English 跳到本页下面，菜单要收起
   document.addEventListener('pointerdown', function (e) { // 点菜单外面，第一下只关菜单，不点到底下的链接
     if (!menu.open || menu.contains(e.target)) return;
     menu.open = false;

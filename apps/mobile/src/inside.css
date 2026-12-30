@@ -189,7 +189,7 @@
 #site-content .sh-hero-in h1 span { white-space: normal; text-wrap: balance; }
 /* 手机横屏也能直接读示例或看公开对照。 */
 @media (min-width: 500px) and (max-width: 1023px) and (max-height: 520px) {
-  #site-content .sh-hero { padding-top: 16px; }
+  #site-content .sh-hero:not(.co-band) { padding-top: 16px; }
   #site-content .sh-hero-in h1 { margin-top: 8px; font-size: clamp(28px, 4.6vw, 38px); line-height: 1.25; }
   #site-content .sh-hero-in h1 br { display: none; }
   #site-content .sh-hero-in .sh-lead { max-width: none; margin-top: 8px; line-height: 1.55; }
