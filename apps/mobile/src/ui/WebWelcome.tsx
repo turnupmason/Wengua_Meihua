@@ -627,7 +627,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         <ul className="co-facts">
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
-          <li><b>免费</b><span>每日宜忌、每月最好的一天，不用登录。其余日子、<span className="nw">按你家细算、</span>日课单要会员，每月 5.99 或每年 29.99 美元，<span className="nw">先免费试 7 天。</span><a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>免费</b><span>每日宜忌、每月最好的一天，不用登录。其余日子、<span className="nw">按你家细算、</span>日课单要会员，<span className="nw">每月 5.99</span> <span className="nw">或每年 29.99 美元，</span><span className="nw">先免费试 7 天。</span><a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -1435,7 +1435,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <div className="sh-pillars">
                 <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。</p></article>
                 <article><small>02</small><h3>自研易学模型</h3><p>专门用这些古籍训练，只会按《梅花易数》的法子断卦，不是什么都聊的 AI。</p></article>
-                <article><small>03</small><h3>逐情形写定</h3><p>每一问分 4,608 种情形，<span className="nw">一篇一篇</span>写好，<span className="nw">起卦时</span>不临场生成；同一盘，谁来问，读到的都是同一篇。</p></article>
+                <article><small>03</small><h3>逐情形写定</h3><p>每一问分 <span className="nw">4,608 种情形，</span><span className="nw">一篇一篇</span>写好，<span className="nw">起卦时</span>不临场生成；同一盘，谁来问，读到的都是同一篇。</p></article>
                 <article><small>04</small><h3>两道审定</h3><p>AI 逐项校验取象、体用、旺衰、应期与引文；再由人工逐篇审读，有一处不合即退回重写。</p></article>
               </div>
               <div className="sh-loop">

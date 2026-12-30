@@ -89,6 +89,8 @@ html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { displ
 @media (max-width: 359px) { .sn-in, .sn-act { gap: 2px; } .sn .sn-go { padding: 0 12px; } .sn-brand small { display: none; } } /* 小手机上收起第二行，和首页一样 */
 .effective { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 .when a, .effective a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { main a:hover { text-decoration-color: currentColor; } }
 
 /* 页头：四页同一条墨绿带 */
 .head { background: linear-gradient(160deg, #24362f, #1d2c28 60%); color: var(--ya); }
@@ -183,7 +185,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <li><b><span class="nw">问卦•黄历</span></b>：今日宜忌、按要办的事选日子、日课单与打印、起名、解梦等工具与会员；网页版在 <a href="/huangli/app/">wengualabs.com/huangli/app/</a>。</li>
   <li>公司网站 wengualabs.com。</li>
 </ul>
-<p>第一至第九条适用于全部产品；第十、十一条是各产品特有的约定。在 App Store 下载的 App，同时适用 Apple 的<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">标准最终用户许可协议（EULA）</a>；两者不一致时，就你与我们之间的关系以本条款为准，但不影响 Apple 依其协议享有的权利。</p>
+<p>第十条只适用于问卦•梅花易数，第十一条只适用于问卦•黄历；其余各条适用于全部产品。在 App Store 下载的 App，同时适用 Apple 的<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">标准最终用户许可协议（EULA）</a>；两者不一致时，就你与我们之间的关系以本条款为准，但不影响 Apple 依其协议享有的权利。</p>
 
 <h2>二、账号</h2>
 <p>两款产品共用同一个问卦账号，可用 Apple、Google 或邮箱登录。请保管好你的登录方式；用你的账号进行的操作，视为你本人的操作。发现账号被他人使用，请尽快写信告诉我们。</p>
@@ -267,7 +269,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <li><b>Wengua Almanac (<span class="nw">问卦•黄历</span>)</b>: daily dos and don’ts, picking a day for a task, practitioner date reports and printing, baby naming, dream reading and other tools, and membership; the web version is at <a href="/huangli/app/">wengualabs.com/huangli/app/</a>.</li>
   <li>The company website wengualabs.com.</li>
 </ul>
-<p>Sections 1–9 apply to all products; sections 10 and 11 apply to each product. Apps downloaded from the App Store are also subject to Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>; between you and us these terms prevail where the two differ, without affecting Apple’s rights under its agreement.</p>
+<p>Section 10 applies only to Plum Blossom and section 11 only to the Almanac; all other sections apply to all products. Apps downloaded from the App Store are also subject to Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard End User License Agreement</a>; between you and us these terms prevail where the two differ, without affecting Apple’s rights under its agreement.</p>
 
 <h2>2. Your account</h2>
 <p>Both products use the same Wengua account, with sign-in by Apple, Google or email. Keep your sign-in secure; actions taken with your account are treated as yours. Tell us promptly if someone else is using it.</p>
@@ -323,8 +325,8 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <li><b>Membership</b>: Almanac membership is offered monthly or yearly (currently US$5.99 a month or US$29.99 a year; the purchase page governs). A Wengua · Plum Blossom membership also gives access to Almanac member features.</li>
   <li><b>Free trial</b>: an account that has not tried Almanac membership before may start with a 7-day free trial; a payment method is needed first, and charging starts on day 8. The payment confirmation page shows eligibility and the first charge date. Cancel at any time during the trial; if you started it in an app, at least 24 hours before it ends. One trial per account (monthly and yearly together; per Apple Account for in-app purchases). The Almanac does not give new accounts any free member days.</li>
   <li><b>Date results</b>: each day’s dos and don’ts, grade and candidate days are worked out by the rules recorded in the classics and weighed together; different books and schools can disagree. We may adjust the rules as our work on the classics continues, so a day’s result may differ from what you saw before.</li>
-  <li><b>Date reports (for practitioners and for home use)</b>: in a date report prepared for a client or for your own family, the dates, hours and signed comments are decided by, and are the responsibility of, the person who issues it (the practitioner, or you). The Service only provides calculation and layout tools; it does not issue the report and is not responsible for arrangements between practitioner and client. Complete commission records stay on your own device; a practitioner preparing one for someone else should obtain the client’s consent first and keep the details safe.</li>
-  <li><b>Data on your device</b>: My family, saved names and similar data stay in this browser by default; if you turn on “存到账号” (Save to account) yourself, a copy is also kept in your account. Complete commission records stay in this browser only and are never saved to your account. Date queries send selected details to our server as described in the <a href="/privacy#almanac">Privacy Policy</a>. Clearing browser data or changing devices loses anything not saved to your account; export a backup yourself, as we cannot recover them for you.</li>
+  <li><b>Date reports (for practitioners and for home use)</b>: in a date report prepared for a client or for your own family, the dates, hours and signed comments are decided by, and are the responsibility of, the person who issues it (the practitioner, or you). The Service only provides calculation and layout tools; it does not issue the report and is not responsible for arrangements between practitioner and client. Complete date reports, for your own family or for clients, stay on your own device; a practitioner preparing one for someone else should obtain the client’s consent first and keep the details safe.</li>
+  <li><b>Data on your device</b>: My family, saved names and similar data stay in this browser by default; if you turn on “存到账号” (Save to account) yourself, a copy is also kept in your account. Complete date reports, for your own family or for clients, stay in this browser only and are never saved to your account. Date queries send selected details to our server as described in the <a href="/privacy#almanac">Privacy Policy</a>. Clearing browser data or changing devices loses anything not saved to your account; export a backup yourself, as we cannot recover them for you.</li>
 </ul>
 
 <h2>12. Changes to these terms</h2>

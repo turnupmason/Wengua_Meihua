@@ -89,6 +89,8 @@ html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { displ
 @media (max-width: 359px) { .sn-in, .sn-act { gap: 2px; } .sn .sn-go { padding: 0 12px; } .sn-brand small { display: none; } } /* 小手机上收起第二行，和首页一样 */
 .effective { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 .when a, .effective a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { main a:hover { text-decoration-color: currentColor; } }
 
 /* 页头：四页同一条墨绿带 */
 .head { background: linear-gradient(160deg, #24362f, #1d2c28 60%); color: var(--ya); }
@@ -219,7 +221,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <li>起名收藏、分享图片上加的一行字、推算免费试用那一次填的内容。</li>
   <li>为了断网时也能看：最近看过的日子、月历和选日子结果，以及上次查到的会员状态；简繁、字号等显示设置。</li>
 </ul>
-<p>退出登录或删除账号不会清掉这些资料（只有会员才能看的选日子结果，会员状态一变就从设备上清掉）。要删除，可在「我家」里点「清除我家资料」（存了几套的，逐套点「删去这一套」），在「日课单」里逐份删除委托，或在浏览器设置里清除 wengualabs.com 的网站数据。用 App 的，删掉 App 就一起清掉。</p>
+<p>退出登录或删除账号不会清掉这些资料；打开了「存到账号」的，退出时会问你留着还是清掉（只有会员才能看的选日子结果，会员状态一变就从设备上清掉）。要删除，可在「我家」里点「清除我家资料」（存了几套的，逐套点「删去这一套」），在「日课单」里逐份删除委托，或在浏览器设置里清除 wengualabs.com 的网站数据。用 App 的，删掉 App 就一起清掉。</p>
 <p>在 iPhone、iPad 的 Safari 里，如果一段时间没来过本站（苹果的规定是七天），Safari 可能会清掉网页存在设备上的资料。加到主屏幕的不受这条影响；登录后打开「存到账号」，也不怕被清掉。</p>
 
 <h3>发给服务器推算的内容</h3>
@@ -235,7 +237,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <li>第一项：「我家」（家里人的生日、出生时刻、出生地时区和称呼，孩子和长辈，房子等处所的名字和朝向）、定好的日子（连同准备的事打的勾、办完怎么答的）、家里的日子、提醒怎么设的、起名收藏。</li>
   <li>第二项：问过的事和我的梦。</li>
 </ul>
-<p>永远不存的：日课单和客户的资料（名字里带「客户」的那套「我家」也不存），过世的人的生日和坟的朝向，家里有没有孕妇，拜哪几位神，人情账和每天顺不顺，字号、深浅色这类设备设置，以及我们认得出来的涉及看病、受伤、轻生的提问。</p>
+<p>永远不存的：日课单和客户的资料（名字里带「客户」的那套「我家」也不存），过世的人的生日和坟的朝向，家里有没有孕妇，拜哪几位神，人情账和每天顺不顺，「今天和 TA」里记的人，分享图片上加的一行字，推算试用填的内容，字号、深浅色这类设备设置，以及我们认得出来的涉及看病、受伤、轻生的提问。</p>
 <p>这份资料存在 Cloudflare 的机房，机房位置由 Cloudflare 安排，可能不在你所在的国家或地区。它按账号分开存放，传送和存放都加密，只用来还给你本人，不做分析，不用于广告，也不提供给第三方。为了能还给你，我们的服务器读得出这份资料，所以这不是只有你自己能解开的端到端加密。</p>
 <p>几台设备都打开的，资料会合在一起：同一项以后改的为准，删掉的在各台设备上一起删掉。为此，删掉的那一项会留一个不带内容的记号，但记号里仍有这一项的编号（例如日期、称呼），最多留约 180&nbsp;天。</p>
 <p>随时可以关掉。关掉时会问你账号里的那份要不要一起删；选删除，马上就取不到了。Cloudflare 为防故障保留的历史备份最多再留 30&nbsp;天，到期自动清除，这期间我们不会拿它来恢复你已经删掉的资料。删除账号会一起删除这份资料。连续一年没有任何设备来存取过，也会自动删除。</p>
@@ -316,7 +318,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <li>Saved baby names, the extra line you add to a share image, and what you entered for each free trial of a tool.</li>
   <li>So that pages work offline: recently viewed days, months and date-picking results, and your last known membership status; display settings such as simplified/traditional characters and text size.</li>
 </ul>
-<p>Signing out or deleting your account does not clear these (members-only date-picking results are cleared from the device when your membership status changes). To delete them, use “清除我家资料” (clear my family data) in 我家 (My family) — or “删去这一套” (delete this set) for each set if you keep several — delete commissions one by one, or clear site data for wengualabs.com in your browser settings. In the app, deleting the app removes them.</p>
+<p>Signing out or deleting your account does not clear these; if “存到账号” is on, we ask whether to keep or clear them when you sign out (members-only date-picking results are cleared from the device when your membership status changes). To delete them, use “清除我家资料” (clear my family data) in 我家 (My family) — or “删去这一套” (delete this set) for each set if you keep several — delete commissions one by one, or clear site data for wengualabs.com in your browser settings. In the app, deleting the app removes them.</p>
 <p>In Safari on iPhone and iPad, if you have not visited this site for a while (Apple’s rule is seven days), Safari may delete what the site has stored on the device. Sites added to the Home Screen are not affected by this rule, and turning on “存到账号” (Save to account) after signing in keeps a copy safe.</p>
 
 <h3>What is sent to our server for calculation</h3>
@@ -332,7 +334,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <li>Part one: My family (birth dates, birth times, birthplace time zones and how you call family members; children and elders; names and facing directions of your home and other places), dates you have settled on (with the preparations you ticked off and how you said it went), family dates, reminder settings and saved baby names.</li>
   <li>Part two: questions you have asked, and your dreams.</li>
 </ul>
-<p>We never store the following there: practitioner commissions and client details (including any “My family” set with 客户, “client”, in its name); a deceased person’s birth date and the grave’s facing direction; whether someone in the family is pregnant; which deities you follow; your gift ledger and daily good-or-bad notes; device settings such as text size and colours; and questions we recognise as being about illness, injury or self-harm.</p>
+<p>We never store the following there: date reports (for your own family or for clients) and client details (including any “My family” set with 客户, “client”, in its name); a deceased person’s birth date and the grave’s facing direction; whether someone in the family is pregnant; which deities you follow; your gift ledger and daily good-or-bad notes; the person you saved under “今天和 TA” (Today with someone); the extra line you add to a share image; what you entered for a free trial of a tool; device settings such as text size and colours; and questions we recognise as being about illness, injury or self-harm.</p>
 <p>This copy is kept in Cloudflare’s data centres. Cloudflare decides the location, which may be outside your country or region. It is stored separately for each account and is encrypted in transit and at rest. We use it only to return it to you. We do not analyse it, use it for advertising or provide it to third parties. Our server has to be able to read the copy in order to return it, so this is not end-to-end encryption that only you can unlock.</p>
 <p>If you turn it on for several devices, their records are combined: the latest change to an item wins, and an item you delete is deleted on every device. To make that work, a deleted item leaves a marker without its content for up to about 180 days; the marker still contains the item’s key (for example a date or a family name you use).</p>
 <p>You can turn it off at any time. We then ask whether to delete the copy in your account as well; if you choose to delete it, it can no longer be retrieved. Cloudflare’s disaster-recovery history is kept for up to 30 more days and then expires; we will not use it to bring back what you deleted. Deleting your account deletes this copy too. If no device has used the copy for a year, it is deleted automatically.</p>

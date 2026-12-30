@@ -89,6 +89,8 @@ html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { displ
 @media (max-width: 359px) { .sn-in, .sn-act { gap: 2px; } .sn .sn-go { padding: 0 12px; } .sn-brand small { display: none; } } /* 小手机上收起第二行，和首页一样 */
 .effective { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 .when a, .effective a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { main a:hover { text-decoration-color: currentColor; } }
 
 /* 页头：四页同一条墨绿带 */
 .head { background: linear-gradient(160deg, #24362f, #1d2c28 60%); color: var(--ya); }
@@ -191,7 +193,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <h3>会员多少钱，怎么试用？</h3>
   <p>每月&nbsp;5.99&nbsp;美元，或每年&nbsp;29.99&nbsp;美元，两种功能一样。没试用过黄历会员的账号，可先免费试用 7&nbsp;天，每个账号限一次。要先填付款方式，第 8&nbsp;天起扣款，在那之前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24&nbsp;小时取消）。能不能试用、哪天扣款，以付款确认页写的为准。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。<a class="nw" href="/huangli/#price">看价格说明</a></p>
   <h3>「我家」的资料存在哪里？</h3>
-  <p>「我家」、起名收藏等默认只存在当前设备的浏览器里，清除浏览器数据或换设备会丢。iPhone 的 Safari 里，七天没打开本站，也可能被系统清掉。要长久留着，三个办法任选：把黄历加到主屏幕；登录后打开「存到账号」，换设备也能接着用；或者自己导出一份。日课单只存在当前设备，不存到账号，要另外导出。选日时会把推算要用的条件发给服务器。退出登录时，打开了「存到账号」的，会问你留着还是清掉；没打开的，资料不会清掉。<a class="nw" href="/privacy#almanac">看清除方法</a></p>
+  <p>「我家」、起名收藏等默认只存在当前设备的浏览器里，清除浏览器数据或换设备会丢。iPhone 的 Safari 里，七天没打开本站，也可能被系统清掉。只怕七天清掉的，把黄历加到主屏幕。换设备、清数据也不想丢的，登录后打开「存到账号」，或者自己导出一份。日课单只存在当前设备，不存到账号，要另外导出。选日时会把推算要用的条件发给服务器。退出登录时，打开了「存到账号」的，会问你留着还是清掉；没打开的，资料不会清掉。<a class="nw" href="/privacy#almanac">看清除方法</a></p>
 
   <h2 id="cancel" tabindex="-1">取消订阅</h2>
   <p>取消以后，已付的这一期结束前仍可使用，到期不再续费。</p>
@@ -237,7 +239,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <h3>Price and free trial</h3>
   <p>US$5.99 a month or US$29.99 a year, with the same features. If your account has not tried Almanac membership before, you get one free 7-day trial. You enter a payment method first and are charged from day 8; cancel before then and you pay nothing (if you started the trial in the iPhone app, cancel at least 24 hours before it ends). The payment confirmation page shows whether the trial applies and the date of the first charge. If you are already a Wengua · Plum Blossom I Ching member, sign in with the same account: Almanac member features are included. <a href="/huangli/#price">Pricing details</a></p>
   <h3>Where is “My family” kept?</h3>
-  <p>My family, saved names and similar data stay in this browser by default. Clearing browser data or changing devices loses them, and Safari on iPhone may clear them if you do not open the site for seven days. To keep them, add the Almanac to your Home Screen, turn on “存到账号” (Save to account) after signing in, or export a copy yourself. Date reports for clients stay on this device only and are exported separately. Date searches send the details needed for the calculation to our server. When you sign out, we ask whether to keep or clear this data if “存到账号” is on; if it is off, nothing is cleared.</p>
+  <p>My family, saved names and similar data stay in this browser by default. Clearing browser data or changing devices loses them, and Safari on iPhone may clear them if you do not open the site for seven days. Adding the Almanac to your Home Screen avoids the seven-day clearing only. To keep them when you change devices or clear data, turn on “存到账号” (Save to account) after signing in, or export a copy yourself. Date reports, for your own family or for clients, stay on this device only and are exported separately. Date searches send the details needed for the calculation to our server. When you sign out, we ask whether to keep or clear this data if “存到账号” is on; if it is off, nothing is cleared.</p>
 
   <h2>Cancel a subscription</h2>
   <p>After you cancel, you keep access until the end of the period you paid for, and it does not renew.</p>
