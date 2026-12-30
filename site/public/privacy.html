@@ -26,7 +26,7 @@
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
 @font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
 @font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-2f43096c.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-53b90a28.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -178,7 +178,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <nav class="page-index" aria-label="本页目录"><a href="#almanac">黄历隐私</a><a href="#save">存到账号</a><a href="#account">账号资料</a><a href="#services">用到的服务</a><a href="#casts">问事录同步</a><a href="#delete">删除账号</a><a href="#english" lang="en">English</a></nav>
   <div class="doc-body">
 
-<p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：「<span class="nw">问卦•黄历</span>」和「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条只讲「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」的起卦记录。</p>
+<p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：<span class="nw">「问卦•黄历」</span>和「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条只讲「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」的起卦记录。</p>
 
 <h2 id="casts" tabindex="-1">一、起卦记录</h2>
 <p>为了给你断语、计算每日次数和会员权限，并让你登录后（包括换了手机）随时查看以前起过的卦，我们的服务器会把每次起卦记在你的账号下：所问问题在目录里的编号、你选的条件（如年份等选项）、本卦、动爻、月令、起卦日期和起卦方式。断语由服务器按这些信息从我们的断语库取出。</p>
@@ -196,12 +196,12 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2>三、购买</h2>
 <p>在 iPhone 上，会员订阅和解锁次数通过 Apple 的 App 内购买完成，付款由 Apple 处理；在网页上，用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 处理。两种方式我们都拿不到你的银行卡或支付信息。我们通过 RevenueCat 核对购买，服务器上保存你的账号标识、购买记录、剩余解锁次数，以及哪一次起卦已用次数解锁。</p>
 <p>在网页上付款时填的邮箱，由 RevenueCat 和 Stripe 保存，用来寄收据和管理订阅的链接；你来信查订单时，我们能凭它找到这笔付款。</p>
-<p>在「<span class="nw">问卦•黄历</span>」的 iPhone App 里，不登录也能订阅或恢复购买。这时我们用一个随机生成的匿名编号记录这笔订阅，不要你的姓名和邮箱；以后你登录了，再并到你的账号。</p>
+<p>在<span class="nw">「问卦•黄历」</span>的 iPhone App 里，不登录也能订阅或恢复购买。这时我们用一个随机生成的匿名编号记录这笔订阅，不要你的姓名和邮箱；以后你登录了，再并到你的账号。</p>
 
 <h2 id="services">四、我们使用的服务</h2>
 <ul>
   <li>Supabase：账号、问事录、收藏与笔记、解锁次数的存储（服务器位于美国）。</li>
-<li>Cloudflare：网站 wengualabs.com、断语服务与黄历服务的托管；为传送网页和结果，会经手你的 IP 地址与请求。它还替我们统计网站访问：每次打开网页，浏览器会把页面地址、浏览器种类和加载用时报给 Cloudflare，我们用来看访问量和加载快慢；不用 cookie，不识别你是谁，也不跨网站跟踪。你在「<span class="nw">问卦•黄历</span>」里打开「存到账号」的，那份资料也存在 Cloudflare 上（见第六条）。</li>
+<li>Cloudflare：网站 wengualabs.com、断语服务与黄历服务的托管；为传送网页和结果，会经手你的 IP 地址与请求。它还替我们统计网站访问：每次打开网页，浏览器会把页面地址、浏览器种类和加载用时报给 Cloudflare，我们用来看访问量和加载快慢；不用 cookie，不识别你是谁，也不跨网站跟踪。你在<span class="nw">「问卦•黄历」</span>里打开「存到账号」的，那份资料也存在 Cloudflare 上（见第六条）。</li>
   <li>RevenueCat：App 内购买与订阅的核对，以及网页购买的结账页面。</li>
   <li>Stripe：网页上银行卡、Apple Pay、Google Pay 付款的处理。</li>
   <li>Apple、Google：你选择用它们登录时的身份验证。</li>
@@ -209,10 +209,10 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>我们不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
 <h2 id="delete" tabindex="-1">五、删除账号</h2>
-<p>在「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」里，点「我的」›「设置」，在「账号与安全」一组点「删除账号」；在「<span class="nw">问卦•黄历</span>」里，点右上角「我的」›「我的账号」›「删除账号」。删除的是整个问卦账号，两款一起生效，包括服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录；「存到账号」的黄历资料什么时候删，见<a href="#almanac">第六条</a>。付款方（Apple、Stripe、RevenueCat）按各自的规定保留的付款记录和付款邮箱，不随账号一起删；想查或想删，可以来信。删除账号不会自动停掉订阅，请先通过购买渠道<a href="/terms#renew">取消订阅</a>；已经删了的，网页上买的用付款邮件里的链接取消，或来信；iPhone App 里买的，仍在 iPhone 的「设置」› 你的名字 ›「订阅」里取消。</p>
+<p>在「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」里，点「我的」›「设置」，在「账号与安全」一组点「删除账号」；在<span class="nw">「问卦•黄历」</span>里，点右上角「我的」›「我的账号」›「删除账号」。删除的是整个问卦账号，两款一起生效，包括服务器上与之相关的问事录、收藏、笔记、回访、购买与解锁记录；「存到账号」的黄历资料什么时候删，见<a href="#almanac">第六条</a>。付款方（Apple、Stripe、RevenueCat）按各自的规定保留的付款记录和付款邮箱，不随账号一起删；想查或想删，可以来信。删除账号不会自动停掉订阅，请先通过购买渠道<a href="/terms#renew">取消订阅</a>；已经删了的，网页上买的用付款邮件里的链接取消，或来信；iPhone App 里买的，仍在 iPhone 的「设置」› 你的名字 ›「订阅」里取消。</p>
 
 <h2 id="almanac" tabindex="-1">六、<span class="nw">问卦•黄历</span></h2>
-<p>「<span class="nw">问卦•黄历</span>」（网页版在 wengualabs.com/huangli/app/）同样由 Wengua Labs LLC 提供，与「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」共用同一个问卦账号：登录方式和登录时保存的信息与第二条相同，用到的服务与第四条相同（Cloudflare 同样托管黄历网页版和推算服务）。和「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」不同，黄历不在服务器上保存你的查询记录。只有你自己登录后打开「存到账号」，才会把<a href="#save">「存到账号」一节</a>列出的两项存一份到服务器；默认不打开。</p>
+<p><span class="nw">「问卦•黄历」</span>（网页版在 wengualabs.com/huangli/app/）同样由 Wengua Labs LLC 提供，与「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」共用同一个问卦账号：登录方式和登录时保存的信息与第二条相同，用到的服务与第四条相同（Cloudflare 同样托管黄历网页版和推算服务）。和「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」不同，黄历不在服务器上保存你的查询记录。只有你自己登录后打开「存到账号」，才会把<a href="#save">「存到账号」一节</a>列出的两项存一份到服务器；默认不打开。</p>
 
 <h3>本机保存的完整资料</h3>
 <p>下列资料的完整记录保存在当前设备的浏览器或 App 里，默认只在这台设备上，换设备或换浏览器不会自己带过去。你可以在「设置」›「存一份资料」里存成一个文件自己带走，也可以登录后打开「存到账号」。查询时会按需要发送部分条件，主动分享的内容也可能包含家人资料，详见下文。</p>
@@ -264,7 +264,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>黄历同样不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
 <h2>七、未成年人</h2>
-<p>「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」与「<span class="nw">问卦•黄历</span>」都不面向 13 岁以下儿童，也不会有意收集他们的个人信息。家长在「<span class="nw">问卦•黄历</span>」的「我家」里填写孩子的名字、生日等，完整记录默认只保存在家长自己的设备上；家长自己打开「存到账号」的，也会存一份在家长的账号里，随时可以删除。为孩子挑日子时，会把孩子的生年干支等推算条件发给服务器，不发送孩子的名字和完整生日。服务器算完不保存。主动分享前，请按第六条核对图片、文字和链接内容。如果你是家长或监护人，发现孩子向我们提供了个人信息，请来信，我们会删除。</p>
+<p>「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」与<span class="nw">「问卦•黄历」</span>都不面向 13 岁以下儿童，也不会有意收集他们的个人信息。家长在<span class="nw">「问卦•黄历」</span>的「我家」里填写孩子的名字、生日等，完整记录默认只保存在家长自己的设备上；家长自己打开「存到账号」的，也会存一份在家长的账号里，随时可以删除。为孩子挑日子时，会把孩子的生年干支等推算条件发给服务器，不发送孩子的名字和完整生日。服务器算完不保存。主动分享前，请按第六条核对图片、文字和链接内容。如果你是家长或监护人，发现孩子向我们提供了个人信息，请来信，我们会删除。</p>
 
 <h2>八、变更与联系</h2>
 <p>想看我们存了你哪些资料、想更正或删除，都可以来信；为了确认是你本人，请用登录账号的邮箱写；用 Apple 隐藏邮箱登录的，或没登录、直接在 iPhone App 里订阅的，来信说明一声，我们另想办法确认。</p>
@@ -272,7 +272,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>政策如有变更，会在本页更新并注明日期；重大变更会另行在 App 或网站上提示。有任何问题，请写信至 <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
 
 <h2 id="history" tabindex="-1">更新记录</h2>
-<p class="date">首次生效：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;3&nbsp;日；2026&nbsp;年&nbsp;12&nbsp;月&nbsp;9&nbsp;日加「<span class="nw">问卦•黄历</span>」一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;12&nbsp;日补充未同步资料、黄历推算与分享内容、取消订阅的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日加「存到账号」一节，补写设备上保存的几样资料，以及提醒、手机日历、罗盘和反馈；写明网站访问统计、不登录订阅时的匿名编号，以及两款各自删除账号的位置。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;30&nbsp;日写明付款时填的邮箱由谁保存、服务器怎样自动处理起卦记录，以及删除账号不会停掉订阅；同日写明付款方自己保留的付款记录不随账号删除，以及法律要求时的例外。</p>
+<p class="date">首次生效：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;3&nbsp;日；2026&nbsp;年&nbsp;12&nbsp;月&nbsp;9&nbsp;日加<span class="nw">「问卦•黄历」</span>一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;12&nbsp;日补充未同步资料、黄历推算与分享内容、取消订阅的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日加「存到账号」一节，补写设备上保存的几样资料，以及提醒、手机日历、罗盘和反馈；写明网站访问统计、不登录订阅时的匿名编号，以及两款各自删除账号的位置。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;30&nbsp;日写明付款时填的邮箱由谁保存、服务器怎样自动处理起卦记录，以及删除账号不会停掉订阅；同日写明付款方自己保留的付款记录不随账号删除，以及法律要求时的例外。</p>
 <a class="back-top" href="#top">回到顶部 ↑</a>
 <h2 class="en-title" id="english" tabindex="-1" lang="en">Wengua Privacy Policy</h2>
 <div lang="en">
