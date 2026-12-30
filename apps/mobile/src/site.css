@@ -61,8 +61,8 @@
 .ww .sh-hero-shot .bagua-ring { position: absolute; left: 50%; top: 50%; width: 130%; max-width: 640px; transform: translate(-50%, -50%); opacity: 0.16; fill: none; stroke: var(--jin); pointer-events: none; }
 .ww:not(.is-app) .sh-hero-shot .bagua-ring { top: 270px; } /* 按上边定位：慢网字体后到，卡变高，圈不跟着跳 */
 .ww .sh-terms summary { min-height: 44px; display: flex; align-items: center; color: var(--mo-2); font: 15px/1.5 var(--sans); cursor: pointer; }
-.ww .sh-terms summary::after { content: '+'; margin-left: auto; font-size: 20px; }
-.ww .sh-terms[open] summary::after { content: '−'; }
+.ww .sh-terms summary::after { content: '+' / ''; margin-left: auto; font-size: 20px; }
+.ww .sh-terms[open] summary::after { content: '−' / ''; }
 .ww .sh-hero-shot .bagua-ring rect { fill: var(--jin); stroke: none; }
 .ww .sh-hero-shot .bagua-ring text { fill: var(--jin); stroke: none; font: 18px var(--song); }
 .ww .sh-hero-shot .card-jian { position: relative; margin: 0; }
@@ -324,7 +324,7 @@
 .ww:not(.is-app) { hanging-punctuation: allow-end; text-wrap-style: auto; } /* styles.css 给 body 的 pretty 会继承下来 */
 @supports not (hanging-punctuation: first) { .ww.ww:not(.is-app) { text-wrap-style: pretty; } }
 .ww.ww.ww:not(.is-app) :is(p, li, dd, td, span, b, .sec-lead) { word-break: normal; text-wrap-style: auto; }
-@supports not (font: -apple-system-body) {
+@supports not (hanging-punctuation: first) {
   .ww.ww.ww.ww:not(.is-app) :is(p, li, dd, td, span, b, .sec-lead) { text-wrap-style: pretty; }
 }
 .ww.ww.ww.ww.ww:not(.is-app) :is(.ww-plan li, .why-stats span, .grow-steps span, .strip span, .card-jian .rows div, .rd-date span) {

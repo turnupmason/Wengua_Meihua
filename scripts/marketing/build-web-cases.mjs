@@ -91,7 +91,7 @@ for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('
   });
  }
 const count = k => cases.filter(c => c.match === k).length;
-const tally = {total: cases.length, same: count('same'), partial: count('partial'), opposite: count('opposite'), rewritten: cases.filter(c => c.rewrittenFrom).length, vague: cases.filter(c => c.match === 'partial' && /后来重写/.test(c.why ?? '')).length, noResult};
+const tally = {total: cases.length, same: count('same'), partial: count('partial'), opposite: count('opposite'), wrongYes: cases.filter(c => c.match === 'opposite' && c.outcomeType === 'negative').length, unmet: cases.filter(c => c.outcomeType === 'negative').length, rewritten: cases.filter(c => c.rewrittenFrom).length, vague: cases.filter(c => c.match === 'partial' && /后来重写/.test(c.why ?? '')).length, noResult};
 // 页面默认显示的三例：两对一错，断语与结果都一目了然。
 const top = ['RL05', 'EJ13', 'EB4'].map(id => cases.find(c => c.id === id));
 if (top.some(c => !c || c.draft || !c.exactQuestion || c.rewrittenFrom) || top.map(c => c.match).join() !== 'same,same,opposite') throw new Error('默认显示的三例要重挑：两例断对、一例断错，断语未改过方向');

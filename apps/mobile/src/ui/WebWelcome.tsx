@@ -532,7 +532,7 @@ function OnlineCases() {
         <div className="part"><b>{caseTop.partial}</b><span>例对错难分</span></div>
         <div className="opp"><b>{caseTop.opposite}</b><span>例断错</span></div>
       </div>
-      <p className="proof-how"><b>怎么算：</b><Whole t="断语和结果同向才算断对，相反就算断错；只应验了一部分，或断语只说「有条件」的，算对错难分。这些卦例连同结果是 2026 年 11 月收来的，断语在那以后又改过，所以" /><b>每一版都算数</b><Whole t={`：断错以后重写过的（${caseTop.rewritten} 例），仍算断错；原先没说死、知道结果后改过的（${caseTop.vague} 例），仍算对错难分。断对的 ${caseTop.same} 例里，有 ${caseTop.sameNo} 例断的是「不成」。`} />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。<Whole t="考试、转正两类，起卦上线时还没开；寻宠没有收到能对照的公开卦例。" /></p>
+      <p className="proof-how"><b>怎么算：</b><Whole t="断语和结果同向才算断对，相反就算断错；只应验了一部分，或断语只说「有条件」的，算对错难分。这些卦例连同结果是 2026 年 11 月收来的，断语在那以后又改过，所以" /><b>每一版都算数</b><Whole t={`：断错以后重写过的（${caseTop.rewritten} 例），仍算断错；原先没说死、知道结果后改过的（${caseTop.vague} 例），仍算对错难分。断对的 ${caseTop.same} 例里，有 ${caseTop.sameNo} 例断的是「不成」；断「成」的，对 ${caseTop.same - caseTop.sameNo} 例，错 ${caseTop.wrongYes} 例。`} /><b>这批卦例本来就多半没成</b><Whole t={`（${caseTop.total} 例里 ${caseTop.unmet} 例没如愿），一律猜「不成」也能猜中不少，所以这张表是给你看错在哪里，不是比准头。这里只比成不成，应期的日子没有对照。`} />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。<Whole t="考试、转正两类，起卦上线时还没开；寻宠没有收到能对照的公开卦例。" /></p>
       <p className="proof-how">卦例取自公开网页，附原帖链接。帖主想撤下，来信即删：<a href={MAIL}>support@wengualabs.com</a></p>
       {data && (
         <>
@@ -559,8 +559,8 @@ function OnlineCases() {
 /** 书里另外三例（第一例观梅占在上面细讲）。 */
 const LEDGER: { name: string; chart: string; theirs: string; ours: string; after: string; ok: string; note?: string }[] = [
   { name: '牡丹占', chart: '天风姤 · 五爻动', theirs: '此花明日午时，当为马所践毁。', ours: '体巽木（辰月 · 囚）受乾金克，互又重乾，变离火泄体，全无生意。凶。', after: '次日午时，果有贵官观牡丹，二马相啮，群至花间驰骤，花尽为之践毁。', ok: '一致' },
-  { name: '少年有喜', chart: '山火贲 · 五爻动', theirs: '子于十七日内必有聘币之喜。', ours: '体离火生用艮土，本卦泄体；互见震、坎，坎水虽克离，敌不过互震、变巽两木相生，转吉。', after: '至期，果然定亲。', ok: '一致' },
-  { name: '今日动静', chart: '地风升 · 初爻动', theirs: '今日有人相请，客不多，酒不醉，味至黍鸡而已。', ours: '体坤土受巽木克，互震又克、互兑泄体，变乾金再泄。单看体用，没有饮食之兆。', after: '至晚果然。', ok: '体用推不出', note: '卷二「卦断遗论」自己解释：此卦用克体，本该没有饮食；占的人当时身边另有应，卦名「升」又有升阶入席之义，所以仍有人相请。' },
+  { name: '少年有喜色占', chart: '山火贲 · 五爻动', theirs: '子于十七日内必有聘币之喜。', ours: '体离火生用艮土，本卦泄体；互见震、坎，坎水虽克离，敌不过互震、变巽两木相生，转吉。动爻贲六五「束帛戋戋」，正合聘礼。', after: '至期，果然定亲。', ok: '一致' },
+  { name: '今日动静如何', chart: '地风升 · 初爻动', theirs: '今日有人相请，客不多，酒不醉，味至黍鸡而已。', ours: '体坤土受巽木克，互震又克、互兑泄体，变乾金再泄。单看体用，没有饮食之兆。', after: '至晚果然。', ok: '体用推不出', note: '书里另有解释。卷一断的是卦象：升有升阶之义，互震、兑分东西席，兑为口、坤为腹，是口腹之事，所以有人相请。卷二又说，占的人当时另有应，问话里「如何」二字带口，是重兑之义。' },
 ];
 
 interface Props {
@@ -637,8 +637,8 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         <ul className="co-facts">
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
-          <li><b>免费</b><span>每日宜忌、<span className="nw">每月最好的一天；</span><span className="nw">解梦每天 3 个，</span><span className="nw">六项推算天天能用。</span><span className="nw">不用登录</span></span></li>
-          <li><b>会员</b><span>其余日子、<span className="nw">按你家细算、</span>日课单。<span className="nw">每月 5.99 美元</span><span className="nw">或每年 29.99 美元，</span><span className="nw">先免费试 7 天：</span>要先填付款方式，<span className="nw">第 8 天起扣款，</span><span className="nw">之后自动续费，</span><span className="nw">第 8 天前取消不收钱。</span><a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦每天 3 个，六项推算天天能用。不用登录</span></li>
+          <li><b>会员</b><span>其余日子为什么、几点办，按你家细算，日课单。每月 5.99 美元，或每年 29.99 美元。先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -740,7 +740,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
             <div>
               <h3>Wengua Almanac <span className="nw">(问卦•黄历)</span></h3>
               <p>Pick a good day for a move, a wedding, a shop opening, an interview or a haircut. Eight date-selection books are compared day by day, and the reasons for each day are written in plain Chinese with their sources. The app is in Chinese, Simplified or Traditional. </p>
-              <p>Daily guidance is free, and you can tap any day to see how it rates for your occasion; for the best day of each month you also get what every book says. No ads, no sign-in.</p>
+              <p>Daily guidance is free, and you can tap any day to see how it rates for your occasion, on five levels from 上吉 (best) to 大凶 (strongly avoid); for the best day of each month you also get what every book says and which hours work. No ads, no sign-in. There are also 21 other tools, from dream meanings to baby names, a library of 58 classic texts, and a one-page schedule you can print.</p>
               <p>Membership adds what every book says and all twelve two-hour periods for every other day, checks based on your family’s birth years and your home’s facing direction, unlimited use of the other tools, the rest of the classic texts, and finished date reports. It is US$5.99 a month or US$29.99 a year, with one free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged from day 8 and it renews automatically.</p>
               <p>Available now on the web, for phone and computer. The iPhone app will launch in the US first.</p>
               <p><a href="/huangli/app/">Open the almanac (in Chinese) ›</a></p>
@@ -783,11 +783,11 @@ function Tomes() {
     <section className="sh-sec alt hm-books" id="tomes">
       <div className="wrap">
         <h2 className="sec"><span className="nw">同一天，</span><span className="nw">八部书各怎么说</span></h2>
-        <p className="hm-books-lead">拿 2027 年 4 月 17 日搬家做例子：三票说宜，没有一票说忌，<span className="nw">定为<b className="hm-tier">上吉</b></span></p>
+        <p className="hm-books-lead">拿 2027 年 4 月 17 日搬家做例子：<span className="nw">三票说宜，</span><span className="nw">没有一票说忌，</span><span className="nw">定为<b className="hm-tier">上吉</b></span></p>
         <ol className="tomes" aria-label="八部择日书，这一天怎么说搬家">
           {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}</i></li>)}
         </ol>
-        <p className="hm-books-note">没点名搬家的也照实写，不算票：《臞仙》只评日子，评到「上吉」才算宜；<span className="nw">《剋择讲义》</span>查到两样小忌，不降等级。换成你要办的事也这样列：每月最好的一天免费看，其余日子要会员。</p>
+        <p className="hm-books-note">没点名搬家的也照实写，不算票：《臞仙》只评日子，评到「上吉」才算宜；<span className="nw">《剋择讲义》</span>查到两样小忌，不降等级。换成你要办的事也这样列：点哪天都能看等级；每部书怎么说，每月最好的一天免费看，其余日子要会员。</p>
         <a className="hm-more" href="/huangli/#why">看一步步怎么推的 ›</a>
       </div>
     </section>
@@ -809,7 +809,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             <ul className="hm-oath">
               <li>不用登录，没有广告</li>
               <li><a href="/huangli/zeri/">117 件事，最近哪天好 ›</a></li>
-              <li>每月最好的一天，免费看</li>
+              <li>哪天好坏，免费看</li>
               <li>人在海外，按当地钟点</li>
             </ul>
           </div>
@@ -835,7 +835,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
           <div className="hm-three">
             <article>
               <h3>58 部典籍，自己也能翻</h3>
-              <p>明崇祯九年（1636）刻的<span className="nw">《梦林玄解》</span>三十四卷都在，个别缺叶、认不清的字照实标出；明成化八年（1472）刻的《臞仙肘后神枢》有残缺，整理了要点。整理稿一共六百多万字：9 部能读原书字句，其余是要点和白话讲解。介绍和每部书的第一篇免费看，其余篇目要会员。</p>
+              <p>明崇祯九年（1636）刻的<span className="nw">《梦林玄解》</span>三十四卷都在，个别缺叶、认不清的字照实标出；明成化八年（1472）刻的《臞仙肘后神枢》有残缺，整理了要点。整理稿一共六百多万字：9 部能读原书字句，其余是要点和白话讲解。每部书的介绍和第一篇都能免费看，其余篇目要会员。</p>
               <a className="hm-more" href="/huangli/#shumu">看有哪些书 ›</a>
             </article>
             <article>
@@ -846,9 +846,10 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             <article>
               <h3>装修到入住，一次排好</h3>
               <p>开工、安门、安灶、入宅、安床，五件事排成一张日课单，能打印，能存图。填资料免费，挑日子、定稿要会员。</p>
-              <a className="hm-more" href="/huangli/#pro">看日课单 ›</a>{' '}<a className="hm-more" href="/huangli/#baishi">家里办白事 ›</a>
+              <a className="hm-more" href="/huangli/#pro">看日课单 ›</a>
             </article>
           </div>
+          <p className="hm-help">家里办白事，选日子、挑时辰、做七怎么算，<a href="/huangli/#baishi">看这里 ›</a></p>
           <p className="hm-help" id="account">一个问卦账号，两款产品通用。<span className="nw">登录、会员、退款怎么办，</span><a href="/support">看帮助 ›</a></p>
         </div>
       </section>
@@ -1145,7 +1146,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           <a href="/about" className={page === 'about' ? 'on' : ''} onClick={goClose('about')}>
             关于我们
           </a>
-          {!onClose && <a href="/about#en" lang="en" onClick={goClose('about', 'en')}>EN</a>}
+          {!onClose && <a href="/about#en" lang="en" onClick={goClose('about', 'en')}>English</a>}
         </nav>
         <div className="sn-act">
           {themeBtn}
@@ -1176,8 +1177,11 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <i aria-hidden="true">›</i>
           </a>
           {!onClose && <a href="/support">帮助<i aria-hidden="true">›</i></a>}
+          {!onClose && <a href="/huangli/?lang=zh-Hant" lang="zh-Hant">黃曆繁體版<i aria-hidden="true">›</i></a>}
           {!onClose && page === 'welcome' && <a href="/" onClick={goClose('home')}>Wengua Labs 首页<i aria-hidden="true">›</i></a>}
           {!onClose && <a href="/about#en" lang="en" onClick={goClose('about', 'en')}>English<i aria-hidden="true">›</i></a>}
+          {!onClose && !signedIn && !companyPage && <a className="sn-in-menu" href="/app">梅花登录<i aria-hidden="true">›</i></a>}
+          {!onClose && <button type="button" className="sn-tone" onClick={toggleTheme}>{dark ? '换成浅色' : '换成深色'}</button>}
         </nav>
       )}
     </header>
@@ -1299,7 +1303,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <div className="wrap">
               <p className="kicker">古籍卦例</p>
               <h2 className="sec"><span className="nw">书里记的</span><span className="nw">四个卦例</span></h2>
-              <p className="sec-lead">《梅花易数》旧题宋邵雍（康节）撰。原断和结果照录原文；「我们推演」是按体用之法排出的结论。四例都出自卷一（据维基文库本）；最后一例单看体用推不出，书里的解释在卷二。</p>
+              <p className="sec-lead">《梅花易数》旧题宋邵雍（康节）撰。原断和结果照录原文；「我们推演」是按体用之法排出的结论。四例都出自卷一（据维基文库本）；最后一例单看体用推不出，书里另有解释。</p>
               <div className="cmp">
                 <div className="cmp-head">
                   <div className="figs">
@@ -1410,7 +1414,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <BaguaRing className="bagua-ring" />
                 <div className="card-jian" aria-label="卦笺实例">
                   <div className="xiang">
-                    <small>求职录用{'　'}<span className="nw">{sample.castingLabel}午时起卦 · {sample.monthBranch}月</span></small>
+                    <small>面试{'　'}<span className="nw">{sample.castingLabel}午时起卦 · {sample.monthBranch}月</span></small>
                     <h2>这次面试能通过吗？</h2>
                     <div className="trio">
                       <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small>{!onClose && <small>坎用 · 巽体</small>}</div>
@@ -1481,10 +1485,12 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="kicker">你会读到什么</p>
               <h2 className="sec">问卦示例</h2>
               <p className="sec-lead">假设你 {sample.castingLabel}中午刚面完<span className="nw">一家公司，</span>在等通知，选「<span className="nw">这次面试</span><span className="nw">能通过吗？</span>」，按这一刻的年月日时起卦。</p>
+              {!onClose && <details className="sh-terms mh-how"><summary>这一卦怎么起的</summary>
               <p className="mh-sum">
                 午年 {time.yearBranchNumber}、冬月 {time.lunarMonth}、初四 {time.lunarDay}，合 {upper}，除以八余 {upper % 8}，上卦为坎；加午时 {time.hourBranchNumber}，合 {lower}，除以八余 {lower % 8}，下卦为巽；再除以六余 {lower % 6}，九五动。动在上卦，所以上坎为用、下巽为体。<span className="nw">得{sample.names[0]}，</span><span className="nw">{sample.monthBranch}月。</span>
               </p>
-              {!onClose && <p className="mh-sum">日子和时辰默认照你所在地的钟表算：夜里 23 点起算第二天，闰月按本月的数算，年从正月初一换，月令按节气换。互卦一律取中间四爻，乾、坤两卦也一样；书里另有「乾坤无互，互其变卦」一说，<span className="nw">这里不用。</span></p>}
+              <p className="mh-sum">日子和时辰默认照你所在地的钟表算：夜里 23 点起算第二天，闰月按本月的数算，年从正月初一换，月令按节气换。互卦一律取中间四爻，乾、坤两卦也一样；书里另有「乾坤无互，互其变卦」一说，<span className="nw">这里不用。</span></p>
+              </details>}
               <div className="sh-demo">
                 <article className="sh-read">
                   <p className="sh-label">简断（一句话结论）</p>

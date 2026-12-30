@@ -28,7 +28,11 @@ const toggle = () => {
 
 const subscribe = (f: () => void) => {
   listeners.add(f);
-  return () => void listeners.delete(f);
+  window.addEventListener('pageshow', f); // 在别的页换了深浅色再点返回
+  return () => {
+    listeners.delete(f);
+    window.removeEventListener('pageshow', f);
+  };
 };
 
 /** 日间或夜间：记住访客上次的选择，没选过就跟随系统。预渲染的 HTML 一律按日间出，接手后立刻换成访客的。 */

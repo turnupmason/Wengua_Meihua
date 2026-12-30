@@ -14,7 +14,8 @@ export function keepTail(root: ParentNode) {
     for (let n = walk.nextNode() as Text | null; n; n = walk.nextNode() as Text | null) {
       if (n.parentElement?.closest('a, button')) continue; // 链接、按钮的名字保持原样，读屏和查找都认它
       const joined = n.data.replace(SPLIT, (w) => [...w].join('\u2060'));
-      if (joined !== n.data) n.data = joined;
+      const whole = joined.replace(/(\d) (?=[天美小例部年月日篇项字个条位件问段])|(第) (?=\d)/g, '$1$2\u00a0'); // 「7 天」「5.99 美元」数字不和单位拆开
+      if (whole !== n.data) n.data = whole;
     }
   });
   root.querySelectorAll('p, li, dd, summary, figcaption, span, b').forEach((el) => {
