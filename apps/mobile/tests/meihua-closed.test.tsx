@@ -9,7 +9,7 @@ import { EMPTY_FORM, HomeOverlay, askOnArrival } from '../src/ui/HomeOverlay';
 import { WebWelcome } from '../src/ui/WebWelcome';
 
 /** 看得见的文字：网页版段尾用 U+2060（不可见）把最后两字连住，比较时去掉。 */
-const seen = (e: Element) => (e.textContent ?? '').replace(/\u2060/g, '');
+const seen = (e: Element) => (e.textContent ?? '').replace(/\u2060/g, '').replace(/\u00a0/g, ' ');
 
 afterEach(() => {
   cleanup();
