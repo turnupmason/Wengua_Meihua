@@ -19,13 +19,11 @@ it('官网三页可跳过导航，跨页后焦点落在新正文，首次打开�
   }
 });
 
-it('古籍卦例对照表可从键盘进入横向滚动区', () => {
-  const view = render(<WebWelcome {...props} page="welcome" />);
-  const region = view.getByRole('region', { name: '古籍卦例对照表' });
-  expect(region.tabIndex).toBe(0);
-  region.focus();
-  expect(document.activeElement).toBe(region);
-  expect(region.querySelector('table')).toBeTruthy();
+it('四个古例各自写全原断、推演、结果，不用横着滑', () => {
+  const { container } = render(<WebWelcome {...props} page="welcome" />);
+  const cards = [...container.querySelectorAll('#ledger .lcards article')];
+  expect(cards.map((c) => c.querySelectorAll('dd').length)).toEqual([3, 3, 3]);
+  expect(container.querySelector('#ledger table')).toBeNull();
 });
 
 it('App 内的介绍层不会出现网页跳转链接或重复的正文地标', () => {
