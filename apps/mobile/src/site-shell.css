@@ -2,8 +2,8 @@
    官网共用的外壳（2026-12-29）：整页滚动、字体、版心、顶栏、页脚，以及首页与关于我们。只管网页（.ww:not(.is-app)），
    App 里的介绍层不变。放在 web-welcome.css、site.css 之后；静态四页的同一套在 site/public/*.html 的「共用外壳」段。
    ====================================================================================== */
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-b152211f.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'WenguaMeihuaHeading'; src: url('/fonts/meihua-heading-ca3e8996.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-2f43096c.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaMeihuaHeading'; src: url('/fonts/meihua-heading-4f585541.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 
 /* 整页滚动 */
 html.is-site, html.is-site body, html.is-site #root { height: auto; min-height: 100%; }
@@ -229,6 +229,7 @@ html.is-site body { overscroll-behavior: auto; }
 
 /* 第十五轮盲审 */
 .ww:not(.is-app) .hm-oath { display: grid; grid-template-columns: repeat(2, max-content); gap: 8px 16px; } /* 四条两两对齐；最窄的一列 */
+@media (max-width: 383px) { .ww:not(.is-app) .hm-oath { gap: 8px 6px; font-size: 14px; } } /* 360 宽原来超出 9px，把右边距吃掉了 */
 @media (max-width: 359px) { .ww:not(.is-app) .hm-oath { grid-template-columns: minmax(0, 1fr); } }
 #site-content .about-hero { padding-bottom: 32px; } /* 数字条下面不贴着色块边 */
 .ww .cmp-head .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }

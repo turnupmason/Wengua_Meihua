@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 const { readFileSync } = require('node:fs');
 const { resolve } = require('node:path');
 const font = (f) => `url(data:font/woff2;base64,${readFileSync(resolve(__dirname, '../apps/mobile/public/fonts', f)).toString('base64')})`;
-const BOOKS = [['玉匣记', '宜'], ['协纪辨方书', '宜'], ['诹吉便览', '宜'], ['历学会通', '宜'], ['臞仙肘后神枢', '中平'], ['鳌头通书', '没提'], ['董公选择日要览', '没提'], ['剋择讲义', '复核']];
+const BOOKS = [['玉匣记', '宜'], ['协纪辨方书', '宜'], ['诹吉便览', '同协纪'], ['鳌头通书', '没提'], ['臞仙肘后神枢', '中吉'], ['董公选择日要览', '次吉'], ['历学会通', '宜'], ['剋择讲义', '有小忌']]; // 和首页八格同一天、同一说法
 const html = `<style>
 @font-face { font-family: S; src: ${font('wengua-serif-heading.woff2')}; }
 * { margin: 0; box-sizing: border-box; }

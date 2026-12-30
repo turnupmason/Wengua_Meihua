@@ -24,7 +24,7 @@
 <script>try{var t=localStorage.getItem('wengua.web.theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-b152211f.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-2f43096c.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -418,7 +418,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   if (spots.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
   // 常用词不拆两行，段尾不剩一个字；与 apps/mobile/src/keepTail.ts 同一段、同一份词表
   document.addEventListener('copy', function (e) { var s = String(getSelection()); if (s.indexOf('\u2060') < 0) return; e.clipboardData.setData('text/plain', s.replace(/\u2060/g, '')); e.preventDefault(); }); // 不折行用的隐形字符不带进剪贴板
-  var split = new RegExp('告诉 严谨 陆续 我们 没有 推荐 推出 订阅 取消 账号 古籍 古书 古法 原书 原文 起卦 断语 应期 问卦 黄历 梅花 登录 退款 付款 扣款 电脑 手机 网页 日子 时辰 宜忌 会员 产品 免费 试用 服务 删除 保存 资料 设备 隐私 出处 依据 浏览器 服务器 验证码 找不到 日课单 北京 住宅 不顺 好日子 对错 情况 遇到 对照 卦例 月令 公开 一篇 自己 复合 香火 当天 提醒 起名 合婚 方位'.split(' ').join('|'), 'g'), tail = /([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;
+  var split = new RegExp('告诉 严谨 陆续 我们 没有 推荐 推出 订阅 取消 账号 古籍 古书 古法 原书 原文 起卦 断语 应期 问卦 黄历 梅花 登录 退款 付款 扣款 电脑 手机 网页 日子 时辰 宜忌 会员 产品 免费 试用 服务 删除 保存 资料 设备 隐私 出处 依据 浏览器 服务器 验证码 找不到 日课单 美元 北京 住宅 不顺 好日子 对错 情况 遇到 对照 卦例 月令 公开 一篇 自己 复合 香火 当天 提醒 起名 合婚 方位'.split(' ').join('|'), 'g'), tail = /([^\s\u2060])([\u3400-\u9fff\uf900-\ufaff][\s，。、；：！？）」』》”’.,;:!?)]*)$/;
   document.querySelectorAll('h1, h2, h3, p, li').forEach(function (el) {
     var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
     while ((n = walk.nextNode())) {

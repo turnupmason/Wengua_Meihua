@@ -259,7 +259,7 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
       { q: '断语专业吗？', a: '每一问都按六十四卦、六爻、十二月令分为 4,608 种情形，各写一篇，同一卦在不同月份轻重各别。断语的依据与引文出处都列在详断里。' },
       { q: '同一卦，为什么不同月份断语不一样？', a: '梅花易数既看体用生克，也看月令旺衰。同一个体卦，当令时有力，休囚时无力，受生受克的轻重就不同，结论也可能不同。所以每一问都按十二个月令分写，起卦时按当时所在的节气月，取对应的那一篇。' },
       { q: '断语说「不成」，就没希望了吗？', a: '断语会把这一卦的来龙去脉讲清楚，并说明该怎么做；有条件的盘会写明在什么条件下能转好、什么情况下会落空。卦理是一种参考，不是定数，请结合实际情况判断。' },
-      { q: '应期是什么？', a: '卦中所示事情应验的时间。断语依卦理推出应期，从起卦那天往后换算成具体日期，并写明那天应的是什么事、是吉是凶；过程中的波折与最终结果分开写。以后打开旧卦，日期仍按当初起卦的日子算，不随查看日期改变。' },
+      { q: '应期是什么？', a: '卦中所示事情应验的时间。断语依卦理推出应期，从起卦那天往后换算成具体日期，并写明那天应的是什么事、是吉是凶；过程中的波折与最终结果分开写。以后打开旧卦，日期仍按当初起卦的日子算，不随查看日期改变。应期准不准，还没有对照过：公开对照只比成不成。' },
     ],
   },
   {
@@ -532,7 +532,9 @@ function OnlineCases() {
         <div className="part"><b>{caseTop.partial}</b><span>例对错难分</span></div>
         <div className="opp"><b>{caseTop.opposite}</b><span>例断错</span></div>
       </div>
-      <p className="proof-how"><b>怎么算：</b><Whole t="断语和结果同向才算断对，相反就算断错；只应验了一部分，或断语只说「有条件」的，算对错难分。这些卦例连同结果是 2026 年 11 月收来的，断语在那以后又改过，所以" /><b>每一版都算数</b><Whole t={`：断错以后重写过的（${caseTop.rewritten} 例），仍算断错；原先没说死、知道结果后改过的（${caseTop.vague} 例），仍算对错难分。断对的 ${caseTop.same} 例里，有 ${caseTop.sameNo} 例断的是「不成」；断「成」的，对 ${caseTop.same - caseTop.sameNo} 例，错 ${caseTop.wrongYes} 例。`} /><b>这批卦例本来就多半没成</b><Whole t={`（${caseTop.total} 例里 ${caseTop.unmet} 例没如愿），一律猜「不成」也能猜中不少，所以这张表是给你看错在哪里，不是比准头。这里只比成不成，应期的日子没有对照。`} />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。<Whole t="考试、转正两类，起卦上线时还没开；寻宠没有收到能对照的公开卦例。" /></p>
+      <p className="proof-how"><b>怎么算：</b><Whole t="断语和结果同向才算断对，相反就算断错；只应验了一部分，或断语只说「有条件」的，算对错难分。" /></p>
+      <p className="proof-how"><Whole t="这些卦例连同结果是 2026 年 11 月收来的，断语在那以后又改过，所以" /><b>每一版都算数</b><Whole t={`：断错以后重写过的（${caseTop.rewritten} 例），仍算断错；原先没说死、知道结果后改过的（${caseTop.vague} 例），仍算对错难分。`} /></p>
+      <p className="proof-how"><Whole t={`断对的 ${caseTop.same} 例里，有 ${caseTop.sameNo} 例断的是「不成」；断「成」的，对 ${caseTop.same - caseTop.sameNo} 例，错 ${caseTop.wrongYes} 例。`} /><b>这批卦例本来就多半没成</b><Whole t={`（${caseTop.total} 例里 ${caseTop.unmet} 例没如愿），一律猜「不成」能中 ${caseTop.unmet} 例，比我们断对的还多，所以这张表是给你看错在哪里，不是比准头。这里只比成不成，应期的日子没有对照。`} />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。<Whole t="考试、转正两类，起卦上线时还没开；寻宠没有收到能对照的公开卦例。" /></p>
       <p className="proof-how">卦例取自公开网页，附原帖链接。帖主想撤下，来信即删：<a href={MAIL}>support@wengualabs.com</a></p>
       {data && (
         <>
@@ -740,14 +742,14 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
             <div>
               <h3>Wengua Almanac <span className="nw">(问卦•黄历)</span></h3>
               <p>Pick a good day for a move, a wedding, a shop opening, an interview or a haircut. Eight date-selection books are compared day by day, and the reasons for each day are written in plain Chinese with their sources. The app is in Chinese, Simplified or Traditional. </p>
-              <p>Daily guidance is free, and you can tap any day to see how it rates for your occasion, on five levels from 上吉 (best) to 大凶 (strongly avoid); for the best day of each month you also get what every book says and which hours work. No ads, no sign-in. There are also 21 other tools, from dream meanings to baby names, a library of 58 classic texts, and a one-page schedule you can print.</p>
-              <p>Membership adds what every book says and all twelve two-hour periods for every other day, checks based on your family’s birth years and your home’s facing direction, unlimited use of the other tools, the rest of the classic texts, and finished date reports. It is US$5.99 a month or US$29.99 a year, with one free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged from day 8 and it renews automatically.</p>
+              <p>Daily guidance is free, and you can tap any day to see how it rates for your occasion, on five levels from 上吉 (best) to 大凶 (strongly avoid); for the best day of each month you also get what every book says and which hours work. No ads, no sign-in. There are also 21 other tools, from dream meanings to baby names, and a library of 58 classic texts. Of the 21 tools, 6 are always free; you also get 3 dream lookups and 1 Xiao Liu Ren (小六壬) reading a day, and one free try of each of the other 13. You only need to sign in to buy membership on the web or to save your records to an account.</p>
+              <p>Membership adds what every book says and all twelve two-hour periods for every other day, checks based on your family’s birth years and your home’s facing direction, unlimited use of the other tools, the rest of the classic texts, and date reports: a one-page sheet you can print for a wedding, a move or a funeral (filling it in is free; choosing its dates and finalizing it need membership). It is US$5.99 a month or US$29.99 a year, with one free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged on day 8 and it renews automatically.</p>
               <p>Available now on the web, for phone and computer. The iPhone app will launch in the US first.</p>
               <p><a href="/huangli/app/">Open the almanac (in Chinese) ›</a></p>
             </div>
             <div>
               <h3>Wengua · Plum Blossom I Ching <span className="nw">(问卦•梅花易数)</span></h3>
-              <p>Coming soon on iPhone and the web. Ask one specific question, cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written by our own model from classical rules, checked by AI, then read and approved one by one by a person before release.</p>
+              <p>Coming soon on iPhone and the web. Choose your question from the app’s list (ten to start with), cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written by our own model from classical rules, checked by AI, then read and approved one by one by a person before release.</p>
             </div>
           </div>
           <p>Contact: <a href={MAIL}>support@wengualabs.com</a>. We reply within two business days.</p>
@@ -787,8 +789,8 @@ function Tomes() {
         <ol className="tomes" aria-label="八部择日书，这一天怎么说搬家">
           {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}</i></li>)}
         </ol>
-        <p className="hm-books-note">没点名搬家的也照实写，不算票：《臞仙》只评日子，评到「上吉」才算宜；<span className="nw">《剋择讲义》</span>查到两样小忌，不降等级。换成你要办的事也这样列：点哪天都能看等级；每部书怎么说，每月最好的一天免费看，其余日子要会员。</p>
-        <a className="hm-more" href="/huangli/#why">看一步步怎么推的 ›</a>
+        <p className="hm-books-note">没点名搬家的也照实写，不算票。换成你要办的事也这样列：点哪天都能看等级；每部书怎么说，每月最好的一天免费看，其余日子要会员。</p>
+        <a className="hm-more" href="/huangli/#why">看一步步怎么推的，也看说法不一的例子 ›</a>
       </div>
     </section>
   );
@@ -845,7 +847,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             </article>
             <article>
               <h3>装修到入住，一次排好</h3>
-              <p>开工、安门、安灶、入宅、安床，五件事排成一张日课单，能打印，能存图。填资料免费，挑日子、定稿要会员。</p>
+              <p>开工、安门、安灶、入宅、安床，五件事排成一张日课单，能打印，能存图；开店的签约、装修、开张也能这样排。填资料免费，挑日子、定稿要会员。</p>
               <a className="hm-more" href="/huangli/#pro">看日课单 ›</a>
             </article>
           </div>
