@@ -229,7 +229,9 @@ const VS_ROWS: [string, string, string, string, string][] = [
 const WEB_ROWS = ['断语从哪里来', '同一卦，不同的事', '月份不同', '什么时候应验', '引文可不可靠', '断错了怎么办'];
 /** 这几个词、价钱和「1 月 23 日」不拆在两行。 */
 const UNBROKEN = /(问卦•黄历|断错|断对|断语|卦例|月令|应期|说明|没有|自己|面试|结果|结论|通过|楼主|反馈|复合|对照|起卦|中间|有条件|\d+\u00a0月\u00a0\d+\u00a0日|\d[\d.]* 美元)/;
-const Whole = ({ t }: { t: string }) => <>{t.split(UNBROKEN).map((x, i) => (i % 2 ? <span key={i} className="nw">{x}</span> : x))}</>;
+/** 「日」后接汉字不空、数字和「分」空开：原帖写法不一，页面上统一。 */
+const tidy = (t: string) => t.replace(/日 (?=[\u4e00-\u9fff「])/g, '日').replace(/(\d)分(?!之)/g, '$1\u00a0分');
+const Whole = ({ t }: { t: string }) => <>{tidy(t).split(UNBROKEN).map((x, i) => (i % 2 ? <span key={i} className="nw">{x}</span> : x))}</>;
 
 /** 示例那一篇的白话，首屏和「问卦示例」同一句；换示例要一起改。 */
 const PLAIN = '说白了：这轮能过。开头很顺，中间有点小阻碍，后面稳得住。';
@@ -240,7 +242,7 @@ const vsRows = (web: boolean) => (web ? VS_ROWS.filter((r) => WEB_ROWS.includes(
 const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   group: '黄历',
   items: [
-    { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 117 件），好日子直接标在日历上，写明为什么好、要留意什么、出自哪部古书；每月最好的一天连理由免费看，别的日子的理由开通会员看。网页版手机、电脑都能用，详见 <a href="/huangli/">问卦•黄历介绍</a>。</> },
+    { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 117 件），好日子直接标在日历上，写明为什么好、要留意什么、出自哪部古书；点哪天都能看等级，每月最好的一天连理由免费看，别的日子的理由开通会员看。网页版手机、电脑都能用，详见 <a href="/huangli/">问卦•黄历介绍</a>。</> },
     { q: '黄历的宜忌依据什么？', a: `八部择日书逐日合看，分上吉、次吉、平、凶、大凶五等，点开可看各书怎么说。${CALENDAR_CHECK}。` },
     { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时免费。每件事每个月最好的那天也免费看，还有最近的周末好日子，几点能用、每部书怎么说都写出来；只有「平」时，列出可以考虑的日子。其余日子、按你家细算、推荐几点办，要会员。日课单可以先填资料，定好稿的能免费打印；挑日子、比较和定稿要会员。<a href="/huangli/#price">黄历会员</a>月付 5.99 美元，年付 29.99 美元。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
@@ -292,7 +294,7 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
     items: [
       { q: '要注册吗？', a: '需要登录才能起卦，用 Apple、Google 或邮箱验证码都可以，不用另设密码。网页和 App 用同一个账号，起过的卦随账号保存，换手机或换到网页登录，问事录会自动取回。' },
       { q: '我问的事别人看得到吗？', a: '服务器上的起卦记录只有你本人的账号能读取。登录后，问题框里的文字、笔记、收藏和应期回访答复先保存在本机，联网后随账号同步。离线或同步失败时，新改动可能只在本机。我们不投放广告，不追踪你在别处的行为，也不出售任何个人信息。详见隐私政策。' },
-      { q: '怎么删除账号？', a: '在「我的 → 设置 → 账号与安全」里点「删除账号」，账号以及服务器上的起卦、购买与解锁记录（连同没用完的单买次数）会一并删除，无法恢复。付款方自己保留的付款记录不在其内，见隐私政策第五条。删除账号前，请先在购买渠道取消订阅。' },
+      { q: '怎么删除账号？', a: '在「我的」›「设置」的「账号与安全」一组点「删除账号」，账号以及服务器上的起卦、购买与解锁记录（连同没用完的单买次数）会一并删除，无法恢复。黄历用的是同一个账号，「存到账号」的黄历资料也会删。付款方自己保留的付款记录不在其内，见隐私政策第五条。删除账号前，请先在购买渠道取消订阅。' },
       { q: '健康、法律、钱财的大事能只看卦吗？', a: '不能。请以实际情况和专业意见为准；遇到紧急情况，请拨打当地急救电话（美国是 911）。' },
     ],
   },
@@ -463,6 +465,7 @@ function TallyText() {
 const FIX: Record<string, string> = { EJ07: '「寅土」应作「坤土」。寅属木，寅月里是坤土受克，没有力气。' };
 
 function CaseCard({ c }: { c: WebCase }) {
+  const vague = /^初版说的是「([^」]+)」/.exec(c.why ?? '')?.[1]; // 没说死、知道结果后改过的：也先写初版的话
   return (
     <article className={`pcase ${c.match}`}>
       <header>
@@ -473,7 +476,7 @@ function CaseCard({ c }: { c: WebCase }) {
       <p className="chart">{c.chart}</p>
       <p className="chart when"><span className="nw">{c.line}动 · {c.month}月</span>{c.cast && <span className="nw">（{c.cast}起卦）</span>}</p>
       <dl>
-        <div><dt>我们断</dt><dd>{c.rewrittenFrom ? <><s>{c.rewrittenFrom}</s>　重写后：{c.ourVerdict}</> : <b>{c.ourVerdict}</b>}</dd></div>
+        <div><dt>我们断</dt><dd>{c.rewrittenFrom ? <><s>{c.rewrittenFrom}</s>　重写后：{c.ourVerdict}</> : vague ? <><b>{vague}</b>　知道结果后重写：{c.ourVerdict}</> : <b>{c.ourVerdict}</b>}</dd></div>
         <div><dt>后来</dt><dd><b>{OUTCOME[c.outcomeType]}</b>　<Whole t={c.outcome} /></dd></div>
       </dl>
       {c.why && <p className={`why ${c.match}`}><Whole t={c.why} /></p>}
@@ -529,7 +532,7 @@ function OnlineCases() {
         <div className="part"><b>{caseTop.partial}</b><span>例对错难分</span></div>
         <div className="opp"><b>{caseTop.opposite}</b><span>例断错</span></div>
       </div>
-      <p className="proof-how"><b>怎么算：</b><Whole t="断语和结果同向才算断对，相反就算断错；只应验了一部分，或断语只说「有条件」的，算对错难分。这些卦例连同结果是 2026 年 11 月收来的，断语在那以后又改过，所以" /><b>每一版都算数</b><Whole t={`：断错以后重写过的（${caseTop.rewritten} 例），仍算断错；原先没说死、知道结果后改过的（${caseTop.vague} 例），仍算对错难分。`} />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。<Whole t="考试、转正两类，起卦上线时还没开；寻宠没有收到能对照的公开卦例。" /></p>
+      <p className="proof-how"><b>怎么算：</b><Whole t="断语和结果同向才算断对，相反就算断错；只应验了一部分，或断语只说「有条件」的，算对错难分。这些卦例连同结果是 2026 年 11 月收来的，断语在那以后又改过，所以" /><b>每一版都算数</b><Whole t={`：断错以后重写过的（${caseTop.rewritten} 例），仍算断错；原先没说死、知道结果后改过的（${caseTop.vague} 例），仍算对错难分。断对的 ${caseTop.same} 例里，有 ${caseTop.sameNo} 例断的是「不成」。`} />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。<Whole t="考试、转正两类，起卦上线时还没开；寻宠没有收到能对照的公开卦例。" /></p>
       <p className="proof-how">卦例取自公开网页，附原帖链接。帖主想撤下，来信即删：<a href={MAIL}>support@wengualabs.com</a></p>
       {data && (
         <>
@@ -634,8 +637,8 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         <ul className="co-facts">
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
-          <li><b>免费</b><span>每日宜忌、<span className="nw">每月最好的一天，</span><span className="nw">不用登录</span></span></li>
-          <li><b>会员</b><span>其余日子、<span className="nw">按你家细算、</span>日课单。<span className="nw">每月 5.99</span> <span className="nw">或每年 29.99 美元，</span><span className="nw">先免费试 7 天：</span>要先填付款方式，<span className="nw">第 8 天起扣款，</span><span className="nw">之前取消不收钱。</span><a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>免费</b><span>每日宜忌、<span className="nw">每月最好的一天；</span><span className="nw">解梦每天 3 个，</span><span className="nw">六项推算天天能用。</span><span className="nw">不用登录</span></span></li>
+          <li><b>会员</b><span>其余日子、<span className="nw">按你家细算、</span>日课单。<span className="nw">每月 5.99 美元</span><span className="nw">或每年 29.99 美元，</span><span className="nw">先免费试 7 天：</span>要先填付款方式，<span className="nw">第 8 天起扣款，</span><span className="nw">之后自动续费，</span><span className="nw">第 8 天前取消不收钱。</span><a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -736,7 +739,10 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           <div className="co-en-cols">
             <div>
               <h3>Wengua Almanac <span className="nw">(问卦•黄历)</span></h3>
-              <p>Pick a good day for a move, a wedding, a shop opening, an interview or a haircut. Eight date-selection books are compared day by day, and the reasons for each day are written in plain Chinese with their sources. The app is in Chinese, Simplified or Traditional. Daily guidance and each month's best day are free, with no ads and no sign-in. Membership is US$5.99 a month or US$29.99 a year, with one free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged from day 8 and it renews automatically. Available now on the web, for phone and computer. The iPhone app will launch in the US first.</p>
+              <p>Pick a good day for a move, a wedding, a shop opening, an interview or a haircut. Eight date-selection books are compared day by day, and the reasons for each day are written in plain Chinese with their sources. The app is in Chinese, Simplified or Traditional. </p>
+              <p>Daily guidance is free, and you can tap any day to see how it rates for your occasion; for the best day of each month you also get what every book says. No ads, no sign-in.</p>
+              <p>Membership adds what every book says and all twelve two-hour periods for every other day, checks based on your family’s birth years and your home’s facing direction, unlimited use of the other tools, the rest of the classic texts, and finished date reports. It is US$5.99 a month or US$29.99 a year, with one free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged from day 8 and it renews automatically.</p>
+              <p>Available now on the web, for phone and computer. The iPhone app will launch in the US first.</p>
               <p><a href="/huangli/app/">Open the almanac (in Chinese) ›</a></p>
             </div>
             <div>
@@ -829,18 +835,18 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
           <div className="hm-three">
             <article>
               <h3>58 部典籍，自己也能翻</h3>
-              <p>明崇祯九年（1636）刻的<span className="nw">《梦林玄解》</span>三十四卷，原文全在；明成化八年（1472）刻的《臞仙肘后神枢》也在（有残缺）。整理稿一共六百多万字：9 部能读原书字句，其余是要点和白话讲解。介绍和每部书的第一篇免费看，其余篇目要会员。</p>
+              <p>明崇祯九年（1636）刻的<span className="nw">《梦林玄解》</span>三十四卷都在，个别缺叶、认不清的字照实标出；明成化八年（1472）刻的《臞仙肘后神枢》有残缺，整理了要点。整理稿一共六百多万字：9 部能读原书字句，其余是要点和白话讲解。介绍和每部书的第一篇免费看，其余篇目要会员。</p>
               <a className="hm-more" href="/huangli/#shumu">看有哪些书 ›</a>
             </article>
             <article>
               <h3>昨晚做的梦，查一查</h3>
-              <p>写下梦见什么，看老辈人的《周公解梦》说是好是坏，再看现代解梦书怎么解读。每天免费<span className="nw">查 3 个，</span>不用登录。</p>
+              <p>写下梦见什么，看老辈人的《周公解梦》说是好是坏，再看现代解梦书怎么解读。每天免费查 3 个，不用登录。</p>
               <a className="hm-more" href="/huangli/app/#/tuisuan/jiemeng">去解梦 ›</a>
             </article>
             <article>
               <h3>装修到入住，一次排好</h3>
               <p>开工、安门、安灶、入宅、安床，五件事排成一张日课单，能打印，能存图。填资料免费，挑日子、定稿要会员。</p>
-              <a className="hm-more" href="/huangli/#pro">看日课单 ›</a>
+              <a className="hm-more" href="/huangli/#pro">看日课单 ›</a>{' '}<a className="hm-more" href="/huangli/#baishi">家里办白事 ›</a>
             </article>
           </div>
           <p className="hm-help" id="account">一个问卦账号，两款产品通用。<span className="nw">登录、会员、退款怎么办，</span><a href="/support">看帮助 ›</a></p>
@@ -1144,9 +1150,9 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         <div className="sn-act">
           {themeBtn}
           {!onClose && !signedIn && !companyPage && (
-            <button type="button" className="sn-login" aria-label="梅花登录" onClick={onLogin}>
+            <a className="sn-login" aria-label="梅花登录" href="/app" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); onLogin(); }}>
               <span>梅花</span>登录
-            </button>
+            </a>
           )}
           {companyPage ? (
             <>
@@ -1297,7 +1303,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <div className="cmp">
                 <div className="cmp-head">
                   <div className="figs">
-                    <div><Gua l="101110" mv={1} />泽火革<small>本卦</small></div>
+                    <div><Gua l="101110" mv={1} />泽火革<small>本卦 · 初爻动</small></div>
                     <div><Gua l="011111" />天风姤<small>互卦</small></div>
                     <div><Gua l="001110" />泽山咸<small>变卦</small></div>
                   </div>
@@ -1407,7 +1413,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                     <small>求职录用{'　'}<span className="nw">{sample.castingLabel}午时起卦 · {sample.monthBranch}月</span></small>
                     <h2>这次面试能通过吗？</h2>
                     <div className="trio">
-                      <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small></div>
+                      <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small>{!onClose && <small>坎用 · 巽体</small>}</div>
                       <div><Gua l="110101" />{sample.names[1]}<small>互卦 · 经过</small></div>
                       <div><Gua l="011000" />{sample.names[2]}<small>变卦 · 结果</small></div>
                     </div>
@@ -1444,6 +1450,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 ))}
               </dl>
               <p>每一问都按六十四卦、六爻、十二月令分成 4,608 种情形，各写一篇。按卦象、爻辞、体用、月令断，不看起卦时身边的动静（书里叫外应）。其余的事，写好一问开放一问。</p>
+              <p>起卦默认用年月日时，什么都不用填；也可以按报数、字数、声音、物象方位、尺寸起卦。</p>
             </div>
           </section>
 
@@ -1502,10 +1509,11 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                     <p className="sh-label">判断依据（可以逐条核对）</p>
                     <p className="sh-basis">{sample.judgment}</p>
                     {!onClose && (
-                      <>
-                        <p className="sh-note">「本用」是本卦里的用卦，这里是坎；「体互」「用互」是互卦里靠体、靠用的那一半，这里是兑、离；「变用」是用卦动了以后变成的卦，这里是坤。</p>
+                      <details className="sh-terms">
+                        <summary>这些词是什么意思，引的哪句</summary>
+                        <p className="sh-note">「亥子」指亥、子两个月，是水旺的时候；「体」是体卦，这里是巽；「本用」是本卦里的用卦，这里是坎；「体互」「用互」是互卦里靠体、靠用的那一半，这里是兑、离；「变用」是用卦动了以后变成的卦，这里是坤。</p>
                         <p className="sh-note"><b>所引原文</b>　《周易·井》九五：「井洌，寒泉食。」《象》曰：「寒泉之食，中正也。」</p>
-                      </>
+                      </details>
                     )}
                   </div>
                 </aside>
@@ -1552,7 +1560,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 </>
               ) : (
                 <ul className="mh-price">
-                  <li><b>免费</b><span>每天一卦，看简断</span></li>
+                  <li><b>免费</b><span>每天一卦，看简断；问事录、藏经阁都能看</span></li>
                   <li><b>会员</b><span><Whole t="看断语全文与应期。每月 14.99 美元，每天三卦；每年 69.99 美元，每天五卦，折合每月约 5.83 美元。问卦•黄历的会员功能也能用，不用另买" /></span></li>
                   <li><b>试用</b><span><Whole t="没试用过的账号，可先免费试 7 天，限一次。要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24 小时取消）。黄历会员的试用另算" /></span></li>
                   <li><b>单买</b><span><Whole t="看一篇全文 1.99 美元；一次买 5 篇 7.99 美元，折合每篇约 1.60 美元，不过期。打开过的不退；删除账号时，没用完的次数也一并删除" /></span></li>

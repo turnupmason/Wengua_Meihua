@@ -156,7 +156,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 @media (min-width: 720px) { .sf { padding: 56px 0 28px; } .sf-in { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; } .sf-links { gap: 20px 72px; } }
 
 /* 断行：句末标点不带前一个字下去；Chrome 用 pretty，Safari 的 pretty 会整段重排，不用 */
-:is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (font: -apple-system-body) { :is(p, li) { text-wrap-style: auto; } }
+:is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (hanging-punctuation: first) { :is(p, li) { text-wrap-style: auto; } }
 #site-content { scroll-margin-top: 88px; }
 </style>
 <noscript><style>#theme{display:none}</style></noscript>
@@ -217,13 +217,13 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
     <li><b>黄历：</b>右上角「我的」›「我的账号」›「删除账号」。</li>
     <li><b>梅花易数：</b>「我的」›「设置」，在「账号与安全」一组点「删除账号」。</li>
   </ul>
-  <p>两款共用一个账号，在哪一款里删都是一起删。起卦、购买与解锁记录，以及「存到账号」的黄历资料，会一并删除。付款方自己保留的付款记录不在其内。<a class="nw" href="/privacy#delete">看删除范围</a></p>
+  <p>两款共用一个账号，在哪一款里删都是一起删。起卦、购买与解锁记录，连同没用完的次数，会一并删除；「存到账号」的黄历资料，随后几天内自动删除。付款方自己保留的付款记录不在其内。<a class="nw" href="/privacy#delete">看删除范围</a></p>
 
   <h2 id="purchase" tabindex="-1"><span class="nw">问卦•梅花易数</span></h2>
   <p>起卦即将上线。以前的记录，登录后可以查看。</p>
   <h3>换手机后怎么找回购买？</h3>
   <p>用原来的账号登录，打开「会员」，点「恢复购买」。剩余的解锁次数跟着账号走，登录后自动回来。</p>
-  <h3 id="records" tabindex="-1">问事记录存在哪里？</h3>
+  <h3 id="records" tabindex="-1">问事录存在哪里？</h3>
   <p>记在你的账号下。得到断语的每一卦都存在我们的服务器上，换手机或在网页上用同一账号登录，问事录会自动取回。问题框里的文字、收藏、笔记和应期回访答复，登录后也随账号保存。离线或同步失败时，新改动可能只在本机。<a class="nw" href="/privacy#casts">看隐私政策</a></p>
   <a class="back-top" href="#top">回到顶部 ↑</a>
 

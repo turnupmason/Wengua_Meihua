@@ -82,8 +82,9 @@
 .ww:not(.is-app) .sh-price .price-note { max-width: 46em; margin-top: 16px; font-size: 15px; line-height: 1.8; color: var(--mo-2); }
 .ww .price-note a { margin-left: .4em; color: var(--zhu); text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
 
-/* 收尾：问卦•黄历那张图，下缘用渐隐融进底色 */
-.ww .hl-promo.is-web .hl-shot { background: none; width: 100%; max-width: 300px; aspect-ratio: 390 / 520; justify-self: center; }
+/* 收尾：问卦•黄历那张图，装在手机框里 */
+.ww .hl-promo.is-web .hl-shot { background: none; width: 100%; max-width: 300px; aspect-ratio: 390 / 520; justify-self: center; border: 6px solid #0d1513; border-radius: 30px; } /* 手机框同首页、介绍页 */
+.ww .hl-promo.is-web .hl-shot img { -webkit-mask-image: none; mask-image: none; }
 
 @media (min-width: 720px) {
   .ww .mh-now { display: flex; align-items: center; justify-content: space-between; gap: 20px; }

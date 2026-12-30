@@ -74,7 +74,7 @@ describe('梅花易数即将上线', () => {
     expect(seen(container)).not.toContain('85%');
     expect(seen(container.querySelector('.sh-hero .sh-free')!)).toBe('以前起过卦的，登录后在问事录里照常可看。');
     expect(seen(container)).not.toMatch(/越断越准|越来越准|还在写|暂用现行/);
-    expect(screen.getAllByRole('button', { name: '梅花登录' }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: '梅花登录' }).length).toBeGreaterThan(0);
   });
 
   it('梅花官网和中英文香火包单价都按总价除以次数后四舍五入到美分', () => {

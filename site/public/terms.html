@@ -156,7 +156,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 @media (min-width: 720px) { .sf { padding: 56px 0 28px; } .sf-in { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; } .sf-links { gap: 20px 72px; } }
 
 /* 断行：句末标点不带前一个字下去；Chrome 用 pretty，Safari 的 pretty 会整段重排，不用 */
-:is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (font: -apple-system-body) { :is(p, li) { text-wrap-style: auto; } }
+:is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (hanging-punctuation: first) { :is(p, li) { text-wrap-style: auto; } }
 #site-content { scroll-margin-top: 88px; }
 </style>
 <noscript><style>#theme{display:none}</style></noscript>
@@ -233,7 +233,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 <h2>十、<span class="nw">问卦•梅花易数</span>的特别约定</h2>
 <ul>
-  <li>免费用户每天可问的事数、看到的断语范围有限，开通会员或单买，能看更多；具体以 App 内说明为准。单买一篇，得一次解锁，可打开一篇全文；打开过的不退。</li>
+  <li>免费用户每天可问的事数、看到的断语范围有限，开通会员或单买，能看更多；具体以 App 内说明为准。单买一篇，得一次解锁，可打开一篇全文；打开过的不退。删除账号时，没用完的次数一并删除。</li>
   <li>同一件事在短期内重复起卦，App 会先提醒你；断语以第一次为准。</li>
   <li>应期回访是供你自己记录与对照的工具，不代表我们对应期的保证。</li>
 </ul>
@@ -318,7 +318,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 <h2>10. Wengua · Plum Blossom I Ching</h2>
 <ul>
-  <li>Free users have a limited number of questions a day and see part of each reading; membership and reading credits open more, as described in the app. A credit opens one reading and is not refunded once used.</li>
+  <li>Free users have a limited number of questions a day and see part of each reading; membership and reading credits open more, as described in the app. A credit opens one reading and is not refunded once used. Unused credits are deleted if you delete your account.</li>
   <li>If you cast again on the same matter within a short time, the app reminds you first; the first reading stands.</li>
   <li>Follow-ups are a tool for your own records and comparison, not a guarantee of timing.</li>
 </ul>
