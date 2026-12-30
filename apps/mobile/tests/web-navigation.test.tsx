@@ -46,7 +46,7 @@ it('从页脚跨页打开方法时，焦点直接落在指定章节', () => {
 
 it('首页三条用处各带一个去处，账号的事一行指到帮助', () => {
   const { container } = render(<WebWelcome {...props} page="home" />);
-  expect([...container.querySelectorAll('.hm-uses a')].map((a) => a.getAttribute('href'))).toEqual(['/huangli/#books', '/huangli/app/#/tuisuan/jiemeng', '/huangli/#pro', '/support']);
+  expect([...container.querySelectorAll('.hm-uses a')].map((a) => a.getAttribute('href'))).toEqual(['/huangli/#shumu', '/huangli/app/#/tuisuan/jiemeng', '/huangli/#pro', '/support']);
 });
 
 it('黄历介绍和问答区分天文台对照表与日干支算法', () => {

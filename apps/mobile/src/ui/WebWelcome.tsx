@@ -830,7 +830,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             <article>
               <h3>58 部典籍，自己也能翻</h3>
               <p>明崇祯九年（1636）刻的<span className="nw">《梦林玄解》</span>三十四卷，原文全在；明成化八年（1472）刻的《臞仙肘后神枢》也在（有残缺）。整理稿一共六百多万字：9 部能读原书字句，其余是要点和白话讲解。介绍和每部书的第一篇免费看，其余篇目要会员。</p>
-              <a className="hm-more" href="/huangli/#books">看有哪些书 ›</a>
+              <a className="hm-more" href="/huangli/#shumu">看有哪些书 ›</a>
             </article>
             <article>
               <h3>昨晚做的梦，查一查</h3>
