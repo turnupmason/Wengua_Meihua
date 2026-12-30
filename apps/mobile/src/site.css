@@ -493,7 +493,8 @@
 .ww .co-band-h { margin: 0; font: 400 28px/1.3 var(--song); letter-spacing: .05em; color: var(--ya); }
 .ww .sn-brand.is-product svg { width: 26px; height: 26px; }
 .ww .sn-brand.is-product b { letter-spacing: .08em; white-space: nowrap; }
-.ww .sn-brand.is-product { overflow: clip; overflow-clip-margin: 6px; }
+.ww:not(.is-app) .sn-brand.is-product { flex-basis: 150px; max-width: 184px; }
+@media (min-width: 1000px) { .ww:not(.is-app) .sn-in { flex-wrap: nowrap; } }
 @media (min-width: 720px) {
   .ww .co-hero { padding: 72px 0 56px; }
   .ww .co-in { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 40px; }

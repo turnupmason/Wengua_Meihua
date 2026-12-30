@@ -20,9 +20,8 @@
 /* 首批十问 */
 .ww .mh-ten dl { display: grid; gap: 16px; margin: 24px 0 0; }
 .ww .mh-ten dt { font: 400 17px var(--song); letter-spacing: .06em; color: var(--tong); }
-.ww .mh-ten dd { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.ww .mh-ten dd { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 8px 0 0; }
 .ww .mh-ten dd span { font-size: 16px; white-space: nowrap; color: var(--mo); } /* 点不动的，不画成按钮 */
-.ww .mh-ten dd span + span::before { content: '·'; margin-right: 12px; color: var(--mo-2); }
 .ww .filters .fold-all { margin-left: auto; border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 4px; }
 .ww .mh-ten p { margin: 20px 0 0; max-width: 46em; font-size: 16px; line-height: 1.8; color: var(--mo-2); }
 
