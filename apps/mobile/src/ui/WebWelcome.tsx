@@ -639,7 +639,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
           <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦<span className="nw">每天 3 个，</span>六项推算天天能用。<span className="nw">不用登录</span></span></li>
-          <li><b>会员</b><span>同一天，换个当家人，等级会变：按你家细算，看其余日子的理由、十二个时辰和日课单。<span className="nw">每月 5.99 美元，</span>或<span className="nw">每年 29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>会员</b><span>同一天，换个当家人，等级会变：按你家细算，看其余日子的理由、十二个时辰和日课单。<span className="nw">每月 5.99 美元，</span><span className="nw">或每年 29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -736,14 +736,15 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
       <section className="sh-sec alt co-en" id="en" lang="en">
         <div className="wrap">
           <h2 className="sec">In English</h2>
-          <p className="sec-lead">Wengua Labs LLC, registered in Virginia, USA, builds apps for traditional Chinese date selection and the <i>I Ching</i>. Every date result names the books it draws on. One Wengua account works in both apps.</p>
+          <p className="sec-lead">Wengua Labs LLC, registered in Virginia, USA, builds apps for traditional Chinese date selection and the <i>I Ching</i>. Wengua (<span lang="zh-Hans">问卦</span>) means “to consult the hexagrams”. Every date result names the books it draws on. One Wengua account works in both apps.</p>
           <div className="co-en-cols">
             <div>
               <h3>Wengua Almanac <span className="nw">(<span lang="zh-Hans">问卦•黄历</span>)</span></h3>
               <p>Pick a good day for a move, a wedding, a shop opening, an interview or a haircut. Eight date-selection books are compared day by day, and the reasons for each day are written in plain Chinese with their sources. The app is in Chinese, Simplified or Traditional. </p>
-              <p><b>Free.</b> Every day’s dos and don’ts; tap any day to see how it rates for your occasion, on five levels from <span lang="zh-Hans">上吉</span> (best) to <span lang="zh-Hans">大凶</span> (strongly avoid); for the best day of each month you also get what every book says and which hours work. No ads, no sign-in. There are also 21 other tools, from dream meanings to baby names, and a library of 58 books (48 classics and 10 modern works). Of the 21 tools, 6 are always free; you also get 3 dream lookups and 1 Xiao Liu Ren (<span lang="zh-Hans">小六壬</span>) reading a day, and one free try of each of the other 13. You only need to sign in to buy membership on the web or to save your records to an account.</p>
+              <p><b>Free.</b> Every day’s dos and don’ts; tap any day to see how it rates for your occasion, on five levels from <span lang="zh-Hans">上吉</span> (best) to <span lang="zh-Hans">大凶</span> (strongly avoid); for the best day of each month you also get what every book says and which hours work. No ads, no sign-in.</p>
+              <p>There are also 21 other tools, from dream meanings to baby names, and a library of 58 books (48 classics and 10 modern works). Of the 21 tools, 6 are always free; you also get 3 dream lookups and 1 Xiao Liu Ren (<span lang="zh-Hans">小六壬</span>) reading a day, and one free try of each of the other 13. You only need to sign in to buy membership on the web or to save your records to an account.</p>
               <p><b>Membership</b> adds what every book says and all twelve two-hour periods for all the other days, checks based on your family’s birth years and your home’s facing direction, unlimited use of the other tools, the rest of the library, and date reports: a one-page sheet you can print for a wedding, a move or a funeral (filling it in is free; choosing its dates and finalizing it need membership).</p>
-              <p><b>Price.</b> US$5.99 a month or US$29.99 a year (<a href="/huangli/#price">see it in your currency ›</a>). One free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged on day 8 and it renews automatically. <a href="/support#en-cancel">How to cancel ›</a></p>
+              <p><b>Price.</b> US$5.99 a month or US$29.99 a year (<a href="/huangli/#price">see it in your currency, page in Chinese ›</a>). One free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged on day 8 and it renews automatically. <a href="/support#en-cancel">How to cancel ›</a></p>
               <p>Available now on the web, for phone and computer. The iPhone app will launch in the US first.</p>
               <p><a href="/huangli/app/">Open the almanac (in Chinese) ›</a></p>
             </div>
@@ -802,6 +803,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
       <section className="sh-hero co-hero">
         <div className="wrap hm-in">
           <div>
+            <p className="en-in" lang="en"><a href="/about#en">In English ›</a></p>
             <h1><span className="nw">挑个好日子，</span><br /><span className="nw">也告诉你为什么好。</span></h1>
             <p className="co-lead">结婚、搬家、开业、面试……选一件事，<span className="nw">八部择日书</span><span className="nw">一起看，</span><span className="nw">说法不一</span>也照实写。</p>
             <div className="hm-ctas">
@@ -1456,7 +1458,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <div><b>20+</b><span><span className="nw">部易学古籍，</span><span className="nw">如《周易正义》</span><span className="nw">《伊川易传》</span></span></div>
                 <div><b>4,608</b><span><span className="nw">种情形，</span><span className="nw">每一问都写到</span></span></div>
                 <div><b>{caseTop.total}</b><span><span className="nw">例网上卦例对照，</span><span className="nw">断错的也公开</span></span></div>
-                <div><b>10 问</b><span><span className="nw">{MEIHUA_OPEN ? '现已开放，' : '上线先开，'}</span><span className="nw">{FIRST_TEN.map(([k]) => k).join('、')}</span></span></div>
+                <div><b>10 问</b><span><span className="nw">{MEIHUA_OPEN ? '现已开放，' : '上线先开，'}</span>{FIRST_TEN.map(([k], i) => <span key={k} className="nw">{i ? '、' : ''}{k}</span>)}</span></div>
               </div>
             </div>
           </section>

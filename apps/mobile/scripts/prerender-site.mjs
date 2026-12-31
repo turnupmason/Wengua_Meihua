@@ -29,7 +29,7 @@ try {
   // 登录回来的地址（/#access_token=…、/?code=…）归 App：正文出来之前就转过去。
   const signIn = "if(/access_token|refresh_token|error_description/.test(location.hash)||/[?&](code|error)=/.test(location.search))location.replace('/app'+location.search+location.hash)";
   // 夜间：正文画出来之前就换好底色，不先白一下。
-  const night = "try{var t=localStorage.getItem('wengua.web.theme')}catch(e){}if(t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches){var s=document.currentScript,h=document.documentElement;s.parentNode.classList.add('dark');h.style.colorScheme='dark';h.style.backgroundColor=document.body.style.backgroundColor='#171f1d'}document.currentScript.remove()";
+  const night = "try{var t=localStorage.getItem('wengua.web.theme')}catch(e){}if(t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches){var s=document.currentScript,h=document.documentElement;s.parentNode.classList.add('dark');h.style.colorScheme='dark';h.style.backgroundColor=document.body.style.backgroundColor='#171f1d'}if(!/zh/i.test((navigator.languages||[navigator.language]).join()))document.documentElement.classList.add('no-zh');document.currentScript.remove()";
   for (const [page, m] of Object.entries(SITE_META)) {
     const body = render(page).replace(/^(<div class="ww[^>]*>)/, `$1<script>${night}</script>`);
     if (!body.includes('</script>') || !body.includes('<h1')) throw new Error(`${page} 的正文没有出来`);

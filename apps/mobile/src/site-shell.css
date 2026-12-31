@@ -52,6 +52,7 @@ html.is-site body { overscroll-behavior: auto; }
 .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: clamp(27px, 8.6vw, 34px); line-height: 1.36; letter-spacing: 0; }
 @media (min-width: 760px) { .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: 44px; } } /* 720 时栏宽还不够：1440 的电脑放大到 200%，标题从词中间断 */
 @media (min-width: 1024px) { .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: 48px; letter-spacing: .02em; } }
+@media (min-width: 640px) and (max-width: 1023px) and (max-height: 480px) { .ww:not(.is-app) :is(.co-hero, .sh-hero) h1, #site-content :is(.about-hero, .sh-hero-in) h1 { font-size: 32px !important; } } /* 手机横屏：两边让开灵动岛后栏窄，大字会从词中间断 */
 .ww:not(.is-app) .sh-sec h2.sec { font-size: 28px; }
 @media (min-width: 760px) { .ww:not(.is-app) .sh-hero h1, #site-content .sh-hero-in h1 { font-size: 44px; } }
 @media (min-width: 720px) { .ww:not(.is-app) .sh-sec .sec-lead { font-size: 16px; } }
@@ -255,4 +256,8 @@ html.is-site body { overscroll-behavior: auto; }
 .ww .sh-cmp-list li:focus { outline: none; }
 .ww.ww:not(.dark):not(.is-app) :is(.sh-cmp-tabs, .faq2-tabs) button.on { background: #1d2c28; border-color: #1d2c28; color: #f8f5ec; } /* 选中和全站主按钮同一个墨绿 */
 .ww.ww .faq2-tabs button.on small { color: inherit; } /* 题数压在墨绿底上也看得清（第二十七轮盲审 i18） */
-@media print { .ww .sn-skip { display: none !important; } .ww:not(.is-app) .sn { position: static !important; } .ww .co-hero, .ww .co-hero *, .ww .about-hero, .ww .about-hero * { color: #1d2c28 !important; } .ww .co-hero, .ww .about-hero { background: none !important; } .ww :is(h2, h3) { break-after: avoid; } .ww .gua i::before, .ww .gua i::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; } } /* 固定的跳转链接会印在每张纸上；卦线是底色画的，照印 */
+@media print { .ww .sn-skip { display: none !important; } .ww:not(.is-app) .sn { position: static !important; } .ww :is(.co-hero, .about-hero, .sh-hero), .ww :is(.co-hero, .about-hero, .sh-hero) * { color: #1d2c28 !important; } .ww :is(.co-hero, .about-hero, .sh-hero) { background: none !important; } .ww .hm-tier { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .ww :is(h2, h3) { break-after: avoid; } .ww .gua i::before, .ww .gua i::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; } } /* 固定的跳转链接会印在每张纸上；卦线是底色画的，照印 */
+/* 浏览器语言里没有中文的，首屏先给英文入口（第二十七轮盲审 i04） */
+.en-in { display: none; }
+.no-zh .en-in { display: block; }
+.en-in a { display: inline-block; padding: 10px 0; margin: -10px 0 -4px; text-decoration: underline; text-underline-offset: 4px; }
