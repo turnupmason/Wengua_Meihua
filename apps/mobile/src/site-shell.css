@@ -25,7 +25,8 @@ html.is-site body { overscroll-behavior: auto; }
 
 /* 顶栏：手机 60、宽屏 68；左标志，右边依次深浅、主按钮、菜单，左右都落在版心线上 */
 .ww:not(.is-app) .sn-in { gap: 12px; }
-.ww:not(.is-app) .sn-brand small { font-size: 13px; letter-spacing: .06em; }
+.ww:not(.is-app) .sn-brand b { line-height: 1.2; }
+.ww:not(.is-app) .sn-brand small { margin-top: 2px; font-size: 13px; line-height: 1.2; letter-spacing: .06em; } /* 页头和黄历各页同一尺寸 */
 .ww:not(.is-app) .sn-menu { margin-right: -12px; } /* 图标本身落在版心线上，点按区往外伸 */
 .ww:not(.is-app) .sn-links a { font-family: var(--sans); }
 @media (min-width: 1000px) { .ww:not(.is-app) .sn-in { gap: 28px; } }

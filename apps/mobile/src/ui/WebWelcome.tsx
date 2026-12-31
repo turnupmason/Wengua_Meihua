@@ -1482,11 +1482,12 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="kicker">我们的方法</p>
               <h2 className="sec"><span className="nw">把古籍断法，</span><span className="nw">做到每一种情形</span></h2>
               <div className="sh-pillars">
-                <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。{!onClose && <>断语里引到的有《周易》、旧题宋邵雍《梅花易数》、唐孔颖达《周易正义》（四库本题《周易注疏》）、宋程颐《伊川易传》、宋朱熹《周易本义》、元胡炳文《周易本义通释》、元赵采《周易程朱传义折衷》、明姚舜牧《重订易经疑问》。</>}</p></article>
+                <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。</p></article>
                 <article><small>02</small><h3>自己训练的易学模型</h3><p>在开源大模型上，专门用这些古籍再训练，只会按《梅花易数》的法子断卦，不是什么都聊的 AI。</p></article>
                 <article><small>03</small><h3>逐情形写定</h3><p>每一问分 <span className="nw">4,608 种情形，</span><span className="nw">一篇一篇</span>写好，<span className="nw">起卦时</span>不临场生成；同一盘，谁来问，读到的都是同一篇。</p></article>
                 <article><small>04</small><h3>两道审定</h3><p>AI 逐项校验取象、体用、旺衰、应期与引文；再由人工逐篇审读，有一处不合即退回重写。</p></article>
               </div>
+              {!onClose && <p className="sh-note mh-cited">断语里引到的有《周易》、旧题宋邵雍《梅花易数》、唐孔颖达《周易正义》（四库本题《周易注疏》）、宋程颐《伊川易传》、宋朱熹《周易本义》、元胡炳文《周易本义通释》、元赵采《周易程朱传义折衷》、明姚舜牧《重订易经疑问》。</p>}
               <div className="sh-loop">
                 <p className="sh-loop-head"><b>断错了怎么办</b></p>
                 <ol>
@@ -1643,7 +1644,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
 
   return (
     <div className={`ww ${dark ? 'dark' : ''} ${onClose ? 'is-app' : ''}`} ref={root} onClick={onClose ? undefined : rememberSource}>
-      {!onClose && <a className="sn-skip" href="#site-content" onClick={go(page, 'site-content')}>跳到主要内容</a>}
+      {!onClose && <a className="sn-skip" href="#site-content" onClick={go(page, 'site-content')}>跳到正文</a>}
       {!onClose && <AppBar />}
       {nav}
       {onClose ? content : <main id="site-content" tabIndex={-1}>{content}</main>}
