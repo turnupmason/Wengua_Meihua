@@ -829,8 +829,13 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
           <h2 className="sec"><span className="nw">不只挑日子，</span><span className="nw">还能帮你做这些</span></h2>
           <div className="hm-three">
             <article>
+              <h3>定了日子，替你记着</h3>
+              <p>还有几天、几点办、冲到家里谁，都写好，也能加到日历。家里人的农历生日、忌日记一次，每年换成公历。都免费，不用登录。</p>
+              <a className="hm-more" href="/huangli/#keep">看怎么记 ›</a>
+            </article>
+            <article>
               <h3>58 部典籍，自己也能翻</h3>
-              <p>明崇祯九年（1636）刻的<span className="nw">《梦林玄解》</span>三十四卷都在，个别缺叶、认不清的字照实标出；明成化八年（1472）刻的《臞仙肘后神枢》有残缺，整理了要点。整理稿一共六百多万字：9 部能读原书字句，其余是要点和白话讲解。每部书的介绍和第一篇都能免费看，其余篇目要会员。</p>
+              <p>从明成化八年（1472）刻的《臞仙肘后神枢》，到明崇祯九年（1636）刻的<span className="nw">《梦林玄解》，</span>整理稿一共六百多万字：9 部能读原书字句，其余是要点和白话讲解。每部书的介绍和第一篇免费看，其余篇目要会员。</p>
               <a className="hm-more" href="/huangli/#shumu">看有哪些书 ›</a>
             </article>
             <article>
@@ -844,7 +849,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
               <a className="hm-more" href="/huangli/#pro">看日课单 ›</a>
             </article>
           </div>
-          <p className="hm-help">家里办白事，选日子、挑时辰、做七怎么算，<a href="/huangli/#baishi">看这里 ›</a></p>
+          <p className="hm-help">家里办白事，选日子、挑时辰、做七怎么算，<a href="/huangli/#baishi">看白事怎么办 ›</a></p>
           <p className="hm-help" id="account">一个问卦账号，两款产品通用。<span className="nw">登录、会员、退款怎么办，</span><a href="/support">看帮助 ›</a></p>
         </div>
       </section>
