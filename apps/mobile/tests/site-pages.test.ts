@@ -52,7 +52,7 @@ describe('官网三页预渲染', () => {
 });
 
 it('隐私政策写全黄历会发给服务器的：预产期、几项推算，中英文都有', () => {
-  const p = read('privacy.html');
+  const p = read('privacy.html').replace(/<\/?span[^>]*>/g, '');
   for (const w of ['填了预产期的，连同预产期一起发送', '「出行看日子」、「古书论日」和「宿曜」', '哪年哪月动工', 'the due date if you entered one', '出行看日子 (travel dates)']) expect(p).toContain(w);
   expect(p).not.toMatch(/只有八字合婚|The one exception/);
 });

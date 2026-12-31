@@ -470,7 +470,7 @@ function CaseCard({ c }: { c: WebCase }) {
       </dl>
       {c.why && <p className={`why ${c.match}`}><Whole t={c.why} /></p>}
       <details>
-        <summary>断语开头与出处</summary>
+        <summary aria-label={`断语开头与出处：${c.question}`}>断语开头与出处</summary>
         <p className="ttl">{c.ourTitle}</p>
         <p><Whole t={c.ourShort} /></p>
         {FIX[c.id] && <p>更正：<Whole t={FIX[c.id]} /></p>}
@@ -538,12 +538,12 @@ function OnlineCases() {
             <button type="button" aria-pressed={wrongOnly} className={wrongOnly ? 'on' : ''} onClick={() => setWrongOnly(!wrongOnly)}>只看断错的</button>
             <button type="button" className="fold-all" onClick={fold}>收起</button>
           </div>
-          <p role="status">{domain === '全部' ? '各类' : domain}{wrongOnly ? ' · 只看断错的' : ''}，共 {list.length} 例{list.length === 0 ? '。可换个领域，或关闭「只看断错的」。' : ''}</p>
+          <p role="status">{domain === '全部' ? '各类' : domain}{wrongOnly ? ' · 只看断错的' : ''}，共 {list.length} 例{list.length === 0 ? '。' : ''}{list.length === 0 && wrongOnly && <> <button type="button" className="btn line-dark" onClick={() => setWrongOnly(false)}>看{domain}的全部</button></>}</p>
         </>
       )}
       <div className="pcases">{list.map((c) => <CaseCard key={c.id} c={c} />)}</div>
       {data
-        ? <button type="button" className="btn line more-cases" onClick={fold}>收起，只看三例</button>
+        ? <button type="button" className="btn line-dark more-cases" onClick={fold}>收起，只看三例</button>
         : <button type="button" className="btn ink more-cases" ref={more} disabled={busy} onClick={load}>{busy ? '正在取…' : `看全部 ${caseTop.total} 例`}</button>}
       {failed && <p role="alert">没有取到，请检查网络后再点一次。</p>}
     </>
@@ -732,15 +732,15 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           <p className="sec-lead">Wengua Labs LLC, registered in Virginia, USA, builds apps for traditional Chinese date selection and the <i>I Ching</i>. Every date result names the books it draws on. One Wengua account works in both apps.</p>
           <div className="co-en-cols">
             <div>
-              <h3>Wengua Almanac <span className="nw">(问卦•黄历)</span></h3>
+              <h3>Wengua Almanac <span className="nw">(<span lang="zh-Hans">问卦•黄历</span>)</span></h3>
               <p>Pick a good day for a move, a wedding, a shop opening, an interview or a haircut. Eight date-selection books are compared day by day, and the reasons for each day are written in plain Chinese with their sources. The app is in Chinese, Simplified or Traditional. </p>
-              <p><b>Free.</b> Every day’s dos and don’ts; tap any day to see how it rates for your occasion, on five levels from 上吉 (best) to 大凶 (strongly avoid); for the best day of each month you also get what every book says and which hours work. No ads, no sign-in. There are also 21 other tools, from dream meanings to baby names, and a library of 58 books (48 classics and 10 modern works). Of the 21 tools, 6 are always free; you also get 3 dream lookups and 1 Xiao Liu Ren (小六壬) reading a day, and one free try of each of the other 13. You only need to sign in to buy membership on the web or to save your records to an account.</p>
+              <p><b>Free.</b> Every day’s dos and don’ts; tap any day to see how it rates for your occasion, on five levels from <span lang="zh-Hans">上吉</span> (best) to <span lang="zh-Hans">大凶</span> (strongly avoid); for the best day of each month you also get what every book says and which hours work. No ads, no sign-in. There are also 21 other tools, from dream meanings to baby names, and a library of 58 books (48 classics and 10 modern works). Of the 21 tools, 6 are always free; you also get 3 dream lookups and 1 Xiao Liu Ren (<span lang="zh-Hans">小六壬</span>) reading a day, and one free try of each of the other 13. You only need to sign in to buy membership on the web or to save your records to an account.</p>
               <p><b>Membership</b> adds what every book says and all twelve two-hour periods for every other day, checks based on your family’s birth years and your home’s facing direction, unlimited use of the other tools, the rest of the library, and date reports: a one-page sheet you can print for a wedding, a move or a funeral (filling it in is free; choosing its dates and finalizing it need membership). It is US$5.99 a month or US$29.99 a year, with one free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged on day 8 and it renews automatically. <a href="/support#en-cancel">How to cancel ›</a></p>
               <p>Available now on the web, for phone and computer. The iPhone app will launch in the US first.</p>
               <p><a href="/huangli/app/">Open the almanac (in Chinese) ›</a></p>
             </div>
             <div>
-              <h3>Wengua · Plum Blossom I Ching <span className="nw">(问卦•梅花易数)</span></h3>
+              <h3>Wengua · Plum Blossom I Ching <span className="nw">(<span lang="zh-Hans">问卦•梅花易数</span>)</span></h3>
               <p>Coming soon on iPhone and the web. Choose your question from the app’s list (ten to start with), cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written by our own model from classical rules, checked by AI, then read and approved one by one by a person before release.</p>
             </div>
           </div>
