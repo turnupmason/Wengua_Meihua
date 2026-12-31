@@ -259,7 +259,7 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
       { q: '梅花易数是什么？', a: '相传为北宋邵雍（康节）所传的占法，收在《梅花易数》一书中。以数起卦，看本卦、互卦、变卦，以动爻分体用，凭五行生克与月令旺衰断吉凶。' },
       { q: '怎么起卦？', a: '默认用「年月日时」：按你点下起卦那一刻的年、月、日、时辰起卦，什么都不用填。年月日时默认照你所在地的钟表算，不换成北京时间；夜里 23 点起算第二天，闰月按本月的数算（闰四月也取四）。也可以点「更多起卦方式」，按报数、字数、声音、物象方位、尺寸起卦。比如心里先冒出一个数，就用报数。' },
       { q: MEIHUA_OPEN ? '现在可以问哪些事？' : '上线后先能问哪些事？', a: (MEIHUA_OPEN ? '目前开放十问：' : '起卦即将上线，先开放十问：') + FIRST_TEN.map(([k, v]) => `${k}（${v.join('、')}）`).join('；') + (MEIHUA_OPEN ? '。其余问项标着「即将上线」，写好一项开放一项。' : '。以前问过的卦，登录后在问事录里照常可看。') },
-      { q: '同一件事能反复问吗？', a: '古人讲「一事不二占，无事不乱占」：为一件具体的事、心有所动时起一卦，第一卦为准；对结果不满意再起，卦就不足为凭了。想再看，可以在问事录里打开原来那一卦，复盘不计次数。事情有了新的变化，可以另起一卦。' },
+      { q: '同一件事能反复问吗？', a: '《梅花易数》讲「不动不占，不因事不占」：为一件具体的事、心有所动时起一卦，第一卦为准；对结果不满意再起，卦就不足为凭了。想再看，可以在问事录里打开原来那一卦，复盘不计次数。事情有了新的变化，可以另起一卦。' },
     ],
   },
   {
@@ -284,7 +284,7 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
     group: '账号与隐私',
     items: [
       { q: '要注册吗？', a: '需要登录才能起卦，用 Apple、Google 或邮箱验证码都可以，不用另设密码。网页和 App 用同一个账号，起过的卦随账号保存，换手机或换到网页登录，问事录会自动取回。' },
-      { q: '我问的事别人看得到吗？', a: '服务器上的起卦记录只有你本人的账号能读取。登录后，问题框里的文字、笔记、收藏和应期回访答复先保存在本机，联网后随账号同步。离线或同步失败时，新改动可能只在本机。我们不投放广告，不追踪你在别处的行为，也不出售任何个人信息。详见隐私政策。' },
+      { q: '我问的事别人看得到吗？', a: '别的用户看不到，服务器上的起卦记录只有你本人的账号能打开。我们的服务器为取断语、算次数和同步会读取，除此以外不查看、不作他用，法律要求的除外。登录后，问题框里的文字、笔记、收藏和应期回访答复先保存在本机，联网后随账号同步。离线或同步失败时，新改动可能只在本机。我们不投放广告，不追踪你在别处的行为，也不出售任何个人信息。详见隐私政策。' },
       { q: '怎么删除账号？', a: '在「我的」›「设置」的「账号与安全」一组点「删除账号」，账号以及服务器上的起卦、购买与解锁记录（连同没用完的单买次数）会一并删除，无法恢复。黄历用的是同一个账号，「存到账号」的黄历资料也会删。支付服务商（Apple、Stripe、RevenueCat）自己保留的付款记录不在其内，见隐私政策第五条。删除账号前，请先在购买渠道取消订阅。' },
       { q: '健康、法律、钱财的大事能只看卦吗？', a: '不能。请以实际情况和专业意见为准；遇到紧急情况，请拨打当地急救电话（美国是 911）。' },
     ],
@@ -707,7 +707,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
             <article><h3>引文照录</h3><p>原文怎么写就怎么引；个别订正的字，都注明原作什么、据哪里改。</p></article>
             <article><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日合看八部书；填了出生年、房子朝向的，再按你家的情况细算。</p></article>
             <article><h3>上线前审定</h3><p>梅花易数的断语由自研模型按古籍断法写成，经 AI 校验、人工逐篇审读才上线；择日规则每一条都写明依据。</p></article>
-            <article><h3>对错公开</h3><p>卦例对照连断错的一并列出；古书说法不同的，各书怎么说，都列得出来。</p></article>
+            <article><h3>对错公开</h3><p>卦例对照连断错的也一并列出；古书说法不同的，各书怎么说，都列得出来。</p></article>
           </div>
         </div>
       </section>
@@ -780,7 +780,7 @@ function Tomes() {
         <h2 className="sec"><span className="nw">同一天，</span><span className="nw">八部书各怎么说</span></h2>
         <p className="hm-books-lead">拿 2027 年 4 月 17 日搬家做例子：<span className="nw">三票说宜，</span><span className="nw">没有一票说忌，</span><span className="nw">定为<b className="hm-tier">上吉</b>。</span><span className="nw">《剋择讲义》</span><span className="nw">只查忌日，不算票。</span></p>
         <ol className="tomes" aria-label="八部择日书，这一天怎么说搬家">
-          {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}{/^[中次]吉$/.test(say) && <span className="vh">，总评，不计数</span>}</i></li>)}
+          {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}{/^[中次]吉$/.test(say) && <span className="vh">，总评，不算票</span>}</i></li>)}
         </ol>
         <p className="hm-books-note">没点名搬家的也照实写，不算票。换成你要办的事也这样列：点哪天都能看等级；每部书怎么说，每月最好的一天免费看，其余日子要会员。</p>
         <a className="hm-more" href="/huangli/#why">看一步步怎么推的，也看说法不一的例子 ›</a>
@@ -1273,7 +1273,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="kicker">断语从哪里来</p>
               <h2 className="sec">一篇断语的成稿过程</h2>
               <div className="pipe">
-                <div><small>一</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对、整理，制成训练数据。原文照录，个别订正的字都注明。断语里常引的有《周易》《梅花易数》《周易正义》《周易本义》《伊川易传》。</p></div>
+                <div><small>一</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对、整理，制成训练数据。原文照录，个别订正的字都注明。断语里常引的有<span className="nw">《周易》</span><span className="nw">《梅花易数》</span><span className="nw">《周易正义》</span><span className="nw">《周易本义》</span><span className="nw">《伊川易传》。</span></p></div>
                 <div><small>二</small><h3>训练模型</h3><p>以此训练、微调自研易学模型。断法依《梅花易数》：体用生克、互变、月令旺衰。</p></div>
                 <div><small>三</small><h3>逐情形撰写</h3><p>每一问按卦、动爻、月令分为 4,608 种情形，逐篇撰写。</p></div>
                 <div><small>四</small><h3>AI 校验</h3><p>逐项核对取象、体用、旺衰与应期，引文与古籍原文逐字比对。</p></div>
@@ -1387,7 +1387,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <br />
                   <span>读懂断语的来由。</span>
                 </h1>
-                <p className="sh-lead">梅花易数相传出自北宋邵雍，按时间起卦。问一件事，告诉你成不成、哪天前后有消息、<span className="nw">依据哪句古书；</span><span className="nw">断错的也公开。</span></p>
+                <p className="sh-lead">梅花易数相传出自北宋邵雍，默认按时间起卦。问一件事，告诉你成不成、哪天前后有消息、<span className="nw">依据哪句古书；</span><span className="nw">断错的也公开。</span></p>
                 <div className="sh-ctas">
                   {MEIHUA_OPEN && (
                     <button type="button" className="btn gold" onClick={onStart}>
@@ -1459,7 +1459,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="kicker">我们的方法</p>
               <h2 className="sec"><span className="nw">把古籍断法，</span><span className="nw">做到每一种情形</span></h2>
               <div className="sh-pillars">
-                <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。{!onClose && '断语里常引的有《周易》《梅花易数》《周易正义》《周易本义》《伊川易传》。'}</p></article>
+                <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。{!onClose && <>断语里常引的有<span className="nw">《周易》</span><span className="nw">《梅花易数》</span><span className="nw">《周易正义》</span><span className="nw">《周易本义》</span><span className="nw">《伊川易传》。</span></>}</p></article>
                 <article><small>02</small><h3>自研易学模型</h3><p>专门用这些古籍训练，只会按《梅花易数》的法子断卦，不是什么都聊的 AI。</p></article>
                 <article><small>03</small><h3>逐情形写定</h3><p>每一问分 <span className="nw">4,608 种情形，</span><span className="nw">一篇一篇</span>写好，<span className="nw">起卦时</span>不临场生成；同一盘，谁来问，读到的都是同一篇。</p></article>
                 <article><small>04</small><h3>两道审定</h3><p>AI 逐项校验取象、体用、旺衰、应期与引文；再由人工逐篇审读，有一处不合即退回重写。</p></article>
