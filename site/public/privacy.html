@@ -26,7 +26,7 @@
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
 @font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
 @font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-0416d668.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-b10dae8d.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -180,12 +180,12 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <nav class="page-index" aria-label="本页目录"><a href="#almanac">黄历隐私</a><a href="#save">存到账号</a><a href="#account">账号资料</a><a href="#services">用到的服务</a><a href="#casts">问事录同步</a><a href="#delete">删除账号</a><a href="#english" lang="en">English</a></nav>
   <div class="doc-body">
 
-<p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：<span class="nw">「问卦•黄历」</span>和「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条只讲「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」的起卦记录。</p>
+<p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：<span class="nw">「问卦•黄历」</span>和「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。中文版与英文版不一致时，以中文版为准。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条只讲「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」的起卦记录。</p>
 
 <h2 id="casts" tabindex="-1">一、起卦记录</h2>
 <p>为了给你断语、计算每日次数和会员权限，并让你登录后（包括换了手机）随时查看以前起过的卦，我们的服务器会把每次起卦记在你的账号下：所问问题在目录里的编号、你选的条件（如年份等选项）、本卦、动爻、月令、起卦日期和起卦方式。断语由服务器按这些信息从我们的断语库取出。</p>
 <p>登录后，你的问事录（包括你在问题框里自己写的文字和当时的断语）、收藏、笔记和应期回访的答复，以及你自己设的名字和头像，也随账号保存在服务器上，这样手机丢了、换了或删了应用，登录同一账号就能找回已同步的资料。它们先存在你的设备上，有网络时再同步，传输全程加密（HTTPS），服务器上的存储也是加密的。</p>
-<p>服务器上的这些记录，别的用户看不到，只有你本人的账号能读写（数据库按账号逐行隔离）。我们的服务器读得出这些记录，所以这不是只有你自己能解开的端到端加密；除了按上面写的用途自动处理（取断语、算次数和会员权限、同步给你），我们不查看、不分析、不用于其他用途；法律要求的除外。退出登录时，会先尝试同步再清除本机记录。离线、同步失败或单条记录过大时，改动可能没有上传。同步失败时，资料可能留在设备上。删除账号时，服务器上的记录一并删除（见第五条）。</p>
+<p>服务器上的这些记录，别的用户看不到，只有你本人的账号能读写（数据库按账号逐行隔离）。我们的服务器读得出这些记录，所以这不是只有你自己能解开的端到端加密；除了按上面写的用途自动处理（取断语、算次数和会员权限、同步给你），我们不查看、不分析、不用于其他用途；法律要求的除外。退出登录时，会先尝试同步再清除本机记录。离线、同步失败或单条记录过大时，改动可能没有上传。同步失败时，资料可能留在设备上。在问事录里删掉一条，同步以后，服务器上那条的内容也删掉；上面第一段写的每次起卦的几项，留到你删除账号。删除账号时，服务器上的记录一并删除（见第五条）。</p>
 
 <h2 id="account" tabindex="-1">二、登录时我们保存的信息</h2>
 <ul>
@@ -202,7 +202,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 <h2 id="services">四、我们使用的服务</h2>
 <ul>
-  <li>Supabase：账号（邮箱、姓名）、起卦记录、收藏与笔记、购买记录、解锁次数的存储（服务器位于美国）。</li>
+  <li>Supabase：账号（邮箱、姓名、头像）、起卦记录、收藏与笔记、应期回访的答复、购买记录、解锁次数的存储（服务器位于美国）。</li>
 <li>Cloudflare：网站 wengualabs.com、断语服务与黄历服务的托管；为传送网页和结果，会经手你的 IP 地址与请求。它还替我们统计网站访问：每次打开网页，浏览器会把页面地址、从哪个网页点过来、浏览器和设备的种类、操作系统、加载用时报给 Cloudflare，Cloudflare 另记下访问来自哪个国家或地区；我们用来看访问量和加载快慢；不用 cookie，不识别你是谁，也不跨网站跟踪。你在<span class="nw">「问卦•黄历」</span>里打开「存到账号」的，那份资料也存在 Cloudflare 上（见第六条）。</li>
   <li>RevenueCat：App 内购买与订阅的核对，以及网页购买的结账页面。</li>
   <li>Stripe：网页上银行卡、Apple Pay、Google Pay 付款的处理。</li>
@@ -280,12 +280,12 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2 class="en-title" id="english" tabindex="-1" lang="en">Wengua Privacy Policy</h2>
 <div lang="en">
 <p class="date effective"><span>Last updated and effective December 31, 2026</span><span>First effective December 3, 2026</span><a href="#history-en">Update history</a></p>
-<p>Wengua Labs LLC (“we”) makes two products that share one Wengua account: Wengua Almanac (<span class="nw"><span lang="zh-Hans">问卦•黄历</span></span>) and Wengua · Plum Blossom I Ching (“the app”). This policy explains what we collect, how we use it, where it is kept, and how you can delete it. If you only use the Almanac, start with <a href="#almanac-en">section 6</a>. Signing in, purchases and deleting your account work the same for both (sections 2 to 5). Section 1 covers casts in the app.</p>
+<p>Wengua Labs LLC (“we”) makes two products that share one Wengua account: Wengua Almanac (<span class="nw"><span lang="zh-Hans">问卦•黄历</span></span>) and Wengua · Plum Blossom I Ching (“the app”). This policy explains what we collect, how we use it, where it is kept, and how you can delete it. If the Chinese and English versions differ, the Chinese version prevails. If you only use the Almanac, start with <a href="#almanac-en">section 6</a>. Signing in, purchases and deleting your account work the same for both (sections 2 to 5). Section 1 covers casts in the app.</p>
 
 <h2>1. Your casts</h2>
 <p>To give you a reading, apply the daily limits and your membership, and let you see your earlier casts whenever you sign in (also on a new phone), our server records each cast under your account: the catalog number of the question, the options you chose (such as a year), the primary hexagram, the moving line, the month, and the date and method of the cast. The server takes the reading from our library using these.</p>
 <p>When you are signed in, your records (including anything you typed into the question box and the reading you were given), saved readings, notes and follow-up answers, and the name and picture you set for yourself, are also kept with your account on our server, so if your phone is lost, replaced or the app is deleted, signing in to the same account restores synced records. They are saved on your device first and synced when online, always over an encrypted connection (HTTPS), and stored encrypted on the server.</p>
-<p>Other users cannot see these records: only your own account can read or change them (the database keeps each account’s rows apart). Our server can read them, so this is not end-to-end encryption; apart from the automatic processing described above (finding your reading, counting casts and membership, syncing to you), we do not look at, analyze or use them for anything else, unless the law requires it. On sign-out, the app attempts to sync before clearing local records. Offline changes, failed uploads and oversized records may not reach the server. If syncing fails, records may remain on this device. Deleting your account deletes the server records (see section 5).</p>
+<p>Other users cannot see these records: only your own account can read or change them (the database keeps each account’s rows apart). Our server can read them, so this is not end-to-end encryption; apart from the automatic processing described above (finding your reading, counting casts and membership, syncing to you), we do not look at, analyze or use them for anything else, unless the law requires it. On sign-out, the app attempts to sync before clearing local records. Offline changes, failed uploads and oversized records may not reach the server. If syncing fails, records may remain on this device. If you delete a single record from your history, its contents are also deleted from the server at the next sync; the items listed in the first paragraph are kept until you delete your account. Deleting your account deletes the server records (see section 5).</p>
 
 <h2>2. What we keep when you sign in</h2>
 <ul>
@@ -302,7 +302,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 <h2>4. Services we use</h2>
 <ul>
-  <li>Supabase: storage for accounts (email and name), casts, saved readings and notes, purchase records and credits (servers in the United States).</li>
+  <li>Supabase: storage for accounts (email, name and picture), casts, saved readings and notes, follow-up answers, purchase records and credits (servers in the United States).</li>
 <li>Cloudflare: hosting for wengualabs.com, the reading service and the Almanac service; it handles your IP address and requests to deliver pages and results. It also provides our visit statistics: each time a page opens, your browser reports the page address, the page you came from, your browser, device type and operating system, and the loading time to Cloudflare, which also records the country or region of the visit; we use this to see how many visits we get and how fast pages load. It uses no cookies, does not identify you and does not follow you across websites. If you turn on “<span lang="zh-Hans">存到账号</span>” (Save to account) in Wengua Almanac, that copy is also stored on Cloudflare (see section 6).</li>
   <li>RevenueCat: confirming in-app purchases and subscriptions, and the checkout page for web purchases.</li>
   <li>Stripe: card, Apple Pay and Google Pay payments made on the web.</li>

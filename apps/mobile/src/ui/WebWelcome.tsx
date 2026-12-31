@@ -67,6 +67,8 @@ export function initialWelcome(): WelcomePage | null {
 }
 
 const MAIL = 'mailto:support@wengualabs.com';
+/** 梅花易数上线时想收到消息的：写好标题的一封信，不用建名单。 */
+const TELL = `${MAIL}?subject=${encodeURIComponent('梅花易数上线时，请告诉我')}`;
 const COMPANY = 'https://wengualabs.com/about';
 
 /** Six lines, bottom first ('1' whole, '0' broken); `mv` is the moving line (1–6). */
@@ -637,7 +639,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
           <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦<span className="nw">每天 3 个，</span>六项推算天天能用。<span className="nw">不用登录</span></span></li>
-          <li><b>会员</b><span>其余日子的理由、十二个时辰逐个看，按你家细算，日课单。<span className="nw">每月 5.99 美元，</span>或<span className="nw">每年 29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>会员</b><span>同一天，换个当家人，等级会变：按你家细算，看其余日子的理由、十二个时辰和日课单。<span className="nw">每月 5.99 美元，</span>或<span className="nw">每年 29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -655,7 +657,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         <p className="co-what">问一件具体的事，按《梅花易数》古法起卦。你读到的，是专为这一盘写好的断语，引文有出处。</p>
         <ul className="co-facts">
           <li><b>4,608</b>种情形，每一问都分开写</li>
-          <li><b>具体到天</b>哪天前后有消息，准不准还没对照过</li>
+          <li><b>10 问</b>{MEIHUA_OPEN ? '现已开放' : '上线先开'}：{FIRST_TEN.map(([k]) => k).join('、')}</li>
           <li><b>公开</b>网上卦例逐一对照，断错的也列出</li>
         </ul>
         <div className="co-ctas">
@@ -1414,7 +1416,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <a className={`btn ${MEIHUA_OPEN ? 'line' : 'gold'}`} href="/meihua#reading" onClick={go('welcome', 'reading')}>先读一篇断语</a>
                 </div>
                 <p className="sh-free">{MEIHUA_OPEN ? '每天一卦免费；可用 Apple、Google 或邮箱登录。' : signedIn ? '以前起过的卦，在问事录里照常可看。' : '以前起过卦的，登录后在问事录里照常可看。'}</p>
-                {!MEIHUA_OPEN && !onClose && <p className="sh-free">哪天上线，看<a href="/huangli/app/gengxin">更新记录</a>。</p>}
+                {!MEIHUA_OPEN && !onClose && <p className="sh-free">哪天上线，看<a href="/huangli/app/gengxin">更新记录</a>，或<a href={TELL}>写信叫我们到时告诉你</a>。</p>}
                 {!MEIHUA_OPEN && !onClose && (
                   <div className="mh-now">
                     <p><b>现在要挑日子？</b><span className="nw">先用问卦•黄历，</span><span className="nw">选一件事，</span><span className="nw">看哪天好。</span></p>
@@ -1454,7 +1456,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <div><b>20+</b><span><span className="nw">部易学古籍，</span><span className="nw">如《周易正义》</span><span className="nw">《伊川易传》</span></span></div>
                 <div><b>4,608</b><span><span className="nw">种情形，</span><span className="nw">每一问都写到</span></span></div>
                 <div><b>{caseTop.total}</b><span><span className="nw">例网上卦例对照，</span><span className="nw">断错的也公开</span></span></div>
-                <div><b>具体到天</b><span><span className="nw">哪天前后有消息，</span><span className="nw">准不准还没对照过</span></span></div>
+                <div><b>10 问</b><span><span className="nw">{MEIHUA_OPEN ? '现已开放，' : '上线先开，'}</span><span className="nw">{FIRST_TEN.map(([k]) => k).join('、')}</span></span></div>
               </div>
             </div>
           </section>
@@ -1588,7 +1590,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 </ul>
               )}
               <p className="price-note">订阅自动续费，可随时取消；扣款后，已开始的这一期一般不退剩余天数。重复扣、误扣，或因我们的原因用不了的，扣款后 30 天内来信，核实后原路退。{!onClose && '如需另加税费，付款确认页会写明，以那里的总额为准。'}<a href="/terms#refund">退款说明</a></p>
-              {!MEIHUA_OPEN && !onClose && <p className="price-note">上线后，同一账号的会员在网页和 iPhone App 里都能用；iPhone App 还没上架。哪天上线，看<a href="/huangli/app/gengxin">更新记录</a>。</p>}
+              {!MEIHUA_OPEN && !onClose && <p className="price-note">上线后，同一账号的会员在网页和 iPhone App 里都能用；iPhone App 还没上架。哪天上线，看<a href="/huangli/app/gengxin">更新记录</a>，或<a href={TELL}>写信叫我们到时告诉你</a>。</p>}
             </div>
           </section>
 
