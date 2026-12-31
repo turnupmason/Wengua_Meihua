@@ -156,7 +156,7 @@ function TodayAlmanac({ about = false, web = false, dark = false, onStart }: { a
       <div className="hl-more">
         <div className="hl-cta">
           <a className="btn ink" href="/huangli/">去看问卦•黄历</a>
-          <span>每日宜忌、每月最好的一天，免费看，不用登录。</span>
+          <span><span className="nw">每日宜忌、每月最好的一天，</span><span className="nw">免费看，</span><span className="nw">不用登录。</span><span className="nw">想问一件事的，</span><a className="nw" href="/huangli/app/#/tuisuan/xiaoliuren">用小六壬</a>，<span className="nw">每天免费算 1 次。</span></span>
         </div>
       </div>
       <a className="hl-leaf hl-shot" href="/huangli/" tabIndex={-1} aria-hidden="true">
@@ -836,7 +836,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             </article>
             <article>
               <h3>58 部典籍，自己也能翻</h3>
-              <p>从明成化八年（1472）刻的《臞仙肘后神枢》，到明崇祯九年（1636）刻的<span className="nw">《梦林玄解》，</span>整理稿一共六百多万字：9 部能读原书字句，其余是要点和白话讲解。每部书的介绍和第一篇免费看，其余篇目要会员。</p>
+              <p>有明成化八年（1472）刻的《臞仙肘后神枢》，也有明崇祯九年（1636）刻的<span className="nw">《梦林玄解》，</span>整理稿一共六百多万字：9 部能读原书字句，其余是要点和白话讲解。每部书的介绍和第一篇免费看，其余篇目要会员。</p>
               <a className="hm-more" href="/huangli/#shumu">看有哪些书 ›</a>
             </article>
             <article>
@@ -1415,6 +1415,8 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <div className="mh-now">
                     <p><b>现在要挑日子？</b><span className="nw">先用问卦•黄历，</span><span className="nw">选一件事，</span><span className="nw">看哪天好。</span></p>
                     <a className="btn line" href="/huangli/">去问卦•黄历</a>
+                    <p><b>现在就想问一件事？</b><span className="nw">黄历里有小六壬，</span><span className="nw">每天免费算 1 次。</span></p>
+                    <a className="btn line" href="/huangli/app/#/tuisuan/xiaoliuren">用小六壬算一次</a>
                   </div>
                 )}
               </div>

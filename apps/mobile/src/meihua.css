@@ -12,6 +12,7 @@
 .ww .mh-now p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--ya-2); }
 .ww .mh-now b { display: block; font: 400 19px/1.5 var(--song); letter-spacing: .04em; color: var(--ya); }
 .ww .mh-now .btn { width: 100%; height: 50px; margin-top: 14px; }
+.ww .mh-now .btn + p { margin-top: 20px; }
 
 /* 示例：断语原句底下一句大白话 */
 .ww .sh-short { margin-bottom: 8px; padding-bottom: 0; border: 0; }
@@ -90,8 +91,9 @@
 .ww .hl-promo.is-web .hl-shot img { -webkit-mask-image: none; mask-image: none; }
 
 @media (min-width: 720px) {
-  .ww .mh-now { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .ww .mh-now .btn { flex: none; width: auto; margin: 0; }
+  .ww .mh-now { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 18px 20px; }
+  .ww .mh-now .btn { width: auto; margin: 0; }
+  .ww .mh-now .btn + p { margin-top: 0; }
   .ww .mh-ten dl { grid-template-columns: 1fr 1fr 1fr; gap: 28px; margin-top: 32px; }
   .ww .tally { gap: 16px; margin-top: 36px; }
   .ww .tally div { padding: 20px 24px; }
