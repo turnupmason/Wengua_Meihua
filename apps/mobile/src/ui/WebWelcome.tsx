@@ -439,7 +439,7 @@ function Compare({ web = false }: { web?: boolean }) {
               </li>
             ))}
           </ul>
-          {!all && <button type="button" className="sh-more" onClick={(e) => { const list = e.currentTarget.previousElementSibling; flushSync(() => setAll(true)); (list?.children[3] as HTMLElement | undefined)?.focus({ preventScroll: true }); /* 按钮收走了，焦点接到新出来的头一条 */ }}>再看 {vsRows(web).length - 3} 项</button>}
+          <button type="button" className="sh-more" aria-expanded={all} onClick={(e) => { const btn = e.currentTarget, list = btn.previousElementSibling; flushSync(() => setAll(!all)); if (all) btn.scrollIntoView({ block: 'nearest' }); else (list?.children[3] as HTMLElement | undefined)?.focus({ preventScroll: true }); /* 展开：焦点接到新出来的头一条；收起：停在按钮上 */ }}>{all ? '收起' : `再看 ${vsRows(web).length - 3} 项`}</button>
         </div>
       </div>
       <p className="sh-cmp-note">「常见起卦 App」「通用 AI 聊天」「网上真人测算」指的是这几类产品的常见做法，不针对某一家。</p>
