@@ -5,7 +5,7 @@
 @font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
 @font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
 @font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-b10dae8d.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'WenguaMeihuaHeading'; src: url('/fonts/meihua-heading-c6ebc26a.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
+@font-face { font-family: 'WenguaMeihuaHeading'; src: url('/fonts/meihua-heading-207e2bc1.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 
 /* 整页滚动 */
 html.is-site, html.is-site body, html.is-site #root { height: auto; min-height: 100%; }
@@ -157,7 +157,7 @@ html.is-site body { overscroll-behavior: auto; }
 /* 2026-12-30 盲审第四轮 */
 /* 首页的八部书：和 /huangli/ 同一组书脊、同一组章；宽屏一排八本，手机两排 */
 .ww .hm-books-lead { margin: 12px 0 0; font-size: 16px; line-height: 1.8; color: var(--mo-2); }
-.ww .hm-tier { margin-inline: 6px 4px; padding: 1px 8px; border-radius: 4px; background: #226243; color: #fffdf7; font: 600 16px/1.6 var(--sans); }
+.ww .hm-tier { margin-inline: 6px 1px; padding: 1px 8px; border-radius: 4px; background: #226243; color: #fffdf7; font: 600 16px/1.6 var(--sans); }
 .ww .tomes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 10px; margin: 28px 0 0; padding: 0; list-style: none; }
 .ww .tomes li { position: relative; width: 100%; aspect-ratio: 2 / 3; min-height: 8.6em; border-radius: 4px; background: linear-gradient(to right, #fff2, transparent 10%), #5a4a35; box-shadow: 0 10px 18px -12px #000a; font-size: 16px; }
 .ww .tomes li:is(:nth-child(2), :nth-child(3), :nth-child(6), :nth-child(7)) { background-color: #2c4150; }

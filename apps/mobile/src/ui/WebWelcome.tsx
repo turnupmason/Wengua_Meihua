@@ -221,12 +221,14 @@ const VS_ROWS: [string, string, string, string, string][] = [
 /** 网页上只比六项：黄历是另一款产品，起卦还没开始卖，其余与本页别处重复。 */
 const WEB_ROWS = ['断语从哪里来', '同一卦，不同的事', '月份不同', '什么时候应验', '引文可不可靠', '断错了怎么办'];
 /** 这几个词、价钱和「1 月 23 日」不拆在两行。 */
-const UNBROKEN = /(问卦•黄历|断错|断对|断语|卦例|月令|应期|说明|没有|自己|面试|结果|结论|通过|楼主|反馈|复合|对照|起卦|中间|有条件|\d+\u00a0月\u00a0\d+\u00a0日|\d[\d.]* 美元)/;
+const UNBROKEN = /(「[^」]{1,9}」|问卦•黄历|断错|断对|断语|卦例|月令|应期|说明|没有|自己|面试|结果|结论|通过|楼主|反馈|复合|对照|起卦|中间|有条件|\d+\u00a0月\u00a0\d+\u00a0日|\d[\d.]* 美元)/;
 /** 「日」后接汉字不空、数字和「分」空开：原帖写法不一，页面上统一。 */
 const tidy = (t: string) => t.replace(/日 (?=[\u4e00-\u9fff「])/g, '日').replace(/(\d)分(?!之)/g, '$1\u00a0分');
 const Whole = ({ t }: { t: string }) => <>{tidy(t).split(UNBROKEN).map((x, i) => (i % 2 ? <span key={i} className="nw">{x}</span> : x))}</>;
 
 /** 示例那一篇的白话，首屏和「问卦示例」同一句；换示例要一起改。 */
+/** 「卦理」那段的白话：没碰过易经的人也看得懂（第二十八轮盲审 j13）。五行生克照断语原文，换示例要一起改。 */
+const PLAIN_LI = '说白了：巽是你，属木；坎是这次面试，属水。水生木，又正逢水最旺的月份，所以这件事在帮你。中间的兑属金，金克木，是一点阻碍，可这个月金没力气；最后的坤属土，木克土，你管得住。';
 const PLAIN = '说白了：这轮能过。开头很顺，中间有点小阻碍，后面稳得住。';
 
 const vsRows = (web: boolean) => (web ? VS_ROWS.filter((r) => WEB_ROWS.includes(r[0])) : VS_ROWS);
@@ -357,7 +359,7 @@ function Faq({ web = false }: { web?: boolean }) {
 const READING_PARTS = ['结论与走向', '卦理：月令与体用', '爻辞怎么说', '该怎么做', '收束'];
 
 /** 详断全文，每段上面一个小标签；先显示两段，点「展开全文」看其余（手机上不必滑过一整屏）。 */
-function ReadingParts({ paragraphs }: { paragraphs: readonly string[] }) {
+function ReadingParts({ paragraphs, after }: { paragraphs: readonly string[]; /** 接在「卦理」那段下面的白话和词解 */ after?: React.ReactNode }) {
   const [all, setAll] = useState(false);
   return (
     <>
@@ -365,6 +367,7 @@ function ReadingParts({ paragraphs }: { paragraphs: readonly string[] }) {
         <div key={i} className="sh-part" hidden={!all && i > 1}>
           <span>{READING_PARTS[i] ?? '收束'}</span>
           <p>{x}</p>
+          {i === 1 && after}
         </div>
       ))}
       {paragraphs.length > 2 && (
@@ -814,7 +817,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             <ul className="hm-oath">
               <li>不用登录，没有广告</li>
               <li><a href="/huangli/zeri/">117 件事，哪天好 ›</a></li>
-              <li><a href="/huangli/app/#/pick?to=cal">日子定了，免费查 ›</a></li>
+              <li><a href="/huangli/app/#/pick">日子定了，先选事再点那天 ›</a></li>
               <li>人在海外，按当地钟点</li>
             </ul>
           </div>
@@ -845,7 +848,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             </article>
             <article>
               <h3>58 部典籍，自己也能翻</h3>
-              <p>有明成化八年（1472）刻的《臞仙肘后神枢》，也有明崇祯九年（1636）刻的<span className="nw">《梦林玄解》，</span>整理稿一共六百多万字：9 部能读原书字句，其余是要点和白话讲解。每部书的介绍和第一篇免费看，其余篇目要会员。</p>
+              <p>有明成化八年（1472）刻的《臞仙肘后神枢》要点，也有明崇祯九年（1636）刻的<span className="nw">《梦林玄解》，</span>整理稿一共六百多万字：9 部能读原书字句，其余是要点和白话讲解。每部书的介绍和第一篇免费看，其余篇目要会员。</p>
               <a className="hm-more" href="/huangli/#shumu">看有哪些书 ›</a>
             </article>
             <article>
@@ -1116,7 +1119,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             {i}
           </a>,
         ];
-    return onClose ? items : [<a key="huangli" href="/huangli/"><span className="nw">问卦•黄历</span>{i}</a>, ...(arrow && companyPage ? [<a key="zeri" href="/huangli/zeri/">按事看吉日{i}</a>] : []), ...items];
+    return onClose ? items : [<a key="huangli" href="/huangli/"><span className="nw">问卦•黄历</span>{i}</a>, ...(arrow && companyPage ? [<a key="zeri" href="/huangli/zeri/">按事看吉日{i}</a>, <a key="price" href="/huangli/#price">黄历价格{i}</a>] : []), ...items];
   };
   const themeBtn = (
     <button type="button" className="sn-icon" onClick={toggleTheme} aria-label={dark ? '换成浅色' : '换成深色'} title={dark ? '换成浅色' : '换成深色'}>
@@ -1437,7 +1440,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                     <small>面试{'　'}<span className="nw">{sample.castingLabel}午时起卦 · {sample.monthBranch}月</span></small>
                     <h2>这次面试能通过吗？</h2>
                     <div className="trio">
-                      <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small>{!onClose && <small>坎用 · 巽体</small>}</div>
+                      <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small>{!onClose && <small>坎＝面试 · 巽＝你</small>}</div>
                       <div><Gua l="110101" />{sample.names[1]}<small>互卦 · 经过</small></div>
                       <div><Gua l="011000" />{sample.names[2]}<small>变卦 · 结果</small></div>
                     </div>
@@ -1509,7 +1512,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="sec-lead">假设你 {sample.castingLabel}中午刚面完<span className="nw">一家公司，</span>在等通知，选「<span className="nw">这次面试</span><span className="nw">能通过吗？</span>」，按这一刻的年月日时起卦。</p>
               {!onClose && <details className="sh-terms mh-how"><summary>这一卦怎么起的</summary>
               <p className="mh-sum">
-                午年 {time.yearBranchNumber}、冬月 {time.lunarMonth}、初四 {time.lunarDay}，合 {upper}，除以八余 {upper % 8}，上卦为坎；加午时 {time.hourBranchNumber}，合 {lower}，除以八余 {lower % 8}，下卦为巽；再除以六余 {lower % 6}，九五动。动在上卦，所以上坎为用、下巽为体。<span className="nw">得{sample.names[0]}，</span><span className="nw">{sample.monthBranch}月。</span>
+                午年 {time.yearBranchNumber}、冬月 {time.lunarMonth}、初四 {time.lunarDay}，合 {upper}，除以八余 {upper % 8}，上卦为坎；加午时 {time.hourBranchNumber}，合 {lower}，除以八余 {lower % 8}，下卦为巽；再除以六余 {lower % 6}，九五动。动在上卦，所以上坎为用、下巽为体。<span className="nw">得{sample.names[0]}，</span><span className="nw">{sample.monthBranch}月。</span>余数照先天八卦的次序认卦：一乾、二兑、三离、四震、五巽、六坎、七艮、八坤，除尽的算八。
               </p>
               <p className="mh-sum">日子和时辰默认照你所在地的钟表算：夜里 23 点起算第二天，闰月按本月的数算，年从正月初一换，月令按节气换。互卦一律取中间四爻，乾、坤两卦也一样；书里另有「乾坤无互，互其变卦」一说，<span className="nw">这里不用。</span></p>
               </details>}
@@ -1519,7 +1522,14 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <p className="sh-short">{sample.brief}</p>
                   <p className="sh-plain"><Whole t={PLAIN} /><small className="nw">（本页加的白话，断语里没有这句）</small></p>
                   <p className="sh-label">详断（全文）</p>
-                  <ReadingParts paragraphs={sample.paragraphs} />
+                  <ReadingParts paragraphs={sample.paragraphs} after={!onClose && <>
+                    <p className="sh-plain"><Whole t={PLAIN_LI} /><small className="nw">（也是本页加的）</small></p>
+                    <details className="sh-terms">
+                        <summary>这些词是什么意思，引的哪句</summary>
+                        <p className="sh-note">「判断依据」开头的「亥子」指亥、子两个月，是水旺的时候；「体」代表问的人，也就是你，这里是巽；「用」代表所问的事，这次是面试，这里是坎。事来生你，就有利；事来克你，就费力。「本用」是本卦里的用卦；「体互」「用互」是互卦里靠体、靠用的那一半，这里是兑、离；「变用」是用卦动了以后变成的卦，这里是坤。「旺、相、休、囚、死」是五行在这个月的强弱，从强到弱。</p>
+                        <p className="sh-note"><b>所引原文</b>　《周易·井》九五：「井洌，寒泉食。」《象》曰：「寒泉之食，中正也。」</p>
+                      </details>
+                  </>} />
                 </article>
                 <aside className="sh-side">
                   <div className="sh-box">
@@ -1531,18 +1541,11 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                         <span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span>
                       </div>
                     ))}
-                    <p className="sh-note">坎水当旺，生体卦巽木，所以取亥、子水日。从起卦那天往后算，日后翻看不会变。</p>
+                    <p className="sh-note">坎水当旺，生体卦巽木，所以取亥、子水日：15 日癸亥，16 日甲子。从起卦那天往后算，日后翻看不会变。</p>
                   </div>
                   <div className="sh-box">
                     <p className="sh-label">判断依据（可以逐条核对）</p>
                     <p className="sh-basis">{sample.judgment}</p>
-                    {!onClose && (
-                      <details className="sh-terms">
-                        <summary>这些词是什么意思，引的哪句</summary>
-                        <p className="sh-note">「亥子」指亥、子两个月，是水旺的时候；「体」代表问的人，也就是你，这里是巽；「用」代表所问的事，这次是面试，这里是坎。事来生你，就有利；事来克你，就费力。「本用」是本卦里的用卦；「体互」「用互」是互卦里靠体、靠用的那一半，这里是兑、离；「变用」是用卦动了以后变成的卦，这里是坤。「旺、相、休、囚、死」是五行在这个月的强弱，从强到弱。</p>
-                        <p className="sh-note"><b>所引原文</b>　《周易·井》九五：「井洌，寒泉食。」《象》曰：「寒泉之食，中正也。」</p>
-                      </details>
-                    )}
                   </div>
                 </aside>
               </div>
