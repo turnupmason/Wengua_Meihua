@@ -13,7 +13,7 @@ const cases = all.cases as Case[];
 const count = (k: string) => cases.filter((c) => c.match === k).length;
 
 describe('公开对照', () => {
-  it('总数从数据现算，默认三例两对一错', () => {
+  it('总数从数据现算，默认三例一对、一难分、一错', () => {
     expect([top.total, top.same, top.partial, top.opposite]).toEqual([cases.length, count('same'), count('partial'), count('opposite')]);
     expect(top.sameNo).toBe(cases.filter((c) => c.match === 'same' && c.outcomeType === 'negative').length);
     expect(top.drafts).toBe(cases.filter((c) => 'draft' in c).length);
@@ -22,7 +22,7 @@ describe('公开对照', () => {
     // 知道结果后改过的，卡片都带初版（第十七轮盲审 y21：有 6 例没写）
     expect(top.vague + top.redone).toBe(cases.filter((c) => c.first).length);
     for (const c of cases.filter((x) => x.first)) expect([c.match, c.first === c.ourVerdict], c.id).toEqual(['partial', false]);
-    expect(top.cases.map((c) => c.match)).toEqual(['same', 'same', 'opposite']);
+    expect(top.cases.map((c) => c.match)).toEqual(['same', 'partial', 'opposite']);
     for (const c of top.cases) expect(cases.find((x) => x.id === c.id)).toEqual(c);
   });
 
