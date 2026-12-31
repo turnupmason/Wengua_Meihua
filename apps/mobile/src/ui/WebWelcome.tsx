@@ -247,6 +247,7 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
   {
     group: '断语',
     items: [
+      { q: '梅花易数是什么？', a: '拿数字起卦的占法：把起卦那一刻的年、月、日、时换成数，数换成卦，再看卦答一件事。相传为北宋邵雍（康节）所传的占法，收在《梅花易数》一书中。以数起卦，看本卦、互卦、变卦，以动爻分体用，凭五行生克与月令旺衰断吉凶。' },
       { q: '断语是起卦时由 AI 临时生成的吗？', a: '不是。断语由我们自己的模型按古籍断法事先写好，经 AI 校验、人工逐篇审读，上线前就定稿。你起卦时，读到的是为这一盘写好的那一篇。' },
       { q: '准不准？', a: <TallyText /> },
       { q: '断语专业吗？', a: '每一问都按六十四卦、六爻、十二月令分为 4,608 种情形，各写一篇，同一卦在不同月份轻重各别。断语的依据与引文出处都列在详断里。' },
@@ -259,7 +260,6 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
   {
     group: '起卦',
     items: [
-      { q: '梅花易数是什么？', a: '相传为北宋邵雍（康节）所传的占法，收在《梅花易数》一书中。以数起卦，看本卦、互卦、变卦，以动爻分体用，凭五行生克与月令旺衰断吉凶。' },
       { q: '怎么起卦？', a: '默认用「年月日时」：按你点下起卦那一刻的年、月、日、时辰起卦，什么都不用填。年月日时默认照你所在地的钟表算，不换成北京时间；夜里 23 点起算第二天，闰月按本月的数算（闰四月也取四）。也可以点「更多起卦方式」，按报数、字数、声音、物象方位、尺寸起卦。比如心里先冒出一个数，就用报数。' },
       { q: MEIHUA_OPEN ? '现在可以问哪些事？' : '上线后先能问哪些事？', a: (MEIHUA_OPEN ? '目前开放十问：' : '起卦即将上线，先开放十问：') + FIRST_TEN.map(([k, v]) => `${k}（${v.join('、')}）`).join('；') + (MEIHUA_OPEN ? '。其余问项标着「即将上线」，写好一项开放一项。' : '。以前问过的卦，登录后在问事录里照常可看。') },
       { q: '同一件事能反复问吗？', a: '《梅花易数》讲「不动不占，不因事不占」：为一件具体的事、心有所动时起一卦，第一卦为准；对结果不满意再起，卦就不足为凭了。想再看，可以在问事录里打开原来那一卦，复盘不计次数。事情有了新的变化，可以另起一卦。' },
@@ -639,7 +639,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
           <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦<span className="nw">每天 3 个，</span>六项推算天天能用。<span className="nw">不用登录</span></span></li>
-          <li><b>会员</b><span>同一天，换个当家人，等级会变：按你家细算，看其余日子的理由、十二个时辰和日课单。<span className="nw">每月 5.99 美元，</span><span className="nw">或每年 29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>会员</b><span>同一天，换个当家人，等级会变：按你家细算，看其余日子的理由、十二个时辰和日课单。<span className="nw">每月 5.99 美元，</span>或每年 <span className="nw">29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -657,7 +657,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         <p className="co-what">问一件具体的事，按《梅花易数》古法起卦。你读到的，是专为这一盘写好的断语，引文有出处。</p>
         <ul className="co-facts">
           <li><b>4,608</b>种情形，每一问都分开写</li>
-          <li><b>10 问</b>{MEIHUA_OPEN ? '现已开放' : '上线先开'}：{FIRST_TEN.map(([k]) => k).join('、')}</li>
+          <li><b>10 问</b>{MEIHUA_OPEN ? '现已开放' : '上线先开'}：{FIRST_TEN.map(([k], i) => <span key={k} className="nw">{k}{i < FIRST_TEN.length - 1 ? '、' : ''}</span>)}</li>
           <li><b>公开</b>网上卦例逐一对照，断错的也列出</li>
         </ul>
         <div className="co-ctas">
@@ -1443,7 +1443,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <div className="jie">
                     <p className="tiny">简断（实例，取自我们写的断语）</p>
                     <p className="brief">{sample.brief}</p>
-                    <p className="sh-plain"><Whole t={PLAIN} /></p>
+                    <p className="sh-plain"><Whole t={PLAIN} /><small className="nw">（本页加的白话，断语里没有这句）</small></p>
                     <div className="rows">
                       {sample.timing.map((t) => (
                         <div key={t.event}><b>应期<small>会员看</small></b><span>{t.dates}前后，<span className="timing-event">有消息　<span className={`tag ${t.valence === '吉' ? 'ji' : 'xiong'}`}>{t.valence}</span></span></span></div>
@@ -1458,7 +1458,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <div><b>20+</b><span><span className="nw">部易学古籍，</span><span className="nw">如《周易正义》</span><span className="nw">《伊川易传》</span></span></div>
                 <div><b>4,608</b><span><span className="nw">种情形，</span><span className="nw">每一问都写到</span></span></div>
                 <div><b>{caseTop.total}</b><span><span className="nw">例网上卦例对照，</span><span className="nw">断错的也公开</span></span></div>
-                <div><b>10 问</b><span><span className="nw">{MEIHUA_OPEN ? '现已开放，' : '上线先开，'}</span>{FIRST_TEN.map(([k], i) => <span key={k} className="nw">{i ? '、' : ''}{k}</span>)}</span></div>
+                <div><b>10 问</b><span><span className="nw">{MEIHUA_OPEN ? '现已开放，' : '上线先开，'}</span>{FIRST_TEN.map(([k], i) => <span key={k} className="nw">{k}{i < FIRST_TEN.length - 1 ? '、' : ''}</span>)}</span></div>
               </div>
             </div>
           </section>
@@ -1514,7 +1514,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <article className="sh-read">
                   <p className="sh-label">简断（一句话结论）</p>
                   <p className="sh-short">{sample.brief}</p>
-                  <p className="sh-plain"><Whole t={PLAIN} /></p>
+                  <p className="sh-plain"><Whole t={PLAIN} /><small className="nw">（本页加的白话，断语里没有这句）</small></p>
                   <p className="sh-label">详断（全文）</p>
                   <ReadingParts paragraphs={sample.paragraphs} />
                 </article>
@@ -1536,7 +1536,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                     {!onClose && (
                       <details className="sh-terms">
                         <summary>这些词是什么意思，引的哪句</summary>
-                        <p className="sh-note">「亥子」指亥、子两个月，是水旺的时候；「体」是体卦，这里是巽；「本用」是本卦里的用卦，这里是坎；「体互」「用互」是互卦里靠体、靠用的那一半，这里是兑、离；「变用」是用卦动了以后变成的卦，这里是坤。「旺、相、休、囚、死」是五行在这个月的强弱，从强到弱。</p>
+                        <p className="sh-note">「亥子」指亥、子两个月，是水旺的时候；「体」代表问的人，也就是你，这里是巽；「用」代表所问的事，这次是面试，这里是坎。事来生你，就有利；事来克你，就费力。「本用」是本卦里的用卦；「体互」「用互」是互卦里靠体、靠用的那一半，这里是兑、离；「变用」是用卦动了以后变成的卦，这里是坤。「旺、相、休、囚、死」是五行在这个月的强弱，从强到弱。</p>
                         <p className="sh-note"><b>所引原文</b>　《周易·井》九五：「井洌，寒泉食。」《象》曰：「寒泉之食，中正也。」</p>
                       </details>
                     )}
