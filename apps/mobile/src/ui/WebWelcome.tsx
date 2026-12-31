@@ -631,7 +631,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         <ul className="co-facts">
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
-          <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦每天 3 个，六项推算天天能用。不用登录</span></li>
+          <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦每天 3 个，六项推算天天能用。<span className="nw">不用登录</span></span></li>
           <li><b>会员</b><span>其余日子为什么、十二个时辰逐个看，按你家细算，日课单。<span className="nw">每月 5.99 美元，</span>或<span className="nw">每年 29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">

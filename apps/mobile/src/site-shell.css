@@ -233,7 +233,7 @@ html.is-site body { overscroll-behavior: auto; }
 
 /* 第十五轮盲审 */
 .ww:not(.is-app) .hm-oath { display: grid; grid-template-columns: repeat(2, max-content); gap: 8px 16px; } /* 四条两两对齐；最窄的一列 */
-@media (max-width: 383px) { .ww:not(.is-app) .hm-oath { gap: 8px 6px; font-size: 14px; } } /* 360 宽原来超出 9px，把右边距吃掉了 */
+@media (max-width: 383px) { .ww:not(.is-app) .hm-oath { gap: 8px 6px; justify-content: space-between; font-size: 14px; } } /* 360 宽原来超出 9px，把右边距吃掉了 */
 @media (max-width: 359px) { .ww:not(.is-app) .hm-oath { grid-template-columns: minmax(0, 1fr); } }
 #site-content .about-hero { padding-bottom: 32px; } /* 数字条下面不贴着色块边 */
 .ww .cmp-head .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }

@@ -6,11 +6,12 @@ export const TAIL = /([^\s⁠])([㐀-鿿豈-﫿][\s，。、；：！？）」�
 
 /** 常用的词不拆在两行（浏览器按字断行，会断成「古｜籍」）。词表与静态页内联的那份一致，见 tests/site-pages.test.ts。 */
 export const WORDS = '告诉 严谨 陆续 我们 没有 推荐 推出 订阅 取消 账号 古籍 古书 古法 原书 原文 起卦 断语 应期 问卦 黄历 梅花 登录 退款 付款 扣款 电脑 手机 网页 日子 时辰 宜忌 会员 产品 免费 试用 服务 删除 保存 资料 设备 隐私 出处 依据 浏览器 服务器 验证码 找不到 日课单 美元 北京 住宅 不顺 好日子 对错 情况 遇到 对照 卦例 月令 公开 一篇 自己 复合 香火 当天 提醒 起名 合婚 方位';
-const SPLIT = new RegExp(WORDS.split(' ').join('|'), 'g');
+/** 「我的账号」这类按钮名整个不拆，照着找才认得出。 */
+const SPLIT = new RegExp(`「[㐀-鿿]{2,7}」|${WORDS.split(' ').join('|')}`, 'g');
 
 const HAN = /[㐀-鿿]/;
 /** 标题整词不拆行（「和好」「试用期」「科目二」）：用浏览器自带的分词；分词切碎的几个词在这里补。 */
-const TITLE = /转正|升职|竞聘|竞上|入职|及格|试用期|科目[一二三四]|脱单|和好|拉黑|降薪|复试|初试|录取|教资|中考|专升本|考研|不顺|忽悠|到岗|心仪|不一样|怎么样|这两天|这份|这家|吵架|分手|[㐀-鿿]吗/g;
+const TITLE = /转正|升职|竞聘|竞上|入职|及格|试用期|科目[一二三四]|脱单|和好吗?|拉黑|降薪|复试|初试|录取|教资|中考|专升本|考研|不顺|忽悠|到岗|心仪|不一样|怎么样|这两天|这份|这家|吵架|分手|[㐀-鿿]吗/g;
 const words = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter('zh', { granularity: 'word' }) : null;
 export const wholeWords = (s: string) => {
   const cut = new Set(words ? [...words.segment(s)].map((x) => x.index) : [...s].map((_, i) => i));
