@@ -797,7 +797,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
         <div className="wrap hm-in">
           <div>
             <h1><span className="nw">挑个好日子，</span><br /><span className="nw">也告诉你为什么好。</span></h1>
-            <p className="co-lead">搬家、领证、开业、面试……选一件事，<span className="nw">八部择日书</span><span className="nw">一起看，</span><span className="nw">说法不一</span>也照实写。</p>
+            <p className="co-lead">结婚、搬家、开业、面试……选一件事，<span className="nw">八部择日书</span><span className="nw">一起看，</span><span className="nw">说法不一</span>也照实写。</p>
             <div className="hm-ctas">
               <a className="btn gold" href="/huangli/app/#/pick">选个日子</a>
               <a className="btn line" href="/huangli/app/">看今天宜忌</a>
@@ -846,7 +846,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             </article>
             <article>
               <h3>装修到入住，一次排好</h3>
-              <p>开工、安门、安灶、入宅、安床，五件事排成一张日课单，能打印，能存图；开店的签约、装修、开张也能这样排。填资料免费，挑日子、定稿要会员。</p>
+              <p>开工、安门、安灶、入宅、安床，五件事排成一张日课单，能打印，能存图；开店的签约、装修、开张也能这样排；择日师也能替客户出单。填资料免费，挑日子、比较、定稿要会员。</p>
               <a className="hm-more" href="/huangli/#pro">看日课单 ›</a>
             </article>
           </div>
@@ -1400,7 +1400,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <br />
                   <span>读懂断语的来由。</span>
                 </h1>
-                <p className="sh-lead">梅花易数相传出自北宋邵雍，默认按时间起卦。问一件事，告诉你成不成、哪天前后有消息、<span className="nw">依据哪句古书；</span><span className="nw">断错的也公开。</span></p>
+                <p className="sh-lead">梅花易数相传出自北宋邵雍，<span className="nw">默认按时间起卦</span>。问一件事，告诉你成不成、哪天前后有消息、<span className="nw">依据哪句古书；</span><span className="nw">断错的也公开。</span></p>
                 <div className="sh-ctas">
                   {MEIHUA_OPEN && (
                     <button type="button" className="btn gold" onClick={onStart}>
