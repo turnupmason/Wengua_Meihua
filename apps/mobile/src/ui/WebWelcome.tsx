@@ -657,7 +657,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         <p className="co-what">问一件具体的事，按《梅花易数》古法起卦。你读到的，是专为这一盘写好的断语，引文有出处。</p>
         <ul className="co-facts">
           <li><b>4,608</b>种情形，每一问都分开写</li>
-          <li><b>10 问</b>{MEIHUA_OPEN ? '现已开放' : '上线先开'}：{FIRST_TEN.map(([k], i) => <span key={k} className="nw">{k}{i < FIRST_TEN.length - 1 ? '、' : ''}</span>)}</li>
+          <li><b>10 问</b><span>{MEIHUA_OPEN ? '现已开放' : '上线先开'}：{FIRST_TEN.map(([k], i) => <span key={k} className="nw">{k}{i < FIRST_TEN.length - 1 ? '、' : ''}</span>)}</span></li>
           <li><b>公开</b>网上卦例逐一对照，断错的也列出</li>
         </ul>
         <div className="co-ctas">

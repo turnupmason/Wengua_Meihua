@@ -48,6 +48,13 @@ describe('梅花易数即将上线', () => {
     expect(screen.getByRole('note', { name: '梅花易数即将上线' })).toBeTruthy();
   });
 
+  it('两张产品卡的每一行只有「大字＋一段话」两格，多一格就掉到左栏（2026-12-31 自己改散过一次）', () => {
+    const { container } = render(<WebWelcome page="home" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
+    const rows = [...container.querySelectorAll('.co-facts li')];
+    expect(rows.length).toBeGreaterThan(4);
+    for (const li of rows) expect(li.children.length > 1 ? li.childNodes.length : li.children.length, li.textContent!).toBeLessThanOrEqual(2);
+  });
+
   it('公司主页: 梅花易数 marked 即将上线 with nothing to click; 黄历 as before', () => {
     let started = 0;
     const { container } = render(<WebWelcome page="home" onStart={() => (started += 1)} onLogin={() => {}} onNavigate={() => {}} />);
