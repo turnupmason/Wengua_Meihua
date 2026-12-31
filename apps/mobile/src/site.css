@@ -147,8 +147,8 @@
 .ww .sh-label { margin: 0 0 8px; font: 600 12px var(--sans); letter-spacing: 0.16em; color: var(--tong); }
 .ww .sh-short { margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); font: 400 19px/1.7 var(--song); color: var(--mo); }
 .ww .sh-part + .sh-part { margin-top: 16px; }
-.ww .sh-part span { display: inline-block; padding: 1px 9px; border-radius: 999px; background: rgba(172, 81, 69, 0.1); color: var(--zhu); font-size: 12px; letter-spacing: 0.06em; }
-.ww .sh-part p { margin: 8px 0 0; font: 400 16px/1.9 var(--song-body); color: var(--mo-2); text-align: justify; }
+.ww .sh-part > span { display: inline-block; padding: 1px 9px; border-radius: 999px; background: rgba(172, 81, 69, 0.1); color: var(--zhu); font-size: 12px; letter-spacing: 0.06em; }
+.ww .sh-part > p { margin: 8px 0 0; font: 400 16px/1.9 var(--song-body); color: var(--mo-2); text-align: justify; }
 .ww .sh-more { margin-top: 16px; width: 100%; height: 44px; border: 1px solid var(--rule); border-radius: 10px; background: none; color: var(--mo); font-size: 15px; }
 .ww .sh-side { display: grid; gap: 14px; align-content: start; }
 .ww .sh-box { padding: 18px; }
@@ -339,7 +339,7 @@
 .ww.ww:not(.is-app) { --zhu: var(--mo); }
 .ww:not(.is-app) .tag.xiong { background: var(--xiong-bg, rgba(184, 50, 42, .1)); color: var(--xiong); }
 .ww:not(.is-app) .text-link { border-bottom-color: color-mix(in srgb, var(--mo) 30%, transparent); }
-.ww:not(.is-app) .sh-part span, .ww:not(.is-app) .rd-note { background: color-mix(in srgb, var(--mo) 7%, transparent); }
+.ww:not(.is-app) .sh-part > span, .ww:not(.is-app) .rd-note { background: color-mix(in srgb, var(--mo) 7%, transparent); }
 .ww:not(.is-app) .rd-short, .ww.dark:not(.is-app) .rd-short { background: color-mix(in srgb, var(--mo) 5%, transparent); }
 .ww:not(.is-app) .ww-band.price .ww-plan.hl::before, .ww:not(.is-app) .story-step i { color: var(--xuan); }
 .ww:not(.is-app) .sh-pillars small { color: var(--mo-3); }
@@ -532,4 +532,3 @@
 .ww.dark .co-hero + .hm-acct { border-top: 1px solid var(--gold-rule); }
 .ww:not(.is-app) [lang='en'] { --sans: 'WenguaDotBody', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-family: var(--sans); } /* 英文的撇号、引号用西文字形 */
 .ww .sh-terms summary::-webkit-details-marker { display: none; }
-@media (min-width: 900px) { .ww:not(.is-app) .sh-demo { align-items: stretch; } .ww:not(.is-app) .sh-side { grid-template-rows: auto 1fr; align-content: stretch; } } /* 左右两栏底边对齐 */

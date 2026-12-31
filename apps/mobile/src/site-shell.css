@@ -114,6 +114,7 @@ html.is-site body { overscroll-behavior: auto; }
   .ww:not(.is-app) .co-band .co-card { padding: 32px; }
 }
 @media (max-width: 359px) { .ww:not(.is-app) .co-band .co-card h2 { font-size: 21px; } }
+@media (max-width: 260px) { .ww:not(.is-app) .co-card h2 { white-space: normal; } .ww:not(.is-app) a[href^="mailto:"] { overflow-wrap: anywhere; } } /* 手机放大到 200%：产品名、邮箱折行，不切掉（第二十八轮盲审 j18） */
 
 #site-content .sh-sec:not(.alt) + .co-band { border-block: 1px solid var(--rule); background: var(--xuan-2); } /* 关于我们里夹在两段纸色之间，换一档底色 */
 

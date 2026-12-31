@@ -109,12 +109,12 @@
 
 /* 正文保持与首页同一字号，窄屏用分隔线代替多重卡面。 */
 #site-content :is(#how, #method, #reading) .kicker,
-#site-content #reading :is(.sh-label, .sh-part span, .sh-note) { font-size: 14px; }
+#site-content #reading :is(.sh-label, .sh-part > span, .sh-note) { font-size: 14px; }
 #site-content :is(#how, #method, #reading) .sec-lead,
 #site-content :is(#how, #method) .sh-pillars p,
 #site-content #reading .sh-basis { font-size: 16px; }
 #site-content #how .sec-lead a { color: var(--tong); text-decoration: underline; text-underline-offset: 5px; }
-#site-content #reading .sh-part p { text-align: start; }
+#site-content #reading .sh-part > p { text-align: start; }
 @media (max-width: 719px) {
   #site-content :is(#how, #method) .sh-pillars { gap: 0; margin-top: 22px; }
   #site-content :is(#how, #method) .sh-pillars article {

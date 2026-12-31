@@ -281,7 +281,7 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
     items: [
       { q: '免费能用什么？', a: (MEIHUA_OPEN ? '' : '梅花易数尚未开放起卦。上线后，') + '每天起一卦，看简断；每天的黄历宜忌、问事录（以前起过的卦）、藏经阁（六十四卦和《梅花易数》原文）都免费。想看某一卦的全文与应期，可以单买一篇，1.99 美元一篇。起过的卦随时打开再看，不计次数。' },
       { q: '会员怎么收费？', a: '月度会员 14.99 美元 / 月，每天三卦；年度会员 69.99 美元 / 年，每天五卦，折合每月约 5.83 美元。' + TRIAL_NOTE + '会员看断语全文与应期，黄历择日与依据也一直可用。不想订阅，可以单买一篇 1.99 美元，或一次买 5 篇 7.99 美元，不过期。' },
-      { q: '怎么取消订阅？', a: '在 iPhone 上买的：在 iPhone 的「设置」里点你的名字，进「订阅」，选问卦•梅花易数取消，至少要在本期结束前 24 小时。在网页上买的（银行卡、Apple Pay、Google Pay）：在梅花易数网页版打开「会员」，点「管理订阅」取消，或用付款后收到的邮件里的链接。取消后本期结束前仍可使用。' },
+      { q: '怎么取消订阅？', a: '在 iPhone 上买的：在 iPhone 的「设置」里点你的名字，进「订阅」，选问卦•梅花易数取消，至少要在本期结束前 24 小时。在网页上买的（银行卡、Apple Pay、Google Pay）：在梅花易数网页版打开「会员」，点「管理订阅」取消，或用付款后收到的邮件里的链接；试用期里不一定有这封邮件，请用「管理订阅」。取消后本期结束前仍可使用。' },
       { q: '网页上能付款吗？', a: (MEIHUA_OPEN ? '能。' : '起卦还没上线，现在不用付款。上线后，') + '网页上可用银行卡、Apple Pay 或 Google Pay 付款（由 Stripe 处理），iPhone 上在问卦•梅花易数 App 里购买' + (MEIHUA_OPEN ? '' : '（App 还没上架）') + '。会员和单买的篇数跟着账号走，用同一账号登录，两边都能用。' },
     ],
   },
@@ -754,7 +754,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
             <div>
               <h3 id="en-mh">Wengua · Plum Blossom I Ching <span className="nw">(<span lang="zh-Hans">问卦•梅花易数</span>)</span></h3>
               <p>Coming soon on iPhone and the web. Choose your question from the app’s list (ten to start with), cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written from classical rules by a model we trained on top of an open-source one, checked by AI, then read and approved one by one by a person before release. We also checked it against {caseTop.total} charts found online: {caseTop.same} right, {caseTop.total - caseTop.same - caseTop.opposite} unclear, {caseTop.opposite} wrong. The outcomes are what the posters reported; it is a small sample, not an accuracy rate. <a href="/meihua#proof">See every one (in Chinese) ›</a></p>
-              <p><b>Price.</b> Not on sale yet. At launch: one cast a day free; membership US$14.99 a month (three casts a day) or US$69.99 a year (five a day), with the Almanac’s member features included.</p>
+              <p><b>Price.</b> Not on sale yet. At launch: one cast a day free; membership US$14.99 a month (three casts a day) or US$69.99 a year (five a day), with the Almanac’s member features included. Both renew automatically until you cancel; a single reading can also be unlocked on its own. The full terms will be shown before you pay.</p>
             </div>
           </div>
           <p>Contact: <a href={MAIL}>support@wengualabs.com</a>. We reply within two business days. Both apps are traditional folk culture, for reference only.</p>
@@ -817,7 +817,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             <ul className="hm-oath">
               <li>不用登录，没有广告</li>
               <li><a href="/huangli/zeri/">117 件事，哪天好 ›</a></li>
-              <li><a href="/huangli/app/#/pick">日子定了，先选事再点那天 ›</a></li>
+              <li><a href="/huangli/app/#/pick">日子定了，查那天 ›</a></li>
               <li>人在海外，按当地钟点</li>
             </ul>
           </div>
@@ -1440,7 +1440,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                     <small>面试{'　'}<span className="nw">{sample.castingLabel}午时起卦 · {sample.monthBranch}月</span></small>
                     <h2>这次面试能通过吗？</h2>
                     <div className="trio">
-                      <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small>{!onClose && <small>坎＝面试 · 巽＝你</small>}</div>
+                      <div><Gua l="011010" mv={5} />{sample.names[0]}<small>本卦 · 目前</small>{!onClose && <small><span className="nw">坎＝面试</span> · <span className="nw">巽＝你</span></small>}</div>
                       <div><Gua l="110101" />{sample.names[1]}<small>互卦 · 经过</small></div>
                       <div><Gua l="011000" />{sample.names[2]}<small>变卦 · 结果</small></div>
                     </div>

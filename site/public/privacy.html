@@ -191,7 +191,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2 id="account" tabindex="-1">二、登录时我们保存的信息</h2>
 <ul>
   <li>用 Apple 登录：Apple 提供的账号标识，以及你同意提供的邮箱（可能是 Apple 的隐藏转发邮箱）和姓名。</li>
-  <li>用 Google 登录：Google 提供的账号标识、邮箱和姓名。</li>
+  <li>用 Google 登录：Google 提供的账号标识、邮箱、姓名和头像图片的网址（如有）。</li>
   <li>用邮箱登录：你的邮箱地址，用来发送验证码。</li>
 </ul>
 <p>这些信息只用于登录、保存会员、购买与起卦记录，以及在你换手机后找回它们。</p>
@@ -234,7 +234,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>查询宜忌、挑日子或时辰时，网页会把所查的日期或月份、要办的事发给服务器。为按当地钟点排时辰，还可能发送办事地的时区标识（例如 America/Los_Angeles）或与 UTC 的时差，和当地现在是几点（好钟点过了的，换成下一天）。没有指定办事地时，使用设备时区。黄历介绍页、按事看吉日的部分页和「今日」一打开就会取一次最近的日子，不等你点查询。</p>
 <p>视所选事项和填写内容，网页还会发送从「我家」或委托资料算出的生年干支（如「甲子」，按立春分年）、房子、店铺或坟的朝向（二十四山之一），以及婚嫁等事项的双方生肖、选填的生年干支和父母是否健在的选项；办丧葬的事，另有过世的人的生年干支。还会发送「我家」是不是只有你一个人、放假照哪个地方算，以及要避开的日子（你说的那几天；临近过年时，黄历会自动加上过年那几天）。填了「我家」的，打开「今日」时也会发送其中的生年干支和朝向，用来算当天各件事。勾选「家有孕妇」的，免费看安床、安灶、搬家每月最好的一天时，会发送这个选项；填了预产期的，连同预产期一起发送，用来认出从哪天起不再按孕妇算。</p>
 <p>除了上面说的预产期，这些查询不发送任何人的完整生日，也不发送出生时刻、称呼、自填的处所名、委托人的电话或地址。生年干支和朝向放在加密传送的请求正文里，不写进网址。服务器只用这些条件算出本次结果，算完不保存。</p>
-<p>八字合婚、起名、解梦等推算在你的设备上算，只从服务器取公用的古书数据表，你填的姓名、生日不发出。要排出哪天好的几处，和选日子一样，会把当时用得上的条件发给服务器：八字合婚里查婚期，「出行看日子」、「古书论日」和「宿曜」里每件事的等级，「房子朝向配日子」，「哪年哪月动工」。发的是所查的日期或年份、要办的事、出生年的干支和房子朝向；婚嫁的，另有两人的生肖和父母是否健在的选项。服务器算完不保存。在「典籍」里检索时，检索词会发到服务器查找。</p>
+<p>八字合婚、起名、解梦等推算在你的设备上算，只从服务器取公用的古书数据表，你填的姓名、生日不发出。要排出哪天好的几处，和选日子一样，会把当时用得上的条件发给服务器：八字合婚里查婚期，「出行看日子」、「古书论日」和「宿曜」里每件事的等级，「房子朝向配日子」，「哪年哪月动工」。发的是所查的日期或年份、要办的事、出生年的干支和房子朝向；婚嫁的，另有两人的生肖和父母是否健在的选项。服务器算完不保存。在「典籍」里检索时，检索词会发到服务器查找，查完不保存。</p>
 
 <h3 id="save" tabindex="-1">自己打开才有：存到账号</h3>
 <p>登录后，你可以在「存一份资料」里打开「存到账号」，把资料存一份到我们的服务器，换手机、换浏览器登录就能接着用。这个开关默认关着，要你自己打开，不收费。</p>
@@ -291,7 +291,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2>2. What we keep when you sign in</h2>
 <ul>
   <li>Sign in with Apple: your Apple account identifier and, if you choose to share them, your email (possibly Apple’s private relay address) and name.</li>
-  <li>Sign in with Google: your Google account identifier, email and name.</li>
+  <li>Sign in with Google: your Google account identifier, email, name and, if there is one, the web address of your profile picture.</li>
   <li>Email sign-in: your email address, used to send sign-in codes.</li>
 </ul>
 <p>We use this only to sign you in, keep your membership, purchases and casts, and restore them on a new phone.</p>
@@ -334,7 +334,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>When you check daily activities or pick days and hours, the page sends our server the date or month and the task. To show local hours, it may also send the time-zone identifier for the location of the event (for example, America/Los_Angeles) or its offset from UTC, and the current hour there (so that days whose good hours have passed are skipped). If you have not selected a location, the device’s time zone is used. The almanac introduction page, some of the pages for each occasion and Today fetch the nearest dates as soon as they open, before you search.</p>
 <p>Depending on the task and what you enter, the page may send birth-year stem-branches (such as <span lang="zh-Hans">甲子</span>, counted from the Start of Spring) derived from My family or a commission, and the facing direction of a home, shop or grave (one of the 24 mountains). For weddings and similar tasks, it may send both people’s zodiac animals, optional birth-year stem-branches and whether their parents are living; for funeral matters, the deceased’s birth-year stem-branch. It also sends whether “My family” is just you, which region’s public holidays to use, and any dates to avoid (those you named, plus the days around Lunar New Year, which the Almanac adds when the holiday is near). Once “My family” is filled in, opening Today also sends its birth-year stem-branches and facing directions, to rate the day’s activities. If you select “<span lang="zh-Hans">家有孕妇</span>” (someone in the family is pregnant), the free preview of each month’s best day for placing a bed, setting up a stove or moving house also sends that selection, and the due date if you entered one, so the server knows from which day the pregnancy rules no longer apply.</p>
 <p>These requests omit full birth dates, birth times, names, custom place labels, and clients’ phone numbers and addresses. Birth-year stem-branches and facing directions travel in the encrypted request body, outside the URL. The server uses these details only for the current calculation and discards them afterwards.</p>
-<p>Tools such as marriage compatibility, baby naming and dream reading run on your device; they only download shared tables from the classical texts, and the names and birth dates you enter are not sent. Where a tool has to rate dates, it sends the conditions it needs to our server, just as picking a day does: wedding dates in marriage compatibility, the ratings shown in <span lang="zh-Hans">出行看日子</span> (travel dates), <span lang="zh-Hans">古书论日</span> (what the texts say about a date) and <span lang="zh-Hans">宿曜</span> (lunar mansions), <span lang="zh-Hans">房子朝向配日子</span> (matching dates to a home’s direction) and <span lang="zh-Hans">哪年哪月动工</span> (when to start building work). What is sent is the date or year, the task, birth-year stem-branches and the home’s facing direction, and for weddings both people’s zodiac animals and whether their parents are living. The server keeps nothing. When you search the Classics, your search words are sent to our server to find matches.</p>
+<p>Tools such as marriage compatibility, baby naming and dream reading run on your device; they only download shared tables from the classical texts, and the names and birth dates you enter are not sent. Where a tool has to rate dates, it sends the conditions it needs to our server, just as picking a day does: wedding dates in marriage compatibility, the ratings shown in <span lang="zh-Hans">出行看日子</span> (travel dates), <span lang="zh-Hans">古书论日</span> (what the texts say about a date) and <span lang="zh-Hans">宿曜</span> (lunar mansions), <span lang="zh-Hans">房子朝向配日子</span> (matching dates to a home’s direction) and <span lang="zh-Hans">哪年哪月动工</span> (when to start building work). What is sent is the date or year, the task, birth-year stem-branches and the home’s facing direction, and for weddings both people’s zodiac animals and whether their parents are living. The server keeps nothing. When you search the Classics, your search words are sent to our server to find matches and are not kept.</p>
 
 <h3>Only if you turn it on: Save to account</h3>
 <p>When signed in, you can turn on “<span lang="zh-Hans">存到账号</span>” (Save to account) under <span lang="zh-Hans">存一份资料</span> (Save a copy) to keep a copy on our server, so that you can carry on from another phone or browser. It is off by default, you have to turn it on yourself, and it is free.</p>
