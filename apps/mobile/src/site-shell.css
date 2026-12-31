@@ -211,7 +211,7 @@ html.is-site body { overscroll-behavior: auto; }
 
 /* 2026-12-30 第十三轮盲审 */
 /* 起卦页首屏的光点只飘一轮，八卦圈不转（没有停止按钮的动画不一直动） */
-.ww:not(.is-app) .gold-dust i { animation-iteration-count: 1; }
+.ww:not(.is-app) .gold-dust { display: none; } /* 宽屏上只剩几颗孤零零的暗点，像屏幕上的灰（第二十轮盲审） */
 .ww:not(.is-app) .bagua-ring { animation: none; }
 /* 公开对照：两列时最后剩一张就占满一行 */
 @media (min-width: 720px) and (max-width: 1023px) { .ww:not(.is-app) .pcases > :last-child:nth-child(odd) { grid-column: 1 / -1; } }

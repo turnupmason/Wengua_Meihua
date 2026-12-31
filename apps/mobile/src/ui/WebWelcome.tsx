@@ -284,7 +284,7 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
     items: [
       { q: '要注册吗？', a: '需要登录才能起卦，用 Apple、Google 或邮箱验证码都可以，不用另设密码。网页和 App 用同一个账号，起过的卦随账号保存，换手机或换到网页登录，问事录会自动取回。' },
       { q: '我问的事别人看得到吗？', a: '服务器上的起卦记录只有你本人的账号能读取。登录后，问题框里的文字、笔记、收藏和应期回访答复先保存在本机，联网后随账号同步。离线或同步失败时，新改动可能只在本机。我们不投放广告，不追踪你在别处的行为，也不出售任何个人信息。详见隐私政策。' },
-      { q: '怎么删除账号？', a: '在「我的」›「设置」的「账号与安全」一组点「删除账号」，账号以及服务器上的起卦、购买与解锁记录（连同没用完的单买次数）会一并删除，无法恢复。黄历用的是同一个账号，「存到账号」的黄历资料也会删。付款方自己保留的付款记录不在其内，见隐私政策第五条。删除账号前，请先在购买渠道取消订阅。' },
+      { q: '怎么删除账号？', a: '在「我的」›「设置」的「账号与安全」一组点「删除账号」，账号以及服务器上的起卦、购买与解锁记录（连同没用完的单买次数）会一并删除，无法恢复。黄历用的是同一个账号，「存到账号」的黄历资料也会删。支付服务商（Apple、Stripe、RevenueCat）自己保留的付款记录不在其内，见隐私政策第五条。删除账号前，请先在购买渠道取消订阅。' },
       { q: '健康、法律、钱财的大事能只看卦吗？', a: '不能。请以实际情况和专业意见为准；遇到紧急情况，请拨打当地急救电话（美国是 911）。' },
     ],
   },
@@ -525,7 +525,7 @@ function OnlineCases() {
       <p className="proof-how"><b>怎么算：</b><Whole t="断语和结果同向才算断对，相反就算断错；只应验了一部分，或断语只说「有条件」的，算对错难分。" /></p>
       <p className="proof-how"><Whole t="这些卦例连同结果是 2026 年 11 月收来的，断语在那以后又改过，所以" /><b>每一版都算数</b><Whole t={`：断错以后重写过的（${caseTop.rewritten} 例），仍算断错；原先没说死、知道结果后改过的（${caseTop.vague} 例），仍算对错难分；只应验了一部分的，也有 ${caseTop.redone} 例后来改过，一样算对错难分。改过的，卡片上先写初版。`} /></p>
       <p className="proof-how"><Whole t={`断「成」的，对 ${caseTop.same - caseTop.sameNo} 例，错 ${caseTop.wrongYes} 例；断「不成」的，对 ${caseTop.sameNo} 例，错 ${caseTop.opposite - caseTop.wrongYes} 例。`} /><b>这批卦例本来就多半没成</b><Whole t={`（${caseTop.total} 例里 ${caseTop.unmet} 例没如愿），一律猜「不成」能中 ${caseTop.unmet} 例，比我们断对的还多，所以这张表是给你看错在哪里，不是比准头。`} /></p>
-      <p className="proof-how"><Whole t="这里只比成不成，应期的日子没有对照。" />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。<Whole t={`考试、转正两类，起卦上线时还没开，表里有 ${caseTop.drafts} 例用的是初稿；寻宠没有收到能对照的公开卦例。`} /></p>
+      <p className="proof-how"><Whole t="这里只比成不成，应期的日子没有对照。" />结果是发帖人自己说的，有几卦还是同一个人反复问同一件事；样本小，不是准确率。<Whole t={`考试、转正两类不在首批十问里，表里有 ${caseTop.drafts} 例用的是初稿；寻宠没有收到能对照的公开卦例。`} /></p>
       <p className="proof-how">卦例取自公开网页，附原帖链接。帖主想撤下，来信即删：<a href={MAIL}>support@wengualabs.com</a></p>
       {data && (
         <>
@@ -701,7 +701,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
       <section className="sh-sec" id="how">
         <div className="wrap">
           <h2 className="sec">古籍为本，有据可查</h2>
-          <p className="sec-lead">古书说「移徙」，也就是今天说的搬家。<a href="/huangli/#example"><span className="nw">看一例搬家择日</span></a>，对照八部书的说法和当天的提醒。</p>
+          <p className="sec-lead">比如搬家，古书叫「移徙」。<a href="/huangli/#example"><span className="nw">看一例搬家择日</span></a>，对照八部书的说法和当天的提醒。</p>
           <div className="sh-pillars">
             <article><h3>引文照录</h3><p>原文怎么写就怎么引；个别订正的字，都注明原作什么、据哪里改。</p></article>
             <article><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日合看八部书；填了出生年、房子朝向的，再按你家的情况细算。</p></article>
@@ -781,7 +781,7 @@ function Tomes() {
         <ol className="tomes" aria-label="八部择日书，这一天怎么说搬家">
           {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}</i></li>)}
         </ol>
-        <p className="hm-books-note">没点名搬家的也照实写，不算票。标「凶」的日子，有些只是没有一部书推荐。换成你要办的事也这样列：点哪天都能看等级；每部书怎么说，每月最好的一天免费看，其余日子要会员。</p>
+        <p className="hm-books-note">没点名搬家的也照实写，不算票。换成你要办的事也这样列：点哪天都能看等级；每部书怎么说，每月最好的一天免费看，其余日子要会员。</p>
         <a className="hm-more" href="/huangli/#why">看一步步怎么推的，也看说法不一的例子 ›</a>
       </div>
     </section>
@@ -1512,7 +1512,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                     {!onClose && (
                       <details className="sh-terms">
                         <summary>这些词是什么意思，引的哪句</summary>
-                        <p className="sh-note">「亥子」指亥、子两个月，是水旺的时候；「体」是体卦，这里是巽；「本用」是本卦里的用卦，这里是坎；「体互」「用互」是互卦里靠体、靠用的那一半，这里是兑、离；「变用」是用卦动了以后变成的卦，这里是坤。</p>
+                        <p className="sh-note">「亥子」指亥、子两个月，是水旺的时候；「体」是体卦，这里是巽；「本用」是本卦里的用卦，这里是坎；「体互」「用互」是互卦里靠体、靠用的那一半，这里是兑、离；「变用」是用卦动了以后变成的卦，这里是坤。「旺、相、休、囚、死」是五行在这个月的强弱，从强到弱。</p>
                         <p className="sh-note"><b>所引原文</b>　《周易·井》九五：「井洌，寒泉食。」《象》曰：「寒泉之食，中正也。」</p>
                       </details>
                     )}
