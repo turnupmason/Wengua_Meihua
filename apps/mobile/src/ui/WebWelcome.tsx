@@ -713,7 +713,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           <h2 className="sec">古籍为本，有据可查</h2>
           <p className="sec-lead">比如搬家，古书叫「移徙」。<a href="/huangli/#example"><span className="nw">看一例搬家择日</span></a>，对照八部书的说法和当天的提醒。</p>
           <div className="sh-pillars">
-            <article><h3>引文照录</h3><p>原文怎么写就怎么引；个别订正的字，都注明原作什么、据哪里改。</p></article>
+            <article><h3>引文照录</h3><p>原文怎么写就怎么引；个别订正的字，都注明原作什么、为什么改。</p></article>
             <article><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日合看八部书；填了出生年、房子朝向的，再按你家的情况细算。</p></article>
             <article><h3>上线前审定</h3><p>梅花易数的断语，由我们在开源大模型上训练的易学模型按古籍断法写成，经 AI 校验、人工逐篇审读才上线；择日规则每一条都写明依据。</p></article>
             <article><h3>对错公开</h3><p>卦例对照连断错的也一并列出；古书说法不同的，各书怎么说，都列得出来。</p></article>
