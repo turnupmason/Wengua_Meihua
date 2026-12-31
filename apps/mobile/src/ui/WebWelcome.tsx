@@ -642,7 +642,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
           <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦<span className="nw">每天 3 个，</span>六项推算天天能用。<span className="nw">不用登录</span></span></li>
-          <li><b>会员</b><span>同一天，换个当家人，等级会变：按你家细算，看其余日子的理由、十二个时辰和日课单。<span className="nw">每月 5.99 美元，</span>或每年 <span className="nw">29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>会员</b><span>同一天，换个当家人，等级会变：按你家细算，看其余日子的理由、十二个时辰和日课单。<span className="nw">每月 5.99 美元，</span><span className="nw">或每年 29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -657,7 +657,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
             <p className={`co-state${MEIHUA_OPEN ? '' : ' is-soon'}`}>{MEIHUA_OPEN ? '已开放' : '即将上线'}</p>
           </div>
         </div>
-        <p className="co-what">问一件具体的事，按《梅花易数》古法起卦。你读到的，是专为这一盘写好的断语，引文有出处。</p>
+        <p className="co-what">问一件具体的事，按《梅花易数》古法起卦。你读到的，是专为这一盘写好的断语：自己训练的模型撰写，人工逐篇审读，引文有出处。</p>
         <ul className="co-facts">
           <li><b>4,608</b>种情形，每一问都分开写</li>
           <li><b>10 问</b><span>{MEIHUA_OPEN ? '现已开放' : '上线先开'}：{FIRST_TEN.map(([k], i) => <span key={k} className="nw">{k}{i < FIRST_TEN.length - 1 ? '、' : ''}</span>)}</span></li>
@@ -753,7 +753,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
             </div>
             <div>
               <h3 id="en-mh">Wengua · Plum Blossom I Ching <span className="nw">(<span lang="zh-Hans">问卦•梅花易数</span>)</span></h3>
-              <p>Coming soon on iPhone and the web. Choose your question from the app’s list (ten to start with), cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written from classical rules by a model we trained on top of an open-source one, checked by AI, then read and approved one by one by a person before release. We also checked it against {caseTop.total} charts found online: {caseTop.same} right, {caseTop.total - caseTop.same - caseTop.opposite} unclear, {caseTop.opposite} wrong. The outcomes are what the posters reported; it is a small sample, not an accuracy rate. <a href="/meihua#proof">See every one (in Chinese) ›</a></p>
+              <p>Coming soon on iPhone and the web. Choose your question from the app’s list (ten to start with), cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written from classical rules by a model we trained on top of an open-source one, checked by AI, then read and approved one by one by a person before release. We also checked it against {caseTop.total} charts found online: {caseTop.same} right, {caseTop.total - caseTop.same - caseTop.opposite} unclear, {caseTop.opposite} wrong. The outcomes are what the posters reported; it is a small sample, not an accuracy rate: always guessing “no” would score {caseTop.unmet}. <a href="/meihua#proof">See every one (in Chinese) ›</a></p>
               <p><b>Price.</b> Not on sale yet. At launch: one cast a day free; membership US$14.99 a month (three casts a day) or US$69.99 a year (five a day), with the Almanac’s member features included. Both renew automatically until you cancel; a single reading can also be unlocked on its own. The full terms will be shown before you pay.</p>
             </div>
           </div>
@@ -1119,7 +1119,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             {i}
           </a>,
         ];
-    return onClose ? items : [<a key="huangli" href="/huangli/"><span className="nw">问卦•黄历</span>{i}</a>, ...(arrow && companyPage ? [<a key="zeri" href="/huangli/zeri/">按事看吉日{i}</a>, <a key="price" href="/huangli/#price">黄历价格{i}</a>] : []), ...items];
+    return onClose ? items : [<a key="huangli" href="/huangli/"><span className="nw">问卦•黄历</span>{i}</a>, ...(companyPage ? [<a key="zeri" href="/huangli/zeri/">按事看吉日{i}</a>, ...(arrow ? [<a key="price" href="/huangli/#price">黄历价格{i}</a>] : [])] : []), ...items];
   };
   const themeBtn = (
     <button type="button" className="sn-icon" onClick={toggleTheme} aria-label={dark ? '换成浅色' : '换成深色'} title={dark ? '换成浅色' : '换成深色'}>
@@ -1166,6 +1166,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           <a href="/about" className={page === 'about' ? 'on' : ''} onClick={goClose('about')}>
             关于我们
           </a>
+          {companyPage && <a href="/support">帮助</a>}
           {!onClose && <a href="/about#en" lang="en" onClick={goClose('about', 'en')}>English</a>}
         </nav>
         <div className="sn-act">
@@ -1214,7 +1215,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
         <div className="sf-co">
           <p className="sf-brand">
             <BrandMark />
-            <b>Wengua Labs</b>
+            <span><b>问卦</b><small>WENGUA LABS</small></span>
           </p>
           <p>做有出处的黄历与易学应用。</p>
           <p><a href={MAIL}>support@wengualabs.com</a></p>

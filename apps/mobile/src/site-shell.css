@@ -36,6 +36,8 @@ html.is-site body { overscroll-behavior: auto; }
 .ww:not(.is-app) .sf-in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .ww:not(.is-app) .sf-co p { margin: 0; }
 .ww:not(.is-app) .sf-co .sf-brand { margin-bottom: 8px; }
+.ww:not(.is-app) .sf-brand b, .ww:not(.is-app) .sf-brand small { display: block; line-height: 1.2; letter-spacing: .18em; }
+.ww:not(.is-app) .sf-brand small { margin-top: 2px; font: 600 13px/1.2 var(--sans); letter-spacing: .06em; color: var(--jin); } /* 和页头同一套标志 */
 .ww:not(.is-app) .sf-co a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
 .ww:not(.is-app) .sf-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
 .ww:not(.is-app) .sf p a { overflow-wrap: anywhere; }

@@ -149,7 +149,8 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 .sf p a { overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
 .sf-in { display: grid; gap: 28px; }
 .sf .sf-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.sf-brand b { font: 400 18px var(--song); letter-spacing: .12em; color: var(--ya); }
+.sf-brand b, .sf-brand small { display: block; font: 400 18px/1.2 var(--song); letter-spacing: .18em; color: var(--ya); }
+.sf-brand small { margin-top: 2px; font: 600 13px/1.2 var(--sans); letter-spacing: .06em; color: var(--jin); }
 .sf-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
 .sf-links div { display: flex; flex-direction: column; }
 .sf-links b { margin-bottom: 4px; font-weight: 600; color: var(--jin); }
@@ -169,7 +170,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <a class="sn-skip" href="#site-content">跳到正文</a>
 <header class="sn"><div class="in sn-in">
   <a class="sn-brand" href="/" aria-label="问卦 Wengua Labs 首页"><svg viewBox="20 18 60 66" aria-hidden="true"><path d="M20 18h13v7h-6v59h-7zM39 18h41v66h-7V25H39zM35 38h12v6H35zM53 38h12v6H53zM35 51h30v6H35zM35 64h30v6H35z"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></a>
-  <nav class="sn-links" aria-label="网站导航"><a href="/huangli/">问卦•黄历</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="#english" lang="en">English</a></nav>
+  <nav class="sn-links" aria-label="网站导航"><a href="/huangli/">问卦•黄历</a><a href="/huangli/zeri/">按事看吉日</a><a href="/meihua">问卦•梅花易数</a><a href="/about">关于我们</a><a href="/support">帮助</a><a href="#english" lang="en">English</a></nav>
   <div class="sn-act">
     <button type="button" class="sn-icon" id="theme" aria-label="切换深浅色"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     <a class="sn-go" href="/huangli/app/">打开黄历</a>
@@ -208,7 +209,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <li><b>在 App 内购买</b>：付款从你的 Apple 账户扣除。订阅会自动续费，除非你在本期结束前至少 24&nbsp;小时关闭自动续费。可在 Apple 账户设置的「订阅」中管理或取消。</li>
   <li><b>在网页上购买</b>：用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 经 RevenueCat 处理。订阅到期自动续费，可随时在网页版的「管理订阅」里取消（<span class="nw">问卦•梅花易数</span>在「会员」页，<span class="nw">问卦•黄历</span>在右上角「我的」&#8288;›「我的账号」里），或用付款后收到的邮件里的链接取消（试用期里还没扣款，不一定有这封邮件）。</li>
 </ul>
-<p>取消后，已付的这一期结束前仍可使用会员功能，到期后不再续费。试用到期前、续费前，不一定有邮件提醒，请自己留意日期。价格如有调整，会依法律和 Apple 的规则事先告知；你不同意的，可在下次续费前取消。</p>
+<p>取消后，已付的这一期结束前仍可使用会员功能，到期后不再续费。开通黄历试用时，可以把「试用到期」加到日历，到期前两天的晚上 8 点提醒。到期前、续费前，我们不一定另发邮件，请自己留意日期。价格如有调整，会依法律和 Apple 的规则事先告知；你不同意的，可在下次续费前取消。</p>
 
 <h2 id="refund" tabindex="-1">五、退款</h2>
 <p>在 App Store 购买的，退款由 Apple 按其规则处理，我们无权直接退款，请到 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> 申请。在网页上购买的，请写信到下面的客服邮箱；网页订阅可随时按第四条在「管理订阅」里取消，取消后用到本期结束，不再续费；免费试用期内取消不收费（App 内开通的见第三条）。已开始的计费周期一般不按剩余天数退款；重复扣款、误扣款（扣错金额，或取消以后仍扣款；忘记取消的不算），或因我们的原因无法使用的，请在扣款后 30&nbsp;天内来信，核实后原路退回。法律规定你享有的退款权利不受本条影响。</p>
@@ -352,7 +353,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 </main>
 <footer class="sf">
   <div class="in sf-in">
-    <div><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><path d="M20 18h13v7h-6v59h-7zM39 18h41v66h-7V25H39zM35 38h12v6H35zM53 38h12v6H53zM35 51h30v6H35zM35 64h30v6H35z"/></svg><b>Wengua Labs</b></p><p>做有出处的黄历与易学应用。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div>
+    <div><p class="sf-brand"><svg viewBox="20 18 60 66" aria-hidden="true"><path d="M20 18h13v7h-6v59h-7zM39 18h41v66h-7V25H39zM35 38h12v6H35zM53 38h12v6H53zM35 51h30v6H35zM35 64h30v6H35z"/></svg><span><b>问卦</b><small>WENGUA LABS</small></span></p><p>做有出处的黄历与易学应用。</p><p><a href="mailto:support@wengualabs.com">support@wengualabs.com</a></p></div>
     <nav class="sf-links" aria-label="页脚">
       <div><b>产品</b><a href="/huangli/">问卦•黄历</a><a href="/huangli/zeri/">按事看吉日</a><a href="/meihua">问卦•梅花易数</a></div>
       <div><b>支持</b><a href="/support">帮助</a><a href="/huangli/#faq">常见问题</a><a href="/huangli/app/gengxin">更新记录</a></div>

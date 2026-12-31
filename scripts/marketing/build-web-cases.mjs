@@ -92,9 +92,9 @@ for (const f of (await readdir('docs/marketing/cases')).filter(n => n.endsWith('
  }
 const count = k => cases.filter(c => c.match === k).length;
 const tally = {total: cases.length, same: count('same'), sameNo: cases.filter(c => c.match === 'same' && c.outcomeType === 'negative').length, partial: count('partial'), opposite: count('opposite'), wrongYes: cases.filter(c => c.match === 'opposite' && c.outcomeType === 'negative').length, unmet: cases.filter(c => c.outcomeType === 'negative').length, rewritten: cases.filter(c => c.rewrittenFrom).length, redone: cases.filter(c => c.first && c.outcomeType === 'partial').length, vague: cases.filter(c => c.match === 'partial' && /后来重写/.test(c.why ?? '')).length, noResult, drafts: cases.filter(c => c.draft).length};
-// 页面默认显示的三例：两对一错，断语与结果都一目了然。
-const top = ['RL05', 'EJ13', 'EB4'].map(id => cases.find(c => c.id === id));
-if (top.some(c => !c || c.draft || !c.exactQuestion || c.rewrittenFrom) || top.map(c => c.match).join() !== 'same,same,opposite') throw new Error('默认显示的三例要重挑：两例断对、一例断错，断语未改过方向');
+// 页面默认显示的三例：一对、一难分、一错，和总数差不多的比例，不像挑过的。
+const top = ['EJ13', 'RL03', 'EB4'].map(id => cases.find(c => c.id === id));
+if (top.some(c => !c || c.draft || !c.exactQuestion || c.rewrittenFrom) || top.map(c => c.match).join() !== 'same,partial,opposite') throw new Error('默认显示的三例要重挑：断对、难分、断错各一例，断语未改过方向');
 const save = (name, data) => writeFile(`apps/mobile/src/data/${name}.json`, JSON.stringify(data, null, 1) + '\n');
 await mkdir('apps/mobile/src/data', {recursive: true});
 await save('webCases', {cases});
