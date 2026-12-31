@@ -1597,7 +1597,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <li><b>单买</b><span><Whole t="看一篇全文 1.99 美元；一次买 5 篇 7.99 美元，折合每篇约 1.60 美元，不过期。打开过的不退；删除账号时，没用完的次数也一并删除" /></span></li>
                 </ul>
               )}
-              <p className="price-note">订阅自动续费，可随时取消；扣款后，已开始的这一期一般不退剩余天数。重复扣、误扣，或因我们的原因用不了的，扣款后 30 天内来信，核实后原路退。{!onClose && '如需另加税费，付款确认页会写明，以那里的总额为准。'}<a href="/terms#refund">退款说明</a></p>
+              <p className="price-note">订阅自动续费，可随时取消；扣款后，已开始的这一期一般不退剩余天数。重复扣、误扣（忘了取消的不算），或因我们的原因用不了的，扣款后 30 天内来信，核实后原路退；法律给你的退款权利不受影响。{!onClose && '如需另加税费，付款确认页会写明，以那里的总额为准。'}<a href="/terms#refund">退款说明</a></p>
               {!MEIHUA_OPEN && !onClose && <p className="price-note">上线后，同一账号的会员在网页和 iPhone App 里都能用；iPhone App 还没上架。哪天上线，看<a href="/huangli/app/gengxin">更新记录</a>，或<a href={TELL}>写信叫我们到时告诉你</a>。</p>}
             </div>
           </section>
