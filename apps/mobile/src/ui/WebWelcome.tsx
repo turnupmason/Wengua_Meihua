@@ -8,6 +8,7 @@
  * the about page also names the model and the AI check, as on wengualabs.com.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { keepTail } from '../keepTail';
 import { Capacitor } from '@capacitor/core';
 import { CLOUD, native } from '../services/cloud';
@@ -234,7 +235,7 @@ const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   items: [
     { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 117 件），日历上标出好日子，写明为什么好、要留意什么、出自哪部古书；点哪天都能看等级，每月最好的一天连理由免费看，别的日子的理由开通会员看。网页版手机、电脑都能用，详见 <a href="/huangli/">问卦•黄历介绍</a>。</> },
     { q: '黄历的宜忌依据什么？', a: `八部择日书逐日合看，分上吉、次吉、平、凶、大凶五等，点开可看各书怎么说。${CALENDAR_CHECK}。` },
-    { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时免费。每件事每个月最好的那天也免费看（考试、面试先问你能不能自己挑日子），还有最近的周末好日子，几点能用、每部书怎么说都写出来；只有「平」时，列出可以考虑的日子。日子已经定了的，点那天也给一个合用的钟点。其余日子的理由这样评、十二个时辰逐个看、按你家细算，要会员。日课单可以先填资料，定好稿的能免费打印；挑日子、比较和定稿要会员。<a href="/huangli/#price">黄历会员</a>月付 5.99 美元，年付 29.99 美元。{TRIAL_NOTE}</> },
+    { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时免费。每件事每个月最好的那天，几点能用、每部书怎么说都免费看（考试、面试先问你能不能自己挑日子）；另给最近的一个周末好日子，写明是哪天、什么等级；只有「平」时，列出可以考虑的日子。日子已经定了的，点那天也给一个合用的钟点。其余日子为什么这样评、十二个时辰逐个看、按你家细算，要会员。日课单可以先填资料，定好稿的能免费打印；挑日子、比较和定稿要会员。<a href="/huangli/#price">黄历会员</a>月付 5.99 美元，年付 29.99 美元。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
   ],
 };
@@ -426,14 +427,14 @@ function Compare({ web = false }: { web?: boolean }) {
         <div role="tabpanel" id={group} aria-labelledby={`${group}-${rival}`} tabIndex={0}>
           <ul>
             {vsRows(web).map(([k, ...v], i) => (
-              <li key={k} hidden={!all && i > 2}>
+              <li key={k} hidden={!all && i > 2} tabIndex={i === 3 ? -1 : undefined}>
                 <h3>{k}</h3>
                 <p className="them"><small>{RIVALS[rival]}</small>{v[rival]}</p>
                 <p className="us"><small>问卦</small>{v[3]}</p>
               </li>
             ))}
           </ul>
-          {!all && <button type="button" className="sh-more" onClick={() => setAll(true)}>再看 {vsRows(web).length - 3} 项</button>}
+          {!all && <button type="button" className="sh-more" onClick={(e) => { const list = e.currentTarget.previousElementSibling; flushSync(() => setAll(true)); (list?.children[3] as HTMLElement | undefined)?.focus({ preventScroll: true }); /* 按钮收走了，焦点接到新出来的头一条 */ }}>再看 {vsRows(web).length - 3} 项</button>}
         </div>
       </div>
       <p className="sh-cmp-note">「常见起卦 App」「通用 AI 聊天」「网上真人测算」指的是这几类产品的常见做法，不针对某一家。</p>
@@ -631,7 +632,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         <ul className="co-facts">
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
-          <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦每天 3 个，六项推算天天能用。<span className="nw">不用登录</span></span></li>
+          <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦<span className="nw">每天 3 个，</span>六项推算天天能用。<span className="nw">不用登录</span></span></li>
           <li><b>会员</b><span>其余日子的理由、十二个时辰逐个看，按你家细算，日课单。<span className="nw">每月 5.99 美元，</span>或<span className="nw">每年 29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
@@ -735,7 +736,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
               <h3>Wengua Almanac <span className="nw">(<span lang="zh-Hans">问卦•黄历</span>)</span></h3>
               <p>Pick a good day for a move, a wedding, a shop opening, an interview or a haircut. Eight date-selection books are compared day by day, and the reasons for each day are written in plain Chinese with their sources. The app is in Chinese, Simplified or Traditional. </p>
               <p><b>Free.</b> Every day’s dos and don’ts; tap any day to see how it rates for your occasion, on five levels from <span lang="zh-Hans">上吉</span> (best) to <span lang="zh-Hans">大凶</span> (strongly avoid); for the best day of each month you also get what every book says and which hours work. No ads, no sign-in. There are also 21 other tools, from dream meanings to baby names, and a library of 58 books (48 classics and 10 modern works). Of the 21 tools, 6 are always free; you also get 3 dream lookups and 1 Xiao Liu Ren (<span lang="zh-Hans">小六壬</span>) reading a day, and one free try of each of the other 13. You only need to sign in to buy membership on the web or to save your records to an account.</p>
-              <p><b>Membership</b> adds what every book says and all twelve two-hour periods for every other day, checks based on your family’s birth years and your home’s facing direction, unlimited use of the other tools, the rest of the library, and date reports: a one-page sheet you can print for a wedding, a move or a funeral (filling it in is free; choosing its dates and finalizing it need membership). It is US$5.99 a month or US$29.99 a year, with one free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged on day 8 and it renews automatically. <a href="/support#en-cancel">How to cancel ›</a></p>
+              <p><b>Membership</b> adds what every book says and all twelve two-hour periods for all the other days, checks based on your family’s birth years and your home’s facing direction, unlimited use of the other tools, the rest of the library, and date reports: a one-page sheet you can print for a wedding, a move or a funeral (filling it in is free; choosing its dates and finalizing it need membership). It is US$5.99 a month or US$29.99 a year, with one free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged on day 8 and it renews automatically. <a href="/support#en-cancel">How to cancel ›</a></p>
               <p>Available now on the web, for phone and computer. The iPhone app will launch in the US first.</p>
               <p><a href="/huangli/app/">Open the almanac (in Chinese) ›</a></p>
             </div>
@@ -777,9 +778,9 @@ function Tomes() {
     <section className="sh-sec alt hm-books" id="tomes">
       <div className="wrap">
         <h2 className="sec"><span className="nw">同一天，</span><span className="nw">八部书各怎么说</span></h2>
-        <p className="hm-books-lead">拿 2027 年 4 月 17 日搬家做例子：<span className="nw">三票说宜，</span><span className="nw">没有一票说忌，</span><span className="nw">定为<b className="hm-tier">上吉</b>。</span><span className="nw">《剋择讲义》</span><span className="nw">只查忌日，不计票。</span></p>
+        <p className="hm-books-lead">拿 2027 年 4 月 17 日搬家做例子：<span className="nw">三票说宜，</span><span className="nw">没有一票说忌，</span><span className="nw">定为<b className="hm-tier">上吉</b>。</span><span className="nw">《剋择讲义》</span><span className="nw">只查忌日，不算票。</span></p>
         <ol className="tomes" aria-label="八部择日书，这一天怎么说搬家">
-          {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}</i></li>)}
+          {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}{/^[中次]吉$/.test(say) && <span className="vh">，总评，不计数</span>}</i></li>)}
         </ol>
         <p className="hm-books-note">没点名搬家的也照实写，不算票。换成你要办的事也这样列：点哪天都能看等级；每部书怎么说，每月最好的一天免费看，其余日子要会员。</p>
         <a className="hm-more" href="/huangli/#why">看一步步怎么推的，也看说法不一的例子 ›</a>
@@ -803,7 +804,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             <ul className="hm-oath">
               <li>不用登录，没有广告</li>
               <li><a href="/huangli/zeri/">117 件事，最近哪天好 ›</a></li>
-              <li>每天好坏，免费看</li>
+              <li>日子定了，也能免费查</li>
               <li>人在海外，按当地钟点</li>
             </ul>
           </div>
@@ -1396,7 +1397,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <a className={`btn ${MEIHUA_OPEN ? 'line' : 'gold'}`} href="/meihua#reading" onClick={go('welcome', 'reading')}>先读一篇断语</a>
                 </div>
                 <p className="sh-free">{MEIHUA_OPEN ? '每天一卦免费；可用 Apple、Google 或邮箱登录。' : signedIn ? '以前起过的卦，在问事录里照常可看。' : '以前起过卦的，登录后在问事录里照常可看。'}</p>
-                {!MEIHUA_OPEN && !onClose && <p className="sh-free">哪天上线，会写在<a href="/huangli/app/gengxin">更新记录</a>里。</p>}
+                {!MEIHUA_OPEN && !onClose && <p className="sh-free">哪天上线，看<a href="/huangli/app/gengxin">更新记录</a>。</p>}
                 {!MEIHUA_OPEN && !onClose && (
                   <div className="mh-now">
                     <p><b>现在要挑日子？</b><span className="nw">先用问卦•黄历，</span><span className="nw">选一件事，</span><span className="nw">看哪天好。</span></p>
@@ -1568,7 +1569,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 </ul>
               )}
               <p className="price-note">订阅自动续费，可随时取消；扣款后，已开始的这一期一般不退剩余天数。重复扣、误扣，或因我们的原因用不了的，扣款后 30 天内来信，核实后原路退。{!onClose && '如需另加税费，付款确认页会写明，以那里的总额为准。'}<a href="/terms#refund">退款说明</a></p>
-              {!MEIHUA_OPEN && !onClose && <p className="price-note">上线后，同一账号的会员在网页和 iPhone App 里都能用；iPhone App 还没上架。哪天上线，会写在<a href="/huangli/app/gengxin">更新记录</a>里。</p>}
+              {!MEIHUA_OPEN && !onClose && <p className="price-note">上线后，同一账号的会员在网页和 iPhone App 里都能用；iPhone App 还没上架。哪天上线，看<a href="/huangli/app/gengxin">更新记录</a>。</p>}
             </div>
           </section>
 

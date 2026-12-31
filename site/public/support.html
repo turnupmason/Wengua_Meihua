@@ -26,7 +26,7 @@
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
 @font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
 @font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-0996b9ee.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-5522f4d6.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -194,7 +194,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <p>不用。每天的宜忌、吉时，点哪天是什么等级，不登录都能免费看；每月最好的那一天，几点能办、每部书怎么说也免费；另给最近的一个周末好日子，写明是哪天、什么等级。在网页上开会员、把资料存到账号，才要登录。</p>
   <p>日子已经定了、改不了的，点那天，也免费给一个合用的钟点。其余日子为什么是这个等级、十二个时辰各好不好，以及挑日子做成日课单，要会员。先填日课单的资料、打印已经定稿的单子，不收费。</p>
   <h3>会员多少钱，怎么试用？</h3>
-  <p>每月&nbsp;5.99&nbsp;美元，或每年&nbsp;29.99&nbsp;美元，月付、年付功能一样。没试用过黄历会员的账号，可先免费试用 7&nbsp;天，每个账号限一次。要先填付款方式，第 8&nbsp;天起扣款，之后按月或按年自动续费，直到你取消；第 8&nbsp;天前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24&nbsp;小时取消）。能不能试用、哪天扣款、要不要另加税费，以付款确认页写的为准。网页上可用银行卡、Apple Pay 或 Google Pay。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。<a class="nw" href="/huangli/#price">看价格说明</a></p>
+  <p><span class="nw">每月&nbsp;5.99&nbsp;美元</span>，或每年&nbsp;29.99&nbsp;美元，月付、年付功能一样。没试用过黄历会员的账号，可先免费试用 7&nbsp;天，每个账号限一次。要先填付款方式，第 8&nbsp;天起扣款，之后按月或按年自动续费，直到你取消；第 8&nbsp;天前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24&nbsp;小时取消）。能不能试用、哪天扣款、要不要另加税费，以付款确认页写的为准。网页上可用银行卡、Apple Pay 或 Google Pay。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。<a class="nw" href="/huangli/#price">看价格说明</a></p>
   <h3>月付和年付能互换吗？</h3>
   <p>网页上买的，不能直接换：先取消现在这一档，用到这一期结束，再开另一档。iPhone App 里买的，在「设置」&#8288;› 你的名字&nbsp;›「订阅」里换，哪天生效以那里写的为准。</p>
   <h3>公司、店铺能用吗？几家店要买几份？</h3>
@@ -205,8 +205,8 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <h2 id="cancel" tabindex="-1">取消订阅</h2>
   <p>取消以后，已付的这一期结束前仍可使用，到期不再续费。试用期里取消不收钱；剩下几天还能不能用，以取消时页面写的日期为准。</p>
   <ul>
-    <li><b>黄历，网页上买的：</b>右上角「我的」&#8288;›「我的账号」&#8288;›「管理订阅」。</li>
-    <li><b>梅花易数（上线后），网页上买的：</b>「会员」页&nbsp;›「管理订阅」。</li>
+    <li><b>黄历，网页上买的：</b>右上角「我的」&#8288;›「我的账号」&#8288;›<span class="nw">「管理订阅」。</span></li>
+    <li><b>梅花易数（上线后），网页上买的：</b>「会员」页&nbsp;›<span class="nw">「管理订阅」。</span></li>
     <li><b>iPhone App 里买的：</b>由 Apple 管理。打开 iPhone 的「设置」&#8288;› 你的名字&nbsp;›「订阅」，选对应的问卦 App，点「取消订阅」。请在本期结束前至少 24&nbsp;小时取消。</li>
   </ul>
   <p>网页上买的，也可以用付款后收到的邮件里的链接取消。</p>
@@ -220,7 +220,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <h2 id="delete" tabindex="-1">删除账号</h2>
   <p>请先<a href="#cancel">取消订阅</a>，再删除账号。删除账号不会自动停掉订阅，不取消会继续扣款。已经删了账号的：网页上买的，用付款邮件里的链接取消，或来信，我们帮你停；iPhone App 里买的，仍在 iPhone 的「设置」&#8288;› 你的名字&nbsp;›「订阅」里取消，我们没法代你停。</p>
   <ul>
-    <li><b>黄历：</b>右上角「我的」&#8288;›「我的账号」&#8288;›「删除账号」。</li>
+    <li><b>黄历：</b>右上角「我的」&#8288;›「我的账号」&#8288;›<span class="nw">「删除账号」。</span></li>
     <li><b>梅花易数：</b>「我的」&#8288;›「设置」，在「账号与安全」一组点「删除账号」。</li>
   </ul>
   <p>两款共用一个账号，在哪一款里删都是一起删。起卦、购买与解锁记录，连同没用完的次数，会一并删除；「存到账号」的黄历资料也会删除：在黄历里删账号的当时就删，在梅花易数里删的，随后几天内自动删除。支付服务商（Apple、Stripe、RevenueCat）自己保留的付款记录不在其内。<a class="nw" href="/privacy#delete">看删除范围</a></p>
@@ -236,7 +236,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <div lang="en">
   <h2 class="en-title" id="english" tabindex="-1">Help in English</h2>
   <p>Both apps are in Chinese; this page covers accounts, payment and refunds in English. Write to <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>. We reply within two business days. Tell us which app and device you use and where you got stuck. Never send us your password, sign-in code or card details.</p>
-  <p>On this page: <a href="#en-price">Price</a>, <a href="#en-cancel">Cancel</a>, <a href="#en-refund">Refunds</a>, <a href="#en-delete">Delete account</a>.</p>
+  <p style="line-height:44px">On this page: <a href="#en-price">Price</a> · <a href="#en-cancel">Cancel</a> · <a href="#en-refund">Refunds</a> · <span class="nw"><a href="#en-delete">Delete account</a></span></p>
 
   <h2>Signing in</h2>
   <p>Both apps share one Wengua account: sign in with Apple, Google or an email code. If your membership or records are missing, check that you signed in the same way as when you bought. If an email code does not arrive, check the address and your spam folder.</p>
