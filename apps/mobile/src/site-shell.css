@@ -13,7 +13,7 @@ html.is-site body { overscroll-behavior: auto; }
 .ww:not(.is-app) { position: relative; inset: auto; z-index: auto; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow: visible; overflow-x: clip; background-attachment: scroll; }
 .ww:not(.is-app) > main { flex: 1 0 auto; min-width: 0; }
 .ww:not(.is-app) :is(main, section, [id])[tabindex="-1"]:focus { outline: none; }
-.ww:not(.is-app) [id] { scroll-margin-top: 80px; }
+.ww:not(.is-app) :is([id], a, button, summary, [tabindex]) { scroll-margin-top: 80px; } /* 键盘往回走，焦点不藏在顶栏底下（第二十九轮盲审 k18） */
 
 /* 字：标题宋体（小子集，缺字才退回整套），正文一律系统黑体，不下载正文宋体 */
 .ww:not(.is-app) {

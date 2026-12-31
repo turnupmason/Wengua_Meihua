@@ -642,7 +642,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
           <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦<span className="nw">每天 3 个，</span>六项推算天天能用。<span className="nw">不用登录</span></span></li>
-          <li><b>会员</b><span>同一天，换个当家人，等级会变：按你家细算，看其余日子的理由、十二个时辰和日课单。<span className="nw">每月 5.99 美元，</span><span className="nw">或每年 29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>会员</b><span>同一天，换个当家人，等级会变：按你家细算，看其余日子的理由、十二个时辰和日课单。<span style={{ display: 'block' }}><span className="nw">每月 5.99 美元，</span><span className="nw">或每年 29.99 美元。</span></span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -749,7 +749,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
               <p><b>Membership</b> adds what every book says and all twelve two-hour periods for all the other days, checks based on your family’s birth years and your home’s facing direction, unlimited use of the other tools, the rest of the library, and date reports: a one-page sheet you can print for a wedding, a move or a funeral (filling it in is free; choosing its dates and finalizing it need membership).</p>
               <p><b>Price.</b> US$5.99 a month or US$29.99 a year (<a href="/huangli/#price">see it in your currency, page in Chinese ›</a>). One free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged on day 8 and it renews automatically. <a href="/support#en-cancel">How to cancel ›</a></p>
               <p>Available now on the web, for phone and computer. The iPhone app will launch in the US first.</p>
-              <p><a href="/huangli/app/">Open the almanac (in Chinese) ›</a></p>
+              <p><a className="co-more-link" href="/huangli/app/">Open the almanac (in Chinese) ›</a></p>
             </div>
             <div>
               <h3 id="en-mh">Wengua · Plum Blossom I Ching <span className="nw">(<span lang="zh-Hans">问卦•梅花易数</span>)</span></h3>

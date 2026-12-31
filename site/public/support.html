@@ -162,6 +162,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 /* 断行：句末标点不带前一个字下去；Chrome 用 pretty，Safari 的 pretty 会整段重排，不用 */
 :is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (hanging-punctuation: first) { :is(p, li) { text-wrap-style: auto; } }
 #site-content { scroll-margin-top: 88px; }
+a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不藏在顶栏底下 */
 @media print { .sn-skip { display: none !important; } .sn { position: static !important; } .head, .head * { color: #1d2c28 !important; background: none !important; } h2, h3 { break-after: avoid; } } /* 固定的跳转链接会印在每张纸上 */
 </style>
 <noscript><style>#theme{display:none}</style></noscript>
