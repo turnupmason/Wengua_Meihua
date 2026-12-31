@@ -648,7 +648,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
             <p className={`co-state${MEIHUA_OPEN ? '' : ' is-soon'}`}>{MEIHUA_OPEN ? '已开放' : '即将上线'}</p>
           </div>
         </div>
-        <p className="co-what">问一件具体的事，按《梅花易数》古法起卦。你读到的，是专为这一盘写好的断语：引文有出处，写明哪天前后有消息，断错的也公开。</p>
+        <p className="co-what">问一件具体的事，按《梅花易数》古法起卦。你读到的，是专为这一盘写好的断语，引文有出处。</p>
         <ul className="co-facts">
           <li><b>4,608</b>种情形，每一问都分开写</li>
           <li><b>具体到天</b>哪天前后有消息</li>
@@ -861,6 +861,13 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
   const root = useRef<HTMLDivElement>(null);
   const [dark, toggleTheme] = useWebTheme();
   const previousPage = useRef(page);
+  // 打印照浅色：深色只管屏幕，印完换回来
+  useEffect(() => {
+    if (!dark) return;
+    const flip = (e: Event) => root.current?.classList.toggle('dark', e.type === 'afterprint');
+    window.addEventListener('beforeprint', flip); window.addEventListener('afterprint', flip);
+    return () => { window.removeEventListener('beforeprint', flip); window.removeEventListener('afterprint', flip); };
+  }, [dark]);
   // 离开官网（进 App）时把整页滚动关掉，App 的各页在自己的框里滚。
   useLayoutEffect(() => {
     if (onClose) return;

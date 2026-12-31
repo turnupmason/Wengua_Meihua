@@ -253,4 +253,4 @@ html.is-site body { overscroll-behavior: auto; }
 #site-content .about-hero a[href^="mailto"] { overflow-wrap: anywhere; } /* 320 宽、字距加大时邮箱不出界 */
 .ww .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* 只给读屏念 */
 .ww .sh-cmp-list li:focus { outline: none; }
-@media print { .ww .sn-skip { display: none !important; } .ww:not(.is-app) .sn { position: static !important; } .ww .gua i::before, .ww .gua i::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; } } /* 固定的跳转链接会印在每张纸上；卦线是底色画的，照印 */
+@media print { .ww .sn-skip { display: none !important; } .ww:not(.is-app) .sn { position: static !important; } .ww .co-hero, .ww .co-hero *, .ww .about-hero, .ww .about-hero * { color: #1d2c28 !important; } .ww .co-hero, .ww .about-hero { background: none !important; } .ww :is(h2, h3) { break-after: avoid; } .ww .gua i::before, .ww .gua i::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; } } /* 固定的跳转链接会印在每张纸上；卦线是底色画的，照印 */

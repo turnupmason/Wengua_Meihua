@@ -37,7 +37,7 @@
   --sans: 'WenguaDotBody', 'WenguaPunctSans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
   color-scheme: light;
 }
-html.dark { --xuan: #171f1d; --xuan-2: #1c2623; --mo: #f1ebdd; --mo-2: #d9d1c0; --mo-3: #bbb3a2; --tong: #c9a86a; --rule: rgba(237, 227, 200, .2); color-scheme: dark; }
+@media screen { html.dark { --xuan: #171f1d; --xuan-2: #1c2623; --mo: #f1ebdd; --mo-2: #d9d1c0; --mo-3: #bbb3a2; --tong: #c9a86a; --rule: rgba(237, 227, 200, .2); color-scheme: dark; } } /* 深色只管屏幕，打印照浅色 */
 * { box-sizing: border-box; }
 html { background: #1d2c28; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--xuan); color: var(--mo); font: 16px/1.8 var(--sans); -webkit-font-smoothing: antialiased; }
@@ -160,7 +160,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 /* 断行：句末标点不带前一个字下去；Chrome 用 pretty，Safari 的 pretty 会整段重排，不用 */
 :is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (hanging-punctuation: first) { :is(p, li) { text-wrap-style: auto; } }
 #site-content { scroll-margin-top: 88px; }
-@media print { .sn-skip { display: none !important; } .sn { position: static !important; } } /* 固定的跳转链接会印在每张纸上 */
+@media print { .sn-skip { display: none !important; } .sn { position: static !important; } .head, .head * { color: #1d2c28 !important; background: none !important; } h2, h3 { break-after: avoid; } } /* 固定的跳转链接会印在每张纸上 */
 </style>
 <noscript><style>#theme{display:none}</style></noscript>
 </head>
