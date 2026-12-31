@@ -26,7 +26,7 @@
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
 @font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
 @font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-53b90a28.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-0996b9ee.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -129,7 +129,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   .page-index a:hover { color: var(--mo); }
   .page-index a[aria-current] { border-color: var(--tong); color: var(--mo); font-weight: 600; }
 }
-@media (max-height: 420px) { .sn { position: static !important; } }
+@media (max-height: 420px) { .sn { position: relative !important; } }
 @media (max-height: 480px) { .head .in { padding-top: 16px; padding-bottom: 14px; } .head h1 { font-size: 30px; } }
 
 /* 404 的三个去处 */
@@ -191,7 +191,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <h3>有 iPhone 版吗？</h3>
   <p>还没上架 App Store，现在请用网页版：手机、电脑的浏览器打开 <a href="/huangli/app/">wengualabs.com/huangli/app/</a> 就能用，不用安装；安卓手机也用网页版。</p>
   <h3>要登录吗？</h3>
-  <p>不用。每天的宜忌、吉时，点哪天是什么等级，不登录都能免费看；每月最好的那一天和最近的周末好日子，几点能办、每部书怎么说也免费。在网页上开会员、把资料存到账号，才要登录。</p>
+  <p>不用。每天的宜忌、吉时，点哪天是什么等级，不登录都能免费看；每月最好的那一天，几点能办、每部书怎么说也免费；另给最近的一个周末好日子，写明是哪天、什么等级。在网页上开会员、把资料存到账号，才要登录。</p>
   <p>日子已经定了、改不了的，点那天，也免费给一个合用的钟点。其余日子为什么是这个等级、十二个时辰各好不好，以及挑日子做成日课单，要会员。先填日课单的资料、打印已经定稿的单子，不收费。</p>
   <h3>会员多少钱，怎么试用？</h3>
   <p>每月&nbsp;5.99&nbsp;美元，或每年&nbsp;29.99&nbsp;美元，月付、年付功能一样。没试用过黄历会员的账号，可先免费试用 7&nbsp;天，每个账号限一次。要先填付款方式，第 8&nbsp;天起扣款，之后按月或按年自动续费，直到你取消；第 8&nbsp;天前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24&nbsp;小时取消）。能不能试用、哪天扣款、要不要另加税费，以付款确认页写的为准。网页上可用银行卡、Apple Pay 或 Google Pay。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。<a class="nw" href="/huangli/#price">看价格说明</a></p>
@@ -245,7 +245,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   <h3>Is there an iPhone app?</h3>
   <p>It is not on the App Store yet. Use the web version at <a href="/huangli/app/">wengualabs.com/huangli/app/</a> on your phone or computer; there is nothing to install.</p>
   <h3>Do I need to sign in?</h3>
-  <p>No. Each day’s dos and don’ts, each month’s best day and the nearest good weekend day are free without an account, with the usable hours and what each book says. You can also tap any other day to see its rating. If your date is already set, tap that day and one suitable time is free too. Why a day gets its rating, all twelve time slots on those other days, and finalizing a date report (a printable schedule of chosen dates), require a membership. To buy one on the web, you sign in first.</p>
+  <p>No. Each day’s dos and don’ts and each month’s best day are free without an account; for that best day you also see the usable hours and what each book says. We also show the nearest good weekend day and its rating. You can also tap any other day to see its rating. If your date is already set, tap that day and one suitable time is free too. Why a day gets its rating, all twelve time slots on those other days, and finalizing a date report (a printable schedule of chosen dates), require a membership. To buy one on the web, you sign in first.</p>
   <h3 id="en-price" tabindex="-1">Price and free trial</h3>
   <p>US$5.99 a month or US$29.99 a year, with the same features. If your account has not tried Almanac membership before, you get one free 7-day trial. You enter a payment method first and are charged on day 8; after that it renews automatically every month or year until you cancel. Cancel before day 8 and you pay nothing (if you started the trial in the iPhone app, cancel at least 24 hours before it ends). The payment confirmation page shows whether the trial applies, the date of the first charge and any tax added. On the web you can pay by card, Apple Pay or Google Pay. If you are already a Wengua · Plum Blossom I Ching member, sign in with the same account: Almanac member features are included. <a href="/huangli/#price">Pricing details (in Chinese)</a></p>
   <h3>Can I switch between monthly and yearly?</h3>

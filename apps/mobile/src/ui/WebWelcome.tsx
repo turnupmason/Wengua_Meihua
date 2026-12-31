@@ -234,7 +234,7 @@ const FAQ_HL_WEB: (typeof FAQ_ALL)[number] = {
   items: [
     { q: '问卦•黄历是什么？', a: <>Wengua Labs 的另一款产品：按要办的事选日子。选一件事（结婚、搬家、开业等 117 件），日历上标出好日子，写明为什么好、要留意什么、出自哪部古书；点哪天都能看等级，每月最好的一天连理由免费看，别的日子的理由开通会员看。网页版手机、电脑都能用，详见 <a href="/huangli/">问卦•黄历介绍</a>。</> },
     { q: '黄历的宜忌依据什么？', a: `八部择日书逐日合看，分上吉、次吉、平、凶、大凶五等，点开可看各书怎么说。${CALENDAR_CHECK}。` },
-    { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时免费。每件事每个月最好的那天也免费看（考试、面试先问你能不能自己挑日子），还有最近的周末好日子，几点能用、每部书怎么说都写出来；只有「平」时，列出可以考虑的日子。日子已经定了的，点那天也给一个合用的钟点。其余日子为什么这样评、十二个时辰逐个看、按你家细算，要会员。日课单可以先填资料，定好稿的能免费打印；挑日子、比较和定稿要会员。<a href="/huangli/#price">黄历会员</a>月付 5.99 美元，年付 29.99 美元。{TRIAL_NOTE}</> },
+    { q: '黄历要付费吗？', a: <>每天的宜忌、冲煞、吉时免费。每件事每个月最好的那天也免费看（考试、面试先问你能不能自己挑日子），还有最近的周末好日子，几点能用、每部书怎么说都写出来；只有「平」时，列出可以考虑的日子。日子已经定了的，点那天也给一个合用的钟点。其余日子的理由这样评、十二个时辰逐个看、按你家细算，要会员。日课单可以先填资料，定好稿的能免费打印；挑日子、比较和定稿要会员。<a href="/huangli/#price">黄历会员</a>月付 5.99 美元，年付 29.99 美元。{TRIAL_NOTE}</> },
     { q: '梅花易数会员能用黄历吗？', a: <>能。黄历与<span className="nw">问卦•梅花易数</span>用同一个问卦账号；梅花易数的会员可直接使用黄历会员功能。黄历会员只含黄历，不含梅花易数的断语。</> },
   ],
 };
@@ -632,7 +632,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
           <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦每天 3 个，六项推算天天能用。<span className="nw">不用登录</span></span></li>
-          <li><b>会员</b><span>其余日子为什么、十二个时辰逐个看，按你家细算，日课单。<span className="nw">每月 5.99 美元，</span>或<span className="nw">每年 29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>会员</b><span>其余日子的理由、十二个时辰逐个看，按你家细算，日课单。<span className="nw">每月 5.99 美元，</span>或<span className="nw">每年 29.99 美元。</span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -650,7 +650,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         <p className="co-what">问一件具体的事，按《梅花易数》古法起卦。你读到的，是专为这一盘写好的断语：引文有出处，写明哪天前后有消息，断错的也公开。</p>
         <ul className="co-facts">
           <li><b>4,608</b>种情形，每一问都分开写</li>
-          <li><b>到天</b>哪天前后有消息，写到具体日子</li>
+          <li><b>具体到天</b>哪天前后有消息</li>
           <li><b>公开</b>网上卦例逐一对照，断错的也列出</li>
         </ul>
         <div className="co-ctas">
@@ -1434,7 +1434,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 <div><b>20+</b><span><span className="nw">部易学古籍，</span><span className="nw">如《周易正义》</span><span className="nw">《伊川易传》</span></span></div>
                 <div><b>4,608</b><span><span className="nw">种情形，</span><span className="nw">每一问都写到</span></span></div>
                 <div><b>{caseTop.total}</b><span><span className="nw">例网上卦例对照，</span><span className="nw">断错的也公开</span></span></div>
-                <div><b>到天</b><span><span className="nw">哪天前后有消息，</span><span className="nw">写到日子</span></span></div>
+                <div><b>具体到天</b><span>哪天前后有消息</span></div>
               </div>
             </div>
           </section>

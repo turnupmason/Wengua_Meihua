@@ -12,7 +12,7 @@ at = lambda *p: os.path.join(repo, *p)
 read = lambda p: open(p, encoding='utf-8').read()
 web = lambda f: at('apps', 'mobile', 'dist-web', f)
 statics = sorted(glob.glob(at('site', 'public', '*.html')))
-HEAD = re.compile(r'<(h[1-4]|b|dt|summary|p class="(?:brief|sh-short)")\b[^>]*>(.*?)</(?:h[1-4]|b|dt|summary|p)>', re.S)
+HEAD = re.compile(r'<(h[1-4]|b|dt|summary|p class="(?:brief|sh-short)"|i class="(?:yi|mu)")(?=[\s>])[^>]*>(.*?)</(?:h[1-4]|b|dt|summary|p|i)>', re.S)
 
 def heads(paths):
     text = ''.join(html.unescape(re.sub(r'<[^>]+>', '', m.group(2))) for p in paths for m in HEAD.finditer(re.sub(r'<(script|style)\b.*?</\1>', '', read(p), flags=re.S)))
