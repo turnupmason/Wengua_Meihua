@@ -203,7 +203,7 @@ function TodayAlmanac({ about = false, web = false, dark = false, onStart }: { a
 
 /** 「为什么选问卦」对比表：问卦与三类常见产品的做法。 */
 const VS_ROWS: [string, string, string, string, string][] = [
-  ['断语从哪里来', '一卦一段固定解释', '你问时临场生成', '测算师凭经验口断', '自研易学模型按古籍断法写定，再逐篇人工审定'],
+  ['断语从哪里来', '一卦一段固定解释', '你问时临场生成', '测算师凭经验口断', '自己训练的易学模型按古籍断法写定，再逐篇人工审定'],
   ['同一卦，不同的事', '大多同一段话', '看提问怎么写', '看测算师', '按所问之事分开写，面试、复合、寻宠各不相同'],
   ['月份不同', '多不区分', '多不区分', '因人而异', '十二月令旺衰分开写，轻重、结论随之不同'],
   ['同一盘问两次', '同一段通用话', '答案可能前后不一', '因人而异', '谁来问都是同一篇，结论一致'],
@@ -451,6 +451,9 @@ function TallyText() {
     </>
   );
 }
+/** 断语里只写篇名的，说明是《梅花易数》哪一卷（第二十七轮盲审 i12）。 */
+const PIAN: [string, string][] = [['占卦诀', '三'], ['体用互变之诀', '三'], ['求谋占', '二'], ['谒见占', '二']];
+const pianOf = (t: string) => PIAN.filter(([p]) => t.includes(`《${p}》`)).map(([p, j]) => `《${p}》是《梅花易数》卷${j}里的一篇。`).join('');
 
 /** 断语照录不改；写错的字另起一行更正。 */
 const FIX: Record<string, string> = { EJ07: '「寅土」应作「坤土」。寅属木，寅月里是坤土受克，没有力气。' };
@@ -474,6 +477,7 @@ function CaseCard({ c }: { c: WebCase }) {
         <summary aria-label={`断语开头与出处：${c.question}`}>断语开头与出处</summary>
         <p className="ttl">{c.ourTitle}</p>
         <p><Whole t={c.ourShort} /></p>
+        {pianOf(c.ourShort + c.ourTitle) && <p className="note">{pianOf(c.ourShort + c.ourTitle)}</p>}
         {FIX[c.id] && <p>更正：<Whole t={FIX[c.id]} /></p>}
         {!c.exactQuestion && <p className="note">我们没有一模一样的问项，按最接近的「{c.ourQuestion}」来断。</p>}
         {c.draft && <p className="note">这一盘的断语<span className="nw">还没定稿，</span>这里用的是初稿。</p>}
@@ -676,7 +680,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
               <br />
               做有出处的易学应用。
             </h1>
-            <p className="lead">Wengua Labs 做易学与术数的应用：<span className="nw">一部一部</span>整理古籍，做成普通人用得上的工具，每个结论都写明出自哪部书。</p>
+            <p className="lead">Wengua Labs 做易学与术数的应用：<span className="nw">一部一部</span>整理古籍，做成普通人用得上的工具，每个结论都写明出处。</p>
             <figure className="co-sign">
               <BrandMark className="co-mark" />
               <figcaption>我们的标志：门里一个兑卦。《说卦》说「兑为口」，门中有口，就是「问」。</figcaption>
@@ -706,7 +710,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
           <div className="sh-pillars">
             <article><h3>引文照录</h3><p>原文怎么写就怎么引；个别订正的字，都注明原作什么、据哪里改。</p></article>
             <article><h3>依古法推算</h3><p>梅花易数按体用生克、月令旺衰下断；择日合看八部书；填了出生年、房子朝向的，再按你家的情况细算。</p></article>
-            <article><h3>上线前审定</h3><p>梅花易数的断语由自研模型按古籍断法写成，经 AI 校验、人工逐篇审读才上线；择日规则每一条都写明依据。</p></article>
+            <article><h3>上线前审定</h3><p>梅花易数的断语，由我们在开源大模型上训练的易学模型按古籍断法写成，经 AI 校验、人工逐篇审读才上线；择日规则每一条都写明依据。</p></article>
             <article><h3>对错公开</h3><p>卦例对照连断错的也一并列出；古书说法不同的，各书怎么说，都列得出来。</p></article>
           </div>
         </div>
@@ -743,7 +747,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
             </div>
             <div>
               <h3>Wengua · Plum Blossom I Ching <span className="nw">(<span lang="zh-Hans">问卦•梅花易数</span>)</span></h3>
-              <p>Coming soon on iPhone and the web. Choose your question from the app’s list (ten to start with), cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written by our own model from classical rules, checked by AI, then read and approved one by one by a person before release. We also checked it against {caseTop.total} charts found online and list every one, including the {caseTop.opposite} it got wrong.</p>
+              <p>Coming soon on iPhone and the web. Choose your question from the app’s list (ten to start with), cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written from classical rules by a model we trained on top of an open-source one, checked by AI, then read and approved one by one by a person before release. We also checked it against {caseTop.total} charts found online and list every one, including the {caseTop.opposite} it got wrong.</p>
             </div>
           </div>
           <p>Contact: <a href={MAIL}>support@wengualabs.com</a>. We reply within two business days.</p>
@@ -804,8 +808,8 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             </div>
             <ul className="hm-oath">
               <li>不用登录，没有广告</li>
-              <li><a href="/huangli/zeri/">117 件事，最近哪天好 ›</a></li>
-              <li>日子定了，也能免费查</li>
+              <li><a href="/huangli/zeri/">117 件事，哪天好 ›</a></li>
+              <li><a href="/huangli/app/#/pick?to=cal">日子定了，免费查 ›</a></li>
               <li>人在海外，按当地钟点</li>
             </ul>
           </div>
@@ -1474,8 +1478,8 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="kicker">我们的方法</p>
               <h2 className="sec"><span className="nw">把古籍断法，</span><span className="nw">做到每一种情形</span></h2>
               <div className="sh-pillars">
-                <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。{!onClose && <>断语里引到的有<span className="nw">《周易》</span><span className="nw">《梅花易数》</span><span className="nw">《周易正义》</span><span className="nw">《周易本义》</span><span className="nw">《伊川易传》</span><span className="nw">《周易注疏》</span><span className="nw">《重订易经疑问》</span><span className="nw">《周易本义通释》</span><span className="nw">《周易程朱传义折衷》。</span></>}</p></article>
-                <article><small>02</small><h3>自研易学模型</h3><p>在开源大模型上，专门用这些古籍再训练，只会按《梅花易数》的法子断卦，不是什么都聊的 AI。</p></article>
+                <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。{!onClose && <>断语里引到的有《周易》、旧题宋邵雍《梅花易数》、唐孔颖达《周易正义》（四库本题《周易注疏》）、宋程颐《伊川易传》、宋朱熹《周易本义》、元胡炳文《周易本义通释》、元赵采《周易程朱传义折衷》、明姚舜牧《重订易经疑问》。</>}</p></article>
+                <article><small>02</small><h3>自己训练的易学模型</h3><p>在开源大模型上，专门用这些古籍再训练，只会按《梅花易数》的法子断卦，不是什么都聊的 AI。</p></article>
                 <article><small>03</small><h3>逐情形写定</h3><p>每一问分 <span className="nw">4,608 种情形，</span><span className="nw">一篇一篇</span>写好，<span className="nw">起卦时</span>不临场生成；同一盘，谁来问，读到的都是同一篇。</p></article>
                 <article><small>04</small><h3>两道审定</h3><p>AI 逐项校验取象、体用、旺衰、应期与引文；再由人工逐篇审读，有一处不合即退回重写。</p></article>
               </div>
