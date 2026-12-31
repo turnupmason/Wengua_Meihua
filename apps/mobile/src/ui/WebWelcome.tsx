@@ -736,13 +736,14 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
               <h3>Wengua Almanac <span className="nw">(<span lang="zh-Hans">问卦•黄历</span>)</span></h3>
               <p>Pick a good day for a move, a wedding, a shop opening, an interview or a haircut. Eight date-selection books are compared day by day, and the reasons for each day are written in plain Chinese with their sources. The app is in Chinese, Simplified or Traditional. </p>
               <p><b>Free.</b> Every day’s dos and don’ts; tap any day to see how it rates for your occasion, on five levels from <span lang="zh-Hans">上吉</span> (best) to <span lang="zh-Hans">大凶</span> (strongly avoid); for the best day of each month you also get what every book says and which hours work. No ads, no sign-in. There are also 21 other tools, from dream meanings to baby names, and a library of 58 books (48 classics and 10 modern works). Of the 21 tools, 6 are always free; you also get 3 dream lookups and 1 Xiao Liu Ren (<span lang="zh-Hans">小六壬</span>) reading a day, and one free try of each of the other 13. You only need to sign in to buy membership on the web or to save your records to an account.</p>
-              <p><b>Membership</b> adds what every book says and all twelve two-hour periods for all the other days, checks based on your family’s birth years and your home’s facing direction, unlimited use of the other tools, the rest of the library, and date reports: a one-page sheet you can print for a wedding, a move or a funeral (filling it in is free; choosing its dates and finalizing it need membership). It is US$5.99 a month or US$29.99 a year, with one free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged on day 8 and it renews automatically. <a href="/support#en-cancel">How to cancel ›</a></p>
+              <p><b>Membership</b> adds what every book says and all twelve two-hour periods for all the other days, checks based on your family’s birth years and your home’s facing direction, unlimited use of the other tools, the rest of the library, and date reports: a one-page sheet you can print for a wedding, a move or a funeral (filling it in is free; choosing its dates and finalizing it need membership).</p>
+              <p><b>Price.</b> US$5.99 a month or US$29.99 a year (<a href="/huangli/#price">see it in your currency ›</a>). One free 7-day trial per account: a payment method is needed first, and unless you cancel you are charged on day 8 and it renews automatically. <a href="/support#en-cancel">How to cancel ›</a></p>
               <p>Available now on the web, for phone and computer. The iPhone app will launch in the US first.</p>
               <p><a href="/huangli/app/">Open the almanac (in Chinese) ›</a></p>
             </div>
             <div>
               <h3>Wengua · Plum Blossom I Ching <span className="nw">(<span lang="zh-Hans">问卦•梅花易数</span>)</span></h3>
-              <p>Coming soon on iPhone and the web. Choose your question from the app’s list (ten to start with), cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written by our own model from classical rules, checked by AI, then read and approved one by one by a person before release.</p>
+              <p>Coming soon on iPhone and the web. Choose your question from the app’s list (ten to start with), cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written by our own model from classical rules, checked by AI, then read and approved one by one by a person before release. We also checked it against {caseTop.total} charts found online and list every one, including the {caseTop.opposite} it got wrong.</p>
             </div>
           </div>
           <p>Contact: <a href={MAIL}>support@wengualabs.com</a>. We reply within two business days.</p>
@@ -1223,7 +1224,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <b>公司</b>
             <a href="/about" onClick={go('about')}>关于我们</a>
             <a href="/terms">使用条款</a>
-            <a href="/privacy">隐私政策</a>
+            <a href="/privacy">隐私政策</a>{!onClose && <a href="/about#en" lang="en" onClick={goClose('about', 'en')}>English</a>}
           </div>
         </nav>
       </div>
@@ -1471,8 +1472,8 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="kicker">我们的方法</p>
               <h2 className="sec"><span className="nw">把古籍断法，</span><span className="nw">做到每一种情形</span></h2>
               <div className="sh-pillars">
-                <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。{!onClose && <>断语里常引的有<span className="nw">《周易》</span><span className="nw">《梅花易数》</span><span className="nw">《周易正义》</span><span className="nw">《周易本义》</span><span className="nw">《伊川易传》。</span></>}</p></article>
-                <article><small>02</small><h3>自研易学模型</h3><p>专门用这些古籍训练，只会按《梅花易数》的法子断卦，不是什么都聊的 AI。</p></article>
+                <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。{!onClose && <>断语里引到的有<span className="nw">《周易》</span><span className="nw">《梅花易数》</span><span className="nw">《周易正义》</span><span className="nw">《周易本义》</span><span className="nw">《伊川易传》</span><span className="nw">《周易注疏》</span><span className="nw">《重订易经疑问》</span><span className="nw">《周易本义通释》</span><span className="nw">《周易程朱传义折衷》。</span></>}</p></article>
+                <article><small>02</small><h3>自研易学模型</h3><p>在开源大模型上，专门用这些古籍再训练，只会按《梅花易数》的法子断卦，不是什么都聊的 AI。</p></article>
                 <article><small>03</small><h3>逐情形写定</h3><p>每一问分 <span className="nw">4,608 种情形，</span><span className="nw">一篇一篇</span>写好，<span className="nw">起卦时</span>不临场生成；同一盘，谁来问，读到的都是同一篇。</p></article>
                 <article><small>04</small><h3>两道审定</h3><p>AI 逐项校验取象、体用、旺衰、应期与引文；再由人工逐篇审读，有一处不合即退回重写。</p></article>
               </div>
