@@ -232,7 +232,7 @@ html.is-site body { overscroll-behavior: auto; }
 @media (max-width: 1199px) { .ww .sn-links a[href^="/meihua#"] ~ a[lang] { display: none; } } /* 起卦页栏目多，窄电脑上放不下 EN */
 
 /* 第十五轮盲审 */
-.ww:not(.is-app) .hm-oath { display: grid; grid-template-columns: repeat(2, max-content); gap: 8px 16px; } /* 四条两两对齐；最窄的一列 */
+.ww:not(.is-app) .hm-oath { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 8px 16px; } /* 四条两两对齐；最窄的一列 */
 @media (max-width: 383px) { .ww:not(.is-app) .hm-oath { gap: 8px 6px; justify-content: space-between; font-size: 14px; } } /* 360 宽原来超出 9px，把右边距吃掉了 */
 @media (max-width: 359px) { .ww:not(.is-app) .hm-oath { grid-template-columns: minmax(0, 1fr); } }
 #site-content .about-hero { padding-bottom: 32px; } /* 数字条下面不贴着色块边 */
@@ -254,4 +254,5 @@ html.is-site body { overscroll-behavior: auto; }
 .ww .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* 只给读屏念 */
 .ww .sh-cmp-list li:focus { outline: none; }
 .ww.ww:not(.dark):not(.is-app) :is(.sh-cmp-tabs, .faq2-tabs) button.on { background: #1d2c28; border-color: #1d2c28; color: #f8f5ec; } /* 选中和全站主按钮同一个墨绿 */
+.ww.ww .faq2-tabs button.on small { color: inherit; } /* 题数压在墨绿底上也看得清（第二十七轮盲审 i18） */
 @media print { .ww .sn-skip { display: none !important; } .ww:not(.is-app) .sn { position: static !important; } .ww .co-hero, .ww .co-hero *, .ww .about-hero, .ww .about-hero * { color: #1d2c28 !important; } .ww .co-hero, .ww .about-hero { background: none !important; } .ww :is(h2, h3) { break-after: avoid; } .ww .gua i::before, .ww .gua i::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; } } /* 固定的跳转链接会印在每张纸上；卦线是底色画的，照印 */
