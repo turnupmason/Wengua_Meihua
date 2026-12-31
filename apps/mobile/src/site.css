@@ -30,6 +30,7 @@
 .ww .sn-drop { position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - 68px - var(--safe-t, 0px)); overflow-y: auto; background: #1b221f; display: flex; flex-direction: column; padding: 4px 16px 14px; border-top: 1px solid var(--gold-rule); animation: snDrop 0.22s ease; }
 @keyframes snDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .ww .sn-drop a, .ww .sn-drop button { display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 4px; border: 0; border-bottom: 1px solid rgba(198, 177, 139, 0.12); background: none; color: var(--ya); font: 16px var(--sans); text-align: left; }
+.ww .sn-drop[hidden] { display: none !important; }
 .ww .sn-drop i { font-style: normal; color: var(--jin); font-size: 20px; }
 @media (min-width: 1000px) {
   .ww .sn-in { height: 68px; padding: 0 32px; gap: 28px; }

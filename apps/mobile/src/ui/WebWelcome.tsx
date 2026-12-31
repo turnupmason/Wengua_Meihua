@@ -289,8 +289,8 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
     group: '账号与隐私',
     items: [
       { q: '要注册吗？', a: '需要登录才能起卦，用 Apple、Google 或邮箱验证码都可以，不用另设密码。网页和 App 用同一个账号，起过的卦随账号保存，换手机或换到网页登录，问事录会自动取回。' },
-      { q: '我问的事别人看得到吗？', a: '别的用户看不到，服务器上的起卦记录只有你本人的账号能打开。我们的服务器为取断语、算次数和同步会读取，除此以外不查看、不作他用，法律要求的除外。登录后，问题框里的文字、笔记、收藏和应期回访答复先保存在本机，联网后随账号同步。离线或同步失败时，新改动可能只在本机。我们不投放广告，不追踪你在别处的行为，也不出售任何个人信息。详见隐私政策。' },
-      { q: '怎么删除账号？', a: '在「我的」›「设置」的「账号与安全」一组点「删除账号」，账号以及服务器上的起卦、购买与解锁记录（连同没用完的单买次数）会一并删除，无法恢复。黄历用的是同一个账号，「存到账号」的黄历资料也会删。支付服务商（Apple、Stripe、RevenueCat）自己保留的付款记录不在其内，见隐私政策第五条。删除账号前，请先在购买渠道取消订阅。' },
+      { q: '我问的事别人看得到吗？', a: <>别的用户看不到，服务器上的起卦记录只有你本人的账号能打开。我们的服务器为取断语、算次数和同步会读取，除此以外不查看、不作他用，法律要求的除外。登录后，问题框里的文字、笔记、收藏和应期回访答复先保存在本机，联网后随账号同步。离线或同步失败时，新改动可能只在本机。我们不投放广告，不追踪你在别处的行为，也不出售任何个人信息。详见<a href="/privacy">隐私政策</a>。</> },
+      { q: '怎么删除账号？', a: <>在「我的」›「设置」的「账号与安全」一组点「删除账号」，账号以及服务器上的起卦、购买与解锁记录（连同没用完的单买次数）会一并删除，无法恢复。黄历用的是同一个账号，「存到账号」的黄历资料也会删。支付服务商（Apple、Stripe、RevenueCat）自己保留的付款记录不在其内，见<a href="/privacy#delete">隐私政策第五条</a>。删除账号前，请先在购买渠道取消订阅。</> },
     ],
   },
 ];
@@ -642,7 +642,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书合看</li>
           <li><b>免费</b><span>每日宜忌、点哪天都能看等级，每月最好的一天连理由一起看；解梦<span className="nw">每天 3 个，</span>六项推算天天能用。<span className="nw">不用登录</span></span></li>
-          <li><b>会员</b><span>同一天，换个当家人，等级会变：按你家细算，看其余日子的理由、十二个时辰和日课单。<span style={{ display: 'block' }}><span className="nw">每月 5.99 美元，</span><span className="nw">或每年 29.99 美元。</span></span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>会员</b><span>同一天，换个当家人，等级会变：按你家细算，看其余日子的理由、十二个时辰和日课单。<span style={{ display: 'block' }}><span className="nw">每月 5.99 美元，</span>或每年 <span className="nw">29.99 美元。</span></span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -1056,6 +1056,10 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
 
   const [menu, setMenu] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  // 脚本到之前访客已点开菜单的，接手后照旧开着
+  useLayoutEffect(() => {
+    if (menuButton.current?.getAttribute('aria-expanded') === 'true') setMenu(true);
+  }, []);
   useEffect(() => {
     if (!menu) return;
     const close = () => setMenu(false);
@@ -1131,7 +1135,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
     </button>
   );
   const menuBtn = (
-    <button type="button" ref={menuButton} aria-controls={menu ? 'site-menu' : undefined} className="sn-icon sn-menu" aria-expanded={menu} aria-label={menu ? '收起菜单' : '菜单'} onClick={() => setMenu((m) => !m)}>
+    <button type="button" ref={menuButton} aria-controls={menu || !onClose ? 'site-menu' : undefined} className="sn-icon sn-menu" aria-expanded={menu} aria-label={menu ? '收起菜单' : '菜单'} onClick={() => setMenu((m) => !m)}>
       <svg viewBox="0 0 24 24" aria-hidden="true">{menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
     </button>
   );
@@ -1190,8 +1194,9 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           {menuBtn}
         </div>
       </div>
-      {menu && (
-        <nav id="site-menu" className="sn-drop" aria-label="网页导航">
+      {/* 官网先写进 HTML：脚本没到也打得开（prerender-site.mjs 的 early） */}
+      {(menu || !onClose) && (
+        <nav id="site-menu" className="sn-drop" aria-label="网页导航" hidden={!menu}>
           {navLinks(true)}
           <a href="/about" onClick={goClose('about')}>
             关于我们
@@ -1202,7 +1207,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           {!onClose && page === 'welcome' && <a href="/" onClick={goClose('home')}>Wengua Labs 首页<i aria-hidden="true">›</i></a>}
           {!onClose && <a href="/about#en" lang="en" onClick={goClose('about', 'en')}>English<i aria-hidden="true">›</i></a>}
           {!onClose && !signedIn && !companyPage && <a className="sn-in-menu" href="/app">梅花登录<i aria-hidden="true">›</i></a>}
-          {!onClose && <button type="button" className="sn-tone" onClick={toggleTheme}>{dark ? '换成浅色' : '换成深色'}</button>}
+          {!onClose && <button type="button" className="sn-tone" suppressHydrationWarning onClick={toggleTheme}>{dark ? '换成浅色' : '换成深色'}</button>}
         </nav>
       )}
     </header>
@@ -1486,7 +1491,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           <section className="sh-sec alt" id="method">
             <div className="wrap">
               <p className="kicker">我们的方法</p>
-              <h2 className="sec"><span className="nw">把古籍断法，</span><span className="nw">做到每一种情形</span></h2>
+              <h2 className="sec"><span className="nw">把古籍断法</span><span className="nw">做到每一种情形</span></h2>
               <div className="sh-pillars">
                 <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。</p></article>
                 <article><small>02</small><h3>自己训练的易学模型</h3><p>在开源大模型上，专门用这些古籍再训练，只会按《梅花易数》的法子断卦，不是什么都聊的 AI。</p></article>

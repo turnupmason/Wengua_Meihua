@@ -26,7 +26,7 @@
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
 @font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
 @font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-b10dae8d.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-097acf71.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -207,7 +207,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <p>「我家」、起名收藏等默认只存在当前设备的浏览器里，清除浏览器数据或换设备会丢。iPhone 的 Safari 里，7&nbsp;天没打开本站，也可能被系统清掉。只担心这一条的，把黄历加到主屏幕就行。换设备、清数据也不想丢的，登录后到「设置」&#8288;›「存一份资料」打开「存到账号」，或者在同一处自己导出一份。有几样不存到账号，只在当前设备，要自己导出：日课单、名字带「客户」的那套「我家」、过世的人的生日和坟的朝向、家里有没有孕妇、拜哪几位神、人情账等，<a href="/privacy#save">看完整的</a>。选日时会把推算要用的条件发给服务器。退出登录时，打开了「存到账号」的，会问你留着还是清掉；没打开的，资料不会清掉。<a class="nw" href="/privacy#clear">看清除方法</a></p>
 
   <h2 id="cancel" tabindex="-1">取消订阅</h2>
-  <p>取消以后，已付的这一期结束前仍可使用，到期不再续费。试用期里取消不收钱，剩下几天照常能用，到试用结束那天为止。怕忘的，开通时可以把「试用到期」加到日历。</p>
+  <p>取消以后，已付的这一期结束前仍可使用，到期不再续费。试用期里取消不收钱，剩下几天照常能用，到试用结束那天为止。</p>
   <ul>
     <li><b>黄历，网页上买的：</b>右上角「我的」&#8288;›「我的账号」&#8288;›<span class="nw">「管理订阅」。</span></li>
     <li><b>梅花易数（上线后），网页上买的：</b>「会员」页&nbsp;›<span class="nw">「管理订阅」。</span></li>

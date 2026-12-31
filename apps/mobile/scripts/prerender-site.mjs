@@ -30,6 +30,8 @@ try {
   const signIn = "if(/access_token|refresh_token|error_description/.test(location.hash)||/[?&](code|error)=/.test(location.search))location.replace('/app'+location.search+location.hash)";
   // 夜间：正文画出来之前就换好底色，不先白一下。
   const night = "try{var t=localStorage.getItem('wengua.web.theme')}catch(e){}if(t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches){var s=document.currentScript,h=document.documentElement;s.parentNode.classList.add('dark');h.style.colorScheme='dark';h.style.backgroundColor=document.body.style.backgroundColor='#171f1d'}if(!/zh/i.test((navigator.languages||[navigator.language]).join()))document.documentElement.classList.add('no-zh');document.currentScript.remove()";
+  // 慢网：主脚本还没到（或没取到），菜单和深浅色也要能点。主脚本接手后（html.is-live）就不管了；属性改成和 WebWelcome 打开时一样，接手不闪。
+  const early = "document.addEventListener('click',function(e){var h=document.documentElement;if(h.classList.contains('is-live'))return;var t=e.target,m=document.querySelector('.sn-menu'),n=document.getElementById('site-menu'),w=document.querySelector('.ww');if(!m||!n)return;function open(o){m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'收起菜单':'菜单');n.hidden=!o;n.parentNode.classList.toggle('is-open',o)}if(m.contains(t))return open(n.hidden);if(t.closest('.sn-tone,.sn-icon')){var d=w.classList.toggle('dark'),c=d?'dark':'light',b=document.querySelector('.sn-icon:not(.sn-menu)');h.style.colorScheme=c;h.style.backgroundColor=document.body.style.backgroundColor=d?'#171f1d':'#f8f5ec';b.title=d?'换成浅色':'换成深色';b.setAttribute('aria-label',b.title);n.querySelector('.sn-tone').textContent=b.title;try{localStorage.setItem('wengua.web.theme',c)}catch(x){}return}if(!n.contains(t)||t.closest('a'))open(false)})";
   for (const [page, m] of Object.entries(SITE_META)) {
     const body = render(page).replace(/^(<div class="ww[^>]*>)/, `$1<script>${night}</script>`);
     if (!body.includes('</script>') || !body.includes('<h1')) throw new Error(`${page} 的正文没有出来`);
@@ -39,7 +41,7 @@ try {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<script>${signIn}</script>
+<script>${signIn};${early}</script>
 <title>${esc(m.title)}</title>
 <meta name="description" content="${esc(m.description)}" />
 <link rel="canonical" href="${url}" />

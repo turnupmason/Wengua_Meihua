@@ -42,4 +42,10 @@ for (const [from, to] of [['/huangli', '/huangli/'], ['/huangli?x=1', '/huangli/
   const r = await worker.fetch(new Request('https://wengualabs.com' + from), env);
   assert.equal(r.status, 301, from); assert.equal(r.headers.get('Location'), 'https://wengualabs.com' + to, from);
 }
+// 换版后没了的脚本、字体（k19）：网页版 Worker 回的是首页 HTML，改成 404 且不许存；真文件照给
+const html = { ...env, APP: { fetch: async (r) => new Response('x', { headers: { 'Content-Type': new URL(r.url).pathname === '/assets/ok.js' ? 'text/javascript' : 'text/html; charset=utf-8' } }) } };
+for (const [p, s] of [['/assets/old.js', 404], ['/fonts/old.woff2', 404], ['/meihua/assets/old.js', 404], ['/assets/ok.js', 200], ['/', 200]]) {
+  const r = await worker.fetch(new Request('https://wengualabs.com' + p), html);
+  assert.equal(r.status, s, p); if (s === 404) assert.equal(r.headers.get('Cache-Control'), 'no-store', p);
+}
 console.log('worker 404 check ok', isUnknownPage(new Request('https://x/a'), '/a'));

@@ -26,7 +26,7 @@
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
 @font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
 @font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-b10dae8d.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-097acf71.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -210,6 +210,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <li>RevenueCat：App 内购买与订阅的核对，以及网页购买的结账页面。</li>
   <li>Stripe：网页上银行卡、Apple Pay、Google Pay 付款的处理。</li>
   <li>Apple、Google：你选择用它们登录时的身份验证。</li>
+  <li>Google Workspace：我们的邮箱。登录验证码从这里寄出，你的来信也存在这里。</li>
 </ul>
 <p>我们不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
@@ -245,16 +246,19 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <li>第一项：「我家」（家里人的生日、出生时刻、出生地时区和称呼，孩子和长辈，你的性别、婚姻情况、父母是否健在，房子等处所的名字和朝向，店铺合伙人的称呼和出生年）、定好的日子（连同准备事项勾了哪些、办完后你的回答）、家里的日子、提醒怎么设的、起名收藏。</li>
   <li>第二项：问过的事和我的梦。</li>
 </ul>
-<p>永远不存的：日课单和客户的资料（名字里带「客户」的那套「我家」也不存），过世的人的生日、过世的日子和坟的朝向，家里有没有孕妇、预产期（过了那天，才当作孩子的生日存），拜哪几位神，人情账和每天顺不顺，「今天和 TA」里记的人，出车安排，你圈出来能办的日子，续保、剪发这类改过的日期，分享图片上加的一行字，推算试用填的内容，字号、深浅色这类设备设置，以及我们认得出来的涉及看病、受伤、轻生的提问。上面两项里没写到的，都不会存到账号；要带走，用「存一份资料」导出成文件。</p>
+<p>「家里的日子」里自己记的忌日，跟着第一项存；自己记的「拜的神」不存。</p>
+<p>不存的：日课单和客户的资料（名字里带「客户」的那套「我家」也不存）；办丧事、排做七时填的过世的人的生日、过世的日子和坟的朝向；家里有没有孕妇，以及预产期（勾着「家有孕妇」的，等你填了宝宝哪天出生，或过了预产期满六周，才当作孩子的生日存；没勾的，到了那天就当作孩子的生日存）；提醒里选了哪几位神；人情账和每天顺不顺，「今天和 TA」里记的人，出车安排，你圈出来能办的日子，续保、剪发这类改过的日期，分享图片上加的一行字，推算试用填的内容，字号、深浅色这类设备设置，以及我们认得出来的涉及看病、受伤、轻生的提问。上面两项里没写到的，都不会存到账号；要带走，用「存一份资料」导出成文件。</p>
 <p>这份资料存在 Cloudflare 的机房，机房位置由 Cloudflare 安排，可能不在你所在的国家或地区。它按账号分开存放，传送和存放都加密，只用来还给你本人，不做分析，不用于广告；除了存放它的 Cloudflare，不提供给第三方，法律要求的除外。为了能还给你，我们的服务器读得出这份资料，所以这不是只有你自己能解开的端到端加密。</p>
 <p>几台设备都打开的，资料会合在一起：同一项以后改的为准，删掉的在各台设备上一起删掉。为此，删掉的那一项会留一个不带内容的记号，但记号里仍有这一项的编号（例如日期、称呼），最多留约 180&nbsp;天。</p>
 <p>随时可以关掉。关掉时会问你账号里的那份要不要一起删；选删除，马上就取不到了。Cloudflare 为防故障保留的历史备份最多再留 30&nbsp;天，到期自动清除，这期间我们不会拿它来恢复你已经删掉的资料。删除账号会一起删除这份资料。连续一年没有任何设备来存取过，也会自动删除。</p>
 <p>打开了「存到账号」的，退出登录时会问你这台设备上的资料留着还是清掉。</p>
 
-<h3>提醒、手机日历、罗盘和反馈</h3>
+<h3>提醒、手机日历和罗盘</h3>
 <p>iPhone App 里的提醒和桌面小组件，都在你的手机上排好，不经过我们的服务器。</p>
 <p>把提醒订到手机日历，用的是一个网址。你的日历服务（如苹果、Google）会定时来取，网址里只有你勾了哪几样提醒、选了哪几位神、几点响、简繁和所在时区，没有生日和称呼。把定好的日子、家里人的生日和忌日放进手机日历的，那几条由你的日历保管；日历和家人共用的，家人看得到。</p>
-<p>用罗盘量朝向时，手机的方向读数只在手机上用，不上传。写反馈是从你自己的邮箱寄给我们，我们会收到你的邮箱地址和你写的内容，只用来回复和改进。</p>
+<p>用罗盘量朝向时，手机的方向读数只在手机上用，不上传。</p>
+<h3 id="mail">写信给我们</h3>
+<p>写反馈、问退款、查订单、要求查看或删除资料、让我们到时通知你，都是从你自己的邮箱寄来，我们会收到你的邮箱地址和你写的内容。这些只用来回复、确认是你本人、查订单和退款、改进产品，以及发你要的那一次通知。信存在我们的 Google 邮箱（Google Workspace）里；想删掉来往的信，来信说一声就删，法律要求留的除外。</p>
 
 <h3>分享</h3>
 <p>分享图片和文字在当前设备生成，由你主动发出。提醒中可能写有家人称呼、生肖或生年干支，图片还可能带有你加的一行字。发送前请先核对内容。</p>
@@ -278,7 +282,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <p>政策如有变更，会在本页更新并注明日期；重大变更会另行在 App 或网站上提示。有任何问题，请写信至 <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
 
 <h2 id="history" tabindex="-1">更新记录</h2>
-<p class="date">首次生效：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;3&nbsp;日；2026&nbsp;年&nbsp;12&nbsp;月&nbsp;9&nbsp;日加<span class="nw">「问卦•黄历」</span>一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;12&nbsp;日补充未同步资料、黄历推算与分享内容、取消订阅的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日加「存到账号」一节，补写设备上保存的几样资料，以及提醒、手机日历、罗盘和反馈；写明网站访问统计、不登录订阅时的匿名编号，以及两款各自删除账号的位置。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;30&nbsp;日写明付款时填的邮箱由谁保存、服务器怎样自动处理起卦记录，以及删除账号不会停掉订阅；同日写明支付服务商自己保留的付款记录不随账号删除，以及法律要求时的例外；补写预产期、是不是一个人和几项推算发给服务器的内容；补全设备上保存哪些资料、清除时清掉哪些、哪些不存到账号。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;31&nbsp;日写全访问统计记哪几样、账号服务商那里存哪几样，以及黄历会自动避开过年那几天。</p>
+<p class="date">首次生效：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;3&nbsp;日；2026&nbsp;年&nbsp;12&nbsp;月&nbsp;9&nbsp;日加<span class="nw">「问卦•黄历」</span>一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;12&nbsp;日补充未同步资料、黄历推算与分享内容、取消订阅的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日加「存到账号」一节，补写设备上保存的几样资料，以及提醒、手机日历、罗盘和反馈；写明网站访问统计、不登录订阅时的匿名编号，以及两款各自删除账号的位置。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;30&nbsp;日写明付款时填的邮箱由谁保存、服务器怎样自动处理起卦记录，以及删除账号不会停掉订阅；同日写明支付服务商自己保留的付款记录不随账号删除，以及法律要求时的例外；补写预产期、是不是一个人和几项推算发给服务器的内容；补全设备上保存哪些资料、清除时清掉哪些、哪些不存到账号。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;31&nbsp;日写全访问统计记哪几样、账号服务商那里存哪几样，以及黄历会自动避开过年那几天；加「写信给我们」一节，写明预产期什么时候才当作孩子的生日存。</p>
 <a class="back-top" href="#top">回到顶部 ↑</a>
 <h2 class="en-title" id="english" tabindex="-1" lang="en">Wengua Privacy Policy</h2>
 <div lang="en">
@@ -310,6 +314,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <li>RevenueCat: confirming in-app purchases and subscriptions, and the checkout page for web purchases.</li>
   <li>Stripe: card, Apple Pay and Google Pay payments made on the web.</li>
   <li>Apple and Google: verifying your identity when you sign in with them.</li>
+  <li>Google Workspace: our email. Sign-in codes are sent from it, and messages you send us are kept in it.</li>
 </ul>
 <p>We show no ads, do not track you across other apps or websites, and do not sell personal information.</p>
 
@@ -345,16 +350,19 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <li>Part one: My family (birth dates, birth times, birthplace time zones and what you call family members; children and elders; your sex, whether you are married, engaged or on your own, and whether parents are living; names and facing directions of your home and other places; what you call your business partners and their birth years), dates you have settled on (with the preparations you ticked off and how you said it went), family dates, reminder settings and saved baby names.</li>
   <li>Part two: questions you have asked, and your dreams.</li>
 </ul>
-<p>We never store the following there: date reports (for your own family or for clients) and client details (including any “My family” set with <span lang="zh-Hans">客户</span>, “client”, in its name); a deceased person’s birth date, date of death and the grave’s facing direction; whether someone in the family is pregnant, and the due date (once that day has passed it is stored as the child’s birth date); which deities you follow; your gift ledger and daily good-or-bad notes; the person you saved under “<span lang="zh-Hans">今天和</span> TA” (Today with someone); your driving schedule; the dates you marked as possible; dates you have changed for things such as insurance renewals and haircuts; the extra line you add to a share image; what you entered for a free trial of a tool; device settings such as text size and colors; and questions we recognize as being about illness, injury or self-harm. Anything not named in the two parts above is not stored in your account; to take it with you, export a file with “Save a copy”.</p>
+<p>Memorial days you add yourself to your family dates are stored with part one; deities you add there are not.</p>
+<p>We do not store the following there: date reports (for your own family or for clients) and client details (including any “My family” set with <span lang="zh-Hans">客户</span>, “client”, in its name); a deceased person’s birth date, date of death and the grave’s facing direction that you enter for funeral matters; whether someone in the family is pregnant, and the due date (while “<span lang="zh-Hans">家有孕妇</span>”, expecting, is ticked, it is stored as the child’s birth date only after you enter the day the baby was born, or six weeks after the due date; if it is not ticked, from that day on); which deities you chose for reminders; your gift ledger and daily good-or-bad notes; the person you saved under “<span lang="zh-Hans">今天和</span> TA” (Today with someone); your driving schedule; the dates you marked as possible; dates you have changed for things such as insurance renewals and haircuts; the extra line you add to a share image; what you entered for a free trial of a tool; device settings such as text size and colors; and questions we recognize as being about illness, injury or self-harm. Anything not named in the two parts above is not stored in your account; to take it with you, export a file with “Save a copy”.</p>
 <p>This copy is kept in Cloudflare’s data centers. Cloudflare decides the location, which may be outside your country or region. It is stored separately for each account and is encrypted in transit and at rest. We use it only to return it to you. We do not analyze it or use it for advertising. Apart from Cloudflare, which stores it, we do not provide it to third parties unless the law requires it. Our server has to be able to read the copy in order to return it, so this is not end-to-end encryption that only you can unlock.</p>
 <p>If you turn it on for several devices, their records are combined: the latest change to an item wins, and an item you delete is deleted on every device. To make that work, a deleted item leaves a marker without its content for up to about 180 days; the marker still contains the item’s key (for example a date or a family name you use).</p>
 <p>You can turn it off at any time. We then ask whether to delete the copy in your account as well; if you choose to delete it, it can no longer be retrieved. Cloudflare’s disaster-recovery history is kept for up to 30 more days and then expires; we will not use it to bring back what you deleted. Deleting your account deletes this copy too. If no device has used the copy for a year, it is deleted automatically.</p>
 <p>If you have turned it on, we ask at sign-out whether to keep or clear the records on that device.</p>
 
-<h3>Reminders, phone calendar, compass and feedback</h3>
+<h3>Reminders, phone calendar and compass</h3>
 <p>Reminders and Home Screen widgets in the iPhone app are prepared on your phone and do not go through our server.</p>
 <p>Subscribing to reminders in your phone’s calendar uses a web address. Your calendar service (such as Apple or Google) fetches it regularly. The address contains only which reminders and deities you chose, the alert time, simplified or traditional characters, and your time zone; it contains no birth dates or names. Chosen dates and family birthdays or memorial days you add to your calendar are kept by that calendar, and family members who share it can see them.</p>
-<p>When you use the compass to measure a facing direction, the readings stay on your phone. Feedback is sent from your own email account: we receive your email address and what you wrote, and use them only to reply and to improve the product.</p>
+<p>When you use the compass to measure a facing direction, the readings stay on your phone.</p>
+<h3>Writing to us</h3>
+<p>When you send feedback, ask about a refund or an order, ask to see or delete your data, or ask us to let you know about something, you write from your own email account, and we receive your address and what you wrote. We use them only to reply, to confirm it is you, to look up orders and make refunds, to improve the product, and to send the one notice you asked for. Messages are kept in our Google Workspace mailbox; write to us if you want them deleted, and we will delete them unless the law requires us to keep them.</p>
 
 <h3>Sharing</h3>
 <p>You choose whether to send images and text generated on your device. Reminders may include family members’ names or nicknames, zodiac animals or birth-year stem-branches. An image may also include a line you added. Review the content before sending it.</p>
@@ -377,7 +385,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <p>The cases in the “<span lang="zh-Hans">公开对照</span>” (public record) on our website come from public web pages; we show a link to the original post and the poster’s public username. If you are the poster and want yours removed, write to us and we will delete it.</p>
 <p>If this policy changes, we will update this page and its date, and point out significant changes in the app or on the website. Questions: <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>.</p>
 <h2 id="history-en" tabindex="-1">Update history</h2>
-<p class="date">First effective December 3, 2026; section 6 on Wengua Almanac (<span class="nw"><span lang="zh-Hans">问卦•黄历</span></span>) added December 9, 2026, and sign-in, payment, Almanac membership and share-link details updated the same day. Clarified unsynced records, Almanac calculations and sharing, and cancellation on December 12, 2026. December 29, 2026: added “Save to account”, further records kept on the device, and reminders, phone calendar, compass and feedback. On the same day we also described the website’s visit statistics, the anonymous ID used when you subscribe without signing in, and where to delete your account in each product. December 30, 2026: stated who keeps the email entered at checkout, how the server processes casts automatically, and that deleting an account does not stop a subscription; also that payment records kept by the payment providers are not deleted with the account, and the exception where the law requires disclosure; and added what is sent to our server for due dates, for whether “My family” is just you, and for several tools; and completed the lists of what is kept on your device, what clearing removes, and what is not stored in your account. December 31, 2026: listed everything the visit statistics record, what our account storage provider holds, and that the Almanac avoids the days around Lunar New Year.</p>
+<p class="date">First effective December 3, 2026; section 6 on Wengua Almanac (<span class="nw"><span lang="zh-Hans">问卦•黄历</span></span>) added December 9, 2026, and sign-in, payment, Almanac membership and share-link details updated the same day. Clarified unsynced records, Almanac calculations and sharing, and cancellation on December 12, 2026. December 29, 2026: added “Save to account”, further records kept on the device, and reminders, phone calendar, compass and feedback. On the same day we also described the website’s visit statistics, the anonymous ID used when you subscribe without signing in, and where to delete your account in each product. December 30, 2026: stated who keeps the email entered at checkout, how the server processes casts automatically, and that deleting an account does not stop a subscription; also that payment records kept by the payment providers are not deleted with the account, and the exception where the law requires disclosure; and added what is sent to our server for due dates, for whether “My family” is just you, and for several tools; and completed the lists of what is kept on your device, what clearing removes, and what is not stored in your account. December 31, 2026: listed everything the visit statistics record, what our account storage provider holds, and that the Almanac avoids the days around Lunar New Year; added “Writing to us” and stated when a due date is stored as a child’s birth date.</p>
 </div>
   <a class="back-top" href="#top"><span lang="zh-Hans">回到顶部</span> · Back to top ↑</a>
   </div>
