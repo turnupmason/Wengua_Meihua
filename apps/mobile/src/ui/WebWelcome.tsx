@@ -209,7 +209,7 @@ const VS_ROWS: [string, string, string, string, string][] = [
   ['同一卦，不同的事', '大多同一段话', '看提问怎么写', '看测算师', '按所问之事分开写，面试、复合、寻宠各不相同'],
   ['月份不同', '多不区分', '多不区分', '因人而异', '十二月令旺衰分开写，轻重、结论随之不同'],
   ['同一盘问两次', '同一段通用话', '答案可能前后不一', '因人而异', '谁来问都是同一篇，结论一致'],
-  ['什么时候应验', '很少给', '常常含糊', '有的给，少写依据', '换算成具体日期，写明何事、吉凶'],
+  ['什么时候应验', '很少给', '常常含糊', '有的给，少写依据', '换算成具体日期，写明何事、吉凶；准不准还没对照过'],
   ['引文可不可靠', '不一定注出处', '可能编造出处', '多凭口授', '卦辞、爻辞、古注逐字对照原典，附出处'],
   ['能不能自己核对', '难以核对', '难以核对', '难以核对', '详断列出体用、旺衰与条文出处，可逐条核对'],
   ['准不准，敢不敢公开', '少见公开', '少见公开', '多只展示好评', '网上公开卦例逐一对照，断错的也列出来'],
@@ -749,11 +749,12 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
               <p><a href="/huangli/app/">Open the almanac (in Chinese) ›</a></p>
             </div>
             <div>
-              <h3>Wengua · Plum Blossom I Ching <span className="nw">(<span lang="zh-Hans">问卦•梅花易数</span>)</span></h3>
-              <p>Coming soon on iPhone and the web. Choose your question from the app’s list (ten to start with), cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written from classical rules by a model we trained on top of an open-source one, checked by AI, then read and approved one by one by a person before release. We also checked it against {caseTop.total} charts found online and list every one, including the {caseTop.opposite} it got wrong.</p>
+              <h3 id="en-mh">Wengua · Plum Blossom I Ching <span className="nw">(<span lang="zh-Hans">问卦•梅花易数</span>)</span></h3>
+              <p>Coming soon on iPhone and the web. Choose your question from the app’s list (ten to start with), cast the hexagram by the Plum Blossom method, and get a reading, in Chinese, written for exactly that chart. Each question has a reading for every hexagram, moving line and month — 4,608 charts. The readings are written from classical rules by a model we trained on top of an open-source one, checked by AI, then read and approved one by one by a person before release. We also checked it against {caseTop.total} charts found online: {caseTop.same} right, {caseTop.total - caseTop.same - caseTop.opposite} unclear, {caseTop.opposite} wrong. The outcomes are what the posters reported; it is a small sample, not an accuracy rate. <a href="/meihua#proof">See every one (in Chinese) ›</a></p>
+              <p><b>Price.</b> Not on sale yet. At launch: one cast a day free; membership US$14.99 a month (three casts a day) or US$69.99 a year (five a day), with the Almanac’s member features included.</p>
             </div>
           </div>
-          <p>Contact: <a href={MAIL}>support@wengualabs.com</a>. We reply within two business days.</p>
+          <p>Contact: <a href={MAIL}>support@wengualabs.com</a>. We reply within two business days. Both apps are traditional folk culture, for reference only.</p>
           <p className="co-en-links">In English: <a href="/support#english">Help</a><a href="/terms#english">Terms of Use</a><a href="/privacy#english">Privacy Policy</a></p>
         </div>
       </section>
@@ -1402,6 +1403,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <div className="wrap sh-hero-in">
               <div className="sh-hero-copy">
                 {/* 顶栏已写全名，这里只说状态 */}
+                <p className="en-in" lang="en"><a href="/about#en-mh">In English ›</a></p>
                 {!MEIHUA_OPEN && <p className="sh-eyebrow is-soon">起卦即将上线</p>}
                 <h1>
                   <span>一件事，一卦，</span>

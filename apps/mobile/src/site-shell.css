@@ -79,8 +79,9 @@ html.is-site body { overscroll-behavior: auto; }
   .ww:not(.is-app) .hm-in { align-items: center; }
   .ww:not(.is-app) .hm-in > div { padding-bottom: 64px; }
   .ww:not(.is-app) .hm-oath { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 32px; margin-top: 32px; font-size: 16px; }
-  .ww:not(.is-app) .hm-phone { height: 580px; }
+  .ww:not(.is-app) .hm-phone { height: 590px; } /* 下沿正好落在月历两行之间，不切半个「平」字；换了图要重量 */
 }
+@media (min-width: 1440px) { .ww:not(.is-app) .hm-in h1 { font-size: 58px; } .ww:not(.is-app) .hm-in h1 + p { font-size: 18px; } }
 
 /* 产品：首屏是深色，这一段换纸色，两段分得开；两张卡逐行对齐 */
 .ww.ww:not(.is-app) .sh-hero.co-band { --key: #1d2c28; --on-key: #f8f5ec; padding: 64px 0 56px; border: 0; background: var(--xuan); color: var(--mo); }
@@ -186,7 +187,7 @@ html.is-site body { overscroll-behavior: auto; }
 @media (min-width: 720px) and (max-width: 899px) {
   .ww:not(.is-app) .hm-in { grid-template-columns: minmax(0, 1fr) 264px; gap: 32px; align-items: center; }
   .ww:not(.is-app) .hm-in > div { padding-bottom: 48px; }
-  .ww:not(.is-app) .hm-phone { width: 264px; height: 440px; }
+  .ww:not(.is-app) .hm-phone { width: 264px; height: 469px; }
   .ww:not(.is-app) .hm-ctas .btn { min-width: 9em; }
 }
 /* 段内链接不撑高那一行，点按区用上下内边距撑 */

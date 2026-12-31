@@ -711,7 +711,7 @@
 @media (max-width: 899px) { .ww .hm-ctas .btn { flex: 1 1 calc(50% - 5px); min-width: max-content; } } /* 文字放大放不下就各占一行 */
 .ww .hm-oath { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--ya); }
 .ww .hm-oath li::before { content: ''; display: inline-block; width: 5px; height: 9px; margin: 0 8px 2px 2px; border: solid var(--jin); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.ww .hm-phone { display: block; width: min(300px, 100%); height: 330px; margin: 0 auto; clip-path: inset(-40px -90px 0); /* 只裁下边：「示例」骑在上框 */ border: 6px solid #0d1513; border-bottom: 0; border-radius: 30px 30px 0 0; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .65); }
+.ww .hm-phone { display: block; width: min(300px, 100%); height: 326px; margin: 0 auto; clip-path: inset(-40px -90px 0); /* 只裁下边：「示例」骑在上框 */ border: 6px solid #0d1513; border-bottom: 0; border-radius: 30px 30px 0 0; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .65); }
 .ww .hm-phone { position: relative; } .ww .hm-phone::after { content: '示例'; position: absolute; top: 0; left: 50%; translate: -50% -50%; padding: 0 8px; border: 1px solid #8a7a55; border-radius: 6px; background: #f7f4ea; color: #5c4a20; font: 400 13px/22px var(--sans, sans-serif); }
 .ww .hm-phone img { display: block; width: 100%; height: auto; border-radius: 24px 24px 0 0; }
 .ww:not(.is-app) .co-hero + .co-band { background: #1a2723; border-top: 1px solid var(--gold-rule); }
