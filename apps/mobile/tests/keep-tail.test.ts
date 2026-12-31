@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keepTail } from '../src/keepTail';
+import { keepTail, wholeWords } from '../src/keepTail';
 
 describe('keepTail', () => {
   it('joins the last two characters of a paragraph, once; skips short labels and Latin endings', () => {
@@ -22,5 +22,10 @@ describe('keepTail', () => {
       '问卦',
       '择日与易学古\u2060籍陆\u2060续推\u2060出，看古籍不收\u2060费', // 常用词不拆两行；链接的名字不动
     ]);
+  });
+  it('标题里的词不拆在两行（第十九轮盲审：和／好吗、试／用期、科／目二）', () => {
+    const whole = (t: string, w: string) => wholeWords(t).includes([...w].join('\u2060'));
+    for (const [t, w] of [['跟对象还能和好吗', '和好'], ['试用期将满', '试用期'], ['科目二考试能否一把过', '科目二'], ['能否转正', '转正'], ['面试结果如何', '如何'], ['这周去找她提复合', '复合']]) expect(whole(t, w), t).toBe(true);
+    expect(wholeWords('跟对象还能和好吗')).not.toContain('能\u2060和');
   });
 });

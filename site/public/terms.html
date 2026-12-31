@@ -112,7 +112,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 .doc-body { min-width: 0; max-width: 720px; overflow-wrap: break-word; }
 .doc-body h2 { margin: 48px 0 10px; font: 400 24px/1.45 var(--song); letter-spacing: .03em; text-wrap: balance; }
 .doc-body h3 { margin: 28px 0 4px; font: 600 17px/1.6 var(--sans); }
-.doc-body :is(h2, h3, h4)[id] { scroll-margin-top: 88px; }
+.doc-body [id] { scroll-margin-top: 88px; }
 .doc-body > :first-child, .doc-body h2 + h3 { margin-top: 0; }
 .doc-body :is(p, li) { margin: 8px 0; color: var(--mo-2); }
 .doc-body :is(ul, ol) { padding-left: 1.3em; }
@@ -129,6 +129,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   .page-index a:hover { color: var(--mo); }
   .page-index a[aria-current] { border-color: var(--tong); color: var(--mo); font-weight: 600; }
 }
+@media (max-height: 420px) { .sn { position: static !important; } }
 @media (max-height: 480px) { .head .in { padding-top: 16px; padding-bottom: 14px; } .head h1 { font-size: 30px; } }
 
 /* 404 的三个去处 */
@@ -193,7 +194,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <p>两款产品共用同一个问卦账号，可用 Apple、Google 或邮箱登录。请保管好你的登录方式；用你的账号进行的操作，视为你本人的操作。发现账号被他人使用，请尽快写信告诉我们。</p>
 <p>你可以在自己家人（如父母、配偶）的设备上登录同一个账号，供家人一起使用；这些操作同样视为你本人的操作。账号不得转让、出租或出售给他人。</p>
 <p>本服务不面向 13 岁以下儿童。未成年人请在父母或监护人同意后使用。</p>
-<p>你可以随时在 App 或网页版里删除账号，删除的范围见隐私政策。删除账号不会自动取消订阅，请先按第四条取消。已经删除账号的：网页上购买的，可用付款邮件里的链接取消，或来信；App 内购买的，仍在 iPhone 的「设置」› 你的名字 ›「订阅」里取消。</p>
+<p>你可以随时在 App 或网页版里删除账号，删除的范围见隐私政策。删除账号不会自动取消订阅，请先按第四条取消。已经删除账号的：网页上购买的，可用付款邮件里的链接取消，或来信；App 内购买的，仍在 iPhone 的「设置」&#8288;› 你的名字&nbsp;›「订阅」里取消。</p>
 
 <h2 id="membership" tabindex="-1">三、会员订阅与免费试用</h2>
 <p>部分功能需要会员。各产品的会员内容、价格和周期，以购买页面显示的为准；购买前请看清。会员供你本人、按第二条在你账号上一起使用的家人使用，也可用于你自己公司、店铺的事；择日师可以用它替客户择日、出具日课表并收取自己的费用。账号和会员本身不得转让、出租或转售。</p>
@@ -203,7 +204,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 <h2 id="renew" tabindex="-1">四、自动续费与取消</h2>
 <ul>
   <li><b>在 App 内购买</b>：付款从你的 Apple 账户扣除。订阅会自动续费，除非你在本期结束前至少 24&nbsp;小时关闭自动续费。可在 Apple 账户设置的「订阅」中管理或取消。</li>
-  <li><b>在网页上购买</b>：用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 经 RevenueCat 处理。订阅到期自动续费，可随时在网页版的「管理订阅」里取消（<span class="nw">问卦•梅花易数</span>在「会员」页，<span class="nw">问卦•黄历</span>在右上角「我的」›「我的账号」里），或用付款后收到的邮件里的链接取消。</li>
+  <li><b>在网页上购买</b>：用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 经 RevenueCat 处理。订阅到期自动续费，可随时在网页版的「管理订阅」里取消（<span class="nw">问卦•梅花易数</span>在「会员」页，<span class="nw">问卦•黄历</span>在右上角「我的」&#8288;›「我的账号」里），或用付款后收到的邮件里的链接取消。</li>
 </ul>
 <p>取消后，已付的这一期结束前仍可使用会员功能，到期后不再续费。价格如有调整，会依法律和 Apple 的规则事先告知；你不同意的，可在下次续费前取消。</p>
 
@@ -282,7 +283,7 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
 
 <h2>3. Memberships and free trials</h2>
 <p>Some features require a membership. What each membership includes, its price and its period are as shown on the purchase page; please check them before you buy. A membership is for you and the family members who use your account under section 2, and you may also use it for your own business; a date-selection practitioner may use it to choose dates and prepare date reports for clients and charge for that work. The account and the membership themselves may not be transferred, rented or resold.</p>
-<p>Free trials: where a plan offers one, cancel during the trial and nothing is charged (if you started it in an app, cancel at least 24 hours before the trial ends, or Apple may already have charged you); if not canceled, it becomes a paid subscription when the trial ends. One free trial per account, counted separately for the Almanac and Plum Blossom (per Apple Account for in-app purchases). For the Almanac trial see section 11.</p>
+<p>Free trials: where a plan offers one, cancel during the trial and nothing is charged (if you started it in an app, cancel at least 24 hours before the trial ends, or Apple may already have charged you); if not canceled, it automatically becomes a paid subscription and charging starts when the trial ends. One free trial per account, counted separately for the Almanac and Plum Blossom (per Apple Account for in-app purchases). For the Almanac trial see section 11.</p>
 <p>If tax is added, the payment confirmation page shows it, and the total there applies.</p>
 
 <h2>4. Automatic renewal and cancellation</h2>
