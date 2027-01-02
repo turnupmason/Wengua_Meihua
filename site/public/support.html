@@ -40,7 +40,7 @@
 @media screen { html.dark { --xuan: #171f1d; --xuan-2: #1c2623; --mo: #f1ebdd; --mo-2: #d9d1c0; --mo-3: #bbb3a2; --tong: #c9a86a; --rule: rgba(237, 227, 200, .2); color-scheme: dark; } } /* 深色只管屏幕，打印照浅色 */
 * { box-sizing: border-box; }
 html { background: #1d2c28; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--xuan); color: var(--mo); font: 16px/1.8 var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--xuan); color: var(--mo); font: 1rem/1.8 var(--sans); -webkit-font-smoothing: antialiased; }
 [lang="en"] { --sans: 'WenguaDotBody', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-family: var(--sans); } /* 英文的引号用西文字形 */
 a { color: inherit; text-decoration-color: var(--jin); text-underline-offset: 4px; }
 :focus-visible { outline: 2px solid var(--tong); outline-offset: 3px; border-radius: 4px; }
@@ -48,9 +48,9 @@ a { color: inherit; text-decoration-color: var(--jin); text-underline-offset: 4p
 .nw { white-space: nowrap; }
 /* 版心：内容最宽 1152，左右留白手机 16、宽屏 24；横屏刘海另外让开 */
 .in { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
-@media (min-width: 720px) { .in { padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left)); } }
+@media (min-width: 45em) { .in { padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left)); } }
 
-.sn-skip { position: fixed; z-index: 21; top: 6px; left: max(8px, env(safe-area-inset-left)); transform: translateY(-150%); padding: 0 16px; line-height: 48px; border-radius: 8px; background: var(--ya); color: #1d2c28; }
+.sn-skip { position: fixed; z-index: 21; top: 6px; left: max(8px, env(safe-area-inset-left)); transform: translateY(-150%); padding: 0 16px; line-height: 3rem; border-radius: 8px; background: var(--ya); color: #1d2c28; }
 .sn-skip:focus { transform: none; }
 .sn { position: sticky; top: 0; z-index: 20; background: #1d2c28; border-bottom: 1px solid var(--gold-rule); color: var(--ya); }
 .sn a, .sf a { text-decoration: none; }
@@ -58,8 +58,8 @@ a { color: inherit; text-decoration-color: var(--jin); text-underline-offset: 4p
 .sn-brand { display: flex; align-items: center; gap: 10px; flex: 0 1 auto; min-width: 0; min-height: 44px; margin-right: auto; }
 .sn-brand svg, .sf-brand svg { flex: none; width: 22px; height: 24px; fill: var(--jin); }
 .sn-brand span { display: flex; flex-direction: column; line-height: 1.1; }
-.sn-brand b { font: 400 18px/1.2 var(--song); letter-spacing: .18em; }
-.sn-brand small { margin-top: 2px; font: 600 13px/1.2 var(--sans); letter-spacing: .06em; white-space: nowrap; color: var(--jin); }
+.sn-brand b { font: 400 1.125rem/1.2 var(--song); letter-spacing: .18em; }
+.sn-brand small { margin-top: 2px; font: 600 0.8125rem/1.2 var(--sans); letter-spacing: .06em; white-space: nowrap; color: var(--jin); }
 .sn-links { display: none; }
 .sn-act { display: flex; align-items: center; gap: 6px; flex: none; }
 .sn-icon { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ya-2); cursor: pointer; list-style: none; }
@@ -68,28 +68,28 @@ a { color: inherit; text-decoration-color: var(--jin); text-underline-offset: 4p
 .sn-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 html:not(.dark) .sun, html.dark .moon, .sn-menu .x, .sn-menu[open] .bars { display: none; }
 .sn-menu[open] .x { display: block; }
-.sn .sn-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #f1ebdd; color: #171f1d; font-weight: 600; font-size: 16px; white-space: nowrap; }
+.sn .sn-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #f1ebdd; color: #171f1d; font-weight: 600; font-size: 1rem; white-space: nowrap; }
 .sn .sn-go:hover { filter: brightness(1.06); }
 :is(a, button, summary):active { opacity: .6; } /* 手机点按有反应，和首页一样 */
 .sn-menu { margin-right: -12px; } /* 图标本身落在版心线上，点按区往外伸 */
 .sn-menu[open] summary { background: rgba(216, 189, 134, .16); color: var(--jin); }
 .sn-menu nav { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 61px); overflow-y: auto; padding: 4px 16px 14px; background: #1d2c28; border-bottom: 1px solid var(--gold-rule); }
 .sn-menu nav a { display: flex; align-items: center; justify-content: space-between; min-height: 50px; border-bottom: 1px solid rgba(216, 189, 134, .12); }
-.sn-menu nav a::after { content: '›'; color: var(--jin); font-size: 20px; }
+.sn-menu nav a::after { content: '›'; color: var(--jin); font-size: 1.25rem; }
 .sn [aria-current] { color: var(--jin); }
 :is(.sn, .sf, .head) :focus-visible { outline-color: var(--jin); }
-@media (min-width: 720px) { .sn-menu nav { padding: 4px 24px 14px; } }
-@media (min-width: 1000px) {
+@media (min-width: 45em) { .sn-menu nav { padding: 4px 24px 14px; } }
+@media (min-width: 62.5em) {
   .sn-in { gap: 28px; min-height: 68px; }
-  .sn-links { display: flex; gap: 22px; font-size: 16px; color: var(--ya-2); white-space: nowrap; }
+  .sn-links { display: flex; gap: 22px; font-size: 1rem; color: var(--ya-2); white-space: nowrap; }
   .sn-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
   .sn-links a:hover { color: var(--jin); }
   .sn-act { gap: 8px; }
   .sn-menu { display: none; }
 }
-@media (min-width: 1000px) and (max-width: 1079px) { .sn-links { gap: 14px; } } /* 和首页同 */
-@media (max-width: 374px) { .sn-in, .sn-act { gap: 2px; } .sn .sn-go { padding: 0 12px; } }
-@media (max-width: 359px) { .sn-brand small { display: none; } } /* 小手机上收起第二行，和首页一样 */
+@media (min-width: 62.5em) and (max-width: 67.4375em) { .sn-links { gap: 14px; } } /* 和首页同 */
+@media (max-width: 23.375em) { .sn-in, .sn-act { gap: 2px; } .sn .sn-go { padding: 0 12px; } }
+@media (max-width: 22.4375em) { .sn-brand small { display: none; } } /* 小手机上收起第二行，和首页一样 */
 .effective { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 .when a, .effective a { display: inline-block; padding: 10px 0; margin: -10px 0; }
 a, button, summary { -webkit-tap-highlight-color: transparent; }
@@ -98,32 +98,32 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 /* 页头：四页同一条墨绿带 */
 .head { background: linear-gradient(160deg, #24362f, #1d2c28 60%); color: var(--ya); }
 .head .in { padding-top: 36px; padding-bottom: 32px; }
-.head h1 { margin: 0; font: 400 34px/1.36 var(--song); letter-spacing: .02em; text-wrap: balance; }
+.head h1 { margin: 0; font: 400 2.125rem/1.36 var(--song); letter-spacing: .02em; text-wrap: balance; }
 .head p { margin: 10px 0 0; max-width: 45em; color: var(--ya-2); }
-.head .code { margin: 0 0 6px; font-size: 15px; color: var(--jin); }
-.head .when { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px; }
-@media (min-width: 720px) { .head .in { padding-top: 64px; padding-bottom: 56px; } .head h1 { font-size: 44px; } }
-@media (min-width: 1024px) { .head h1 { font-size: 48px; } }
+.head .code { margin: 0 0 6px; font-size: 0.9375rem; color: var(--jin); }
+.head .when { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 0.9375rem; }
+@media (min-width: 45em) { .head .in { padding-top: 64px; padding-bottom: 56px; } .head h1 { font-size: 2.75rem; } }
+@media (min-width: 64em) { .head h1 { font-size: 3rem; } }
 
 /* 正文：左边目录跟着走，右边长文约 720 宽 */
 main { flex: 1 0 auto; }
 main.in { padding-top: 12px; padding-bottom: 64px; }
-.page-index { display: flex; flex-wrap: wrap; gap: 0; margin-inline: -10px; margin-bottom: 20px; background: linear-gradient(var(--rule), var(--rule)) 10px 100% / calc(100% - 20px) 1px no-repeat; font-size: 15px; }
+.page-index { display: flex; flex-wrap: wrap; gap: 0; margin-inline: -10px; margin-bottom: 20px; background: linear-gradient(var(--rule), var(--rule)) 10px 100% / calc(100% - 20px) 1px no-repeat; font-size: 0.9375rem; }
 .page-index a { display: inline-flex; align-items: center; padding: 0 10px; min-width: 44px; min-height: 44px; color: var(--mo-2); }
 .doc-body { min-width: 0; max-width: 720px; overflow-wrap: break-word; }
-.doc-body h2 { margin: 48px 0 10px; font: 400 24px/1.45 var(--song); letter-spacing: .03em; text-wrap: balance; }
-.doc-body h3 { margin: 28px 0 4px; font: 600 17px/1.6 var(--sans); }
+.doc-body h2 { margin: 48px 0 10px; font: 400 1.5rem/1.45 var(--song); letter-spacing: .03em; text-wrap: balance; }
+.doc-body h3 { margin: 28px 0 4px; font: 600 1.0625rem/1.6 var(--sans); }
 .doc-body [id] { scroll-margin-top: 88px; }
 .doc-body > :first-child, .doc-body h2 + h3 { margin-top: 0; }
 .doc-body :is(p, li) { margin: 8px 0; color: var(--mo-2); }
 .doc-body :is(ul, ol) { padding-left: 1.3em; }
 .doc-body b { color: var(--mo); }
-.doc-body .date { font-size: 15px; color: var(--mo-3); }
-.doc-body .en-title { margin-top: 0; padding-top: 48px; border-top: 1px solid var(--rule); font-size: 30px; }
+.doc-body .date { font-size: 0.9375rem; color: var(--mo-3); }
+.doc-body .en-title { margin-top: 0; padding-top: 48px; border-top: 1px solid var(--rule); font-size: 1.875rem; }
 .contact { padding: 16px 20px; border: 1px solid var(--rule); border-radius: 12px; background: var(--xuan-2); }
-.contact :is(span, p) { display: block; margin: 0; font-size: 15px; color: var(--mo-2); }
-.back-top { display: inline-flex; align-items: center; min-height: 44px; margin: 20px 0; font-size: 15px; }
-@media (min-width: 1040px) {
+.contact :is(span, p) { display: block; margin: 0; font-size: 0.9375rem; color: var(--mo-2); }
+.back-top { display: inline-flex; align-items: center; min-height: 44px; margin: 20px 0; font-size: 0.9375rem; }
+@media (min-width: 65em) {
   main.in { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 88px; padding-top: 56px; padding-bottom: 96px; }
   .page-index { position: sticky; top: 100px; align-self: start; flex-direction: column; max-height: calc(100vh - 120px); margin: 0; background: none; overflow-y: auto; }
   .page-index a { padding-left: 14px; border-left: 2px solid var(--rule); text-decoration: none; }
@@ -131,33 +131,33 @@ main.in { padding-top: 12px; padding-bottom: 64px; }
   .page-index a[aria-current] { border-color: var(--tong); color: var(--mo); font-weight: 600; }
 }
 @media (max-height: 420px) { .sn { position: relative !important; } }
-@media (max-height: 480px) { .head .in { padding-top: 16px; padding-bottom: 14px; } .head h1 { font-size: 30px; } }
+@media (max-height: 480px) { .head .in { padding-top: 16px; padding-bottom: 14px; } .head h1 { font-size: 1.875rem; } }
 
 /* 404 的三个去处 */
 .go { max-width: 720px; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--gold-rule); }
 .go a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; padding: 16px 0; border-bottom: 1px solid var(--gold-rule); text-decoration: none; }
-.go b { flex: 0 0 9em; white-space: nowrap; font: 400 20px/1.5 var(--song); }
-.go a > span { flex: 1 1 14em; font-size: 15px; color: var(--ya-2); }
+.go b { flex: 0 0 9em; white-space: nowrap; font: 400 1.25rem/1.5 var(--song); }
+.go a > span { flex: 1 1 14em; font-size: 0.9375rem; color: var(--ya-2); }
 .go a:hover b { color: var(--jin); }
 .lost { display: flex; flex-direction: column; background: #1d2c28; }
 .lost .head { flex: 1; }
 .lost .head .in { padding-bottom: 72px; }
 
-.sf { padding: 48px 0 24px; background: #1d2c28; color: var(--ya-2); font-size: 14px; line-height: 1.7; }
+.sf { padding: 48px 0 24px; background: #1d2c28; color: var(--ya-2); font-size: 0.875rem; line-height: 1.7; }
 .lost + .sf { border-top: 1px solid var(--gold-rule); }
 .sf p { margin: 0; }
 .sf p a { overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
 .sf-in { display: grid; gap: 28px; }
 .sf .sf-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.sf-brand b, .sf-brand small { display: block; font: 400 18px/1.2 var(--song); letter-spacing: .18em; color: var(--ya); }
-.sf-brand small { margin-top: 2px; font: 600 13px/1.2 var(--sans); letter-spacing: .06em; color: var(--jin); }
+.sf-brand b, .sf-brand small { display: block; font: 400 1.125rem/1.2 var(--song); letter-spacing: .18em; color: var(--ya); }
+.sf-brand small { margin-top: 2px; font: 600 0.8125rem/1.2 var(--sans); letter-spacing: .06em; color: var(--jin); }
 .sf-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
 .sf-links div { display: flex; flex-direction: column; }
 .sf-links b { margin-bottom: 4px; font-weight: 600; color: var(--jin); }
 .sf-links a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .sf-links a:hover { color: var(--ya); }
-.sf .sf-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--gold-rule); font-size: 13px; }
-@media (min-width: 720px) { .sf { padding: 56px 0 28px; } .sf-in { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; } .sf-links { gap: 20px 72px; } }
+.sf .sf-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--gold-rule); font-size: 0.8125rem; }
+@media (min-width: 45em) { .sf { padding: 56px 0 28px; } .sf-in { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; } .sf-links { gap: 20px 72px; } }
 
 /* 断行：句末标点不带前一个字下去；Chrome 用 pretty，Safari 的 pretty 会整段重排，不用 */
 :is(p, li) { line-break: strict; text-wrap-style: pretty; } @supports (hanging-punctuation: first) { :is(p, li) { text-wrap-style: auto; } }
@@ -198,7 +198,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <p>不用。每天的宜忌、吉时和等级，不登录都能免费看；每月最好的那一天，几点能办、每部书怎么说也免费；最近哪个周末有好日子、什么等级，也能直接看到。在网页上开会员、把资料存到账号，才要登录。</p>
   <p>日子已经定了的，点那天，也免费给你一个能用的钟点。除了每月最好那天，其余日子为什么好、还有哪些好时辰，要会员；用日课单挑日子也要会员。填日课单资料、打印定了稿的单子不收费。</p>
   <h3>会员多少钱，怎么试用？</h3>
-  <p><span class="nw">每月&nbsp;5.99&nbsp;美元</span>，或每年&nbsp;29.99&nbsp;美元，月付、年付功能一样。没试用过黄历会员的账号，可先免费试用 7&nbsp;天，每个账号限一次。要先填付款方式，第 8&nbsp;天起扣款，之后按月或按年自动续费，直到你取消；第 8&nbsp;天前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24&nbsp;小时取消）。能不能试用、哪天扣款、要不要另加税费，以付款确认页写的为准。网页上可用银行卡、Apple Pay 或 Google Pay。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。<a class="nw" href="/huangli/#price">看价格说明</a></p>
+  <p><span class="nw">每月&nbsp;5.99&nbsp;美元</span>，或每年&nbsp;29.99&nbsp;美元，月付、年付功能一样。没试用过黄历会员的账号，可先免费试用 7&nbsp;天，每个账号限一次。要先填付款方式，第 8&nbsp;天起扣款，之后按月或按年自动续费，直到你取消；第 8&nbsp;天前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24&nbsp;小时取消）。能不能试用、哪天扣款、要不要另加税费，以付款确认页写的为准。网页上可用银行卡、Apple Pay 或 Google Pay。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。<a class="nw" href="/huangli/#price">看价格说明&nbsp;›</a> <a href="#cancel">怎么取消&nbsp;›</a></p>
   <h3>月付和年付能互换吗？</h3>
   <p>网页上买的，不能直接换：先取消现在这一档，用到这一期结束，再开另一档。iPhone App 里买的，在「设置」&#8288;› 你的名字&nbsp;›「订阅」里换，哪天生效以那里写的为准。</p>
   <h3>公司、店铺能用吗？几家店要买几份？</h3>
@@ -209,7 +209,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <h2 id="cancel" tabindex="-1">取消订阅</h2>
   <p>取消以后，已付的这一期结束前仍可使用，到期不再续费。试用期里取消不收钱，剩下几天照常能用，到试用结束那天为止。</p>
   <ul>
-    <li><b>黄历，网页上买的：</b>先打开<a href="/huangli/app/">黄历</a>，点右上角「我的」&#8288;›「我的账号」&#8288;›<span class="nw">「管理订阅」。</span></li>
+    <li><b>黄历，网页上买的：</b>先打开<a href="/huangli/app/">黄历</a>，点右上角「我的」，没登录的先用购买时的账号登录，再点「我的账号」&#8288;›<span class="nw">「管理订阅」。</span></li>
     <li><b>梅花易数（上线后），网页上买的：</b>「会员」页&nbsp;›<span class="nw">「管理订阅」。</span></li>
     <li><b>iPhone App 里买的：</b>由 Apple 管理。打开 iPhone 的「设置」&#8288;› 你的名字&nbsp;›「订阅」，选对应的问卦 App，点「取消订阅」。请在本期结束前至少 24&nbsp;小时取消。</li>
   </ul>
@@ -225,7 +225,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <h2 id="delete" tabindex="-1">删除账号</h2>
   <p>请先<a href="#cancel">取消订阅</a>，再删除账号。删除账号不会自动停掉订阅，不取消会继续扣款。会员没用完的天数，删了账号就用不了；想用完的，等到期再删。已经删了账号的：网页上买的，用付款邮件里的链接取消，或来信，我们帮你停；iPhone App 里买的，仍在 iPhone 的「设置」&#8288;› 你的名字&nbsp;›「订阅」里取消，我们没法代你停。</p>
   <ul>
-    <li><b>黄历：</b>先打开<a href="/huangli/app/">黄历</a>，点右上角「我的」&#8288;›「我的账号」&#8288;›<span class="nw">「删除账号」。</span></li>
+    <li><b>黄历：</b>先打开<a href="/huangli/app/">黄历</a>，点右上角「我的」，没登录的先登录，再点「我的账号」&#8288;›<span class="nw">「删除账号」。</span></li>
     <li><b>梅花易数：</b>「我的」&#8288;›「设置」，在「账号与安全」一组点「删除账号」。</li>
   </ul>
   <p>两款共用一个账号，在哪一款里删都是一起删。起卦、购买与解锁记录，连同没用完的解锁次数（单买断语剩下的次数），会一并删除；「存到账号」的黄历资料也会删除：在黄历里删账号的当时就删，在梅花易数里删的，随后几天内自动删除。支付服务商（Apple、Stripe、RevenueCat）自己保留的付款记录不在其内。<a class="nw" href="/privacy#delete">看删除范围</a></p>
@@ -241,7 +241,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <div lang="en">
   <h2 class="en-title" id="english" tabindex="-1">Help in English</h2>
   <p>Both apps are in Chinese; this page covers accounts, payment and refunds in English. Write to <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>. We reply within two business days. Tell us which app and device you use and where you got stuck. Never send us your password, sign-in code or card details.</p>
-  <p style="line-height:44px">On this page: <a style="display:inline-block;margin-right:16px" href="#en-price">Price</a> <a style="display:inline-block;margin-right:16px" href="#en-cancel">Cancel</a> <a style="display:inline-block;margin-right:16px" href="#en-refund">Refunds</a> <a style="display:inline-block;margin-right:16px" href="#en-delete">Delete account</a></p>
+  <p style="line-height:2.75rem">On this page: <a style="display:inline-block;margin-right:16px" href="#en-price">Price</a> <a style="display:inline-block;margin-right:16px" href="#en-cancel">Cancel</a> <a style="display:inline-block;margin-right:16px" href="#en-refund">Refunds</a> <a style="display:inline-block;margin-right:16px" href="#en-delete">Delete account</a></p>
 
   <h2>Signing in</h2>
   <p>Both apps share one Wengua account: sign in with Apple, Google or an email code. If your membership or records are missing, check that you signed in the same way as when you bought. If an email code does not arrive, check the address and your spam folder.</p>
@@ -263,7 +263,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <h2 id="en-cancel" tabindex="-1">Cancel a subscription</h2>
   <p>After you cancel, you keep access until the end of the period you paid for, and it does not renew. Canceling during the free trial costs nothing, and you can keep using the remaining trial days. You may not get an email reminder before a trial ends or a subscription renews, so please make a note; when you start an Almanac trial you can add its end date to your calendar, with a reminder at 8 pm two days before.</p>
   <ul>
-    <li><b>Almanac, bought on the web:</b> open <a href="/huangli/app/">the almanac</a>, then, at the top right, “<span lang="zh-Hans">我的</span>” (Me) › “<span lang="zh-Hans">我的账号</span>” (My account) › “<span lang="zh-Hans">管理订阅</span>” (Manage subscription).</li>
+    <li><b>Almanac, bought on the web:</b> open <a href="/huangli/app/">the almanac</a>, tap “<span lang="zh-Hans">我的</span>” (Me) at the top right, sign in with the account you bought with if you are signed out, then “<span lang="zh-Hans">我的账号</span>” (My account) › “<span lang="zh-Hans">管理订阅</span>” (Manage subscription).</li>
     <li><b>Plum Blossom (once launched), bought on the web:</b> “<span lang="zh-Hans">会员</span>” (Membership) › “<span lang="zh-Hans">管理订阅</span>” (Manage subscription).</li>
     <li><b>Bought in an iPhone app:</b> Apple manages it. Open Settings › your name › Subscriptions, choose the Wengua app and tap Cancel Subscription, at least 24 hours before the period ends.</li>
   </ul>
@@ -276,7 +276,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <h2 id="en-delete" tabindex="-1">Delete your account</h2>
   <p>Cancel any subscription first. Deleting your account does not cancel a subscription, and you would keep being charged. Any membership days you have left end when the account is deleted, so wait until they run out if you want to use them. If you have already deleted your account: for a web purchase, use the link in your receipt email or write to us; for a purchase in an iPhone app, cancel it on your iPhone under Settings › your name › Subscriptions, as we cannot cancel it for you. To delete your account:</p>
   <ul>
-    <li><b>Almanac:</b> open <a href="/huangli/app/">the almanac</a>, then, at the top right, “<span lang="zh-Hans">我的</span>” (Me) › “<span lang="zh-Hans">我的账号</span>” (My account) › “<span lang="zh-Hans">删除账号</span>” (Delete account).</li>
+    <li><b>Almanac:</b> open <a href="/huangli/app/">the almanac</a>, tap “<span lang="zh-Hans">我的</span>” (Me) at the top right, sign in if you are signed out, then “<span lang="zh-Hans">我的账号</span>” (My account) › “<span lang="zh-Hans">删除账号</span>” (Delete account).</li>
     <li><b>Plum Blossom:</b> “<span lang="zh-Hans">我的</span>” (Me) › “<span lang="zh-Hans">设置</span>” (Settings) › “<span lang="zh-Hans">账号与安全</span>” (Account and security) › “<span lang="zh-Hans">删除账号</span>” (Delete account).</li>
   </ul>
   <p>Both apps share one account, so deleting it in either one removes it for both, together with the casts, purchase and credit records, and any Almanac data saved to your account (at once if you delete in the Almanac, within a few days if you delete in Plum Blossom). Payment records that Apple, Stripe or RevenueCat keep for themselves are not included.</p>

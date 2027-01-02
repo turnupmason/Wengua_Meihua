@@ -158,7 +158,7 @@ function TodayAlmanac({ about = false, web = false, dark = false, onStart }: { a
       <div className="hl-more">
         <div className="hl-cta">
           <a className="btn ink" href="/huangli/">去看问卦•黄历</a>
-          <span><span className="nw">每日宜忌、每月最好的一天，</span><span className="nw">免费看，</span><span className="nw">不用登录。</span><span className="nw">想问一件事的，</span><a className="nw" href="/huangli/app/#/tuisuan/xiaoliuren">用小六壬</a>，<span className="nw">每天免费算 1 次。</span></span>
+          <span>每日宜忌、每月最好的一天，<span className="nw">免费看，</span><span className="nw">不用登录。</span><span className="nw">想问一件事的，</span><a className="nw" href="/huangli/app/#/tuisuan/xiaoliuren">用小六壬</a>，<span className="nw">每天免费算 1 次。</span></span>
         </div>
       </div>
       <a className="hl-leaf hl-shot" href="/huangli/" tabIndex={-1} aria-hidden="true">
@@ -253,8 +253,8 @@ const FAQ_ALL: { group: string; items: { q: string; a: React.ReactNode }[] }[] =
       { q: '断语是起卦时由 AI 临时生成的吗？', a: '不是。断语由我们自己的模型按古籍断法事先写好，经 AI 校验、人工逐篇审读，上线前就定稿。你起卦时，读到的就是这一卦的那一篇。' },
       { q: '准不准？', a: <TallyText /> },
       { q: '同一卦，为什么不同月份断语不一样？', a: '梅花易数既看体用生克，也看月令旺衰。同一个体卦，当令时有力，休囚时无力，受生受克的轻重就不同，结论也可能不同。所以每一问都按十二个月令分写，起卦时按当时所在的节气月，取对应的那一篇。' },
-      { q: '断语说「不成」，就没希望了吗？', a: '不一定。断语会讲清楚为什么不成、该怎么做；还有转机的，会写明什么情况下能转好、什么情况下会落空。卦只是参考，不是定数，请结合实际情况判断。' },
-      { q: '应期是什么？', a: '就是事情哪天应验。断语会写出具体日期、那天应的是什么事、是吉是凶；中间的波折和最后的结果分开写。以后再打开这一卦，日期不会变。应期准不准，我们还没对照过。' },
+      { q: '断语说「不成」，就没希望了吗？', a: '不一定。断语会讲清楚为什么不成、该怎么做；还有转机的，会写明什么情况下能转好、什么情况下会落空。这些写在全文里，看全文要会员或单买；成不成，免费就能看到。卦只是参考，不是定数，请结合实际情况判断。' },
+      { q: '应期是什么？', a: '就是事情哪天应验。断语全文会写出具体日期、那天应的是什么事、是吉是凶；中间的波折和最后的结果分开写。以后再打开这一卦，日期不会变。应期准不准，我们还没对照过。' },
     ],
   },
   {
@@ -642,7 +642,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
           <li><b>117</b>件事可挑日子</li>
           <li><b>8</b>部择日书一起看</li>
           <li><b>免费</b><span>每天的宜忌、每一天的等级、每月最好那天的理由；解梦<span className="nw">每天 3 个，</span>另有六项推算一直免费。<span className="nw">不用登录</span></span></li>
-          <li><b>会员</b><span>按你家细算：同一天，换个当家人，等级可能就变了。还能看其余日子的理由和十二个时辰，用日课单把几件事的日子一起排好。<span style={{ display: 'block' }}><span className="nw">每月 5.99 美元，</span>或每年 <span className="nw">29.99 美元。</span></span>先免费试 7 天：要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
+          <li><b>会员</b><span>按你家的生肖、房子朝向细算，每一天都看得到理由和好时辰。<span className="nw">每月 5.99 美元，</span>或每年 <span className="nw">29.99 美元，</span>先免费试 7 天；要先填付款方式，到期自动续费，随时能取消。<a className="co-more-link" href="/huangli/#price">会员价格 ›</a></span></li>
         </ul>
         <div className="co-ctas">
           <a className="btn gold" href="/huangli/app/">看今天宜忌</a>
@@ -659,7 +659,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         </div>
         <p className="co-what">问一件具体的事，按《梅花易数》古法起卦。你读到的，是给这一卦单独写的断语：由我们自己训练的模型写成，人工逐篇审读，引文有出处。</p>
         <ul className="co-facts">
-          <li><b>4,608</b>种情形，一种写一篇，每一问都这样写</li>
+          <li><b>4,608</b>种情形，每一问都分这么多，一种写一篇</li>
           <li><b>10 问</b><span>{MEIHUA_OPEN ? '现已开放' : '上线先开'}：{FIRST_TEN.map(([k], i) => <span key={k} className="nw">{k}{i < FIRST_TEN.length - 1 ? '、' : ''}</span>)}</span></li>
           <li><b>公开</b>网上卦例逐一对照，断错的也列出来</li>
         </ul>
@@ -685,7 +685,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
               <br />
               做有出处的易学应用。
             </h1>
-            <p className="lead">Wengua Labs 把易学、择日的古书<span className="nw">一部一部</span>整理出来，<span className="nw">做成普通人用得上的工具。</span></p>
+            <p className="lead">Wengua Labs 把易学、择日的古书<span className="nw">一部一部</span>整理出来，做成普通人用得上的工具。</p>
             <figure className="co-sign">
               <BrandMark className="co-mark" />
               <figcaption>我们的标志：门里一个兑卦。《说卦》说「兑为口」，门中有口，就是「问」。</figcaption>
@@ -701,10 +701,10 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         </div>
         <div className="strip">
           {/* 117 件事、八部书写在下面的产品卡里，这里不重复 */}
-          <div><b>58</b><span><span className="nw">部典籍，其中古籍 48 部，</span><span className="nw">收在问卦•黄历里</span></span></div>
+          <div><b>58</b><span>部典籍，其中古籍 48 部，<span className="nw">收在问卦•黄历里</span></span></div>
           <div><b>2</b><span>款产品，一个问卦账号通用</span></div>
           <div><b>20+</b><span>部易学古籍，逐部校理，<span className="nw">梅花易数的断语</span>以它们为据</span></div>
-          <div><b>0</b><span>广告，也不跟踪你去过哪些网站</span></div>
+          <div><b>0</b><span>广告，也不跨网站跟踪你</span></div>
         </div>
       </section>
 
@@ -716,7 +716,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
             <article><h3>引文照录</h3><p>原文怎么写就怎么引；个别订正的字，都注明原作什么、为什么改。</p></article>
             <article><h3>依古法推算</h3><p>断卦照《梅花易数》书里的法子；择日把八部书放在一起看；填了出生年、房子朝向的，再按你家的情况细算。</p></article>
             <article><h3>上线前审定</h3><p>梅花易数的断语，是我们在开源大模型上训练出的易学模型照古籍断法写的，AI 校验、人工逐篇审读过才上线；择日规则每一条都写明依据。</p></article>
-            <article><h3>对错公开</h3><p>拿网上卦例来对照，断错的也列出来；古书说法不同的，每部怎么说都列出来。</p></article>
+            <article><h3>对错公开</h3><p>拿网上卦例来对照，断对 31 例、断错 28 例、难分 16 例，都列出来；古书说法不同的，每部怎么说都列出来。</p></article>
           </div>
         </div>
       </section>
@@ -725,7 +725,7 @@ function CompanyAbout({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e
         <div className="wrap">
           <h2 className="co-band-h">我们的产品</h2>
           <Products onStart={onStart} onMeihua={onMeihua} />
-          <p className="co-later">以后还会陆续推出<span className="nw">大六壬、奇门、紫微</span>等门类。</p>
+          <p className="co-later">以后还会陆续推出大六壬、奇门、紫微等门类。</p>
         </div>
       </section>
 
@@ -790,12 +790,12 @@ function Tomes() {
     <section className="sh-sec alt hm-books" id="tomes">
       <div className="wrap">
         <h2 className="sec"><span className="nw">同一天，</span><span className="nw">八部书各怎么说</span></h2>
-        <p className="hm-books-lead">拿 2027 年 4 月 17 日搬家做例子，一部书算一票：<span className="nw">四票说宜，</span><span className="nw">没有一票说忌，</span><span className="nw">定为<b className="hm-tier">上吉</b>。</span><span className="nw">《协纪》《诹吉》同源，</span><span className="nw">合算一票；</span><span className="nw">《剋择讲义》</span><span className="nw">只查忌日，不算票。</span></p>
+        <p className="hm-books-lead">拿 2027 年 4 月 17 日搬家做例子，一部书算一票：<span className="nw">四票说宜，</span><span className="nw">没有一票说忌，</span><span className="nw">定为<b className="hm-tier">上吉</b>。</span><span className="nw">《协纪》《诹吉》同源，</span>合算一票；<span className="nw">《剋择讲义》</span>只查忌日，不算票。</p>
         <ol className="tomes" aria-label="八部择日书，这一天怎么说搬家">
           {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}{/^[中次]吉$/.test(say) && <span className="vh">，总评，不算票</span>}</i></li>)}
         </ol>
         <p className="hm-books-note">没说到搬家的，不算票；《臞仙》只论这天好坏，评为上吉，算一票宜。换成你要办的事，也这样一部一部列给你看：每月最好的一天免费，其余日子要会员。</p>
-        <a className="hm-more" href="/huangli/#why">看这天怎么推出来的，还有说法不一的例子  ›</a>
+        <a className="hm-more" href="/huangli/#why">看这天怎么推出来的，还有说法不一的<span className="nw">例子 ›</span></a>
       </div>
     </section>
   );
@@ -808,7 +808,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
         <div className="wrap hm-in">
           <div>
             <p className="en-in" lang="en"><a href="/about#en">In English ›</a></p>
-            <h1><span className="nw">挑个好日子，</span><br /><span className="nw">也告诉你为什么好。</span></h1>
+            <h1><span className="nw">挑个好日子，</span><br />也告诉你为什么好。</h1>
             <p className="co-lead">结婚、搬家、开业、面试……选一件事，<span className="nw">八部择日书</span><span className="nw">一起看，</span><span className="nw">说法不一的</span><span className="nw">也都列出来。</span></p>
             <div className="hm-ctas">
               <a className="btn gold" href="/huangli/app/#/pick">选个日子</a>
@@ -833,7 +833,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
         <div className="wrap">
           <h2 className="co-band-h">两款产品，都从古籍来</h2>
           <Products onStart={onStart} onMeihua={onMeihua} />
-          <p className="co-later">Wengua Labs 一部一部整理择日与易学古籍，以后还会陆续推出<span className="nw">大六壬、奇门、紫微</span>等门类。</p>
+          <p className="co-later">Wengua Labs 一部一部整理择日与易学古籍，以后还会陆续推出大六壬、奇门、紫微等门类。</p>
           <a className="hm-more" href="/huangli/app/gengxin">更新记录与上架消息 ›</a>
         </div>
       </section>
@@ -863,7 +863,7 @@ function CompanyHome({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e:
             </article>
           </div>
           <p className="hm-help">家里办白事，选日子、挑时辰、做七怎么算，<a href="/huangli/#baishi">看白事怎么办 ›</a></p>
-          <p className="hm-help" id="account">一个问卦账号，两款产品通用。<span className="nw">登录、会员、退款怎么办，</span><a href="/support">看帮助 ›</a></p>
+          <p className="hm-help" id="account">一个问卦账号，两款产品通用。登录、会员、退款怎么办，<a href="/support">看帮助 ›</a></p>
         </div>
       </section>
     </>
@@ -1340,7 +1340,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <div>
                     <p className="kicker">观梅占 · 辰年十二月十七日申时</p>
                     <h3>二雀争枝，坠地</h3>
-                    <p>书里说，邵康节在园中看梅，见两只麻雀争枝，掉到地上。不动不占，这一动反常，于是起卦。</p>
+                    <p>书里说，邵康节看梅，见两只麻雀争枝，掉到地上。不动不占，这一动反常，于是起卦。</p>
                   </div>
                 </div>
                 <div className="cmp-cols">
@@ -1419,7 +1419,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <br />
                   <span>明白为什么这么断。</span>
                 </h1>
-                <p className="sh-lead">梅花易数相传出自北宋邵雍。问一件事，<span className="nw">按你问的那一刻起卦，</span>断这件事成不成、哪天前后可能有消息，<span className="nw">写明依据哪句古书。</span></p>
+                <p className="sh-lead">梅花易数相传出自北宋邵雍。问一件事，按你问的那一刻起卦，断这件事成不成、哪天前后可能有消息，写明依据哪句古书。</p>
                 <div className="sh-ctas">
                   {MEIHUA_OPEN && (
                     <button type="button" className="btn gold" onClick={onStart}>
@@ -1467,7 +1467,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <div className="wrap">
               <div className="sh-stats">
                 <div><b>20+</b><span><span className="nw">部易学古籍，</span><span className="nw">如《周易正义》</span><span className="nw">《伊川易传》</span></span></div>
-                <div><b>4,608</b><span><span className="nw">种情形，</span><span className="nw">一种写一篇，</span><span className="nw">每一问都这样写</span></span></div>
+                <div><b>4,608</b><span><span className="nw">种情形，</span>每一问都分这么多，<span className="nw">一种写一篇</span></span></div>
                 <div><b>{caseTop.total}</b><span><span className="nw">例网上卦例对照，</span><span className="nw">断错的也公开</span></span></div>
                 <div><b>10 问</b><span><span className="nw">{MEIHUA_OPEN ? '现已开放，' : '上线先开，'}</span>{FIRST_TEN.map(([k], i) => <span key={k} className="nw">{k}{i < FIRST_TEN.length - 1 ? '、' : ''}</span>)}</span></div>
               </div>
@@ -1491,7 +1491,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           <section className="sh-sec alt" id="method">
             <div className="wrap">
               <p className="kicker">我们的方法</p>
-              <h2 className="sec"><span className="nw">每一种情形，</span><span className="nw">都按古法单独写一篇</span></h2>
+              <h2 className="sec"><span className="nw">每一种情形，</span>都按古法单独写一篇</h2>
               <div className="sh-pillars">
                 <article><small>01</small><h3>校理古籍</h3><p>二十余部易学典籍逐部人工校对，原文照录，个别订正的字都注明，再用来训练模型。</p></article>
                 <article><small>02</small><h3>自己训练的易学模型</h3><p>在开源大模型上，专门用这些古籍再训练，只会按《梅花易数》的法子断卦。</p></article>
