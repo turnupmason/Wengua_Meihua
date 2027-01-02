@@ -18,7 +18,7 @@
 .ww .sn-links { display: none; }
 .ww .sn-act { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .ww .sn-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ya-2); }
-.ww .sn-icon:hover { color: var(--jin); }
+@media (hover: hover) { .ww .sn-icon:hover { color: var(--jin); } }
 .ww .sn-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .ww .sn-back { margin-left: -8px; color: var(--jin); }
 .ww .sn-login { display: inline; min-height: 44px; border: 0; background: none; padding: 0 8px; color: var(--ya-2); font-size: 15px; }

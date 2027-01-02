@@ -499,6 +499,9 @@ function OnlineCases() {
   const [busy, setBusy] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   const more = useRef<HTMLButtonElement>(null);
+  const count = useRef<HTMLParagraphElement>(null);
+  /** 翻到中间换筛选：回到这一类的开头，不停在半空。 */
+  const toList = () => requestAnimationFrame(() => count.current?.scrollIntoView({ block: 'start' }));
   const back = useRef(false);
   /** 展开后回到筛选条、收起后回到「看全部」：Chrome 会跟着下方内容滚走，焦点也会丢（2026-12-30）。 */
   useEffect(() => {
@@ -537,15 +540,15 @@ function OnlineCases() {
       {data && (
         <>
           <div className="filters" role="group" aria-label="按领域筛选" id="cases-filter" ref={top} tabIndex={-1}>
+            <button type="button" aria-pressed={wrongOnly} className={wrongOnly ? 'on' : ''} onClick={() => { setWrongOnly(!wrongOnly); toList(); }}>只看断错的</button>
             {['全部', ...new Set(data.map((c) => c.domain))].map((d) => (
-              <button key={d} type="button" aria-pressed={d === domain} className={d === domain ? 'on' : ''} onClick={() => setDomain(d)}>
+              <button key={d} type="button" aria-pressed={d === domain} className={d === domain ? 'on' : ''} onClick={() => { setDomain(d); toList(); }}>
                 {d === '全部' ? '各类' : d}
               </button>
             ))}
-            <button type="button" aria-pressed={wrongOnly} className={wrongOnly ? 'on' : ''} onClick={() => setWrongOnly(!wrongOnly)}>只看断错的</button>
             <button type="button" className="fold-all" onClick={fold}>收起</button>
           </div>
-          <p role="status">{domain === '全部' ? '各类' : domain}{wrongOnly ? ' · 只看断错的' : ''}，共 {list.length} 例{list.length === 0 ? '。' : ''}{list.length === 0 && wrongOnly && <> <button type="button" className="btn line-dark" onClick={() => setWrongOnly(false)}>看{domain}的全部</button></>}</p>
+          <p role="status" ref={count} className="cases-n">{domain === '全部' ? '各类' : domain}{wrongOnly ? ' · 只看断错的' : ''}，共 {list.length} 例{list.length === 0 ? '。' : ''}{list.length === 0 && wrongOnly && <> <button type="button" className="btn line-dark" onClick={() => setWrongOnly(false)}>看{domain}的全部</button></>}</p>
         </>
       )}
       <div className="pcases">{list.map((c) => <CaseCard key={c.id} c={c} />)}</div>
@@ -1416,7 +1419,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                   <br />
                   <span>明白为什么这么断。</span>
                 </h1>
-                <p className="sh-lead">梅花易数相传出自北宋邵雍。问一件事，<span className="nw">按你问的那一刻起卦，</span>告诉你成不成、哪天前后有消息、<span className="nw">依据哪句古书。</span></p>
+                <p className="sh-lead">梅花易数相传出自北宋邵雍。问一件事，<span className="nw">按你问的那一刻起卦，</span>断这件事成不成、哪天前后可能有消息，<span className="nw">写明依据哪句古书。</span></p>
                 <div className="sh-ctas">
                   {MEIHUA_OPEN && (
                     <button type="button" className="btn gold" onClick={onStart}>
@@ -1594,7 +1597,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
                 </>
               ) : (
                 <ul className="mh-price">
-                  <li><b>免费</b><span>每天一卦，看简断；问事录、藏经阁（古籍原文）都能看</span></li>
+                  <li><b>免费</b><span>登录后每天一卦，看简断；问事录、藏经阁（古籍原文）都能看</span></li>
                   <li><b>会员</b><span><Whole t="看断语全文与应期。每月 14.99 美元，每天三卦；每年 69.99 美元，每天五卦，折合每月约 5.83 美元。问卦•黄历的会员功能也能用，不用另买" /></span></li>
                   <li><b>试用</b><span><Whole t="没试用过的账号，可先免费试 7 天，限一次。要先填付款方式，第 8 天起扣款，之后自动续费；第 8 天前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24 小时取消）。黄历会员的试用另算" /></span></li>
                   <li><b>单买</b><span><Whole t="看一篇全文 1.99 美元；一次买 5 篇 7.99 美元，折合每篇约 1.60 美元，不过期。打开过的不退；删除账号时，没用完的次数也一并删除" /></span></li>

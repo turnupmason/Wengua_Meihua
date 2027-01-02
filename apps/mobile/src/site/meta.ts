@@ -18,6 +18,6 @@ export const SITE_META: Record<WelcomePage, { path: string; title: string; share
     path: '/meihua',
     title: '问卦•梅花易数：问一件事，起一卦，明白为什么这么断（即将上线）',
     share: '问卦•梅花易数：问一件事，起一卦，明白为什么这么断',
-    description: '按《梅花易数》古法起卦，断语有出处，哪天应验也写到具体日子。网上公开的卦例逐一对照，断错的也列出来。即将上线。',
+    description: '按《梅花易数》古法起卦，断语有出处，哪天前后可能应验也写明。网上公开的卦例逐一对照，断错的也列出来。即将上线。',
   },
 };

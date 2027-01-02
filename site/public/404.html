@@ -193,6 +193,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 </footer>
 <script>
 (function () {
+  document.addEventListener('touchstart', function () {}, { passive: true }); // iOS：有这一句，按下时 :active 才生效
   var html = document.documentElement, menu = document.querySelector('.sn-menu');
   var sun = document.getElementById('theme');
   function say() { sun.setAttribute('aria-label', document.documentElement.classList.contains('dark') ? '换成浅色' : '换成深色'); }
