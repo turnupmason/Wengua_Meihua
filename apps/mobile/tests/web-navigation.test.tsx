@@ -56,6 +56,6 @@ it('黄历介绍和问答区分天文台对照表与日干支算法', () => {
   if (!q.closest('details')!.open) fireEvent.click(q);
   expect(view.container.querySelectorAll('.faq:not([hidden]) details[open]')).toHaveLength(2); // 网页上开这一条，上一条不收，题目不会往上跳
   const answer = q.closest('details')!.querySelector('p')!;
-  expect(answer.textContent!.replace(/\u2060/g, '')).toContain('日干支另用儒略日算法核对');
+  expect(answer.textContent!.replace(/\u2060/g, '')).toContain('日干支也另算一遍核对过');
   expect(view.container.textContent).not.toMatch(/农历、节气、干支，都与香港天文台/);
 });

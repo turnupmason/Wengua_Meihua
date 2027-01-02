@@ -784,17 +784,17 @@ function rememberSource(e: React.MouseEvent<HTMLDivElement>) {
 }
 
 /** 首页的八部书：2027-04-17 搬家，和 /huangli/ 第三步同一天、同一组章（那边由黄历仓库 tests/round40-7.test.ts 逐格核）。 */
-const TOMES: [string, string, 'yi' | 'mu'][] = [['玉匣记', '宜', 'yi'], ['协纪辨方书', '宜', 'yi'], ['诹吉便览', '同协纪', 'mu'], ['鳌头通书', '没提', 'mu'], ['臞仙肘后神枢', '中吉', 'mu'], ['董公选择日要览', '次吉', 'mu'], ['历学会通', '宜', 'yi'], ['剋择讲义', '有小忌', 'mu']];
+const TOMES: [string, string, 'yi' | 'mu'][] = [['玉匣记', '宜', 'yi'], ['协纪辨方书', '宜', 'yi'], ['诹吉便览', '同协纪', 'mu'], ['鳌头通书', '没提', 'mu'], ['臞仙肘后神枢', '宜', 'yi'], ['董公选择日要览', '次吉', 'mu'], ['历学会通', '宜', 'yi'], ['剋择讲义', '有小忌', 'mu']];
 function Tomes() {
   return (
     <section className="sh-sec alt hm-books" id="tomes">
       <div className="wrap">
         <h2 className="sec"><span className="nw">同一天，</span><span className="nw">八部书各怎么说</span></h2>
-        <p className="hm-books-lead">拿 2027 年 4 月 17 日搬家做例子，一部书算一票：<span className="nw">三票说宜，</span><span className="nw">没有一票说忌，</span><span className="nw">定为<b className="hm-tier">上吉</b>。</span><span className="nw">《协纪》《诹吉》同源，</span><span className="nw">合算一票；</span><span className="nw">《剋择讲义》</span><span className="nw">只查忌日，不算票。</span></p>
+        <p className="hm-books-lead">拿 2027 年 4 月 17 日搬家做例子，一部书算一票：<span className="nw">四票说宜，</span><span className="nw">没有一票说忌，</span><span className="nw">定为<b className="hm-tier">上吉</b>。</span><span className="nw">《协纪》《诹吉》同源，</span><span className="nw">合算一票；</span><span className="nw">《剋择讲义》</span><span className="nw">只查忌日，不算票。</span></p>
         <ol className="tomes" aria-label="八部择日书，这一天怎么说搬家">
           {TOMES.map(([name, say, k]) => <li key={name}><b>{name}</b><i className={k}>{say}{/^[中次]吉$/.test(say) && <span className="vh">，总评，不算票</span>}</i></li>)}
         </ol>
-        <p className="hm-books-note">没点名搬家的，不算票。换成你要办的事，也这样一部一部列给你看：每月最好的一天免费，其余日子要会员。</p>
+        <p className="hm-books-note">没说到搬家的，不算票；《臞仙》只论这天好坏，评为上吉，算一票宜。换成你要办的事，也这样一部一部列给你看：每月最好的一天免费，其余日子要会员。</p>
         <a className="hm-more" href="/huangli/#why">看这天怎么推出来的，还有说法不一的例子  ›</a>
       </div>
     </section>
@@ -1520,7 +1520,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
               <p className="mh-sum">
                 午年 {time.yearBranchNumber}、冬月 {time.lunarMonth}、初四 {time.lunarDay}，合 {upper}，除以八余 {upper % 8}，上卦为坎；加午时 {time.hourBranchNumber}，合 {lower}，除以八余 {lower % 8}，下卦为巽；再除以六余 {lower % 6}，九五动。动在上卦，所以上坎为用、下巽为体。<span className="nw">得{sample.names[0]}，</span><span className="nw">{sample.monthBranch}月。</span>余数照先天八卦的次序认卦：一乾、二兑、三离、四震、五巽、六坎、七艮、八坤，除尽的算八。
               </p>
-              <p className="mh-sum">日子和时辰默认照你所在地的钟表算：夜里 23 点起算第二天，闰月按本月的数算，年从正月初一换，月令按节气换。互卦一律取中间四爻，乾、坤两卦也一样。</p>
+              <p className="mh-sum">日子和时辰默认照你所在地的钟表算：夜里 23 点起算第二天，闰月按本月的数算，年从正月初一换，月令按节气换。互卦一律取中间四爻。《梅花易数》另记了一条「乾坤无互，互其变卦」：起到乾、坤两卦，互卦改从变卦里取。这里没有照这一条，乾、坤也取中间四爻。</p>
               </details>}
               <div className="sh-demo">
                 <article className="sh-read">
