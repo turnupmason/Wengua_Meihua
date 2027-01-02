@@ -33,7 +33,7 @@ const meihua = html.slice(0, html.indexOf('<h1>')).replace('问卦</div>', '问�
 .q div b { display: grid; gap: 9px; width: 104px; font: 400 28px/1.5 S; text-align: center; } .q small { font: 22px 'Microsoft YaHei', sans-serif; color: #665f52; }
 u { display: block; height: 11px; background: linear-gradient(90deg, #a2762e 42%, transparent 42% 58%, #a2762e 58%); } u.yang { background: #a2762e; }
 .q p { position: static; text-align: center; padding-top: 24px; border-top: 2px solid #d9cfb6; font: 400 32px/1.5 S; color: #226243; }
-h1.m { font-size: 72px; }</style>`) + `<h1 class="m">一件事，一卦，<br>读懂断语<br>的来由。</h1><p>有出处，有应期，断错的也公开</p>
+h1.m { font-size: 64px; }</style>`) + `<h1 class="m">问一件事，起一卦，<br>明白为什么<br>这么断。</h1><p>有出处，有应期，断错的也公开</p>
 <section class="r q"><h2>这次面试能通过吗？</h2><div>${HEX.map(([n, k, h]) => `<b>${lines(h)}<span>${n}</span><small>${k}</small></b>`).join('')}</div><p>本轮能通过</p></section>`;
 (async () => {
   const b = await chromium.launch();

@@ -26,7 +26,7 @@
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
 @font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
 @font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-097acf71.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-b44f9c96.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -186,9 +186,9 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <p>我们是 Wengua Labs LLC，有两款产品，共用一个问卦账号：<span class="nw">「问卦•黄历」</span>和「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」。本政策说明我们收集哪些信息、怎么用、存在哪里，以及你怎样删除它们。中文版与英文版不一致时，以中文版为准。只用黄历的，先看<a href="#almanac">第六条</a>；登录、购买、删除账号两款相同，见第二到第五条。第一条只讲「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」的起卦记录。</p>
 
 <h2 id="casts" tabindex="-1">一、起卦记录</h2>
-<p>为了给你断语、计算每日次数和会员权限，并让你登录后（包括换了手机）随时查看以前起过的卦，我们的服务器会把每次起卦记在你的账号下：所问问题在目录里的编号、你选的条件（如年份等选项）、本卦、动爻、月令、起卦日期和起卦方式。断语由服务器按这些信息从我们的断语库取出。</p>
+<p>为了给你断语、计算每日次数和会员权限，并让你登录后（包括换了手机）随时查看以前起过的卦，我们的服务器会把每次起卦记在你的账号下：所问问题在目录里的编号、你选的条件（如年份）、本卦、动爻、月令、起卦日期和起卦方式。断语由服务器按这些信息从我们的断语库取出。</p>
 <p>登录后，你的问事录（包括你在问题框里自己写的文字和当时的断语）、收藏、笔记和应期回访的答复，以及你自己设的名字和头像，也随账号保存在服务器上，这样手机丢了、换了或删了应用，登录同一账号就能找回已同步的资料。它们先存在你的设备上，有网络时再同步，传输全程加密（HTTPS），服务器上的存储也是加密的。</p>
-<p>服务器上的这些记录，别的用户看不到，只有你本人的账号能读写（数据库按账号逐行隔离）。我们的服务器读得出这些记录，所以这不是只有你自己能解开的端到端加密；除了按上面写的用途自动处理（取断语、算次数和会员权限、同步给你），我们不查看、不分析、不用于其他用途；法律要求的除外。退出登录时，会先尝试同步再清除本机记录。离线、同步失败或单条记录过大时，改动可能没有上传。同步失败时，资料可能留在设备上。在问事录里删掉一条，同步以后，服务器上那条的内容也删掉；上面第一段写的每次起卦的几项，留到你删除账号。删除账号时，服务器上的记录一并删除（见第五条）。</p>
+<p>服务器上的这些记录，别的用户看不到，只有你本人的账号能读写（数据库按账号逐行隔离）。我们的服务器读得出这些记录，所以这不是只有你自己能解开的端到端加密；除了按上面写的用途自动处理（取断语、算次数和会员权限、同步给你），我们不查看、不分析、不用于其他用途；法律要求的除外。退出登录时，会先尝试同步再清除本机记录。离线、同步失败或单条记录过大时，改动可能没有上传。退出时没同步成功的，资料可能还留在设备上。在问事录里删掉一条，同步以后，服务器上那条的内容也删掉；第一段列的那几项起卦记录，要到你删除账号时才删。删除账号时，服务器上的记录一并删除（见第五条）。</p>
 
 <h2 id="account" tabindex="-1">二、登录时我们保存的信息</h2>
 <ul>
@@ -199,8 +199,8 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <p>这些信息只用于登录、保存会员、购买与起卦记录，以及在你换手机后找回它们。</p>
 
 <h2>三、购买</h2>
-<p>在 iPhone 上，会员订阅和解锁次数通过 Apple 的 App 内购买完成，付款由 Apple 处理；在网页上，用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 处理。两种方式我们都拿不到你的银行卡或支付信息。我们通过 RevenueCat 核对购买，服务器上保存你的账号标识、购买记录、剩余解锁次数，以及哪一次起卦已用次数解锁。</p>
-<p>在网页上付款时填的邮箱，由 RevenueCat 和 Stripe 保存，用来寄收据和管理订阅的链接；你来信查订单时，我们能凭它找到这笔付款。</p>
+<p>在 iPhone 上，会员订阅和解锁次数（单买断语的次数）通过 Apple 的 App 内购买完成，付款由 Apple 处理；在网页上，用银行卡、Apple Pay 或 Google Pay 付款，由 Stripe 处理。两种方式我们都拿不到你的银行卡或支付信息。我们通过 RevenueCat 核对购买，服务器上保存你的账号标识、购买记录、剩余解锁次数，以及哪一次起卦已用次数解锁。</p>
+<p>在网页上付款时填的邮箱，由 RevenueCat 和 Stripe 保存，用来给你寄收据、发管理订阅的链接；你来信查订单时，我们能凭它找到这笔付款。</p>
 <p>在<span class="nw">「问卦•黄历」</span>的 iPhone App 里，不登录也能订阅或恢复购买。这时我们用一个随机生成的匿名编号记录这笔订阅，不要你的姓名和邮箱；以后你登录了，再并到你的账号。</p>
 
 <h2 id="services">四、我们使用的服务</h2>
@@ -221,57 +221,55 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <p><span class="nw">「问卦•黄历」</span>（网页版在 wengualabs.com/huangli/app/）同样由 Wengua Labs LLC 提供，与「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」共用同一个问卦账号：登录方式和登录时保存的信息与第二条相同，用到的服务与第四条相同（Cloudflare 同样托管黄历网页版和推算服务）。和「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」不同，黄历不在服务器上保存你的查询记录。只有你自己登录后打开「存到账号」，才会把<a href="#save">「存到账号」一节</a>列出的两项存一份到服务器；默认不打开。</p>
 
 <h3>本机保存的完整资料</h3>
-<p>下列资料的完整记录保存在当前设备的浏览器或 App 里，默认只在这台设备上，换设备或换浏览器不会自己带过去。你可以在「设置」&#8288;›「存一份资料」里存成一个文件自己带走，也可以登录后打开「存到账号」。查询时会按需要发送部分条件，主动分享的内容也可能包含家人资料，详见下文。</p>
+<p>下列资料的完整记录保存在当前设备的浏览器或 App 里，默认只在这台设备上，换设备或换浏览器不会自动带过去。你可以在「设置」&#8288;›「存一份资料」里存成一个文件自己带走，也可以登录后打开「存到账号」。查询时会按需要发送部分条件，主动分享的内容也可能包含家人资料，详见下文。</p>
 <ul>
-  <li>「我家」：家里人的生日、出生时刻、出生地时区和称呼，房子与其他处所（店铺、新房等）的名字和朝向，店铺合伙人的称呼和出生年，孩子的称呼、生日（还没出生的是预产期）、性别，长辈的出生年，你的性别，已婚、准备结婚还是一个人，父母是否健在，是否家有孕妇；办丧葬的事时填的过世的人的生日、过世的日子（排做七用）与坟的朝向；婚嫁时选的两位新人的生肖，合婚时两人出生年的干支。</li>
+  <li>「我家」：家里人的生日、出生时刻、出生地时区和称呼，房子与其他处所（店铺、新房等）的名字和朝向，店铺合伙人的称呼和出生年，孩子的称呼、生日（还没出生的是预产期）、性别，长辈的出生年，你的性别，已婚、准备结婚还是一个人，父母是否健在，是否家有孕妇；办丧事时填的逝者生日、过世日期（用来排做七是哪几天）与坟的朝向；婚嫁时选的两位新人的生肖，合婚时两人出生年的干支。</li>
   <li>「日课单」的委托资料：馆号、署名、委托人称呼、电话、地址，事主等人的生日，所定日期、时辰、意见与每一版定稿。「导出」生成的文件存在你自己选的位置。</li>
-  <li>定好的日子、你给它起的名字、准备事项勾了哪些、办完后你的回答；家里的日子（家人的生日、忌日、纪念日）；提醒怎么设的，包括你选的神明；问过的事和当时的结果，解过的梦；人情账（谁送了多少、你回了多少）、每天顺不顺、「今天和 TA」里记的人。</li>
-  <li>出车安排（每周哪几天、几点出门），你圈出来能办的日子，续保、剪发这类改过的日期，装修工期，在国外过年那张单子，以及常看哪几件事、按哪个地方的时间挑。</li>
-  <li>起名收藏、分享图片上加的一行字、推算里上一次填的内容（如小儿关煞的称呼和生日）。</li>
+  <li>定好的日子、你给它起的名字、准备事项勾了哪些、办完后你记的顺不顺；家里的日子（家人的生日、忌日、纪念日）；提醒怎么设的，包括你选的神明；问过的事和当时的结果，解过的梦；人情账（谁送了多少、你回了多少）、每天顺不顺、「今天和 TA」里记的人。</li>
+  <li>出车安排（每周哪几天、几点出门），你圈出来能办的日子，续保、剪发这类事你改过的日期，装修工期，「在国外过年」那张准备清单，以及常看哪几件事、按哪个地方的时间挑。</li>
+  <li>起名收藏、分享图片上加的一行字、推算里上一次填的内容（如查小儿关煞时填的称呼和生日）。</li>
   <li>为了断网时也能看：最近看过的日子、月历和选日子结果，以及登录状态和上次查到的会员状态；简繁、字号等显示设置。</li>
 </ul>
-<p id="clear" tabindex="-1">退出登录或删除账号不会清掉这些资料；打开了「存到账号」的，退出时会问你留着还是清掉（只有会员才能看的选日子结果，会员状态一变就从设备上清掉）。要删除，可在「我家」里点「清除我家资料」（存了几套的，逐套点「删去这一套」）：推算里填过的内容一起清掉，一套都不剩时，新人的生肖、过世的人的资料也清掉。定好的日子、家里的日子、收藏等，在各自的地方逐条删；日课单逐份删除委托。想一次全部清掉，在浏览器设置里清除 wengualabs.com 的网站数据。用 App 的，删掉 App 就一起清掉。</p>
+<p id="clear" tabindex="-1">退出登录或删除账号不会清掉这些资料；打开了「存到账号」的，退出时会问你留着还是清掉（只有会员才能看的选日子结果，会员状态一变就从设备上清掉）。要删除，可在「我家」里点「清除我家资料」（存了几套的，逐套点「删去这一套」）：推算里填过的内容一起清掉，一套都不剩时，新人的生肖、过世的人的资料也清掉。定好的日子、家里的日子、收藏等，在各自的地方逐条删；日课单一份一份地删。想一次全部清掉，在浏览器设置里清除 wengualabs.com 的网站数据。用 App 的，删掉 App 就一起清掉。</p>
 <p>在 iPhone、iPad 的 Safari 里，如果一段时间没来过本站（苹果的规定是七天），Safari 可能会清掉网页存在设备上的资料。加到主屏幕的不受这条影响；登录后打开「存到账号」，存进账号的那两项也不怕被清掉；其余的请自己导出一份。</p>
 
 <h3>发给服务器推算的内容</h3>
-<p>查询宜忌、挑日子或时辰时，网页会把所查的日期或月份、要办的事发给服务器。为按当地钟点排时辰，还可能发送办事地的时区标识（例如 America/Los_Angeles）或与 UTC 的时差，和当地现在是几点（好钟点过了的，换成下一天）。没有指定办事地时，使用设备时区。黄历介绍页、按事看吉日的部分页和「今日」一打开就会取一次最近的日子，不等你点查询。</p>
-<p>视所选事项和填写内容，网页还会发送从「我家」或委托资料算出的生年干支（如「甲子」，按立春分年）、房子、店铺或坟的朝向（二十四山之一），以及婚嫁等事项的双方生肖、选填的生年干支和父母是否健在的选项；办丧葬的事，另有过世的人的生年干支。还会发送「我家」是不是只有你一个人、放假照哪个地方算，以及要避开的日子（你说的那几天；临近过年时，黄历会自动加上过年那几天）。填了「我家」的，打开「今日」时也会发送其中的生年干支和朝向，用来算当天各件事。勾选「家有孕妇」的，免费看安床、安灶、搬家每月最好的一天时，会发送这个选项；填了预产期的，连同预产期一起发送，用来认出从哪天起不再按孕妇算。</p>
+<p>查询宜忌、挑日子或时辰时，网页会把所查的日期或月份、要办的事发给服务器。为按当地钟点排时辰，还可能发送办事地的时区标识（例如 America/Los_Angeles）或与 UTC 的时差，和当地现在是几点（用来看好钟点过了没有，过了就换成下一天）。没有指定办事地时，使用设备时区。黄历介绍页、按事看吉日的部分页面和「今日」一打开就会取一次最近的日子，不等你点查询。</p>
+<p>视所选事项和填写内容，网页还会发送从「我家」或委托资料算出的生年干支（如「甲子」，按立春分年）、房子、店铺或坟的朝向（二十四山之一），以及婚嫁等事项的双方生肖、选填的生年干支和父母是否健在的选项；办丧葬的事，另有过世的人的生年干支。还会发送「我家」是不是只有你一个人、放假照哪个地方算，以及要避开的日子（你说的那几天；临近过年时，黄历会自动加上过年那几天）。填了「我家」的，打开「今日」时也会发送其中的生年干支和朝向，用来算当天各件事。勾选「家有孕妇」的，免费看安床、安灶、搬家每月最好的一天时，会发送这个选项；填了预产期的，连同预产期一起发送，用来算出从哪天起不再按孕妇算。</p>
 <p>除了上面说的预产期，这些查询不发送任何人的完整生日，也不发送出生时刻、称呼、自填的处所名、委托人的电话或地址。生年干支和朝向放在加密传送的请求正文里，不写进网址。服务器只用这些条件算出本次结果，算完不保存。</p>
-<p>八字合婚、起名、解梦等推算在你的设备上算，只从服务器取公用的古书数据表，你填的姓名、生日不发出。要排出哪天好的几处，和选日子一样，会把当时用得上的条件发给服务器：八字合婚里查婚期，「出行看日子」、「古书论日」和「宿曜」里每件事的等级，「房子朝向配日子」，「哪年哪月动工」。发的是所查的日期或年份、要办的事、出生年的干支和房子朝向；婚嫁的，另有两人的生肖和父母是否健在的选项。服务器算完不保存。在「典籍」里检索时，检索词会发到服务器查找，查完不保存。</p>
+<p>八字合婚、起名、解梦等推算在你的设备上算，只从服务器取公用的古书数据表，你填的姓名、生日不发出。其中有几处要算哪天好，和选日子一样，会把用得上的条件发给服务器：八字合婚里查婚期，「出行看日子」、「古书论日」和「宿曜」里每件事的等级，「房子朝向配日子」，「哪年哪月动工」。发的是所查的日期或年份、要办的事、出生年的干支和房子朝向；婚嫁的，另有两人的生肖和父母是否健在的选项。服务器算完不保存。在「典籍」里检索时，检索词会发到服务器查找，查完不保存。</p>
 
-<h3 id="save" tabindex="-1">自己打开才有：存到账号</h3>
-<p>登录后，你可以在「存一份资料」里打开「存到账号」，把资料存一份到我们的服务器，换手机、换浏览器登录就能接着用。这个开关默认关着，要你自己打开，不收费。</p>
+<h3 id="save" tabindex="-1">存到账号（自己打开才有）</h3>
+<p>登录后，你可以在「存一份资料」里打开「存到账号」，把资料存一份到我们的服务器，换手机、换浏览器登录就能接着用。这个开关默认关着，不收费。</p>
 <p>存的内容分两项，你可以分别勾选：</p>
 <ul>
-  <li>第一项：「我家」（家里人的生日、出生时刻、出生地时区和称呼，孩子和长辈，你的性别、婚姻情况、父母是否健在，房子等处所的名字和朝向，店铺合伙人的称呼和出生年）、定好的日子（连同准备事项勾了哪些、办完后你的回答）、家里的日子、提醒怎么设的、起名收藏。</li>
+  <li>第一项：「我家」（家里人的生日、出生时刻、出生地时区和称呼，孩子和长辈，你的性别、婚姻情况、父母是否健在，房子等处所的名字和朝向，店铺合伙人的称呼和出生年）、定好的日子（连同准备事项勾了哪些、办完后你记的顺不顺）、家里的日子、提醒怎么设的、起名收藏。</li>
   <li>第二项：问过的事和我的梦。</li>
 </ul>
 <p>「家里的日子」里自己记的忌日，跟着第一项存；自己记的「拜的神」不存。</p>
-<p>不存的：日课单和客户的资料（名字里带「客户」的那套「我家」也不存）；办丧事、排做七时填的过世的人的生日、过世的日子和坟的朝向；家里有没有孕妇，以及预产期（勾着「家有孕妇」的，等你填了宝宝哪天出生，或过了预产期满六周，才当作孩子的生日存；没勾的，到了那天就当作孩子的生日存）；提醒里选了哪几位神；人情账和每天顺不顺，「今天和 TA」里记的人，出车安排，你圈出来能办的日子，续保、剪发这类改过的日期，分享图片上加的一行字，推算试用填的内容，字号、深浅色这类设备设置，以及我们认得出来的涉及看病、受伤、轻生的提问。上面两项里没写到的，都不会存到账号；要带走，用「存一份资料」导出成文件。</p>
+<p>不存的：日课单和客户的资料（名字里带「客户」的那套「我家」也不存）；办丧事、排做七时填的逝者生日、过世日期和坟的朝向；家里有没有孕妇，以及预产期（勾着「家有孕妇」的，等你填了宝宝哪天出生，或预产期过后满六周，才当作孩子的生日存；没勾的，到了预产期那天就当作孩子的生日存）；提醒里选了哪几位神；人情账和每天顺不顺，「今天和 TA」里记的人，出车安排，你圈出来能办的日子，续保、剪发这类事你改过的日期，分享图片上加的一行字，试用推算时填的内容，字号、深浅色这类设备设置，以及我们认得出来的涉及看病、受伤、轻生的提问。上面两项里没写到的，都不会存到账号；要带走，用「存一份资料」导出成文件。</p>
 <p>这份资料存在 Cloudflare 的机房，机房位置由 Cloudflare 安排，可能不在你所在的国家或地区。它按账号分开存放，传送和存放都加密，只用来还给你本人，不做分析，不用于广告；除了存放它的 Cloudflare，不提供给第三方，法律要求的除外。为了能还给你，我们的服务器读得出这份资料，所以这不是只有你自己能解开的端到端加密。</p>
-<p>几台设备都打开的，资料会合在一起：同一项以后改的为准，删掉的在各台设备上一起删掉。为此，删掉的那一项会留一个不带内容的记号，但记号里仍有这一项的编号（例如日期、称呼），最多留约 180&nbsp;天。</p>
+<p>几台设备都打开的，资料会合在一起：同一项以最后改的为准；在一台上删掉的，各台都会删掉。为此，删掉的那一项会留一个记号，只写明是哪一项（例如日期、称呼），没有别的内容，最多留约 180&nbsp;天。</p>
 <p>随时可以关掉。关掉时会问你账号里的那份要不要一起删；选删除，马上就取不到了。Cloudflare 为防故障保留的历史备份最多再留 30&nbsp;天，到期自动清除，这期间我们不会拿它来恢复你已经删掉的资料。删除账号会一起删除这份资料。连续一年没有任何设备来存取过，也会自动删除。</p>
-<p>打开了「存到账号」的，退出登录时会问你这台设备上的资料留着还是清掉。</p>
 
 <h3>提醒、手机日历和罗盘</h3>
 <p>iPhone App 里的提醒和桌面小组件，都在你的手机上排好，不经过我们的服务器。</p>
 <p>把提醒订到手机日历，用的是一个网址。你的日历服务（如苹果、Google）会定时来取，网址里只有你勾了哪几样提醒、选了哪几位神、几点响、简繁和所在时区，没有生日和称呼。把定好的日子、家里人的生日和忌日放进手机日历的，那几条由你的日历保管；日历和家人共用的，家人看得到。</p>
 <p>用罗盘量朝向时，手机的方向读数只在手机上用，不上传。</p>
 <h3 id="mail">写信给我们</h3>
-<p>写反馈、问退款、查订单、要求查看或删除资料、让我们到时通知你，都是从你自己的邮箱寄来，我们会收到你的邮箱地址和你写的内容。这些只用来回复、确认是你本人、查订单和退款、改进产品，以及发你要的那一次通知。信存在我们的 Google 邮箱（Google Workspace）里；想删掉来往的信，来信说一声就删，法律要求留的除外。</p>
+<p>写反馈、问退款、查订单、要求查看或删除资料、让我们到时通知你，都要你用自己的邮箱写信来，我们会收到你的邮箱地址和信里的内容。这些只用来回复、确认是你本人、查订单和退款、改进产品，以及发你要的那一次通知。信存在我们的 Google 邮箱（Google Workspace）里；想删掉来往的信，来信说一声就删，法律要求留的除外。</p>
 
 <h3>分享</h3>
 <p>分享图片和文字在当前设备生成，由你主动发出。提醒中可能写有家人称呼、生肖或生年干支，图片还可能带有你加的一行字。发送前请先核对内容。</p>
 <p>「今日」的二维码和链接只带日期和办事地当日与 UTC 的时差。选日的二维码和链接还会带上所办事项、月份、等级、好时辰和提醒等结果。若家里情况影响等级，还可能带原来的等级。按具体事项，链接可能带双方生肖、父母是否健在的选项和为谁办事（为孩子办事时带孩子的生肖，不带出生年）。链接不含完整生日、家人称呼或自填的处所名。</p>
-<p>为防止等级被改动，分享选日链接或复制选日文字时，服务器会按其中的内容、生年干支、坐山、双方生肖、是不是只有你一个人和办事地时区等条件重新推算，结果一致才签名，算完不保存。打开带签名的选日链接时，网页会把链接中的分享参数和签名发给服务器核对。</p>
+<p>为防止等级被改动，分享选日链接或复制选日文字时，服务器会按其中的内容、生年干支、房子等处所的朝向、双方生肖、是不是只有你一个人和办事地时区等条件重新推算，结果一致才签名，算完不保存。打开带签名的选日链接时，网页会把链接中的分享参数和签名发给服务器核对。</p>
 
 <h3>会员查询与购买</h3>
-<p>打开网页版时，服务器用你的登录凭证查询会员状态：这个账号在「问卦•梅花易数」的会员记录、是否为赠送会员，以及 RevenueCat 里这个账号的黄历会员（没试用过黄历会员的账号可免费试用 7&nbsp;天，每个账号一次）。查询只读，不写入。登录后，账号页会读取你在「问卦•梅花易数」里设的名字和头像来显示。黄历会员在网页上用银行卡、Apple Pay 或 Google Pay 购买，由 Stripe 经 RevenueCat 处理，我们拿不到你的银行卡信息；订阅可在「我的账号」里点「管理订阅」更换付款方式或取消。</p>
+<p>打开网页版时，服务器用你的登录凭证查询会员状态：这个账号在「问卦•梅花易数」的会员记录、是否为赠送会员，以及 RevenueCat 里这个账号的黄历会员。只查看，不改动任何记录。登录后，账号页会读取你在「问卦•梅花易数」里设的名字和头像来显示。黄历会员在网页上用银行卡、Apple Pay 或 Google Pay 购买，由 Stripe 经 RevenueCat 处理，我们拿不到你的银行卡信息；订阅可在「我的账号」里点「管理订阅」更换付款方式或取消。</p>
 
 <h3>删除账号</h3>
 <p>在黄历右上角「我的」&#8288;›「我的账号」里点「删除账号」，与第五条相同：问卦账号及我们服务器上与之相关的记录一并删除，存到账号的黄历资料也一起删，梅花易数与黄历同时生效。开着的订阅请先在「管理订阅」里取消，删除账号不会替你停掉。设备上的资料按上面的方法另行清除。</p>
 <p>如果你是在「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」里删除账号，存到账号的黄历资料会在随后几天内自动删除。</p>
-<p>黄历同样不投放广告，不追踪你在其他应用或网站上的行为，也不出售任何个人信息。</p>
 
 <h2>七、未成年人</h2>
 <p>「<span class="nw">问卦•</span><span class="nw">梅花易数</span>」与<span class="nw">「问卦•黄历」</span>都不面向 13 岁以下儿童，也不会有意收集他们的个人信息。家长在<span class="nw">「问卦•黄历」</span>的「我家」里填写孩子的名字、生日等，完整记录默认只保存在家长自己的设备上；家长自己打开「存到账号」的，也会存一份在家长的账号里，随时可以删除。为孩子挑日子时，会把孩子的生年干支等推算条件发给服务器，不发送孩子的名字和完整生日。服务器算完不保存。主动分享前，请按第六条核对图片、文字和链接内容。如果你是家长或监护人，发现孩子向我们提供了个人信息，请来信，我们会删除。</p>
@@ -282,7 +280,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <p>政策如有变更，会在本页更新并注明日期；重大变更会另行在 App 或网站上提示。有任何问题，请写信至 <a href="mailto:support@wengualabs.com">support@wengualabs.com</a>。</p>
 
 <h2 id="history" tabindex="-1">更新记录</h2>
-<p class="date">首次生效：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;3&nbsp;日；2026&nbsp;年&nbsp;12&nbsp;月&nbsp;9&nbsp;日加<span class="nw">「问卦•黄历」</span>一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;12&nbsp;日补充未同步资料、黄历推算与分享内容、取消订阅的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日加「存到账号」一节，补写设备上保存的几样资料，以及提醒、手机日历、罗盘和反馈；写明网站访问统计、不登录订阅时的匿名编号，以及两款各自删除账号的位置。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;30&nbsp;日写明付款时填的邮箱由谁保存、服务器怎样自动处理起卦记录，以及删除账号不会停掉订阅；同日写明支付服务商自己保留的付款记录不随账号删除，以及法律要求时的例外；补写预产期、是不是一个人和几项推算发给服务器的内容；补全设备上保存哪些资料、清除时清掉哪些、哪些不存到账号。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;31&nbsp;日写全访问统计记哪几样、账号服务商那里存哪几样，以及黄历会自动避开过年那几天；加「写信给我们」一节，写明预产期什么时候才当作孩子的生日存。</p>
+<p class="date">首次生效：2026&nbsp;年&nbsp;12&nbsp;月&nbsp;3&nbsp;日；2026&nbsp;年&nbsp;12&nbsp;月&nbsp;9&nbsp;日加<span class="nw">「问卦•黄历」</span>一节（第六条），同日更新登录方式、付款方式、黄历会员查询与分享链接的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;12&nbsp;日补充未同步资料、黄历推算与分享内容、取消订阅的说明。2026&nbsp;年&nbsp;12&nbsp;月&nbsp;29&nbsp;日加「存到账号」一节，补写设备上保存的几样资料，以及提醒、手机日历、罗盘和反馈；写明网站访问统计、不登录订阅时的匿名编号，以及两款各自删除账号的位置。2026&nbsp; 年 12 月 30 日补充：付款邮箱由谁保存，服务器怎样处理起卦记录，删除账号不会停掉订阅、也不会删掉支付服务商自己的付款记录，法律要求时的例外，推算时另外发送的几项内容，以及设备上存哪些、清哪些、哪些不存到账号。2026&nbsp; 年 12 月 31 日补充：访问统计记录的内容，账号服务商保存的内容，黄历会自动避开过年那几天，预产期什么时候当作孩子的生日保存；新增「写信给我们」一节。</p>
 <a class="back-top" href="#top">回到顶部 ↑</a>
 <h2 class="en-title" id="english" tabindex="-1" lang="en">Wengua Privacy Policy</h2>
 <div lang="en">
@@ -329,8 +327,8 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <ul>
   <li>“My family”: family members’ birth dates, birth times, birthplace time zones and what you call them; names and facing directions of your home and other places (shop, new home and so on); what you call your business partners and their birth years; children’s names, birth dates (or due dates) and sex; elders’ birth years; your sex; whether you are married, engaged or on your own; whether parents are living; whether someone in the family is pregnant; for funeral matters, the deceased’s birth date, the date of death (used for the seventh-day observances) and the grave’s facing direction; for weddings, the couple’s zodiac animals and, from the compatibility tool, their birth-year stem-branches.</li>
   <li>Date reports you prepare (for clients or your own family): office name, signature, client’s name, phone and address, birth dates of the people concerned, the chosen dates, hours, notes and every finalized version. A file you export is saved where you choose.</li>
-  <li>Dates you have settled on and the names you gave them, the preparations you ticked off and how you said it went; family dates (birthdays, memorial days, anniversaries); your reminder settings, including the deities you chose; questions you have asked with their results, and dreams you have looked up; your gift ledger (who gave what, and what you gave back), your daily good-or-bad notes, and the person you saved under “<span lang="zh-Hans">今天和</span> TA” (Today with someone).</li>
-  <li>Your driving schedule (which days of the week and what time you set out), the dates you marked as possible, dates you have changed for things such as insurance renewals and haircuts, the length of your renovation, your checklist for Lunar New Year abroad, the occasions you check most, and which place’s time you pick by.</li>
+  <li>Dates you have settled on and the names you gave them, the preparations you ticked off and how you said it went; family dates (birthdays, death anniversaries, other anniversaries); your reminder settings, including the deities you chose; questions you have asked with their results, and dreams you have looked up; your gift ledger (who gave what, and what you gave back), your  daily notes on how the day went, and the person you saved under “<span lang="zh-Hans">今天和</span> TA” (Today with someone).</li>
+  <li>Your driving schedule (which days of the week and what time you set out), the dates you marked as possible, dates you have changed for things such as insurance renewals and haircuts, the length of your renovation, your checklist for Lunar New Year abroad, the  occasions you check most, and which place’s local time you use.</li>
   <li>Saved baby names, the extra line you add to a share image, and what you last entered in a tool (such as a child’s name and birth date).</li>
   <li>So that pages work offline: recently viewed days, months and date-picking results, your sign-in state and your last known membership status; display settings such as simplified/traditional characters and text size.</li>
 </ul>
@@ -339,21 +337,21 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 
 <h3>What is sent to our server for calculation</h3>
 <p>When you check daily activities or pick days and hours, the page sends our server the date or month and the task. To show local hours, it may also send the time-zone identifier for the location of the event (for example, America/Los_Angeles) or its offset from UTC, and the current hour there (so that days whose good hours have passed are skipped). If you have not selected a location, the device’s time zone is used. The almanac introduction page, some of the pages for each occasion and Today fetch the nearest dates as soon as they open, before you search.</p>
-<p>Depending on the task and what you enter, the page may send birth-year stem-branches (such as <span lang="zh-Hans">甲子</span>, counted from the Start of Spring) derived from My family or a commission, and the facing direction of a home, shop or grave (one of the 24 mountains). For weddings and similar tasks, it may send both people’s zodiac animals, optional birth-year stem-branches and whether their parents are living; for funeral matters, the deceased’s birth-year stem-branch. It also sends whether “My family” is just you, which region’s public holidays to use, and any dates to avoid (those you named, plus the days around Lunar New Year, which the Almanac adds when the holiday is near). Once “My family” is filled in, opening Today also sends its birth-year stem-branches and facing directions, to rate the day’s activities. If you select “<span lang="zh-Hans">家有孕妇</span>” (someone in the family is pregnant), the free preview of each month’s best day for placing a bed, setting up a stove or moving house also sends that selection, and the due date if you entered one, so the server knows from which day the pregnancy rules no longer apply.</p>
+<p>Depending on the task and what you enter, the page may send birth-year stem-branches (such as <span lang="zh-Hans">甲子</span>, counted from the Start of Spring) derived from My family or a client’s details, and the  facing direction of a home, shop or grave (one of 24 compass directions). For weddings and similar tasks, it may send both people’s zodiac animals, optional birth-year stem-branches and whether their parents are living; for funeral matters, the deceased’s birth-year stem-branch. It also sends whether “My family” is just you, which region’s public holidays to use, and any dates to avoid (those you named, plus the days around Lunar New Year, which the Almanac adds when the holiday is near). Once “My family” is filled in, opening Today also sends its birth-year stem-branches and facing directions, to rate the day’s activities. If you select “<span lang="zh-Hans">家有孕妇</span>” (someone in the family is pregnant), the free preview of each month’s best day for placing a bed, setting up a stove or moving house also sends that selection, and the due date if you entered one, so the server knows from which day the pregnancy rules no longer apply.</p>
 <p>These requests omit full birth dates, birth times, names, custom place labels, and clients’ phone numbers and addresses. Birth-year stem-branches and facing directions travel in the encrypted request body, outside the URL. The server uses these details only for the current calculation and discards them afterwards.</p>
 <p>Tools such as marriage compatibility, baby naming and dream reading run on your device; they only download shared tables from the classical texts, and the names and birth dates you enter are not sent. Where a tool has to rate dates, it sends the conditions it needs to our server, just as picking a day does: wedding dates in marriage compatibility, the ratings shown in <span lang="zh-Hans">出行看日子</span> (travel dates), <span lang="zh-Hans">古书论日</span> (what the texts say about a date) and <span lang="zh-Hans">宿曜</span> (lunar mansions), <span lang="zh-Hans">房子朝向配日子</span> (matching dates to a home’s direction) and <span lang="zh-Hans">哪年哪月动工</span> (when to start building work). What is sent is the date or year, the task, birth-year stem-branches and the home’s facing direction, and for weddings both people’s zodiac animals and whether their parents are living. The server keeps nothing. When you search the Classics, your search words are sent to our server to find matches and are not kept.</p>
 
 <h3>Only if you turn it on: Save to account</h3>
-<p>When signed in, you can turn on “<span lang="zh-Hans">存到账号</span>” (Save to account) under <span lang="zh-Hans">存一份资料</span> (Save a copy) to keep a copy on our server, so that you can carry on from another phone or browser. It is off by default, you have to turn it on yourself, and it is free.</p>
+<p>When signed in, you can turn on “<span lang="zh-Hans">存到账号</span>” (Save to account) under <span lang="zh-Hans">存一份资料</span> (Save a copy) to keep a copy on our server, so that you can carry on from another phone or browser. It is off by default, and it is free.</p>
 <p>There are two parts, which you choose separately:</p>
 <ul>
   <li>Part one: My family (birth dates, birth times, birthplace time zones and what you call family members; children and elders; your sex, whether you are married, engaged or on your own, and whether parents are living; names and facing directions of your home and other places; what you call your business partners and their birth years), dates you have settled on (with the preparations you ticked off and how you said it went), family dates, reminder settings and saved baby names.</li>
   <li>Part two: questions you have asked, and your dreams.</li>
 </ul>
 <p>Memorial days you add yourself to your family dates are stored with part one; deities you add there are not.</p>
-<p>We do not store the following there: date reports (for your own family or for clients) and client details (including any “My family” set with <span lang="zh-Hans">客户</span>, “client”, in its name); a deceased person’s birth date, date of death and the grave’s facing direction that you enter for funeral matters; whether someone in the family is pregnant, and the due date (while “<span lang="zh-Hans">家有孕妇</span>”, expecting, is ticked, it is stored as the child’s birth date only after you enter the day the baby was born, or six weeks after the due date; if it is not ticked, from that day on); which deities you chose for reminders; your gift ledger and daily good-or-bad notes; the person you saved under “<span lang="zh-Hans">今天和</span> TA” (Today with someone); your driving schedule; the dates you marked as possible; dates you have changed for things such as insurance renewals and haircuts; the extra line you add to a share image; what you entered for a free trial of a tool; device settings such as text size and colors; and questions we recognize as being about illness, injury or self-harm. Anything not named in the two parts above is not stored in your account; to take it with you, export a file with “Save a copy”.</p>
+<p>We do not store the following there: date reports (for your own family or for clients) and client details (including any “My family” set with <span lang="zh-Hans">客户</span>, “client”, in its name); a deceased person’s birth date, date of death and the grave’s facing direction that you enter for funeral matters; whether someone in the family is pregnant, and the due date (while “<span lang="zh-Hans">家有孕妇</span>”, expecting, is ticked, it is stored as the child’s birth date only after you enter the day the baby was born, or six weeks after the due date; if it is not ticked, it is stored that way from the due date on); which deities you chose for reminders; your  gift ledger and your daily notes on how the day went; the person you saved under “<span lang="zh-Hans">今天和</span> TA” (Today with someone); your driving schedule; the dates you marked as possible; dates you have changed for things such as insurance renewals and haircuts; the extra line you add to a share image; what you entered for a free trial of a tool; device settings such as text size and colors; and questions we recognize as being about illness, injury or self-harm. Anything not named in the two parts above is not stored in your account; to take it with you, export a file with “Save a copy”.</p>
 <p>This copy is kept in Cloudflare’s data centers. Cloudflare decides the location, which may be outside your country or region. It is stored separately for each account and is encrypted in transit and at rest. We use it only to return it to you. We do not analyze it or use it for advertising. Apart from Cloudflare, which stores it, we do not provide it to third parties unless the law requires it. Our server has to be able to read the copy in order to return it, so this is not end-to-end encryption that only you can unlock.</p>
-<p>If you turn it on for several devices, their records are combined: the latest change to an item wins, and an item you delete is deleted on every device. To make that work, a deleted item leaves a marker without its content for up to about 180 days; the marker still contains the item’s key (for example a date or a family name you use).</p>
+<p>If you turn it on for several devices, their records are combined: the latest change to an item wins, and an item you delete is deleted on every device. To make that work, a deleted item leaves a marker without its content for up to about 180 days; the  marker still identifies the item (for example, by its date or the name you use for a relative).</p>
 <p>You can turn it off at any time. We then ask whether to delete the copy in your account as well; if you choose to delete it, it can no longer be retrieved. Cloudflare’s disaster-recovery history is kept for up to 30 more days and then expires; we will not use it to bring back what you deleted. Deleting your account deletes this copy too. If no device has used the copy for a year, it is deleted automatically.</p>
 <p>If you have turned it on, we ask at sign-out whether to keep or clear the records on that device.</p>
 
@@ -370,7 +368,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <p>To prevent changes to the grade, when you share a date link or copy a date as text, the server recalculates it from what you are sharing and relevant details such as birth-year stem-branches, facing direction, zodiac animals, whether it is just you, and the event’s time zone. It signs the link only when the results match and discards those details afterwards. When someone opens a signed date link, the page sends the shared parameters and signature to the server for verification.</p>
 
 <h3>Membership and purchases</h3>
-<p>When you open the web version, our server uses your sign-in credential to check your membership: your Plum Blossom membership record, whether you have a complimentary membership, and your Almanac membership in RevenueCat (an account that has not tried Almanac membership gets one 7-day free trial across monthly and yearly plans). It only reads; it writes nothing. When you are signed in, the account page reads the name and picture you set in Plum Blossom to show them. Almanac memberships are bought on the web by card, Apple Pay or Google Pay; Stripe processes payment through RevenueCat, and we never see your card details. You can change your payment method or cancel under “<span lang="zh-Hans">管理订阅</span>” (manage subscription) in “<span lang="zh-Hans">我的账号</span>” (My account).</p>
+<p>When you open the web version, our server uses your sign-in credential to check your membership: your Plum Blossom membership record, whether you have a complimentary membership, and your Almanac membership in RevenueCat. It only reads; it writes nothing. When you are signed in, the account page reads the name and picture you set in Plum Blossom to show them. Almanac memberships are bought on the web by card, Apple Pay or Google Pay; Stripe processes payment through RevenueCat, and we never see your card details. You can change your payment method or cancel under “<span lang="zh-Hans">管理订阅</span>” (manage subscription) in “<span lang="zh-Hans">我的账号</span>” (My account).</p>
 
 <h3>Deleting your account</h3>
 <p>“<span lang="zh-Hans">删除账号</span>” (delete account) in the Almanac under “<span lang="zh-Hans">我的</span>” (Me) › “<span lang="zh-Hans">我的账号</span>” (My account) works as in section 5: your Wengua account and the records kept with it on our server are deleted, including the Almanac copy saved to your account, for both Plum Blossom and the Almanac. Cancel any running subscription under “<span lang="zh-Hans">管理订阅</span>” first; deleting the account does not stop it. Data on your device is cleared as described above.</p>

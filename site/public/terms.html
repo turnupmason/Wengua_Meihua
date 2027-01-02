@@ -26,7 +26,7 @@
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
 @font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
 @font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-097acf71.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-b44f9c96.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -201,7 +201,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <p>你可以随时在 App 或网页版里删除账号，删除的范围见隐私政策。删除账号不会自动取消订阅，请先按第四条取消。已经删除账号的：网页上购买的，可用付款邮件里的链接取消，或来信；App 内购买的，仍在 iPhone 的「设置」&#8288;› 你的名字&nbsp;›「订阅」里取消。</p>
 
 <h2 id="membership" tabindex="-1">三、会员订阅与免费试用</h2>
-<p>部分功能需要会员。各产品的会员内容、价格和周期，以购买页面显示的为准；购买前请看清。会员供你本人和按第二条与你共用账号的家人使用，也可用于你自己公司、店铺的事；择日师可以用它替客户择日、出具日课单并收取自己的费用。账号和会员本身不得转让、出租或转售。</p>
+<p>部分功能需要会员。各产品的会员内容、价格和周期，以购买页面显示的为准；购买前请看清。会员供你本人和按第二条与你共用账号的家人使用，也可用于你自己公司、店铺的事；择日师可以用它替客户择日、出具日课单，并向客户收费。账号和会员本身不得转让、出租或转售。</p>
 <p>免费试用：页面标明有免费试用的方案，试用期内取消不收费（在 App 内开通的，请在试用结束前至少 24&nbsp;小时取消，否则 Apple 可能已经扣款）；试用结束时未取消，即自动转为付费订阅并开始扣款。每个账号（在 App 内购买时为每个 Apple 账户）限试用一次，<span class="nw">问卦•黄历</span>和<span class="nw">问卦•梅花易数</span>分开算。<span class="nw">问卦•黄历</span>的试用见第十一条。</p>
 <p>如需另加税费，付款确认页会写明，以那里的总额为准。</p>
 
@@ -230,7 +230,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <p>违反本条的，我们可以暂停或终止你的账号。为个人或家人自用而分享单个结果（如分享图片、分享链接），不受限制。</p>
 
 <h2>八、知识产权</h2>
-<p>本服务引用的古籍原文属于公有领域。我们对古籍的整理、校勘、标点、白话解释、断语、择日规则与数据表、软件、界面设计，以及「问卦」「Wengua」等名称和标识，归公司所有或经合法授权使用。除本条款允许的使用（包括第三条写明的公司自用、择日师替客户出具日课单）外，未经书面许可不得复制、改编或用于商业用途。</p>
+<p>本服务引用的古籍原文属于公有领域。我们对古籍的整理、校勘、标点、白话解释、断语、择日规则与数据表、软件、界面设计，以及「问卦」「Wengua」等名称和标识，归公司所有或经合法授权使用。除本条款允许的使用（包括第三条写明的两种：用于你自己的公司、店铺，择日师替客户出具日课单）外，未经书面许可不得复制、改编或用于商业用途。</p>
 <p>你自己写下的内容（如问题、笔记、日课意见）归你所有；你授权我们在为你提供本服务（保存、同步、显示）所需的范围内使用它们。</p>
 
 <h2>九、免责与责任限制</h2>
@@ -239,7 +239,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 
 <h2>十、<span class="nw">问卦•梅花易数</span>的特别约定</h2>
 <ul>
-  <li>免费用户每天可问的事数、看到的断语范围有限，开通会员或单买，能看更多；具体以 App 内说明为准。单买一篇，得一次解锁，可打开一篇全文；打开过的不退。删除账号时，没用完的次数一并删除。</li>
+  <li>免费用户每天能问的事、能看的断语都有限；开通会员或单买，能看更多，具体以 App 内说明为准。单买一次，可以打开一篇全文；打开过的不退。删除账号时，没用完的次数一并删除。</li>
   <li>同一件事在短期内重复起卦，App 会先提醒你；断语以第一次为准。</li>
   <li>应期回访是供你自己记录与对照的工具，不代表我们对应期的保证。</li>
 </ul>
@@ -247,9 +247,9 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <h2 id="almanac" tabindex="-1">十一、<span class="nw">问卦•黄历</span>的特别约定</h2>
 <ul>
   <li><b>会员</b>：黄历会员有月付、年付两种（目前<span class="nw">每月&nbsp;5.99&nbsp;美元</span>、每年&nbsp;29.99&nbsp;美元，以购买页面为准），功能一样。<span class="nw">问卦•梅花易数</span>的会员同样可以使用黄历的会员功能。</li>
-  <li><b>免费试用</b>：没试用过黄历会员的账号可先免费试用 7&nbsp;天，每个账号限一次；要先填付款方式，第 8&nbsp;天起扣款，之后自动续费，直到你取消。试用资格与首次扣款日以付款确认页为准。月付、年付合计一次，在 App 内购买时为每个 Apple 账户一次。试用期间可随时取消，App 内开通的请在试用结束前至少 24&nbsp;小时取消。</li>
-  <li><b>择日结论</b>：每天的宜忌、等级与候选日，是按古籍所载规则推算并合看的结果，不同书、不同流派的说法可能不同。我们可能依古籍整理的进展调整规则，同一天的结论因此可能与以前查到的不同。</li>
-  <li><b>日课单（择日师与家用）</b>：用「日课单」为委托人或自家出具的日课单，所定日期、时辰与署名意见由出具的人（择日师或你自己）决定并负责；本服务只提供推算与排版工具，不是日课的出具方，也不对择日师与委托人之间的约定承担责任。完整的委托资料只存在你自己的设备上，挑日子时只把出生年干支、朝向这类条件发给服务器去算（见<a href="/privacy#almanac">隐私政策</a>）；择日师为他人出具时，应事先取得委托人同意，并自行妥善保管。</li>
+  <li><b>免费试用</b>：没试用过黄历会员的账号可先免费试用 7&nbsp;天，每个账号限一次，月付、年付合起来算（在 App 内购买时，为每个 Apple 账户一次）；要先填付款方式，第 8&nbsp;天起扣款，之后自动续费，直到你取消。试用资格与首次扣款日以付款确认页为准。试用期间可随时取消，App 内开通的请在试用结束前至少 24&nbsp;小时取消。</li>
+  <li><b>择日结论</b>：每天的宜忌、等级与候选日，是按古籍所载规则推算、把几部书放在一起看的结果，不同书、不同流派的说法可能不同。我们可能依古籍整理的进展调整规则，同一天的结论因此可能与以前查到的不同。</li>
+  <li><b>日课单（择日师与家用）</b>：你为委托人或自家出具的日课单，所定日期、时辰与署名意见由出具的人（择日师或你自己）决定并负责；本服务只提供推算与排版工具，不是日课的出具方，也不对择日师与委托人之间的约定承担责任。完整的委托资料只存在你自己的设备上，挑日子时只把出生年干支、朝向这类条件发给服务器去算（见<a href="/privacy#almanac">隐私政策</a>）；择日师为他人出具时，应事先取得委托人同意，并自行妥善保管。</li>
   <li><b>存在你设备上的资料</b>：「我家」、起名收藏等默认只保存在当前浏览器里；你自己打开「存到账号」的，也会存一份在你的账号里。日课单的完整记录只在当前浏览器里，不存到账号。选日时会向服务器发送部分推算条件，详见<a href="/privacy#almanac">隐私政策</a>。没有存到账号的资料，清除浏览器数据或换设备会使其丢失，请自行导出备份；我们无法替你找回。</li>
 </ul>
 
@@ -293,7 +293,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <h2>4. Automatic renewal and cancellation</h2>
 <ul>
   <li><b>Bought in the app</b>: payment is charged to your Apple Account. A subscription renews automatically unless auto-renew is turned off at least 24 hours before the end of the current period. Manage or cancel it under Subscriptions in your Apple Account settings.</li>
-  <li><b>Bought on the web</b>: payment by card, Apple Pay or Google Pay is processed by Stripe through RevenueCat. Subscriptions renew automatically; cancel any time under “<span lang="zh-Hans">管理订阅</span>” (Manage subscription) on the web: in the Almanac, at the top right, “<span lang="zh-Hans">我的</span>” (Me) › “<span lang="zh-Hans">我的账号</span>” (My account); in Wengua · Plum Blossom, the “<span lang="zh-Hans">会员</span>” (Membership) page, or with the link in your receipt email.</li>
+  <li><b>Bought on the web</b>: payment by card, Apple Pay or Google Pay is processed by Stripe through RevenueCat. Subscriptions renew automatically; cancel any time under “<span lang="zh-Hans">管理订阅</span>” (Manage subscription) on the web: in the Almanac, at the top right, “<span lang="zh-Hans">我的</span>” (Me) › “<span lang="zh-Hans">我的账号</span>” (My account); in Wengua · Plum Blossom, on the “<span lang="zh-Hans">会员</span>” (Membership) page. You can also use the link in your receipt email.</li>
 </ul>
 <p>After you cancel, you keep member features until the end of the period you paid for, and it does not renew. When you start the Almanac trial, you can add its end date to your calendar, with an alert at 8 p.m. two days before. You may not get an email reminder before a trial ends or a subscription renews, so please keep track of the date. We will give notice of price changes as required by law and Apple’s rules; if you do not agree, cancel before the next renewal.</p>
 
@@ -347,7 +347,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
 <h2>14. Contact</h2>
 <div class="contact">Questions and suggestions: <a href="mailto:support@wengualabs.com">support@wengualabs.com</a><span>Wengua Labs LLC</span></div>
 <h2 id="history-en" tabindex="-1">Update history</h2>
-<p class="date">First effective: December 9, 2026 (updated the same day: sign-in methods, the Almanac free trial, where to manage a subscription, family use of an account). Clarified trial eligibility and the first charge date on December 12, 2026. Described “<span lang="zh-Hans">存到账号</span>” (Save to account), which accounts can use the trial, and charging from day 8 on December 29, 2026. On December 30, 2026, stated that trials started in an app must be canceled 24 hours ahead, that deleting an account cancels no subscription, and how readings are written; also that a trial renews automatically once it ends, and that the payment confirmation page governs any tax.</p>
+<p class="date">First effective: December 9, 2026 (updated the same day: sign-in methods, the Almanac free trial, where to manage a subscription, family use of an account). Clarified trial eligibility and the first charge date on December 12, 2026. Described “<span lang="zh-Hans">存到账号</span>” (Save to account), which accounts can use the trial, and charging from day 8 on December 29, 2026. On December 30, 2026, stated that trials started in an app must be canceled 24 hours ahead, that deleting an account does not cancel any subscription, and how readings are written; also that a trial renews automatically once it ends, and that the payment confirmation page governs any tax.</p>
 </div>
   <a class="back-top" href="#top"><span lang="zh-Hans">回到顶部</span> · Back to top ↑</a>
   </div>

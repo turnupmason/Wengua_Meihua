@@ -56,7 +56,7 @@ try {
 <meta property="og:image" content="${ORIGIN}/${page === 'home' || m.path === '/about' ? 'og' : 'og-meihua'}.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="${m.path === '/meihua' ? '一件事，一卦，读懂断语的来由。旁边是一例：问这次面试能通过吗，得水风井，互火泽睽，变地风升。' : '挑个好日子，也告诉你为什么好。旁边是一例：三月丙寅日搬家，八部择日书各怎么说。'}" />
+<meta property="og:image:alt" content="${m.path === '/meihua' ? '问一件事，起一卦，明白为什么这么断。旁边是一例：问这次面试能通过吗，得水风井，互火泽睽，变地风升。' : '挑个好日子，也告诉你为什么好。旁边是一例：三月丙寅日搬家，八部择日书各怎么说。'}" />
 <meta property="og:locale" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
 ${page === 'home' ? `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@type': 'Organization', name: 'Wengua Labs', legalName: 'Wengua Labs LLC', url: `${ORIGIN}/`, logo: `${ORIGIN}/apple-touch-icon.png`, email: 'support@wengualabs.com'})}</script>\n` : ''}<style>${css}</style>

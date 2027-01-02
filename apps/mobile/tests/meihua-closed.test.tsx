@@ -118,7 +118,7 @@ describe('梅花易数即将上线', () => {
   it('公开对照默认三例（含一例断错），点「看全部」后可按领域与错例筛选', async () => {
     Element.prototype.scrollIntoView = () => {}; // jsdom 没有
     const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
-    expect([...container.querySelectorAll('.pcase .badge')].map(seen)).toEqual(['断对了', '断对了', '断错了']);
+    expect([...container.querySelectorAll('.pcase .badge')].map(seen)).toEqual(['断对了', '应验一部分', '断错了']);
     fireEvent.click(screen.getByRole('button', { name: /看全部/ }));
     const wrong = await screen.findByRole('button', { name: '只看断错的' });
     fireEvent.click(wrong);

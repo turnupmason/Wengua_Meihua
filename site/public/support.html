@@ -26,7 +26,7 @@
 /* 共用外壳：support、privacy、terms、404 四页的样式一字不差（tests/site-pages.test.ts 会查），与首页的 apps/mobile/src/site-shell.css 同一套量度。改一处，四处同改。 */
 @font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
 @font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
-@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-097acf71.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-b44f9c96.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'WenguaSerifHeading'; src: url('/fonts/wengua-serif-heading.woff2') format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
 @font-face { font-family: 'WenguaDotHeading'; src: url('/fonts/wengua-dot-heading.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
 @font-face { font-family: 'WenguaDotBody'; src: url('/fonts/wengua-dot-body.woff2') format('woff2'); font-weight: 100 900; unicode-range: U+2022; }
@@ -187,24 +187,24 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <h2 id="login" tabindex="-1">登录</h2>
   <p>两款共用一个问卦账号，可用 Apple、Google 或邮箱验证码登录。在<a href="/huangli/app/">黄历</a>点右上角「我的」&#8288;›「登录」，在<a href="/meihua">梅花易数</a>点「梅花登录」。</p>
   <h3>登录后没看到会员或问事录</h3>
-  <p>先看登录方式是不是和购买时一样。同一个人用 Apple 和用邮箱登录，可能是两个账号。</p>
+  <p>先退出，换成购买时用的方式再登录。同一个人用 Apple 和用邮箱登录，可能是两个账号。</p>
   <h3>收不到邮箱验证码</h3>
   <p>核对邮箱地址，再看看垃圾邮件和广告邮件。还是没有，请来信。</p>
 
   <h2 id="almanac" tabindex="-1"><span class="nw">问卦•黄历</span></h2>
   <h3>有 iPhone 版吗？</h3>
-  <p>还没上架 App Store，现在请用网页版：手机、电脑的浏览器打开 <a href="/huangli/app/">wengualabs.com/huangli/app/</a> 就能用，不用安装；安卓手机也用网页版。</p>
+  <p>还没上架 App Store。现在请用网页版：苹果、安卓手机和电脑，用浏览器打开 <a href="/huangli/app/">wengualabs.com/huangli/app/</a> 就能用，不用安装。</p>
   <h3>要登录吗？</h3>
-  <p>不用。每天的宜忌、吉时和等级，不登录都能免费看；每月最好的那一天，几点能办、每部书怎么说也免费；另给最近的一个周末好日子，写明是哪天、什么等级。在网页上开会员、把资料存到账号，才要登录。</p>
-  <p>日子已经定了、改不了的，点那天，也免费给一个合用的钟点。其余日子为什么是这个等级、十二个时辰各好不好，以及挑日子做成日课单，要会员。先填日课单的资料、打印已经定稿的单子，不收费。</p>
+  <p>不用。每天的宜忌、吉时和等级，不登录都能免费看；每月最好的那一天，几点能办、每部书怎么说也免费；最近哪个周末有好日子、什么等级，也能直接看到。在网页上开会员、把资料存到账号，才要登录。</p>
+  <p>日子已经定了的，点那天，也免费给你一个能用的钟点。除了每月最好那天，其余日子为什么好、还有哪些好时辰，要会员；用日课单挑日子也要会员。填日课单资料、打印定了稿的单子不收费。</p>
   <h3>会员多少钱，怎么试用？</h3>
   <p><span class="nw">每月&nbsp;5.99&nbsp;美元</span>，或每年&nbsp;29.99&nbsp;美元，月付、年付功能一样。没试用过黄历会员的账号，可先免费试用 7&nbsp;天，每个账号限一次。要先填付款方式，第 8&nbsp;天起扣款，之后按月或按年自动续费，直到你取消；第 8&nbsp;天前取消不收钱（在 iPhone App 里开通的，请在试用结束前至少 24&nbsp;小时取消）。能不能试用、哪天扣款、要不要另加税费，以付款确认页写的为准。网页上可用银行卡、Apple Pay 或 Google Pay。已是<span class="nw">问卦•梅花易数</span>会员的，用同一账号登录，黄历的会员功能可以直接用。<a class="nw" href="/huangli/#price">看价格说明</a></p>
   <h3>月付和年付能互换吗？</h3>
   <p>网页上买的，不能直接换：先取消现在这一档，用到这一期结束，再开另一档。iPhone App 里买的，在「设置」&#8288;› 你的名字&nbsp;›「订阅」里换，哪天生效以那里写的为准。</p>
   <h3>公司、店铺能用吗？几家店要买几份？</h3>
-  <p>能。会员可以看你自己公司、店铺的事，几家店都用一份会员，不按店数收费。账号是你自己和家人用的，请不要给合伙人、店员登录；定好的日子发图、发链接给他们看就行，对方不用登录。替客户择日的师傅，可以用它出日课单，收自己的费用。</p>
+  <p>能。你自己开几家公司、几家店，都只要一份会员，不按店数收费。账号是给你和家人用的，请不要给合伙人、店员登录；定好的日子发图、发链接给他们就行，对方不用登录。替客户择日的师傅，也可以用它出日课单，向客户收费。</p>
   <h3>「我家」的资料存在哪里？</h3>
-  <p>「我家」、起名收藏等默认只存在当前设备的浏览器里，清除浏览器数据或换设备会丢。iPhone 的 Safari 里，7&nbsp;天没打开本站，也可能被系统清掉。只担心这一条的，把黄历加到主屏幕就行。换设备、清数据也不想丢的，登录后到「设置」&#8288;›「存一份资料」打开「存到账号」，或者在同一处自己导出一份。有几样不存到账号，只在当前设备，要自己导出：日课单、名字带「客户」的那套「我家」、过世的人的生日和坟的朝向、家里有没有孕妇、拜哪几位神、人情账等，<a href="/privacy#save">看完整的</a>。选日时会把推算要用的条件发给服务器。退出登录时，打开了「存到账号」的，会问你留着还是清掉；没打开的，资料不会清掉。<a class="nw" href="/privacy#clear">看清除方法</a></p>
+  <p>「我家」、起名收藏等默认只存在当前设备的浏览器里，清除浏览器数据或换设备会丢。iPhone 的 Safari 里，7&nbsp;天没打开本站，也可能被系统清掉。把黄历加到主屏幕，就不会这样被清掉。换设备、清数据也不想丢的，登录后到「设置」&#8288;›「存一份资料」打开「存到账号」，或者在同一处自己导出一份。有几样不存到账号，只在当前设备，要自己导出：日课单、名字带「客户」的那套「我家」、过世的人的生日和坟的朝向、家里有没有孕妇、拜哪几位神、人情账等，<a href="/privacy#save">完整清单见隐私政策</a>。选日时会把推算要用的条件发给服务器。退出登录时，打开了「存到账号」的，会问你留着还是清掉；没打开的，资料不会清掉。<a class="nw" href="/privacy#clear">看清除方法</a></p>
 
   <h2 id="cancel" tabindex="-1">取消订阅</h2>
   <p>取消以后，已付的这一期结束前仍可使用，到期不再续费。试用期里取消不收钱，剩下几天照常能用，到试用结束那天为止。</p>
@@ -228,12 +228,12 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
     <li><b>黄历：</b>右上角「我的」&#8288;›「我的账号」&#8288;›<span class="nw">「删除账号」。</span></li>
     <li><b>梅花易数：</b>「我的」&#8288;›「设置」，在「账号与安全」一组点「删除账号」。</li>
   </ul>
-  <p>两款共用一个账号，在哪一款里删都是一起删。起卦、购买与解锁记录，连同没用完的次数，会一并删除；「存到账号」的黄历资料也会删除：在黄历里删账号的当时就删，在梅花易数里删的，随后几天内自动删除。支付服务商（Apple、Stripe、RevenueCat）自己保留的付款记录不在其内。<a class="nw" href="/privacy#delete">看删除范围</a></p>
+  <p>两款共用一个账号，在哪一款里删都是一起删。起卦、购买与解锁记录，连同没用完的解锁次数（单买断语剩下的次数），会一并删除；「存到账号」的黄历资料也会删除：在黄历里删账号的当时就删，在梅花易数里删的，随后几天内自动删除。支付服务商（Apple、Stripe、RevenueCat）自己保留的付款记录不在其内。<a class="nw" href="/privacy#delete">看删除范围</a></p>
 
   <h2 id="purchase" tabindex="-1"><span class="nw">问卦•梅花易数</span></h2>
   <p>起卦即将上线。以前的记录，登录后可以查看。</p>
-  <h3>换手机后怎么找回购买？</h3>
-  <p>用原来的账号登录，打开「会员」，点「恢复购买」。剩余的解锁次数跟着账号走，登录后自动回来。</p>
+  <h3>换手机后，买过的怎么找回？</h3>
+  <p>用原来的账号登录，打开「会员」，点「恢复购买」。没用完的解锁次数跟着账号走，登录后自动回来。</p>
   <h3 id="records" tabindex="-1">问事录存在哪里？</h3>
   <p>记在你的账号下。得到断语的每一卦都存在我们的服务器上，换手机或在网页上用同一账号登录，问事录会自动取回。问题框里的文字、收藏、笔记和应期回访答复，登录后也随账号保存。离线或同步失败时，新改动可能只在本机。<a class="nw" href="/privacy#casts">看隐私政策</a></p>
   <a class="back-top" href="#top">回到顶部 ↑</a>
@@ -250,7 +250,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <h3>Is there an iPhone app?</h3>
   <p>It is not on the App Store yet. Use the web version at <a href="/huangli/app/">wengualabs.com/huangli/app/</a> on your phone or computer; there is nothing to install.</p>
   <h3>Do I need to sign in?</h3>
-  <p>No. Each day’s dos and don’ts and each month’s best day are free without an account; for that best day you also see the usable hours and what each book says. We also show the nearest good weekend day and its rating. You can also tap any other day to see its rating. If your date is already set, tap that day and one suitable time is free too. Why a day gets its rating, all twelve time slots on those other days, and finalizing a date report (a printable schedule of chosen dates), require a membership. To buy one on the web, you sign in first.</p>
+  <p>No. Each day’s dos and don’ts and each month’s best day are free without an account; for that best day you also see the usable hours and what each book says. We also show the nearest good weekend day and its rating. You can also tap any other day to see its rating. If  your date is already set, tap that day to see one suitable time, also free. Why a day gets its rating, all twelve time slots on those other days, and finalizing a date report (a printable schedule of chosen dates), require a membership. To buy one on the web, you sign in first.</p>
   <h3 id="en-price" tabindex="-1">Price and free trial</h3>
   <p>US$5.99 a month or US$29.99 a year, with the same features. If your account has not tried Almanac membership before, you get one free 7-day trial. You enter a payment method first and are charged on day 8; after that it renews automatically every month or year until you cancel. Cancel before day 8 and you pay nothing (if you started the trial in the iPhone app, cancel at least 24 hours before it ends). The payment confirmation page shows whether the trial applies, the date of the first charge and any tax added. On the web you can pay by card, Apple Pay or Google Pay. If you are already a Wengua · Plum Blossom I Ching member, sign in with the same account: Almanac member features are included. <a href="/huangli/#price">Pricing details (in Chinese)</a></p>
   <h3>Can I switch between monthly and yearly?</h3>
@@ -258,7 +258,7 @@ a, button, summary { scroll-margin-top: 80px; } /* 键盘往回走，焦点不�
   <h3>Can I use it for my business? Several shops?</h3>
   <p>Yes. One membership covers your own company or shops, however many you have. Practitioners may charge their own clients for date reports they prepare with it. The account is for you and your family, so please do not share the sign-in with partners or staff; send them the chosen dates as an image or a link instead. They do not need to sign in.</p>
   <h3>Where is “<span lang="zh-Hans">我家</span>” (My family) kept?</h3>
-  <p>My family, saved names and similar data stay in this browser by default. Clearing browser data or changing devices loses them, and Safari on iPhone may clear them if you do not open the site for seven days. Adding the Almanac to your Home Screen avoids the seven-day clearing only. To keep them when you change devices or clear data, sign in and turn on “<span lang="zh-Hans">存到账号</span>” (Save to account) under “<span lang="zh-Hans">设置</span>” (Settings) › “<span lang="zh-Hans">存一份资料</span>” (Save a copy), or export a copy yourself. Date reports, for your own family or for clients, stay on this device only and are exported separately; so do a few other items, such as a deceased person’s birth date, whether someone in the family is pregnant, the deities you follow and your gift ledger (<a href="/privacy#english">see the full list in our privacy policy</a>). Date searches send the details needed for the calculation to our server. When you sign out, we ask whether to keep or clear this data if “<span lang="zh-Hans">存到账号</span>” is on; if it is off, nothing is cleared.</p>
+  <p>My family, saved names and similar data stay in this browser by default. Clearing browser data or changing devices loses them, and Safari on iPhone may clear them if you do not open the site for seven days. Adding the Almanac to your Home Screen avoids the seven-day clearing only. To keep them when you change devices or clear data, sign in and turn on “<span lang="zh-Hans">存到账号</span>” (Save to account) under “<span lang="zh-Hans">设置</span>” (Settings) › “<span lang="zh-Hans">存一份资料</span>” (Save a copy), or export a copy yourself. Date reports, for your own family or for clients, stay on this device only and are exported separately; the same goes for a few other items, such as a deceased person’s birth date, whether someone in the family is pregnant, the deities you follow and your gift ledger (<a href="/privacy#english">see the full list in our privacy policy</a>). Date searches send the details needed for the calculation to our server. When you sign out, we ask whether to keep or clear this data if “<span lang="zh-Hans">存到账号</span>” is on; if it is off, nothing is cleared.</p>
 
   <h2 id="en-cancel" tabindex="-1">Cancel a subscription</h2>
   <p>After you cancel, you keep access until the end of the period you paid for, and it does not renew. Canceling during the free trial costs nothing, and you can keep using the remaining trial days. You may not get an email reminder before a trial ends or a subscription renews, so please make a note; when you start an Almanac trial you can add its end date to your calendar, with a reminder at 8 pm two days before.</p>

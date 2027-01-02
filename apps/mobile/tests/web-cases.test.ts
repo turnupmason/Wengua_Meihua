@@ -18,7 +18,7 @@ describe('公开对照', () => {
     expect(top.sameNo).toBe(cases.filter((c) => c.match === 'same' && c.outcomeType === 'negative').length);
     expect(top.drafts).toBe(cases.filter((c) => 'draft' in c).length);
     expect(top.rewritten).toBe(cases.filter((c) => c.rewrittenFrom).length);
-    expect(top.vague).toBe(cases.filter((c) => c.match === 'partial' && /后来重写/.test(c.why ?? '')).length);
+    expect(top.vague).toBe(cases.filter((c) => c.match === 'partial' && /初版没有说死/.test(c.why ?? '')).length);
     // 知道结果后改过的，卡片都带初版（第十七轮盲审 y21：有 6 例没写）
     expect(top.vague + top.redone).toBe(cases.filter((c) => c.first).length);
     for (const c of cases.filter((x) => x.first)) expect([c.match, c.first === c.ourVerdict], c.id).toEqual(['partial', false]);
@@ -43,7 +43,7 @@ describe('公开对照', () => {
         expect(c.rewrittenFrom, c.id).toBeUndefined();
       }
       if (want[c.outcomeType] && tiers.some((t) => t !== 'C' && t !== want[c.outcomeType])) expect(c.match, c.id).toBe('opposite');
-      if (c.match !== 'same') expect(c.why, c.id).toBeTruthy();
+      if (c.match === 'partial') expect(c.why, c.id).toBeTruthy(); // 断错的，结果和断语已经写明，再说一遍就是重复（2026-12-31）
       expect(JSON.stringify(c), c.id).not.toMatch(/新稿|现行断语|还在写|没写到|待复核/);
     }
   });
