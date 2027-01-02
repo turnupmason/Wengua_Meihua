@@ -1,0 +1,276 @@
+/* ======================================================================================
+   官网共用的外壳（2026-12-29）：整页滚动、字体、版心、顶栏、页脚，以及首页与关于我们。只管网页（.ww:not(.is-app)），
+   App 里的介绍层不变。放在 web-welcome.css、site.css 之后；静态四页的同一套在 site/public/*.html 的「共用外壳」段。
+   ====================================================================================== */
+@font-face { font-family: 'WenguaPunctSans'; src: url('/fonts/wengua-punct-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; } /* 标点挨着时收半格，见 site/make-punct-font.py */
+@font-face { font-family: 'WenguaPunctSerif'; src: url('/fonts/wengua-punct-serif.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+3001-3002, U+3008-3011, U+3014-3015, U+FF08-FF09, U+FF0C, U+FF1A-FF1B; }
+@font-face { font-family: 'WenguaSiteHeading'; src: url('/fonts/site-heading-8379ace1.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'WenguaMeihuaHeading'; src: url('/fonts/meihua-heading-d850dba3.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0-205F, U+2061-2FFF, U+3001-10FFFF; }
+
+/* 整页滚动 */
+html.is-site, html.is-site body, html.is-site #root { height: auto; min-height: 100%; }
+html.is-site body { overscroll-behavior: auto; }
+.ww:not(.is-app) { position: relative; inset: auto; z-index: auto; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow: visible; overflow-x: clip; background-attachment: scroll; }
+.ww:not(.is-app) > main { flex: 1 0 auto; min-width: 0; }
+.ww:not(.is-app) :is(main, section, [id])[tabindex="-1"]:focus { outline: none; }
+.ww:not(.is-app) :is([id], a, button, summary, [tabindex]) { scroll-margin-top: 80px; } /* 键盘往回走，焦点不藏在顶栏底下（第二十九轮盲审 k18） */
+
+/* 字：标题宋体（小子集，缺字才退回整套），正文一律系统黑体，不下载正文宋体 */
+.ww:not(.is-app) {
+  --song: 'WenguaDotHeading', 'WenguaPunctSerif', 'WenguaSiteHeading', 'WenguaMeihuaHeading', 'WenguaSerifHeading', 'Noto Serif SC', 'Songti SC', serif;
+  --sans: 'WenguaDotBody', 'WenguaPunctSans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --song-body: var(--sans);
+  font-family: var(--sans);
+}
+
+/* 顶栏：手机 60、宽屏 68；左标志，右边依次深浅、主按钮、菜单，左右都落在版心线上 */
+.ww:not(.is-app) .sn-in { gap: 12px; }
+.ww:not(.is-app) .sn-brand b { line-height: 1.2; }
+.ww:not(.is-app) .sn-brand small { margin-top: 2px; font-size: 0.8125rem; line-height: 1.2; letter-spacing: .06em; } /* 页头和黄历各页同一尺寸 */
+.ww:not(.is-app) .sn-menu { margin-right: -12px; } /* 图标本身落在版心线上，点按区往外伸 */
+.ww:not(.is-app) .sn-links a { font-family: var(--sans); }
+@media (min-width: 62.5em) { .ww:not(.is-app) .sn-in { gap: 28px; } }
+
+/* 页脚 */
+.ww:not(.is-app) .sf { padding: 48px 0 24px; font-size: 0.875rem; line-height: 1.7; color: #cfcabb; }
+.ww:not(.is-app) .sf-in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.ww:not(.is-app) .sf-co p { margin: 0; }
+.ww:not(.is-app) .sf-co .sf-brand { margin-bottom: 8px; }
+.ww:not(.is-app) .sf-brand b, .ww:not(.is-app) .sf-brand small { display: block; line-height: 1.2; letter-spacing: .18em; }
+.ww:not(.is-app) .sf-brand small { margin-top: 2px; font: 600 0.8125rem/1.2 var(--sans); letter-spacing: .06em; color: var(--jin); } /* 和页头同一套标志 */
+.ww:not(.is-app) .sf-co a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+.ww:not(.is-app) .sf-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
+.ww:not(.is-app) .sf p a { overflow-wrap: anywhere; }
+.ww:not(.is-app) .sf-links div { gap: 0; }
+.ww:not(.is-app) .sf-links b { margin: 0 0 4px; font: 600 0.875rem/1.7 var(--sans); letter-spacing: 0; color: var(--jin); }
+.ww:not(.is-app) .sf-links a { padding: 0; white-space: nowrap; }
+.ww:not(.is-app) .sf-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin: 28px 0 0; padding-top: 20px; border-top: 1px solid var(--gold-rule); font-size: 0.8125rem; color: #cfcabb; }
+@media (min-width: 45em) {
+  .ww:not(.is-app) .sf { padding: 56px 0 28px; }
+  .ww:not(.is-app) .sf-in { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; }
+  .ww:not(.is-app) .sf-links { gap: 20px 72px; }
+}
+
+/* 两边一套数（和问卦•黄历的介绍页、按事看吉日同）：电脑大标题 48、段落标题 36、正文 16、每段上下 88；手机 34、28、16、56 */
+.ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: clamp(1.6875rem, 8.6vw, 2.125rem); line-height: 1.36; letter-spacing: 0; }
+@media (min-width: 47.5em) { .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: 2.75rem; } } /* 720 时栏宽还不够：1440 的电脑放大到 200%，标题从词中间断 */
+@media (min-width: 64em) { .ww:not(.is-app) .co-hero h1, #site-content .about-hero h1 { font-size: 3rem; letter-spacing: .02em; } }
+@media (min-width: 40em) and (max-width: 63.9375em) and (max-height: 480px) { .ww:not(.is-app) :is(.co-hero, .sh-hero) h1, #site-content :is(.about-hero, .sh-hero-in) h1 { font-size: 2rem !important; } } /* 手机横屏：两边让开灵动岛后栏窄，大字会从词中间断 */
+.ww:not(.is-app) .sh-sec h2.sec { font-size: 1.75rem; }
+@media (min-width: 47.5em) { .ww:not(.is-app) .sh-hero h1, #site-content .sh-hero-in h1 { font-size: 2.75rem; } }
+@media (min-width: 45em) { .ww:not(.is-app) .sh-sec .sec-lead { font-size: 1rem; } }
+@media (min-width: 64em) {
+  .ww:not(.is-app) .sh-hero h1, #site-content .sh-hero-in h1 { font-size: 3rem; letter-spacing: .02em; }
+  .ww:not(.is-app) .sh-sec { padding: 88px 0; }
+  .ww:not(.is-app) .sh-sec h2.sec { font-size: 2.25rem; }
+}
+
+/* 首页首屏：左边的字与右边的手机图上下居中，不再空半截 */
+.ww .hm-phone .is-night, .ww.dark .hm-phone .is-day { display: none; }
+.ww.dark .hm-phone .is-night { display: block; }
+.ww:not(.is-app) .co-hero.sh-hero { padding-top: 40px; }
+.ww:not(.is-app) .co-lead { max-width: 29em; }
+.ww:not(.is-app) .hm-oath { font-size: 0.9375rem; gap: 6px 20px; }
+.ww:not(.is-app) .hm-oath a { margin: -10px 0; padding: 10px 0; color: inherit; text-decoration: underline; text-decoration-color: var(--jin); text-underline-offset: 5px; }
+@media (min-width: 37.5em) and (max-width: 56.1875em) {
+  .ww:not(.is-app) .hm-ctas { display: flex; }
+  .ww:not(.is-app) .hm-ctas .btn { min-width: 11em; }
+}
+@media (min-width: 56.25em) {
+  .ww:not(.is-app) .co-hero.sh-hero { padding-top: 64px; }
+  .ww:not(.is-app) .hm-in { align-items: center; }
+  .ww:not(.is-app) .hm-in > div { padding-bottom: 64px; }
+  .ww:not(.is-app) .hm-oath { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 32px; margin-top: 32px; font-size: 1rem; }
+  .ww:not(.is-app) .hm-phone { height: 590px; } /* 下沿正好落在月历两行之间，不切半个「平」字；换了图要重量 */
+}
+@media (min-width: 90em) { .ww:not(.is-app) .hm-in h1 { font-size: 3.625rem; } .ww:not(.is-app) .hm-in h1 + p { font-size: 1.125rem; } }
+
+/* 产品：首屏是深色，这一段换纸色，两段分得开；两张卡逐行对齐 */
+.ww.ww:not(.is-app) .sh-hero.co-band { --key: #1d2c28; --on-key: #f8f5ec; padding: 64px 0 56px; border: 0; background: var(--xuan); color: var(--mo); }
+.ww.dark.ww:not(.is-app) .sh-hero.co-band { --key: #f1ebdd; --on-key: #171f1d; }
+.ww:not(.is-app) .co-band .co-band-h { font-size: 1.75rem; color: var(--mo); }
+.ww:not(.is-app) .co-band .co-prods { gap: 16px; margin-top: 28px; }
+.ww:not(.is-app) .co-band .co-card { gap: 0; padding: 24px 20px; border-color: var(--rule); background: var(--card); }
+.ww:not(.is-app) .co-band .co-pmark { color: var(--tong); }
+.ww:not(.is-app) .co-band h2:not(.co-band-h) { color: var(--mo); }
+.ww:not(.is-app) .co-band .co-state { border-color: color-mix(in srgb, var(--tong) 55%, transparent); font-size: 0.8125rem; color: var(--tong); }
+.ww:not(.is-app) .co-band .co-what { font-size: 1rem; line-height: 1.8; color: var(--mo-2); }
+.ww:not(.is-app) .co-band .co-facts { align-content: start; margin-top: 20px; border-color: var(--rule); }
+.ww:not(.is-app) .co-band .co-facts li { align-items: center; border-color: var(--rule); min-height: 52px; padding: 12px 0; font-size: 0.9375rem; color: var(--mo-2); }
+.ww:not(.is-app) .co-band .co-facts b { font-size: 1.25rem; color: var(--mo); }
+.ww:not(.is-app) .co-band .btn.line { border-color: color-mix(in srgb, var(--mo) 45%, transparent); color: var(--mo); }
+.ww:not(.is-app) .co-more-link { display: inline-block; padding: 10px 0; white-space: nowrap; color: var(--mo); text-decoration: underline; text-decoration-color: var(--jin); text-underline-offset: 4px; }
+.ww:not(.is-app) .co-band .co-later { margin-top: 24px; font-size: 0.9375rem; line-height: 1.8; color: var(--mo-3); }
+.ww:not(.is-app) .hm-more { color: var(--mo); font-size: 0.9375rem; text-decoration: underline; text-decoration-color: var(--jin); text-underline-offset: 5px; }
+@media (min-width: 45em) {
+  .ww:not(.is-app) .co-band .co-card { padding: 28px; }
+  @supports (grid-template-rows: subgrid) {
+    .ww:not(.is-app) .co-band .co-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    .ww:not(.is-app) .co-band .co-prods { row-gap: 0; }
+  }
+}
+@media (min-width: 64em) {
+  .ww.ww:not(.is-app) .sh-hero.co-band { padding: 88px 0; }
+  .ww:not(.is-app) .co-band .co-band-h { font-size: 2.25rem; }
+  .ww:not(.is-app) .co-band .co-prods { column-gap: 24px; margin-top: 40px; }
+  .ww:not(.is-app) .co-band .co-card { padding: 32px; }
+}
+@media (max-width: 22.4375em) { .ww:not(.is-app) .co-band .co-card h2 { font-size: 1.3125rem; } }
+@media (max-width: 16.25em) { .ww:not(.is-app) .co-card h2 { white-space: normal; } .ww:not(.is-app) a[href^="mailto:"] { white-space: normal; word-break: break-all; } } /* 手机放大到 200%：产品名、邮箱折行，不切掉（第二十八轮盲审 j18） */
+
+#site-content .sh-sec:not(.alt) + .co-band { border-block: 1px solid var(--rule); background: var(--xuan-2); } /* 关于我们里夹在两段纸色之间，换一档底色 */
+
+/* 首页第三节：三条用处，各带一个去处 */
+.ww:not(.is-app) .hm-uses { background: var(--xuan-2); border-top: 1px solid var(--rule); }
+.ww:not(.is-app) .hm-three { display: grid; margin-top: 20px; }
+.ww:not(.is-app) .hm-three article { display: flex; flex-direction: column; align-items: flex-start; padding: 20px 0 12px; border-top: 1px solid var(--rule); }
+.ww:not(.is-app) .hm-three h3 { margin: 0; font: 400 1.3125rem/1.45 var(--song); color: var(--mo); }
+.ww:not(.is-app) .hm-three p { margin: 8px 0 4px; font-size: 1rem; line-height: 1.8; color: var(--mo-2); }
+.ww:not(.is-app) .hm-three .hm-more { margin-top: auto; }
+.ww:not(.is-app) .hm-help { margin: 16px 0 0; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 0.9375rem; line-height: 1.8; color: var(--mo-2); }
+.ww:not(.is-app) .hm-help a { display: inline-block; padding: 9px 0; color: var(--mo); text-decoration: underline; text-decoration-color: var(--jin); text-underline-offset: 5px; }
+@media (min-width: 56.25em) {
+  .ww:not(.is-app) .hm-three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; margin-top: 40px; }
+  .ww:not(.is-app) .hm-three article { padding-top: 24px; border-top: 2px solid var(--jin); }
+  .ww:not(.is-app) .hm-help { margin-top: 40px; }
+}
+
+/* 关于我们：数字条的线与正文同宽 */
+#site-content .about-hero .strip { width: calc(100% - 32px); max-width: 1152px; padding-inline: 0; }
+#site-content .about-hero .strip span { font-size: 0.875rem; }
+.ww:not(.is-app) .co-info dd { overflow-wrap: normal; }
+.ww:not(.is-app) .co-info a { display: inline-block; margin: -9px 0; padding: 9px 0; white-space: nowrap; }
+.ww:not(.is-app) .co-info > div { gap: 12px; }
+@media (min-width: 45em) { #site-content .about-hero .strip { width: calc(100% - 48px); } }
+
+/* 2026-12-30 盲审第三轮 */
+/* 键盘焦点框：浅底上用深棕（浅金只有 1.7:1），深底仍用金 */
+.ww.ww.ww:not(.is-app):not(.dark) main :focus-visible { outline: 3px solid #805713; outline-offset: 2px; }
+.ww.ww.ww.dark:not(.is-app) main :focus-visible,
+.ww.ww.ww.ww:not(.is-app) :is(.sh-hero:not(.co-band), .about-hero, .honest, .sh-end, .ww-plan.hl) :focus-visible { outline: 3px solid var(--jin); outline-offset: 2px; }
+/* 手机菜单和首屏同是墨绿，底边给一条线、一点影子 */
+.ww:not(.is-app) .sn-drop { border-bottom: 1px solid var(--gold-rule); box-shadow: 0 18px 24px -12px #0009; }
+.ww:not(.is-app) .sn-drop :is(a, button) { padding-inline: 0; }
+/* 段落标题一个字号、一个字距 */
+.ww.ww:not(.is-app) h2.sec, .ww.ww:not(.is-app) .co-band .co-band-h { font-size: 1.75rem; letter-spacing: .02em; }
+@media (min-width: 64em) { .ww.ww:not(.is-app) h2.sec, .ww.ww:not(.is-app) .co-band .co-band-h { font-size: 2.25rem; } }
+.ww:not(.is-app) .strip span { line-height: 1.6; }
+@media (hover: hover) { .ww:not(.is-app) .btn.ink:hover, .ww:not(.is-app) .co-card .btn:not(.line):hover { opacity: .9; } .ww:not(.is-app) .sh-more:hover { color: var(--tong); } }
+
+/* 2026-12-30 盲审第四轮 */
+/* 首页的八部书：和 /huangli/ 同一组书脊、同一组章；宽屏一排八本，手机两排 */
+.ww .hm-books-lead { margin: 12px 0 0; font-size: 1rem; line-height: 1.8; color: var(--mo-2); }
+.ww .hm-tier { margin-inline: 6px 1px; padding: 1px 8px; border-radius: 4px; background: #226243; color: #fffdf7; font: 600 1rem/1.6 var(--sans); }
+.ww .tomes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+.ww .tomes li { position: relative; width: 100%; aspect-ratio: 2 / 3; min-height: 8.6em; border-radius: 4px; background: linear-gradient(to right, #fff2, transparent 10%), #5a4a35; box-shadow: 0 10px 18px -12px #000a; font-size: 1rem; }
+.ww .tomes li:is(:nth-child(2), :nth-child(3), :nth-child(6), :nth-child(7)) { background-color: #2c4150; }
+.ww .tomes li:last-child { background-color: #2c4539; }
+.ww .tomes li::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 12%; border-left: 1px solid #f1ebdd66; background: linear-gradient(#f1ebdd66 0 0) 0 7% / 100% 1px no-repeat, linear-gradient(#f1ebdd66 0 0) 0 35% / 100% 1px no-repeat, linear-gradient(#f1ebdd66 0 0) 0 64% / 100% 1px no-repeat, linear-gradient(#f1ebdd66 0 0) 0 93% / 100% 1px no-repeat; }
+.ww .tomes b { position: absolute; top: 6px; left: 6px; padding: 5px 4px; writing-mode: vertical-rl; white-space: nowrap; background: #f3ecd9; box-shadow: inset 0 0 0 2px #f3ecd9, inset 0 0 0 3px #21201a33; color: #211f1a; font: 400 1rem/1.2 var(--song); }
+.ww .tomes i { position: absolute; right: calc(12% + 6px); bottom: 10px; writing-mode: vertical-rl; color: #f1ebdd; font: normal 0.8125rem/1.2 var(--sans); }
+.ww .tomes i.yi { width: 28px; writing-mode: horizontal-tb; border-radius: 4px; background: #226243; box-shadow: 0 0 0 1px #fffdf755; color: #fffdf7; font: normal 1.0625rem/1.6 var(--song); text-align: center; }
+.ww .hm-books-note { margin: 20px 0 4px; font-size: 0.9375rem; line-height: 1.8; color: var(--mo-3); }
+@media (max-width: 21.1875em) { .ww .tomes li { min-height: 10.2em; } } /* 「宜」章不压书名末字 */
+@media (min-width: 45em) { .ww .tomes { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; } }
+@media (min-width: 64em) { .ww .tomes { gap: 20px; margin-top: 36px; } .ww .tomes b { padding: 8px 5px; font-size: 1.125rem; } }
+/* 滚到眼前时逐本盖章；不认这个写法的浏览器直接就是盖好的样子 */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ww .tomes i.yi { animation: tomeStamp linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes tomeStamp { from { transform: scale(1.3) rotate(-8deg); } 70%, to { transform: none; } }
+  }
+}
+/* 悬停：文字链线加深，描边按钮边加深，全站一个样 */
+@media (hover: hover) {
+  .ww:not(.is-app) :is(.hm-more, .co-more-link, .text-link, .ul, .hm-help a, .sec-lead a):hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+  .ww:not(.is-app) .btn.line:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 7%, transparent); }
+}
+/* 示例卡：「说白了」那句下面不另画线，应期那行自己有 */
+.ww .sh-hero .sh-plain { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+/* 平板竖屏：首页也左字右图，和黄历页一样 */
+@media (min-width: 45em) and (max-width: 56.1875em) {
+  .ww:not(.is-app) .hm-in { grid-template-columns: minmax(0, 1fr) 264px; gap: 32px; align-items: center; }
+  .ww:not(.is-app) .hm-in > div { padding-bottom: 48px; }
+  .ww:not(.is-app) .hm-phone { width: 264px; height: 469px; }
+  .ww:not(.is-app) .hm-ctas .btn { min-width: 9em; }
+}
+/* 段内链接不撑高那一行，点按区用上下内边距撑 */
+.ww.ww:not(.is-app) .co-facts .co-more-link { display: inline; min-height: 0; padding: 11px 0; white-space: nowrap; }
+
+/* 2026-12-30 第五轮盲审 */
+/* 手机点按：关了系统高亮，自己给反应（和黄历页同一条；iOS 要有 touchstart 监听 :active 才生效，见 WebWelcome） */
+.ww:not(.is-app) :is(a, button, summary):active { opacity: .6; }
+.ww:not(.is-app) .btn:active { transform: translateY(1px); }
+/* 展开全部卦例后，筛选条贴在页头下面跟着走（第三十轮盲审 m14） */
+.ww:not(.is-app) #cases-filter { position: sticky; top: 60px; z-index: 5; background: var(--xuan); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
+.ww:not(.is-app) #cases-filter button { flex: none; }
+.ww:not(.is-app) .cases-n { scroll-margin-top: 136px; }
+.ww:not(.is-app) #cases-filter .fold-all { position: sticky; right: 0; background: var(--xuan); } /* 一行横着划，「收起」一直看得到 */
+@media (min-width: 62.5em) { .ww:not(.is-app) #cases-filter { top: 68px; } }
+@media (max-height: 420px) { .ww:not(.is-app) #cases-filter { position: static; } }
+@media (prefers-reduced-motion: reduce) { .ww:not(.is-app) .btn:active { transform: none; } }
+/* 小屏两个主按钮上下排：原来 320 宽「选个日子」挤到 62px，字顶出边 */
+@media (max-width: 23.375em) { .ww:not(.is-app) .hm-ctas { display: grid; grid-template-columns: minmax(0, 1fr); } }
+/* 深色下「上吉」和黄历页同一个浅绿 */
+.ww.dark .sh-cmp-table .us, .ww.dark .sh-cmp-table thead .us { background: #33493f; }
+.ww.dark .sh-loop { background: #2b3d35; box-shadow: inset 0 0 0 1px #c6b18b55; } /* 深色里墨绿底和旁边分不开 */
+.ww.dark .hm-tier { background: #83cda1; color: #171f1d; }
+/* 展开一张卦例，旁边两张不跟着拉长 */
+.ww .pcases:has(.pcase details[open]) { align-items: start; }
+/* 说明里分段的小块不各占一行距 */
+#site-content .about-hero .strip span .nw { display: inline-block; margin-top: 0; font-size: inherit; line-height: inherit; }
+@media (hover: hover) { .ww:not(.is-app) summary:hover { color: var(--tong); } }
+/* 手机上再放大一倍（约 195 宽）：让它折行，不切字（第八轮盲审） */
+@media (max-width: 18.6875em) { .ww:not(.is-app) :is(.nw, .btn, small, b, a) { white-space: normal; } #site-content :is(p, a) { overflow-wrap: anywhere; } }
+
+/* 2026-12-30 第十三轮盲审 */
+/* 起卦页首屏的光点只飘一轮，八卦圈不转（没有停止按钮的动画不一直动） */
+.ww:not(.is-app) .gold-dust { display: none; } /* 宽屏上只剩几颗孤零零的暗点，像屏幕上的灰（第二十轮盲审） */
+.ww:not(.is-app) .bagua-ring { animation: none; }
+/* 公开对照：两列时最后剩一张就占满一行 */
+@media (min-width: 45em) and (max-width: 63.9375em) { .ww:not(.is-app) .pcases > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.ww:not(.is-app) .proof-how a, .ww:not(.is-app) .sh-free a, .ww:not(.is-app) .hl-cta span a { padding: 10px 0; color: inherit; text-decoration: underline; text-decoration-color: var(--jin); text-underline-offset: 5px; white-space: nowrap; }
+.ww:not(.is-app) .co-what .co-more-link { display: inline; }
+.ww:not(.is-app) .co-en-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.ww:not(.is-app) .co-en-links a { padding: 10px 0; }
+@media (hover: hover) {
+  .ww:not(.is-app) .hm-phone img { transition: filter .25s; }
+  .ww:not(.is-app) .hm-phone:hover img { filter: brightness(1.04); }
+  .ww:not(.is-app) #method .text-link:hover, .ww:not(.is-app) :is(.hm-oath, .proof-how, .sh-free, .hl-cta span, .co-en, .co-info) a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+}
+/* 展开、收起的加减号只给眼睛看，读屏不念「加号」 */
+.ww:not(.is-app) :is(.faq, .pcase) summary::after { content: '+' / ''; }
+.ww:not(.is-app) :is(.faq details, .pcase details)[open] summary::after { content: '−' / ''; }
+/* Windows 高对比：底色都没了，按钮和章要有边 */
+@media (forced-colors: active) { .ww:not(.is-app) :is(.btn, .sn-go, .hm-tier, .tomes li, .tomes i.yi, .tag, .badge) { border: 1px solid; } }
+@media (max-width: 74.9375em) { .ww .sn-links a[href^="/meihua#"] ~ a[lang] { display: none; } } /* 起卦页栏目多，窄电脑上放不下 EN */
+
+/* 第十五轮盲审 */
+.ww:not(.is-app) .hm-oath { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 8px 16px; } /* 四条两两对齐；最窄的一列 */
+@media (max-width: 23.9375em) { .ww:not(.is-app) .hm-oath { gap: 8px 6px; justify-content: space-between; font-size: 0.875rem; } } /* 360 宽原来超出 9px，把右边距吃掉了 */
+@media (max-width: 22.4375em) { .ww:not(.is-app) .hm-oath { grid-template-columns: minmax(0, 1fr); } }
+#site-content .about-hero { padding-bottom: 32px; } /* 数字条下面不贴着色块边 */
+.ww .cmp-head .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ww .cmp-head .figs small { white-space: nowrap; }
+.ww .hl-promo.is-web .hl-shot { aspect-ratio: 390 / 532; } /* 底边不切在一行字中间 */
+.ww .mh-how { margin-top: 8px; }
+.ww .mh-how .mh-sum { margin: 4px 0 12px; }
+.ww .sn-drop .sn-tone { display: none; width: 100%; background: none; color: inherit; font: inherit; }
+.ww .sn-drop .sn-in-menu { display: none; }
+@media (max-width: 23.6875em) { .ww .sn-drop .sn-tone { display: flex; } } /* 顶栏放不下深浅色按钮时，菜单里有 */
+@media (forced-colors: active) { .ww :is([aria-selected="true"], [aria-pressed="true"]) { outline: 3px solid Highlight; outline-offset: -3px; } } /* 高对比模式底色没了，选中的加框 */
+.ww:not(.is-app) .co-info dd { overflow-wrap: anywhere; }
+@media (max-width: 18.6875em) { .ww:not(.is-app) .co-info a { white-space: normal; } }
+.ww:not(.is-app) .co-prods > *, .ww:not(.is-app) .co-facts > li > * { min-width: 0; }
+@media (max-width: 16.25em) { .ww:not(.is-app) .sn-act > :is(.sn-go, .sn-login) { display: none; } .ww .sn-drop .sn-in-menu { display: flex; } .ww:not(.is-app) .co-band .co-card { padding-inline: 14px; } } /* 手机放大到 200%：顶栏只留标志和菜单 */
+@media (max-height: 420px) { .ww:not(.is-app) .sn { position: relative; } } /* 电脑放大到 400%、手机横屏：顶栏不占着屏幕 */
+#site-content .about-hero a[href^="mailto"] { overflow-wrap: anywhere; } /* 320 宽、字距加大时邮箱不出界 */
+.ww .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* 只给读屏念 */
+.ww .sh-cmp-list li:focus { outline: none; }
+.ww.ww:not(.dark):not(.is-app) :is(.sh-cmp-tabs, .faq2-tabs) button.on { background: #1d2c28; border-color: #1d2c28; color: #f8f5ec; } /* 选中和全站主按钮同一个墨绿 */
+.ww.ww .faq2-tabs button.on small { color: inherit; } /* 题数压在墨绿底上也看得清（第二十七轮盲审 i18） */
+@media print { .ww .sn-skip { display: none !important; } .ww:not(.is-app) .sn { position: static !important; } .ww :is(.co-hero, .about-hero, .sh-hero), .ww :is(.co-hero, .about-hero, .sh-hero) * { color: #1d2c28 !important; } .ww :is(.co-hero, .about-hero, .sh-hero) { background: none !important; } .ww .btn, .ww .btn * { color: #1d2c28 !important; background: none !important; } .ww .btn { border: 1px solid !important; } .ww .sn-icon { display: none !important; } .ww .hm-tier { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .ww :is(h2, h3) { break-after: avoid; } .ww .gua i::before, .ww .gua i::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; } } /* 固定的跳转链接会印在每张纸上；卦线是底色画的，照印 */
+/* 浏览器语言里没有中文的，首屏先给英文入口（第二十七轮盲审 i04） */
+.en-in { display: none; }
+.no-zh .en-in { display: block; }
+.en-in a { display: inline-block; padding: 10px 0; margin: -10px 0 -4px; text-decoration: underline; text-underline-offset: 4px; }

@@ -73,7 +73,7 @@
 #site-content .sh-hero-in .sh-ctas .btn { height: auto; min-height: 48px; font-size: 16px; }
 #site-content .sh-hero-shot .card-jian { box-shadow: 0 20px 44px -16px #020d0966; }
 #site-content .sh-hero-shot .xiang > small { font: 14px/1.6 var(--sans); letter-spacing: .025em; }
-#site-content .sh-hero-shot .xiang h3 { font-size: clamp(20px, 2vw, 24px); }
+#site-content .sh-hero-shot .xiang :is(h2, h3) { font-size: clamp(20px, 2vw, 24px); }
 #site-content .sh-hero-shot .trio {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -109,12 +109,12 @@
 
 /* 正文保持与首页同一字号，窄屏用分隔线代替多重卡面。 */
 #site-content :is(#how, #method, #reading) .kicker,
-#site-content #reading :is(.sh-label, .sh-part span, .sh-note) { font-size: 14px; }
+#site-content #reading :is(.sh-label, .sh-part > span, .sh-note) { font-size: 14px; }
 #site-content :is(#how, #method, #reading) .sec-lead,
 #site-content :is(#how, #method) .sh-pillars p,
 #site-content #reading .sh-basis { font-size: 16px; }
 #site-content #how .sec-lead a { color: var(--tong); text-decoration: underline; text-underline-offset: 5px; }
-#site-content #reading .sh-part p { text-align: start; }
+#site-content #reading .sh-part > p { text-align: start; }
 @media (max-width: 719px) {
   #site-content :is(#how, #method) .sh-pillars { gap: 0; margin-top: 22px; }
   #site-content :is(#how, #method) .sh-pillars article {
@@ -132,11 +132,7 @@
 }
 
 /* 平板过渡宽度：短句以词组断行时，WebKit 会把整组作为网格的最小宽度。 */
-#site-content #proof .proof-nums > div,
 #site-content .sh-price .ww-plan { min-width: 0; }
-@media (min-width: 541px) and (max-width: 760px) {
-  #site-content #proof .proof-nums > div { padding: 16px; }
-}
 @media (min-width: 900px) and (max-width: 1023px) {
   #site-content .sh-price .ww-plan { padding-inline: 16px; }
 }
@@ -144,17 +140,13 @@
 #site-content .sh-hero-in :is(.sh-lead, .brief) { hanging-punctuation: none; }
 #site-content .about-hero ~ .honest h2.sec,
 #site-content #method h2.sec { word-break: keep-all; overflow-wrap: anywhere; }
-#site-content #proof .proof-nums span,
 #site-content .sh-price .ww-plan li {
   word-break: normal;
   text-wrap-style: balance;
   hanging-punctuation: none;
 }
-@media (min-width: 541px) {
-  #site-content #proof .proof-nums span { display: block; }
-}
 
-/* 大字模式下正文仍按屏宽重排，保留古例表格内部横向滚动。 */
+/* 大字模式下正文仍按屏宽重排，古例与对照各自成卡。 */
 #site-content :is(.sh-demo, .sh-sec, .about-hero, .sh-hero-in, .sh-stats, .sh-price) { hanging-punctuation: none; }
 #site-content :is(.sh-hero-copy, .sh-hero-shot, .sh-demo > *, .sh-pillars article) { min-width: 0; }
 #site-content :is(.sh-hero-in, .sh-sec, .about-hero) { overflow-wrap: anywhere; }
@@ -186,19 +178,18 @@
 @media (max-width: 900px) {
   #site-content .faq2-tabs { flex-wrap: wrap; overflow: visible; }
   #site-content .faq2-tabs button {
-    flex: 1 1 auto; min-height: 44px; border-radius: 10px;
+    flex: none; min-height: 44px; border-radius: 10px;
     justify-content: center; padding-inline: 9px;
   }
 }
-#site-content :is(#ledger, #online) { hanging-punctuation: none; overflow-wrap: anywhere; }
-#site-content #online :is(.ocase, .three > *) { min-width: 0; }
-#site-content #online .ocase header { flex-wrap: wrap; gap: 6px; }
-#site-content #online .filters button { height: auto; padding-block: 7px; }
+#site-content :is(#ledger, #proof) { hanging-punctuation: none; overflow-wrap: anywhere; }
+#site-content #proof .pcase { min-width: 0; }
+#site-content #proof .pcase header { flex-wrap: wrap; gap: 6px; }
+#site-content #proof .filters button { height: auto; padding-block: 7px; }
 #site-content .sh-hero-in h1 span { white-space: normal; text-wrap: balance; }
-#site-content #proof .proof-nums span { overflow-wrap: anywhere; }
 /* 手机横屏也能直接读示例或看公开对照。 */
 @media (min-width: 500px) and (max-width: 1023px) and (max-height: 520px) {
-  #site-content .sh-hero { padding-top: 16px; }
+  #site-content .sh-hero:not(.co-band) { padding-top: 16px; }
   #site-content .sh-hero-in h1 { margin-top: 8px; font-size: clamp(28px, 4.6vw, 38px); line-height: 1.25; }
   #site-content .sh-hero-in h1 br { display: none; }
   #site-content .sh-hero-in .sh-lead { max-width: none; margin-top: 8px; line-height: 1.55; }

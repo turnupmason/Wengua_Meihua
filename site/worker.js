@@ -52,7 +52,7 @@ export default {
     const rel = /^\/(?:about|meihua|app)\/(?:.*\/)?(assets\/[^/]+|icon\.svg)$/.exec(url.pathname);
     if (rel) {
       url.pathname = `/${rel[1]}`;
-      return env.APP.fetch(new Request(url, request));
+      return packed(await env.APP.fetch(new Request(url, request)), url.pathname);
     }
     // 不认识的网页地址（2026-12-09）：回 public/404.html，状态 404，不再落到网页版登录页。
     // 网页版的页面只有 / 、/about、/meihua、/app；带扩展名的文件与 /api/* 照旧交给网页版。
@@ -60,7 +60,7 @@ export default {
       const page = await env.ASSETS.fetch(new Request(`${url.origin}/404.html`));
       return new Response(page.body, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
-    return env.APP.fetch(request);
+    return packed(await env.APP.fetch(request), url.pathname);
   },
 };
 
@@ -69,9 +69,16 @@ const AASA = { applinks: { details: [{ appIDs: ['MQCLK7GGD2.com.wengualabs.huang
 
 const APP_PAGES = /^\/(index\.html|about\/?|meihua\/?|app(\/.*)?)?$/;
 
+// 换版时旧文件没了：别把首页 HTML 当成脚本、字体回出去，更别让边缘存一年（第二十九轮盲审 k19）。
+export function packed(res, path) {
+  const gone = /^\/(assets|fonts)\//.test(path) && (res.status === 404 || /^text\/html\b/i.test(res.headers.get('Content-Type') || ''));
+  return gone ? new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } }) : res;
+}
+
 export function isUnknownPage(request, path) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return false;
   if (APP_PAGES.test(path) || path.startsWith('/api/') || path.startsWith('/_data/')) return false;
+  if (/^\/(manifest\.json|site\.webmanifest)$/.test(path)) return true; // 没有这两个文件，原来回的是首页 HTML、状态 200
   if (/\.[A-Za-z0-9]+$/.test(path)) return false;
   return true;
 }

@@ -21,12 +21,17 @@ are plain pages kept here.
 - **Publishing**: Cloudflare builds from this repository. Every push to `main` deploys the site with
   `npx wrangler@4.156.2 deploy`, run from this folder. Builds and their logs are under the Worker's **Deployments** tab.
 - **Site polish (2026-12-09, branch `claude/site-redesign`)**: `robots.txt`, `sitemap.xml`, `favicon.ico`,
-  `apple-touch-icon.png` and the share card `og.png` (1200×630; `/`, `/about` and `/meihua` use it through
-  `apps/mobile/index.html`) live in `public/`. The three plain pages (`support`, `privacy`, `terms`) share one
-  header and footer, copied into each page: the same as the homepage's (`.sn`, `.sf` in `apps/mobile/src/site.css`).
-  Change one, change all four with `404.html` (and copy `privacy.html` to the app, below). They follow the homepage's
+  `apple-touch-icon.png` and the share card `og.png` (1200×630, every page; redraw with `node site/og-shot.cjs`) live in `public/`.
+  The four plain pages (`support`, `privacy`, `terms`, `404`) carry the same styles, footer and script, copied into
+  each page, in the homepage's measures (`apps/mobile/src/site-shell.css`).
+  Change one, change all four (`apps/mobile/tests/site-pages.test.ts` checks) (and copy `privacy.html` to the app, below). They follow the homepage's
   day/night choice (`localStorage` `wengua.web.theme`), else the system. The header is opaque on purpose: iPhone Safari
   takes the status-bar colour from it (a see-through header left a cream strip above it).
+- **Pre-rendered pages** (2026-12-29): `npm run build:web` ends with `apps/mobile/scripts/prerender-site.mjs`, which writes
+  `/`, `/about` and `/meihua` as full HTML (styles inline, one ~95 KB script that takes over), so text shows before any
+  script arrives. Titles and descriptions: `apps/mobile/src/site/meta.ts`. `index.html` stays the app's shell, for `/app`.
+- **Heading fonts**: `public/fonts/` holds small subsets of the heading face. After changing a heading, run `build:web`, then
+  `python site/make-heading-font.py` (needs fonttools and brotli), then `build:web` again. A missing character only costs the full font's download.
 - **404**: `worker.js` answers an address that is no page with `public/404.html` and status 404 (through the `ASSETS`
   binding in `wrangler.jsonc`). The web app's own pages are `/`, `/about`, `/meihua` and `/app`; files with an extension
   and `/api/*` still go to the web app. Add a new web-app page to `APP_PAGES` in `worker.js`, or it will 404.

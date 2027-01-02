@@ -9,7 +9,7 @@ const env = {
 };
 const go = async (p, m = 'GET') => (await worker.fetch(new Request('https://wengualabs.com' + p, { method: m }), env)).status;
 for (const p of ['/', '/index.html', '/about', '/meihua', '/app', '/app/', '/app/x', '/api/reading', '/assets/a.js', '/legal/privacy.html', '/?code=1']) assert.equal(await go(p), 200, p);
-for (const p of ['/nope', '/about/x', '/meihuax', '/huangli/nope', '/welcome']) assert.equal(await go(p), 404, p);
+for (const p of ['/nope', '/about/x', '/meihuax', '/huangli/nope', '/welcome', '/manifest.json', '/site.webmanifest']) assert.equal(await go(p), 404, p);
 assert.equal(await go('/nope', 'POST'), 200);
 assert.equal(await go('/huangli/app/'), 200);
 assert.equal(await go('/huangli/api/almanac'), 200);
@@ -41,5 +41,11 @@ for (const [from, to] of [['/huangli/', '/intro/'], ['/huangli/img/today.webp', 
 for (const [from, to] of [['/huangli', '/huangli/'], ['/huangli?x=1', '/huangli/?x=1'], ['/huangli/index.html', '/huangli/']]) {
   const r = await worker.fetch(new Request('https://wengualabs.com' + from), env);
   assert.equal(r.status, 301, from); assert.equal(r.headers.get('Location'), 'https://wengualabs.com' + to, from);
+}
+// 换版后没了的脚本、字体（k19）：网页版 Worker 回的是首页 HTML，改成 404 且不许存；真文件照给
+const html = { ...env, APP: { fetch: async (r) => new Response('x', { headers: { 'Content-Type': new URL(r.url).pathname === '/assets/ok.js' ? 'text/javascript' : 'text/html; charset=utf-8' } }) } };
+for (const [p, s] of [['/assets/old.js', 404], ['/fonts/old.woff2', 404], ['/meihua/assets/old.js', 404], ['/assets/ok.js', 200], ['/', 200]]) {
+  const r = await worker.fetch(new Request('https://wengualabs.com' + p), html);
+  assert.equal(r.status, s, p); if (s === 404) assert.equal(r.headers.get('Cache-Control'), 'no-store', p);
 }
 console.log('worker 404 check ok', isUnknownPage(new Request('https://x/a'), '/a'));

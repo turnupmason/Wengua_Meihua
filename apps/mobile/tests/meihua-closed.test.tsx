@@ -9,7 +9,7 @@ import { EMPTY_FORM, HomeOverlay, askOnArrival } from '../src/ui/HomeOverlay';
 import { WebWelcome } from '../src/ui/WebWelcome';
 
 /** 看得见的文字：网页版段尾用 U+2060（不可见）把最后两字连住，比较时去掉。 */
-const seen = (e: Element) => (e.textContent ?? '').replace(/\u2060/g, '');
+const seen = (e: Element) => (e.textContent ?? '').replace(/\u2060/g, '').replace(/\u00a0/g, ' ');
 
 afterEach(() => {
   cleanup();
@@ -48,6 +48,13 @@ describe('梅花易数即将上线', () => {
     expect(screen.getByRole('note', { name: '梅花易数即将上线' })).toBeTruthy();
   });
 
+  it('两张产品卡的每一行只有「大字＋一段话」两格，多一格就掉到左栏（2026-12-31 自己改散过一次）', () => {
+    const { container } = render(<WebWelcome page="home" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
+    const rows = [...container.querySelectorAll('.co-facts li')];
+    expect(rows.length).toBeGreaterThan(4);
+    for (const li of rows) expect(li.children.length > 1 ? li.childNodes.length : li.children.length, li.textContent!).toBeLessThanOrEqual(2);
+  });
+
   it('公司主页: 梅花易数 marked 即将上线 with nothing to click; 黄历 as before', () => {
     let started = 0;
     const { container } = render(<WebWelcome page="home" onStart={() => (started += 1)} onLogin={() => {}} onNavigate={() => {}} />);
@@ -68,21 +75,29 @@ describe('梅花易数即将上线', () => {
     expect(seen(container.querySelector('.sh-eyebrow')!)).toBe('起卦即将上线');
     expect(seen(container.querySelector('.sn-brand')!)).toContain('问卦•梅花易数');
     expect(container.querySelector('.btn.is-soon')).toBeNull();
+    // 2026-12-30 盲审：来看梅花的人先读一篇断语；想挑日子的，下面一条去问卦•黄历
     expect(container.querySelector('.sh-ctas a.gold')?.getAttribute('href')).toBe('/meihua#reading');
-    expect(container.querySelector('.sh-ctas a.line')?.getAttribute('href')).toBe('/meihua#online');
+    expect(container.querySelector('.mh-now a.line')?.getAttribute('href')).toBe('/huangli/');
     expect(seen(container)).not.toContain('85%');
-    expect(screen.getByRole('heading', { name: '梅花易数即将上线。' })).toBeTruthy();
-    expect(seen(container.querySelector('.sh-hero .sh-free')!)).toBe('示例可直接读，登录可查以前的问事录。');
-    expect(screen.getAllByRole('button', { name: '梅花登录' }).length).toBeGreaterThan(0);
+    expect(seen(container.querySelector('.sh-hero .sh-free')!)).toBe('以前起过卦的，登录后在问事录里照常可看。');
+    expect(seen(container)).not.toMatch(/越断越准|越来越准|还在写|暂用现行/);
+    expect(screen.getAllByRole('link', { name: '梅花登录' }).length).toBeGreaterThan(0);
   });
 
   it('梅花官网和中英文香火包单价都按总价除以次数后四舍五入到美分', () => {
-    const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
+    const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} onClose={() => {}} />);
     const pack = PRODUCTS['wengua.reading.pack5'];
     const unit = '$' + (Number(pack.price.zh.slice(1)) / pack.credits!).toFixed(2);
     const price = seen(container.querySelector('#price')!);
-    expect(price).toContain(`${pack.credits} 次香火包 ${pack.price.zh}`);
-    expect(price).toContain(`折合每次约 ${unit}，不过期`);
+    expect(price).toContain(`一次买 ${pack.credits} 篇 ${pack.price.zh}`);
+    expect(price).toContain(`折合每篇约 ${unit}，不过期`);
+    // 官网上还没开始卖：只写几行，价钱与 App 一致，带退款说明
+    cleanup();
+    const web = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />).container.querySelector('#price')!;
+    const usd = (p: string) => /[\d.]+/.exec(p)![0] + ' 美元';
+    expect(seen(web)).toContain(`一次买 ${pack.credits} 篇 ${usd(pack.price.zh)}，折合每篇约 ${usd(unit)}，不过期`);
+    for (const id of ['wengua.member.monthly', 'wengua.member.yearly', 'wengua.reading.single'] as const) expect(seen(web)).toContain(usd(PRODUCTS[id].price.zh));
+    expect(web.querySelector('a[href="/terms#refund"]')).toBeTruthy();
     expect(STRINGS.zh.memberPack5Tag).toContain(unit);
     expect(STRINGS.en.memberPack5Tag).toContain(unit);
   });
@@ -93,26 +108,28 @@ describe('梅花易数即将上线', () => {
     fireEvent.click(button);
     const link = container.querySelector<HTMLAnchorElement>('#site-menu a')!;
     expect(seen(link)).toContain('问卦•黄历');
-    expect(link.getAttribute('href')).toBe('/huangli');
+    expect(link.getAttribute('href')).toBe('/huangli/');
     link.focus();
     fireEvent.keyDown(link, { key: 'Escape' });
     expect(button.getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(button);
   });
 
-  it('公开复盘支持领域与错例组合筛选，说明部分应验及账号同步', async () => {
+  it('公开对照默认三例（含一例断错），点「看全部」后可按领域与错例筛选', async () => {
+    Element.prototype.scrollIntoView = () => {}; // jsdom 没有
     const { container } = render(<WebWelcome page="welcome" onStart={() => {}} onLogin={() => {}} onNavigate={() => {}} />);
+    expect([...container.querySelectorAll('.pcase .badge')].map(seen)).toEqual(['断对了', '应验一部分', '断错了']);
+    fireEvent.click(screen.getByRole('button', { name: /看全部/ }));
     const wrong = await screen.findByRole('button', { name: '只看断错的' });
     fireEvent.click(wrong);
     const data = (await import('../src/data/webCases.json')).default;
-    const status = container.querySelector('.modern [role="status"]')!;
-    expect(seen(status)).toContain('共 ' + data.opposite + ' 例');
+    const status = container.querySelector('#proof [role="status"]')!;
+    expect(seen(status)).toContain('共 ' + data.cases.filter(c => c.match === 'opposite').length + ' 例');
     fireEvent.click(screen.getByRole('button', { name: '转正' }));
     expect(seen(status)).toContain('共 ' + data.cases.filter(c => c.domain === '转正' && c.match === 'opposite').length + ' 例');
-    expect(container.querySelector('.ocases .same')).toBeNull();
-    expect(seen(container.querySelector('.tally')!)).toContain('含部分应验');
+    expect(container.querySelector('.pcases .same')).toBeNull();
     fireEvent.click(screen.getByRole('tab', { name: /账号与隐私/ }));
-    expect(seen(container.querySelector('.faq')!)).toContain('联网后随账号同步');
+    expect(seen(container.querySelector('.faq:not([hidden])')!)).toContain('联网后随账号同步');
   });
 
   it('/meihua signed in: one way into the app for 问事录 and the account, not to ask', () => {

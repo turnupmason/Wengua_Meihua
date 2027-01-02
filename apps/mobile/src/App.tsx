@@ -150,7 +150,7 @@ export function App() {
         const box = document.querySelector('.ww');
         const target = anchor ? box?.querySelector(`#${anchor}`) : null;
         if (target) target.scrollIntoView({ block: 'start' });
-        else if (box) box.scrollTop = 0;
+        else document.documentElement.scrollTop = 0; // 官网整页滚动
       }, 50);
     };
     window.addEventListener('wengua:home', home);

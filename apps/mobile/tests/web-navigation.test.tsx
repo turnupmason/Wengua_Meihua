@@ -19,13 +19,11 @@ it('官网三页可跳过导航，跨页后焦点落在新正文，首次打开�
   }
 });
 
-it('古籍卦例对照表可从键盘进入横向滚动区', () => {
-  const view = render(<WebWelcome {...props} page="welcome" />);
-  const region = view.getByRole('region', { name: '古籍卦例对照表' });
-  expect(region.tabIndex).toBe(0);
-  region.focus();
-  expect(document.activeElement).toBe(region);
-  expect(region.querySelector('table')).toBeTruthy();
+it('四个古例各自写全原断、推演、结果，不用横着滑', () => {
+  const { container } = render(<WebWelcome {...props} page="welcome" />);
+  const cards = [...container.querySelectorAll('#ledger .lcards article')];
+  expect(cards.map((c) => c.querySelectorAll('dd').length)).toEqual([3, 3, 3]);
+  expect(container.querySelector('#ledger table')).toBeNull();
 });
 
 it('App 内的介绍层不会出现网页跳转链接或重复的正文地标', () => {
@@ -46,18 +44,18 @@ it('从页脚跨页打开方法时，焦点直接落在指定章节', () => {
 });
 
 
-it('账号区直达取消步骤和黄历数据说明', () => {
+it('首页四条用处各带一个去处，账号的事一行指到帮助', () => {
   const { container } = render(<WebWelcome {...props} page="home" />);
-  for (const href of ['/support#cancel', '/privacy#almanac']) {
-    expect(container.querySelector(`.hm-acct a[href="${href}"]`)).not.toBeNull();
-  }
+  expect([...container.querySelectorAll('.hm-uses a')].map((a) => a.getAttribute('href'))).toEqual(['/huangli/#keep', '/huangli/#shumu', '/huangli/app/#/tuisuan/jiemeng', '/huangli/#pro', '/huangli/#baishi', '/support']);
 });
 
 it('黄历介绍和问答区分天文台对照表与日干支算法', () => {
   const view = render(<WebWelcome {...props} page="welcome" />);
   fireEvent.click(view.getByRole('tab', { name: /^黄历/ }));
-  fireEvent.click(view.getByText('黄历的宜忌依据什么？'));
-  const answer = view.container.querySelector('.faq details[open] p')!;
-  expect(answer.textContent).toContain('日干支另用儒略日算法核对');
+  const q = [...view.container.querySelectorAll<HTMLElement>('details>summary')].find((x) => /^黄历的宜忌依据什/.test(x.textContent!.replace(/\u2060/g, '')))!;
+  if (!q.closest('details')!.open) fireEvent.click(q);
+  expect(view.container.querySelectorAll('.faq:not([hidden]) details[open]')).toHaveLength(2); // 网页上开这一条，上一条不收，题目不会往上跳
+  const answer = q.closest('details')!.querySelector('p')!;
+  expect(answer.textContent!.replace(/\u2060/g, '')).toContain('日干支也另算一遍核对过');
   expect(view.container.textContent).not.toMatch(/农历、节气、干支，都与香港天文台/);
 });

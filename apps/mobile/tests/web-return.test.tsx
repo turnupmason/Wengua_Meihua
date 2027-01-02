@@ -28,14 +28,15 @@ it('跨页返回时在新正文挂载后恢复原阅读位置', () => {
   const view = render(<WebWelcome {...props} page="home" />);
   const box = view.container.querySelector<HTMLElement>('.ww')!;
   const selector = '.sf-links a[href="/about"]';
-  box.scrollTop = 1880;
+  const page = document.documentElement; // 官网整页滚动
+  page.scrollTop = 1880;
   fireEvent.click(box.querySelector(selector)!);
   const back = history.state;
   history.replaceState({ ww: 'about' }, '', '/about');
   view.rerender(<WebWelcome {...props} page="about" />);
-  expect(box.scrollTop).toBe(0);
+  expect(page.scrollTop).toBe(0);
   history.replaceState(back, '', '/');
   view.rerender(<WebWelcome {...props} page="home" />);
-  expect(box.scrollTop).toBe(1880);
+  expect(page.scrollTop).toBe(1880);
 });
 

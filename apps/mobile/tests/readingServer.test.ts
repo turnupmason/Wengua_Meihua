@@ -217,6 +217,19 @@ describe('the Worker', () => {
     expect(await res.text()).toBe('asset /index.html');
   });
 
+  it('answers 404, not the page, for a script that is not there, and lets no one keep it', async () => {
+    const page = () => new Response('<!doctype html>', { headers: { 'Content-Type': 'text/html', 'Cache-Control': 'public, max-age=31536000, immutable' } });
+    const script = () => new Response('1', { headers: { 'Content-Type': 'text/javascript', 'Cache-Control': 'public, max-age=31536000, immutable' } });
+    const at = (path: string, answer: () => Response) => worker.fetch(new Request(`https://wengualabs.com${path}`), { ...env, ASSETS: { fetch: async () => answer() } });
+    const gone = await at('/assets/webStore-old00000.js', page);
+    expect(gone.status).toBe(404);
+    expect(gone.headers.get('Cache-Control')).toBe('no-store');
+    const kept = await at('/assets/webStore-new00000.js', script);
+    expect(kept.status).toBe(200);
+    expect(kept.headers.get('Cache-Control')).toContain('immutable');
+    expect((await at('/app/cast', page)).status).toBe(200);
+  });
+
   it('sends the old address app.wengualabs.com on to wengualabs.com, but keeps the API there', async () => {
     const res = await worker.fetch(new Request('https://app.wengualabs.com/about?code=1'), env);
     expect(res.status).toBe(301);

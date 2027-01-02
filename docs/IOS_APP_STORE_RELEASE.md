@@ -191,7 +191,7 @@
 **怎么托管的**
 
 - Cloudflare 上的 Worker `wengua-app`（[`apps/mobile/worker/index.ts`](../apps/mobile/worker/index.ts)，配置 [`apps/mobile/wrangler.jsonc`](../apps/mobile/wrangler.jsonc)），绑定 `app.wengualabs.com`。
-- `npm run build:web` 先构建网页（`dist/`），再由 `scripts/pack-web.mjs` 把断语数据放进 `dist-web/_data/`。`_data/` 只有 Worker 自己能读，浏览器直接访问一律 404。iOS App 用的是 `dist/`，里面没有断语。
+- `npm run build:web` 先构建网页（`dist/`），再由 `scripts/pack-web.mjs` 把断语数据放进 `dist-web/_data/`。最后 `scripts/prerender-site.mjs` 把官网三页（/、/about、/meihua）写成整页 HTML；iOS 用的 `dist/` 不受影响。`_data/` 只有 Worker 自己能读，浏览器直接访问一律 404。iOS App 用的是 `dist/`，里面没有断语。
 - 一次取断语要解析一个卦的文件（最大约 4 MB），免费版每次只有 10 毫秒计算时间，不够用，所以 **Cloudflare 账户要升级到 Workers Paid（每月 $5）**。
 - `apps/mobile/public/_headers`：带哈希的文件长期缓存，其余加两条安全头。
 
