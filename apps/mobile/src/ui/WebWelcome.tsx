@@ -656,7 +656,7 @@ function Products({ onStart, onMeihua }: { onStart: () => void; onMeihua: (e: Re
         </div>
         <p className="co-what">问一件具体的事，按《梅花易数》古法起卦。你读到的，是给这一卦单独写的断语：由我们自己训练的模型写成，人工逐篇审读，引文有出处。</p>
         <ul className="co-facts">
-          <li><b>4,608</b>种情形，每一问都分这么多种，各写一篇</li>
+          <li><b>4,608</b>种情形，一种写一篇，每一问都这样写</li>
           <li><b>10 问</b><span>{MEIHUA_OPEN ? '现已开放' : '上线先开'}：{FIRST_TEN.map(([k], i) => <span key={k} className="nw">{k}{i < FIRST_TEN.length - 1 ? '、' : ''}</span>)}</span></li>
           <li><b>公开</b>网上卦例逐一对照，断错的也列出来</li>
         </ul>
@@ -1243,7 +1243,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
           </div>
         </nav>
       </div>
-      <div className="wrap"><p className="sf-legal"><span>传统民俗文化，仅供参考。</span><span>© 2026 Wengua Labs LLC</span></p></div>
+      <div className="wrap"><p className="sf-legal"><span>传统民俗文化，仅供参考。</span><span>© 2026–2027 Wengua Labs LLC</span></p></div>
     </footer>
   );
 
@@ -1464,7 +1464,7 @@ export function WebWelcome({ page, onStart, onLogin, signedIn = false, onNavigat
             <div className="wrap">
               <div className="sh-stats">
                 <div><b>20+</b><span><span className="nw">部易学古籍，</span><span className="nw">如《周易正义》</span><span className="nw">《伊川易传》</span></span></div>
-                <div><b>4,608</b><span><span className="nw">种情形，</span><span className="nw">每一问都分这么多种，</span><span className="nw">各写一篇</span></span></div>
+                <div><b>4,608</b><span><span className="nw">种情形，</span><span className="nw">一种写一篇，</span><span className="nw">每一问都这样写</span></span></div>
                 <div><b>{caseTop.total}</b><span><span className="nw">例网上卦例对照，</span><span className="nw">断错的也公开</span></span></div>
                 <div><b>10 问</b><span><span className="nw">{MEIHUA_OPEN ? '现已开放，' : '上线先开，'}</span>{FIRST_TEN.map(([k], i) => <span key={k} className="nw">{k}{i < FIRST_TEN.length - 1 ? '、' : ''}</span>)}</span></div>
               </div>
